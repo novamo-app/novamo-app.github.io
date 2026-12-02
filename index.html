@@ -1295,6 +1295,55 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
 .rc .row { display: flex; align-items: center; gap: 6px; padding: 4px 0 8px; }
 .rc .row .sp { flex: 1; }
 @media (max-width: 600px) { .rgrid { grid-template-columns: 1fr; } .hack-day .hd-art { width: 110px; } .tile .tile-art .fa { max-height: 100px; } }
+/* FRIEND STREAK + PROFILES (2026-12-03 night run 2:37) */
+.prof-top { display: flex; align-items: center; gap: 14px; }
+.prof-av svg.av { width: 76px; height: 76px; display: block; }
+svg.av { width: 56px; height: 56px; flex: none; }
+svg.av.sm { width: 46px; height: 46px; }
+.prof-stats, .fr-prof { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .92rem; color: var(--muted); }
+.prof-stats b { color: var(--text); font-family: Orbitron, Inter, sans-serif; }
+.prof-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.pbadge { font-size: .78rem; font-weight: 800; padding: 4px 10px; border-radius: 99px; background: #EEF6FC; border: 1px solid rgba(0,150,210,.25); color: #0B1220; }
+.pbadge.gold { background: #FFF4C2; border-color: #FFC400; box-shadow: 0 0 10px rgba(255,196,0,.45); }
+.prof-in { width: 100%; box-sizing: border-box; min-height: 44px; font: inherit; font-size: 1rem; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(0,150,210,.3); background: #fff; color: #0B1220; }
+.prof-in:focus { outline: 2px solid #00D5FF; outline-offset: 1px; }
+.prof-err { color: #C2185B !important; font-weight: 700; }
+.av-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.avb { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 14px; border: 1px solid rgba(0,150,210,.2); background: #fff; font: inherit; font-size: .8rem; font-weight: 700; color: #0B1220; cursor: pointer; }
+.avb svg.av { width: 48px; height: 48px; }
+.avb[aria-pressed="true"] { border: 2px solid #0B1220; background: #F4FFD6; box-shadow: 0 0 12px rgba(182,255,0,.6); }
+.col-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.colb { width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(11,18,32,.15); cursor: pointer; }
+.colb[aria-pressed="true"] { border: 3px solid #0B1220; box-shadow: 0 0 0 3px #fff inset; }
+.fr-list { display: flex; flex-direction: column; gap: 8px; }
+.fr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 16px; border: 1px solid rgba(0,150,210,.18); background: #fff; }
+.fr-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.fr-who { display: flex; flex-direction: column; min-width: 0; }
+.fr-who small { color: var(--muted); font-size: .8rem; }
+.fr-st.go { color: #C2185B; font-weight: 800; }
+.fr-risk { font-size: .78rem; font-weight: 800; color: #B35C00; }
+.fr-flame { display: flex; align-items: center; gap: 2px; font-family: Orbitron, Inter, sans-serif; font-size: 1.2rem; }
+.fr-flame.cold .flame { filter: grayscale(1) opacity(.55); }
+.fr-dots { width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(0,150,210,.2); background: #fff; font-size: 1.2rem; line-height: 1; cursor: pointer; color: #0B1220; }
+.fr-menu, .fr-prof { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 6px; border-top: 1px dashed rgba(0,150,210,.2); }
+.btn.sm { padding: 8px 12px; font-size: .9rem; min-height: 0; }
+.fr-nudge { padding: 10px 12px; border-radius: 14px; background: #FFF0F7; border: 1px solid #FF3D9A; font-weight: 600; }
+.fr-code { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 16px; background: #F4FFD6; border: 1px solid #B6FF00; }
+.fr-big { font-family: Orbitron, Inter, sans-serif; font-size: 1.8rem; letter-spacing: .18em; color: #0B1220; text-shadow: 0 0 12px rgba(182,255,0,.9); }
+.fr-have { display: flex; flex-direction: column; gap: 6px; }
+.fr-inrow { display: flex; gap: 8px; }
+.fr-inrow .prof-in { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+.fr-look { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; border: 2px solid #00D5FF; background: #F0FCFF; }
+.fr-look .qnav { flex-basis: 100%; }
+/* GYM STRENGTH + STRETCH (2026-12-03 night run 4:37) */
+.sore-strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border: 1px solid rgba(255,61,154,.35); border-radius: 16px; background: rgba(255,255,255,.85); font-size: .92rem; color: var(--muted); }
+.sore-strip b { color: #0B1220; }
+.sore-strip .btn { padding: 8px 14px; font-size: .9rem; }
+.gym-safe { padding: 10px 12px; border-radius: 12px; background: rgba(255,196,0,.14); border: 1px solid rgba(255,196,0,.55); font-size: .92rem; line-height: 1.45; color: #0B1220; }
+.gym-safe b { display: block; margin-bottom: 2px; }
+.gym-next { grid-column: 1 / -1; display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; background: rgba(182,255,0,.28); border: 1px solid rgba(120,180,0,.6); color: #0B1220; }
+.gym-next span { color: #4B5870; font-size: .92rem; }
+@media (max-width: 600px) { .sore-strip .btn { width: 100%; } }
 </style>
 
 <header class="top wrap">
@@ -1356,7 +1405,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
         <div class="orb"><div class="orb-ring"></div><div class="orb-mid"><b id="homeStreak">0</b><small>day streak</small></div></div>
         <div class="float f1">5 min mission</div>
         <div class="float f2">Smart swap saved</div>
-        <div class="float f3">Squad: 4 friends</div>
+        <div class="float f3">Friend streaks 🔥</div>
       </div>
     </div>
 
@@ -1483,6 +1532,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
       <button id="segLib" aria-pressed="false">Library</button>
       <button id="segCustom" aria-pressed="false">Build my own</button>
     </div>
+    <div class="sore-strip"><span><b>Legs sore?</b> Totally normal after a workout. Try a gentle 5-minute stretch.</span><button class="btn pink" id="soreGo" type="button">My legs are sore</button></div>
     <div id="wCustom" class="stack" hidden>
       <div class="today-head">
         <div class="eyebrow">Just for today</div>
@@ -1593,7 +1643,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
       <div class="today-head">
         <div class="eyebrow">Workout library</div>
         <h1>Pick a place. <span class="hl">Learn the moves.</span></h1>
-        <p>10 plans: 3 places, 4 focus plans (core, posture, arms, cardio), Fun Moves, Style Mix and Hop + Groove. Each move shows you how, step by step. Finish a plan and it counts for your streak.</p>
+        <p>13 plans: 3 places, 2 gym strength days + an after-gym stretch, 4 focus plans (core, posture, arms, cardio), Fun Moves, Style Mix and Hop + Groove. Each move shows you how, step by step. Finish a plan and it counts for your streak.</p>
       </div>
       <div class="plans many" id="planPick" role="group" aria-label="Choose a plan"></div>
       <div class="card lib-head" id="libHead"></div>
@@ -1770,9 +1820,32 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
       <h3 id="badgeTitle">0 of 12 unlocked</h3>
       <div class="badges" id="badges"></div>
     </div>
+    <div class="card stack" id="profCard">
+      <div class="eyebrow">My profile</div>
+      <div class="prof-top"><div class="prof-av" id="profAv"></div><div class="stack" style="gap:2px;min-width:0"><h3 id="profNick">Make your profile</h3><p class="note" id="profHandle" style="margin:0"></p></div></div>
+      <div class="prof-stats" id="profStats"></div>
+      <div class="prof-badges" id="profBadges"></div>
+      <button class="btn ghost" id="profEditBtn" type="button">Make my profile</button>
+      <div id="profEdit" class="stack" hidden>
+        <label class="note" for="profNickIn"><b>Nickname</b> (3 to 16 letters or numbers, not your real full name)</label>
+        <input id="profNickIn" class="prof-in" maxlength="16" autocomplete="off" placeholder="e.g. Speedy Panda">
+        <p class="note prof-err" id="profErr" style="margin:0" hidden></p>
+        <span class="note"><b>Your animal</b></span>
+        <div class="av-grid" id="avPick"></div>
+        <span class="note"><b>Your color</b></span>
+        <div class="col-row" id="colPick"></div>
+        <div class="qnav"><button class="btn" id="profSave" type="button">Save profile</button><button class="btn ghost" id="profCancel" type="button">Cancel</button></div>
+      </div>
+      <p class="note" style="margin:0">Only friends you add can see your profile. Never your real name, photo, email, age, school or where you live.</p>
+    </div>
+    <div class="card stack" id="frCard">
+      <div class="eyebrow">Friend streaks</div>
+      <h3>Keep a streak <span class="hl">with a friend</span> 🔥</h3>
+      <div id="frBody" class="stack"></div>
+    </div>
     <div class="card stack">
       <div class="eyebrow">Coming soon</div>
-      <p style="margin:0">Plate Check (snap your meal for Glow Score points) and a Friend Squad with shared streaks.</p>
+      <p style="margin:0">Plate Check (snap your meal for Glow Score points).</p>
     </div>
     <div class="card stack" id="acctCard">
       <div class="eyebrow">Your account</div>
@@ -1911,7 +1984,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
   "use strict";
   var KEY = "glowup.v1";
   function load() { try { var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
-  function save() { S.updatedAt = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} cloudPush(); gatePaint(); moveGoalPaint(); }
+  function save() { S.updatedAt = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} cloudPush(); gatePaint(); moveGoalPaint(); frOnSave(); }
   function moveGoalPaint() {
     var el = document.getElementById("mgNum"); if (!el || !S || !S.days) return;
     var d = new Date(), k = d.getFullYear() + "-" + (d.getMonth() < 9 ? "0" : "") + (d.getMonth() + 1) + "-" + (d.getDate() < 10 ? "0" : "") + d.getDate();
@@ -2362,6 +2435,8 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
       ["Standing cross crunch", "es", "Hands by your head. Knee up to the other elbow, then switch."],
       ["Side arm raises", "s", "Arms by your sides. Lift them out to shoulder height like wings, lower slowly."],
       ["Toy soldiers", "ef", "Stand tall. Kick one straight leg up and reach the other hand toward it. Switch."],
+      ["Wall calf stretch", "f", "Hands on a wall, one foot back, heel down. Lean in gently. Switch legs."],
+      ["Knee hug", "f", "Lie on your back. Hug both knees to your chest and breathe."],
       ["Flutter kicks", "se", "On your back, low back down. Lift long legs a little and kick small and fast."],
       ["Standing side bend", "fc", "One arm up and over, bend to the side like a rainbow. Breathe."],
       ["Downward dog", "fs", "Hands and feet down, hips up high like an upside-down V. Pedal your heels."],
@@ -2421,6 +2496,8 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
       ["Standing cross crunch", "es", "Hands by your head. Knee up to the other elbow, then switch."],
       ["Side arm raises", "s", "Arms by your sides. Lift them out to shoulder height like wings, lower slowly."],
       ["Toy soldiers", "ef", "Stand tall. Kick one straight leg up and reach the other hand toward it. Switch."],
+      ["Wall calf stretch", "f", "Hands on a wall, one foot back, heel down. Lean in gently. Switch legs."],
+      ["Knee hug", "f", "Lie on your back. Hug both knees to your chest and breathe."],
       ["Standing side bend", "fc", "One arm up and over, bend to the side like a rainbow. Breathe."],
       ["Downward dog", "fs", "Hands and feet down, hips up high like an upside-down V. Pedal your heels."],
       ["Inchworm", "sf", "Fold down, walk your hands out to a plank, walk them back, stand up."],
@@ -2477,6 +2554,10 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
       ["Standing cross crunch", "es", "Hands by your head. Knee up to the other elbow, then switch."],
       ["Side arm raises", "s", "Arms by your sides. Lift them out to shoulder height like wings, lower slowly."],
       ["Toy soldiers", "ef", "Stand tall. Kick one straight leg up and reach the other hand toward it. Switch."],
+      ["Wall calf stretch", "f", "Hands on a wall, one foot back, heel down. Lean in gently. Switch legs."],
+      ["Knee hug", "f", "Lie on your back. Hug both knees to your chest and breathe."],
+      ["Goblet squat", "s", "Hold one light dumbbell at your chest. Sit back and down, chest up."],
+      ["Romanian deadlift", "s", "Light dumbbells. Soft knees, push your hips back, flat back."],
       ["Flutter kicks", "se", "On your back, low back down. Lift long legs a little and kick small and fast."],
       ["Standing side bend", "fc", "One arm up and over, bend to the side like a rainbow. Breathe."],
       ["Downward dog", "fs", "Hands and feet down, hips up high like an upside-down V. Pedal your heels."],
@@ -2515,7 +2596,9 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
     // 2026-12-01 night run
     "Overhead punches": "punchup", "Seal jacks": "sealjack", "Single-leg balance": "balance", "Side leg raises": "sideraise",
     "Plank shoulder taps": "shouldertap", "Standing cross crunch": "crosscrunch",
-    "Side arm raises": "latraise", "Toy soldiers": "soldier"
+    "Side arm raises": "latraise", "Toy soldiers": "soldier",
+    "Wall calf stretch": "calfwall", "Knee hug": "kneehug",
+    "Goblet squat": "gobletsq", "Romanian deadlift": "rdl"
   };
   var BLOCK_NAMES = {
     strength: ["Strong start", "Power up", "Hold it steady"],
@@ -2529,14 +2612,14 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
   };
   var GOAL_TAG = { strength: "s", energy: "e", confidence: "c", flex: "f", focus: "es", sleep: "f", stress: "fc", sport: "es" }; // Quiz v3: new goals map onto the move tags
   function goalHit(m, g) { return (GOAL_TAG[g] || "").split("").some(function (c) { return m[1].indexOf(c) >= 0; }); }
-  var AGE_NO_YOUNG = { "Light dumbbell rows": 1 };
-  var AGE_TIP = { "Light dumbbell rows": { mid: "Very light weight only. Good form first, ask a gym staff to check.", older: "Pick a light weight you can lift 12 times easily." } };
+  var AGE_NO_YOUNG = { "Light dumbbell rows": 1, "Goblet squat": 1, "Romanian deadlift": 1 };
+  var AGE_TIP = { "Goblet squat": { mid: "Very light dumbbell only. Good form first, ask a gym staff to check.", older: "Pick a light dumbbell you can lift 10 times easily." }, "Romanian deadlift": { mid: "Very light dumbbells only. Flat back first, ask a gym staff to check.", older: "Light dumbbells. Flat back beats a heavy weight." }, "Light dumbbell rows": { mid: "Very light weight only. Good form first, ask a gym staff to check.", older: "Pick a light weight you can lift 12 times easily." } };
 
   function rng(seed) { return function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; }
   function dayNum() { var d = new Date(); return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
   // Plan fixes (2026-11-26, Yvonne): answers change the plan, favorite way to move shows up, swap any move, no-mat mode.
   function findMove(name) { var all = MOVES.bedroom.concat(MOVES.park, MOVES.gym); for (var i = 0; i < all.length; i++) if (all[i][0] === name) return all[i]; return null; }
-  var ANYWHERE = { "Side arm raises": 1, "Toy soldiers": 1, "Plank shoulder taps": 1, "Standing cross crunch": 1, "Single-leg balance": 1, "Side leg raises": 1, "Overhead punches": 1, "Seal jacks": 1, "Fast feet": 1, "Triangle pose": 1, "Flutter kicks": 1, "Step touch": 1, "Ski hops": 1, "Standing side bend": 1, "Knee strikes": 1, "Breaststroke arms": 1, "Chair pose": 1, "Side kicks": 1, "Downward dog": 1, "Inchworm": 1, "Pretend jump rope": 1, "Sumo squats": 1, "Grapevine": 1, "Front kicks": 1, "Swim strokes": 1, "Warrior 2": 1, "Tree pose": 1, "Frog jumps": 1, "Spider jump": 1, "Crab walk": 1, "Hero landing": 1, "Squats": 1, "Glute bridge": 1, "Plank hold": 1, "Jumping jacks": 1, "Knee push-ups": 1, "Superman": 1, "Side lunges": 1, "Dead bug": 1, "Bear crawl": 1, "Cat and cow": 1, "Toe touch stretch": 1, "Hip flexor stretch": 1, "Mat stretch": 1, "Wall push-ups": 1, "March in place": 1, "Squat jumps": 1, "Side shuffles": 1, "Dance break": 1, "Power pose + breathe": 1,
+  var ANYWHERE = { "Wall calf stretch": 1, "Knee hug": 1, "Side arm raises": 1, "Toy soldiers": 1, "Plank shoulder taps": 1, "Standing cross crunch": 1, "Single-leg balance": 1, "Side leg raises": 1, "Overhead punches": 1, "Seal jacks": 1, "Fast feet": 1, "Triangle pose": 1, "Flutter kicks": 1, "Step touch": 1, "Ski hops": 1, "Standing side bend": 1, "Knee strikes": 1, "Breaststroke arms": 1, "Chair pose": 1, "Side kicks": 1, "Downward dog": 1, "Inchworm": 1, "Pretend jump rope": 1, "Sumo squats": 1, "Grapevine": 1, "Front kicks": 1, "Swim strokes": 1, "Warrior 2": 1, "Tree pose": 1, "Frog jumps": 1, "Spider jump": 1, "Crab walk": 1, "Hero landing": 1, "Squats": 1, "Glute bridge": 1, "Plank hold": 1, "Jumping jacks": 1, "Knee push-ups": 1, "Superman": 1, "Side lunges": 1, "Dead bug": 1, "Bear crawl": 1, "Cat and cow": 1, "Toe touch stretch": 1, "Hip flexor stretch": 1, "Mat stretch": 1, "Wall push-ups": 1, "March in place": 1, "Squat jumps": 1, "Side shuffles": 1, "Dance break": 1, "Power pose + breathe": 1,
     "Bird dog": 1, "Prone Y-T-W raises": 1, "Good mornings": 1, "Mountain climbers": 1, "Side plank (knees down)": 1, "Reverse crunch": 1, "Heel taps": 1, "Arm circles": 1, "Shadow boxing": 1, "High knees": 1, "Butt kicks": 1, "Beginner burpee": 1, "Calf raises": 1, "Step jacks": 1, "Reverse lunges": 1, "Skater steps": 1, "Star jumps": 1, "Child's pose": 1, "Cobra stretch": 1, "Cross-body shoulder stretch": 1, "Standing quad stretch": 1, "Chest opener stretch": 1 };
   function okAt(name, place) { return ANYWHERE[name] || MOVES[place].some(function (m) { return m[0] === name; }); }
   var FAV_MOVES = { dance: ["Dance break", "Side shuffles", "Star jumps", "Step jacks", "Skater steps"], running: ["Short sprints", "Skips", "Fast walk", "March in place", "High knees", "Butt kicks"], sports: ["Side shuffles", "Squat jumps", "Skips", "Short sprints", "Shadow boxing", "High knees", "Skater steps"],
@@ -2553,6 +2636,8 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
   FAV_MOVES.yoga.push("Single-leg balance"); FAV_MOVES.sports.push("Single-leg balance"); FAV_MOVES.home.push("Side leg raises"); FAV_MOVES.dance.push("Side leg raises"); // 2026-12-01 night run 4:37
   FAV_MOVES.home.push("Plank shoulder taps", "Standing cross crunch"); FAV_MOVES.sports.push("Plank shoulder taps", "Standing cross crunch"); FAV_MOVES.dance.push("Standing cross crunch"); // 2026-12-02 night run 2:37
   FAV_MOVES.home.push("Side arm raises", "Toy soldiers"); FAV_MOVES.sports.push("Toy soldiers"); // 2026-12-02 night run 4:37
+  FAV_MOVES.yoga.push("Knee hug", "Wall calf stretch"); FAV_MOVES.running.push("Wall calf stretch"); FAV_MOVES.gymfav.push("Wall calf stretch"); // 2026-12-03 night run 2:37
+  FAV_MOVES.gymfav.push("Goblet squat", "Romanian deadlift"); // 2026-12-03 night run 4:37
   FAV_MOVES.sports.push("Fast feet"); FAV_MOVES.running.push("Fast feet"); FAV_MOVES.martial.push("Fast feet"); FAV_MOVES.yoga.push("Triangle pose"); FAV_MOVES.home.push("Triangle pose", "Flutter kicks"); FAV_MOVES.swimming.push("Flutter kicks"); // 2026-11-29 night run 3
   FAV_MOVES.martial.push("Front kicks"); FAV_MOVES.sports.push("Front kicks", "Tree pose"); FAV_MOVES.swimming.push("Swim strokes"); FAV_MOVES.yoga.push("Warrior 2", "Tree pose"); FAV_MOVES.home.push("Warrior 2");
   FAV_MOVES.dance.push("Grapevine", "Pretend jump rope"); FAV_MOVES.running.push("Pretend jump rope"); FAV_MOVES.sports.push("Pretend jump rope"); FAV_MOVES.martial.push("Pretend jump rope", "Sumo squats"); FAV_MOVES.home.push("Sumo squats", "Grapevine"); FAV_MOVES.gymfav.push("Sumo squats"); FAV_MOVES.cycling.push("Sumo squats");
@@ -2560,7 +2645,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
     "Glute bridge": ["Squats", "Side lunges", "Wall sit"], "Plank hold": ["Wall push-ups", "March in place", "Wall sit"], "Superman": ["Power pose + breathe", "March in place", "Jumping jacks"],
     "Dead bug": ["March in place", "Jumping jacks", "Side shuffles"], "Mat stretch": ["Toe touch stretch", "Leg swings", "Side lunges"], "Bear crawl": ["March in place", "Jumping jacks", "Squat jumps"],
     "Bird dog": ["Wall angels", "Good mornings", "March in place"], "Prone Y-T-W raises": ["Wall angels", "Good mornings", "Arm circles"], "Side plank (knees down)": ["Mountain climbers", "Wall sit", "High knees"],
-    "Reverse crunch": ["High knees", "Mountain climbers", "March in place"], "Heel taps": ["High knees", "March in place", "Shadow boxing"], "Child's pose": ["Toe touch stretch", "Cross-body shoulder stretch", "Chest opener stretch"], "Cobra stretch": ["Chest opener stretch", "Standing quad stretch", "Toe touch stretch"],
+    "Reverse crunch": ["High knees", "Mountain climbers", "March in place"], "Knee hug": ["Standing quad stretch", "Toe touch stretch", "Hamstring stretch"], "Heel taps": ["High knees", "March in place", "Shadow boxing"], "Child's pose": ["Toe touch stretch", "Cross-body shoulder stretch", "Chest opener stretch"], "Cobra stretch": ["Chest opener stretch", "Standing quad stretch", "Toe touch stretch"],
     "Hero landing": ["Reverse lunges", "Squats", "Side lunges"], "Crab walk": ["Chair dips", "Wall push-ups", "Shadow boxing"] };
   function hashStr(x) { var h = 7; for (var i = 0; i < x.length; i++) h = (h * 31 + x.charCodeAt(i)) % 1000003; return h; }
   function moveObj(name, band) { var m = findMove(name) || [name, "", ""]; return { name: m[0], tip: (band && AGE_TIP[m[0]] && AGE_TIP[m[0]][band]) || m[2], fig: MOVE_FIG[m[0]] || "jack" }; }
@@ -2898,6 +2983,10 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
     "Standing cross crunch": "Standing cross crunch. Hands by your head. Bring one knee up to the other elbow, then switch sides.",
     "Side arm raises": "Side arm raises. Arms by your sides. Lift them out to shoulder height like wings, then lower slowly.",
     "Toy soldiers": "Toy soldiers. Stand tall like a soldier. Kick one straight leg up and reach the other hand toward your toes. Then switch.",
+    "Wall calf stretch": "Wall calf stretch. Hands on the wall. Step one foot back, heel down, back leg long. Lean in gently and breathe.",
+    "Knee hug": "Knee hug. Lie on your back. Hug both knees to your chest. Head down, shoulders relaxed. Breathe slowly.",
+    "Goblet squat": "Goblet squat. Hold the dumbbell at your chest, elbows down. Sit back and down, chest up like a trophy. Push the floor away to stand.",
+    "Romanian deadlift": "Romanian deadlift. Soft knees. Push your hips back and slide the dumbbells down your legs. Flat back. Squeeze your glutes to stand tall.",
     "Flutter kicks": "Flutter kicks. Lie on your back and press your low back down. Lift your legs a little and kick small and fast, like swimming.",
     "Standing side bend": "Standing side bend. Reach one arm up and over, and bend to the side like a rainbow. Breathe. Then the other side.",
     "Downward dog": "Downward dog. Hands and feet on the floor, push your hips up high. Pedal your heels slowly and breathe.",
@@ -2951,7 +3040,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
   function wcLine(moves) { var wc = warmCool(moves), p = wc.parts.slice(0, 2).map(function (x) { return PART_NAME[x]; }).join(" and ") || "whole body"; return '<div class="wc-note"><b>Warm-up</b> for your ' + p + ': ' + wc.warm.map(function (m) { return m.name; }).join(", ") + ' &middot; <b>Cool-down</b>: ' + wc.cool.map(function (m) { return m.name; }).join(", ") + '</div>'; }
   // Gear (2026-11-26, Yvonne): tell people BEFORE they start when a move needs a yoga mat or towel, so knees don't hurt.
   var KNEE_MAT = { "Knee push-ups": 1, "Hip flexor stretch": 1, "Cat and cow": 1, "Bird dog": 1, "Side plank (knees down)": 1, "Child's pose": 1, "Hero landing": 1 };
-  var LIE_MAT = { "Plank shoulder taps": 1, "Flutter kicks": 1, "Downward dog": 1, "Inchworm": 1, "Glute bridge": 1, "Plank hold": 1, "Superman": 1, "Dead bug": 1, "Mat stretch": 1, "Bear crawl": 1, "Prone Y-T-W raises": 1, "Reverse crunch": 1, "Heel taps": 1, "Cobra stretch": 1, "Crab walk": 1 };
+  var LIE_MAT = { "Knee hug": 1, "Plank shoulder taps": 1, "Flutter kicks": 1, "Downward dog": 1, "Inchworm": 1, "Glute bridge": 1, "Plank hold": 1, "Superman": 1, "Dead bug": 1, "Mat stretch": 1, "Bear crawl": 1, "Prone Y-T-W raises": 1, "Reverse crunch": 1, "Heel taps": 1, "Cobra stretch": 1, "Crab walk": 1 };
   function gearFor(names) {
     var k = names.filter(function (n, i) { return KNEE_MAT[n] && names.indexOf(n) === i; }), l = names.filter(function (n, i) { return LIE_MAT[n] && names.indexOf(n) === i; });
     if (!k.length && !l.length) return null;
@@ -3010,7 +3099,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
   // SWITCH SIDES (2026-12-01 night run 4:37, Yvonne): one-sided moves switch at the halfway point of the move time.
   // "side" / "leg" = do one side, switch halfway (banner + voice + beep, the figure mirrors). "dir" = same arms, switch direction (no mirror).
   // Moves that swap legs EVERY rep (lunges, bird dog, dead bug, kicks, knee strikes, skaters...) need no halfway switch. Every new one-sided move needs a SIDES entry.
-  var SIDES = { "Leg swings": "leg", "Hamstring stretch": "leg", "Light dumbbell rows": "side", "Hip flexor stretch": "side", "Side plank (knees down)": "side",
+  var SIDES = { "Wall calf stretch": "leg", "Leg swings": "leg", "Hamstring stretch": "leg", "Light dumbbell rows": "side", "Hip flexor stretch": "side", "Side plank (knees down)": "side",
     "Cross-body shoulder stretch": "side", "Standing quad stretch": "leg", "Warrior 2": "side", "Tree pose": "leg", "Triangle pose": "side", "Standing side bend": "side",
     "Single-leg balance": "leg", "Side leg raises": "leg", "Arm circles": "dir" };
   function sideTip(name, tip) { var k = SIDES[name]; if (!k || /switch|halfway|other side|other leg/i.test(tip || "")) return tip; return (tip || "") + (k === "dir" ? " Switch direction halfway." : k === "leg" ? " Switch legs halfway." : " Switch sides halfway."); }
@@ -3231,6 +3320,12 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
   // 2026-12-02 night run 4:37: Side arm raises (front view) + Toy soldiers (side view), passed the FIGURE AUDIT.
   FIGS.latraise = {"poses":[{"h":[50,22],"p":["50.0,30.0 50.0,56.0","50.0,56.0 44.0,72.9 43.0,90.0","50.0,56.0 56.0,72.9 57.0,90.0","50.0,30.0 45.0,32.0 42.9,43.8 41.7,55.8","50.0,30.0 55.0,32.0 57.1,43.8 58.3,55.8"]},{"h":[50,22],"p":["50.0,30.0 50.0,56.0","50.0,56.0 44.0,72.9 43.0,90.0","50.0,56.0 56.0,72.9 57.0,90.0","50.0,30.0 45.0,32.0 38.7,42.2 32.7,52.6","50.0,30.0 55.0,32.0 61.3,42.2 67.3,52.6"]},{"h":[50,22],"p":["50.0,30.0 50.0,56.0","50.0,56.0 44.0,72.9 43.0,90.0","50.0,56.0 56.0,72.9 57.0,90.0","50.0,30.0 45.0,32.0 33.5,35.3 21.7,37.5","50.0,30.0 55.0,32.0 66.5,35.3 78.3,37.5"]},{"h":[50,22],"p":["50.0,30.0 50.0,56.0","50.0,56.0 44.0,72.9 43.0,90.0","50.0,56.0 56.0,72.9 57.0,90.0","50.0,30.0 45.0,32.0 33.0,32.8 21.0,32.2","50.0,30.0 55.0,32.0 67.0,32.8 79.0,32.2"]},{"h":[50,22],"p":["50.0,30.0 50.0,56.0","50.0,56.0 44.0,72.9 43.0,90.0","50.0,56.0 56.0,72.9 57.0,90.0","50.0,30.0 45.0,32.0 33.0,32.8 21.0,32.2","50.0,30.0 55.0,32.0 67.0,32.8 79.0,32.2"]},{"h":[50,22],"p":["50.0,30.0 50.0,56.0","50.0,56.0 44.0,72.9 43.0,90.0","50.0,56.0 56.0,72.9 57.0,90.0","50.0,30.0 45.0,32.0 33.1,33.8 21.1,34.3","50.0,30.0 55.0,32.0 66.9,33.8 78.9,34.3"]},{"h":[50,22],"p":["50.0,30.0 50.0,56.0","50.0,56.0 44.0,72.9 43.0,90.0","50.0,56.0 56.0,72.9 57.0,90.0","50.0,30.0 45.0,32.0 34.2,37.1 23.0,41.6","50.0,30.0 55.0,32.0 65.8,37.1 77.0,41.6"]},{"h":[50,22],"p":["50.0,30.0 50.0,56.0","50.0,56.0 44.0,72.9 43.0,90.0","50.0,56.0 56.0,72.9 57.0,90.0","50.0,30.0 45.0,32.0 36.9,40.9 28.7,49.6","50.0,30.0 55.0,32.0 63.1,40.9 71.3,49.6"]},{"h":[50,22],"p":["50.0,30.0 50.0,56.0","50.0,56.0 44.0,72.9 43.0,90.0","50.0,56.0 56.0,72.9 57.0,90.0","50.0,30.0 45.0,32.0 40.5,43.1 36.5,54.4","50.0,30.0 55.0,32.0 59.5,43.1 63.5,54.4"]},{"h":[50,22],"p":["50.0,30.0 50.0,56.0","50.0,56.0 44.0,72.9 43.0,90.0","50.0,56.0 56.0,72.9 57.0,90.0","50.0,30.0 45.0,32.0 42.6,43.8 41.0,55.7","50.0,30.0 55.0,32.0 57.4,43.8 59.0,55.7"]}],"smooth":true,"cycle":3.0};
   FIGS.soldier = {"poses":[{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 46.6,72.0 46.0,90.0","46.0,54.0 46.6,72.0 46.0,90.0","46.0,28.0 46.0,31.0 47.4,43.9 48.6,55.9","46.0,28.0 46.0,31.0 47.4,43.9 48.6,55.9"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 55.4,69.3 54.9,87.3","46.0,54.0 46.6,72.0 46.0,90.0","46.0,28.0 46.0,31.0 46.1,44.0 46.2,56.0","46.0,28.0 46.0,31.0 50.8,43.1 55.3,54.2"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 59.3,66.2 68.9,81.3","46.0,54.0 46.6,72.0 46.0,90.0","46.0,28.0 46.0,31.0 44.0,43.8 42.1,55.7","46.0,28.0 46.0,31.0 55.7,39.7 64.6,47.7"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 62.2,61.9 77.8,70.9","46.0,54.0 46.6,72.0 46.0,90.0","46.0,28.0 46.0,31.0 42.2,43.4 38.6,54.9","46.0,28.0 46.0,31.0 58.3,35.2 69.7,39.0"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 63.5,58.1 80.8,63.3","46.0,54.0 46.6,72.0 46.0,90.0","46.0,28.0 46.0,31.0 41.1,43.1 36.6,54.2","46.0,28.0 46.0,31.0 59.0,32.1 70.9,33.2"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 62.2,61.9 77.8,70.9","46.0,54.0 46.6,72.0 46.0,90.0","46.0,28.0 46.0,31.0 42.2,43.4 38.6,54.9","46.0,28.0 46.0,31.0 58.3,35.2 69.7,39.0"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 59.3,66.2 68.9,81.3","46.0,54.0 46.6,72.0 46.0,90.0","46.0,28.0 46.0,31.0 44.0,43.8 42.1,55.7","46.0,28.0 46.0,31.0 55.7,39.7 64.6,47.7"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 55.4,69.3 54.9,87.3","46.0,54.0 46.6,72.0 46.0,90.0","46.0,28.0 46.0,31.0 46.1,44.0 46.2,56.0","46.0,28.0 46.0,31.0 50.8,43.1 55.3,54.2"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 46.6,72.0 46.0,90.0","46.0,54.0 46.6,72.0 46.0,90.0","46.0,28.0 46.0,31.0 47.4,43.9 48.6,55.9","46.0,28.0 46.0,31.0 47.4,43.9 48.6,55.9"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 46.6,72.0 46.0,90.0","46.0,54.0 55.4,69.3 54.9,87.3","46.0,28.0 46.0,31.0 50.8,43.1 55.3,54.2","46.0,28.0 46.0,31.0 46.1,44.0 46.2,56.0"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 46.6,72.0 46.0,90.0","46.0,54.0 59.3,66.2 68.9,81.3","46.0,28.0 46.0,31.0 55.7,39.7 64.6,47.7","46.0,28.0 46.0,31.0 44.0,43.8 42.1,55.7"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 46.6,72.0 46.0,90.0","46.0,54.0 62.2,61.9 77.8,70.9","46.0,28.0 46.0,31.0 58.3,35.2 69.7,39.0","46.0,28.0 46.0,31.0 42.2,43.4 38.6,54.9"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 46.6,72.0 46.0,90.0","46.0,54.0 63.5,58.1 80.8,63.3","46.0,28.0 46.0,31.0 59.0,32.1 70.9,33.2","46.0,28.0 46.0,31.0 41.1,43.1 36.6,54.2"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 46.6,72.0 46.0,90.0","46.0,54.0 62.2,61.9 77.8,70.9","46.0,28.0 46.0,31.0 58.3,35.2 69.7,39.0","46.0,28.0 46.0,31.0 42.2,43.4 38.6,54.9"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 46.6,72.0 46.0,90.0","46.0,54.0 59.3,66.2 68.9,81.3","46.0,28.0 46.0,31.0 55.7,39.7 64.6,47.7","46.0,28.0 46.0,31.0 44.0,43.8 42.1,55.7"]},{"h":[46.8,20.0],"p":["46.0,28.0 46.0,54.0","46.0,54.0 46.6,72.0 46.0,90.0","46.0,54.0 55.4,69.3 54.9,87.3","46.0,28.0 46.0,31.0 50.8,43.1 55.3,54.2","46.0,28.0 46.0,31.0 46.1,44.0 46.2,56.0"]}],"smooth":true,"cycle":2.8,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
+  // 2026-12-03 night run 2:37: Wall calf stretch + Knee hug (side views), passed the FIGURE AUDIT.
+  FIGS.calfwall = {"poses":[{"h":[66.4,26.3],"p":["63.4,33.7 53.7,57.8","53.7,57.8 64.5,72.2 62.0,90.0","53.7,57.8 47.5,74.7 38.0,90.0","63.4,33.7 62.3,36.5 71.9,45.3 81.0,37.5","63.4,33.7 62.3,36.5 71.2,46.0 81.0,39.0"]},{"h":[68.0,27.0],"p":["64.8,34.3 54.4,58.2","54.4,58.2 65.5,72.3 62.0,90.0","54.4,58.2 47.9,75.0 38.0,90.0","64.8,34.3 63.6,37.1 72.8,46.3 81.0,37.5","64.8,34.3 63.6,37.1 72.0,47.0 81.0,39.0"]},{"h":[72.0,29.1],"p":["68.3,36.2 56.3,59.2","56.3,59.2 67.9,73.0 62.0,90.0","56.3,59.2 48.8,75.6 38.0,90.0","68.3,36.2 66.9,38.8 75.8,48.3 81.0,37.5","68.3,36.2 66.9,38.8 74.7,49.2 81.0,39.0"]},{"h":[73.5,29.9],"p":["69.6,36.9 57.0,59.6","57.0,59.6 68.7,73.3 62.0,90.0","57.0,59.6 49.1,75.8 38.0,90.0","69.6,36.9 68.1,39.5 77.2,48.9 81.0,37.5","69.6,36.9 68.1,39.5 76.0,49.9 81.0,39.0"]},{"h":[73.5,29.9],"p":["69.6,36.9 57.0,59.6","57.0,59.6 68.7,73.3 62.0,90.0","57.0,59.6 49.1,75.8 38.0,90.0","69.6,36.9 68.1,39.5 77.2,48.9 81.0,37.5","69.6,36.9 68.1,39.5 76.0,49.9 81.0,39.0"]},{"h":[73.5,29.9],"p":["69.6,36.9 57.0,59.6","57.0,59.6 68.7,73.3 62.0,90.0","57.0,59.6 49.1,75.8 38.0,90.0","69.6,36.9 68.1,39.5 77.2,48.9 81.0,37.5","69.6,36.9 68.1,39.5 76.0,49.9 81.0,39.0"]},{"h":[72.0,29.1],"p":["68.3,36.2 56.3,59.2","56.3,59.2 67.9,73.0 62.0,90.0","56.3,59.2 48.8,75.6 38.0,90.0","68.3,36.2 66.9,38.8 75.8,48.3 81.0,37.5","68.3,36.2 66.9,38.8 74.7,49.2 81.0,39.0"]},{"h":[68.0,27.0],"p":["64.8,34.3 54.4,58.2","54.4,58.2 65.5,72.3 62.0,90.0","54.4,58.2 47.9,75.0 38.0,90.0","64.8,34.3 63.6,37.1 72.8,46.3 81.0,37.5","64.8,34.3 63.6,37.1 72.0,47.0 81.0,39.0"]},{"h":[66.4,26.3],"p":["63.4,33.7 53.7,57.8","53.7,57.8 64.5,72.2 62.0,90.0","53.7,57.8 47.5,74.7 38.0,90.0","63.4,33.7 62.3,36.5 71.9,45.3 81.0,37.5","63.4,33.7 62.3,36.5 71.2,46.0 81.0,39.0"]},{"h":[66.4,26.3],"p":["63.4,33.7 53.7,57.8","53.7,57.8 64.5,72.2 62.0,90.0","53.7,57.8 47.5,74.7 38.0,90.0","63.4,33.7 62.3,36.5 71.9,45.3 81.0,37.5","63.4,33.7 62.3,36.5 71.2,46.0 81.0,39.0"]}],"smooth":true,"cycle":4.0,"styles":{"2":"opacity:.4","4":"opacity:.4"},"prop":"<line class=\"ground\" x1=\"84.5\" y1=\"8\" x2=\"84.5\" y2=\"92\"/>"};
+  FIGS.kneehug = {"poses":[{"h":[16.0,85.0],"p":["24.0,86.0 50.0,86.0","50.0,86.0 39.9,71.1 57.9,72.3","50.0,86.0 40.5,71.4 58.5,72.6","24.0,86.0 27.0,86.5 39.4,82.7 46.1,72.7","24.0,86.0 27.0,86.5 39.7,83.7 45.5,73.2"]},{"h":[16.0,84.9],"p":["24.0,86.0 50.0,86.0","50.0,86.0 39.2,71.6 57.2,72.3","50.0,86.0 39.8,71.9 57.8,72.6","24.0,86.0 27.0,86.5 39.5,82.9 46.3,73.1","24.0,86.0 27.0,86.5 39.8,84.0 45.7,73.6"]},{"h":[16.0,84.6],"p":["24.0,86.0 50.0,86.0","50.0,86.0 37.1,73.4 55.1,72.2","50.0,86.0 37.7,73.7 55.7,72.5","24.0,86.0 27.0,86.5 39.6,83.4 47.0,74.0","24.0,86.0 27.0,86.5 39.8,84.5 46.4,74.5"]},{"h":[16.0,84.4],"p":["24.0,86.0 50.0,86.0","50.0,86.0 35.9,74.8 53.8,72.4","50.0,86.0 36.5,75.1 54.4,72.7","24.0,86.0 27.0,86.5 39.7,83.7 47.3,74.5","24.0,86.0 27.0,86.5 39.9,84.8 46.7,75.0"]},{"h":[16.0,84.4],"p":["24.0,86.0 50.0,86.0","50.0,86.0 35.8,74.9 53.6,72.4","50.0,86.0 36.4,75.2 54.2,72.7","24.0,86.0 27.0,86.5 39.7,83.8 47.3,74.5","24.0,86.0 27.0,86.5 39.9,84.9 46.7,75.0"]},{"h":[16.0,84.4],"p":["24.0,86.0 50.0,86.0","50.0,86.0 35.8,74.9 53.6,72.4","50.0,86.0 36.4,75.2 54.2,72.7","24.0,86.0 27.0,86.5 39.7,83.8 47.3,74.5","24.0,86.0 27.0,86.5 39.9,84.9 46.7,75.0"]},{"h":[16.0,84.5],"p":["24.0,86.0 50.0,86.0","50.0,86.0 36.2,74.5 54.1,72.3","50.0,86.0 36.8,74.8 54.7,72.6","24.0,86.0 27.0,86.5 39.7,83.7 47.2,74.4","24.0,86.0 27.0,86.5 39.9,84.8 46.6,74.9"]},{"h":[16.0,84.7],"p":["24.0,86.0 50.0,86.0","50.0,86.0 37.7,72.8 55.7,72.2","50.0,86.0 38.3,73.1 56.3,72.5","24.0,86.0 27.0,86.5 39.6,83.3 46.8,73.7","24.0,86.0 27.0,86.5 39.8,84.4 46.2,74.2"]},{"h":[16.0,84.9],"p":["24.0,86.0 50.0,86.0","50.0,86.0 39.5,71.4 57.4,72.3","50.0,86.0 40.1,71.7 58.0,72.6","24.0,86.0 27.0,86.5 39.5,82.9 46.2,72.9","24.0,86.0 27.0,86.5 39.7,83.9 45.6,73.4"]},{"h":[16.0,85.0],"p":["24.0,86.0 50.0,86.0","50.0,86.0 39.9,71.1 57.9,72.3","50.0,86.0 40.5,71.4 58.5,72.6","24.0,86.0 27.0,86.5 39.4,82.7 46.1,72.7","24.0,86.0 27.0,86.5 39.7,83.7 45.5,73.2"]}],"smooth":true,"cycle":4.0,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
+  // 2026-12-03 night run 4:37: Goblet squat + Romanian deadlift (side views, dumbbell = line 5), passed the FIGURE AUDIT.
+  FIGS.gobletsq = {"poses":[{"h":[51.3,20.0],"p":["50.9,28.0 49.5,54.0","49.5,54.0 50.3,72.0 50.0,90.0","49.5,54.0 51.3,71.9 52.0,89.9","50.9,28.0 50.7,31.0 49.6,44.0 60.1,38.0","50.9,28.0 50.7,31.0 48.6,43.9 59.3,38.4","61.9,33.0 61.9,41.6"]},{"h":[51.6,23.1],"p":["50.6,31.0 47.5,56.8","47.5,56.8 55.6,72.9 50.0,90.0","47.5,56.8 56.3,72.5 52.0,90.0","50.6,31.0 50.2,34.0 48.6,46.9 59.4,41.6","50.6,31.0 50.2,34.0 47.5,46.7 58.6,42.0","61.2,36.6 61.2,45.2"]},{"h":[52.3,33.6],"p":["49.6,41.1 41.1,65.7","41.1,65.7 57.3,73.5 50.0,90.0","41.1,65.7 57.6,72.9 52.0,90.0","49.6,41.1 48.6,43.9 45.2,56.5 56.8,53.4","49.6,41.1 48.6,43.9 44.2,56.2 56.0,53.8","58.6,48.4 58.6,57.0"]},{"h":[52.5,41.3],"p":["48.8,48.4 36.9,71.5","36.9,71.5 54.8,72.7 50.0,90.0","36.9,71.5 54.8,72.2 52.0,90.0","48.8,48.4 47.4,51.1 42.8,63.2 54.7,61.6","48.8,48.4 47.4,51.1 41.9,62.8 53.9,62.0","56.5,56.6 56.5,65.2"]},{"h":[52.5,42.0],"p":["48.7,49.0 36.5,72.0","36.5,72.0 54.5,72.6 50.0,90.0","36.5,72.0 54.5,72.2 52.0,90.0","48.7,49.0 47.3,51.7 42.6,63.8 54.5,62.4","48.7,49.0 47.3,51.7 41.7,63.4 53.7,62.8","56.3,57.4 56.3,66.0"]},{"h":[52.5,42.0],"p":["48.7,49.0 36.5,72.0","36.5,72.0 54.5,72.6 50.0,90.0","36.5,72.0 54.5,72.2 52.0,90.0","48.7,49.0 47.3,51.7 42.6,63.8 54.5,62.4","48.7,49.0 47.3,51.7 41.7,63.4 53.7,62.8","56.3,57.4 56.3,66.0"]},{"h":[52.4,39.4],"p":["49.0,46.6 37.9,70.1","37.9,70.1 55.6,72.9 50.0,90.0","37.9,70.1 55.7,72.4 52.0,90.0","49.0,46.6 47.7,49.4 43.4,61.6 55.2,59.7","49.0,46.6 47.7,49.4 42.5,61.3 54.4,60.1","57.0,54.7 57.0,63.3"]},{"h":[52.1,30.2],"p":["49.9,37.9 43.0,63.0","43.0,63.0 57.5,73.6 50.0,90.0","43.0,63.0 58.0,73.0 52.0,90.0","49.9,37.9 49.1,40.8 46.2,53.5 57.6,49.8","49.9,37.9 49.1,40.8 45.2,53.2 56.8,50.2","59.4,44.8 59.4,53.4"]},{"h":[51.5,22.0],"p":["50.7,30.0 48.1,55.9","48.1,55.9 54.7,72.6 50.0,90.0","48.1,55.9 55.4,72.3 52.0,90.0","50.7,30.0 50.4,33.0 48.9,45.9 59.6,40.4","50.7,30.0 50.4,33.0 47.9,45.7 58.8,40.8","61.4,35.4 61.4,44.0"]},{"h":[51.3,20.0],"p":["50.9,28.0 49.5,54.0","49.5,54.0 50.3,72.0 50.0,90.0","49.5,54.0 51.3,71.9 52.0,89.9","50.9,28.0 50.7,31.0 49.6,44.0 60.1,38.0","50.9,28.0 50.7,31.0 48.6,43.9 59.3,38.4","61.9,33.0 61.9,41.6"]}],"smooth":true,"cycle":3.2,"styles":{"2":"opacity:.4","4":"opacity:.4","5":"stroke-width:6"}};
+  FIGS.rdl = {"poses":[{"h":[52.2,20.0],"p":["51.9,28.0 51.0,54.0","51.0,54.0 52.1,72.0 52.0,90.0","51.0,54.0 53.1,71.9 54.0,89.9","51.9,28.0 51.8,31.0 49.1,43.7 51.8,55.4","51.9,28.0 51.8,31.0 48.8,43.7 51.2,55.4","48.3,56.0 55.3,56.0"]},{"h":[55.0,20.6],"p":["53.8,28.5 50.0,54.3","50.0,54.3 52.9,72.0 52.0,90.0","50.0,54.3 52.8,72.0 54.0,90.0","53.8,28.5 53.4,31.5 50.5,44.2 53.0,55.9","53.8,28.5 53.4,31.5 50.2,44.1 52.4,55.9","49.5,56.5 56.5,56.5"]},{"h":[64.8,26.7],"p":["60.4,33.4 46.2,55.2","46.2,55.2 52.8,72.0 52.0,90.0","46.2,55.2 52.7,72.0 54.0,90.0","60.4,33.4 58.8,36.0 55.1,48.4 56.9,60.3","60.4,33.4 58.8,36.0 54.9,48.4 56.3,60.3","53.4,60.9 60.4,60.9"]},{"h":[71.2,38.0],"p":["64.4,42.3 42.5,56.2","42.5,56.2 51.1,72.0 52.0,90.0","42.5,56.2 50.5,72.3 54.0,90.0","64.4,42.3 61.9,43.9 57.4,56.1 58.5,68.1","64.4,42.3 61.9,43.9 57.3,56.1 57.9,68.1","55.0,68.7 62.0,68.7"]},{"h":[72.1,41.6],"p":["64.9,45.1 41.5,56.5","41.5,56.5 50.6,72.1 52.0,90.0","41.5,56.5 49.7,72.5 54.0,90.0","64.9,45.1 62.2,46.4 57.5,58.5 58.4,70.5","64.9,45.1 62.2,46.4 57.4,58.5 57.8,70.5","54.9,71.1 61.9,71.1"]},{"h":[72.1,41.6],"p":["64.9,45.1 41.5,56.5","41.5,56.5 50.6,72.1 52.0,90.0","41.5,56.5 49.7,72.5 54.0,90.0","64.9,45.1 62.2,46.4 57.5,58.5 58.4,70.5","64.9,45.1 62.2,46.4 57.4,58.5 57.8,70.5","54.9,71.1 61.9,71.1"]},{"h":[71.2,38.0],"p":["64.4,42.3 42.5,56.2","42.5,56.2 51.1,72.0 52.0,90.0","42.5,56.2 50.5,72.3 54.0,90.0","64.4,42.3 61.9,43.9 57.4,56.1 58.5,68.1","64.4,42.3 61.9,43.9 57.3,56.1 57.9,68.1","55.0,68.7 62.0,68.7"]},{"h":[64.8,26.7],"p":["60.4,33.4 46.2,55.2","46.2,55.2 52.8,72.0 52.0,90.0","46.2,55.2 52.7,72.0 54.0,90.0","60.4,33.4 58.8,36.0 55.1,48.4 56.9,60.3","60.4,33.4 58.8,36.0 54.9,48.4 56.3,60.3","53.4,60.9 60.4,60.9"]},{"h":[55.0,20.6],"p":["53.8,28.5 50.0,54.3","50.0,54.3 52.9,72.0 52.0,90.0","50.0,54.3 52.8,72.0 54.0,90.0","53.8,28.5 53.4,31.5 50.5,44.2 53.0,55.9","53.8,28.5 53.4,31.5 50.2,44.1 52.4,55.9","49.5,56.5 56.5,56.5"]},{"h":[52.2,20.0],"p":["51.9,28.0 51.0,54.0","51.0,54.0 52.1,72.0 52.0,90.0","51.0,54.0 53.1,71.9 54.0,89.9","51.9,28.0 51.8,31.0 49.1,43.7 51.8,55.4","51.9,28.0 51.8,31.0 48.8,43.7 51.2,55.4","48.3,56.0 55.3,56.0"]}],"smooth":true,"cycle":3.6,"styles":{"2":"opacity:.4","4":"opacity:.4","5":"stroke-width:6"}};
   // Rest figure: stands tall and breathes slowly, arms float up and down.
   FIGS.breathe = { a: { h: [50, 16], p: ["50,24 50,56", "42,90 50,56 58,90", "36,52 42,40 50,30 58,40 64,52"] }, b: { h: [50, 14], p: ["50,22 50,56", "42,90 50,56 58,90", "30,10 38,22 50,28 62,22 70,10"] } };
   FIGS.breathe = {"poses":[{"h":[50,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 42.3,44.7 41.0,56.7","50.0,28.0 55.0,32.0 57.7,44.7 59.0,56.7"]},{"h":[50,19.9],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 41.8,44.6 40.1,56.4","50.0,28.0 55.0,32.0 58.2,44.6 59.9,56.4"]},{"h":[50,19.8],"p":["50.0,27.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.8 45.0,31.8 40.4,44.0 37.4,55.6","50.0,27.8 55.0,31.8 59.6,44.0 62.6,55.6"]},{"h":[50,19.6],"p":["50.0,27.6 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.6 45.0,31.6 38.5,42.9 33.7,53.9","50.0,27.6 55.0,31.6 61.5,42.9 66.3,53.9"]},{"h":[50,19.3],"p":["50.0,27.4 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.4 45.0,31.4 36.5,41.2 29.6,51.0","50.0,27.4 55.0,31.4 63.5,41.2 70.4,51.0"]},{"h":[50,19.0],"p":["50.0,27.2 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.2 45.0,31.2 34.7,39.2 26.1,47.5","50.0,27.2 55.0,31.2 65.3,39.2 73.9,47.5"]},{"h":[50,18.8],"p":["50.0,27.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.0 45.0,31.0 33.6,37.2 23.7,44.0","50.0,27.0 55.0,31.0 66.4,37.2 76.3,44.0"]},{"h":[50,18.7],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 33.0,35.8 22.4,41.4","50.0,26.8 55.0,30.8 67.0,35.8 77.6,41.4"]},{"h":[50,18.6],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 32.8,35.2 22.0,40.5","50.0,26.8 55.0,30.8 67.2,35.2 78.0,40.5"]},{"h":[50,18.7],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 33.0,35.8 22.4,41.4","50.0,26.8 55.0,30.8 67.0,35.8 77.6,41.4"]},{"h":[50,18.8],"p":["50.0,27.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.0 45.0,31.0 33.6,37.2 23.7,44.0","50.0,27.0 55.0,31.0 66.4,37.2 76.3,44.0"]},{"h":[50,19.0],"p":["50.0,27.2 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.2 45.0,31.2 34.7,39.2 26.1,47.5","50.0,27.2 55.0,31.2 65.3,39.2 73.9,47.5"]},{"h":[50,19.3],"p":["50.0,27.4 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.4 45.0,31.4 36.5,41.2 29.6,51.0","50.0,27.4 55.0,31.4 63.5,41.2 70.4,51.0"]},{"h":[50,19.6],"p":["50.0,27.6 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.6 45.0,31.6 38.5,42.9 33.7,53.9","50.0,27.6 55.0,31.6 61.5,42.9 66.3,53.9"]},{"h":[50,19.8],"p":["50.0,27.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.8 45.0,31.8 40.4,44.0 37.4,55.6","50.0,27.8 55.0,31.8 59.6,44.0 62.6,55.6"]},{"h":[50,19.9],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 41.8,44.6 40.1,56.4","50.0,28.0 55.0,32.0 58.2,44.6 59.9,56.4"]}],"smooth":true,"cycle":4.5};
@@ -3441,7 +3536,41 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
       ["Light dumbbell rows", "row", ["Hand and knee on a bench, back flat.", "Pull the dumbbell up to your side.", "Lower it slowly. Switch sides halfway."], "Pick a weight you can lift 12 times easily."],
       ["Step-ups on a box", "step", ["Pick a low box.", "Step up, push through your heel.", "Step down and switch legs."], "Low box first. Never jump onto it."],
       ["Dead bug", "deadbug", ["Lie on your back, arms up, knees bent.", "Slowly reach one arm back and the other leg out.", "Come back and switch sides."], "Keep your lower back pressed to the mat."],
-      ["Hip flexor stretch", "hipflexor", ["Kneel on one knee, other foot in front.", "Gently push your hips forward.", "Breathe. Switch sides halfway."], "Use a mat under your knee."]
+      ["Hip flexor stretch", "hipflexor", ["Kneel on one knee, other foot in front.", "Gently push your hips forward.", "Breathe. Switch sides halfway."], "Use a mat under your knee."],
+      ["Wall calf stretch", "calfwall", ["Hands on a wall. Step one foot back, toes point forward.", "Keep the back leg long and the heel down. Bend the front knee.", "Lean in gently and hold. Switch legs halfway."], "Great after running or leg day. A gentle pull is good, pain is not."]
+    ] },
+    // GYM STRENGTH + STRETCH (2026-12-03 night run 4:37): two gym plans to get stronger + a stretch after. work/rest/noWarm/safe/hidden are optional plan fields.
+    { id: "gyma", name: "Gym Strength A", place: "Gym A", gear: "Gym: light dumbbells, a bench, a mat.", safe: "Learn the move light first. Form before weight. Ask a coach or PE teacher to check you. Stop if something hurts sharply: sore is normal, sharp pain is not. Age 13 or 14? Use body weight or the lightest dumbbell.", desc: "Get stronger with light weights and great form. Squat, row, push, bridge, plank. Do A and B on different days.", moves: [
+      ["Goblet squat", "gobletsq", ["Hold ONE light dumbbell upright at your chest, elbows down.", "Sit back and down like a chair is behind you. Chest up.", "Push the floor away to stand tall."], "Knees follow your toes. Go only as low as you can with a tall chest."],
+      ["Light dumbbell rows", "row", ["Hand and knee on a bench, back flat.", "Pull the dumbbell up to your side.", "Lower it slowly. Switch sides halfway."], "Pick a weight you can lift 12 times easily."],
+      ["Bench push-ups", "benchpush", ["Hands on the edge of a bench, a bit wider than your shoulders.", "Walk your feet back so your body is one straight line.", "Lower your chest to the bench, then push away."], "Squeeze your tummy so your hips don't sag."],
+      ["Glute bridge", "bridge", ["Lie on your back, knees bent, feet flat.", "Squeeze your glutes and lift your hips up.", "Hold for a second at the top, then lower slowly."], "Push through your heels. Don't arch your lower back."],
+      ["Plank hold", "plank", ["Elbows under your shoulders on a mat.", "Lift your body into one straight line.", "Hold and breathe. Drop your knees if you need to."], "Keep your hips level, not up high or sagging."]
+    ] },
+    { id: "gymb", name: "Gym Strength B", place: "Gym B", gear: "Gym: light dumbbells, a low box, a mat.", safe: "Learn the move light first. Form before weight. Ask a coach or PE teacher to check you. Stop if something hurts sharply: sore is normal, sharp pain is not. Age 13 or 14? Use body weight or the lightest dumbbell.", desc: "Day B: hinge, lunge, lift and step. Light weights, slow and strong. Rest a day between gym days.", moves: [
+      ["Romanian deadlift", "rdl", ["Stand tall with light dumbbells in front of your legs. Soft knees.", "Push your hips back and slide the dumbbells down to your knees. Flat back.", "Squeeze your glutes and stand tall again."], "Hinge at the hips, not a squat. Stop if your lower back feels it more than your legs."],
+      ["Reverse lunges", "revlunge", ["Stand tall, hands on your hips.", "Step one foot back and lower your back knee softly.", "Push through your front heel to stand. Switch legs."], "Front knee stays over your ankle. Hold a wall if you wobble."],
+      ["Side arm raises", "latraise", ["Stand tall with very light dumbbells (or none) by your sides.", "Lift your arms out to the sides up to shoulder height.", "Lower slowly. Keep your elbows soft."], "No swinging. If you have to lean back, the weight is too heavy."],
+      ["Step-ups on a box", "step", ["Pick a low box.", "Step up, push through your heel.", "Step down and switch legs."], "Low box first. Never jump onto it."],
+      ["Plank shoulder taps", "shouldertap", ["High plank, hands under your shoulders.", "Lift one hand and tap the other shoulder.", "Put it down and switch. Keep your hips still."], "Feet wider makes it easier. Drop your knees if your hips rock."]
+    ] },
+    { id: "afterstretch", name: "After-gym Stretch", place: "Stretch", gear: "A mat or a wall. 30 seconds each.", noWarm: 1, work: 30, rest: 5, desc: "Stretch the muscles you just used. Slow breaths. A gentle pull is good, pain is not.", moves: [
+      ["Standing quad stretch", "quad", ["Hold a wall for balance.", "Bend one knee and hold your foot behind you.", "Knees side by side. Switch legs halfway."], "Pull gently. Stand tall, don't lean forward."],
+      ["Hamstring stretch", "hamstring", ["Rest one heel on a low bench or step, knee straight.", "Stand tall, then hinge forward a little from your hips.", "Feel it behind your leg. Switch legs halfway."], "Flat back. A gentle pull, never a bounce."],
+      ["Hip flexor stretch", "hipflexor", ["Kneel on one knee, other foot in front.", "Gently push your hips forward.", "Breathe. Switch sides halfway."], "Use a mat under your knee."],
+      ["Wall calf stretch", "calfwall", ["Hands on a wall. Step one foot back, toes point forward.", "Keep the back leg long and the heel down.", "Lean in gently and hold. Switch legs halfway."], "A gentle pull is good, pain is not."],
+      ["Knee hug", "kneehug", ["Lie on your back on a mat.", "Hug both knees to your chest.", "Breathe slowly. Relax your glutes and lower back."], "Pull gently, never hard."],
+      ["Chest opener stretch", "chest", ["Stand tall, hands together behind your back.", "Squeeze your shoulder blades together.", "Lift your chest and breathe."], "Only lift your hands as far as feels easy."],
+      ["Child's pose", "childpose", ["Kneel, big toes together, knees apart.", "Sit back toward your heels.", "Reach your arms long in front to stretch your back and lats."], "Rest your forehead down. Breathe into your back."],
+      ["Cross-body shoulder stretch", "crossarm", ["Bring one arm across your chest.", "Hold it gently with the other arm.", "Shoulders down. Switch sides halfway."], "Hold above or below the elbow, never on the joint."]
+    ] },
+    { id: "sore", name: "Sore Legs Stretch", place: "Sore legs", gear: "A wall and a mat. 5 minutes.", hidden: 1, noWarm: 1, work: 45, rest: 5, desc: "Legs sore after a workout? That's normal. Gentle stretching and easy moving help. Sharp pain or a swollen joint is different: rest and tell a parent.", moves: [
+      ["Standing quad stretch", "quad", ["Hold a wall for balance.", "Bend one knee and hold your foot behind you.", "Knees side by side. Switch legs halfway."], "Pull gently. Stand tall."],
+      ["Hamstring stretch", "hamstring", ["Rest one heel on a low step or a stair, knee straight.", "Hinge forward a little with a flat back.", "Breathe. Switch legs halfway."], "Never bounce."],
+      ["Wall calf stretch", "calfwall", ["Hands on a wall, one foot back.", "Back heel down, back leg long.", "Lean in gently. Switch legs halfway."], "A gentle pull is good, pain is not."],
+      ["Hip flexor stretch", "hipflexor", ["Kneel on one knee, other foot in front.", "Gently push your hips forward.", "Switch sides halfway."], "Use a mat under your knee."],
+      ["Knee hug", "kneehug", ["Lie on your back.", "Hug both knees to your chest.", "Rock a tiny bit side to side and breathe."], "Pull gently, never hard."],
+      ["Child's pose", "childpose", ["Kneel and sit back toward your heels.", "Reach your arms long in front.", "Slow breaths. Let your legs relax."], "Put a pillow under your hips if your knees feel tight."]
     ] },
     // Night 11 (2026-11-27): focus plans with the new moves
     { id: "core", name: "Core Glow", place: "Core", gear: "Floor + a mat or towel.", desc: "A strong middle helps every sport. Slow and steady wins here.", moves: [
@@ -3465,6 +3594,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
       ["Standing side bend", "sidebend", ["Stand tall, feet hip-width apart.", "Reach one arm up and over your head.", "Bend to the side like a rainbow. Breathe, then switch."], "Bend only as far as feels good. No bouncing."],
       ["Triangle pose", "triangle", ["Step your feet wide. Turn your front toes out. Arms out long.", "Reach forward, then tip to the side. Rest your hand on your shin.", "Reach the top arm up to the sky. Breathe, then switch sides."], "Keep both legs long but knees soft. Never put your hand on your knee."],
       ["Single-leg balance", "balance", ["Stand tall. Look at one spot in front of you.", "Lift one knee up to hip height. Open your arms like wings.", "Hold and breathe. Do one side, then switch legs halfway."], "Stand near a wall or chair and touch it if you wobble. Wobbling is normal!"],
+      ["Knee hug", "kneehug", ["Lie on your back on a mat or rug.", "Pull both knees in and hug them to your chest.", "Keep your head down. Breathe slowly and rock a tiny bit."], "Pull gently, never hard. Stop if your back or knees hurt."],
     ] },
     { id: "arms", name: "Arm Strong", place: "Arms", gear: "A low chair and a bed or sofa.", desc: "Arms and chest, no weights. Pushes, dips and punches.", moves: [
       ["Arm circles", "armcircle", ["Stand tall and lift your arms out to the sides.", "Make small circles forward.", "Halfway, switch and circle backward."], "Keep your shoulders down and relaxed, away from your ears."],
@@ -3550,8 +3680,8 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
   };
   var wTab = "today", libSel = null;
   function libPlan(id) { for (var i = 0; i < LIB.length; i++) if (LIB[i].id === id) return LIB[i]; return LIB[0]; }
-  function libTiming() { var t = TIMING[(S.answers && S.answers.level) || "new"] || TIMING["new"]; return { work: t[0], rest: t[1] }; }
-  function libMins(p) { var t = libTiming(); return Math.max(1, Math.round((p.moves.length * t.work + (p.moves.length - 1) * t.rest) / 60)); }
+  function libTiming(p) { if (p && p.work) return { work: p.work, rest: p.rest || 5 }; var t = TIMING[(S.answers && S.answers.level) || "new"] || TIMING["new"]; return { work: t[0], rest: t[1] }; }
+  function libMins(p) { var t = libTiming(p); return Math.max(1, Math.round((p.moves.length * t.work + (p.moves.length - 1) * t.rest) / 60)); }
   function renderWorkouts() {
     $("segToday").setAttribute("aria-pressed", wTab === "today");
     $("segLib").setAttribute("aria-pressed", wTab === "lib");
@@ -3570,7 +3700,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
     "Short sprints": "c", "Bear crawl": "ar", "Tall walk": "cb", "Leg swings": "s", "Hamstring stretch": "s", "Squat jumps": "gc",
     "Side shuffles": "cg", "Bike warm up": "c", "Treadmill walk": "c", "Bodyweight squats": "g", "Light dumbbell rows": "br",
     "Wall push-ups": "r", "Step-ups on a box": "g", "Dead bug": "a", "Mirror check-in": "", "Mat stretch": "s", "Hip flexor stretch": "s",
-    "Rowing machine": "cb", "Front kicks": "gc", "Side kicks": "gc", "Knee strikes": "ca", "Fast feet": "cg", "Overhead punches": "rc", "Seal jacks": "cr", "Single-leg balance": "ga", "Side leg raises": "g", "Plank shoulder taps": "ar", "Side arm raises": "r", "Toy soldiers": "cgs", "Standing cross crunch": "ac", "Triangle pose": "s", "Flutter kicks": "a", "Step touch": "c", "Ski hops": "cg", "Standing side bend": "s", "Breaststroke arms": "rb", "Chair pose": "ga", "Downward dog": "sbr", "Inchworm": "asr", "Swim strokes": "rbc", "Warrior 2": "gs", "Tree pose": "ga", "Frog jumps": "gc", "Spider jump": "cg", "Crab walk": "ra", "Hero landing": "g", "Pretend jump rope": "cg", "Sumo squats": "g", "Grapevine": "c",
+    "Rowing machine": "cb", "Front kicks": "gc", "Side kicks": "gc", "Knee strikes": "ca", "Fast feet": "cg", "Overhead punches": "rc", "Seal jacks": "cr", "Single-leg balance": "ga", "Side leg raises": "g", "Plank shoulder taps": "ar", "Side arm raises": "r", "Toy soldiers": "cgs", "Wall calf stretch": "gs", "Knee hug": "bs", "Goblet squat": "g", "Romanian deadlift": "gb", "Standing cross crunch": "ac", "Triangle pose": "s", "Flutter kicks": "a", "Step touch": "c", "Ski hops": "cg", "Standing side bend": "s", "Breaststroke arms": "rb", "Chair pose": "ga", "Downward dog": "sbr", "Inchworm": "asr", "Swim strokes": "rbc", "Warrior 2": "gs", "Tree pose": "ga", "Frog jumps": "gc", "Spider jump": "cg", "Crab walk": "ra", "Hero landing": "g", "Pretend jump rope": "cg", "Sumo squats": "g", "Grapevine": "c",
     "Bird dog": "ba", "Wall angels": "bs", "Prone Y-T-W raises": "b", "Good mornings": "bg", "Mountain climbers": "ac", "Side plank (knees down)": "a", "Reverse crunch": "a", "Heel taps": "a", "Chair dips": "r", "Incline push-ups": "r", "Arm circles": "r", "Shadow boxing": "rc", "High knees": "cg", "Butt kicks": "c", "Beginner burpee": "cga", "Calf raises": "g", "Step jacks": "c", "Reverse lunges": "g", "Skater steps": "cg", "Star jumps": "c", "Child's pose": "s", "Cobra stretch": "s", "Cross-body shoulder stretch": "s", "Standing quad stretch": "s", "Chest opener stretch": "s"
   };
   var CB_PLACES = [["bedroom", "Home", "No gear, small space"], ["gym", "Gym", "Machines + light weights"], ["park", "Park", "Bench and open space"]];
@@ -3583,7 +3713,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
     function add(m) { if (m && !pool.some(function (x) { return x[0] === m[0]; })) pool.push(m); }
     function find(name) { var all = MOVES.bedroom.concat(MOVES.park, MOVES.gym); for (var i = 0; i < all.length; i++) if (all[i][0] === name) return all[i]; return null; }
     // No-gear moves work anywhere, so share them between places.
-    var NOGEAR = ["Side arm raises", "Toy soldiers", "Plank shoulder taps", "Standing cross crunch", "Single-leg balance", "Side leg raises", "Overhead punches", "Seal jacks", "Fast feet", "Triangle pose", "Flutter kicks", "Step touch", "Ski hops", "Standing side bend", "Knee strikes", "Breaststroke arms", "Chair pose", "Squats", "Glute bridge", "Plank hold", "Jumping jacks", "Knee push-ups", "Superman", "Side lunges", "Dead bug", "Bear crawl", "Cat and cow", "Toe touch stretch", "Hip flexor stretch", "Mat stretch", "Wall push-ups", "March in place", "Squat jumps", "Side shuffles", "Walking lunges"].concat(["Side kicks", "Downward dog", "Inchworm", "Pretend jump rope", "Sumo squats", "Grapevine", "Front kicks", "Swim strokes", "Warrior 2", "Tree pose", "Bird dog", "Prone Y-T-W raises", "Good mornings", "Mountain climbers", "Side plank (knees down)", "Reverse crunch", "Heel taps", "Arm circles", "Shadow boxing", "High knees", "Butt kicks", "Beginner burpee", "Calf raises", "Step jacks", "Reverse lunges", "Skater steps", "Star jumps", "Child's pose", "Cobra stretch", "Cross-body shoulder stretch", "Standing quad stretch", "Chest opener stretch", "Frog jumps", "Spider jump", "Crab walk", "Hero landing"]);
+    var NOGEAR = ["Wall calf stretch", "Knee hug", "Side arm raises", "Toy soldiers", "Plank shoulder taps", "Standing cross crunch", "Single-leg balance", "Side leg raises", "Overhead punches", "Seal jacks", "Fast feet", "Triangle pose", "Flutter kicks", "Step touch", "Ski hops", "Standing side bend", "Knee strikes", "Breaststroke arms", "Chair pose", "Squats", "Glute bridge", "Plank hold", "Jumping jacks", "Knee push-ups", "Superman", "Side lunges", "Dead bug", "Bear crawl", "Cat and cow", "Toe touch stretch", "Hip flexor stretch", "Mat stretch", "Wall push-ups", "March in place", "Squat jumps", "Side shuffles", "Walking lunges"].concat(["Side kicks", "Downward dog", "Inchworm", "Pretend jump rope", "Sumo squats", "Grapevine", "Front kicks", "Swim strokes", "Warrior 2", "Tree pose", "Bird dog", "Prone Y-T-W raises", "Good mornings", "Mountain climbers", "Side plank (knees down)", "Reverse crunch", "Heel taps", "Arm circles", "Shadow boxing", "High knees", "Butt kicks", "Beginner burpee", "Calf raises", "Step jacks", "Reverse lunges", "Skater steps", "Star jumps", "Child's pose", "Cobra stretch", "Cross-body shoulder stretch", "Standing quad stretch", "Chest opener stretch", "Frog jumps", "Spider jump", "Crab walk", "Hero landing"]);
     if (place === "gym") MOVES.bedroom.forEach(add);
     NOGEAR.forEach(function (n) { add(find(n)); });
     pool = pool.filter(function (m) { return BODY[m[0]] !== ""; });
@@ -3651,13 +3781,13 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
   }
   function renderLib() {
     if (!libSel) libSel = S.lib.last || placeFor(S.answers);
-    var p = libPlan(libSel), t = libTiming(), n = S.lib.done[p.id] || 0;
-    $("planPick").innerHTML = LIB.map(function (q, i) {
+    var p = libPlan(libSel), t = libTiming(p), n = S.lib.done[p.id] || 0;
+    $("planPick").innerHTML = LIB.filter(function (q) { return !q.hidden; }).map(function (q, i) {
       return '<button class="plan-pick" data-plan="' + q.id + '" aria-pressed="' + (q.id === p.id) + '"><span class="pi">' + (i < 9 ? "0" : "") + (i + 1) + '</span><b>' + q.place + '</b><small>' + q.moves.length + ' moves, ' + libMins(q) + ' min</small><small class="long">' + q.gear + '</small></button>';
     }).join("");
-    $("libHead").innerHTML = '<div class="stack" style="gap:8px"><div class="eyebrow">Starter plan</div><h2>' + p.name + '</h2><p>' + p.desc + '</p>' +
+    $("libHead").innerHTML = (gymNext && p.id === "afterstretch" ? '<div class="gym-next" role="status"><b>Great lifting! 💪 Now stretch for ' + libMins(p) + ' min.</b><span>Your muscles just worked hard. Stretching after helps you feel less stiff tomorrow.</span></div>' : '') + '<div class="stack" style="gap:8px"><div class="eyebrow">' + (p.work ? "Stretch plan" : p.safe ? "Gym plan" : "Starter plan") + '</div><h2>' + p.name + '</h2><p>' + p.desc + '</p>' + (p.safe ? '<div class="gym-safe"><b>Gym safety</b> ' + p.safe + '</div>' : '') +
       '<div class="lib-meta"><span class="tag">' + p.moves.length + ' moves</span><span class="tag">' + t.work + ' sec on, ' + t.rest + ' sec rest</span><span class="tag">About ' + libMins(p) + ' min</span>' + (n ? '<span class="tag">Done ' + n + (n === 1 ? ' time' : ' times') + '</span>' : '') + '</div></div>' +
-      wcLine(p.moves.map(function (m) { return { name: m[0] }; })) + gearHtml(p.moves.map(function (m) { return m[0]; })) + '<div class="lib-acts"><button class="btn cyan" id="libStart">Start this plan</button></div><p class="note" style="margin:0">Counts when you finish it with the timer. Trained without your phone? Log it on Today\'s plan under "Moved some other way".</p>';
+      (p.noWarm ? '' : wcLine(p.moves.map(function (m) { return { name: m[0] }; }))) + gearHtml(p.moves.map(function (m) { return m[0]; })) + '<div class="lib-acts"><button class="btn cyan" id="libStart">Start this plan</button></div><p class="note" style="margin:0">Counts when you finish it with the timer. Trained without your phone? Log it on Today\'s plan under "Moved some other way".</p>';
     $("libCount").textContent = "Learn each move";
     $("moveGrid").innerHTML = p.moves.map(function (m, i) {
       return '<article class="mcard"><div class="mfig"><span class="num">0' + (i + 1) + '</span>' + figSvg(m[1]) + fvHtml(m[1]) + '</div><div class="mbody"><h3>' + m[0] + '</h3><ol>' +
@@ -3680,7 +3810,12 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
     confetti(220);
     toast(!wasMoved ? "Plan done! Streak: " + streak() + "!" : p.name + " done. You are glowing!");
     afterActivity();
+    if (GYM_LIFT[id]) { gymNext = true; libSel = "afterstretch"; S.lib.last = libSel; save(); wTab = "lib"; renderWorkouts(); setTimeout(function () { say("Now cool down with the after-gym stretch. Just " + libMins(libPlan("afterstretch")) + " minutes.", true); var h = $("libHead"); if (h) window.scrollTo({ top: Math.max(0, h.getBoundingClientRect().top + window.pageYOffset - 110), behavior: "smooth" }); }, 1600); }
   }
+  // GYM STRENGTH + STRETCH (2026-12-03 night run 4:37): gym plans that suggest the After-gym Stretch when they end, + the "My legs are sore" quick stretch.
+  var GYM_LIFT = { gyma: 1, gymb: 1, gym: 1 }, gymNext = false;
+  function soreStart() { var p = libPlan("sore"), t = libTiming(p); gymNext = false; startTimer(-1, { work: t.work, rest: t.rest, noWarm: true, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }), ageBand(S.answers || {})) }, "sore"); }
+  $("soreGo").addEventListener("click", soreStart);
   $("segToday").addEventListener("click", function () { wTab = "today"; renderWorkouts(); });
   $("segLib").addEventListener("click", function () { wTab = "lib"; renderWorkouts(); });
   $("segCustom").addEventListener("click", function () { wTab = "custom"; renderWorkouts(); });
@@ -3689,8 +3824,8 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
     var pk = e.target.closest("[data-plan]");
     if (pk) { libSel = pk.getAttribute("data-plan"); S.lib.last = libSel; save(); renderLib(); return; }
     if (e.target.closest("#libStart")) {
-      var p = libPlan(libSel), t = libTiming();
-      startTimer(-1, { work: t.work, rest: t.rest, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }), ageBand(S.answers || {})) }, p.id);
+      var p = libPlan(libSel), t = libTiming(p); if (gymNext) { gymNext = false; renderLib(); }
+      startTimer(-1, { work: t.work, rest: t.rest, noWarm: !!p.noWarm, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }), ageBand(S.answers || {})) }, p.id);
       return;
     }
 
@@ -3705,6 +3840,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
     $("sTried").textContent = Object.keys(S.hacks.tried).length;
     $("sSaved").textContent = Object.keys(S.hacks.saved).length;
     renderWeek(); renderHeat(); renderBadges(); renderGlow(); renderForm();
+    if (FR) { profRender(); frPaint(); }
   }
   $("redoQuiz").addEventListener("click", function () { draft = Object.assign({}, S.answers, { mins: String(S.answers.mins), goals: aGoals(S.answers), places: placesOf(S.answers), favs: favsOf(S.answers).slice(), struggles: strugglesOf(S.answers).slice() }); ["fav", "age", "struggle", "time"].forEach(function (k) { if (!draft[k]) delete draft[k]; }); qi = 0; show("quiz"); });
   $("resetBtn").addEventListener("click", function () { $("resetConfirm").hidden = false; this.hidden = true; });
@@ -3778,6 +3914,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
     $("acctOut").hidden = on || !CLOUD_OK; $("acctOn").hidden = !on; $("acctNo").hidden = CLOUD_OK;
     $("acctHome").hidden = on || !CLOUD_OK;
     if (on) $("acctWho").textContent = "Signed in as " + (FB.user.displayName || FB.user.email || "you");
+    if (FR) frRefresh();
   }
   // Google sign-in (fixed 2026-11-28): open the popup RIGHT INSIDE the tap (phones block late popups).
   // No redirect fallback: redirect breaks on iPhone/Safari because our site and firebaseapp.com are different domains.
@@ -5320,6 +5457,23 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
       if (d.a < 18) { m.phase = "in"; return { ok: [m.r.tall, m.r.top >= 55, m.r.knee >= 145], fix: ["Stand tall. Chest up like a soldier.", "Kick a little higher. Toes up!", "Keep the kicking leg long and straight."] }; }
       return null;
     } };
+  // 2026-12-03 night run 2:37: Wall calf stretch (hold, side: feet split, back leg long) + Knee hug (hold, side: lying, knees to chest).
+  FC_RULES.calfwall = { type: "hold", view: "side", keys: ["hip", "kn", "an"], word: ["point", "points"],
+    ready: "Side-on to the camera, hands on a wall.", getIn: "Step one foot back, heel down, and lean on the wall.", okMsg: "Nice calf stretch! Breathe.",
+    good: ["Lovely stretch!", "Long back leg!", "Breathe!", "Nice and calm!", "Great!"],
+    read: function (P) {
+      var legL = Math.max(Math.abs(P[27].y - P[23].y), 0.05), spread = Math.abs(P[27].x - P[28].x) * FC.ar / legL;
+      var kL = fcAngle(P[23], P[25], P[27]), kR = fcAngle(P[24], P[26], P[28]);
+      return { spread: spread, back: Math.max(kL, kR), tilt: fcFromUp(fcMid(P[11], P[12]), fcMid(P[23], P[24])), vis: P[27].v >= 0.4 && P[28].v >= 0.4 };
+    },
+    inPos: function (d) { return d.vis && d.spread > 0.35; },
+    check: function (d) { return d.back < 155 ? ["Keep your back leg long and straight, heel down.", FC_LEGS] : d.tilt > 45 ? ["Stand a little taller. Lean in gently.", FC_TRUNK] : null; } };
+  FC_RULES.kneehug = { type: "hold", view: "side", keys: ["sh", "hip", "kn"], word: ["point", "points"],
+    ready: "Lie on your back, side-on to the camera.", getIn: "Lie down and hug both knees to your chest.", okMsg: "So relaxing. Breathe slowly.",
+    good: ["So calm!", "Breathe!", "Lovely!", "Nice and slow!", "Relax!"],
+    read: function (P, S) { var sh = P[S.sh], hip = P[S.hip], kn = P[S.kn]; return { flat: fcFromFlat(sh, hip), hipA: fcAngle(sh, hip, kn) }; },
+    inPos: function (d) { return d.flat < 35 && d.hipA < 110; },
+    check: function (d) { return d.hipA > 75 ? ["Hug your knees a little closer to your chest.", FC_LEGS] : null; } };
   // Keep moving counter: +1 point for every 2 seconds the arms and legs keep moving. Any camera view.
   FC_RULES.move = { type: "hold", move: true, view: "any", keys: ["sh", "hip"], word: ["point", "points"],
     ready: "Keep moving! I count every second you move.", getIn: "", okMsg: "Keep it going!",
@@ -5340,6 +5494,9 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
   CAM_MOVES["Single-leg balance"] = "balance"; CAM_MOVES["Side leg raises"] = "sideraise"; // 2026-12-01 night run 4:37
   CAM_MOVES["Plank shoulder taps"] = "plank"; CAM_MOVES["Standing cross crunch"] = "highknee"; // 2026-12-02 night run 2:37
   CAM_MOVES["Side arm raises"] = "latraise"; CAM_MOVES["Toy soldiers"] = "soldier"; // 2026-12-02 night run 4:37
+  CAM_MOVES["Wall calf stretch"] = "calfwall"; CAM_MOVES["Knee hug"] = "kneehug"; // 2026-12-03 night run 2:37
+  FC_RULES.rdl = Object.assign({}, FC_RULES.goodmorning, { word: ["deadlift", "deadlifts"], ready: "Side-on to the camera, light dumbbells by your legs.", good: ["Great hinge!", "Flat back, yes!", "Strong glutes!", "So smooth!", "Perfect!"] });
+  CAM_MOVES["Goblet squat"] = "squat"; CAM_MOVES["Romanian deadlift"] = "rdl"; // 2026-12-03 night run 4:37
   // ---------- CAMERA COVERAGE (2026-12-02 night run 2:37): rules for moves that had no camera yet ----------
   // Rows (rep, side): elbow bends to pull, back hinged. Uses whichever arm is pulling (SIDES switch is fine).
   FC_RULES.row = { type: "rep", view: "side", keys: ["sh", "hip"], word: ["row", "rows"], start: "low",
@@ -5576,6 +5733,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
   // Get ready (watch me first + 3-2-1), ONE fix at a time said once then shown as a tag, praise when it's fixed,
   // tempo beat + "too fast", "keep going" when you stop, Perfect / Good / Try again per rep, combo, end-of-move card.
   var FC_TEMPO = { squat: ["Down 2", "Up 1"], pushup: ["Down 2", "Up 1"], lunge: ["Down 2", "Up 1"], dips: ["Down 2", "Up 1"], goodmorning: ["Hinge 2", "Up 1"] };
+  FC_TEMPO.rdl = ["Hinge 2", "Up 1"]; // 2026-12-03 night run 4:37
   var FC_PACE = "Slow down. 2 seconds down, 1 up.";
   var FC_CUE = { "Chest up.": "Chest up like a trophy!", "Go a little lower.": "Sit back like there's a chair. A bit lower!", "Lower your chest a bit more.": "Lower your chest, then push the floor away.",
     "Keep your body in a straight line.": "Squeeze your tummy. Body straight like a board.", "Knees up higher!": "Knees up to hip height!", "Bend your front knee a little more.": "Bend your front knee, like sitting on a chair." };
@@ -5998,6 +6156,343 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
   if (saverMsg) setTimeout(function () { toast(saverMsg); }, 600);
 
   /* ---------- FEEDBACK BOX (day chat 2026-11-30) ---------- */
+  // ---------- FRIEND STREAK + PROFILES (2026-12-03 night run 2:37) ----------
+  // Profile = S.profile { nick, handle, avatar: { base, color }, joined, founding?, invite? } (saved in S, synced with the account).
+  // Friends live in Firestore only (needs the rules in the roadmap): profiles/{uid}, invites/{code}, pairs/{uidA_uidB} (sorted), blocks/{me_other}.
+  // Signed-in users only, max 5 friends, each friend accepts by typing the code, a shared flame per friend, NO CHAT.
+  var AV_ANIMALS = [["cat", "Cat"], ["fox", "Fox"], ["panda", "Panda"], ["tiger", "Tiger"], ["bunny", "Bunny"], ["dog", "Dog"], ["bear", "Bear"], ["frog", "Frog"]];
+  var AV_COLORS = [["lime", "#B6FF00"], ["cyan", "#00D5FF"], ["pink", "#FF3D9A"], ["yellow", "#FFC400"], ["orange", "#FF8A3D"], ["purple", "#A97BFF"], ["brown", "#C08A5B"], ["grey", "#A3B0C2"]];
+  var FR_MAX = 5, FR_DAY = 864e5;
+  var FR = { state: "off", friends: [], db: null, fake: null, uidLoaded: null, code: "", look: null, msg: "", open: "", confirm: "", busy: false, dayDone: "", pushed: "", nudged: {}, toasted: false };
+  function avColor(c) { for (var i = 0; i < AV_COLORS.length; i++) if (AV_COLORS[i][0] === c) return AV_COLORS[i][1]; return AV_COLORS[0][1]; }
+  function avatarSvg(av, cls) {
+    av = av || {}; var b = av.base || "cat", c = avColor(av.color), K = "#0B1220", s = "";
+    var ear = "", face = "", top = "";
+    if (b === "cat") ear = '<path d="M16 30 L13 9 L29 21 Z" fill="' + c + '"/><path d="M48 30 L51 9 L35 21 Z" fill="' + c + '"/>';
+    if (b === "fox") { ear = '<path d="M15 31 L11 5 L30 20 Z" fill="' + c + '"/><path d="M49 31 L53 5 L34 20 Z" fill="' + c + '"/>'; face = '<path d="M15 38 Q32 30 49 38 Q44 54 32 55 Q20 54 15 38 Z" fill="#fff" stroke="none"/>'; }
+    if (b === "panda") { ear = '<circle cx="17" cy="21" r="7" fill="' + K + '"/><circle cx="47" cy="21" r="7" fill="' + K + '"/>'; face = '<ellipse cx="24.5" cy="36" rx="5" ry="6.5" fill="' + K + '" transform="rotate(25 24.5 36)"/><ellipse cx="39.5" cy="36" rx="5" ry="6.5" fill="' + K + '" transform="rotate(-25 39.5 36)"/>'; }
+    if (b === "tiger") { ear = '<circle cx="18" cy="22" r="6.5" fill="' + c + '"/><circle cx="46" cy="22" r="6.5" fill="' + c + '"/>'; face = '<path d="M32 19 v6 M26 20 l1.5 5 M38 20 l-1.5 5 M14.5 36 h5 M15 41 h4.5 M49.5 36 h-5 M49 41 h-4.5" stroke="' + K + '" stroke-width="2.2" stroke-linecap="round" fill="none"/>'; }
+    if (b === "bunny") ear = '<ellipse cx="24" cy="14" rx="5" ry="13" fill="' + c + '"/><ellipse cx="40" cy="14" rx="5" ry="13" fill="' + c + '"/><ellipse cx="24" cy="15" rx="2.2" ry="8.5" fill="#FFB3D4" stroke="none"/><ellipse cx="40" cy="15" rx="2.2" ry="8.5" fill="#FFB3D4" stroke="none"/>';
+    if (b === "dog") top = '<ellipse cx="15" cy="36" rx="6" ry="11" fill="' + c + '" transform="rotate(18 15 36)"/><ellipse cx="15" cy="36" rx="6" ry="11" fill="' + K + '" fill-opacity=".28" stroke="none" transform="rotate(18 15 36)"/><ellipse cx="49" cy="36" rx="6" ry="11" fill="' + c + '" transform="rotate(-18 49 36)"/><ellipse cx="49" cy="36" rx="6" ry="11" fill="' + K + '" fill-opacity=".28" stroke="none" transform="rotate(-18 49 36)"/>';
+    if (b === "bear") { ear = '<circle cx="17" cy="22" r="7" fill="' + c + '"/><circle cx="47" cy="22" r="7" fill="' + c + '"/><circle cx="17" cy="22" r="3.2" fill="' + K + '" fill-opacity=".3" stroke="none"/><circle cx="47" cy="22" r="3.2" fill="' + K + '" fill-opacity=".3" stroke="none"/>'; face = '<ellipse cx="32" cy="45" rx="8" ry="6" fill="#fff" fill-opacity=".75" stroke="none"/>'; }
+    var eyes = b === "panda" ? '<circle cx="25" cy="36" r="2.2" fill="#fff" stroke="none"/><circle cx="39" cy="36" r="2.2" fill="#fff" stroke="none"/>' : '<circle cx="25" cy="37" r="2.6" fill="' + K + '" stroke="none"/><circle cx="39" cy="37" r="2.6" fill="' + K + '" stroke="none"/>';
+    if (b === "frog") { ear = '<circle cx="22" cy="22" r="7.5" fill="' + c + '"/><circle cx="42" cy="22" r="7.5" fill="' + c + '"/>'; eyes = '<circle cx="22" cy="21" r="4" fill="#fff"/><circle cx="42" cy="21" r="4" fill="#fff"/><circle cx="22.6" cy="21.6" r="2" fill="' + K + '" stroke="none"/><circle cx="42.6" cy="21.6" r="2" fill="' + K + '" stroke="none"/>'; }
+    var nose = b === "frog" ? "" : '<ellipse cx="32" cy="43" rx="2.6" ry="1.9" fill="' + K + '" stroke="none"/>';
+    var mouth = b === "frog" ? '<path d="M23 45 Q32 52 41 45" fill="none"/>' : '<path d="M28 46.5 Q32 50 36 46.5" fill="none"/>';
+    s = '<svg class="' + (cls || "av") + '" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="' + c + '" fill-opacity=".22" stroke="none"/>' +
+      '<g stroke="' + K + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' + ear + '<circle cx="32" cy="38" r="18" fill="' + c + '"/>' + face + top + eyes + nose + mouth +
+      '<circle cx="21" cy="44" r="2.6" fill="#FF3D9A" fill-opacity=".35" stroke="none"/><circle cx="43" cy="44" r="2.6" fill="#FF3D9A" fill-opacity=".35" stroke="none"/></g></svg>';
+    return s;
+  }
+  // Nickname rules: 3 to 16 characters, no emails, links or phone numbers, no rude words.
+  var RUDE_PART = /fuck|fuk|shit|bitch|cunt|dick|pussy|porn|nigg|fagg|slut|whore|bastard|penis|vagina|boob|nazi|hitler|retard|sexy|horny|nude|wank|bollock|motherf/;
+  var RUDE_WORD = /^(ass|arse|asshole|cock|tits?|cum|hoe|sex|rape|kys|stfu|wtf|fag|kill|die|admin|moderator|official|glowupteam)$/;
+  function nickCheck(t) {
+    t = String(t || "").replace(/\s+/g, " ").trim();
+    if (t.length < 3 || t.length > 16) return { err: "Use 3 to 16 letters or numbers." };
+    if (/@|https?:|www\.|\.(com|net|org|my)\b/i.test(t)) return { err: "No emails or links, please." };
+    if ((t.match(/\d/g) || []).length >= 5) return { err: "Too many numbers. No phone numbers, please." };
+    if (!/^[\p{L}\p{N} _.\-]+$/u.test(t)) return { err: "Only letters, numbers, spaces and - _ . please." };
+    var low = t.toLowerCase().replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s").replace(/7/g, "t");
+    var flat = low.replace(/[\s_.\-]/g, ""), bad = RUDE_PART.test(flat) || RUDE_PART.test(flat.replace(/(.)\1+/g, "$1")) || low.split(/[\s_.\-]+/).some(function (w) { return RUDE_WORD.test(w); }) || RUDE_WORD.test(low.replace(/[\s_.\-]/g, ""));
+    if (bad) return { err: "Pick a kinder nickname, please." };
+    return { nick: t };
+  }
+  function frHandle(nick) {
+    var slug = String(nick).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "").slice(0, 12) || "glow";
+    return "@" + slug + String(10000 + Math.floor(Math.random() * 90000));
+  }
+  var FAV_TXT = {}; Q.forEach(function (q) { if (q.id === "fav") q.opts.forEach(function (o) { FAV_TXT[o[0]] = o[1] + " " + o[2]; }); });
+  function frFavs() { return favsOf(S.answers).map(function (f) { return FAV_TXT[f]; }).filter(Boolean).slice(0, 3); }
+  function frBadges() { return BADGES.filter(function (b) { return S.seenBadges && S.seenBadges[b[0]]; }).map(function (b) { return b[0]; }); }
+  function frBadgeName(id) { if (id === "founding") return "Founding Member"; for (var i = 0; i < BADGES.length; i++) if (BADGES[i][0] === id) return BADGES[i][1]; return ""; }
+  function frMonth(ms) { var d = new Date(ms || Date.now()); return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getMonth()] + " " + d.getFullYear(); }
+  function frEsc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function pillsHtml(ids, founding) {
+    var a = (founding ? ["founding"] : []).concat(ids || []);
+    if (!a.length) return '<span class="note">No badges yet. Finish a workout to get your first one!</span>';
+    return a.map(function (id) { var n = frBadgeName(id); return n ? '<span class="pbadge' + (id === "founding" ? " gold" : "") + '">' + (id === "founding" ? "⭐ " : "") + frEsc(n) + "</span>" : ""; }).join("");
+  }
+  // ---- my profile card ----
+  var profDraft = null;
+  function profRender() {
+    if (!$("profCard")) return;
+    var p = S.profile || {}, has = !!p.nick;
+    $("profAv").innerHTML = avatarSvg(p.avatar || { base: "cat", color: "lime" });
+    $("profNick").textContent = has ? p.nick : "Make your profile";
+    $("profHandle").textContent = has ? p.handle + " · Joined " + (p.joined || frMonth()) : "Pick a nickname and an animal. Friends will see this.";
+    var fav = frFavs();
+    $("profStats").innerHTML = '<span><b>' + streak() + '</b> day streak</span><span><b>' + Math.max(S.best || 0, streak()) + '</b> best streak</span>' + (fav.length ? '<span>Loves: ' + frEsc(fav.join(", ")) + '</span>' : "");
+    $("profBadges").innerHTML = pillsHtml(frBadges(), p.founding);
+    $("profEditBtn").textContent = has ? "Edit my profile" : "Make my profile";
+  }
+  function profPickers() {
+    var d = profDraft;
+    $("profAv").innerHTML = avatarSvg(d);
+    $("avPick").innerHTML = AV_ANIMALS.map(function (a) { return '<button type="button" class="avb" data-av="' + a[0] + '" aria-pressed="' + (d.base === a[0]) + '" aria-label="' + a[1] + '">' + avatarSvg({ base: a[0], color: d.color }) + "<span>" + a[1] + "</span></button>"; }).join("");
+    $("colPick").innerHTML = AV_COLORS.map(function (c) { return '<button type="button" class="colb" data-col="' + c[0] + '" aria-pressed="' + (d.color === c[0]) + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("");
+  }
+  function profOpen() {
+    var p = S.profile || {};
+    profDraft = { base: (p.avatar && p.avatar.base) || "cat", color: (p.avatar && p.avatar.color) || "lime" };
+    $("profNickIn").value = p.nick || ""; $("profErr").hidden = true;
+    profPickers(); $("profEdit").hidden = false; $("profEditBtn").hidden = true;
+    setTimeout(function () { $("profEdit").scrollIntoView({ block: "nearest", behavior: "smooth" }); $("profNickIn").focus({ preventScroll: true }); }, 30);
+  }
+  function profClose() { $("profEdit").hidden = true; $("profEditBtn").hidden = false; }
+  function profSave() {
+    var r = nickCheck($("profNickIn").value);
+    if (r.err) { $("profErr").textContent = r.err; $("profErr").hidden = false; return; }
+    var p = S.profile || {}, first = !p.nick;
+    p.nick = r.nick; p.avatar = { base: profDraft.base, color: profDraft.color };
+    if (!p.handle) p.handle = frHandle(r.nick);
+    if (!p.joined) p.joined = frMonth();
+    S.profile = p; save(); profClose(); profRender();
+    toast(first ? "Profile made! Now invite a friend 🔥" : "Profile saved!");
+    FR.pushed = ""; frPushProfile(); frPaint();
+  }
+  // ---- database (Firestore, or a fake one in tests) ----
+  var FR_FS = {
+    get: function (col, id) { return FB.db.collection(col).doc(id).get().then(function (d) { return d.exists ? d.data() : null; }); },
+    set: function (col, id, data, merge) { return FB.db.collection(col).doc(id).set(data, merge ? { merge: true } : {}); },
+    del: function (col, id) { return FB.db.collection(col).doc(id).delete(); },
+    pairs: function (uid) { return FB.db.collection("pairs").where("members", "array-contains", uid).get().then(function (q) { var a = []; q.forEach(function (d) { var x = d.data(); x.id = d.id; a.push(x); }); return a; }); },
+    tx: function (id, fn) { var ref = FB.db.collection("pairs").doc(id); return FB.db.runTransaction(function (t) { return t.get(ref).then(function (d) { if (!d.exists) return null; var ch = fn(d.data()); if (ch) t.update(ref, ch); return ch; }); }); }
+  };
+  function frUid() { return FR.fake || (FB && FB.user ? FB.user.uid : null); }
+  function frDb() { return FR.db || (FB && FB.ready && FB.db ? FR_FS : null); }
+  function frYday() { return key(addDays(new Date(), -1)); }
+  function frOther(p, me) { return p.members[0] === me ? p.members[1] : p.members[0]; }
+  function frPairStreak(p) { return p && (p.last === todayKey() || p.last === frYday()) ? (p.streak || 0) : 0; }
+  // My day counts for a pair: days.<me> = today; when both did today, the shared streak grows (or starts again at 1).
+  function frPairStep(p, me) {
+    var t = todayKey(), y = frYday(), days = p.days || {};
+    if (days[me] === t) return null;
+    var ch = { updated: Date.now() }; ch["days." + me] = t;
+    var other = frOther(p, me);
+    if (days[other] === t && p.last !== t) { var s = p.last === y ? (p.streak || 0) + 1 : 1; ch.streak = s; ch.last = t; ch.best = Math.max(p.best || 0, s); }
+    return ch;
+  }
+  function frApply(p, ch) { if (!ch) return; Object.keys(ch).forEach(function (k) { if (k.indexOf("days.") === 0) { p.days = Object.assign({}, p.days); p.days[k.slice(5)] = ch[k]; } else p[k] = ch[k]; }); }
+  function frProfileData() {
+    var p = S.profile || {};
+    return { nick: p.nick, handle: p.handle, avatar: { base: (p.avatar || {}).base || "cat", color: (p.avatar || {}).color || "lime" }, joined: p.joined || frMonth(), fav: frFavs(), streak: streak(), best: Math.max(S.best || 0, streak()), badges: frBadges(), updated: Date.now() };
+  }
+  function frPushProfile() {
+    var db = frDb(), me = frUid(); if (!db || !me || FR.state !== "on" || !(S.profile && S.profile.nick)) return;
+    var d = frProfileData(), k = JSON.stringify([d.nick, d.handle, d.avatar, d.fav, d.streak, d.best, d.badges]);
+    if (k === FR.pushed) return; FR.pushed = k;
+    db.set("profiles", me, d, true).catch(function () { FR.pushed = ""; });
+  }
+  function frRefresh(force) {
+    if (!$("frBody")) return;
+    var me = frUid();
+    if (!CLOUD_OK && !FR.db) { FR.state = "site"; frPaint(); return; }
+    if (!me) { FR.state = "signin"; FR.uidLoaded = null; frPaint(); return; }
+    var db = frDb();
+    if (!db) { FR.state = FB && FB.failed ? "offline" : "loading"; frPaint(); return; }
+    if (!force && FR.uidLoaded === me && (FR.state === "on" || FR.state === "soon")) { frPaint(); return; }
+    FR.uidLoaded = me; FR.state = "loading"; frPaint();
+    db.get("profiles", me).then(function (mine) {
+      if (mine && mine.founding === true && !(S.profile && S.profile.founding)) { S.profile = S.profile || {}; S.profile.founding = true; save(); profRender(); }
+      FR.state = "on"; FR.pushed = ""; frPushProfile();
+      return frLoad();
+    }, function (e) { FR.state = e && e.code === "permission-denied" ? "soon" : "offline"; FR.uidLoaded = FR.state === "soon" ? me : null; frPaint(); });
+  }
+  function frLoad() {
+    var db = frDb(), me = frUid(); if (!db || !me) return Promise.resolve();
+    return db.pairs(me).then(function (ps) {
+      return Promise.all(ps.map(function (p) {
+        var o = frOther(p, me);
+        return db.get("profiles", o).then(function (x) { return { pid: p.id, other: o, prof: x, pair: p }; }, function () { return { pid: p.id, other: o, prof: null, pair: p }; });
+      }));
+    }).then(function (list) {
+      list.sort(function (a, b) { return frPairStreak(b.pair) - frPairStreak(a.pair); });
+      FR.friends = list; FR.dayDone = ""; frMyDay(); frPaint(); frNudgeToast();
+      if (FR.autoLook && FR.code && (S.profile || {}).nick) { FR.autoLook = false; frLookup(FR.code); }
+    }, function () { FR.state = "offline"; FR.uidLoaded = null; frPaint(); });
+  }
+  // After a workout (save() calls frOnSave): mark my day in every friend pair once per day.
+  function frMyDay() {
+    var db = frDb(), me = frUid(), t = todayKey();
+    if (!db || !me || FR.state !== "on" || !moved(t) || FR.dayDone === t) return;
+    FR.dayDone = t;
+    FR.friends.forEach(function (f) {
+      if (!frPairStep(f.pair, me)) return;
+      db.tx(f.pid, function (p) { return frPairStep(p, me); }).then(function (ch) {
+        frApply(f.pair, ch);
+        if (ch && ch.streak) { var n = (f.prof && f.prof.nick) || "your friend"; toast(ch.streak === 1 ? "You and " + n + " started a friend streak! 🔥" : "Friend streak with " + n + ": " + ch.streak + " days! 🔥"); }
+        frPaint();
+      }, function () { FR.dayDone = ""; });
+    });
+  }
+  function frOnSave() { if (!FR || FR.state !== "on") return; frMyDay(); frPushProfile(); }
+  function frNudges() {
+    var t = todayKey();
+    if (moved(t)) return [];
+    return FR.friends.filter(function (f) { return f.pair.days && f.pair.days[f.other] === t; });
+  }
+  function frNudgeToast() {
+    if (FR.toasted) return; var n = frNudges(); if (!n.length) return;
+    FR.toasted = true; var nick = (n[0].prof && n[0].prof.nick) || "Your friend";
+    setTimeout(function () { toast(nick + " did their workout! Your turn 🔥"); }, 1500);
+  }
+  // ---- invite codes ----
+  function frNewCode() {
+    var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = new Uint8Array(6), s = "";
+    try { crypto.getRandomValues(r); } catch (e) { for (var i = 0; i < 6; i++) r[i] = Math.floor(Math.random() * 256); }
+    for (var j = 0; j < 6; j++) s += A[r[j] % A.length];
+    return s;
+  }
+  function frLink(code) { return MOVE_SITE + "#friend=" + code; }
+  function frMakeInvite(fresh) {
+    var db = frDb(), me = frUid(), p = S.profile || {};
+    if (!db || !me || FR.busy) return;
+    var old = p.invite;
+    if (!fresh && old && old.exp > Date.now()) { FR.open = "invite"; frPaint(); return; }
+    var code = frNewCode(), exp = Date.now() + 7 * FR_DAY;
+    FR.busy = true; frPaint();
+    db.set("invites", code, { from: me, nick: p.nick, handle: p.handle, avatar: frProfileData().avatar, exp: exp }).then(function () {
+      if (old && old.code) db.del("invites", old.code).catch(function () {});
+      p.invite = { code: code, exp: exp }; S.profile = p; save();
+      FR.busy = false; FR.open = "invite"; frPaint();
+    }, function () { FR.busy = false; toast("Could not make a code right now. Try again."); frPaint(); });
+  }
+  function frShare() {
+    var c = S.profile && S.profile.invite && S.profile.invite.code; if (!c) return;
+    var url = frLink(c), text = "Be my Glow Up friend! We keep a workout streak together 🔥 My code: " + c;
+    if (navigator.share) { navigator.share({ title: "Glow Up friend streak", text: text, url: url }).catch(function () {}); return; }
+    var done = function () { toast("Invite link copied! Send it to your friend."); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, function () { window.prompt("Copy this link:", url); });
+    else window.prompt("Copy this link:", url);
+  }
+  function frLookup(raw) {
+    var db = frDb(), me = frUid(), code = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    FR.look = null; FR.msg = "";
+    if (code.length !== 6) { FR.msg = "A friend code has 6 letters and numbers."; frPaint(); return; }
+    if (!db || !me) return;
+    FR.busy = true; frPaint();
+    db.get("invites", code).then(function (inv) {
+      FR.busy = false; FR.code = code;
+      if (!inv || !inv.from) FR.msg = "That code didn't work. Check it with your friend.";
+      else if (inv.exp && inv.exp < Date.now()) FR.msg = "That code is too old. Ask your friend for a new one.";
+      else if (inv.from === me) FR.msg = "That's your own code! Send it to a friend.";
+      else if (FR.friends.some(function (f) { return f.other === inv.from; })) FR.msg = "You're already friends with " + (inv.nick || "them") + "!";
+      else if (FR.friends.length >= FR_MAX) FR.msg = "You already have " + FR_MAX + " friends. Remove one to add someone new.";
+      else { FR.look = inv; FR.look.code = code; }
+      frPaint();
+    }, function () { FR.busy = false; FR.msg = "That code didn't work. Check it with your friend."; frPaint(); });
+  }
+  function frAccept() {
+    var db = frDb(), me = frUid(), inv = FR.look; if (!db || !me || !inv || FR.busy) return;
+    var ids = [me, inv.from].sort(), pid = ids.join("_"), days = {};
+    if (moved(todayKey())) days[me] = todayKey();
+    FR.busy = true; frPaint();
+    db.set("pairs", pid, { members: ids, by: me, inviter: inv.from, code: inv.code, days: days, streak: 0, best: 0, last: "", created: Date.now(), updated: Date.now() }).then(function () {
+      FR.busy = false; FR.look = null; FR.code = ""; FR.open = "";
+      toast("You and " + (inv.nick || "your friend") + " are friends now! Both do a workout today to start your streak 🔥");
+      try { confetti(40); } catch (e) {}
+      frLoad();
+    }, function () { FR.busy = false; FR.msg = "Could not add this friend right now."; FR.look = null; frPaint(); });
+  }
+  function frRemove(pid, block) {
+    var db = frDb(), me = frUid(), f = FR.friends.filter(function (x) { return x.pid === pid; })[0];
+    if (!db || !me || !f) return;
+    var first = block ? db.set("blocks", me + "_" + f.other, { by: me, blocked: f.other, at: Date.now() }) : Promise.resolve();
+    first.then(function () { return db.del("pairs", pid); }).then(function () {
+      FR.friends = FR.friends.filter(function (x) { return x.pid !== pid; }); FR.confirm = ""; FR.open = "";
+      toast(block ? "Blocked. They can't add you again." : "Friend removed."); frPaint();
+    }, function () { toast("Could not do that right now. Try again."); });
+  }
+  function frReport(pid) {
+    var f = FR.friends.filter(function (x) { return x.pid === pid; })[0]; if (!f) return;
+    var h = (f.prof && f.prof.handle) || f.other;
+    window.open(FB_FORM + "viewform?usp=pp_url&" + FB_E.fix + "=" + encodeURIComponent("[Report friend " + h + "] What happened: "), "_blank", "noopener");
+    toast("Tell us what happened in the form. You can also block them.");
+  }
+  // ---- friends card ----
+  function frRow(f) {
+    var me = frUid(), t = todayKey(), x = f.prof || {}, p = f.pair, n = frPairStreak(p), d = p.days || {};
+    var they = d[f.other] === t, mine = d[me] === t || moved(t);
+    var st = they && mine ? "You both moved today! 🔥" : they ? "Did their workout. Your turn!" : mine ? "You moved. Waiting for them." : "Nobody moved yet today.";
+    var risk = n > 0 && p.last !== t ? '<span class="fr-risk">Do it today to keep it!</span>' : "";
+    var menu = FR.open === "m:" + f.pid ? '<div class="fr-menu">' + (FR.confirm === "rm:" + f.pid ? '<span class="note">Remove ' + frEsc(x.nick || "this friend") + '? Your shared streak ends.</span><button class="btn ghost sm" data-fr="rmyes" data-pid="' + f.pid + '" type="button">Yes, remove</button>' :
+      FR.confirm === "bl:" + f.pid ? '<span class="note">Block ' + frEsc(x.nick || "this friend") + '? They are removed and can\'t add you again.</span><button class="btn pink sm" data-fr="blyes" data-pid="' + f.pid + '" type="button">Yes, block</button>' :
+      '<button class="btn ghost sm" data-fr="rm" data-pid="' + f.pid + '" type="button">Remove</button><button class="btn ghost sm" data-fr="bl" data-pid="' + f.pid + '" type="button">Block</button><button class="btn ghost sm" data-fr="rep" data-pid="' + f.pid + '" type="button">Report</button>') + "</div>" : "";
+    var prof = FR.open === "p:" + f.pid ? '<div class="fr-prof"><span>' + frEsc(x.streak || 0) + ' day streak</span><span>Best ' + frEsc(x.best || 0) + '</span>' + ((x.fav || []).length ? '<span>Loves: ' + frEsc(x.fav.join(", ")) + '</span>' : "") + '<div class="prof-badges">' + pillsHtml(x.badges, x.founding === true) + '</div><span class="note">Best together: ' + (p.best || 0) + (p.best === 1 ? " day" : " days") + ' · Joined ' + frEsc(x.joined || "") + '</span></div>' : "";
+    return '<div class="fr-row"><button class="fr-main" type="button" data-fr="prof" data-pid="' + f.pid + '" aria-expanded="' + (FR.open === "p:" + f.pid) + '">' + avatarSvg(x.avatar, "av sm") +
+      '<span class="fr-who"><b>' + frEsc(x.nick || "Friend") + '</b><small>' + frEsc(x.handle || "") + '</small><small class="fr-st' + (they && !mine ? " go" : "") + '">' + st + '</small>' + risk + '</span></button>' +
+      '<span class="fr-flame' + (n ? "" : " cold") + '" title="Shared streak"><i class="flame"></i><b>' + n + '</b></span>' +
+      '<button class="fr-dots" type="button" data-fr="menu" data-pid="' + f.pid + '" aria-label="More for ' + frEsc(x.nick || "friend") + '">⋯</button>' + prof + menu + "</div>";
+  }
+  function frPaint() {
+    var el = $("frBody"); if (!el) return;
+    var s = FR.state, h = "", p = S.profile || {};
+    if (s === "site") h = '<p class="note" style="margin:0">Friend streaks work on our website: <a href="' + MOVE_SITE + '" target="_blank" rel="noopener">yvonnechen16412-cmyk.github.io/glowup</a></p>';
+    else if (s === "signin") h = '<p style="margin:0">Sign in to add friends. You each do your workout every day and grow a shared flame together.</p>' + (FR.code ? '<p class="note" style="margin:0">Your friend\'s code <b>' + frEsc(FR.code) + '</b> is ready. Sign in, then tap Add friend.</p>' : "") + '<button class="btn" type="button" data-fr="signin">Sign in to add friends</button>';
+    else if (s === "loading") h = '<p class="note" style="margin:0">Loading your friends...</p>';
+    else if (s === "soon") h = '<p style="margin:0"><b>Coming soon!</b> Friend streaks are almost ready. Make your profile now, so your friends can find you as soon as it opens.</p>';
+    else if (s === "offline") h = '<p class="note" style="margin:0">Could not reach your friends right now. Check your internet.</p><button class="btn ghost" type="button" data-fr="retry">Try again</button>';
+    else if (s === "on" && !p.nick) h = '<p style="margin:0">First make your profile above: a nickname and an animal. That is all your friends will see.</p><button class="btn" type="button" data-fr="mkprof">Make my profile</button>';
+    else if (s === "on") {
+      var nud = frNudges();
+      if (nud.length) h += '<div class="fr-nudge">🔥 <b>' + frEsc((nud[0].prof && nud[0].prof.nick) || "Your friend") + '</b> did their workout! Your turn' + (nud.length > 1 ? " (+" + (nud.length - 1) + " more)" : "") + '. <button class="linkish" type="button" data-fr="go">Start a workout</button></div>';
+      h += FR.friends.length ? '<div class="fr-list">' + FR.friends.map(frRow).join("") + "</div>" : '<p class="note" style="margin:0">No friends yet. Invite up to ' + FR_MAX + ' friends. Each friend has their own flame with you. It grows when you BOTH move on the same day.</p>';
+      h += '<p class="note" style="margin:0">' + FR.friends.length + " of " + FR_MAX + " friends</p>";
+      if (FR.friends.length < FR_MAX) {
+        var inv = p.invite && p.invite.exp > Date.now() ? p.invite : null;
+        if (FR.open === "invite" && inv) h += '<div class="fr-code"><span class="note">Your friend code (works for 7 days)</span><b class="fr-big">' + frEsc(inv.code) + '</b><div class="qnav"><button class="btn" type="button" data-fr="share">Send invite link</button><button class="btn ghost" type="button" data-fr="newcode">New code</button></div><span class="note">Only send it to friends you know in real life.</span></div>';
+        else h += '<button class="btn" type="button" data-fr="invite"' + (FR.busy ? " disabled" : "") + '>Invite a friend</button>';
+        if (FR.look) h += '<div class="fr-look">' + avatarSvg(FR.look.avatar, "av sm") + '<span class="fr-who"><b>' + frEsc(FR.look.nick || "Friend") + '</b><small>' + frEsc(FR.look.handle || "") + '</small></span><div class="qnav"><button class="btn" type="button" data-fr="accept"' + (FR.busy ? " disabled" : "") + '>Add friend</button><button class="btn ghost" type="button" data-fr="nolook">No thanks</button></div></div>';
+        else h += '<div class="fr-have"><label class="note" for="frCodeIn">Got a code from a friend?</label><div class="fr-inrow"><input id="frCodeIn" class="prof-in" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="ABC123" value="' + frEsc(FR.code) + '"><button class="btn cyan" type="button" data-fr="look"' + (FR.busy ? " disabled" : "") + '>Check</button></div>' + (FR.msg ? '<p class="note prof-err" style="margin:0">' + frEsc(FR.msg) + "</p>" : "") + "</div>";
+      }
+    }
+    h += '<p class="note" style="margin:0">No chat. Only friends you add see your nickname, animal, streaks and badges.</p>';
+    el.innerHTML = h;
+  }
+  function frClick(e) {
+    var b = e.target.closest("[data-fr]"); if (!b) return;
+    var a = b.getAttribute("data-fr"), pid = b.getAttribute("data-pid");
+    if (a === "signin") acctSignIn();
+    else if (a === "retry") { FR.uidLoaded = null; if (FB && FB.failed) { FB.failed = false; FB.loading = null; fbLoad().then(function () { frRefresh(true); }, function () { FB.failed = true; frRefresh(true); }); } else frRefresh(true); }
+    else if (a === "mkprof") { profOpen(); }
+    else if (a === "go") { show("today"); scrollTo(0, 0); }
+    else if (a === "invite") frMakeInvite(false);
+    else if (a === "newcode") frMakeInvite(true);
+    else if (a === "share") frShare();
+    else if (a === "look") frLookup(($("frCodeIn") || {}).value);
+    else if (a === "accept") frAccept();
+    else if (a === "nolook") { FR.look = null; FR.code = ""; FR.msg = ""; frPaint(); }
+    else if (a === "prof") { FR.open = FR.open === "p:" + pid ? "" : "p:" + pid; FR.confirm = ""; frPaint(); }
+    else if (a === "menu") { FR.open = FR.open === "m:" + pid ? "" : "m:" + pid; FR.confirm = ""; frPaint(); }
+    else if (a === "rm") { FR.confirm = "rm:" + pid; frPaint(); }
+    else if (a === "bl") { FR.confirm = "bl:" + pid; frPaint(); }
+    else if (a === "rmyes") frRemove(pid, false);
+    else if (a === "blyes") frRemove(pid, true);
+    else if (a === "rep") frReport(pid);
+  }
+  if ($("frBody")) {
+    $("frBody").addEventListener("click", frClick);
+    $("frBody").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "frCodeIn") frLookup(e.target.value); });
+    $("profEditBtn").addEventListener("click", profOpen);
+    $("profCancel").addEventListener("click", function () { profClose(); profRender(); });
+    $("profSave").addEventListener("click", profSave);
+    $("profNickIn").addEventListener("keydown", function (e) { if (e.key === "Enter") profSave(); });
+    $("avPick").addEventListener("click", function (e) { var b = e.target.closest("[data-av]"); if (b) { profDraft.base = b.getAttribute("data-av"); profPickers(); } });
+    $("colPick").addEventListener("click", function (e) { var b = e.target.closest("[data-col]"); if (b) { profDraft.color = b.getAttribute("data-col"); profPickers(); } });
+    // Account deleted: also remove my profile and invite (best effort). Friend pairs stay readable only by the friend until they remove them.
+    $("acctDelYes").addEventListener("click", function () { var db = frDb(), me = frUid(); if (!db || !me) return; db.del("profiles", me).catch(function () {}); if (S.profile && S.profile.invite) db.del("invites", S.profile.invite.code).catch(function () {}); });
+    if (/frtest/.test(location.hash)) window.__frTest = { use: function (db, uid) { FR.db = db; FR.fake = uid; FR.uidLoaded = null; frRefresh(true); }, FR: FR, step: frPairStep, nick: nickCheck, refresh: frRefresh, lookup: frLookup };
+    // Invite link: ...#friend=ABC123 opens Progress with the code filled in.
+    var frHash = /friend=([A-Za-z0-9]{6})/.exec(location.hash);
+    if (frHash) {
+      FR.code = frHash[1].toUpperCase(); FR.autoLook = true;
+      try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) {}
+      setTimeout(function () { if (S.ageOk && S.answers) { show("me"); var c = $("frCard"); if (c) c.scrollIntoView({ block: "start" }); } }, 600);
+    }
+    profRender(); frRefresh();
+  }
+
   var FB_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSd45WEIzLd6XvGUiu5dfe6XV5ofp3GY-gUQGtSVs5xD2HGerQ/";
   var FB_E = { stars: "entry.418083094", fix: "entry.1061458710", love: "entry.2048240633", mail: "entry.385265416" };
   var fbStar = 0;
