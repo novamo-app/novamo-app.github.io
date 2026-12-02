@@ -3947,15 +3947,15 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
     ["h3", "fast", "Burger meal with soda", "Burger with water and a side salad", "Keep the burger. Swap the drink and you skip a big sugar hit."],
     ["h4", "fast", "Pepperoni pizza", "Thin crust with chicken and veggies", "More protein and veggies, and you still get pizza night."],
     ["h5", "fast", "Fried nuggets", "Grilled chicken pieces", "Protein stays. The deep-fried coat goes."],
-    ["h6", "meal", "Fried rice", "Rice with steamed chicken and greens", "Like chicken rice. Real protein, less oil."],
-    ["h7", "meal", "Mee goreng (fried noodles)", "Soup noodles with egg and greens", "Warm, filling, and lighter. The egg adds protein."],
-    ["h8", "meal", "Nasi lemak with fried chicken", "Nasi lemak with egg, peanuts and cucumber", "Still nasi lemak. Egg and peanuts bring the protein."],
+    ["h6", "meal", "Fried rice with lots of oil", "Fried rice with less oil, egg and veggies", "Same fried rice you love. Use a little oil, crack in an egg and toss in lots of veggies."],
+    ["h7", "meal", "Mee goreng (fried noodles)", "Clear soup noodles with egg and greens", "Pick a clear soup, not a creamy one. Enjoy the noodles and leave some of the salty soup."],
+    ["h8", "meal", "Nasi lemak with fried chicken", "Nasi lemak with grilled chicken", "Keep the egg, peanuts, cucumber and sambal. Grilled chicken gives the same protein with less oil."],
     ["h9", "meal", "Instant noodles only", "Instant noodles + egg + veggies", "Crack in an egg, add greens, use half the flavor pack."],
     ["h10", "meal", "Fried dumplings", "Steamed dumplings", "Same filling, same yum, cooked without the oil bath."],
-    ["h11", "snack", "Potato chips", "Popcorn or roasted peanuts", "Crunchy and salty, but with more fiber or protein."],
+    ["h11", "snack", "Potato chips", "Plain air-popped popcorn or roasted peanuts", "Still crunchy. Skip the butter and caramel: plain popcorn is a whole grain."],
     ["h12", "snack", "Candy bar", "Banana with peanut butter", "Sweet plus protein, so you stay full longer."],
     ["h13", "snack", "Ice cream sundae", "Greek yogurt with berries and honey", "Creamy and sweet, with lots of protein."],
-    ["h14", "snack", "Cookies", "Apple slices with cheese", "Sweet and crunchy, and the cheese adds protein."],
+    ["h14", "snack", "Cookies", "A few squares of dark chocolate", "Rich and sweet, so a little goes a long way. Add a few nuts for protein."],
     ["h15", "drink", "Soda", "Sparkling water with lemon or lime", "Still fizzy. Way less sugar."],
     ["h16", "drink", "Full sugar bubble tea", "Bubble tea at 25% or 50% sugar", "Keep your boba. Just ask for less sugar."],
     ["h17", "drink", "Milkshake", "Smoothie with milk, yogurt and banana", "Thick and cold, with real fruit and protein."],
@@ -4092,15 +4092,15 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
     A.h3 = wrapSvg(g(46, 42, 1, P.burger()) + g(84, 40, 0.9, P.glass("#BDF3FF", 12)) + g(84, 40, 0.9, P.bubbles()), YL);
     A.h4 = wrapSvg(g(60, 40, 1.15, P.pizza(), 8), YL);
     A.h5 = wrapSvg(g(60, 48, 1, P.plate()) + g(48, 42, 1, P.chk(), -10) + g(66, 44, 1, P.chk(), 12) + g(58, 36, 1, P.chk(), 4) + g(78, 46, 0.7, P.greens()), YL);
-    A.h6 = wrapSvg(g(60, 50, 1, P.plate()) + g(46, 48, 1, P.rice()) + g(70, 44, 1, P.chk(), 10) + g(74, 50, 1, P.chk(), -6) + g(56, 52, 0.7, P.greens()), CY);
+    A.h6 = wrapSvg(g(60, 50, 1, P.plate()) + g(52, 46, 1.1, P.rice()) + g(70, 44, 0.8, P.eggF()) + g(44, 52, 0.7, P.greens()) + g(64, 54, 0.6, P.greens()), CY);
     A.h7 = wrapSvg(g(60, 40, 1.15, P.bowl("#C8F1FF") + P.noodles() + g(8, -1, 0.7, P.eggH(), 90) + g(-10, -1, 0.55, P.greens())), CY);
-    A.h8 = wrapSvg(g(60, 50, 1, P.plate()) + g(56, 46, 1, P.rice()) + g(76, 44, 0.9, P.eggH()) + g(38, 52, 1, P.cuc()) + g(46, 55, 1, P.cuc()) + g(74, 56, 1, P.nut()) + g(82, 54, 1, P.nut(), 40) + o("circle", 'cx="64" cy="54" r="4"', "#FF5A4E"), LM);
+    A.h8 = wrapSvg(g(60, 50, 1, P.plate()) + g(54, 46, 1, P.rice()) + g(76, 44, 0.8, P.eggH()) + g(70, 52, 0.9, P.chk(), 8) + g(38, 52, 1, P.cuc()) + g(46, 55, 1, P.cuc()) + g(82, 54, 1, P.nut()) + g(86, 50, 1, P.nut(), 40) + o("circle", 'cx="60" cy="54" r="3.5"', "#FF5A4E"), LM);
     A.h9 = wrapSvg(g(60, 42, 1.15, P.bowl("#FFE9A8", "#FF3D9A") + P.noodles() + g(6, -2, 0.75, P.eggF()) + g(-11, -1, 0.5, P.greens())), PK);
     A.h10 = wrapSvg(g(60, 46, 1, P.basket()) + g(46, 40, 1, P.dumpling()) + g(62, 39, 1, P.dumpling()) + g(76, 40, 1, P.dumpling()), YL);
     A.h11 = wrapSvg(g(44, 46, 1, o("path", 'd="M-12 -6 L12 -6 L9 18 L-9 18 Z"', "#FF3D9A") + l("M-4 -6 L-3 18 M4 -6 L3 18") + g(0, -8, 1, P.pop())) + g(80, 50, 1, P.nut()) + g(88, 44, 1, P.nut(), 50) + g(74, 42, 1, P.nut(), -30) + g(86, 54, 1, P.nut(), 15), YL);
     A.h12 = wrapSvg(g(48, 46, 1.1, P.banana()) + g(84, 42, 0.8, P.jar("#D9A15B", "#B6FF00")), YL);
     A.h13 = wrapSvg(g(60, 44, 1.1, P.cup("#fff", "#FFFDF5", "#00D5FF") + g(-5, -18, 1, P.berry("#FF3D9A")) + g(1, -19, 1, P.berry()) + g(6, -17, 1, P.berry("#FF3D9A")) + g(-1, -15, 1, P.berry())), PK);
-    A.h14 = wrapSvg(g(46, 46, 1, P.apple(), -10) + g(52, 54, 1, P.apple(), 8) + g(80, 48, 1, P.cheese()), PK);
+    A.h14 = wrapSvg(g(52, 42, 1, o("rect", 'x="-20" y="-13" width="40" height="26" rx="2.5"', "#7A4528") + l("M-20 0 L20 0 M-6.7 -13 L-6.7 13 M6.7 -13 L6.7 13")) + g(84, 50, 1, P.nut()) + g(90, 44, 1, P.nut(), 50) + g(80, 42, 1, P.nut(), -30), PK);
     A.h15 = wrapSvg(g(56, 42, 1.1, P.glass("#BDF3FF", 13) + P.bubbles()) + g(70, 24, 1, P.lime()) + g(82, 54, 0.8, P.lime()), LM);
     A.h16 = wrapSvg(g(60, 46, 1, P.boba()), YL);
     A.h17 = wrapSvg(g(60, 46, 1.05, P.cup("#FF8CC3", "#FFD1E6") + g(3, -14, 1, P.straw("#B6FF00"), 12)) + g(84, 52, 0.6, P.banana()), PK);
