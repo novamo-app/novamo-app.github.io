@@ -3943,7 +3943,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
   // [id, category, from, to, why]
   var HACKS = [
     ["h1", "fast", "Fried chicken", "Grilled chicken wrap", "Same chicken you love, less grease, plus veggies in the wrap."],
-    ["h2", "fast", "Large fries", "Small fries + corn or salad", "Still get your fries. The side adds color and fiber."],
+    ["h2", "fast", "Deep-fried fries", "Air-fried fries", "Crispy like fries with way less oil. Easy to make at home in an air fryer or oven."],
     ["h3", "fast", "Burger meal with soda", "Burger with water and a side salad", "Keep the burger. Swap the drink and you skip a big sugar hit."],
     ["h4", "fast", "Pepperoni pizza", "Thin crust with chicken and veggies", "More protein and veggies, and you still get pizza night."],
     ["h5", "fast", "Fried nuggets", "Grilled chicken pieces", "Protein stays. The deep-fried coat goes."],
@@ -4088,7 +4088,7 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
     var CY = "#E6FAFF", LM = "#F2FFD6", PK = "#FFE8F2", YL = "#FFF6D6";
     var A = {};
     A.h1 = wrapSvg(g(60, 40, 1.1, P.wrap(), -18), LM);
-    A.h2 = wrapSvg(g(44, 46, 1, o("path", 'd="M-12 -4 L12 -4 L10 20 L-10 20 Z"', "#FF3D9A") + g(-6, -6, 1, P.fry(), -8) + g(0, -8, 1, P.fry()) + g(6, -6, 1, P.fry(), 8)) + g(80, 42, 1, P.corn(), 25), PK);
+    A.h2 = wrapSvg(g(60, 44, 1.25, o("path", 'd="M-12 -4 L12 -4 L10 20 L-10 20 Z"', "#FF3D9A") + g(-8, -5, 1, P.fry(), -12) + g(-3, -8, 1, P.fry(), -4) + g(2, -9, 1, P.fry(), 3) + g(7, -6, 1, P.fry(), 10) + g(0, -4, 1, P.fry(), -1)), PK);
     A.h3 = wrapSvg(g(46, 42, 1, P.burger()) + g(84, 40, 0.9, P.glass("#BDF3FF", 12)) + g(84, 40, 0.9, P.bubbles()), YL);
     A.h4 = wrapSvg(g(60, 40, 1.15, P.pizza(), 8), YL);
     A.h5 = wrapSvg(g(60, 48, 1, P.plate()) + g(48, 42, 1, P.chk(), -10) + g(66, 44, 1, P.chk(), 12) + g(58, 36, 1, P.chk(), 4) + g(78, 46, 0.7, P.greens()), YL);
