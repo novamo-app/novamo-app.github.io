@@ -1344,11 +1344,47 @@ svg.av.sm { width: 46px; height: 46px; }
 .gym-next { grid-column: 1 / -1; display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; background: rgba(182,255,0,.28); border: 1px solid rgba(120,180,0,.6); color: #0B1220; }
 .gym-next span { color: #4B5870; font-size: .92rem; }
 @media (max-width: 600px) { .sore-strip .btn { width: 100%; } }
+/* GLOW GUIDE v2 + GENDER QUESTION (2026-12-04 night run 2:37) */
+.gg-dym { display: grid; gap: 8px; }
+.gen-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.genb { padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(11,18,32,.15); background: #fff; color: #0B1220; font: inherit; font-size: .92rem; cursor: pointer; }
+.genb[aria-pressed="true"] { background: #B6FF00; border-color: rgba(120,180,0,.8); font-weight: 700; }
+/* SLEEP MODE + PRIVATE PROFILE PHOTO (2026-12-04 night run 4:37) */
+.sl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; width: 100%; margin-top: 4px; }
+.sl-go { background: #1B2440 !important; color: #fff !important; border-color: #1B2440 !important; box-shadow: 0 6px 18px -8px rgba(27,36,64,.7) !important; }
+.sl-streak { font-size: .9rem; color: #4B5870; }
+html.sl-lock, html.sl-lock body { overflow: hidden; }
+.sl-ov { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+  background: radial-gradient(ellipse at 50% 30%, #1B2440 0%, #0B1220 60%, #060A14 100%); color: #E8EEF9; }
+.sl-ov[hidden] { display: none; }
+.sl-ov.morning { background: radial-gradient(ellipse at 50% 25%, #FFF6D8 0%, #F7FBFF 70%); color: #0B1220; }
+.sl-in { width: 100%; max-width: 440px; display: grid; gap: 14px; justify-items: center; text-align: center; margin: auto; }
+.sl-moon { font-size: 3rem; line-height: 1; }
+.sl-clock { font-family: var(--future, inherit); font-size: 2.6rem; font-weight: 700; letter-spacing: .04em; color: #C9D6F2; }
+.sl-in h2 { margin: 0; font-size: 1.6rem; color: inherit; }
+.sl-in p { margin: 0; color: inherit; opacity: .88; line-height: 1.5; }
+.sl-breathe { display: grid; justify-items: center; gap: 8px; }
+.sl-breathe span { width: 70px; height: 70px; border-radius: 50%; background: rgba(0,213,255,.18); border: 2px solid rgba(0,213,255,.5); animation: slb 10s ease-in-out infinite; }
+.sl-breathe small { opacity: .75; }
+@keyframes slb { 0%, 100% { transform: scale(.7); } 40% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .sl-breathe span { animation: none; } }
+.sl-tips { width: 100%; text-align: left; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 10px 14px; }
+.sl-tips summary { cursor: pointer; font-weight: 700; }
+.sl-tips p, .sl-tips li { font-size: .92rem; line-height: 1.45; }
+.sl-tips ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.sl-wake { min-width: 220px; }
+.sl-cancel { background: none; border: 0; color: inherit; opacity: .7; text-decoration: underline; font: inherit; font-size: .9rem; cursor: pointer; }
+.ph-box { display: grid; gap: 6px; }
+.ph-box .qnav { flex-wrap: wrap; }
+.prof-av img.prof-ph { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; display: block; border: 2px solid #B6FF00; }
+.ph-box .qnav .btn { padding: 8px 14px; min-height: 0; font-size: .9rem; flex: 0 1 auto; width: auto; }
+.nav-ph { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1.5px solid #B6FF00; }
+.nav-ph[hidden] { display: none; }
 </style>
 
 <header class="top wrap">
   <div class="logo">GLOW<span>UP</span></div>
-  <div class="streak-pill" id="topStreak" aria-label="Streak"><i class="flame"></i><span id="topStreakNum">0</span></div>
+  <div class="streak-pill" id="topStreak" aria-label="Streak"><img class="nav-ph" id="navPh" alt="" hidden><i class="flame"></i><span id="topStreakNum">0</span></div>
 </header>
 
 <main class="wrap">
@@ -1825,6 +1861,9 @@ svg.av.sm { width: 46px; height: 46px; }
       <div class="prof-top"><div class="prof-av" id="profAv"></div><div class="stack" style="gap:2px;min-width:0"><h3 id="profNick">Make your profile</h3><p class="note" id="profHandle" style="margin:0"></p></div></div>
       <div class="prof-stats" id="profStats"></div>
       <div class="prof-badges" id="profBadges"></div>
+      <div class="ph-box"><div class="qnav"><button class="btn ghost" id="phAdd" type="button">📷 Add my photo (only you can see it)</button><button class="btn ghost" id="phDel" type="button" hidden>Remove photo</button></div>
+        <input type="file" id="phFile" accept="image/*" hidden>
+        <p class="note" id="phNote" style="margin:0">Only you can see this photo. Friends see your animal. Your photo stays on this phone or laptop only, so it won't show on your other devices.</p></div>
       <button class="btn ghost" id="profEditBtn" type="button">Make my profile</button>
       <div id="profEdit" class="stack" hidden>
         <label class="note" for="profNickIn"><b>Nickname</b> (3 to 16 letters or numbers, not your real full name)</label>
@@ -1834,6 +1873,8 @@ svg.av.sm { width: 46px; height: 46px; }
         <div class="av-grid" id="avPick"></div>
         <span class="note"><b>Your color</b></span>
         <div class="col-row" id="colPick"></div>
+        <span class="note"><b>How do you describe yourself?</b> (optional, only changes the Glow Guide, friends never see it)</span>
+        <div class="gen-row" id="genPick" role="group" aria-label="How do you describe yourself"></div>
         <div class="qnav"><button class="btn" id="profSave" type="button">Save profile</button><button class="btn ghost" id="profCancel" type="button">Cancel</button></div>
       </div>
       <p class="note" style="margin:0">Only friends you add can see your profile. Never your real name, photo, email, age, school or where you live.</p>
@@ -2041,6 +2082,11 @@ svg.av.sm { width: 46px; height: 46px; }
   var Q = [
     { id: "age", type: "age", q: "How old are you?", why: "So your moves fit your age. We never ask your weight or height.",
       opts: [["13", "13"], ["14", "14"], ["15", "15"], ["16", "16"], ["17", "17"], ["18", "18"], ["19", "19+"]] },
+    { id: "gender", q: "How do you describe yourself? (optional)", why: "It only changes which Glow Guide topics show first. Your workouts are the same for everyone, and friends never see this.", opts: [
+      ["girl", "🙋‍♀️", "Girl", "Period + exercise answers show first in the Guide."],
+      ["boy", "🙋‍♂️", "Boy", "Nothing else changes."],
+      ["other", "🙋", "Another way", "Period + exercise answers show first in the Guide."],
+      ["skip", "🤐", "Prefer not to say", "Totally fine. Nothing changes."]] },
     { id: "goals", type: "goals", q: "What do you want most?", why: "Pick as many as you want, even all of them! Your missions mix them every day.", opts: [
       ["strength", "💪", "Get stronger", "This means push, squat and hold moves."],
       ["energy", "⚡", "More energy", "This means moves that wake your body up."],
@@ -2227,7 +2273,7 @@ svg.av.sm { width: 46px; height: 46px; }
   var qi = 0, draft = {}, ready = false;
   // Quiz v3 (2026-11-28): multi-select screens say so and count picks; optional screens have a skip link with a smart default.
   var MULTI_Q = { goals: 1, place: 1, fav: 1, struggle: 1 };
-  var SKIP_Q = { fav: ["notsure", "Not sure? Skip this one"], time: ["any", "Not sure? Skip this one"] };
+  var SKIP_Q = { gender: ["skip", "Skip"], fav: ["notsure", "Not sure? Skip this one"], time: ["any", "Not sure? Skip this one"] };
   function pickedCount(q) { return q.id === "fav" ? favsOf(draft).length : q.id === "struggle" ? strugglesOf(draft).length : q.id === "goals" ? (draft.goals || []).length : q.id === "place" ? (draft.places || []).length : 0; }
   function answered(q) { return q.id === "fav" ? favsOf(draft).length > 0 : q.id === "struggle" ? strugglesOf(draft).length > 0 : q.id === "goals" ? !!(draft.goals && draft.goals.length) : q.id === "place" ? !!(draft.places && draft.places.length) : !!draft[q.id]; }
   // Multi-place (2026-11-26): draft.places = some of bedroom/park/gym. place = the one place, or "mix" when 2+.
@@ -2298,6 +2344,7 @@ svg.av.sm { width: 46px; height: 46px; }
   }
   function renderQuiz() {
     ready = false;
+    if (draft.gender == null && S.gender) draft.gender = S.gender; // GENDER QUESTION: show what they picked before
     var q = Q[qi];
     $("qProgress").innerHTML = Q.map(function (_, i) { return '<i class="' + (i <= qi ? "on" : "") + '"></i>'; }).join("");
     var multi = MULTI_Q[q.id], nPick = multi ? pickedCount(q) : 0;
@@ -2368,6 +2415,7 @@ svg.av.sm { width: 46px; height: 46px; }
       age: S.birth ? String(birthAge()) : (draft.age || ""), custom: (draft.custom || "").trim().slice(0, 120), customNote: draft.custom && draft.customRead ? draft.customNote || "" : "",
       customRead: draft.customRead || "", struggle: strugglesOf(draft)[0] || "", time: draft.time || "" };
     S.answers.ageSetOn = oldA.age === S.answers.age && oldA.ageSetOn ? oldA.ageSetOn : todayKey(); // when they told us their age
+    if (draft.gender) S.gender = draft.gender; // GENDER QUESTION (2026-12-04): its own key, never in answers, never sent to friends or the form
     if (S.swaps) delete S.swaps[todayKey()]; // new answers = fresh plan today
     save(); renderReady(); window.scrollTo(0, 0);
     toast("Plan updated!" + (placesOf(S.answers).length > 1 ? " On Workouts, tap where you are today." : ""));
@@ -2433,6 +2481,7 @@ svg.av.sm { width: 46px; height: 46px; }
       ["Side leg raises", "s", "Hands on hips. Lift one long leg out to the side, lower slowly. Switch legs halfway."],
       ["Plank shoulder taps", "s", "High plank. Tap one shoulder, then the other. Hips stay still."],
       ["Standing cross crunch", "es", "Hands by your head. Knee up to the other elbow, then switch."],
+      ["Wall lat stretch", "f", "Hands on a wall, walk back, push your hips back. Chest sinks between your arms."],
       ["Side arm raises", "s", "Arms by your sides. Lift them out to shoulder height like wings, lower slowly."],
       ["Toy soldiers", "ef", "Stand tall. Kick one straight leg up and reach the other hand toward it. Switch."],
       ["Wall calf stretch", "f", "Hands on a wall, one foot back, heel down. Lean in gently. Switch legs."],
@@ -2494,6 +2543,7 @@ svg.av.sm { width: 46px; height: 46px; }
       ["Side leg raises", "s", "Hands on hips. Lift one long leg out to the side, lower slowly. Switch legs halfway."],
       ["Plank shoulder taps", "s", "High plank. Tap one shoulder, then the other. Hips stay still."],
       ["Standing cross crunch", "es", "Hands by your head. Knee up to the other elbow, then switch."],
+      ["Wall lat stretch", "f", "Hands on a wall, walk back, push your hips back. Chest sinks between your arms."],
       ["Side arm raises", "s", "Arms by your sides. Lift them out to shoulder height like wings, lower slowly."],
       ["Toy soldiers", "ef", "Stand tall. Kick one straight leg up and reach the other hand toward it. Switch."],
       ["Wall calf stretch", "f", "Hands on a wall, one foot back, heel down. Lean in gently. Switch legs."],
@@ -2552,12 +2602,16 @@ svg.av.sm { width: 46px; height: 46px; }
       ["Side leg raises", "s", "Hands on hips. Lift one long leg out to the side, lower slowly. Switch legs halfway."],
       ["Plank shoulder taps", "s", "High plank. Tap one shoulder, then the other. Hips stay still."],
       ["Standing cross crunch", "es", "Hands by your head. Knee up to the other elbow, then switch."],
+      ["Wall lat stretch", "f", "Hands on a wall, walk back, push your hips back. Chest sinks between your arms."],
       ["Side arm raises", "s", "Arms by your sides. Lift them out to shoulder height like wings, lower slowly."],
       ["Toy soldiers", "ef", "Stand tall. Kick one straight leg up and reach the other hand toward it. Switch."],
       ["Wall calf stretch", "f", "Hands on a wall, one foot back, heel down. Lean in gently. Switch legs."],
       ["Knee hug", "f", "Lie on your back. Hug both knees to your chest and breathe."],
       ["Goblet squat", "s", "Hold one light dumbbell at your chest. Sit back and down, chest up."],
       ["Romanian deadlift", "s", "Light dumbbells. Soft knees, push your hips back, flat back."],
+      ["Dumbbell shoulder press", "s", "Light dumbbells at your ears. Press up, lower slowly. Ribs down."],
+      ["Dumbbell floor press", "s", "Lie on a mat, knees bent. Press light dumbbells up over your chest."],
+      ["Lat pulldown", "s", "Sit tall at the machine. Pull the bar to your upper chest, let it up slowly."],
       ["Flutter kicks", "se", "On your back, low back down. Lift long legs a little and kick small and fast."],
       ["Standing side bend", "fc", "One arm up and over, bend to the side like a rainbow. Breathe."],
       ["Downward dog", "fs", "Hands and feet down, hips up high like an upside-down V. Pedal your heels."],
@@ -2598,7 +2652,9 @@ svg.av.sm { width: 46px; height: 46px; }
     "Plank shoulder taps": "shouldertap", "Standing cross crunch": "crosscrunch",
     "Side arm raises": "latraise", "Toy soldiers": "soldier",
     "Wall calf stretch": "calfwall", "Knee hug": "kneehug",
-    "Goblet squat": "gobletsq", "Romanian deadlift": "rdl"
+    "Goblet squat": "gobletsq", "Romanian deadlift": "rdl",
+    "Dumbbell shoulder press": "dbpress", "Wall lat stretch": "latwall",
+    "Dumbbell floor press": "dbfloor", "Lat pulldown": "pulldown"
   };
   var BLOCK_NAMES = {
     strength: ["Strong start", "Power up", "Hold it steady"],
@@ -2612,14 +2668,14 @@ svg.av.sm { width: 46px; height: 46px; }
   };
   var GOAL_TAG = { strength: "s", energy: "e", confidence: "c", flex: "f", focus: "es", sleep: "f", stress: "fc", sport: "es" }; // Quiz v3: new goals map onto the move tags
   function goalHit(m, g) { return (GOAL_TAG[g] || "").split("").some(function (c) { return m[1].indexOf(c) >= 0; }); }
-  var AGE_NO_YOUNG = { "Light dumbbell rows": 1, "Goblet squat": 1, "Romanian deadlift": 1 };
-  var AGE_TIP = { "Goblet squat": { mid: "Very light dumbbell only. Good form first, ask a gym staff to check.", older: "Pick a light dumbbell you can lift 10 times easily." }, "Romanian deadlift": { mid: "Very light dumbbells only. Flat back first, ask a gym staff to check.", older: "Light dumbbells. Flat back beats a heavy weight." }, "Light dumbbell rows": { mid: "Very light weight only. Good form first, ask a gym staff to check.", older: "Pick a light weight you can lift 12 times easily." } };
+  var AGE_NO_YOUNG = { "Light dumbbell rows": 1, "Goblet squat": 1, "Romanian deadlift": 1, "Dumbbell shoulder press": 1, "Dumbbell floor press": 1, "Lat pulldown": 1 };
+  var AGE_TIP = { "Dumbbell floor press": { mid: "Very light dumbbells only. Lower slowly, elbows touch the mat softly.", older: "Light dumbbells you can press 10 times easily." }, "Lat pulldown": { mid: "Lightest weight on the machine. Ask gym staff to set it up.", older: "A light weight you can pull 10 times with control." }, "Dumbbell shoulder press": { mid: "Very light dumbbells only. Ribs down, ask a gym staff to check.", older: "Light dumbbells you can press 10 times easily." }, "Goblet squat": { mid: "Very light dumbbell only. Good form first, ask a gym staff to check.", older: "Pick a light dumbbell you can lift 10 times easily." }, "Romanian deadlift": { mid: "Very light dumbbells only. Flat back first, ask a gym staff to check.", older: "Light dumbbells. Flat back beats a heavy weight." }, "Light dumbbell rows": { mid: "Very light weight only. Good form first, ask a gym staff to check.", older: "Pick a light weight you can lift 12 times easily." } };
 
   function rng(seed) { return function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; }
   function dayNum() { var d = new Date(); return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
   // Plan fixes (2026-11-26, Yvonne): answers change the plan, favorite way to move shows up, swap any move, no-mat mode.
   function findMove(name) { var all = MOVES.bedroom.concat(MOVES.park, MOVES.gym); for (var i = 0; i < all.length; i++) if (all[i][0] === name) return all[i]; return null; }
-  var ANYWHERE = { "Wall calf stretch": 1, "Knee hug": 1, "Side arm raises": 1, "Toy soldiers": 1, "Plank shoulder taps": 1, "Standing cross crunch": 1, "Single-leg balance": 1, "Side leg raises": 1, "Overhead punches": 1, "Seal jacks": 1, "Fast feet": 1, "Triangle pose": 1, "Flutter kicks": 1, "Step touch": 1, "Ski hops": 1, "Standing side bend": 1, "Knee strikes": 1, "Breaststroke arms": 1, "Chair pose": 1, "Side kicks": 1, "Downward dog": 1, "Inchworm": 1, "Pretend jump rope": 1, "Sumo squats": 1, "Grapevine": 1, "Front kicks": 1, "Swim strokes": 1, "Warrior 2": 1, "Tree pose": 1, "Frog jumps": 1, "Spider jump": 1, "Crab walk": 1, "Hero landing": 1, "Squats": 1, "Glute bridge": 1, "Plank hold": 1, "Jumping jacks": 1, "Knee push-ups": 1, "Superman": 1, "Side lunges": 1, "Dead bug": 1, "Bear crawl": 1, "Cat and cow": 1, "Toe touch stretch": 1, "Hip flexor stretch": 1, "Mat stretch": 1, "Wall push-ups": 1, "March in place": 1, "Squat jumps": 1, "Side shuffles": 1, "Dance break": 1, "Power pose + breathe": 1,
+  var ANYWHERE = { "Wall lat stretch": 1, "Wall calf stretch": 1, "Knee hug": 1, "Side arm raises": 1, "Toy soldiers": 1, "Plank shoulder taps": 1, "Standing cross crunch": 1, "Single-leg balance": 1, "Side leg raises": 1, "Overhead punches": 1, "Seal jacks": 1, "Fast feet": 1, "Triangle pose": 1, "Flutter kicks": 1, "Step touch": 1, "Ski hops": 1, "Standing side bend": 1, "Knee strikes": 1, "Breaststroke arms": 1, "Chair pose": 1, "Side kicks": 1, "Downward dog": 1, "Inchworm": 1, "Pretend jump rope": 1, "Sumo squats": 1, "Grapevine": 1, "Front kicks": 1, "Swim strokes": 1, "Warrior 2": 1, "Tree pose": 1, "Frog jumps": 1, "Spider jump": 1, "Crab walk": 1, "Hero landing": 1, "Squats": 1, "Glute bridge": 1, "Plank hold": 1, "Jumping jacks": 1, "Knee push-ups": 1, "Superman": 1, "Side lunges": 1, "Dead bug": 1, "Bear crawl": 1, "Cat and cow": 1, "Toe touch stretch": 1, "Hip flexor stretch": 1, "Mat stretch": 1, "Wall push-ups": 1, "March in place": 1, "Squat jumps": 1, "Side shuffles": 1, "Dance break": 1, "Power pose + breathe": 1,
     "Bird dog": 1, "Prone Y-T-W raises": 1, "Good mornings": 1, "Mountain climbers": 1, "Side plank (knees down)": 1, "Reverse crunch": 1, "Heel taps": 1, "Arm circles": 1, "Shadow boxing": 1, "High knees": 1, "Butt kicks": 1, "Beginner burpee": 1, "Calf raises": 1, "Step jacks": 1, "Reverse lunges": 1, "Skater steps": 1, "Star jumps": 1, "Child's pose": 1, "Cobra stretch": 1, "Cross-body shoulder stretch": 1, "Standing quad stretch": 1, "Chest opener stretch": 1 };
   function okAt(name, place) { return ANYWHERE[name] || MOVES[place].some(function (m) { return m[0] === name; }); }
   var FAV_MOVES = { dance: ["Dance break", "Side shuffles", "Star jumps", "Step jacks", "Skater steps"], running: ["Short sprints", "Skips", "Fast walk", "March in place", "High knees", "Butt kicks"], sports: ["Side shuffles", "Squat jumps", "Skips", "Short sprints", "Shadow boxing", "High knees", "Skater steps"],
@@ -2638,10 +2694,12 @@ svg.av.sm { width: 46px; height: 46px; }
   FAV_MOVES.home.push("Side arm raises", "Toy soldiers"); FAV_MOVES.sports.push("Toy soldiers"); // 2026-12-02 night run 4:37
   FAV_MOVES.yoga.push("Knee hug", "Wall calf stretch"); FAV_MOVES.running.push("Wall calf stretch"); FAV_MOVES.gymfav.push("Wall calf stretch"); // 2026-12-03 night run 2:37
   FAV_MOVES.gymfav.push("Goblet squat", "Romanian deadlift"); // 2026-12-03 night run 4:37
+  FAV_MOVES.gymfav.push("Dumbbell shoulder press", "Wall lat stretch"); FAV_MOVES.yoga.push("Wall lat stretch"); FAV_MOVES.swimming.push("Wall lat stretch"); // 2026-12-04 night run 2:37
+  FAV_MOVES.gymfav.push("Dumbbell floor press", "Lat pulldown"); FAV_MOVES.swimming.push("Lat pulldown"); // 2026-12-04 night run 4:37
   FAV_MOVES.sports.push("Fast feet"); FAV_MOVES.running.push("Fast feet"); FAV_MOVES.martial.push("Fast feet"); FAV_MOVES.yoga.push("Triangle pose"); FAV_MOVES.home.push("Triangle pose", "Flutter kicks"); FAV_MOVES.swimming.push("Flutter kicks"); // 2026-11-29 night run 3
   FAV_MOVES.martial.push("Front kicks"); FAV_MOVES.sports.push("Front kicks", "Tree pose"); FAV_MOVES.swimming.push("Swim strokes"); FAV_MOVES.yoga.push("Warrior 2", "Tree pose"); FAV_MOVES.home.push("Warrior 2");
   FAV_MOVES.dance.push("Grapevine", "Pretend jump rope"); FAV_MOVES.running.push("Pretend jump rope"); FAV_MOVES.sports.push("Pretend jump rope"); FAV_MOVES.martial.push("Pretend jump rope", "Sumo squats"); FAV_MOVES.home.push("Sumo squats", "Grapevine"); FAV_MOVES.gymfav.push("Sumo squats"); FAV_MOVES.cycling.push("Sumo squats");
-  var NO_MAT_ALT = { "Plank shoulder taps": ["Wall push-ups", "Standing cross crunch", "Overhead punches"], "Flutter kicks": ["High knees", "Knee strikes", "March in place"], "Downward dog": ["Toe touch stretch", "Hamstring stretch", "Wall angels"], "Inchworm": ["Toe touch stretch", "Wall push-ups", "March in place"], "Knee push-ups": ["Wall push-ups", "Jumping jacks"], "Hip flexor stretch": ["Leg swings", "Toe touch stretch", "Side lunges"], "Cat and cow": ["Toe touch stretch", "Side lunges", "Leg swings"],
+  var NO_MAT_ALT = { "Dumbbell floor press": ["Dumbbell shoulder press", "Bench push-ups", "Wall push-ups"], "Plank shoulder taps": ["Wall push-ups", "Standing cross crunch", "Overhead punches"], "Flutter kicks": ["High knees", "Knee strikes", "March in place"], "Downward dog": ["Toe touch stretch", "Hamstring stretch", "Wall angels"], "Inchworm": ["Toe touch stretch", "Wall push-ups", "March in place"], "Knee push-ups": ["Wall push-ups", "Jumping jacks"], "Hip flexor stretch": ["Leg swings", "Toe touch stretch", "Side lunges"], "Cat and cow": ["Toe touch stretch", "Side lunges", "Leg swings"],
     "Glute bridge": ["Squats", "Side lunges", "Wall sit"], "Plank hold": ["Wall push-ups", "March in place", "Wall sit"], "Superman": ["Power pose + breathe", "March in place", "Jumping jacks"],
     "Dead bug": ["March in place", "Jumping jacks", "Side shuffles"], "Mat stretch": ["Toe touch stretch", "Leg swings", "Side lunges"], "Bear crawl": ["March in place", "Jumping jacks", "Squat jumps"],
     "Bird dog": ["Wall angels", "Good mornings", "March in place"], "Prone Y-T-W raises": ["Wall angels", "Good mornings", "Arm circles"], "Side plank (knees down)": ["Mountain climbers", "Wall sit", "High knees"],
@@ -2987,6 +3045,10 @@ svg.av.sm { width: 46px; height: 46px; }
     "Knee hug": "Knee hug. Lie on your back. Hug both knees to your chest. Head down, shoulders relaxed. Breathe slowly.",
     "Goblet squat": "Goblet squat. Hold the dumbbell at your chest, elbows down. Sit back and down, chest up like a trophy. Push the floor away to stand.",
     "Romanian deadlift": "Romanian deadlift. Soft knees. Push your hips back and slide the dumbbells down your legs. Flat back. Squeeze your glutes to stand tall.",
+    "Dumbbell shoulder press": "Shoulder press. Dumbbells by your ears, elbows a bit forward. Press up to the sky, then lower slowly. Ribs down, don't lean back.",
+    "Dumbbell floor press": "Floor press. Lie on your back, knees bent. Elbows on the mat, dumbbells up. Press up over your chest, then lower slowly until your elbows touch the mat.",
+    "Lat pulldown": "Lat pulldown. Sit tall, thighs under the pad. Pull the bar down to your upper chest, elbows down and back. Let it go up slowly.",
+    "Wall lat stretch": "Wall lat stretch. Hands on the wall, walk your feet back. Push your hips back and let your chest sink between your arms. Breathe into your back.",
     "Flutter kicks": "Flutter kicks. Lie on your back and press your low back down. Lift your legs a little and kick small and fast, like swimming.",
     "Standing side bend": "Standing side bend. Reach one arm up and over, and bend to the side like a rainbow. Breathe. Then the other side.",
     "Downward dog": "Downward dog. Hands and feet on the floor, push your hips up high. Pedal your heels slowly and breathe.",
@@ -3040,7 +3102,7 @@ svg.av.sm { width: 46px; height: 46px; }
   function wcLine(moves) { var wc = warmCool(moves), p = wc.parts.slice(0, 2).map(function (x) { return PART_NAME[x]; }).join(" and ") || "whole body"; return '<div class="wc-note"><b>Warm-up</b> for your ' + p + ': ' + wc.warm.map(function (m) { return m.name; }).join(", ") + ' &middot; <b>Cool-down</b>: ' + wc.cool.map(function (m) { return m.name; }).join(", ") + '</div>'; }
   // Gear (2026-11-26, Yvonne): tell people BEFORE they start when a move needs a yoga mat or towel, so knees don't hurt.
   var KNEE_MAT = { "Knee push-ups": 1, "Hip flexor stretch": 1, "Cat and cow": 1, "Bird dog": 1, "Side plank (knees down)": 1, "Child's pose": 1, "Hero landing": 1 };
-  var LIE_MAT = { "Knee hug": 1, "Plank shoulder taps": 1, "Flutter kicks": 1, "Downward dog": 1, "Inchworm": 1, "Glute bridge": 1, "Plank hold": 1, "Superman": 1, "Dead bug": 1, "Mat stretch": 1, "Bear crawl": 1, "Prone Y-T-W raises": 1, "Reverse crunch": 1, "Heel taps": 1, "Cobra stretch": 1, "Crab walk": 1 };
+  var LIE_MAT = { "Dumbbell floor press": 1, "Knee hug": 1, "Plank shoulder taps": 1, "Flutter kicks": 1, "Downward dog": 1, "Inchworm": 1, "Glute bridge": 1, "Plank hold": 1, "Superman": 1, "Dead bug": 1, "Mat stretch": 1, "Bear crawl": 1, "Prone Y-T-W raises": 1, "Reverse crunch": 1, "Heel taps": 1, "Cobra stretch": 1, "Crab walk": 1 };
   function gearFor(names) {
     var k = names.filter(function (n, i) { return KNEE_MAT[n] && names.indexOf(n) === i; }), l = names.filter(function (n, i) { return LIE_MAT[n] && names.indexOf(n) === i; });
     if (!k.length && !l.length) return null;
@@ -3326,6 +3388,12 @@ svg.av.sm { width: 46px; height: 46px; }
   // 2026-12-03 night run 4:37: Goblet squat + Romanian deadlift (side views, dumbbell = line 5), passed the FIGURE AUDIT.
   FIGS.gobletsq = {"poses":[{"h":[51.3,20.0],"p":["50.9,28.0 49.5,54.0","49.5,54.0 50.3,72.0 50.0,90.0","49.5,54.0 51.3,71.9 52.0,89.9","50.9,28.0 50.7,31.0 49.6,44.0 60.1,38.0","50.9,28.0 50.7,31.0 48.6,43.9 59.3,38.4","61.9,33.0 61.9,41.6"]},{"h":[51.6,23.1],"p":["50.6,31.0 47.5,56.8","47.5,56.8 55.6,72.9 50.0,90.0","47.5,56.8 56.3,72.5 52.0,90.0","50.6,31.0 50.2,34.0 48.6,46.9 59.4,41.6","50.6,31.0 50.2,34.0 47.5,46.7 58.6,42.0","61.2,36.6 61.2,45.2"]},{"h":[52.3,33.6],"p":["49.6,41.1 41.1,65.7","41.1,65.7 57.3,73.5 50.0,90.0","41.1,65.7 57.6,72.9 52.0,90.0","49.6,41.1 48.6,43.9 45.2,56.5 56.8,53.4","49.6,41.1 48.6,43.9 44.2,56.2 56.0,53.8","58.6,48.4 58.6,57.0"]},{"h":[52.5,41.3],"p":["48.8,48.4 36.9,71.5","36.9,71.5 54.8,72.7 50.0,90.0","36.9,71.5 54.8,72.2 52.0,90.0","48.8,48.4 47.4,51.1 42.8,63.2 54.7,61.6","48.8,48.4 47.4,51.1 41.9,62.8 53.9,62.0","56.5,56.6 56.5,65.2"]},{"h":[52.5,42.0],"p":["48.7,49.0 36.5,72.0","36.5,72.0 54.5,72.6 50.0,90.0","36.5,72.0 54.5,72.2 52.0,90.0","48.7,49.0 47.3,51.7 42.6,63.8 54.5,62.4","48.7,49.0 47.3,51.7 41.7,63.4 53.7,62.8","56.3,57.4 56.3,66.0"]},{"h":[52.5,42.0],"p":["48.7,49.0 36.5,72.0","36.5,72.0 54.5,72.6 50.0,90.0","36.5,72.0 54.5,72.2 52.0,90.0","48.7,49.0 47.3,51.7 42.6,63.8 54.5,62.4","48.7,49.0 47.3,51.7 41.7,63.4 53.7,62.8","56.3,57.4 56.3,66.0"]},{"h":[52.4,39.4],"p":["49.0,46.6 37.9,70.1","37.9,70.1 55.6,72.9 50.0,90.0","37.9,70.1 55.7,72.4 52.0,90.0","49.0,46.6 47.7,49.4 43.4,61.6 55.2,59.7","49.0,46.6 47.7,49.4 42.5,61.3 54.4,60.1","57.0,54.7 57.0,63.3"]},{"h":[52.1,30.2],"p":["49.9,37.9 43.0,63.0","43.0,63.0 57.5,73.6 50.0,90.0","43.0,63.0 58.0,73.0 52.0,90.0","49.9,37.9 49.1,40.8 46.2,53.5 57.6,49.8","49.9,37.9 49.1,40.8 45.2,53.2 56.8,50.2","59.4,44.8 59.4,53.4"]},{"h":[51.5,22.0],"p":["50.7,30.0 48.1,55.9","48.1,55.9 54.7,72.6 50.0,90.0","48.1,55.9 55.4,72.3 52.0,90.0","50.7,30.0 50.4,33.0 48.9,45.9 59.6,40.4","50.7,30.0 50.4,33.0 47.9,45.7 58.8,40.8","61.4,35.4 61.4,44.0"]},{"h":[51.3,20.0],"p":["50.9,28.0 49.5,54.0","49.5,54.0 50.3,72.0 50.0,90.0","49.5,54.0 51.3,71.9 52.0,89.9","50.9,28.0 50.7,31.0 49.6,44.0 60.1,38.0","50.9,28.0 50.7,31.0 48.6,43.9 59.3,38.4","61.9,33.0 61.9,41.6"]}],"smooth":true,"cycle":3.2,"styles":{"2":"opacity:.4","4":"opacity:.4","5":"stroke-width:6"}};
   FIGS.rdl = {"poses":[{"h":[52.2,20.0],"p":["51.9,28.0 51.0,54.0","51.0,54.0 52.1,72.0 52.0,90.0","51.0,54.0 53.1,71.9 54.0,89.9","51.9,28.0 51.8,31.0 49.1,43.7 51.8,55.4","51.9,28.0 51.8,31.0 48.8,43.7 51.2,55.4","48.3,56.0 55.3,56.0"]},{"h":[55.0,20.6],"p":["53.8,28.5 50.0,54.3","50.0,54.3 52.9,72.0 52.0,90.0","50.0,54.3 52.8,72.0 54.0,90.0","53.8,28.5 53.4,31.5 50.5,44.2 53.0,55.9","53.8,28.5 53.4,31.5 50.2,44.1 52.4,55.9","49.5,56.5 56.5,56.5"]},{"h":[64.8,26.7],"p":["60.4,33.4 46.2,55.2","46.2,55.2 52.8,72.0 52.0,90.0","46.2,55.2 52.7,72.0 54.0,90.0","60.4,33.4 58.8,36.0 55.1,48.4 56.9,60.3","60.4,33.4 58.8,36.0 54.9,48.4 56.3,60.3","53.4,60.9 60.4,60.9"]},{"h":[71.2,38.0],"p":["64.4,42.3 42.5,56.2","42.5,56.2 51.1,72.0 52.0,90.0","42.5,56.2 50.5,72.3 54.0,90.0","64.4,42.3 61.9,43.9 57.4,56.1 58.5,68.1","64.4,42.3 61.9,43.9 57.3,56.1 57.9,68.1","55.0,68.7 62.0,68.7"]},{"h":[72.1,41.6],"p":["64.9,45.1 41.5,56.5","41.5,56.5 50.6,72.1 52.0,90.0","41.5,56.5 49.7,72.5 54.0,90.0","64.9,45.1 62.2,46.4 57.5,58.5 58.4,70.5","64.9,45.1 62.2,46.4 57.4,58.5 57.8,70.5","54.9,71.1 61.9,71.1"]},{"h":[72.1,41.6],"p":["64.9,45.1 41.5,56.5","41.5,56.5 50.6,72.1 52.0,90.0","41.5,56.5 49.7,72.5 54.0,90.0","64.9,45.1 62.2,46.4 57.5,58.5 58.4,70.5","64.9,45.1 62.2,46.4 57.4,58.5 57.8,70.5","54.9,71.1 61.9,71.1"]},{"h":[71.2,38.0],"p":["64.4,42.3 42.5,56.2","42.5,56.2 51.1,72.0 52.0,90.0","42.5,56.2 50.5,72.3 54.0,90.0","64.4,42.3 61.9,43.9 57.4,56.1 58.5,68.1","64.4,42.3 61.9,43.9 57.3,56.1 57.9,68.1","55.0,68.7 62.0,68.7"]},{"h":[64.8,26.7],"p":["60.4,33.4 46.2,55.2","46.2,55.2 52.8,72.0 52.0,90.0","46.2,55.2 52.7,72.0 54.0,90.0","60.4,33.4 58.8,36.0 55.1,48.4 56.9,60.3","60.4,33.4 58.8,36.0 54.9,48.4 56.3,60.3","53.4,60.9 60.4,60.9"]},{"h":[55.0,20.6],"p":["53.8,28.5 50.0,54.3","50.0,54.3 52.9,72.0 52.0,90.0","50.0,54.3 52.8,72.0 54.0,90.0","53.8,28.5 53.4,31.5 50.5,44.2 53.0,55.9","53.8,28.5 53.4,31.5 50.2,44.1 52.4,55.9","49.5,56.5 56.5,56.5"]},{"h":[52.2,20.0],"p":["51.9,28.0 51.0,54.0","51.0,54.0 52.1,72.0 52.0,90.0","51.0,54.0 53.1,71.9 54.0,89.9","51.9,28.0 51.8,31.0 49.1,43.7 51.8,55.4","51.9,28.0 51.8,31.0 48.8,43.7 51.2,55.4","48.3,56.0 55.3,56.0"]}],"smooth":true,"cycle":3.6,"styles":{"2":"opacity:.4","4":"opacity:.4","5":"stroke-width:6"}};
+  // 2026-12-04 night run 2:37: Dumbbell shoulder press (front view, dumbbells = lines 5 + 6) + Wall lat stretch (side view, wall line), passed the FIGURE AUDIT.
+  FIGS.dbpress = {"poses":[{"h":[50,22.0],"p":["50.0,30.0 50.0,56.0","50.0,56.0 41.8,72.0 43.0,90.0","50.0,56.0 58.2,72.0 57.0,90.0","50.0,30.0 45.0,32.0 33.4,34.9 33.8,22.9","50.0,30.0 55.0,32.0 66.6,34.9 66.2,22.9","29.6,22.9 38.0,22.9","62.0,22.9 70.4,22.9"]},{"h":[50,22.0],"p":["50.0,30.0 50.0,56.0","50.0,56.0 41.8,72.0 43.0,90.0","50.0,56.0 58.2,72.0 57.0,90.0","50.0,30.0 45.0,32.0 33.0,31.0 33.1,19.0","50.0,30.0 55.0,32.0 67.0,31.0 66.9,19.0","28.9,19.0 37.3,19.0","62.7,19.0 71.1,19.0"]},{"h":[50,22.0],"p":["50.0,30.0 50.0,56.0","50.0,56.0 41.8,72.0 43.0,90.0","50.0,56.0 58.2,72.0 57.0,90.0","50.0,30.0 45.0,32.0 37.8,22.4 37.0,10.4","50.0,30.0 55.0,32.0 62.2,22.4 63.0,10.4","32.8,10.4 41.2,10.4","58.8,10.4 67.2,10.4"]},{"h":[50,22.0],"p":["50.0,30.0 50.0,56.0","50.0,56.0 41.8,72.0 43.0,90.0","50.0,56.0 58.2,72.0 57.0,90.0","50.0,30.0 45.0,32.0 41.3,20.6 40.0,8.7","50.0,30.0 55.0,32.0 58.7,20.6 60.0,8.7","35.8,8.7 44.2,8.7","55.8,8.7 64.2,8.7"]},{"h":[50,22.0],"p":["50.0,30.0 50.0,56.0","50.0,56.0 41.8,72.0 43.0,90.0","50.0,56.0 58.2,72.0 57.0,90.0","50.0,30.0 45.0,32.0 41.3,20.6 40.0,8.7","50.0,30.0 55.0,32.0 58.7,20.6 60.0,8.7","35.8,8.7 44.2,8.7","55.8,8.7 64.2,8.7"]},{"h":[50,22.0],"p":["50.0,30.0 50.0,56.0","50.0,56.0 41.8,72.0 43.0,90.0","50.0,56.0 58.2,72.0 57.0,90.0","50.0,30.0 45.0,32.0 39.6,21.3 38.5,9.4","50.0,30.0 55.0,32.0 60.4,21.3 61.5,9.4","34.3,9.4 42.7,9.4","57.3,9.4 65.7,9.4"]},{"h":[50,22.0],"p":["50.0,30.0 50.0,56.0","50.0,56.0 41.8,72.0 43.0,90.0","50.0,56.0 58.2,72.0 57.0,90.0","50.0,30.0 45.0,32.0 35.2,25.0 34.7,13.1","50.0,30.0 55.0,32.0 64.8,25.0 65.3,13.1","30.5,13.1 38.9,13.1","61.1,13.1 69.5,13.1"]},{"h":[50,22.0],"p":["50.0,30.0 50.0,56.0","50.0,56.0 41.8,72.0 43.0,90.0","50.0,56.0 58.2,72.0 57.0,90.0","50.0,30.0 45.0,32.0 33.0,31.0 33.1,19.0","50.0,30.0 55.0,32.0 67.0,31.0 66.9,19.0","28.9,19.0 37.3,19.0","62.7,19.0 71.1,19.0"]},{"h":[50,22.0],"p":["50.0,30.0 50.0,56.0","50.0,56.0 41.8,72.0 43.0,90.0","50.0,56.0 58.2,72.0 57.0,90.0","50.0,30.0 45.0,32.0 33.2,34.4 33.6,22.4","50.0,30.0 55.0,32.0 66.8,34.4 66.4,22.4","29.4,22.4 37.8,22.4","62.2,22.4 70.6,22.4"]},{"h":[50,22.0],"p":["50.0,30.0 50.0,56.0","50.0,56.0 41.8,72.0 43.0,90.0","50.0,56.0 58.2,72.0 57.0,90.0","50.0,30.0 45.0,32.0 33.4,34.9 33.8,22.9","50.0,30.0 55.0,32.0 66.6,34.9 66.2,22.9","29.6,22.9 38.0,22.9","62.0,22.9 70.4,22.9"]}],"smooth":true,"cycle":3.0,"styles":{"5":"stroke-width:6","6":"stroke-width:6"}};
+  FIGS.latwall = {"poses":[{"h":[71.5,42.3],"p":["64.1,45.3 40.0,55.0","40.0,55.0 45.1,72.3 42.0,90.0","40.0,55.0 45.7,72.1 44.0,90.0","64.1,45.3 61.3,46.4 74.2,44.6 82.6,36.0","64.1,45.3 61.3,46.4 74.1,44.0 82.0,35.0"]},{"h":[71.6,42.6],"p":["64.1,45.5 39.9,55.0","39.9,55.0 45.1,72.3 42.0,90.0","39.9,55.0 45.7,72.1 44.0,90.0","64.1,45.5 61.3,46.6 74.2,44.6 82.6,36.1","64.1,45.5 61.3,46.6 74.1,44.1 82.0,35.1"]},{"h":[71.7,44.7],"p":["64.1,47.2 39.4,55.3","39.4,55.3 45.3,72.3 42.0,90.0","39.4,55.3 45.9,72.1 44.0,90.0","64.1,47.2 61.3,48.1 73.8,44.8 82.6,36.6","64.1,47.2 61.3,48.1 73.7,44.3 82.0,35.6"]},{"h":[71.7,47.4],"p":["64.0,49.4 38.7,55.6","38.7,55.6 45.4,72.3 42.0,90.0","38.7,55.6 46.0,72.1 44.0,90.0","64.0,49.4 61.1,50.1 72.5,43.9 82.6,37.4","64.0,49.4 61.1,50.1 72.2,43.4 81.9,36.4"]},{"h":[71.7,48.1],"p":["63.9,49.9 38.6,55.7","38.6,55.7 45.5,72.3 42.0,90.0","38.6,55.7 46.0,72.1 44.0,90.0","63.9,49.9 61.0,50.5 72.4,44.2 82.4,37.6","63.9,49.9 61.0,50.5 72.1,43.7 81.8,36.6"]},{"h":[71.7,48.1],"p":["63.9,49.9 38.6,55.7","38.6,55.7 45.5,72.3 42.0,90.0","38.6,55.7 46.0,72.1 44.0,90.0","63.9,49.9 61.0,50.5 72.4,44.2 82.4,37.6","63.9,49.9 61.0,50.5 72.1,43.7 81.8,36.6"]},{"h":[71.7,47.4],"p":["64.0,49.4 38.7,55.6","38.7,55.6 45.4,72.3 42.0,90.0","38.7,55.6 46.0,72.1 44.0,90.0","64.0,49.4 61.1,50.1 72.5,43.9 82.6,37.4","64.0,49.4 61.1,50.1 72.2,43.4 81.9,36.4"]},{"h":[71.7,44.7],"p":["64.1,47.2 39.4,55.3","39.4,55.3 45.3,72.3 42.0,90.0","39.4,55.3 45.9,72.1 44.0,90.0","64.1,47.2 61.3,48.1 73.8,44.8 82.6,36.6","64.1,47.2 61.3,48.1 73.7,44.3 82.0,35.6"]},{"h":[71.6,42.6],"p":["64.1,45.5 39.9,55.0","39.9,55.0 45.1,72.3 42.0,90.0","39.9,55.0 45.7,72.1 44.0,90.0","64.1,45.5 61.3,46.6 74.2,44.6 82.6,36.1","64.1,45.5 61.3,46.6 74.1,44.1 82.0,35.1"]},{"h":[71.5,42.3],"p":["64.1,45.3 40.0,55.0","40.0,55.0 45.1,72.3 42.0,90.0","40.0,55.0 45.7,72.1 44.0,90.0","64.1,45.3 61.3,46.4 74.2,44.6 82.6,36.0","64.1,45.3 61.3,46.4 74.1,44.0 82.0,35.0"]}],"smooth":true,"cycle":4.0,"styles":{"2":"opacity:.4","4":"opacity:.4","head":"back"},"prop":"<line class=\"ground\" x1=\"84.5\" y1=\"8\" x2=\"84.5\" y2=\"92\"/>"};
+  // 2026-12-04 night run 4:37: Dumbbell floor press (side view, lying, dumbbell = line 5) + Lat pulldown (side view, seated machine, bar = line 5, cable = line 6), passed the FIGURE AUDIT.
+  FIGS.dbfloor = {"poses":[{"h":[15.8,84.6],"p":["24.0,87.0 48.0,86.6","48.0,86.6 60.5,73.6 68.0,90.0","48.0,86.6 61.0,74.1 69.5,90.0","24.0,87.0 27.0,87.0 39.4,88.6 39.4,76.6","24.0,87.0 27.0,87.0 39.4,88.2 39.2,76.2","35.2,76.6 43.6,76.6"]},{"h":[15.8,84.6],"p":["24.0,87.0 48.0,86.6","48.0,86.6 60.5,73.6 68.0,90.0","48.0,86.6 61.0,74.1 69.5,90.0","24.0,87.0 27.0,87.0 39.4,88.6 39.4,76.6","24.0,87.0 27.0,87.0 39.4,88.2 39.2,76.2","35.2,76.6 43.6,76.6"]},{"h":[15.8,84.6],"p":["24.0,87.0 48.0,86.6","48.0,86.6 60.5,73.6 68.0,90.0","48.0,86.6 61.0,74.1 69.5,90.0","24.0,87.0 27.0,87.0 38.8,83.0 39.1,71.0","24.0,87.0 27.0,87.0 38.7,82.6 38.7,70.6","34.9,71.0 43.3,71.0"]},{"h":[15.8,84.6],"p":["24.0,87.0 48.0,86.6","48.0,86.6 60.5,73.6 68.0,90.0","48.0,86.6 61.0,74.1 69.5,90.0","24.0,87.0 27.0,87.0 30.0,74.9 30.7,62.9","24.0,87.0 27.0,87.0 29.5,74.8 30.1,62.8","26.5,62.9 34.9,62.9"]},{"h":[15.8,84.6],"p":["24.0,87.0 48.0,86.6","48.0,86.6 60.5,73.6 68.0,90.0","48.0,86.6 61.0,74.1 69.5,90.0","24.0,87.0 27.0,87.0 27.9,74.5 28.7,62.6","24.0,87.0 27.0,87.0 27.4,74.5 28.1,62.5","24.5,62.6 32.9,62.6"]},{"h":[15.8,84.6],"p":["24.0,87.0 48.0,86.6","48.0,86.6 60.5,73.6 68.0,90.0","48.0,86.6 61.0,74.1 69.5,90.0","24.0,87.0 27.0,87.0 27.9,74.5 28.7,62.6","24.0,87.0 27.0,87.0 27.4,74.5 28.1,62.5","24.5,62.6 32.9,62.6"]},{"h":[15.8,84.6],"p":["24.0,87.0 48.0,86.6","48.0,86.6 60.5,73.6 68.0,90.0","48.0,86.6 61.0,74.1 69.5,90.0","24.0,87.0 27.0,87.0 31.0,75.2 31.7,63.2","24.0,87.0 27.0,87.0 30.6,75.0 31.1,63.0","27.5,63.2 35.9,63.2"]},{"h":[15.8,84.6],"p":["24.0,87.0 48.0,86.6","48.0,86.6 60.5,73.6 68.0,90.0","48.0,86.6 61.0,74.1 69.5,90.0","24.0,87.0 27.0,87.0 37.6,80.3 37.9,68.3","24.0,87.0 27.0,87.0 37.3,80.0 37.5,68.0","33.7,68.3 42.1,68.3"]},{"h":[15.8,84.6],"p":["24.0,87.0 48.0,86.6","48.0,86.6 60.5,73.6 68.0,90.0","48.0,86.6 61.0,74.1 69.5,90.0","24.0,87.0 27.0,87.0 39.5,86.5 39.6,74.5","24.0,87.0 27.0,87.0 39.5,86.1 39.3,74.1","35.4,74.5 43.8,74.5"]},{"h":[15.8,84.6],"p":["24.0,87.0 48.0,86.6","48.0,86.6 60.5,73.6 68.0,90.0","48.0,86.6 61.0,74.1 69.5,90.0","24.0,87.0 27.0,87.0 39.4,88.6 39.4,76.6","24.0,87.0 27.0,87.0 39.4,88.2 39.2,76.2","35.2,76.6 43.6,76.6"]}],"smooth":true,"cycle":3.0,"styles":{"2":"opacity:.4","4":"opacity:.4","5":"stroke-width:6"}};
+  FIGS.pulldown = {"poses":[{"h":[39.3,37.3],"p":["40.4,45.3 44.0,71.0","44.0,71.0 62.0,72.0 63.0,90.0","44.0,71.0 62.0,72.2 64.5,90.0","40.4,45.3 40.8,48.2 47.1,36.8 52.0,25.9","40.4,45.3 40.8,48.2 47.4,37.0 52.7,26.2","50.4,25.9 53.6,25.9","52.0,24.9 53.0,8.0"]},{"h":[39.3,37.3],"p":["40.4,45.3 44.0,71.0","44.0,71.0 62.0,72.0 63.0,90.0","44.0,71.0 62.0,72.2 64.5,90.0","40.4,45.3 40.8,48.2 47.1,36.8 52.0,25.9","40.4,45.3 40.8,48.2 47.4,37.0 52.7,26.2","50.4,25.9 53.6,25.9","52.0,24.9 53.0,8.0"]},{"h":[38.5,37.4],"p":["39.8,45.3 44.0,71.0","44.0,71.0 62.0,72.0 63.0,90.0","44.0,71.0 62.0,72.2 64.5,90.0","39.8,45.3 40.3,48.3 51.9,42.5 51.7,30.5","39.8,45.3 40.3,48.3 52.1,42.9 52.3,30.9","50.1,30.5 53.3,30.5","51.7,29.5 53.0,8.0"]},{"h":[36.3,37.9],"p":["38.1,45.7 44.0,71.0","44.0,71.0 62.0,72.0 63.0,90.0","44.0,71.0 62.0,72.2 64.5,90.0","38.1,45.7 38.8,48.6 47.4,58.3 49.5,46.5","38.1,45.7 38.8,48.6 47.2,58.5 50.1,46.9","47.9,46.5 51.1,46.5","49.5,45.5 53.0,8.0"]},{"h":[35.8,38.0],"p":["37.7,45.8 44.0,71.0","44.0,71.0 62.0,72.0 63.0,90.0","44.0,71.0 62.0,72.2 64.5,90.0","37.7,45.8 38.4,48.7 43.0,60.9 49.0,50.5","37.7,45.8 38.4,48.7 42.9,60.9 49.6,50.9","47.4,50.5 50.6,50.5","49.0,49.5 53.0,8.0"]},{"h":[35.8,38.0],"p":["37.7,45.8 44.0,71.0","44.0,71.0 62.0,72.0 63.0,90.0","44.0,71.0 62.0,72.2 64.5,90.0","37.7,45.8 38.4,48.7 43.0,60.9 49.0,50.5","37.7,45.8 38.4,48.7 42.9,60.9 49.6,50.9","47.4,50.5 50.6,50.5","49.0,49.5 53.0,8.0"]},{"h":[36.5,37.8],"p":["38.3,45.6 44.0,71.0","44.0,71.0 62.0,72.0 63.0,90.0","44.0,71.0 62.0,72.2 64.5,90.0","38.3,45.6 38.9,48.6 48.9,57.0 49.8,45.0","38.3,45.6 38.9,48.6 48.6,57.3 50.4,45.4","48.2,45.0 51.4,45.0","49.8,44.0 53.0,8.0"]},{"h":[38.0,37.5],"p":["39.4,45.4 44.0,71.0","44.0,71.0 62.0,72.0 63.0,90.0","44.0,71.0 62.0,72.2 64.5,90.0","39.4,45.4 40.0,48.4 52.7,45.9 51.3,34.0","39.4,45.4 40.0,48.4 52.8,46.3 51.9,34.4","49.7,34.0 52.9,34.0","51.3,33.0 53.0,8.0"]},{"h":[39.1,37.4],"p":["40.2,45.3 44.0,71.0","44.0,71.0 62.0,72.0 63.0,90.0","44.0,71.0 62.0,72.2 64.5,90.0","40.2,45.3 40.7,48.2 48.6,38.0 52.3,26.5","40.2,45.3 40.7,48.2 49.0,38.3 52.9,26.9","50.7,26.5 53.9,26.5","52.3,25.5 53.0,8.0"]},{"h":[39.3,37.3],"p":["40.4,45.3 44.0,71.0","44.0,71.0 62.0,72.0 63.0,90.0","44.0,71.0 62.0,72.2 64.5,90.0","40.4,45.3 40.8,48.2 47.1,36.8 52.0,25.9","40.4,45.3 40.8,48.2 47.4,37.0 52.7,26.2","50.4,25.9 53.6,25.9","52.0,24.9 53.0,8.0"]}],"smooth":true,"cycle":3.2,"styles":{"2":"opacity:.4","4":"opacity:.4","5":"stroke-width:6","6":"stroke-width:1.2;opacity:.6"},"prop":"<line class=\"ground\" x1=\"74\" y1=\"6\" x2=\"74\" y2=\"92\"/><line class=\"ground\" x1=\"44\" y1=\"6\" x2=\"74\" y2=\"6\"/><circle class=\"prop\" cx=\"53\" cy=\"8\" r=\"2.2\"/><rect class=\"prop\" x=\"32\" y=\"73.5\" width=\"22\" height=\"4\" rx=\"1.5\"/><line class=\"ground\" x1=\"43\" y1=\"77\" x2=\"43\" y2=\"92\"/><rect class=\"prop\" x=\"54\" y=\"66\" width=\"9\" height=\"4\" rx=\"2\"/><line class=\"ground\" x1=\"63\" y1=\"68\" x2=\"74\" y2=\"68\"/>"};
   // Rest figure: stands tall and breathes slowly, arms float up and down.
   FIGS.breathe = { a: { h: [50, 16], p: ["50,24 50,56", "42,90 50,56 58,90", "36,52 42,40 50,30 58,40 64,52"] }, b: { h: [50, 14], p: ["50,22 50,56", "42,90 50,56 58,90", "30,10 38,22 50,28 62,22 70,10"] } };
   FIGS.breathe = {"poses":[{"h":[50,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 42.3,44.7 41.0,56.7","50.0,28.0 55.0,32.0 57.7,44.7 59.0,56.7"]},{"h":[50,19.9],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 41.8,44.6 40.1,56.4","50.0,28.0 55.0,32.0 58.2,44.6 59.9,56.4"]},{"h":[50,19.8],"p":["50.0,27.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.8 45.0,31.8 40.4,44.0 37.4,55.6","50.0,27.8 55.0,31.8 59.6,44.0 62.6,55.6"]},{"h":[50,19.6],"p":["50.0,27.6 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.6 45.0,31.6 38.5,42.9 33.7,53.9","50.0,27.6 55.0,31.6 61.5,42.9 66.3,53.9"]},{"h":[50,19.3],"p":["50.0,27.4 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.4 45.0,31.4 36.5,41.2 29.6,51.0","50.0,27.4 55.0,31.4 63.5,41.2 70.4,51.0"]},{"h":[50,19.0],"p":["50.0,27.2 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.2 45.0,31.2 34.7,39.2 26.1,47.5","50.0,27.2 55.0,31.2 65.3,39.2 73.9,47.5"]},{"h":[50,18.8],"p":["50.0,27.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.0 45.0,31.0 33.6,37.2 23.7,44.0","50.0,27.0 55.0,31.0 66.4,37.2 76.3,44.0"]},{"h":[50,18.7],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 33.0,35.8 22.4,41.4","50.0,26.8 55.0,30.8 67.0,35.8 77.6,41.4"]},{"h":[50,18.6],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 32.8,35.2 22.0,40.5","50.0,26.8 55.0,30.8 67.2,35.2 78.0,40.5"]},{"h":[50,18.7],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 33.0,35.8 22.4,41.4","50.0,26.8 55.0,30.8 67.0,35.8 77.6,41.4"]},{"h":[50,18.8],"p":["50.0,27.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.0 45.0,31.0 33.6,37.2 23.7,44.0","50.0,27.0 55.0,31.0 66.4,37.2 76.3,44.0"]},{"h":[50,19.0],"p":["50.0,27.2 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.2 45.0,31.2 34.7,39.2 26.1,47.5","50.0,27.2 55.0,31.2 65.3,39.2 73.9,47.5"]},{"h":[50,19.3],"p":["50.0,27.4 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.4 45.0,31.4 36.5,41.2 29.6,51.0","50.0,27.4 55.0,31.4 63.5,41.2 70.4,51.0"]},{"h":[50,19.6],"p":["50.0,27.6 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.6 45.0,31.6 38.5,42.9 33.7,53.9","50.0,27.6 55.0,31.6 61.5,42.9 66.3,53.9"]},{"h":[50,19.8],"p":["50.0,27.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.8 45.0,31.8 40.4,44.0 37.4,55.6","50.0,27.8 55.0,31.8 59.6,44.0 62.6,55.6"]},{"h":[50,19.9],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 41.8,44.6 40.1,56.4","50.0,28.0 55.0,32.0 58.2,44.6 59.9,56.4"]}],"smooth":true,"cycle":4.5};
@@ -3543,14 +3611,15 @@ svg.av.sm { width: 46px; height: 46px; }
     { id: "gyma", name: "Gym Strength A", place: "Gym A", gear: "Gym: light dumbbells, a bench, a mat.", safe: "Learn the move light first. Form before weight. Ask a coach or PE teacher to check you. Stop if something hurts sharply: sore is normal, sharp pain is not. Age 13 or 14? Use body weight or the lightest dumbbell.", desc: "Get stronger with light weights and great form. Squat, row, push, bridge, plank. Do A and B on different days.", moves: [
       ["Goblet squat", "gobletsq", ["Hold ONE light dumbbell upright at your chest, elbows down.", "Sit back and down like a chair is behind you. Chest up.", "Push the floor away to stand tall."], "Knees follow your toes. Go only as low as you can with a tall chest."],
       ["Light dumbbell rows", "row", ["Hand and knee on a bench, back flat.", "Pull the dumbbell up to your side.", "Lower it slowly. Switch sides halfway."], "Pick a weight you can lift 12 times easily."],
-      ["Bench push-ups", "benchpush", ["Hands on the edge of a bench, a bit wider than your shoulders.", "Walk your feet back so your body is one straight line.", "Lower your chest to the bench, then push away."], "Squeeze your tummy so your hips don't sag."],
+      ["Dumbbell floor press", "dbfloor", ["Lie on a mat, knees bent, feet flat. Light dumbbells up over your chest.", "Lower slowly until your elbows touch the mat.", "Press back up until your arms are long."], "Elbows a bit in, not straight out to the side. Lower slowly, never drop the dumbbells."],
       ["Glute bridge", "bridge", ["Lie on your back, knees bent, feet flat.", "Squeeze your glutes and lift your hips up.", "Hold for a second at the top, then lower slowly."], "Push through your heels. Don't arch your lower back."],
       ["Plank hold", "plank", ["Elbows under your shoulders on a mat.", "Lift your body into one straight line.", "Hold and breathe. Drop your knees if you need to."], "Keep your hips level, not up high or sagging."]
     ] },
-    { id: "gymb", name: "Gym Strength B", place: "Gym B", gear: "Gym: light dumbbells, a low box, a mat.", safe: "Learn the move light first. Form before weight. Ask a coach or PE teacher to check you. Stop if something hurts sharply: sore is normal, sharp pain is not. Age 13 or 14? Use body weight or the lightest dumbbell.", desc: "Day B: hinge, lunge, lift and step. Light weights, slow and strong. Rest a day between gym days.", moves: [
+    { id: "gymb", name: "Gym Strength B", place: "Gym B", gear: "Gym: light dumbbells, a low box, a mat, a lat pulldown machine.", safe: "Learn the move light first. Form before weight. Ask a coach or PE teacher to check you. Stop if something hurts sharply: sore is normal, sharp pain is not. Age 13 or 14? Use body weight or the lightest dumbbell.", desc: "Day B: hinge, lunge, lift and step. Light weights, slow and strong. Rest a day between gym days.", moves: [
       ["Romanian deadlift", "rdl", ["Stand tall with light dumbbells in front of your legs. Soft knees.", "Push your hips back and slide the dumbbells down to your knees. Flat back.", "Squeeze your glutes and stand tall again."], "Hinge at the hips, not a squat. Stop if your lower back feels it more than your legs."],
       ["Reverse lunges", "revlunge", ["Stand tall, hands on your hips.", "Step one foot back and lower your back knee softly.", "Push through your front heel to stand. Switch legs."], "Front knee stays over your ankle. Hold a wall if you wobble."],
-      ["Side arm raises", "latraise", ["Stand tall with very light dumbbells (or none) by your sides.", "Lift your arms out to the sides up to shoulder height.", "Lower slowly. Keep your elbows soft."], "No swinging. If you have to lean back, the weight is too heavy."],
+      ["Dumbbell shoulder press", "dbpress", ["Stand tall, light dumbbells at your ears, elbows a bit forward.", "Press up until your arms are long, dumbbells over your shoulders.", "Lower slowly back to your ears."], "Ribs down, no leaning back. If you have to lean, the weight is too heavy."],
+      ["Lat pulldown", "pulldown", ["Sit tall with your thighs under the pad. Hold the bar a bit wider than your shoulders.", "Pull the bar down to your upper chest, elbows down and back.", "Let the bar go up slowly until your arms are long."], "Lean back only a little. Never pull the bar behind your neck."],
       ["Step-ups on a box", "step", ["Pick a low box.", "Step up, push through your heel.", "Step down and switch legs."], "Low box first. Never jump onto it."],
       ["Plank shoulder taps", "shouldertap", ["High plank, hands under your shoulders.", "Lift one hand and tap the other shoulder.", "Put it down and switch. Keep your hips still."], "Feet wider makes it easier. Drop your knees if your hips rock."]
     ] },
@@ -3561,7 +3630,7 @@ svg.av.sm { width: 46px; height: 46px; }
       ["Wall calf stretch", "calfwall", ["Hands on a wall. Step one foot back, toes point forward.", "Keep the back leg long and the heel down.", "Lean in gently and hold. Switch legs halfway."], "A gentle pull is good, pain is not."],
       ["Knee hug", "kneehug", ["Lie on your back on a mat.", "Hug both knees to your chest.", "Breathe slowly. Relax your glutes and lower back."], "Pull gently, never hard."],
       ["Chest opener stretch", "chest", ["Stand tall, hands together behind your back.", "Squeeze your shoulder blades together.", "Lift your chest and breathe."], "Only lift your hands as far as feels easy."],
-      ["Child's pose", "childpose", ["Kneel, big toes together, knees apart.", "Sit back toward your heels.", "Reach your arms long in front to stretch your back and lats."], "Rest your forehead down. Breathe into your back."],
+      ["Wall lat stretch", "latwall", ["Put both hands on a wall at shoulder height.", "Walk your feet back and push your hips back, soft knees.", "Let your chest sink between your arms. Breathe into your back."], "Flat back. A gentle pull under your arms is good, pain is not."],
       ["Cross-body shoulder stretch", "crossarm", ["Bring one arm across your chest.", "Hold it gently with the other arm.", "Shoulders down. Switch sides halfway."], "Hold above or below the elbow, never on the joint."]
     ] },
     { id: "sore", name: "Sore Legs Stretch", place: "Sore legs", gear: "A wall and a mat. 5 minutes.", hidden: 1, noWarm: 1, work: 45, rest: 5, desc: "Legs sore after a workout? That's normal. Gentle stretching and easy moving help. Sharp pain or a swollen joint is different: rest and tell a parent.", moves: [
@@ -3700,7 +3769,7 @@ svg.av.sm { width: 46px; height: 46px; }
     "Short sprints": "c", "Bear crawl": "ar", "Tall walk": "cb", "Leg swings": "s", "Hamstring stretch": "s", "Squat jumps": "gc",
     "Side shuffles": "cg", "Bike warm up": "c", "Treadmill walk": "c", "Bodyweight squats": "g", "Light dumbbell rows": "br",
     "Wall push-ups": "r", "Step-ups on a box": "g", "Dead bug": "a", "Mirror check-in": "", "Mat stretch": "s", "Hip flexor stretch": "s",
-    "Rowing machine": "cb", "Front kicks": "gc", "Side kicks": "gc", "Knee strikes": "ca", "Fast feet": "cg", "Overhead punches": "rc", "Seal jacks": "cr", "Single-leg balance": "ga", "Side leg raises": "g", "Plank shoulder taps": "ar", "Side arm raises": "r", "Toy soldiers": "cgs", "Wall calf stretch": "gs", "Knee hug": "bs", "Goblet squat": "g", "Romanian deadlift": "gb", "Standing cross crunch": "ac", "Triangle pose": "s", "Flutter kicks": "a", "Step touch": "c", "Ski hops": "cg", "Standing side bend": "s", "Breaststroke arms": "rb", "Chair pose": "ga", "Downward dog": "sbr", "Inchworm": "asr", "Swim strokes": "rbc", "Warrior 2": "gs", "Tree pose": "ga", "Frog jumps": "gc", "Spider jump": "cg", "Crab walk": "ra", "Hero landing": "g", "Pretend jump rope": "cg", "Sumo squats": "g", "Grapevine": "c",
+    "Rowing machine": "cb", "Front kicks": "gc", "Side kicks": "gc", "Knee strikes": "ca", "Fast feet": "cg", "Overhead punches": "rc", "Seal jacks": "cr", "Single-leg balance": "ga", "Side leg raises": "g", "Plank shoulder taps": "ar", "Side arm raises": "r", "Toy soldiers": "cgs", "Wall calf stretch": "gs", "Knee hug": "bs", "Goblet squat": "g", "Romanian deadlift": "gb", "Dumbbell shoulder press": "r", "Wall lat stretch": "bs", "Dumbbell floor press": "r", "Lat pulldown": "rb", "Standing cross crunch": "ac", "Triangle pose": "s", "Flutter kicks": "a", "Step touch": "c", "Ski hops": "cg", "Standing side bend": "s", "Breaststroke arms": "rb", "Chair pose": "ga", "Downward dog": "sbr", "Inchworm": "asr", "Swim strokes": "rbc", "Warrior 2": "gs", "Tree pose": "ga", "Frog jumps": "gc", "Spider jump": "cg", "Crab walk": "ra", "Hero landing": "g", "Pretend jump rope": "cg", "Sumo squats": "g", "Grapevine": "c",
     "Bird dog": "ba", "Wall angels": "bs", "Prone Y-T-W raises": "b", "Good mornings": "bg", "Mountain climbers": "ac", "Side plank (knees down)": "a", "Reverse crunch": "a", "Heel taps": "a", "Chair dips": "r", "Incline push-ups": "r", "Arm circles": "r", "Shadow boxing": "rc", "High knees": "cg", "Butt kicks": "c", "Beginner burpee": "cga", "Calf raises": "g", "Step jacks": "c", "Reverse lunges": "g", "Skater steps": "cg", "Star jumps": "c", "Child's pose": "s", "Cobra stretch": "s", "Cross-body shoulder stretch": "s", "Standing quad stretch": "s", "Chest opener stretch": "s"
   };
   var CB_PLACES = [["bedroom", "Home", "No gear, small space"], ["gym", "Gym", "Machines + light weights"], ["park", "Park", "Bench and open space"]];
@@ -3713,7 +3782,7 @@ svg.av.sm { width: 46px; height: 46px; }
     function add(m) { if (m && !pool.some(function (x) { return x[0] === m[0]; })) pool.push(m); }
     function find(name) { var all = MOVES.bedroom.concat(MOVES.park, MOVES.gym); for (var i = 0; i < all.length; i++) if (all[i][0] === name) return all[i]; return null; }
     // No-gear moves work anywhere, so share them between places.
-    var NOGEAR = ["Wall calf stretch", "Knee hug", "Side arm raises", "Toy soldiers", "Plank shoulder taps", "Standing cross crunch", "Single-leg balance", "Side leg raises", "Overhead punches", "Seal jacks", "Fast feet", "Triangle pose", "Flutter kicks", "Step touch", "Ski hops", "Standing side bend", "Knee strikes", "Breaststroke arms", "Chair pose", "Squats", "Glute bridge", "Plank hold", "Jumping jacks", "Knee push-ups", "Superman", "Side lunges", "Dead bug", "Bear crawl", "Cat and cow", "Toe touch stretch", "Hip flexor stretch", "Mat stretch", "Wall push-ups", "March in place", "Squat jumps", "Side shuffles", "Walking lunges"].concat(["Side kicks", "Downward dog", "Inchworm", "Pretend jump rope", "Sumo squats", "Grapevine", "Front kicks", "Swim strokes", "Warrior 2", "Tree pose", "Bird dog", "Prone Y-T-W raises", "Good mornings", "Mountain climbers", "Side plank (knees down)", "Reverse crunch", "Heel taps", "Arm circles", "Shadow boxing", "High knees", "Butt kicks", "Beginner burpee", "Calf raises", "Step jacks", "Reverse lunges", "Skater steps", "Star jumps", "Child's pose", "Cobra stretch", "Cross-body shoulder stretch", "Standing quad stretch", "Chest opener stretch", "Frog jumps", "Spider jump", "Crab walk", "Hero landing"]);
+    var NOGEAR = ["Wall lat stretch", "Wall calf stretch", "Knee hug", "Side arm raises", "Toy soldiers", "Plank shoulder taps", "Standing cross crunch", "Single-leg balance", "Side leg raises", "Overhead punches", "Seal jacks", "Fast feet", "Triangle pose", "Flutter kicks", "Step touch", "Ski hops", "Standing side bend", "Knee strikes", "Breaststroke arms", "Chair pose", "Squats", "Glute bridge", "Plank hold", "Jumping jacks", "Knee push-ups", "Superman", "Side lunges", "Dead bug", "Bear crawl", "Cat and cow", "Toe touch stretch", "Hip flexor stretch", "Mat stretch", "Wall push-ups", "March in place", "Squat jumps", "Side shuffles", "Walking lunges"].concat(["Side kicks", "Downward dog", "Inchworm", "Pretend jump rope", "Sumo squats", "Grapevine", "Front kicks", "Swim strokes", "Warrior 2", "Tree pose", "Bird dog", "Prone Y-T-W raises", "Good mornings", "Mountain climbers", "Side plank (knees down)", "Reverse crunch", "Heel taps", "Arm circles", "Shadow boxing", "High knees", "Butt kicks", "Beginner burpee", "Calf raises", "Step jacks", "Reverse lunges", "Skater steps", "Star jumps", "Child's pose", "Cobra stretch", "Cross-body shoulder stretch", "Standing quad stretch", "Chest opener stretch", "Frog jumps", "Spider jump", "Crab walk", "Hero landing"]);
     if (place === "gym") MOVES.bedroom.forEach(add);
     NOGEAR.forEach(function (n) { add(find(n)); });
     pool = pool.filter(function (m) { return BODY[m[0]] !== ""; });
@@ -4722,7 +4791,7 @@ svg.av.sm { width: 46px; height: 46px; }
       '<div class="ci-row ci-sleep"><b>Sleep last night</b><span id="ciSleepPts">' + ptsTag(sleepPts(c), 20) + '</span><div class="ctl">' +
         '<label class="tpick"><span>🌙 What time did you go to bed?</span><input type="time" id="ciBed" value="' + esc(c.bed || "") + '"></label>' +
         '<label class="tpick"><span>☀️ What time did you wake up?</span><input type="time" id="ciWake" value="' + esc(c.wake || "") + '"></label>' +
-        (ls ? '<button class="pick" id="ciSame" type="button">Same as last time (' + esc(ls.bed) + ' to ' + esc(ls.wake) + ')</button>' : '') +
+        (ls ? '<button class="pick" id="ciSame" type="button">Same as last time (' + esc(ls.bed) + ' to ' + esc(ls.wake) + ')</button>' : '') + slRowHtml() +
       '</div><p class="ci-help' + (sh != null && sh >= 8 && sh <= 13 ? " good" : "") + '" id="ciSleepTip" aria-live="polite">' + esc(sleepTip(sh)) + '</p></div>' +
       '<div class="ci-row"><b>Sweet treats today</b>' + ptsTag(sug, 15) + '<div class="ctl">' + sugBtns + '<small>Sweet drinks, candy, desserts, sweet snacks</small></div>' + (typeof c.sugar === "number" ? '<p class="ci-help' + (c.sugar <= 1 ? " good" : "") + '">' + TREAT_TAG[Math.min(3, c.sugar)] + '</p>' : '') + '</div>' +
       '<div class="ci-row"><b>Ate a smart swap or power plate?</b>' + ptsTag(c.food === true ? 20 : 0, 20) + '<div class="ctl">' + yn("food", "y", "lime") + yn("food", "n") + '</div></div>' +
@@ -4763,6 +4832,80 @@ svg.av.sm { width: 46px; height: 46px; }
   }
   $("ciRows").addEventListener("change", function (e) { if (e.target.id === "ciBed" || e.target.id === "ciWake") ciTime(); });
   $("ciRows").addEventListener("input", function (e) { if (e.target.id === "ciBed" || e.target.id === "ciWake") ciTime(); });
+  // SLEEP MODE (2026-12-04 night run 4:37): "Going to sleep" -> calm dark wind-down screen + bedtime saved (S.sleepOn = ms);
+  // "I'm awake" -> fills today's check-in bed/wake/sleepH; sleep streak = nights in a row with 8+ hours. A website can't block apps
+  // or ring an alarm on a locked phone, so the screen shows how to turn on the phone's own Sleep Focus / Bedtime mode + alarm.
+  function slStreak() {
+    var d = new Date(), n = 0, c = S.checkins[key(d)];
+    if (!(c && typeof c.sleepH === "number")) d = addDays(d, -1);
+    for (var i = 0; i < 400; i++) { c = S.checkins[key(d)]; if (c && typeof c.sleepH === "number" && c.sleepH >= 8 && c.sleepH <= 13) { n++; d = addDays(d, -1); } else break; }
+    return n;
+  }
+  function slRowHtml() {
+    var n = slStreak();
+    return '<div class="sl-row"><button class="btn sl-go" id="slGo" type="button">🌙 Going to sleep</button><span class="sl-streak">😴 Sleep streak: <b>' + n + '</b> ' + (n === 1 ? "night" : "nights") + ' of 8+ hours</span></div>';
+  }
+  function slHM(d) { var h = d.getHours(), m = d.getMinutes(); return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m; }
+  function slNice(d) { try { return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); } catch (e) { return slHM(d); } }
+  document.body.insertAdjacentHTML("beforeend",
+    '<div class="sl-ov" id="slOv" hidden role="dialog" aria-modal="true" aria-label="Sleep mode"><div class="sl-in">' +
+    '<div class="sl-moon" id="slMoon" aria-hidden="true">🌙</div><div class="sl-clock" id="slClock"></div>' +
+    '<h2 id="slTitle">Good night</h2><p id="slSub"></p>' +
+    '<div class="sl-breathe" id="slBreathe" aria-hidden="true"><span></span><small>Breathe in slowly... and out</small></div>' +
+    '<details class="sl-tips" id="slTips"><summary>Make your phone sleep too</summary>' +
+    '<p>Glow Up is a website, so it can\'t lock your apps or ring an alarm when your phone is locked. Your phone can:</p>' +
+    '<ul><li><b>iPhone:</b> Settings &gt; Focus &gt; Sleep. Turn it on and set your bedtime. Set your wake-up alarm in the Clock app.</li>' +
+    '<li><b>Android:</b> Settings &gt; Digital Wellbeing &gt; Bedtime mode. Set your alarm in the Clock app.</li>' +
+    '<li><b>Any phone:</b> turn on Do Not Disturb, and charge it away from your bed if you can.</li></ul></details>' +
+    '<button class="btn sl-wake" id="slWake" type="button">☀️ I\'m awake</button>' +
+    '<button class="sl-cancel" id="slCancel" type="button">Not sleeping yet? Cancel</button></div></div>');
+  var SL = { iv: 0 };
+  function slClock() { $("slClock").textContent = slNice(new Date()); }
+  function slPaint(morning, h) {
+    $("slBreathe").hidden = $("slTips").hidden = $("slCancel").hidden = !!morning; $("slClock").hidden = !!morning;
+    $("slMoon").textContent = morning ? "☀️" : "🌙";
+    $("slOv").classList.toggle("morning", !!morning);
+    if (morning) {
+      var n = slStreak();
+      $("slTitle").textContent = "Good morning!";
+      $("slSub").innerHTML = "You slept <b>" + esc(hrsTxt(h)) + "</b>. Saved to today's check-in. " + (h >= 8 && h <= 13 ? "That's a full night. 💚" : h >= 7 ? "Almost there. Try going to bed 30 minutes earlier tonight." : "Short night. Try an earlier bedtime tonight.") + "<br>😴 Sleep streak: <b>" + n + "</b> " + (n === 1 ? "night" : "nights") + " of 8+ hours.";
+      $("slWake").textContent = "Start my day";
+    } else {
+      $("slTitle").textContent = "Good night";
+      $("slSub").textContent = "Bedtime saved: " + slNice(new Date(S.sleepOn)) + ". Put your phone down and rest. Tap \"I'm awake\" when you get up.";
+      $("slWake").textContent = "☀️ I'm awake";
+    }
+  }
+  function slShow(on) {
+    $("slOv").hidden = !on; document.documentElement.classList.toggle("sl-lock", !!on);
+    clearInterval(SL.iv); if (on) { slClock(); SL.iv = setInterval(slClock, 20000); }
+  }
+  function slGo() {
+    S.sleepOn = Date.now(); save(); SL.morning = false; slPaint(false); slShow(true);
+    try { $("slWake").focus(); } catch (e) {}
+  }
+  function slWake() {
+    if (SL.morning) { SL.morning = false; slShow(false); if (typeof renderCi === "function") renderCi(); return; }
+    var on = S.sleepOn, now = new Date(), ms = on ? now - on : 0;
+    delete S.sleepOn;
+    if (!on || ms < 20 * 60000) { save(); slShow(false); renderCi(); toast("That was quick! Nothing logged. Tap \"Going to sleep\" at bedtime."); return; }
+    if (ms > 16 * 3600000) { save(); slShow(false); renderCi(); toast("Sleep Mode was on too long, so nothing was logged. Add your times in the check-in."); return; }
+    var tk = todayKey(); S.checkins[tk] = S.checkins[tk] || { water: 0, sleep: null, sugar: null, food: null, mood: "", saved: false, score: 0 };
+    var c = S.checkins[tk]; c.bed = slHM(new Date(on)); c.wake = slHM(now);
+    var h = sleepHrs(c.bed, c.wake); c.sleepH = h; c.sleep = h >= 8 && h <= 13; c.score = ciScore(tk);
+    save(); renderCi(); SL.morning = true; slPaint(true, h);
+    if (h >= 8 && h <= 13) confetti(120);
+  }
+  function slCancel() { delete S.sleepOn; save(); slShow(false); toast("Sleep Mode off. Sleep well later!"); }
+  $("ciRows").addEventListener("click", function (e) { if (e.target.closest("#slGo")) slGo(); });
+  $("slWake").addEventListener("click", slWake);
+  $("slCancel").addEventListener("click", slCancel);
+  setTimeout(function () { // came back with Sleep Mode still on (page closed overnight): show the night screen again
+    if (!S.sleepOn) return;
+    if (Date.now() - S.sleepOn > 16 * 3600000) { delete S.sleepOn; save(); return; }
+    SL.morning = false; slPaint(false); slShow(true);
+  }, 400);
+  window.__slTest = { go: slGo, wake: slWake, streak: slStreak, set: function (ms) { S.sleepOn = ms; } };
   $("ciSave").addEventListener("click", function () {
     var tk = todayKey(), first = !ciSaved(tk);
     ciEdit(function (c) { c.saved = true; });
@@ -5497,6 +5640,65 @@ svg.av.sm { width: 46px; height: 46px; }
   CAM_MOVES["Wall calf stretch"] = "calfwall"; CAM_MOVES["Knee hug"] = "kneehug"; // 2026-12-03 night run 2:37
   FC_RULES.rdl = Object.assign({}, FC_RULES.goodmorning, { word: ["deadlift", "deadlifts"], ready: "Side-on to the camera, light dumbbells by your legs.", good: ["Great hinge!", "Flat back, yes!", "Strong glutes!", "So smooth!", "Perfect!"] });
   CAM_MOVES["Goblet squat"] = "squat"; CAM_MOVES["Romanian deadlift"] = "rdl"; // 2026-12-03 night run 4:37
+  // 2026-12-04 night run 2:37: Dumbbell shoulder press (rep, front: both wrists from ear height to straight up) + Wall lat stretch (hold, side: hips back, arms long in line with the body).
+  FC_RULES.dbpress = { type: "rep", view: "front", keys: ["sh", "hip"], word: ["press", "presses"], start: "in",
+    ready: "Face the camera. Dumbbells by your ears.", good: ["Strong press!", "Up to the sky!", "Smooth!", "Great control!", "Perfect!"], pink: [FC_ARMS, FC_TRUNK],
+    read: function (P) {
+      var sh = (P[11].y + P[12].y) / 2, hp = (P[23].y + P[24].y) / 2, tor = Math.max(hp - sh, 0.05);
+      var uL = (sh - P[15].y) / tor, uR = (sh - P[16].y) / tor;
+      return { v: 100 * Math.min(uL, uR), vis: P[15].v >= 0.4 && P[16].v >= 0.4, up: Math.min(uL, uR), even: Math.abs(uL - uR), elbow: Math.min(fcAngle(P[11], P[13], P[15]), fcAngle(P[12], P[14], P[16])), tilt: fcFromUp(fcMid(P[11], P[12]), fcMid(P[23], P[24])) };
+    },
+    step: function (m, d) {
+      if (!d.vis) return null;
+      if (m.phase === "in") { if (d.up > 0.6) { m.phase = "out"; m.r = { top: d.up, elb: d.elbow, still: d.tilt < 12, even: d.even < 0.25 }; } return null; }
+      if (d.up > m.r.top) { m.r.top = d.up; m.r.elb = Math.max(m.r.elb, d.elbow); m.r.even = m.r.even && d.even < 0.25; }
+      m.r.still = m.r.still && d.tilt < 12;
+      if (d.up < 0.3) { m.phase = "in"; return { ok: [m.r.still, m.r.top >= 0.75 && m.r.elb >= 150, m.r.even], fix: ["Ribs down. Stand tall, don't lean back.", "Press all the way up. Long arms!", "Press both arms up together."] }; }
+      return null;
+    } };
+  FC_RULES.latwall = { type: "hold", view: "side", keys: ["sh", "hip", "wr"], word: ["point", "points"],
+    ready: "Side-on to the camera, hands on a wall.", getIn: "Hands on the wall, walk back and push your hips back.", okMsg: "Lovely lat stretch. Breathe into your back.",
+    good: ["Long back!", "Breathe!", "Lovely stretch!", "Nice and calm!", "Great!"],
+    read: function (P, S) {
+      var sh = P[S.sh], hip = P[S.hip], wr = P[S.wr];
+      return { lean: fcFromUp(sh, hip), arm: fcAngle(hip, sh, wr), vis: wr.v >= 0.4 };
+    },
+    inPos: function (d) { return d.vis && d.lean > 50; },
+    check: function (d) { return d.arm < 140 ? ["Reach your arms long, in line with your ears.", FC_ARMS] : d.lean < 65 ? ["Push your hips back a little more. Flat back.", FC_TRUNK] : null; } };
+  CAM_MOVES["Dumbbell shoulder press"] = "dbpress"; CAM_MOVES["Wall lat stretch"] = "latwall"; // 2026-12-04 night run 2:37
+  // 2026-12-04 night run 4:37: Dumbbell floor press (rep, side, lying: wrists from low over the chest to arms straight up) + Lat pulldown (rep, any view: wrists from overhead down to the chin/upper chest).
+  FC_RULES.dbfloor = { type: "rep", view: "side", keys: ["sh", "hip"], word: ["press", "presses"], start: "in",
+    ready: "Side-on to the camera, lying on your back.", good: ["Strong press!", "Smooth!", "Great control!", "Nice!", "Perfect!"], pink: [FC_ARMS, FC_TRUNK],
+    read: function (P, S) {
+      var sh = P[S.sh], hip = P[S.hip], tor = Math.max(Math.hypot(hip.x - sh.x, hip.y - sh.y), 0.05);
+      var up = FC_SIDES.map(function (X) { return P[X.wr].v >= 0.4 ? (sh.y - P[X.wr].y) / tor : -1; }), el = FC_SIDES.map(function (X) { return P[X.wr].v >= 0.4 ? fcAngle(P[X.sh], P[X.el], P[X.wr]) : 0; });
+      var k = up[0] >= up[1] ? 0 : 1;
+      return { v: 100 * up[k], vis: up[k] > -1, up: up[k], elbow: el[k], flat: fcFromUp(sh, hip) };
+    },
+    step: function (m, d) {
+      if (!d.vis) return null;
+      if (m.phase === "in") { if (d.up > 0.75) { m.phase = "out"; m.r = { top: d.up, elb: d.elbow, flat: d.flat >= 60 }; } return null; }
+      if (d.up > m.r.top) { m.r.top = d.up; m.r.elb = Math.max(m.r.elb, d.elbow); }
+      m.r.flat = m.r.flat && d.flat >= 60;
+      if (d.up < 0.55) { m.phase = "in"; return { ok: [m.r.flat, m.r.top >= 0.85 && m.r.elb >= 150], fix: ["Lie flat on your back, head down.", "Press all the way up. Long arms over your chest!"] }; }
+      return null;
+    } };
+  FC_RULES.pulldown = { type: "rep", view: "side", keys: ["sh", "hip"], word: ["pull", "pulls"], start: "top",
+    ready: "Side-on to the camera, sitting at the machine.", good: ["Strong pull!", "Great back!", "Smooth!", "Nice control!", "Perfect!"], pink: [FC_ARMS, FC_TRUNK],
+    read: function (P, S) {
+      var sh = P[S.sh], hip = P[S.hip], tor = Math.max(Math.hypot(hip.x - sh.x, hip.y - sh.y), 0.05);
+      var up = FC_SIDES.map(function (X) { return P[X.wr].v >= 0.4 ? (sh.y - P[X.wr].y) / tor : 9; });
+      var k = up[0] <= up[1] ? 0 : 1;
+      return { v: 100 * up[k], vis: up[k] < 9, up: up[k], lean: fcFromUp(sh, hip) };
+    },
+    step: function (m, d) {
+      if (!d.vis) return null;
+      if (m.phase === "top") { if (d.up < 0.45) { m.phase = "down"; m.r = { low: d.up, lean: d.lean }; } return null; }
+      m.r.low = Math.min(m.r.low, d.up); m.r.lean = Math.max(m.r.lean, d.lean);
+      if (d.up > 0.7) { m.phase = "top"; return { ok: [m.r.lean <= 30, m.r.low <= 0.2], fix: ["Sit tall. Lean back only a little.", "Pull the bar all the way to your upper chest."] }; }
+      return null;
+    } };
+  CAM_MOVES["Dumbbell floor press"] = "dbfloor"; CAM_MOVES["Lat pulldown"] = "pulldown"; // 2026-12-04 night run 4:37
   // ---------- CAMERA COVERAGE (2026-12-02 night run 2:37): rules for moves that had no camera yet ----------
   // Rows (rep, side): elbow bends to pull, back hinged. Uses whichever arm is pulling (SIDES switch is fine).
   FC_RULES.row = { type: "rep", view: "side", keys: ["sh", "hip"], word: ["row", "rows"], start: "low",
@@ -5734,6 +5936,8 @@ svg.av.sm { width: 46px; height: 46px; }
   // tempo beat + "too fast", "keep going" when you stop, Perfect / Good / Try again per rep, combo, end-of-move card.
   var FC_TEMPO = { squat: ["Down 2", "Up 1"], pushup: ["Down 2", "Up 1"], lunge: ["Down 2", "Up 1"], dips: ["Down 2", "Up 1"], goodmorning: ["Hinge 2", "Up 1"] };
   FC_TEMPO.rdl = ["Hinge 2", "Up 1"]; // 2026-12-03 night run 4:37
+  FC_TEMPO.dbpress = ["Up 1", "Down 2"]; // 2026-12-04 night run 2:37
+  FC_TEMPO.dbfloor = ["Up 1", "Down 2"]; FC_TEMPO.pulldown = ["Pull 1", "Up 2"]; // 2026-12-04 night run 4:37
   var FC_PACE = "Slow down. 2 seconds down, 1 up.";
   var FC_CUE = { "Chest up.": "Chest up like a trophy!", "Go a little lower.": "Sit back like there's a chair. A bit lower!", "Lower your chest a bit more.": "Lower your chest, then push the floor away.",
     "Keep your body in a straight line.": "Squeeze your tummy. Body straight like a board.", "Knees up higher!": "Knees up to hip height!", "Bend your front knee a little more.": "Bend your front knee, like sitting on a chair." };
@@ -6020,11 +6224,193 @@ svg.av.sm { width: 46px; height: 46px; }
     ["t5", "sport", "How can I jump higher?", "jump higher vertical basketball volleyball", "Strong legs and practice help. Try squats, squat jumps, frog jumps and calf raises a few times a week, and always land softly with bent knees.", "KH_STRENGTH"],
     ["t6", "sport", "Can I go to the gym on my own?", "gym alone own teen allowed", "Many gyms have age rules, so check first. Learn moves from a trained staff member or coach, start light, and tell a parent when and where you are going.", "KH_STRENGTH", "o"]
   ];
+  // GLOW GUIDE v2 (2026-12-04 night run 2:37): 175 more answers (gym, stretch + sore, energy, protein, period + exercise...), new topics, smarter matching, "Did you mean...?".
+  Object.assign(GG_SRC, { NHS_PERIOD: ["NHS (UK)", "https://www.nhs.uk/conditions/periods/"], NHS_PPAIN: ["NHS (UK)", "https://www.nhs.uk/conditions/period-pain/"], NHS_SLEEP: ["NHS (UK)", "https://www.nhs.uk/live-well/sleep-and-tiredness/"], NHS_EAT: ["NHS (UK)", "https://www.nhs.uk/live-well/eat-well/"], NHS_MIND: ["NHS (UK)", "https://www.nhs.uk/mental-health/"] });
+  GG_TOPICS = [["move", "🏃", "Moving"], ["gym", "🏋️", "Gym + strength"], ["stretch", "🧘", "Stretch + sore"], ["energy", "⚡", "Energy"], ["sleep", "😴", "Sleep"], ["food", "🍳", "Food + protein"], ["drinks", "💧", "Drinks"], ["body", "🌱", "Body + growing"], ["period", "🌸", "Period + exercise"], ["feel", "🌈", "Feelings"], ["sport", "🏅", "Sports"]];
+  GG.push(
+    ["g1", "gym", "What should a beginner do at the gym?", "first time beginner start routine plan new", "Start with body-weight moves and light dumbbells. Pick 5 or 6 moves for your whole body: a squat, a push, a pull, a hinge and a core move. Do 1 to 2 sets of 10 to 15 easy reps, 2 or 3 days a week, with a rest day between. Our Gym Strength A and B plans are made for this.", "KH_STRENGTH"],
+    ["g2", "gym", "How heavy should my dumbbells be?", "weight heavy light pick choose kg dumbbell size", "Pick a weight you can lift 10 to 15 times with good form. The last few reps should feel hard, not shaky. If your form breaks or you have to swing, it is too heavy. Go up only a little at a time.", "KH_STRENGTH"],
+    ["g3", "gym", "How many sets and reps should I do?", "sets reps how many rounds times", "Starting out: 1 to 2 sets of 10 to 15 reps for each move. Lighter weight and more reps is safer while you learn. Add a set or a little weight only when the move feels easy and smooth.", "KH_STRENGTH"],
+    ["g4", "gym", "How long until I see muscle?", "results see gains fast weeks months grow", "You will feel stronger in a few weeks, mostly because your brain learns the moves. Muscles grow slowly, over months, and puberty and your genes matter a lot. Sleep, food and showing up often matter most. Getting stronger is the real win.", "KH_STRENGTH"],
+    ["g5", "gym", "Should I lift really heavy to get strong fast?", "heavy max one rep 1rm maxing pr", "No. Lifting as heavy as you can (a one-rep max) is not a good idea while you are growing and still learning. Most teen gym injuries come from going too heavy too soon or bad form. Light weights with great form make you strong and keep you safe.", "KH_STRENGTH", "", "Ask a trained coach before any heavy lifting."],
+    ["g6", "gym", "What does good form mean?", "technique form proper correct posture lifting", "Good form means you move slowly and in control, with a tall chest and a flat back. Knees follow your toes. You breathe out on the hard part. Ask a coach or PE teacher to watch you, or use our camera coach.", "AAP_FIT"],
+    ["g7", "gym", "How should I breathe when I lift?", "breath breathing hold breath lifting", "Breathe out on the hard part (when you push or lift) and breathe in on the easy part (when you lower). Don't hold your breath. Holding it can make you dizzy.", "KH_STRENGTH"],
+    ["g8", "gym", "Do I need a spotter?", "spotter help bench press partner", "For weights over your face or chest, like a bench press, yes: always have a trained spotter. With light dumbbells, machines and body-weight moves you usually don't. It is still smart to go to the gym with a friend or an adult.", "KH_STRENGTH"],
+    ["g9", "gym", "Machines or free weights: which is better for beginners?", "machine machines free weights dumbbells barbell", "Both are fine. Machines guide the move, so they can be easier to learn. Dumbbells teach balance and control. Ask gym staff to set the machine to your size, and start light on both.", "AAP_FIT"],
+    ["g10", "gym", "How long should a gym workout be?", "how long minutes session length hour", "About 30 to 45 minutes is plenty: a 5-minute warm-up, your strength moves, then a few minutes of stretching. A short workout you do often beats a long one you skip.", "CDC_KIDS"],
+    ["g11", "gym", "Should I do cardio or weights?", "cardio weights which better treadmill both", "Both! Teens need moves that make you out of breath (running, biking, dancing) and moves that make muscles work hard (squats, push-ups, light weights). Mix them across your week.", "CDC_KIDS"],
+    ["g12", "gym", "Will lifting weights make me bulky?", "girl girls bulky big huge muscles female", "No. Light strength training makes you stronger and helps your bones and confidence. Getting very big muscles takes years of special training. Everyone, any gender, can lift weights safely with good form.", "KH_STRENGTH"],
+    ["g13", "gym", "How do I train my legs at the gym?", "leg day legs quads glutes thighs", "Try goblet squats, reverse lunges, step-ups and Romanian deadlifts with light dumbbells, plus glute bridges. Go slowly with good form, then stretch your legs after. Our Gym Strength A and B plans have these.", "KH_STRENGTH"],
+    ["g14", "gym", "How do I get stronger arms?", "arms biceps triceps bigger arm curls", "Push-ups, dumbbell rows, shoulder presses and dips work your arms together with your chest and back. Moves that use many muscles at once beat only doing curls. Be patient: arms grow slowly.", "KH_STRENGTH"],
+    ["g15", "gym", "How do I build a stronger back?", "back lats pull row pulldown upper", "Rows, lat pulldowns, Superman holds and Y-T-W raises make your back strong and help your posture. Pull with your elbows and squeeze your shoulder blades. Keep your back flat.", "AAP_FIT"],
+    ["g16", "gym", "What are the best core moves?", "core abs six pack stomach tummy plank", "Planks, dead bugs, bird dogs and side planks build a strong core. A strong core helps every sport and your posture. Visible abs depend a lot on genes and growing, so focus on strength, not looks.", "KH_STRENGTH"],
+    ["g17", "gym", "How do I keep getting stronger?", "progressive overload progress increase harder plateau stuck", "Make a move a tiny bit harder over time: one more rep, one more set, a slower lowering, or a slightly heavier weight. Change only one thing at a time, and only when your form stays good.", "KH_STRENGTH"],
+    ["g18", "gym", "How many rest days do I need from the gym?", "rest day recovery between days off", "Rest at least one day between hard strength workouts for the same muscles. Muscles get stronger while you rest. On rest days you can still walk, stretch or play.", "AAP_FIT"],
+    ["g19", "gym", "Do I need a lifting belt or gloves?", "belt gloves straps gear equipment", "You don't need a belt at your level. Gloves are fine if they help your grip, but not needed. Good form and light weights protect you more than gear does.", "KH_STRENGTH"],
+    ["g20", "gym", "What should I bring to the gym?", "bring bag pack water towel shoes clothes", "A water bottle, a small towel, comfy clothes and closed shoes with good grip. Wipe machines after you use them. Tell an adult where you are going.", "AAP_FIT"],
+    ["g21", "gym", "What is a good gym plan for a week?", "weekly schedule split routine plan week days", "A simple week: Gym day A, then an easy walk or sport, then Gym day B, then rest or stretch, then Gym day A again, and play outside on the weekend. Whole-body days are better than \"chest day, arm day\" while you are learning.", "CDC_KIDS"],
+    ["g22", "gym", "Why can't I lift as much as my friends?", "weaker friends compare stronger than me", "Everyone grows and gets stronger at a different pace. Puberty, height and practice all change it. Compare yourself to last month's you, not to your friends. Steady progress is the real win.", "KH_PUBERTY"],
+    ["g23", "gym", "Are squats and deadlifts safe for teens?", "squat deadlift back safe hurt knees", "Yes, with good form and light weight. Keep your back flat, chest up and knees in line with your toes. Learn them with body weight or a very light dumbbell first, and ask a coach to check you.", "KH_STRENGTH", "", "Stop if you feel sharp pain in your back or knees."],
+    ["g24", "gym", "Can I build muscle at home without weights?", "home no weights bodyweight calisthenics equipment", "Yes. Push-ups, squats, lunges, glute bridges, planks and step-ups use your body as the weight. Make them harder by going slower or doing more reps.", "NHS_BENEFITS"],
+    ["g25", "gym", "How do I warm up before lifting?", "warmup warm up lifting before gym", "Do 5 minutes of easy moving to get warm, like brisk walking or jumping jacks. Then do a few easy reps of your first move with no weight or a very light one. Save long, held stretches for after.", "KH_SPORTS"],
+    ["g26", "gym", "Is it normal to shake when I lift?", "shaking trembling muscles shake wobbly", "A little shaking near the end of a set is normal: your muscles are tired. If you shake a lot from the very start, the weight is too heavy. If you feel dizzy or sick, stop and rest.", "KH_STRENGTH"],
+    ["g27", "gym", "How do I use the lat pulldown machine?", "lat pulldown machine cable back", "Sit with your knees under the pad and hold the bar a bit wider than your shoulders. Pull it down to your upper chest, leaning back only a little, then let it go up slowly. Start very light and ask gym staff to show you.", "KH_STRENGTH"],
+    ["g28", "gym", "How do I do a dumbbell shoulder press?", "shoulder press overhead press dumbbell", "Stand tall with light dumbbells at your ears. Press up until your arms are long, then lower slowly. Keep your ribs down and don't lean back. It is in Gym Strength B, with a camera coach.", "KH_STRENGTH"],
+    ["x1", "stretch", "What is the best way to stretch after a workout?", "cool down after stretch routine", "Stretch while your body is warm. Hold each stretch for 20 to 30 seconds and breathe slowly. Feel a gentle pull, never pain. Stretch the muscles you used: legs after running, chest and back after push-ups and rows.", "KH_SPORTS"],
+    ["x2", "stretch", "Should I stretch before or after a workout?", "before after when stretch warm", "Before: do moving warm-ups like leg swings, arm circles and marching. After: do slow, held stretches. Long held stretches on cold muscles are not the best way to start.", "KH_SPORTS"],
+    ["x3", "stretch", "How long should I hold a stretch?", "hold seconds long stretch", "About 20 to 30 seconds each, 1 or 2 times on each side. Breathe out and relax into it. Never bounce.", "KH_SPORTS"],
+    ["x4", "stretch", "My legs hurt after the gym. What helps?", "legs hurt sore after gym leg day doms aching", "Soreness 1 to 2 days after a new workout is normal. Gentle stretching, an easy walk, water and good sleep help. Try the \"My legs are sore\" button on the Workouts tab. Sharp pain, swelling, or pain that gets worse is different: rest and tell an adult.", "KH_SPORTS", "", "Very bad muscle pain with dark brown pee needs a doctor right away."],
+    ["x5", "stretch", "How long does muscle soreness last?", "doms days last how long sore", "It is usually worst 1 to 2 days after a workout and goes away in a few days. It gets less as your body gets used to the moves.", "KH_SPORTS"],
+    ["x6", "stretch", "Is it soreness or an injury?", "injury pain hurt sharp sprain hurts", "Soreness feels dull and achy in the muscle, often on both sides, and gets better with easy moving. An injury is often sharp, in one spot or a joint, may swell or bruise, and gets worse when you move. If you think it is an injury, stop and tell an adult.", "KH_SPORTS"],
+    ["x7", "stretch", "Does stretching stop soreness?", "prevent doms stretching soreness avoid", "Stretching feels good and keeps you moving well, but it doesn't fully stop soreness. Starting new moves gently and building up step by step helps the most.", "KH_SPORTS"],
+    ["x8", "stretch", "Ice or heat for sore muscles?", "ice heat warm bath cold pack", "For normal soreness, a warm shower or bath can feel nice. For a fresh injury (a twist or bump with swelling), ice wrapped in a cloth for 15 to 20 minutes can help. Never put ice right on your skin.", "KH_SPORTS"],
+    ["x9", "stretch", "Is foam rolling good?", "foam roller rolling massage", "Foam rolling can help sore, tight muscles feel better. Roll slowly over the muscle, not over joints or bones. It should feel like a firm massage, not pain.", "KH_SPORTS"],
+    ["x10", "stretch", "How can I touch my toes?", "touch toes hamstrings tight reach", "Stretch the backs of your legs most days: hamstring stretch, toe touch stretch and downward dog. Hold, breathe and never bounce. Most people get closer in a few weeks.", "KH_SPORTS"],
+    ["x11", "stretch", "How do I learn the splits?", "splits split flexible", "Splits take months for most people. Stretch your hamstrings, hips and inner thighs when warm, a few times a week. Go only to a gentle pull. Forcing it can hurt your muscles.", "KH_SPORTS"],
+    ["x12", "stretch", "Why are my hips so tight?", "tight hips sitting hip flexor", "Sitting a lot (school, phone, games) can make the front of your hips feel tight. Hip flexor stretches, lunges and walking breaks help. Get up and move every 30 to 60 minutes.", "NHS_ACT"],
+    ["x13", "stretch", "My back feels stiff from sitting. What can I do?", "stiff back sitting desk chair", "Stand up and move every 30 to 60 minutes. Try cat and cow, child's pose and the wall lat stretch. Strong back and core moves help too.", "NHS_ACT", "", "Back pain that wakes you at night, or comes with numbness or a fever, needs a doctor."],
+    ["x14", "stretch", "What should I stretch after running?", "running stretch runners calves after run", "Your calves (wall calf stretch), the front of your thigh (quad stretch), the back of your thigh (hamstring stretch) and your hips (hip flexor stretch). 20 to 30 seconds each, both legs.", "KH_SPORTS"],
+    ["x15", "stretch", "Is yoga good for teens?", "yoga poses", "Yes. Yoga helps flexibility, balance, strength and calm. Start with easy poses like child's pose, downward dog, tree and warrior 2. Go slowly and skip anything that hurts.", "NHS_BENEFITS"],
+    ["x16", "stretch", "Is it bad to crack my back or knuckles?", "crack joints pop knuckles neck", "Joint pops with no pain are usually harmless. Don't force your neck or back to crack, and don't let friends do it for you. A joint that hurts, swells or gets stuck should be checked by a doctor.", "KH_SPORTS"],
+    ["x17", "stretch", "I got a cramp while working out. What do I do?", "cramp muscle cramp calf", "Stop, gently stretch the muscle and rub it. Sip some water. Cramps often come from tired muscles or heat. Warm up first and drink water through the day.", "KH_SPORTS"],
+    ["x18", "stretch", "What is a cool-down?", "cool down cooldown after", "A cool-down is 3 to 5 minutes of easy moving and stretching after a workout. It lets your heart slow down bit by bit and helps you feel less stiff later. Every Glow Up plan has one.", "KH_SPORTS"],
+    ["x19", "stretch", "Can you be too flexible?", "hypermobile double jointed bendy", "Some people are naturally very bendy. That is OK, but build strength around your joints too and don't push into extreme positions. If joints hurt a lot or slip out, see a doctor.", "KH_SPORTS"],
+    ["x20", "stretch", "Should stretching hurt?", "stretch hurt pain painful", "No. A stretch should feel like a gentle pull. Pain means ease off. Breathe slowly, relax, and go a little further only when it feels easy.", "KH_SPORTS"],
+    ["x21", "stretch", "My neck and shoulders feel tight. What helps?", "neck shoulders tight tension phone", "Roll your shoulders back, try the cross-body shoulder stretch and the chest opener, and hold your phone at eye level. Tightness often comes with stress and slouching, so slow breathing helps too.", "KH_STRESS"],
+    ["x22", "stretch", "Can I stretch every day?", "daily stretch every day", "Yes. Gentle stretching every day is great, even just 5 minutes. It feels best when you are warm, like after a shower or a walk.", "NHS_BENEFITS"],
+    ["x23", "stretch", "What is a lat stretch?", "lat stretch lats armpit wall", "Your lats are the big back muscles under your arms. Put your hands on a wall, walk back, push your hips back and let your chest sink between your arms. It is in the After-gym Stretch.", "KH_SPORTS"],
+    ["m25", "move", "How do I make exercise a habit?", "habit routine consistent every day stick streak", "Pick the same time every day, like right after school. Keep it tiny at first (5 minutes) and link it to something you already do. Track your streak and do it with a friend. On bad days, a tiny workout still counts.", "AAP_FIT"],
+    ["m26", "move", "I'm too lazy to work out. What can I do?", "lazy no motivation dont feel like it", "Feeling lazy is normal. Start with just 2 minutes: once you start, you often keep going. Put your shoes out, pick a song you love, or try Lazy Mode. A little is always better than nothing.", "WHO_PA"],
+    ["m27", "move", "I don't have time to work out.", "busy no time school homework schedule", "Short bursts count. Try a 5-minute mission between homework, walk or bike to school, take the stairs, or dance during a break. Small moves add up to your 60 minutes.", "CDC_COUNTS"],
+    ["m28", "move", "What are fun ways to move?", "fun games bored ideas activities", "Dance, bike, swim, skate, play tag or a sport with friends, hike, jump rope, or try our Fun Moves and Hop + Groove plans. The best exercise is the one you enjoy.", "CDC_COUNTS"],
+    ["m29", "move", "Is dancing good exercise?", "dance dancing tiktok kpop", "Yes! Dancing gets your heart pumping, builds coordination and is great for your mood. It counts toward your 60 minutes.", "CDC_COUNTS"],
+    ["m30", "move", "How many steps should I walk a day?", "steps walking 10000 10k walk", "There is no one magic step number for teens. The main goal is about 60 minutes of moving a day. Walking more is always a good start: take the stairs, walk with friends, walk to the shop.", "CDC_KIDS"],
+    ["m31", "move", "What is HIIT? Is it okay for teens?", "hiit interval tabata", "HIIT means short bursts of hard moves with rest in between, like our timers. It is fine for healthy teens. Warm up, start easy, and don't do hard HIIT every single day.", "CDC_KIDS"],
+    ["m32", "move", "How do I do more push-ups?", "more pushups improve reps", "Do a few good push-ups most days (wall or knee push-ups are fine), then add a few more each week. Lowering slowly builds strength fast. Planks help too. Good reps beat lots of reps.", "KH_STRENGTH"],
+    ["m33", "move", "How do I do a pull-up?", "pullup chin up bar", "Start with hangs (just hang from the bar), then jump up and lower yourself slowly. Rows and lat pulldowns help too. Many people need weeks or months for the first one. Keep going!", "KH_STRENGTH"],
+    ["m34", "move", "Can I exercise right after eating?", "after eating full stomach meal lunch dinner", "Wait about 1 to 2 hours after a big meal before a hard workout, or you might get a tummy ache. After a small snack, 30 to 60 minutes is usually enough. An easy walk after eating is fine.", "KH_EATSPORT"],
+    ["m35", "move", "Is screen time bad for my fitness?", "screen time games sitting gaming", "Lots of sitting is not great for your body. Break up long screen time: stand up and move every 30 to 60 minutes. You don't have to quit games, just add moving.", "WHO_PA"],
+    ["m36", "move", "Can I exercise if I have asthma?", "asthma inhaler wheeze breathing", "Most teens with asthma can and should be active. Follow the asthma plan from your doctor, keep your inhaler close and warm up well. Stop and use your inhaler if you start to wheeze.", "KH_SPORTS", "", "If breathing gets very hard, get help right away."],
+    ["m37", "move", "Is it okay to exercise in the rain or cold?", "cold rain weather winter", "Yes, if you dress in layers and stay dry. Warm up a bit longer. Stay inside during lightning. A bedroom workout works great on rainy days.", "AAP_FIT"],
+    ["m38", "move", "Why do I get a side stitch when I run?", "stitch side pain cramp running ribs", "A stitch is a sharp pain under your ribs. Slow down, breathe deeply and press gently on the spot. Avoid big meals right before running and start slowly.", "KH_SPORTS"],
+    ["m39", "move", "Can I run every day?", "run every day daily running", "You can, but mix easy runs with rest days or other sports so your legs recover. Go a little further each week, not a lot at once.", "KH_SPORTS"],
+    ["s8", "sleep", "Why can't I fall asleep at night?", "cant sleep insomnia awake", "Teen body clocks naturally shift later. Screens, caffeine, late naps and stress can make it harder. Try a wind-down routine: dim lights, no phone for 30 to 60 minutes before bed, and the same bedtime every night.", "KH_SLEEPP", "", "If you can't sleep most nights for weeks, talk to a parent or doctor."],
+    ["s9", "sleep", "How do I wake up easier in the morning?", "wake up morning alarm", "Go to bed and wake up at about the same time every day, even on weekends. Open the curtains or step outside for morning light. Put your alarm across the room.", "NHS_SLEEP"],
+    ["s10", "sleep", "What time should a teen go to bed?", "bedtime what time", "Count back from when you must wake up: teens need 8 to 10 hours. If you wake at 6:30 AM, aim to be asleep between about 8:30 and 10:30 PM.", "KH_SLEEP"],
+    ["s11", "sleep", "Is it bad to sleep with my phone?", "phone bed night notifications", "Phones can keep you up with light, sounds and \"just one more video.\" Charge it outside your room or turn on Do Not Disturb. Use a simple alarm clock if you can.", "KH_SLEEPP"],
+    ["s12", "sleep", "Why do I wake up in the middle of the night?", "waking up night middle", "It happens to everyone sometimes. Stress, noise, light, being too hot or drinking a lot before bed can cause it. Keep your room cool, dark and quiet, and don't check your phone when you wake.", "NHS_SLEEP"],
+    ["s13", "sleep", "Does caffeine affect sleep?", "caffeine coffee tea cola afternoon", "Yes. Caffeine can stay in your body for many hours. Skip coffee, energy drinks, cola and tea drinks after lunch if you have trouble sleeping.", "KH_SLEEPP"],
+    ["s14", "sleep", "Is it okay to stay up late on weekends?", "weekend late stay up", "A little later is OK, but big changes confuse your body clock and make Mondays hard. Try to wake up within about 1 to 2 hours of your school-day time.", "KH_SLEEPP"],
+    ["s15", "sleep", "What helps me relax before bed?", "relax bedtime calm routine wind down", "Try a warm shower, slow breathing, gentle stretches, reading a paper book or calm music. Write tomorrow's to-do list so your brain can let go.", "KH_SLEEPP"],
+    ["s16", "sleep", "Can bad sleep affect my workouts?", "sleep workout performance", "Yes. Without enough sleep you get tired faster, react slower and may get hurt more easily. Sleep is when your muscles recover and get stronger.", "KH_SLEEP"],
+    ["s17", "sleep", "Are nightmares normal?", "nightmare bad dreams", "Yes, everyone has nightmares sometimes, often when stressed. A calm bedtime routine and talking about worries can help. If they happen a lot and upset you, talk to a parent or doctor.", "KH_SLEEPP"],
+    ["s18", "sleep", "Do teens need more sleep than adults?", "growing teens sleep more puberty", "Yes. Teens need about 8 to 10 hours, more than most adults. Your body does lots of growing and repairing while you sleep.", "KH_SLEEP"],
+    ["s19", "sleep", "Should my room be dark when I sleep?", "dark room light night", "Yes. Dark, cool and quiet is best for sleep. Use curtains or an eye mask, and turn screens off.", "NHS_SLEEP"],
+    ["s20", "sleep", "How do I fix my sleep schedule?", "fix sleep schedule reset routine", "Move your bedtime 15 minutes earlier every few nights, wake up at the same time every day, get morning light, and keep screens off before bed.", "KH_SLEEPP"],
+    ["n1", "energy", "How can I have more energy?", "energy boost", "Sleep 8 to 10 hours, eat regular meals with some protein, drink water and move every day. Getting outside in daylight helps too. Energy drinks are not the answer.", "NHS_SLEEP"],
+    ["n2", "energy", "Why am I so tired after school?", "tired after school afternoon", "School days are long, and many teens don't sleep enough. A healthy snack, water, a short walk, or a nap of about 20 minutes before late afternoon can help.", "KH_SLEEP"],
+    ["n3", "energy", "Why do I feel sleepy after lunch?", "sleepy after lunch food", "A big meal can make you sleepy. Try a lunch with protein, veggies and whole grains, drink water, and take a short walk after.", "KH_FOOD"],
+    ["n4", "energy", "What is a quick snack for energy?", "quick energy snack boost", "A banana, yogurt, a peanut butter sandwich, nuts, or fruit with cheese. A carb plus some protein gives longer-lasting energy than candy.", "KH_EATSPORT"],
+    ["n5", "energy", "Does exercise give you energy?", "exercise more energy", "Yes! Regular moving helps you feel less tired over time and helps you sleep better. Even a 5-minute walk can wake you up.", "NHS_BENEFITS"],
+    ["n6", "energy", "Why do I get a sugar crash?", "sugar crash candy drink", "Lots of sugar at once, like a big sweet drink or candy, can give you quick energy and then a dip. Eating sweets with a meal and choosing water helps keep your energy steady.", "NHS_SUGAR"],
+    ["n7", "energy", "I'm tired all the time. Could something be wrong?", "always tired iron anemia exhausted", "Sometimes. Low iron, an illness, low mood or not eating enough can make you very tired. If you are tired for weeks even with good sleep, talk to a parent and see a doctor.", "NHS_SLEEP"],
+    ["n8", "energy", "Is it okay to skip a meal when I'm busy?", "skip meal busy", "Skipping meals can make you tired, grumpy and very hungry later. Pack an easy snack like fruit, nuts or a sandwich for busy days.", "KH_FOOD"],
+    ["n9", "energy", "Does drinking water help with energy?", "water tired dehydrated thirsty", "Yes. Being a little low on water can make you tired and give you headaches. Sip water through the day, and more when it is hot or you exercise.", "NHS_WATER"],
+    ["n10", "energy", "How can I focus better when I study?", "focus study concentrate", "Take a short movement break every 30 to 45 minutes, keep water nearby, sleep enough and put your phone away while you study.", "KH_SCHOOL"],
+    ["n11", "energy", "Does sunlight help me feel awake?", "sunlight outside morning light sun", "Yes. Morning daylight helps set your body clock, so you feel awake in the day and sleepy at night. Use sun protection when the sun is strong.", "NHS_SLEEP"],
+    ["n12", "energy", "Why do I feel dizzy when I stand up fast?", "dizzy stand up fast lightheaded", "It can happen when blood takes a moment to reach your head. Stand up slowly and drink enough water. If it happens a lot, or you pass out, see a doctor.", "NHS_SLEEP"],
+    ["f18", "food", "What foods have lots of protein?", "protein foods list sources high", "Eggs, chicken, fish, tofu, tempeh, beans, lentils, milk, yogurt, cheese, nuts and peanut butter. Try to have some protein at every meal. See the protein foods on the Food tab.", "KH_EATSPORT"],
+    ["f19", "food", "Do I need more protein if I work out?", "protein workout gym muscles more", "A little, but most teens already get enough from normal meals. Spread it through the day: eggs at breakfast, chicken or tofu at lunch, yogurt as a snack. Real food beats shakes.", "KH_EATSPORT"],
+    ["f20", "food", "Is it okay to eat eggs every day?", "eggs daily egg", "For most healthy teens, yes. Eggs are an easy protein food. Cook them in different ways and eat them with veggies and whole grains.", "NHS_EAT"],
+    ["f21", "food", "Is rice healthy?", "rice white brown nasi", "Rice gives you energy. Brown rice has more fiber, but white rice is fine too. Fill about a quarter of your plate with rice, a quarter with protein and half with veggies and fruit.", "MOH_PYR"],
+    ["f22", "food", "What is a good breakfast before school?", "breakfast ideas school morning", "Try oats with fruit, eggs with toast, yogurt with fruit and nuts, or roti with dhal. Some protein helps you stay full until break time.", "KH_FOOD"],
+    ["f23", "food", "How can I eat more vegetables?", "vegetables veggies greens hate", "Add them to things you already like: noodles, fried rice, wraps, omelettes, pizza. Try them raw with a dip. Your taste changes over time, so keep trying different ones.", "NHS_EAT"],
+    ["f24", "food", "Are instant noodles okay?", "instant noodles maggi ramen", "No food is \"bad,\" but instant noodles are salty and low in protein. Glow them up: add an egg and some veggies, and use half the flavor packet. See Cook it on the Food tab.", "NHS_EAT"],
+    ["f25", "food", "What should I eat when I'm hungry after school?", "after school snack hungry", "Fruit with yogurt, a sandwich, nuts, cheese and crackers, or leftover rice with an egg. Some protein plus a carb keeps you full until dinner.", "KH_FOOD"],
+    ["f26", "food", "What are healthy fats?", "fats oil fat healthy nuts avocado", "Healthy fats come from nuts, seeds, avocado, fish and plant oils. Your body and brain need some fat. Fried foods and pastries are \"sometimes\" foods.", "NHS_EAT"],
+    ["f27", "food", "How much sugar is too much?", "sugar sweets candy too much dessert", "Sweet treats are fine sometimes. The best tip: choose water over sugary drinks, and enjoy sweets after a meal instead of all day long. You don't need to count anything.", "NHS_SUGAR"],
+    ["f28", "food", "How can I eat healthy at the school canteen?", "canteen cafeteria school food buy", "Pick a meal with protein (chicken, egg, fish, tofu) and some veggies, and choose water instead of sweet drinks. Grilled or steamed is a smart pick more often than fried.", "MOH_PYR"],
+    ["f29", "food", "What can I order at a mamak or hawker stall?", "mamak hawker malaysia order eat out", "Try roti with dhal, chicken rice with extra cucumber, soup noodles, or grilled fish. Ask for your drink \"kurang manis\" (less sweet) or have plain water.", "MOH_PYR"],
+    ["f30", "food", "Is it okay to eat junk food sometimes?", "junk food treat sometimes cheat meal", "Yes. Treats are part of normal eating and no food is banned. Most of the time pick real foods, and enjoy treats without guilt.", "KH_DIETS"],
+    ["f31", "food", "What does fiber do?", "fiber fibre poop constipation", "Fiber keeps your tummy and poop regular and helps you feel full. It is in fruit, veggies, beans, oats and whole grains. Drink water with it.", "NHS_EAT"],
+    ["f32", "food", "Do I need milk for strong bones?", "milk calcium bones dairy", "Calcium builds strong bones, and teens build lots of bone now. Milk, yogurt and cheese have plenty. So do calcium-set tofu, small fish eaten with the bones (like ikan bilis) and soy milk with added calcium. Jumping and running help bones too.", "KH_FOOD"],
+    ["f33", "food", "How do I get enough iron?", "iron anemia red meat spinach", "Iron is in red meat, chicken, fish, eggs, beans, tofu and dark green veggies. Eat them with vitamin C foods like oranges or tomatoes to take in more. People who have periods need extra.", "KH_FOOD"],
+    ["f34", "food", "What should I eat to build muscle?", "build muscle gain muscle bulk food", "Eat regular meals with protein at each one, rice, bread, potatoes or noodles for energy, and fruit and veggies. Sleep well and train often. No shakes or supplements needed.", "KH_EATSPORT"],
+    ["f35", "food", "Why do I eat when I'm not hungry?", "eating not hungry habit bored", "Everyone does it sometimes. Notice why: bored, stressed or just habit? A walk, water or a chat can help. Eating slowly helps you notice when you are full.", "KH_FOOD"],
+    ["f36", "food", "What is a good lunch box idea?", "lunch box bekal packed lunch", "A wrap or sandwich with egg, chicken or tuna, plus fruit and veggie sticks. Or fried rice with egg and veggies. Add a bottle of water.", "KH_FOOD"],
+    ["f37", "food", "Are frozen and canned veggies healthy?", "frozen canned vegetables fruit", "Yes. Frozen and canned veggies and fruit still have lots of goodness. Pick canned ones with no added salt or sugar when you can.", "NHS_EAT"],
+    ["f38", "food", "What should I eat before an exam?", "exam food brain study test", "A normal meal or snack with protein and whole grains, like eggs and toast or oats with fruit, plus water. Skip big sugary snacks and energy drinks.", "KH_TEST"],
+    ["f39", "food", "Is it okay to eat fruit at night?", "fruit night evening", "Yes. Fruit is a great snack at any time of day.", "NHS_EAT"],
+    ["f40", "food", "How can I help cook at home?", "cook cooking help kitchen", "Start with easy jobs: washing veggies, cracking eggs, mixing. Then try our Cook it recipes, with an adult the first time you use the stove or a knife.", "KH_FOOD"],
+    ["d8", "drinks", "Is teh tarik or milk tea okay?", "teh tarik milk tea kopi", "It is a fine treat, but often very sweet. Ask for \"kurang manis\" (less sweet) or \"kosong\" (no sugar), and make water your main drink.", "NHS_SUGAR"],
+    ["d9", "drinks", "Is coconut water good for me?", "coconut water", "Plain coconut water is a nice drink with some natural sugar. Water is still the best everyday drink, even after most workouts.", "AAP_WATER"],
+    ["d10", "drinks", "How do I know if I'm drinking enough water?", "enough water dehydration pee color urine", "Your pee should be pale yellow. Dark yellow means drink more. Feeling thirsty or tired, or getting a headache, can also mean you need water.", "NHS_WATER"],
+    ["d11", "drinks", "Is sparkling water okay?", "sparkling fizzy soda water carbonated", "Plain sparkling water with no sugar is a fine swap for soft drinks. Flavored ones can have sugar, so check the label.", "NHS_WATER"],
+    ["d12", "drinks", "Are zero-sugar sodas better?", "diet soda zero sugar sweetener", "Zero-sugar drinks have less sugar, but water and plain milk are still the best everyday drinks. Zero-sugar sodas are OK sometimes.", "AAP_WATER"],
+    ["d13", "drinks", "How can I make water taste better?", "water boring taste flavor", "Add slices of lemon, lime, cucumber, some mint or a few berries. Keep a cold bottle with you, or try plain sparkling water.", "NHS_WATER"],
+    ["d14", "drinks", "Is cold water okay after exercise?", "cold water after exercise ice", "Yes. Cool water is fine and can help you cool down. Sip it instead of gulping a lot at once.", "AAP_WATER"],
+    ["d15", "drinks", "Are sweet fizzy drinks bad for my teeth?", "teeth fizzy soda tooth", "Sugary and fizzy drinks can harm teeth over time. Have them with a meal, use a straw and rinse with water after. Water is best for your teeth.", "NHS_SUGAR"],
+    ["b11", "body", "Why do I have stretch marks?", "stretch marks lines skin", "Stretch marks are very common in teens because you grow fast. They are normal and usually fade over time. They don't mean you did anything wrong.", "KH_PUBERTY"],
+    ["b12", "body", "What are growing pains?", "growing pains legs night ache", "Many kids and teens get achy legs at night. They are harmless and go away. Gentle stretching and a warm bath can help. See a doctor if there is swelling, limping, a fever or pain in one spot.", "KH_GROWTH"],
+    ["b13", "body", "What helps with pimples?", "acne pimples skin face spots", "Wash your face gently twice a day and after sweating, don't pick or pop, and use products that say \"non-comedogenic.\" If acne is bad or leaves marks, a doctor can help.", "KH_PUBERTY"],
+    ["b14", "body", "Is it bad to have flat feet?", "flat feet arches shoes", "Many people have flat feet and no problems at all. Wear shoes with good support. If your feet hurt a lot when you walk or run, see a doctor.", "KH_SPORTS"],
+    ["b15", "body", "Why is my voice changing?", "voice cracking deep", "During puberty the voice box grows, so the voice gets deeper and may crack for a while. It is normal and settles down.", "KH_PUBERTY"],
+    ["b16", "body", "Do I have to be thin to be healthy?", "thin skinny healthy size", "No. Healthy bodies come in many shapes and sizes. Moving, sleeping, eating well and feeling good matter much more than size. A doctor checks growth with charts made for your age.", "KH_BODY"],
+    ["b17", "body", "How do I stop comparing my body to others?", "compare comparing jealous body others", "Unfollow accounts that make you feel bad, remember photos are often edited, and focus on what your body can DO: run, dance, lift, hug. Talk to someone you trust if it feels heavy.", "KH_BODY"],
+    ["b18", "body", "Can I lose fat from just my belly or arms?", "spot belly fat arms thighs one area", "No. You can't choose where your body loses fat. Crunches make the muscles under it stronger but don't take fat from that spot. Focus on strength and good habits.", "KH_STRENGTH"],
+    ["b19", "body", "Why am I always hungry?", "always hungry all the time", "Growing teens need lots of food, especially in growth spurts and if you are active. Eat regular meals with protein, fiber and some healthy fat. If you are hungry all the time and very thirsty too, tell a parent or doctor.", "KH_GROWTH"],
+    ["b20", "body", "Can I exercise with braces or glasses?", "braces glasses contacts", "Yes. Wear a mouthguard for contact sports (dentists have ones made for braces). Sports glasses or contacts help for ball sports.", "KH_SPORTS"],
+    ["b21", "body", "What should I do if I sprain my ankle?", "sprain twisted ankle", "Stop, rest it, put ice wrapped in a cloth on it, and keep it raised. Tell an adult. See a doctor if you can't walk on it, it is very swollen, or it is not getting better in a few days.", "KH_SPORTS"],
+    ["b22", "body", "Is it normal for my body shape to change?", "body changing shape hips shoulders", "Yes. During puberty your hips, shoulders, chest and muscles change, and gaining weight is part of healthy growing. Everyone's timing is different.", "KH_PUBERTY"],
+    ["b23", "body", "Why do my knees click when I squat?", "knees click crack squat pop", "Clicks with no pain are common and usually harmless. If there is pain or swelling, or the knee gets stuck or gives way, see a doctor.", "KH_SPORTS"],
+    ["p5", "period", "What exercise is good on my period?", "period exercise best workout moves", "Gentle moves like walking, yoga, stretching, swimming and dancing are great. Many people do their normal workouts too. Listen to your body and go easier on heavy days if you need to.", "KH_PERIOD"],
+    ["p6", "period", "Can moving help period cramps?", "cramps exercise help pain", "Yes, for many people. Moving helps blood flow and releases feel-good chemicals. Try a walk, gentle yoga, child's pose or a knee hug. A warm water bottle on your tummy helps too.", "NHS_PPAIN"],
+    ["p7", "period", "What should I use when I do sport on my period?", "pad pads tampon tampons period underwear cup sport", "Use what feels comfy: pads, tampons, a menstrual cup or period underwear all work. Dark shorts or leggings can help you worry less. Change your product regularly.", "KH_PERIOD"],
+    ["p8", "period", "Can I swim on my period?", "swim swimming pool period", "Yes. Use a tampon, a menstrual cup or period swimwear. Pads don't work in water.", "NHS_PERIOD"],
+    ["p9", "period", "Why do I feel tired on my period?", "tired period energy low", "Changing hormones can make you tired, and cramps can make it hard to sleep. Rest more, drink water, eat iron foods like eggs, meat, beans and greens, and do gentle moves.", "NHS_PERIOD"],
+    ["p10", "period", "When should I see a doctor about my period?", "doctor period pain heavy missed", "Talk to a parent and see a doctor if cramps stop you from doing normal things, you soak a pad or tampon every 1 to 2 hours, your periods stop for 3 months or more, or you have no period by age 15.", "KH_PERIOD", "", "Very bad pain, fainting or very heavy bleeding need help right away."],
+    ["p11", "period", "Is it normal for my period to be irregular?", "irregular period late early", "Yes, especially in the first few years. Periods can come at different times or skip a month. Marking them on a calendar helps you see your pattern.", "KH_PERIOD"],
+    ["p12", "period", "Does my period change how I play sport?", "period performance sport strength", "Some days you may feel strong and some days tired. That is normal. Change your workout to how you feel. Many top athletes train and compete on their period.", "KH_PERIOD"],
+    ["p13", "period", "What can I eat to feel better on my period?", "food period eat cravings", "Regular meals, water, and iron foods like eggs, meat, beans and leafy greens. Cravings are normal, so enjoy a treat too. Warm drinks can feel soothing.", "NHS_PERIOD"],
+    ["p14", "period", "How do I talk to my parent about periods?", "talk parent mom dad embarrassed period", "It can feel awkward, but parents, school nurses and doctors hear these questions all the time. Start with \"Can I ask you something private?\" or write it down.", "KH_PERIOD"],
+    ["p15", "period", "What is PMS?", "pms mood before period bloating", "PMS means mood changes, tiredness, bloating or sore breasts in the days before a period. Moving, sleeping well and eating regular meals can help. Very strong mood changes are worth telling a doctor about.", "NHS_PERIOD"],
+    ["e9", "feel", "How do I stop overthinking?", "overthinking thoughts racing worry", "Write your worries down, then do something with your body: a walk, a stretch or slow breathing. Talking to someone helps too. If worry takes over your days, talk to a trusted adult.", "KH_STRESS"],
+    ["e10", "feel", "How can I calm down when I'm angry?", "angry anger mad calm", "Step away, breathe slowly (in for 4, out for 6) and move: a fast walk or punches in the air help let it out. Talk about it once you feel calm.", "KH_STRESS"],
+    ["e11", "feel", "I feel lonely. What can I do?", "lonely alone no friends", "Lots of teens feel lonely sometimes. Try a club, team or class where people like what you like. Message one person today. Talk to a parent or school counselor too.", "NHS_MIND"],
+    ["e12", "feel", "How do I deal with friend drama?", "friends drama fight argument", "Take a break before you reply. Talk face to face, say how you feel with \"I feel...\" words, and listen. If someone is unkind again and again, it is OK to spend time with other friends.", "KH_COPE"],
+    ["e13", "feel", "What do I do if I'm being bullied?", "bullied bully mean teasing cyberbullying", "You don't deserve it. Tell a trusted adult: a parent, teacher or counselor. If it is online, save the messages, then block and report. Stay near friends.", "KH_COPE", "", "If you feel unsafe, tell an adult right away."],
+    ["e14", "feel", "How do I stop putting things off?", "procrastinate procrastination homework start", "Break the task into tiny steps, set a 10-minute timer and just start. Put your phone in another room. Give yourself a reward after.", "KH_SCHOOL"],
+    ["e15", "feel", "Why do I feel nervous before a game or test?", "nervous butterflies before game performance", "Nerves are your body getting ready. Slow breathing, a warm-up and a simple plan (\"first I will...\") help. Remind yourself that you have practiced.", "KH_TEST"],
+    ["e16", "feel", "How do I deal with failing or making mistakes?", "failure mistake fail lost", "Everyone fails sometimes, even pros. Ask \"what can I learn?\" and try again. Be as kind to yourself as you would be to a friend.", "KH_COPE"],
+    ["e17", "feel", "Is it normal to have mood swings?", "mood swings moody emotions", "Yes. Hormones, sleep, stress and school all change your mood in the teen years. Sleep, moving and talking help. If you feel low most days for 2 weeks or more, talk to an adult.", "NHS_MIND"],
+    ["e18", "feel", "How can I be kinder to myself?", "self talk kind myself negative", "Notice mean thoughts and swap them for what you would tell a friend. Write down 3 things you did well today. Celebrate small wins, like your streak.", "KH_BODY"],
+    ["e19", "feel", "I have too much homework. How do I cope?", "homework too much overwhelmed", "Write a list, do the most urgent thing first, and work in short blocks with movement breaks. Ask your teacher for help if it is too much. Sleep still matters.", "KH_SCHOOL"],
+    ["e20", "feel", "What is mindfulness?", "mindfulness meditation calm present", "Mindfulness means paying calm attention to right now: your breath, the sounds around you, how your body feels. Even 2 minutes of slow breathing can help you feel calmer.", "NHS_MIND"],
+    ["e21", "feel", "How do I talk to my parents about how I feel?", "talk parents feelings", "Pick a calm time, like a car ride or a walk. Start small: \"I've been feeling stressed lately.\" You can also write a note or send a message.", "KH_COPE"],
+    ["e22", "feel", "Where can I get help if I feel really bad?", "help support counselor hotline feel bad", "Talk to a parent, school counselor or doctor. In Malaysia you can call Talian HEAL 15555 or Befrienders 03-7627 2929. In the US, call or text 988. You are not alone.", "NHS_MIND"],
+    ["e24", "feel", "How do I make new friends?", "make friends new friend shy talk", "Join a club, team or class where people like what you like. Ask simple questions, listen, and say yes to small hangouts. Friendships grow slowly, so be patient and be yourself.", "KH_COPE"],
+    ["e23", "feel", "Can exercise help with worry?", "anxiety exercise worry help", "Yes. Moving often can lower worry and help you sleep. Even a short walk helps. If worry stops you from doing things you want to do, talk to a trusted adult or doctor.", "NHS_MIND"],
+    ["t7", "sport", "How can I run faster?", "faster speed sprint", "Practice short sprints with full rest between them, do strength moves like squats and lunges, and work on form: tall body, arms swinging. Fast feet drills help too.", "KH_SPORTS"],
+    ["t8", "sport", "How can I improve my stamina?", "stamina endurance longer out of breath", "Do a little more each week: walk-run, then run a bit longer. Mix in sports and our cardio plan. Sleep and water help too.", "CDC_KIDS"],
+    ["t9", "sport", "How do I get better at basketball?", "basketball shoot dribble", "Practice skills a bit every day (dribbling, shooting), and train jumping, speed and balance with squats, lunges and fast feet. Play games with friends.", "KH_SPORTS"],
+    ["t10", "sport", "How do I improve my balance?", "balance stable wobbly", "Try single-leg balance, tree pose and step-ups. Start near a wall and hold a little longer each week.", "AAP_FIT"],
+    ["t11", "sport", "How do I get ready for sports day or a race?", "sports day race prepare event", "Sleep well the nights before, eat a normal meal 2 to 3 hours before, drink water and warm up. Don't try new foods or new shoes on the day.", "KH_EATSPORT"],
+    ["t12", "sport", "How do I come back after an injury?", "injury return comeback back to sport", "Get the OK from a doctor or physio first. Start slowly and build up over days or weeks. Stop if the pain comes back.", "KH_SPORTS"],
+    ["t13", "sport", "Do I need special shoes for sports?", "shoes sneakers running shoes", "Shoes that fit well and are made for your sport help prevent injuries. Replace them when they are worn out. Expensive is not needed.", "KH_SPORTS"],
+    ["t14", "sport", "How do I stay safe in contact sports?", "contact rugby football safety helmet mouthguard", "Wear the right gear (mouthguard, shin guards, helmet), learn the rules and the right way to tackle, and never play on after a knock to the head.", "KH_SPORTS", "", "After a hit to the head, stop and tell an adult. A headache, dizziness or feeling confused needs a doctor."],
+    ["t15", "sport", "How do I get better at football (soccer)?", "football soccer", "Touch the ball every day, and train speed, quick feet and leg strength: fast feet, side shuffles and lunges. Play often with friends.", "KH_SPORTS"],
+    ["t16", "sport", "How do I get better at swimming?", "swimming swim better", "Take lessons if you can, practice breathing and kicking, and build shoulder and core strength. Never swim alone.", "KH_SPORTS"],
+    ["t17", "sport", "How do I deal with losing a game?", "lost losing game defeat", "Feeling bad is normal. Shake hands, then later ask: what went well? What will I practice? Every athlete loses lots of games.", "KH_COPE"],
+    ["t18", "sport", "Should I play a sport if I'm not good at it?", "not good bad at sports beginner", "Yes! Sports are for fun, friends and health, not only for winners. Everyone starts as a beginner.", "AAP_FIT"],
+    ["t19", "sport", "How do I warm up before a match?", "warm up match game before", "Start with easy jogging, then moving stretches like leg swings and arm circles, then a few short sprints and sport moves. About 10 minutes.", "KH_SPORTS"]
+  );
   // Words that need a trusted adult right now (shown before any answer).
   var GG_URGENT = ["chest pain", "chest hurts", "can't breathe", "cant breathe", "cannot breathe", "faint", "fainted", "fainting", "passed out", "pass out", "blacked out", "kill myself", "killing myself", "suicide", "suicidal", "want to die", "wanna die", "end my life", "self harm", "self-harm", "selfharm", "hurt myself", "hurting myself", "cut myself", "cutting myself", "overdose", "being hurt", "someone hurts me", "abuse", "abused"];
   var GG_CARE = ["starve", "starving myself", "not eating", "stop eating", "skip meals", "skipping meals", "throw up after", "make myself sick", "purge", "laxative", "hate my body", "binge"];
   var GG_STOP = "a an the i im i'm me my is it to do does can how what why when should be are am of for and or in on at with if you your get so too really much many all time".split(" ");
   var GG_SYN = { tired: "energy", sleepy: "tired", workout: "exercise", excercise: "exercise", exercize: "exercise", gym: "workout", drinks: "drink", period: "period", menstruation: "period", menstrual: "period", cramp: "cramps", sore: "soreness", sad: "mood", anxious: "stress", anxiety: "stress", worried: "stress", pimple: "pimples", acne: "pimples", zits: "pimples", soda: "sweet", boba: "bubble", milo: "drink", grow: "growing", taller: "height", fat: "weight", skinny: "thin", eat: "food", eating: "food", snacks: "snack", vegan: "vegetarian", phone: "screen", sleep: "sleep", nap: "nap", run: "running", jog: "running", stretching: "stretch", flexible: "stretch" };
+  Object.assign(GG_SYN, {"lift": "weights", "lifting": "weights", "dumbbells": "weights", "dumbell": "dumbbell", "dumbells": "dumbbell", "muscles": "muscle", "buff": "muscle", "gains": "muscle", "bulk": "muscle", "ripped": "muscle", "abs": "core", "tummy": "core", "belly": "core", "situps": "core", "crunches": "core", "doms": "soreness", "aching": "soreness", "ache": "soreness", "achy": "soreness", "hurts": "pain", "hurting": "pain", "painful": "pain", "stiff": "tight", "flexibility": "stretch", "bendy": "flexible", "exhausted": "energy", "sluggish": "energy", "insomnia": "sleep", "bedtime": "sleep", "protien": "protein", "protin": "protein", "proteins": "protein", "veggies": "vegetables", "veg": "vegetables", "sweets": "sugar", "candy": "sugar", "dessert": "sugar", "sugary": "sugar", "hydrate": "water", "hydration": "water", "thirsty": "water", "pms": "period", "menses": "period", "periods": "period", "pad": "pads", "tampon": "tampons", "stressed": "stress", "nervous": "stress", "depressed": "mood", "depression": "mood", "upset": "mood", "insecure": "confidence", "confident": "confidence", "soccer": "football", "bball": "basketball", "hoops": "basketball", "stamina": "endurance", "pushup": "push", "pushups": "push", "pullup": "pull", "pullups": "pull", "squats": "squat", "lunges": "lunge", "deadlifts": "deadlift", "machines": "machine", "kopi": "coffee", "teh": "tea", "nasi": "rice", "maggi": "noodles", "ramen": "noodles", "mee": "noodles", "headache": "pain", "bored": "boredom", "lazy": "motivation", "unmotivated": "motivation", "focus": "concentrate", "concentration": "concentrate", "tired": "energy", "sleepy": "tired", "workout": "exercise", "gym": "workout", "sore": "soreness"});
+  GG_STOP = GG_STOP.concat(["whats", "hows", "ok", "okay", "will", "would", "could", "there", "this", "that", "which", "have", "has", "just", "like", "u", "ur", "please", "pls", "tell", "know", "want", "wanna", "gonna", "bad", "good", "any", "some", "about", "we", "they", "got", "need", "there's", "thing", "things"]).filter(function (w) { return w !== "time"; });
   function ggBand() { var b = ageBand(S.birth ? { age: String(birthAge()) } : (S.answers || {})); return b === "young" ? "y" : b === "mid" ? "m" : b === "older" ? "o" : ""; }
   var GG_BANDS = [["", "All ages"], ["y", "13 to 14"], ["m", "15 to 16"], ["o", "17+"]];
   var ggF = { band: null, topic: "", last: "", lastHits: [] };
@@ -6034,6 +6420,9 @@ svg.av.sm { width: 46px; height: 46px; }
       if (!w || GG_STOP.indexOf(w) >= 0) return;
       out.push(w); if (GG_SYN[w] && GG_SYN[w] !== w) out.push(GG_SYN[w]);
       if (w.length > 4 && /s$/.test(w)) out.push(w.slice(0, -1));
+      if (w.length > 5 && /ies$/.test(w)) out.push(w.slice(0, -3) + "y");
+      if (w.length > 6 && /ing$/.test(w)) out.push(w.slice(0, -3));
+      if (w.length > 5 && /ed$/.test(w)) out.push(w.slice(0, -2));
     });
     return out;
   }
@@ -6045,6 +6434,8 @@ svg.av.sm { width: 46px; height: 46px; }
       if (q === w) s = 3;
       else if (Math.min(q.length, w.length) >= 4 && (w.indexOf(q) === 0 || q.indexOf(w) === 0)) s = 2;
       else if (q.length >= 5 && w.length >= 5 && lev(q, w) <= 1) s = 2.5;
+      else if (q.length >= 8 && w.length >= 8 && lev(q, w) <= 2) s = 2.2; // GLOW GUIDE v2: 2 typos in long words
+      else if (q.length === 4 && w.length === 4 && lev(q, w) <= 1 && q[0] === w[0]) s = 1.8;
       if (s > best) best = s;
     });
     return best;
@@ -6057,7 +6448,8 @@ svg.av.sm { width: 46px; height: 46px; }
       if (!ggBandOk(e, band)) return null;
       var s = 0, hit = 0;
       qt.forEach(function (w) { var v = ggTokScore(w, GG_IDX[i]); s += v; if (v) { hit++; if (ggTokScore(w, GG_QIDX[i]) >= 2) s += 0.5; } });
-      return hit ? { e: e, s: s + hit / qt.length } : null;
+      if (hit && e[1] === "period" && ggPeriodFirst()) s *= 1.15; // GLOW GUIDE v2: a little higher for girls + "another way"
+      return hit ? { e: e, s: s + hit / qt.length, cov: hit / qt.length } : null;
     }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).slice(0, 3);
   }
   function ggHas(txt, list) { var t = " " + String(txt || "").toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, " ") + " "; return list.some(function (w) { return t.indexOf(w) >= 0; }); }
@@ -6076,7 +6468,7 @@ svg.av.sm { width: 46px; height: 46px; }
     txt = String(txt || "").trim().slice(0, 160);
     if (txt.length < 3) { toast("Type a question first"); return; }
     var band = ggF.band, urgent = ggHas(txt, GG_URGENT), care = !urgent && ggHas(txt, GG_CARE);
-    var hits = ggSearch(txt, band), good = hits.length && hits[0].s >= 4;
+    var hits = ggSearch(txt, band), good = hits.length && (hits[0].s >= 4 || (hits[0].cov >= 0.5 && hits[0].s >= 3));
     ggF.last = txt; ggF.lastHits = hits;
     var h = urgent ? GG_HELP : care ? GG_CARE_HTML : "";
     if (good) {
@@ -6084,12 +6476,16 @@ svg.av.sm { width: 46px; height: 46px; }
       if (!urgent) h += '<div class="card gg-miss"><span>Not quite what you asked?</span><button class="btn ghost" id="ggSend" type="button">Send my question to our researchers</button></div>';
     } else if (!urgent) {
       var id = ggSave(txt);
-      h += '<div class="card gg-new"><h3>Great question! 🙌</h3><p>We do not have a checked answer for that yet, so we are researching it. We saved your question (no name) as <b>' + esc(id) + '</b>. When the answer is ready, it shows up in "My questions" below.</p></div>';
-      if (hits.length) h += '<div class="eyebrow">Maybe this helps for now</div>' + ggCard(hits[0].e, true);
+      h += '<div class="card gg-new"><h3>Saved! We\'ll answer you soon 🙌</h3><p>Great question. We don\'t have a checked answer for it yet, so our researchers will look into it. Your question is saved (no name) as <b>' + esc(id) + '</b>. The answer will show up in "My questions" below.</p></div>';
+      var dym = hits.length ? hits.map(function (x) { return x.e; }) : GG_STARTERS.map(function (i) { return GG.filter(function (e) { return e[0] === i; })[0]; }).filter(Boolean);
+      h += '<div class="eyebrow">' + (hits.length ? "Did you mean...?" : "Popular questions") + '</div><div class="gg-dym">' + dym.map(function (e) { return ggCard(e, false); }).join("") + '</div>';
     }
     $("ggOut").innerHTML = h;
     renderGgMine();
   }
+  var GG_STARTERS = ["m1", "x4", "f18"];
+  function ggPeriodFirst() { return S.gender === "girl" || S.gender === "other"; }
+  function ggTopicsShown() { if (!ggPeriodFirst()) return GG_TOPICS; var p = GG_TOPICS.filter(function (t) { return t[0] === "period"; }); return p.concat(GG_TOPICS.filter(function (t) { return t[0] !== "period"; })); }
   function ggSave(txt) {
     S.myQuestions = S.myQuestions || [];
     var dup = S.myQuestions.filter(function (q) { return q.q.toLowerCase() === txt.toLowerCase(); })[0];
@@ -6115,7 +6511,7 @@ svg.av.sm { width: 46px; height: 46px; }
   function renderGuide() {
     if (ggF.band === null) ggF.band = ggBand();
     $("ggBand").innerHTML = '<span class="note">Answers for:</span>' + GG_BANDS.map(function (b) { return '<button type="button" data-b="' + b[0] + '" aria-pressed="' + (ggF.band === b[0]) + '">' + b[1] + '</button>'; }).join("");
-    $("ggTopics").innerHTML = GG_TOPICS.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (ggF.topic === t[0]) + '">' + t[1] + ' ' + t[2] + '</button>'; }).join("");
+    $("ggTopics").innerHTML = ggTopicsShown().map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (ggF.topic === t[0]) + '">' + t[1] + ' ' + t[2] + '</button>'; }).join("");
     var list = GG.filter(function (e) { return (!ggF.topic || e[1] === ggF.topic) && ggBandOk(e, ggF.band); });
     $("ggList").innerHTML = ggF.topic ? list.map(function (e) { return ggCard(e, false); }).join("") : '<p class="note" style="margin:0">' + GG.length + ' checked answers. Tap a topic to see them.</p>';
     renderGgMine(); ggBadge();
@@ -6225,18 +6621,58 @@ svg.av.sm { width: 46px; height: 46px; }
     $("profStats").innerHTML = '<span><b>' + streak() + '</b> day streak</span><span><b>' + Math.max(S.best || 0, streak()) + '</b> best streak</span>' + (fav.length ? '<span>Loves: ' + frEsc(fav.join(", ")) + '</span>' : "");
     $("profBadges").innerHTML = pillsHtml(frBadges(), p.founding);
     $("profEditBtn").textContent = has ? "Edit my profile" : "Make my profile";
+    phPaint();
   }
   function profPickers() {
     var d = profDraft;
     $("profAv").innerHTML = avatarSvg(d);
     $("avPick").innerHTML = AV_ANIMALS.map(function (a) { return '<button type="button" class="avb" data-av="' + a[0] + '" aria-pressed="' + (d.base === a[0]) + '" aria-label="' + a[1] + '">' + avatarSvg({ base: a[0], color: d.color }) + "<span>" + a[1] + "</span></button>"; }).join("");
+    $("genPick").innerHTML = GEN_OPTS.map(function (g) { return '<button type="button" class="genb" data-gen="' + g[0] + '" aria-pressed="' + (d.gender === g[0]) + '">' + g[1] + '</button>'; }).join("");
     $("colPick").innerHTML = AV_COLORS.map(function (c) { return '<button type="button" class="colb" data-col="' + c[0] + '" aria-pressed="' + (d.color === c[0]) + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("");
   }
+  var GEN_OPTS = [["girl", "Girl"], ["boy", "Boy"], ["other", "Another way"], ["skip", "Prefer not to say"]];
+  $("genPick").addEventListener("click", function (e) { var b = e.target.closest("[data-gen]"); if (!b) return; profDraft.gender = b.getAttribute("data-gen"); profPickers(); });
+  // PRIVATE PROFILE PHOTO (2026-12-04 night run 4:37): stored ONLY in localStorage "glowup.photo" (a 256x256 JPEG data URL), never in S,
+  // so cloudPush, mergeS, the magic link and profiles/{uid} never carry it. Only the owner sees it; friends always see the animal.
+  var PH_KEY = "glowup.photo";
+  function phGet() { try { var v = localStorage.getItem(PH_KEY); return v && /^data:image\/(jpeg|png|webp);base64,/.test(v) ? v : ""; } catch (e) { return ""; } }
+  function phPaint() {
+    var ph = phGet(), ed = $("profEdit") && !$("profEdit").hidden;
+    if (ph && !ed && $("profAv")) $("profAv").innerHTML = '<img class="prof-ph" src="' + ph + '" alt="My photo (only you can see it)">';
+    if ($("phAdd")) { $("phAdd").textContent = ph ? "Change photo" : "📷 Add my photo (only you can see it)"; $("phDel").hidden = !ph; }
+    var n = $("navPh"); if (n) { if (ph) n.src = ph; else n.removeAttribute("src"); n.hidden = !ph; }
+  }
+  function phMake(file, done) {
+    if (!file || !/^image\//.test(file.type || "")) { toast("Please pick a photo."); return; }
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      try {
+        var w = img.naturalWidth, h = img.naturalHeight, sz = Math.min(w, h), c = document.createElement("canvas"); c.width = c.height = 256;
+        var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 256);
+        g.drawImage(img, (w - sz) / 2, (h - sz) / 2, sz, sz, 0, 0, 256, 256);
+        var q = [0.8, 0.7, 0.6, 0.5, 0.4], d = "";
+        for (var i = 0; i < q.length; i++) { d = c.toDataURL("image/jpeg", q[i]); if (d.length * 0.75 < 40000) break; }
+        URL.revokeObjectURL(url); done(d);
+      } catch (e) { URL.revokeObjectURL(url); toast("Sorry, that photo didn't work. Try another one."); }
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); toast("Sorry, that photo didn't work. Try another one."); };
+    img.src = url;
+  }
+  $("phAdd").addEventListener("click", function () { $("phFile").value = ""; $("phFile").click(); });
+  $("phFile").addEventListener("change", function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    phMake(f, function (d) {
+      try { localStorage.setItem(PH_KEY, d); } catch (e) { toast("Couldn't save the photo on this device."); return; }
+      phPaint(); toast("Photo saved on this device. Only you can see it.");
+    });
+  });
+  $("phDel").addEventListener("click", function () { try { localStorage.removeItem(PH_KEY); } catch (e) {} profRender(); toast("Photo removed."); });
+  setTimeout(phPaint, 0);
   function profOpen() {
     var p = S.profile || {};
     profDraft = { base: (p.avatar && p.avatar.base) || "cat", color: (p.avatar && p.avatar.color) || "lime" };
     $("profNickIn").value = p.nick || ""; $("profErr").hidden = true;
-    profPickers(); $("profEdit").hidden = false; $("profEditBtn").hidden = true;
+    profDraft.gender = S.gender || "skip"; profPickers(); $("profEdit").hidden = false; $("profEditBtn").hidden = true;
     setTimeout(function () { $("profEdit").scrollIntoView({ block: "nearest", behavior: "smooth" }); $("profNickIn").focus({ preventScroll: true }); }, 30);
   }
   function profClose() { $("profEdit").hidden = true; $("profEditBtn").hidden = false; }
@@ -6245,6 +6681,7 @@ svg.av.sm { width: 46px; height: 46px; }
     if (r.err) { $("profErr").textContent = r.err; $("profErr").hidden = false; return; }
     var p = S.profile || {}, first = !p.nick;
     p.nick = r.nick; p.avatar = { base: profDraft.base, color: profDraft.color };
+    if (profDraft.gender) S.gender = profDraft.gender;
     if (!p.handle) p.handle = frHandle(r.nick);
     if (!p.joined) p.joined = frMonth();
     S.profile = p; save(); profClose(); profRender();
