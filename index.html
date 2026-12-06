@@ -1490,6 +1490,37 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
 .onb-dots { display: flex; gap: 6px; } .onb-dots i { width: 26px; height: 6px; border-radius: 3px; background: #D5E6F2; } .onb-dots i.on { background: #00C2EC; }
 .onb-err { color: #C2185B; font-weight: 700; margin: 0; }
 .copy-h { padding: 0 4px; margin: 0; font-size: .85rem; }
+/* TODAY'S MISSION (2026-12-07 night run 2:37) */
+.mg-rbar { display: flex; overflow: hidden; } .mg-rbar > span { flex: none; }
+.mg-plan { background: repeating-linear-gradient(135deg, rgba(0,194,236,.45) 0 6px, rgba(0,194,236,.18) 6px 12px) !important; border-radius: 0 !important; }
+.mis-body { display: grid; gap: 10px; margin-top: 10px; }
+.mis-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mis-list li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--edge); border-radius: 14px; background: #fff; }
+.mis-list li span { flex: 1; display: grid; min-width: 0; } .mis-list li small { color: var(--muted); }
+.mis-list li.done { background: #F4FFD6; } .mis-list li em { font-style: normal; font-weight: 800; color: #4C8A00; }
+.mis-list .mini-fig { width: 40px; height: 40px; flex: none; } .mis-list .mini-fig svg { width: 100%; height: 100%; }
+.btn.sm { padding: 8px 14px; font-size: .9rem; min-height: 0; width: auto; }
+.mis-x { border: 0; background: none; color: var(--muted); font-size: 1rem; padding: 6px; cursor: pointer; }
+.mis-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.mis-pick button { border: 1px solid var(--edge); background: #fff; border-radius: 99px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
+.mis-pick button small { color: var(--muted); font-weight: 600; } .mis-pick button[disabled] { opacity: .45; }
+.mis-why { display: grid; gap: 6px; padding: 12px; border-radius: 14px; background: var(--soft); } .mis-why small { color: var(--muted); }
+.mis-easy { padding: 10px 12px; border-radius: 14px; background: #EFE9FF; font-size: .95rem; }
+.mis-pts { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 15px; margin: -2px 0 10px; }
+.mis-pts span { color: var(--muted, #667); font-size: 13px; }
+.stars { color: #f5a400; letter-spacing: 1px; white-space: nowrap; }
+.stars .st-off { color: #d5d9e0; }
+.mis-list li small span { display: inline; flex: none; }
+.mis-how { margin: 10px 0 0; font-size: 13px; }
+.mis-how summary { cursor: pointer; font-weight: 700; }
+.mis-how p { margin: 6px 0 0; }
+.stat-pts { grid-column: 1 / -1; }
+.wk-dev { margin: 0; padding: 8px 10px; border-radius: 10px; background: #EEF6FF; border: 1px solid #CFE3FF; font-size: .9rem; }
+.wk-unit { flex: none; }
+.wk-unit button { padding: 6px 12px; }
+.wk-ask { display: grid; gap: 10px; width: 100%; justify-items: center; }
+.wk-ask .wk-row { margin-top: 0; justify-content: center; width: 100%; }
+.wk-ask .log-in { max-width: 160px; }
 </style>
 
 <header class="top wrap">
@@ -1501,7 +1532,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
 
   <!-- Home (website landing) + age check -->
   <section id="vWelcome" class="stack home" hidden>
-    <div class="promo">Free during beta <i></i> Teens 13+ <i></i> No calorie counting <i></i> Works on laptop and phone</div>
+    <div class="promo">100% free <i></i> Teens 13+ <i></i> No calorie counting <i></i> Works on laptop and phone</div>
     <div class="home-hero">
       <div class="stack hh-txt">
         <div class="eyebrow">Glow up for you · Teens 13+</div>
@@ -1534,7 +1565,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
         <a class="wl-mini" href="#waitlist" id="wlJump">Got an idea? Send us feedback</a>
         <div id="progHome" class="prog-home" hidden></div>
         <div id="homeCi" class="card home-ci" hidden>
-          <div class="ci-score"><b id="hciNum">0</b><small>Glow Score</small></div>
+          <div class="ci-score"><b id="hciNum">0</b><small>Day score</small></div>
           <div class="stack">
             <div class="eyebrow">Today's check-in</div>
             <h3 id="hciTitle">Check in for today</h3>
@@ -1567,7 +1598,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     <div class="pillars p4">
       <button class="pillar p-move" data-go="today"><span class="pi">01</span><h3>Workouts</h3><p>5 to 15 minute missions for the gym, the park or your bedroom. A timer tells you every move, and the library shows you how.</p><span class="go">Open workouts &rarr;</span></button>
       <button class="pillar p-food" data-go="food"><span class="pi">02</span><h3>Menu Hacks</h3><p>Keep the food you love, just smarter. 20 swaps, protein foods and 14 easy recipes. No calorie counting.</p><span class="go">Open Menu Hacks &rarr;</span></button>
-      <button class="pillar p-glow" data-go="me"><span class="pi">03</span><h3>My Progress</h3><p>A daily Glow Score, a 30-day check-in reward, badges, and a glow map of every day you moved.</p><span class="go">Open my progress &rarr;</span></button>
+      <button class="pillar p-glow" data-go="me"><span class="pi">03</span><h3>My Progress</h3><p>A daily Day score, a 30-day check-in reward, badges, and a glow map of every day you moved.</p><span class="go">Open my progress &rarr;</span></button>
       <button class="pillar p-guide" data-go="guide"><span class="pi">04</span><h3>Glow Guide</h3><p>Ask about sleep, food, growing, periods or stress. Short answers checked on trusted health sites, with the source.</p><span id="ggHomeNew" hidden></span><span class="go">Ask a question &rarr;</span></button>
     </div>
 
@@ -1636,7 +1667,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     <div class="sec-head"><div class="eyebrow">Questions</div><h2>FAQ</h2></div>
     <div class="faq">
       <details><summary>Is Glow Up free?</summary><p>Yes. Glow Up is 100% free. No ads, no payments, and we never sell your data. Check in 30 days in a row to earn the Glow 30 badge.</p></details>
-      <details><summary>What is the Glow Score?</summary><p>A score out of 100 for your day. You get points for moving, water, sleep, a smart food pick, and keeping sweet treats to about one a day. 70 or more is a great day. It never counts calories.</p></details>
+      <details><summary>What is the Day score?</summary><p>A score out of 100 for your day. You get points for moving, water, sleep, a smart food pick, and keeping sweet treats to about one a day. 70 or more is a great day. It never counts calories.</p></details>
       <details><summary>Do I need a gym?</summary><p>No. Every plan works in a gym, a park or your bedroom. You pick.</p></details>
       <details><summary>Is this a weight loss app?</summary><p>It is a glow-up app. We track strength, energy, streaks and confidence, not calories.</p></details>
       <details><summary>Do I need protein powder?</summary><p>No. Real food is enough. Our Menu Hacks show easy protein foods like eggs, chicken, tofu and yogurt.</p></details>
@@ -1701,7 +1732,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     <button class="cb-banner" id="cbBanner"><span><b>Not your usual day?</b> Build a workout just for today. Home, gym or park. Butt, abs, arms, back, cardio...</span><span class="cb-go">Build it &rarr;</span></button>
     <div class="card ci" id="ciCard">
       <div class="ci-top">
-        <div class="ci-score" role="img" id="ciScoreBox" aria-label="Glow Score 0 out of 100"><b id="ciNum">0</b><small>Glow Score</small></div>
+        <div class="ci-score" role="img" id="ciScoreBox" aria-label="Day score 0 out of 100"><b id="ciNum">0</b><small>Day score</small></div>
         <div class="ci-head">
           <div class="eyebrow">Daily check-in</div>
           <h2 id="ciTitle">How is today going?</h2>
@@ -1729,9 +1760,10 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       <div class="where" id="whereBox" role="group" aria-label="Where are you today"></div>
     </div>
     <div class="card move-goal" id="moveGoal">
-      <div class="mg-top"><b>Move goal: 60 min a day</b><span id="mgNum">0 / 60 min</span></div>
-      <div class="rbar" aria-hidden="true"><span id="mgBar"></span></div>
+      <div class="mg-top"><b id="mgTitle">Today's mission: 60 min</b><span id="mgNum">0 / 60 min</span></div>
+      <div class="rbar mg-rbar" aria-hidden="true"><span id="mgBar"></span><span id="mgPlan" class="mg-plan"></span></div>
       <small class="note" id="mgSub">Everything counts: your missions, PE, sports, walking and dancing. Log extra moves in "Moved some other way".</small>
+      <div class="mis-body" id="misBody"></div>
     </div>
     <div class="card streak-big hud">
       <div class="core" aria-hidden="false">
@@ -1784,17 +1816,18 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     <div class="card wk-card" id="wkCard">
       <div class="stack" style="gap:8px">
         <div class="eyebrow">Outdoor mode</div>
-        <h3>Walk, run or hike 🚶</h3>
-        <p class="note" style="margin:0">A big timer for your walk, run or hike. On a phone it also counts your steps while this page is open. Your minutes go to your 60-minute Move goal.</p>
+        <h3>Walk, run, hike or treadmill 🚶</h3>
+        <p class="note" style="margin:0">A big timer for your walk, run, hike or treadmill. On a phone it also counts your steps while this page is open. Your minutes go to your 60-minute Move goal.</p>
         <small class="note wk-safe">Stay safe: pick bright, busy paths, tell a parent where you're going, and look up from your phone when you cross a road.</small>
       </div>
       <div class="stack" style="gap:10px">
-        <div class="chips" id="wkPick" role="group" aria-label="Pick one"><button data-wk="walk" aria-pressed="true">🚶 Walk</button><button data-wk="run" aria-pressed="false">🏃 Run</button><button data-wk="hike" aria-pressed="false">🥾 Hike</button></div>
-        <label class="wk-gps"><input type="checkbox" id="wkGps"> Show my distance with GPS (optional; your location is never saved)</label>
+        <div class="chips" id="wkPick" role="group" aria-label="Pick one"><button data-wk="walk" aria-pressed="true">🚶 Walk</button><button data-wk="run" aria-pressed="false">🏃 Run</button><button data-wk="hike" aria-pressed="false">🥾 Hike</button><button data-wk="treadmill" aria-pressed="false">👟 Treadmill</button></div>
+        <p class="note wk-dev" id="wkDev" hidden></p>
+        <label class="wk-gps" id="wkGpsRow"><input type="checkbox" id="wkGps"> Show my distance with GPS (optional; your location is never saved)</label>
         <button class="btn" id="wkGo" type="button">Start walk</button>
         <p class="note" id="wkToday" style="margin:0"></p>
-        <details class="wk-more"><summary>Walked without the app? Add your steps</summary>
-          <div class="wk-row"><input class="log-in" id="wkStepsIn" type="number" inputmode="numeric" min="1" max="60000" placeholder="Steps, e.g. 4500" aria-label="How many steps"><button class="btn ghost" id="wkStepsAdd" type="button">Add steps</button></div>
+        <details class="wk-more"><summary>Walked without the app? Add your steps or distance</summary>
+          <div class="wk-row"><input class="log-in" id="wkStepsIn" type="number" inputmode="decimal" min="0" step="any" placeholder="Steps, e.g. 4500" aria-label="How many steps"><div class="chips wk-unit" id="wkAddUnit" role="group" aria-label="Unit"><button type="button" data-u="steps" aria-pressed="true">steps</button><button type="button" data-u="km" aria-pressed="false">km</button></div><button class="btn ghost" id="wkStepsAdd" type="button">Add</button></div>
           <p class="note" style="margin:6px 0 0">For all-day steps, your phone's own Health app counts best (iPhone Health, Google Fit or Samsung Health). Check it at night and type the number here. This website can only count steps while the page is open and the screen is on.</p>
         </details>
       </div>
@@ -1915,6 +1948,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   <section id="vMe" class="stack" hidden>
     <h1 style="font-size:2rem">My Progress</h1>
     <div class="stats">
+      <div class="stat stat-pts"><b id="sPts">0</b><small>✨ Glow Points (earn more on harder lessons)</small></div>
       <div class="stat"><b id="sStreak">0</b><small>day streak</small></div>
       <div class="stat"><b id="sBest">0</b><small>best streak</small></div>
       <div class="stat"><b id="sDays">0</b><small>days moved</small></div>
@@ -1923,7 +1957,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       <div class="stat"><b id="sSaved">0</b><small>hacks saved</small></div>
     </div>
     <div class="card stack wide">
-      <div class="eyebrow">Glow Score</div>
+      <div class="eyebrow">Day score</div>
       <div class="gs">
         <div class="stack">
           <div class="gs-today"><b class="gs-num" id="gsNum">0</b><div><h3 id="gsTitle">Today's score</h3><p id="gsSub">Out of 100</p></div></div>
@@ -1934,7 +1968,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
         <div class="stack">
           <h3 id="c7Title">Last 7 days</h3>
           <div>
-            <div class="chart7" id="chart7" role="img" aria-label="Glow Score for the last 7 days"></div>
+            <div class="chart7" id="chart7" role="img" aria-label="Day score for the last 7 days"></div>
             <div class="days7" id="days7" aria-hidden="true"></div>
           </div>
           <div class="chart-key" aria-hidden="true"><span><i style="background:#B6FF00"></i>70 or more</span><span><i style="background:#00D5FF"></i>Under 70</span><span><i style="background:repeating-linear-gradient(45deg,#E3EDF5 0 3px,#fff 3px 6px);border:1px solid #C7D6E2"></i>No check-in</span><span><i style="height:0;width:16px;border-top:2px dashed rgba(58,102,0,.7);border-radius:0"></i>Good line (70)</span></div>
@@ -2016,7 +2050,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     </div>
     <div class="card stack">
       <div class="eyebrow">Coming soon</div>
-      <p style="margin:0">Plate Check (snap your meal for Glow Score points).</p>
+      <p style="margin:0">Plate Check (snap your meal for Day score points).</p>
     </div>
     <div class="card stack" id="acctCard">
       <div class="eyebrow">Your account</div>
@@ -2174,6 +2208,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     var m = Math.round((S.days[k] && S.days[k].mins) || 0);
     el.textContent = m + " / 60 min"; document.getElementById("mgBar").style.width = Math.min(100, m / 60 * 100) + "%";
     document.getElementById("mgSub").textContent = m >= 60 ? "You hit 60 minutes today! Your body says thank you. 💪" : "Everything counts: your missions, PE, sports, walking and dancing. Log extra moves in \"Moved some other way\".";
+    if (typeof MIS !== "undefined" && MIS) misPaint(); // TODAY'S MISSION
   }
   var S = load() || {};
   S.answers = S.answers || null;
@@ -2636,6 +2671,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       ["Wall calf stretch", "f", "Hands on a wall, one foot back, heel down. Lean in gently. Switch legs."],
       ["Knee hug", "f", "Lie on your back. Hug both knees to your chest and breathe."],
       ["Flutter kicks", "se", "On your back, low back down. Lift long legs a little and kick small and fast."],
+      ["Hollow hold", "s", "On your back, low back pressed down. Lift your shoulders and long legs a little. Hold."],
       ["Standing side bend", "fc", "One arm up and over, bend to the side like a rainbow. Breathe."],
       ["Downward dog", "fs", "Hands and feet down, hips up high like an upside-down V. Pedal your heels."],
       ["Inchworm", "sf", "Fold down, walk your hands out to a plank, walk them back, stand up."],
@@ -2694,6 +2730,11 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       ["Standing cross crunch", "es", "Hands by your head. Knee up to the other elbow, then switch."],
       ["Figure-4 glute stretch", "f", "Sit on a chair, one ankle on the other knee. Lean forward a little."],
       ["Bar hang", "s", "Hang from a low bar with long arms, knees bent. Drop down feet first."],
+      ["Scapular pulls", "s", "Hang from a bar, arms long. Pull your shoulders down so your body rises a little."],
+      ["Inverted row", "s", "Lie under a low bar, heels down, body straight. Pull your chest up to the bar."],
+      ["Flexed-arm hang", "s", "Step up so your chin is over a low bar. Hold there with bent arms, then step down."],
+      ["Negative pull-up", "s", "Step up, chin over a low bar. Lower yourself down very slowly, 3 to 5 seconds."],
+      ["Pull-up", "s", "Hang from a low bar, then pull until your chin is over it. Lower slowly."],
       ["Wall lat stretch", "f", "Hands on a wall, walk back, push your hips back. Chest sinks between your arms."],
       ["Side arm raises", "s", "Arms by your sides. Lift them out to shoulder height like wings, lower slowly."],
       ["Toy soldiers", "ef", "Stand tall. Kick one straight leg up and reach the other hand toward it. Switch."],
@@ -2768,6 +2809,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       ["Seated cable row", "s", "Sit tall, feet on the plate. Pull the handle to your belly, elbows back."],
       ["Leg press", "s", "Back flat on the pad. Push the platform away, soft knees, then lower slowly."],
       ["Flutter kicks", "se", "On your back, low back down. Lift long legs a little and kick small and fast."],
+      ["Hollow hold", "s", "On your back, low back pressed down. Lift your shoulders and long legs a little. Hold."],
       ["Standing side bend", "fc", "One arm up and over, bend to the side like a rainbow. Breathe."],
       ["Downward dog", "fs", "Hands and feet down, hips up high like an upside-down V. Pedal your heels."],
       ["Inchworm", "sf", "Fold down, walk your hands out to a plank, walk them back, stand up."],
@@ -2815,7 +2857,10 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     "Figure-4 glute stretch": "fig4", "Bar hang": "barhang",
     "Push-ups": "pushup", "Seated forward fold": "seatfold",
     "Butterfly stretch": "butterfly", "Standing hip circles": "hipcircle",
-    "Donkey kicks": "donkeykick", "Reverse tabletop": "revtable"
+    "Donkey kicks": "donkeykick", "Reverse tabletop": "revtable",
+    "Scapular pulls": "scappull", "Inverted row": "invrow",
+    "Hollow hold": "hollow", "Flexed-arm hang": "flexhang",
+    "Negative pull-up": "negpull", "Pull-up": "pullup"
   };
   var BLOCK_NAMES = {
     strength: ["Strong start", "Power up", "Hold it steady"],
@@ -2836,7 +2881,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   function dayNum() { var d = new Date(); return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
   // Plan fixes (2026-11-26, Yvonne): answers change the plan, favorite way to move shows up, swap any move, no-mat mode.
   function findMove(name) { var all = MOVES.bedroom.concat(MOVES.park, MOVES.gym); for (var i = 0; i < all.length; i++) if (all[i][0] === name) return all[i]; return null; }
-  var ANYWHERE = { "Donkey kicks": 1, "Reverse tabletop": 1, "Butterfly stretch": 1, "Standing hip circles": 1, "Push-ups": 1, "Seated forward fold": 1, "Figure-4 glute stretch": 1, "Wall lat stretch": 1, "Wall calf stretch": 1, "Knee hug": 1, "Side arm raises": 1, "Toy soldiers": 1, "Plank shoulder taps": 1, "Standing cross crunch": 1, "Single-leg balance": 1, "Side leg raises": 1, "Overhead punches": 1, "Seal jacks": 1, "Fast feet": 1, "Triangle pose": 1, "Flutter kicks": 1, "Step touch": 1, "Ski hops": 1, "Standing side bend": 1, "Knee strikes": 1, "Breaststroke arms": 1, "Chair pose": 1, "Side kicks": 1, "Downward dog": 1, "Inchworm": 1, "Pretend jump rope": 1, "Sumo squats": 1, "Grapevine": 1, "Front kicks": 1, "Swim strokes": 1, "Warrior 2": 1, "Tree pose": 1, "Frog jumps": 1, "Spider jump": 1, "Crab walk": 1, "Hero landing": 1, "Squats": 1, "Glute bridge": 1, "Plank hold": 1, "Jumping jacks": 1, "Knee push-ups": 1, "Superman": 1, "Side lunges": 1, "Dead bug": 1, "Bear crawl": 1, "Cat and cow": 1, "Toe touch stretch": 1, "Hip flexor stretch": 1, "Mat stretch": 1, "Wall push-ups": 1, "March in place": 1, "Squat jumps": 1, "Side shuffles": 1, "Dance break": 1, "Power pose + breathe": 1,
+  var ANYWHERE = { "Hollow hold": 1, "Donkey kicks": 1, "Reverse tabletop": 1, "Butterfly stretch": 1, "Standing hip circles": 1, "Push-ups": 1, "Seated forward fold": 1, "Figure-4 glute stretch": 1, "Wall lat stretch": 1, "Wall calf stretch": 1, "Knee hug": 1, "Side arm raises": 1, "Toy soldiers": 1, "Plank shoulder taps": 1, "Standing cross crunch": 1, "Single-leg balance": 1, "Side leg raises": 1, "Overhead punches": 1, "Seal jacks": 1, "Fast feet": 1, "Triangle pose": 1, "Flutter kicks": 1, "Step touch": 1, "Ski hops": 1, "Standing side bend": 1, "Knee strikes": 1, "Breaststroke arms": 1, "Chair pose": 1, "Side kicks": 1, "Downward dog": 1, "Inchworm": 1, "Pretend jump rope": 1, "Sumo squats": 1, "Grapevine": 1, "Front kicks": 1, "Swim strokes": 1, "Warrior 2": 1, "Tree pose": 1, "Frog jumps": 1, "Spider jump": 1, "Crab walk": 1, "Hero landing": 1, "Squats": 1, "Glute bridge": 1, "Plank hold": 1, "Jumping jacks": 1, "Knee push-ups": 1, "Superman": 1, "Side lunges": 1, "Dead bug": 1, "Bear crawl": 1, "Cat and cow": 1, "Toe touch stretch": 1, "Hip flexor stretch": 1, "Mat stretch": 1, "Wall push-ups": 1, "March in place": 1, "Squat jumps": 1, "Side shuffles": 1, "Dance break": 1, "Power pose + breathe": 1,
     "Bird dog": 1, "Prone Y-T-W raises": 1, "Good mornings": 1, "Mountain climbers": 1, "Side plank (knees down)": 1, "Reverse crunch": 1, "Heel taps": 1, "Arm circles": 1, "Shadow boxing": 1, "High knees": 1, "Butt kicks": 1, "Beginner burpee": 1, "Calf raises": 1, "Step jacks": 1, "Reverse lunges": 1, "Skater steps": 1, "Star jumps": 1, "Child's pose": 1, "Cobra stretch": 1, "Cross-body shoulder stretch": 1, "Standing quad stretch": 1, "Chest opener stretch": 1 };
   function okAt(name, place) { return ANYWHERE[name] || MOVES[place].some(function (m) { return m[0] === name; }); }
   var FAV_MOVES = { dance: ["Dance break", "Side shuffles", "Star jumps", "Step jacks", "Skater steps"], running: ["Short sprints", "Skips", "Fast walk", "March in place", "High knees", "Butt kicks"], sports: ["Side shuffles", "Squat jumps", "Skips", "Short sprints", "Shadow boxing", "High knees", "Skater steps"],
@@ -2862,10 +2907,13 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   FAV_MOVES.gymfav.push("Push-ups"); FAV_MOVES.yoga.push("Seated forward fold"); FAV_MOVES.running.push("Seated forward fold"); // 2026-12-06 night run 2:37
   FAV_MOVES.yoga.push("Butterfly stretch"); FAV_MOVES.dance.push("Standing hip circles"); FAV_MOVES.running.push("Standing hip circles"); // 2026-12-06 night run 4:37
   FAV_MOVES.gymfav.push("Donkey kicks", "Reverse tabletop"); FAV_MOVES.dance.push("Donkey kicks"); FAV_MOVES.yoga.push("Reverse tabletop"); // 2026-12-06 night run 4:37 (b)
+  FAV_MOVES.gymfav.push("Scapular pulls", "Inverted row"); FAV_MOVES.sports.push("Inverted row"); FAV_MOVES.swimming.push("Scapular pulls"); // 2026-12-07 night run 2:37
+  FAV_MOVES.gymfav.push("Hollow hold", "Flexed-arm hang"); FAV_MOVES.home.push("Hollow hold"); FAV_MOVES.sports.push("Hollow hold"); FAV_MOVES.dance.push("Hollow hold"); // 2026-12-07 night run 3:37
+  FAV_MOVES.gymfav.push("Negative pull-up", "Pull-up"); FAV_MOVES.sports.push("Pull-up"); FAV_MOVES.martial.push("Pull-up"); // 2026-12-07 night run 4:37
   FAV_MOVES.sports.push("Fast feet"); FAV_MOVES.running.push("Fast feet"); FAV_MOVES.martial.push("Fast feet"); FAV_MOVES.yoga.push("Triangle pose"); FAV_MOVES.home.push("Triangle pose", "Flutter kicks"); FAV_MOVES.swimming.push("Flutter kicks"); // 2026-11-29 night run 3
   FAV_MOVES.martial.push("Front kicks"); FAV_MOVES.sports.push("Front kicks", "Tree pose"); FAV_MOVES.swimming.push("Swim strokes"); FAV_MOVES.yoga.push("Warrior 2", "Tree pose"); FAV_MOVES.home.push("Warrior 2");
   FAV_MOVES.dance.push("Grapevine", "Pretend jump rope"); FAV_MOVES.running.push("Pretend jump rope"); FAV_MOVES.sports.push("Pretend jump rope"); FAV_MOVES.martial.push("Pretend jump rope", "Sumo squats"); FAV_MOVES.home.push("Sumo squats", "Grapevine"); FAV_MOVES.gymfav.push("Sumo squats"); FAV_MOVES.cycling.push("Sumo squats");
-  var NO_MAT_ALT = { "Donkey kicks": ["Side leg raises", "Reverse lunges", "Good mornings"], "Reverse tabletop": ["Good mornings", "Wall sit", "Chest opener stretch"], "Butterfly stretch": ["Side lunges", "Standing quad stretch", "Toe touch stretch"], "Push-ups": ["Wall push-ups", "Incline push-ups", "Bench push-ups"], "Seated forward fold": ["Toe touch stretch", "Hamstring stretch", "Standing quad stretch"], "Dumbbell floor press": ["Dumbbell shoulder press", "Bench push-ups", "Wall push-ups"], "Plank shoulder taps": ["Wall push-ups", "Standing cross crunch", "Overhead punches"], "Flutter kicks": ["High knees", "Knee strikes", "March in place"], "Downward dog": ["Toe touch stretch", "Hamstring stretch", "Wall angels"], "Inchworm": ["Toe touch stretch", "Wall push-ups", "March in place"], "Knee push-ups": ["Wall push-ups", "Jumping jacks"], "Hip flexor stretch": ["Leg swings", "Toe touch stretch", "Side lunges"], "Cat and cow": ["Toe touch stretch", "Side lunges", "Leg swings"],
+  var NO_MAT_ALT = { "Hollow hold": ["Standing cross crunch", "Standing side bend", "Wall sit"], "Donkey kicks": ["Side leg raises", "Reverse lunges", "Good mornings"], "Reverse tabletop": ["Good mornings", "Wall sit", "Chest opener stretch"], "Butterfly stretch": ["Side lunges", "Standing quad stretch", "Toe touch stretch"], "Push-ups": ["Wall push-ups", "Incline push-ups", "Bench push-ups"], "Seated forward fold": ["Toe touch stretch", "Hamstring stretch", "Standing quad stretch"], "Dumbbell floor press": ["Dumbbell shoulder press", "Bench push-ups", "Wall push-ups"], "Plank shoulder taps": ["Wall push-ups", "Standing cross crunch", "Overhead punches"], "Flutter kicks": ["High knees", "Knee strikes", "March in place"], "Downward dog": ["Toe touch stretch", "Hamstring stretch", "Wall angels"], "Inchworm": ["Toe touch stretch", "Wall push-ups", "March in place"], "Knee push-ups": ["Wall push-ups", "Jumping jacks"], "Hip flexor stretch": ["Leg swings", "Toe touch stretch", "Side lunges"], "Cat and cow": ["Toe touch stretch", "Side lunges", "Leg swings"],
     "Glute bridge": ["Squats", "Side lunges", "Wall sit"], "Plank hold": ["Wall push-ups", "March in place", "Wall sit"], "Superman": ["Power pose + breathe", "March in place", "Jumping jacks"],
     "Dead bug": ["March in place", "Jumping jacks", "Side shuffles"], "Mat stretch": ["Toe touch stretch", "Leg swings", "Side lunges"], "Bear crawl": ["March in place", "Jumping jacks", "Squat jumps"],
     "Bird dog": ["Wall angels", "Good mornings", "March in place"], "Prone Y-T-W raises": ["Wall angels", "Good mornings", "Arm circles"], "Side plank (knees down)": ["Mountain climbers", "Wall sit", "High knees"],
@@ -2993,6 +3041,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     renderStreak();
     renderFeel();
     renderCi();
+    if (typeof MIS !== "undefined" && MIS) misPaint(); // TODAY'S MISSION
   }
   function renderStreak() {
     var s = streak(), tk = todayKey();
@@ -3059,7 +3108,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     var b = plan[i], tk = todayKey(), wasMoved = moved(tk);
     var day = ensureDay();
     if (day.cards.indexOf(b.id) >= 0) return;
-    day.cards.push(b.id); day.mins += realMins(5); save();
+    day.cards.push(b.id); day.mins += ptsAdd(day, realMins(5), starsOf("card")); save();
     renderToday();
     var all = plan.every(function (p) { return day.cards.indexOf(p.id) >= 0; });
     confetti(all ? 260 : 140);
@@ -3231,6 +3280,12 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     "Standing hip circles": "Hip circles. Hands on your hips. Lift one knee in front, open it out to the side, and lower it. Hold a wall if you wobble.",
     "Donkey kicks": "Donkey kicks. Hands and knees on the mat. Keep your knee bent and push your heel up to the ceiling. Squeeze your butt, then lower slowly.",
     "Reverse tabletop": "Reverse tabletop. Sit with your feet flat and hands behind you. Push through your hands and feet and lift your hips into a flat table. Hold, then lower.",
+    "Scapular pulls": "Scapular pulls. Hang from the bar with long arms. Pull your shoulders down, away from your ears, so your body rises a little. Arms stay straight. Then relax back down slowly.",
+    "Inverted row": "Inverted row. Lie under a low bar and hold it, arms long. Heels on the ground, body straight like a plank. Pull your chest up to the bar, then lower slowly.",
+    "Hollow hold": "Hollow hold. Lie on your back. Press your low back into the floor. Lift your shoulders and your long legs a little, arms reaching to your toes. Hold and breathe.",
+    "Flexed-arm hang": "Flexed-arm hang. Step up on a bench so your chin is over the bar. Hold the bar, elbows bent, and stay there. Then step down slowly.",
+    "Negative pull-up": "Negative pull-up. Step up so your chin is over the bar. Now lower yourself down very slowly. Count 3, 4, 5 on the way down. Step up and go again.",
+    "Pull-up": "Pull-up. Hang from the bar with long arms. Pull your elbows down and bring your chin over the bar. Lower slowly. Even one is a big win!",
     "Wall lat stretch": "Wall lat stretch. Hands on the wall, walk your feet back. Push your hips back and let your chest sink between your arms. Breathe into your back.",
     "Flutter kicks": "Flutter kicks. Lie on your back and press your low back down. Lift your legs a little and kick small and fast, like swimming.",
     "Standing side bend": "Standing side bend. Reach one arm up and over, and bend to the side like a rainbow. Breathe. Then the other side.",
@@ -3285,7 +3340,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   function wcLine(moves) { var wc = warmCool(moves), p = wc.parts.slice(0, 2).map(function (x) { return PART_NAME[x]; }).join(" and ") || "whole body"; return '<div class="wc-note"><b>Warm-up</b> for your ' + p + ': ' + wc.warm.map(function (m) { return m.name; }).join(", ") + ' &middot; <b>Cool-down</b>: ' + wc.cool.map(function (m) { return m.name; }).join(", ") + '</div>'; }
   // Gear (2026-11-26, Yvonne): tell people BEFORE they start when a move needs a yoga mat or towel, so knees don't hurt.
   var KNEE_MAT = { "Donkey kicks": 1, "Knee push-ups": 1, "Hip flexor stretch": 1, "Cat and cow": 1, "Bird dog": 1, "Side plank (knees down)": 1, "Child's pose": 1, "Hero landing": 1 };
-  var LIE_MAT = { "Reverse tabletop": 1, "Butterfly stretch": 1, "Push-ups": 1, "Seated forward fold": 1, "Dumbbell floor press": 1, "Knee hug": 1, "Plank shoulder taps": 1, "Flutter kicks": 1, "Downward dog": 1, "Inchworm": 1, "Glute bridge": 1, "Plank hold": 1, "Superman": 1, "Dead bug": 1, "Mat stretch": 1, "Bear crawl": 1, "Prone Y-T-W raises": 1, "Reverse crunch": 1, "Heel taps": 1, "Cobra stretch": 1, "Crab walk": 1 };
+  var LIE_MAT = { "Hollow hold": 1, "Reverse tabletop": 1, "Butterfly stretch": 1, "Push-ups": 1, "Seated forward fold": 1, "Dumbbell floor press": 1, "Knee hug": 1, "Plank shoulder taps": 1, "Flutter kicks": 1, "Downward dog": 1, "Inchworm": 1, "Glute bridge": 1, "Plank hold": 1, "Superman": 1, "Dead bug": 1, "Mat stretch": 1, "Bear crawl": 1, "Prone Y-T-W raises": 1, "Reverse crunch": 1, "Heel taps": 1, "Cobra stretch": 1, "Crab walk": 1 };
   function gearFor(names) {
     var k = names.filter(function (n, i) { return KNEE_MAT[n] && names.indexOf(n) === i; }), l = names.filter(function (n, i) { return LIE_MAT[n] && names.indexOf(n) === i; });
     if (!k.length && !l.length) return null;
@@ -3400,7 +3455,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       REAL_MIN = Math.max(1, Math.round(realS / 60));
       beep(true); say(PRAISE[Math.floor(Math.random() * PRAISE.length)] + " Have some water and a good stretch.", true);
       later("You really moved for " + fmtTime(realS) + ". That's what counts!");
-      if (lib === "__lazy") lazyDone(); else if (lib === "__camtry") camTryDone(); else if (lib === "__surprise") surpriseDone(); else if (lib === "__custom") customDone(); else if (lib === "__prog") progDayDone(); else if (lib) libDone(lib); else markDone(i); return; }
+      if (lib === "__lazy") lazyDone(); else if (lib === "__camtry") camTryDone(); else if (lib === "__surprise") surpriseDone(); else if (lib === "__custom") customDone(); else if (lib === "__prog") progDayDone(); else if (lib === "__easy") easyDone(); else if (lib) libDone(lib); else markDone(i); return; }
     var st = T.steps[T.s]; T.left = st.secs;
     if (st.rest) {
       var nx = T.steps[T.s + 1] ? T.steps[T.s + 1].name : "the last one";
@@ -3475,10 +3530,13 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   FIGS.hamstring = {"poses":[{"h":[49.1,21.7],"p":["47.4,29.6 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","46.8,32.5 53.3,43.8 61.0,53.0","46.8,32.5 52.3,44.3 59.2,54.1"]},{"h":[49.6,21.9],"p":["47.8,29.7 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","47.2,32.6 53.8,43.8 61.6,52.9","47.2,32.6 52.8,44.3 59.8,54.1"]},{"h":[51.2,22.3],"p":["49.1,30.0 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","48.2,32.9 55.2,43.8 63.3,52.7","48.2,32.9 54.2,44.4 61.5,54.0"]},{"h":[53.6,23.1],"p":["50.9,30.6 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","49.9,33.4 57.3,44.0 65.8,52.5","49.9,33.4 56.4,44.6 64.1,53.8"]},{"h":[56.5,24.2],"p":["53.1,31.5 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","51.8,34.2 59.9,44.4 68.8,52.4","51.8,34.2 58.9,45.1 67.2,53.8"]},{"h":[59.4,25.8],"p":["55.3,32.7 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","53.8,35.2 62.4,44.9 71.8,52.4","53.8,35.2 61.5,45.7 70.3,53.9"]},{"h":[62.0,27.5],"p":["57.3,34.0 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","55.5,36.4 64.7,45.6 74.5,52.5","55.5,36.4 63.9,46.4 73.1,54.1"]},{"h":[64.0,29.1],"p":["58.8,35.2 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","56.9,37.4 66.5,46.2 76.6,52.6","56.9,37.4 65.7,47.0 75.2,54.3"]},{"h":[65.2,30.1],"p":["59.7,36.0 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","57.7,38.2 67.6,46.6 77.9,52.8","57.7,38.2 66.8,47.5 76.5,54.5"]},{"h":[65.6,30.5],"p":["60.1,36.3 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","58.0,38.5 67.9,46.8 78.3,52.8","58.0,38.5 67.2,47.6 77.0,54.5"]},{"h":[65.2,30.1],"p":["59.7,36.0 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","57.7,38.2 67.6,46.6 77.9,52.8","57.7,38.2 66.8,47.5 76.5,54.5"]},{"h":[64.0,29.1],"p":["58.8,35.2 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","56.9,37.4 66.5,46.2 76.6,52.6","56.9,37.4 65.7,47.0 75.2,54.3"]},{"h":[62.0,27.5],"p":["57.3,34.0 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","55.5,36.4 64.7,45.6 74.5,52.5","55.5,36.4 63.9,46.4 73.1,54.1"]},{"h":[59.4,25.8],"p":["55.3,32.7 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","53.8,35.2 62.4,44.9 71.8,52.4","53.8,35.2 61.5,45.7 70.3,53.9"]},{"h":[56.5,24.2],"p":["53.1,31.5 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","51.8,34.2 59.9,44.4 68.8,52.4","51.8,34.2 58.9,45.1 67.2,53.8"]},{"h":[53.6,23.1],"p":["50.9,30.6 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","49.9,33.4 57.3,44.0 65.8,52.5","49.9,33.4 56.4,44.6 64.1,53.8"]},{"h":[51.2,22.3],"p":["49.1,30.0 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","48.2,32.9 55.2,43.8 63.3,52.7","48.2,32.9 54.2,44.4 61.5,54.0"]},{"h":[49.6,21.9],"p":["47.8,29.7 42.0,55.0","42.0,55.0 59.7,58.4 76.0,66.0","42.0,55.0 46.2,72.5 42.0,90.0","47.2,32.6 53.8,43.8 61.6,52.9","47.2,32.6 52.8,44.3 59.8,54.1"]}],"smooth":true,"cycle":4.0,"styles":{"2":"opacity:.4","4":"opacity:.4"},"prop":"<rect class=\"prop\" x=\"66\" y=\"68\" width=\"30\" height=\"24\" rx=\"3\"/>"};
   FIGS.legswing = {"poses":[{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 50.0,72.0 46.3,89.6","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 54.5,71.4 55.5,89.4","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 58.1,70.1 63.3,87.3","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 60.4,68.7 68.5,84.8","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 61.1,68.2 70.6,83.4","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 60.4,68.7 69.1,84.5","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 58.1,70.1 64.5,86.9","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 54.5,71.4 57.2,89.2","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 50.0,72.0 48.1,89.9","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 45.5,71.4 39.2,88.3","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 41.9,70.1 32.1,85.2","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 39.6,68.7 27.8,82.3","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 38.9,68.2 26.4,81.1","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 39.6,68.7 27.3,81.8","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 41.9,70.1 31.0,84.4","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 45.5,71.4 37.6,87.6","50.0,54.0 50.0,72.0 50.0,90.0","50.0,31.0 45.6,43.2 49.7,54.5","50.0,31.0 36.1,36.6 27.0,44.0"]}],"smooth":true,"cycle":1.8,"styles":{"2":"opacity:.9","4":"opacity:.9"},"prop":"<line class=\"ground\" x1=\"24\" y1=\"34\" x2=\"24\" y2=\"92\"/>"};
   FIGS.step = {"poses":[{"h":[43.6,20.2],"p":["42.7,28.1 40.0,54.0","40.0,54.0 40.4,72.0 40.0,90.0","40.0,54.0 42.4,71.8 44.0,90.0","42.4,31.1 40.1,43.9 44.3,55.2","42.4,31.1 44.2,44.0 51.6,53.5"]},{"h":[44.4,20.8],"p":["43.6,28.7 40.9,54.6","40.9,54.6 49.2,70.6 43.5,87.7","40.9,54.6 45.2,72.1 43.7,90.0","43.3,31.7 41.0,44.5 45.1,55.8","43.3,31.7 45.1,44.6 52.5,54.0"]},{"h":[46.6,22.2],"p":["45.7,30.1 43.0,56.0","43.0,56.0 58.5,65.2 52.0,82.0","43.0,56.0 48.9,73.0 43.0,90.0","45.4,33.1 43.1,45.9 47.3,57.2","45.4,33.1 47.2,46.0 54.6,55.5"]},{"h":[48.7,23.6],"p":["47.8,31.6 45.1,57.4","45.1,57.4 63.1,58.5 60.5,76.3","45.1,57.4 51.2,74.4 42.3,90.0","47.5,34.5 45.3,47.3 49.4,58.6","47.5,34.5 49.3,47.4 56.7,56.9"]},{"h":[49.6,24.2],"p":["48.7,32.1 46.0,58.0","46.0,58.0 63.9,56.0 64.0,74.0","46.0,58.0 51.9,75.0 42.0,90.0","48.4,35.1 46.1,47.9 50.3,59.2","48.4,35.1 50.2,48.0 57.6,57.5"]},{"h":[51.5,22.3],"p":["50.6,30.2 47.9,56.1","47.9,56.1 65.9,56.1 64.0,74.0","47.9,56.1 54.0,73.0 44.7,88.5","50.3,33.2 48.1,46.0 52.2,57.3","50.3,33.2 52.1,46.1 59.5,55.5"]},{"h":[56.5,17.3],"p":["55.6,25.2 52.9,51.1","52.9,51.1 69.9,57.0 64.0,74.0","52.9,51.1 59.0,68.0 51.7,84.5","55.3,28.2 53.1,41.0 57.2,52.3","55.3,28.2 57.1,41.1 64.5,50.5"]},{"h":[62.6,11.1],"p":["61.8,19.1 59.1,44.9","59.1,44.9 71.7,57.7 64.0,74.0","59.1,44.9 64.6,62.0 60.3,79.5","61.5,22.0 59.2,34.8 63.3,46.1","61.5,22.0 63.3,34.9 70.7,44.4"]},{"h":[67.6,6.1],"p":["66.8,14.1 64.1,39.9","64.1,39.9 69.8,57.0 64.0,74.0","64.1,39.9 67.8,57.5 67.3,75.5","66.5,17.0 64.2,29.8 68.3,41.1","66.5,17.0 68.3,29.9 75.7,39.4"]},{"h":[69.6,4.2],"p":["68.7,12.1 66.0,38.0","66.0,38.0 65.4,56.0 64.0,74.0","66.0,38.0 68.4,55.8 70.0,74.0","68.4,15.1 66.1,27.9 70.3,39.2","68.4,15.1 70.2,28.0 77.6,37.5"]},{"h":[69.6,4.2],"p":["68.7,12.1 66.0,38.0","66.0,38.0 65.4,56.0 64.0,74.0","66.0,38.0 68.4,55.8 70.0,74.0","68.4,15.1 66.1,27.9 70.3,39.2","68.4,15.1 70.2,28.0 77.6,37.5"]},{"h":[69.6,4.2],"p":["68.7,12.1 66.0,38.0","66.0,38.0 65.4,56.0 64.0,74.0","66.0,38.0 68.4,55.8 70.0,74.0","68.4,15.1 66.1,27.9 70.3,39.2","68.4,15.1 70.2,28.0 77.6,37.5"]},{"h":[69.6,4.2],"p":["68.7,12.1 66.0,38.0","66.0,38.0 65.4,56.0 64.0,74.0","66.0,38.0 68.4,55.8 70.0,74.0","68.4,15.1 66.1,27.9 70.3,39.2","68.4,15.1 70.2,28.0 77.6,37.5"]},{"h":[67.4,6.6],"p":["66.5,14.6 63.8,40.4","63.8,40.4 70.4,57.2 64.0,74.0","63.8,40.4 67.8,58.0 66.8,76.0","66.2,17.6 63.9,30.4 68.1,41.6","66.2,17.6 68.0,30.4 75.4,39.9"]},{"h":[61.8,12.8],"p":["61.0,20.7 58.3,46.6","58.3,46.6 72.2,58.0 64.0,74.0","58.3,46.6 64.0,63.6 58.9,80.9","60.7,23.7 58.4,36.5 62.5,47.8","60.7,23.7 62.5,36.6 69.9,46.0"]},{"h":[55.7,19.6],"p":["54.9,27.5 52.1,53.4","52.1,53.4 69.8,57.0 64.0,74.0","52.1,53.4 58.2,70.3 50.0,86.3","54.5,30.5 52.3,43.3 56.4,54.6","54.5,30.5 56.3,43.4 63.7,52.9"]},{"h":[51.9,23.8],"p":["51.1,31.7 48.4,57.6","48.4,57.6 66.3,56.1 64.0,74.0","48.4,57.6 54.3,74.6 44.5,89.7","50.8,34.7 48.5,47.5 52.6,58.8","50.8,34.7 52.6,47.6 60.0,57.1"]},{"h":[51.0,23.9],"p":["50.2,31.9 47.5,57.7","47.5,57.7 65.5,57.3 62.4,75.1","47.5,57.7 53.5,74.7 44.0,90.0","49.9,34.9 47.6,47.7 51.7,58.9","49.9,34.9 51.7,47.7 59.1,57.2"]},{"h":[48.2,22.5],"p":["47.4,30.5 44.7,56.3","44.7,56.3 61.0,64.0 54.1,80.6","44.7,56.3 50.7,73.3 44.0,90.0","47.1,33.5 44.8,46.3 48.9,57.6","47.1,33.5 48.9,46.3 56.3,55.8"]},{"h":[45.0,20.9],"p":["44.1,28.9 41.4,54.7","41.4,54.7 50.5,70.3 44.3,87.1","41.4,54.7 46.0,72.1 44.0,90.0","43.8,31.8 41.6,44.6 45.7,55.9","43.8,31.8 45.6,44.7 53.0,54.2"]}],"smooth":true,"cycle":2.6,"styles":{"2":"opacity:.4","4":"opacity:.4"},"prop":"<rect class=\"prop\" x=\"56\" y=\"74\" width=\"34\" height=\"18\" rx=\"3\"/>"};
-  FIGS.kneepush = {"poses":[{"h":[75.5,64.8],"p":["68.5,68.7 45.7,81.3","45.7,81.3 30.0,90.0 14.0,84.0","45.7,81.3 30.0,90.0 14.0,84.0","65.9,70.1 58.3,80.7 65.9,90.0","65.9,70.1 58.3,80.7 65.9,90.0"]},{"h":[75.8,65.3],"p":["68.7,69.1 45.8,81.5","45.8,81.5 30.0,90.0 14.0,84.0","45.8,81.5 30.0,90.0 14.0,84.0","66.1,70.5 58.1,80.8 65.9,90.0","66.1,70.5 58.1,80.8 65.9,90.0"]},{"h":[76.5,66.8],"p":["69.4,70.4 46.1,82.0","46.1,82.0 30.0,90.0 14.0,84.0","46.1,82.0 30.0,90.0 14.0,84.0","66.7,71.7 57.8,81.1 65.9,90.0","66.7,71.7 57.8,81.1 65.9,90.0"]},{"h":[77.6,69.1],"p":["70.3,72.3 46.5,82.7","46.5,82.7 30.0,90.0 14.0,84.0","46.5,82.7 30.0,90.0 14.0,84.0","67.5,73.5 57.3,81.6 65.9,90.0","67.5,73.5 57.3,81.6 65.9,90.0"]},{"h":[78.7,71.8],"p":["71.2,74.6 46.9,83.7","46.9,83.7 30.0,90.0 14.0,84.0","46.9,83.7 30.0,90.0 14.0,84.0","68.4,75.6 57.0,81.9 65.9,90.0","68.4,75.6 57.0,81.9 65.9,90.0"]},{"h":[79.7,74.6],"p":["72.0,77.0 47.2,84.7","47.2,84.7 30.0,90.0 14.0,84.0","47.2,84.7 30.0,90.0 14.0,84.0","69.2,77.8 56.9,82.1 65.9,90.0","69.2,77.8 56.9,82.1 65.9,90.0"]},{"h":[80.3,77.0],"p":["72.6,79.0 47.4,85.5","47.4,85.5 30.0,90.0 14.0,84.0","47.4,85.5 30.0,90.0 14.0,84.0","69.7,79.7 56.9,82.0 65.9,90.0","69.7,79.7 56.9,82.0 65.9,90.0"]},{"h":[80.7,78.6],"p":["72.9,80.4 47.6,86.1","47.6,86.1 30.0,90.0 14.0,84.0","47.6,86.1 30.0,90.0 14.0,84.0","70.0,81.0 57.0,81.9 65.9,90.0","70.0,81.0 57.0,81.9 65.9,90.0"]},{"h":[80.9,79.2],"p":["73.0,80.9 47.6,86.3","47.6,86.3 30.0,90.0 14.0,84.0","47.6,86.3 30.0,90.0 14.0,84.0","70.1,81.5 57.1,81.8 65.9,90.0","70.1,81.5 57.1,81.8 65.9,90.0"]},{"h":[80.7,78.6],"p":["72.9,80.4 47.6,86.1","47.6,86.1 30.0,90.0 14.0,84.0","47.6,86.1 30.0,90.0 14.0,84.0","70.0,81.0 57.0,81.9 65.9,90.0","70.0,81.0 57.0,81.9 65.9,90.0"]},{"h":[80.3,77.0],"p":["72.6,79.0 47.4,85.5","47.4,85.5 30.0,90.0 14.0,84.0","47.4,85.5 30.0,90.0 14.0,84.0","69.7,79.7 56.9,82.0 65.9,90.0","69.7,79.7 56.9,82.0 65.9,90.0"]},{"h":[79.7,74.6],"p":["72.0,77.0 47.2,84.7","47.2,84.7 30.0,90.0 14.0,84.0","47.2,84.7 30.0,90.0 14.0,84.0","69.2,77.8 56.9,82.1 65.9,90.0","69.2,77.8 56.9,82.1 65.9,90.0"]},{"h":[78.7,71.8],"p":["71.2,74.6 46.9,83.7","46.9,83.7 30.0,90.0 14.0,84.0","46.9,83.7 30.0,90.0 14.0,84.0","68.4,75.6 57.0,81.9 65.9,90.0","68.4,75.6 57.0,81.9 65.9,90.0"]},{"h":[77.6,69.1],"p":["70.3,72.3 46.5,82.7","46.5,82.7 30.0,90.0 14.0,84.0","46.5,82.7 30.0,90.0 14.0,84.0","67.5,73.5 57.3,81.6 65.9,90.0","67.5,73.5 57.3,81.6 65.9,90.0"]},{"h":[76.5,66.8],"p":["69.4,70.4 46.1,82.0","46.1,82.0 30.0,90.0 14.0,84.0","46.1,82.0 30.0,90.0 14.0,84.0","66.7,71.7 57.8,81.1 65.9,90.0","66.7,71.7 57.8,81.1 65.9,90.0"]},{"h":[75.8,65.3],"p":["68.7,69.1 45.8,81.5","45.8,81.5 30.0,90.0 14.0,84.0","45.8,81.5 30.0,90.0 14.0,84.0","66.1,70.5 58.1,80.8 65.9,90.0","66.1,70.5 58.1,80.8 65.9,90.0"]}],"smooth":true,"cycle":2.0,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
-  FIGS.pushup = {"poses":[{"h":[74.9,63.8],"p":["67.5,66.8 43.4,76.5","43.4,76.5 26.7,83.3 10.0,90.0","43.4,76.5 26.7,83.3 10.0,90.0","64.7,67.9 58.9,79.5 64.7,90.0","64.7,67.9 58.9,79.5 64.7,90.0"]},{"h":[75.1,64.3],"p":["67.7,67.3 43.5,76.8","43.5,76.8 26.7,83.4 10.0,90.0","43.5,76.8 26.7,83.4 10.0,90.0","64.9,68.4 58.5,79.7 64.7,90.0","64.9,68.4 58.5,79.7 64.7,90.0"]},{"h":[75.7,65.9],"p":["68.2,68.7 43.8,77.6","43.8,77.6 26.9,83.8 10.0,90.0","43.8,77.6 26.9,83.8 10.0,90.0","65.4,69.7 57.7,80.2 64.7,90.0","65.4,69.7 57.7,80.2 64.7,90.0"]},{"h":[76.6,68.4],"p":["69.0,70.9 44.2,78.9","44.2,78.9 27.1,84.4 10.0,90.0","44.2,78.9 27.1,84.4 10.0,90.0","66.1,71.8 56.9,80.9 64.7,90.0","66.1,71.8 56.9,80.9 64.7,90.0"]},{"h":[77.5,71.3],"p":["69.7,73.4 44.7,80.4","44.7,80.4 27.3,85.2 10.0,90.0","44.7,80.4 27.3,85.2 10.0,90.0","66.9,74.2 56.1,81.6 64.7,90.0","66.9,74.2 56.1,81.6 64.7,90.0"]},{"h":[78.2,74.2],"p":["70.4,76.0 45.1,81.9","45.1,81.9 27.5,85.9 10.0,90.0","45.1,81.9 27.5,85.9 10.0,90.0","67.5,76.7 55.7,82.1 64.7,90.0","67.5,76.7 55.7,82.1 64.7,90.0"]},{"h":[78.7,76.8],"p":["70.9,78.3 45.4,83.2","45.4,83.2 27.7,86.6 10.0,90.0","45.4,83.2 27.7,86.6 10.0,90.0","67.9,78.8 55.4,82.4 64.7,90.0","67.9,78.8 55.4,82.4 64.7,90.0"]},{"h":[79.0,78.5],"p":["71.2,79.8 45.5,84.1","45.5,84.1 27.8,87.0 10.0,90.0","45.5,84.1 27.8,87.0 10.0,90.0","68.2,80.3 55.4,82.5 64.7,90.0","68.2,80.3 55.4,82.5 64.7,90.0"]},{"h":[79.1,79.0],"p":["71.2,80.3 45.6,84.4","45.6,84.4 27.8,87.2 10.0,90.0","45.6,84.4 27.8,87.2 10.0,90.0","68.3,80.8 55.4,82.4 64.7,90.0","68.3,80.8 55.4,82.4 64.7,90.0"]},{"h":[79.0,78.5],"p":["71.2,79.8 45.5,84.1","45.5,84.1 27.8,87.0 10.0,90.0","45.5,84.1 27.8,87.0 10.0,90.0","68.2,80.3 55.4,82.5 64.7,90.0","68.2,80.3 55.4,82.5 64.7,90.0"]},{"h":[78.7,76.8],"p":["70.9,78.3 45.4,83.2","45.4,83.2 27.7,86.6 10.0,90.0","45.4,83.2 27.7,86.6 10.0,90.0","67.9,78.8 55.4,82.4 64.7,90.0","67.9,78.8 55.4,82.4 64.7,90.0"]},{"h":[78.2,74.2],"p":["70.4,76.0 45.1,81.9","45.1,81.9 27.5,85.9 10.0,90.0","45.1,81.9 27.5,85.9 10.0,90.0","67.5,76.7 55.7,82.1 64.7,90.0","67.5,76.7 55.7,82.1 64.7,90.0"]},{"h":[77.5,71.3],"p":["69.7,73.4 44.7,80.4","44.7,80.4 27.3,85.2 10.0,90.0","44.7,80.4 27.3,85.2 10.0,90.0","66.9,74.2 56.1,81.6 64.7,90.0","66.9,74.2 56.1,81.6 64.7,90.0"]},{"h":[76.6,68.4],"p":["69.0,70.9 44.2,78.9","44.2,78.9 27.1,84.4 10.0,90.0","44.2,78.9 27.1,84.4 10.0,90.0","66.1,71.8 56.9,80.9 64.7,90.0","66.1,71.8 56.9,80.9 64.7,90.0"]},{"h":[75.7,65.9],"p":["68.2,68.7 43.8,77.6","43.8,77.6 26.9,83.8 10.0,90.0","43.8,77.6 26.9,83.8 10.0,90.0","65.4,69.7 57.7,80.2 64.7,90.0","65.4,69.7 57.7,80.2 64.7,90.0"]},{"h":[75.1,64.3],"p":["67.7,67.3 43.5,76.8","43.5,76.8 26.7,83.4 10.0,90.0","43.5,76.8 26.7,83.4 10.0,90.0","64.9,68.4 58.5,79.7 64.7,90.0","64.9,68.4 58.5,79.7 64.7,90.0"]}],"smooth":true,"cycle":2.0,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
+  // 2026-12-07: kneepush redrawn (rigid body pivots at the planted toes/knees/feet, hands fixed).
+  FIGS.kneepush = {"poses":[{"h":[71.2,58.3],"p":["64.9,63.2 44.3,79.0","44.3,79.0 30.0,90.0 14.0,84.0","44.3,79.0 30.0,90.0 14.0,84.0","64.9,63.2 62.5,65.0 62.0,78.0 62.5,90.0","64.9,63.2 62.5,65.0 62.0,78.0 62.5,90.0"]},{"h":[74.1,62.4],"p":["67.3,66.7 45.3,80.4","45.3,80.4 30.0,90.0 14.0,84.0","45.3,80.4 30.0,90.0 14.0,84.0","67.3,66.7 64.8,68.2 57.5,79.1 62.5,90.0","67.3,66.7 64.8,68.2 57.5,79.1 62.5,90.0"]},{"h":[80.0,75.7],"p":["72.3,77.9 47.3,85.0","47.3,85.0 30.0,90.0 14.0,84.0","47.3,85.0 30.0,90.0 14.0,84.0","72.3,77.9 69.4,78.7 56.4,79.6 62.5,90.0","72.3,77.9 69.4,78.7 56.4,79.6 62.5,90.0"]},{"h":[80.9,79.2],"p":["73.0,80.9 47.6,86.3","47.6,86.3 30.0,90.0 14.0,84.0","47.6,86.3 30.0,90.0 14.0,84.0","73.0,80.9 70.1,81.5 57.3,79.2 62.5,90.0","73.0,80.9 70.1,81.5 57.3,79.2 62.5,90.0"]},{"h":[80.0,75.7],"p":["72.3,77.9 47.3,85.0","47.3,85.0 30.0,90.0 14.0,84.0","47.3,85.0 30.0,90.0 14.0,84.0","72.3,77.9 69.4,78.7 56.4,79.6 62.5,90.0","72.3,77.9 69.4,78.7 56.4,79.6 62.5,90.0"]},{"h":[74.1,62.4],"p":["67.3,66.7 45.3,80.4","45.3,80.4 30.0,90.0 14.0,84.0","45.3,80.4 30.0,90.0 14.0,84.0","67.3,66.7 64.8,68.2 57.5,79.1 62.5,90.0","67.3,66.7 64.8,68.2 57.5,79.1 62.5,90.0"]}],"smooth":true,"cycle":2.0,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
+  // 2026-12-07: pushup redrawn (rigid body pivots at the planted toes/knees/feet, hands fixed).
+  FIGS.pushup = {"poses":[{"h":[73.4,60.3],"p":["66.2,63.7 42.6,74.7","42.6,74.7 26.3,82.4 10.0,90.0","42.6,74.7 26.3,82.4 10.0,90.0","66.2,63.7 63.4,65.0 62.9,78.0 63.4,90.0","66.2,63.7 63.4,65.0 62.9,78.0 63.4,90.0"]},{"h":[75.2,64.5],"p":["67.7,67.4 43.5,76.9","43.5,76.9 26.8,83.4 10.0,90.0","43.5,76.9 26.8,83.4 10.0,90.0","67.7,67.4 64.9,68.5 57.8,79.4 63.4,90.0","67.7,67.4 64.9,68.5 57.8,79.4 63.4,90.0"]},{"h":[78.8,77.0],"p":["70.9,78.5 45.4,83.3","45.4,83.3 27.7,86.7 10.0,90.0","45.4,83.3 27.7,86.7 10.0,90.0","70.9,78.5 68.0,79.1 55.2,81.3 63.4,90.0","70.9,78.5 68.0,79.1 55.2,81.3 63.4,90.0"]},{"h":[79.3,80.3],"p":["71.4,81.4 45.6,85.0","45.6,85.0 27.8,87.5 10.0,90.0","45.6,85.0 27.8,87.5 10.0,90.0","71.4,81.4 68.4,81.8 55.4,81.1 63.4,90.0","71.4,81.4 68.4,81.8 55.4,81.1 63.4,90.0"]},{"h":[78.8,77.0],"p":["70.9,78.5 45.4,83.3","45.4,83.3 27.7,86.7 10.0,90.0","45.4,83.3 27.7,86.7 10.0,90.0","70.9,78.5 68.0,79.1 55.2,81.3 63.4,90.0","70.9,78.5 68.0,79.1 55.2,81.3 63.4,90.0"]},{"h":[75.2,64.5],"p":["67.7,67.4 43.5,76.9","43.5,76.9 26.8,83.4 10.0,90.0","43.5,76.9 26.8,83.4 10.0,90.0","67.7,67.4 64.9,68.5 57.8,79.4 63.4,90.0","67.7,67.4 64.9,68.5 57.8,79.4 63.4,90.0"]}],"smooth":true,"cycle":2.0,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
   FIGS.benchpush = {"poses":[{"h":[56.5,39.5],"p":["50.9,45.3 32.9,64.0","32.9,64.0 20.5,77.0 8.0,90.0 9.5,87.0","32.9,64.0 20.5,77.0 8.0,90.0 9.5,87.0","48.9,47.4 55.6,58.6 65.0,66.0","48.1,47.4 54.8,58.6 64.2,66.0"]},{"h":[56.9,39.9],"p":["51.3,45.6 33.1,64.2","33.1,64.2 20.6,77.1 8.0,90.0 9.5,87.0","33.1,64.2 20.6,77.1 8.0,90.0 9.5,87.0","49.2,47.8 55.0,59.4 65.0,66.0","48.4,47.8 54.2,59.4 64.2,66.0"]},{"h":[58.0,41.0],"p":["52.3,46.6 33.7,64.8","33.7,64.8 20.9,77.4 8.0,90.0 9.5,87.0","33.7,64.8 20.9,77.4 8.0,90.0 9.5,87.0","50.2,48.7 54.0,61.2 65.0,66.0","49.4,48.7 53.2,61.2 64.2,66.0"]},{"h":[59.7,42.8],"p":["53.8,48.2 34.6,65.7","34.6,65.7 21.3,77.9 8.0,90.0 9.5,87.0","34.6,65.7 21.3,77.9 8.0,90.0 9.5,87.0","51.6,50.2 53.4,63.1 65.0,66.0","50.8,50.2 52.6,63.1 64.2,66.0"]},{"h":[61.6,45.0],"p":["55.5,50.1 35.6,66.8","35.6,66.8 21.8,78.4 8.0,90.0 9.5,87.0","35.6,66.8 21.8,78.4 8.0,90.0 9.5,87.0","53.2,52.0 53.0,65.0 65.0,66.0","52.4,52.0 52.2,65.0 64.2,66.0"]},{"h":[63.4,47.2],"p":["57.1,52.1 36.5,68.0","36.5,68.0 22.2,79.0 8.0,90.0 9.5,87.0","36.5,68.0 22.2,79.0 8.0,90.0 9.5,87.0","54.7,53.9 53.0,66.8 65.0,66.0","53.9,53.9 52.2,66.8 64.2,66.0"]},{"h":[64.8,49.1],"p":["58.3,53.8 37.2,69.0","37.2,69.0 22.6,79.5 8.0,90.0 9.5,87.0","37.2,69.0 22.6,79.5 8.0,90.0 9.5,87.0","55.9,55.6 53.2,68.3 65.0,66.0","55.1,55.6 52.4,68.3 64.2,66.0"]},{"h":[65.8,50.5],"p":["59.2,55.0 37.7,69.7","37.7,69.7 22.9,79.8 8.0,90.0 9.5,87.0","37.7,69.7 22.9,79.8 8.0,90.0 9.5,87.0","56.7,56.7 53.5,69.3 65.0,66.0","55.9,56.7 52.7,69.3 64.2,66.0"]},{"h":[66.1,50.9],"p":["59.5,55.4 37.9,69.9","37.9,69.9 22.9,80.0 8.0,90.0 9.5,87.0","37.9,69.9 22.9,80.0 8.0,90.0 9.5,87.0","57.0,57.1 53.6,69.6 65.0,66.0","56.2,57.1 52.8,69.6 64.2,66.0"]},{"h":[65.8,50.5],"p":["59.2,55.0 37.7,69.7","37.7,69.7 22.9,79.8 8.0,90.0 9.5,87.0","37.7,69.7 22.9,79.8 8.0,90.0 9.5,87.0","56.7,56.7 53.5,69.3 65.0,66.0","55.9,56.7 52.7,69.3 64.2,66.0"]},{"h":[64.8,49.1],"p":["58.3,53.8 37.2,69.0","37.2,69.0 22.6,79.5 8.0,90.0 9.5,87.0","37.2,69.0 22.6,79.5 8.0,90.0 9.5,87.0","55.9,55.6 53.2,68.3 65.0,66.0","55.1,55.6 52.4,68.3 64.2,66.0"]},{"h":[63.4,47.2],"p":["57.1,52.1 36.5,68.0","36.5,68.0 22.2,79.0 8.0,90.0 9.5,87.0","36.5,68.0 22.2,79.0 8.0,90.0 9.5,87.0","54.7,53.9 53.0,66.8 65.0,66.0","53.9,53.9 52.2,66.8 64.2,66.0"]},{"h":[61.6,45.0],"p":["55.5,50.1 35.6,66.8","35.6,66.8 21.8,78.4 8.0,90.0 9.5,87.0","35.6,66.8 21.8,78.4 8.0,90.0 9.5,87.0","53.2,52.0 53.0,65.0 65.0,66.0","52.4,52.0 52.2,65.0 64.2,66.0"]},{"h":[59.7,42.8],"p":["53.8,48.2 34.6,65.7","34.6,65.7 21.3,77.9 8.0,90.0 9.5,87.0","34.6,65.7 21.3,77.9 8.0,90.0 9.5,87.0","51.6,50.2 53.4,63.1 65.0,66.0","50.8,50.2 52.6,63.1 64.2,66.0"]},{"h":[58.0,41.0],"p":["52.3,46.6 33.7,64.8","33.7,64.8 20.9,77.4 8.0,90.0 9.5,87.0","33.7,64.8 20.9,77.4 8.0,90.0 9.5,87.0","50.2,48.7 54.0,61.2 65.0,66.0","49.4,48.7 53.2,61.2 64.2,66.0"]},{"h":[56.9,39.9],"p":["51.3,45.6 33.1,64.2","33.1,64.2 20.6,77.1 8.0,90.0 9.5,87.0","33.1,64.2 20.6,77.1 8.0,90.0 9.5,87.0","49.2,47.8 55.0,59.4 65.0,66.0","48.4,47.8 54.2,59.4 64.2,66.0"]}],"smooth":true,"cycle":2.0,"styles":{"2":"opacity:.4","4":"opacity:.4"},"prop":"<rect class=\"prop\" x=\"62\" y=\"66\" width=\"34\" height=\"26\" rx=\"3\"/>"};
-  FIGS.wallpush = {"poses":[{"h":[61.6,23.4],"p":["59.2,31.0 51.1,55.8","51.1,55.8 45.6,72.9 40.0,90.0","51.1,55.8 45.6,72.9 40.0,90.0","58.2,33.9 70.0,39.4 81.5,43.0","58.2,33.9 70.0,39.4 81.5,43.0"]},{"h":[61.9,23.5],"p":["59.4,31.1 51.3,55.8","51.3,55.8 45.6,72.9 40.0,90.0","51.3,55.8 45.6,72.9 40.0,90.0","58.5,34.0 70.3,39.5 81.8,43.1","58.5,34.0 70.3,39.5 81.8,43.1"]},{"h":[62.6,23.8],"p":["60.1,31.3 51.6,55.9","51.6,55.9 45.8,73.0 40.0,90.0","51.6,55.9 45.8,73.0 40.0,90.0","59.1,34.2 70.9,39.7 82.3,43.3","59.1,34.2 70.9,39.7 82.3,43.3"]},{"h":[63.8,24.2],"p":["61.1,31.7 52.2,56.1","52.2,56.1 46.1,73.1 40.0,90.0","52.2,56.1 46.1,73.1 40.0,90.0","60.0,34.5 71.8,40.0 83.2,43.7","60.0,34.5 71.8,40.0 83.2,43.7"]},{"h":[65.1,24.6],"p":["62.2,32.1 52.9,56.4","52.9,56.4 46.5,73.2 40.0,90.0","52.9,56.4 46.5,73.2 40.0,90.0","61.1,34.9 72.2,41.7 84.0,44.0","61.1,34.9 72.2,41.7 84.0,44.0"]},{"h":[66.4,25.2],"p":["63.4,32.6 53.6,56.7","53.6,56.7 46.8,73.3 40.0,90.0","53.6,56.7 46.8,73.3 40.0,90.0","62.2,35.4 72.0,44.0 84.0,44.0","62.2,35.4 72.0,44.0 84.0,44.0"]},{"h":[67.5,25.6],"p":["64.3,33.0 54.1,56.9","54.1,56.9 47.1,73.4 40.0,90.0","54.1,56.9 47.1,73.4 40.0,90.0","63.2,35.7 72.0,45.2 84.0,44.0","63.2,35.7 72.0,45.2 84.0,44.0"]},{"h":[68.2,25.9],"p":["65.0,33.3 54.5,57.1","54.5,57.1 47.3,73.5 40.0,90.0","54.5,57.1 47.3,73.5 40.0,90.0","63.8,36.0 72.1,46.0 84.0,44.0","63.8,36.0 72.1,46.0 84.0,44.0"]},{"h":[68.5,26.1],"p":["65.2,33.4 54.6,57.1","54.6,57.1 47.3,73.6 40.0,90.0","54.6,57.1 47.3,73.6 40.0,90.0","64.0,36.1 72.2,46.2 84.0,44.0","64.0,36.1 72.2,46.2 84.0,44.0"]},{"h":[68.2,25.9],"p":["65.0,33.3 54.5,57.1","54.5,57.1 47.3,73.5 40.0,90.0","54.5,57.1 47.3,73.5 40.0,90.0","63.8,36.0 72.1,46.0 84.0,44.0","63.8,36.0 72.1,46.0 84.0,44.0"]},{"h":[67.5,25.6],"p":["64.3,33.0 54.1,56.9","54.1,56.9 47.1,73.4 40.0,90.0","54.1,56.9 47.1,73.4 40.0,90.0","63.2,35.7 72.0,45.2 84.0,44.0","63.2,35.7 72.0,45.2 84.0,44.0"]},{"h":[66.4,25.2],"p":["63.4,32.6 53.6,56.7","53.6,56.7 46.8,73.3 40.0,90.0","53.6,56.7 46.8,73.3 40.0,90.0","62.2,35.4 72.0,44.0 84.0,44.0","62.2,35.4 72.0,44.0 84.0,44.0"]},{"h":[65.1,24.6],"p":["62.2,32.1 52.9,56.4","52.9,56.4 46.5,73.2 40.0,90.0","52.9,56.4 46.5,73.2 40.0,90.0","61.1,34.9 72.2,41.7 84.0,44.0","61.1,34.9 72.2,41.7 84.0,44.0"]},{"h":[63.8,24.2],"p":["61.1,31.7 52.2,56.1","52.2,56.1 46.1,73.1 40.0,90.0","52.2,56.1 46.1,73.1 40.0,90.0","60.0,34.5 71.8,40.0 83.2,43.7","60.0,34.5 71.8,40.0 83.2,43.7"]},{"h":[62.6,23.8],"p":["60.1,31.3 51.6,55.9","51.6,55.9 45.8,73.0 40.0,90.0","51.6,55.9 45.8,73.0 40.0,90.0","59.1,34.2 70.9,39.7 82.3,43.3","59.1,34.2 70.9,39.7 82.3,43.3"]},{"h":[61.9,23.5],"p":["59.4,31.1 51.3,55.8","51.3,55.8 45.6,72.9 40.0,90.0","51.3,55.8 45.6,72.9 40.0,90.0","58.5,34.0 70.3,39.5 81.8,43.1","58.5,34.0 70.3,39.5 81.8,43.1"]}],"smooth":true,"cycle":2.0,"styles":{"2":"opacity:.4","4":"opacity:.4"},"prop":"<line class=\"ground\" x1=\"86\" y1=\"8\" x2=\"86\" y2=\"92\"/>"};
+  // 2026-12-07: wallpush redrawn (rigid body pivots at the planted toes/knees/feet, hands fixed).
+  FIGS.wallpush = {"poses":[{"h":[65.0,24.6],"p":["62.1,32.1 52.8,56.4","52.8,56.4 46.4,73.2 40.0,90.0","52.8,56.4 46.4,73.2 40.0,90.0","62.1,32.1 61.1,34.9 72.7,40.7 84.6,42.0","62.1,32.1 61.1,34.9 72.7,40.7 84.6,42.0"]},{"h":[66.9,25.4],"p":["63.9,32.8 53.9,56.8","53.9,56.8 46.9,73.4 40.0,90.0","53.9,56.8 46.9,73.4 40.0,90.0","63.9,32.8 62.7,35.5 72.7,43.8 84.6,42.0","63.9,32.8 62.7,35.5 72.7,43.8 84.6,42.0"]},{"h":[72.5,28.0],"p":["68.8,35.1 56.7,58.1","56.7,58.1 48.4,74.1 40.0,90.0","56.7,58.1 48.4,74.1 40.0,90.0","68.8,35.1 67.4,37.7 74.6,48.6 84.6,42.0","68.8,35.1 67.4,37.7 74.6,48.6 84.6,42.0"]},{"h":[73.8,28.7],"p":["70.0,35.7 57.4,58.5","57.4,58.5 48.7,74.2 40.0,90.0","57.4,58.5 48.7,74.2 40.0,90.0","70.0,35.7 68.5,38.3 75.2,49.5 84.6,42.0","70.0,35.7 68.5,38.3 75.2,49.5 84.6,42.0"]},{"h":[72.5,28.0],"p":["68.8,35.1 56.7,58.1","56.7,58.1 48.4,74.1 40.0,90.0","56.7,58.1 48.4,74.1 40.0,90.0","68.8,35.1 67.4,37.7 74.6,48.6 84.6,42.0","68.8,35.1 67.4,37.7 74.6,48.6 84.6,42.0"]},{"h":[66.9,25.4],"p":["63.9,32.8 53.9,56.8","53.9,56.8 46.9,73.4 40.0,90.0","53.9,56.8 46.9,73.4 40.0,90.0","63.9,32.8 62.7,35.5 72.7,43.8 84.6,42.0","63.9,32.8 62.7,35.5 72.7,43.8 84.6,42.0"]}],"smooth":true,"cycle":2.0,"styles":{"2":"opacity:.4","4":"opacity:.4"},"prop":"<line class=\"ground\" x1=\"86\" y1=\"8\" x2=\"86\" y2=\"92\"/>"};
   FIGS.plank = {"poses":[{"h":[77.3,70.7],"p":["69.6,72.9 44.6,80.1","44.6,80.1 27.3,85.0 10.0,90.0","44.6,80.1 27.3,85.0 10.0,90.0","66.7,73.7 66.7,90.0 78.7,90.0","66.7,73.7 66.7,90.0 78.7,90.0"]},{"h":[77.2,70.5],"p":["69.5,72.7 44.6,80.1","44.6,80.1 27.3,85.0 10.0,90.0","44.6,80.1 27.3,85.0 10.0,90.0","66.7,73.5 66.7,90.0 78.7,90.0","66.7,73.5 66.7,90.0 78.7,90.0"]},{"h":[77.2,70.3],"p":["69.5,72.6 44.5,80.1","44.5,80.1 27.3,85.0 10.0,90.0","44.5,80.1 27.3,85.0 10.0,90.0","66.6,73.4 66.6,90.0 78.6,90.0","66.6,73.4 66.6,90.0 78.6,90.0"]},{"h":[77.2,70.2],"p":["69.5,72.5 44.5,80.1","44.5,80.1 27.3,85.0 10.0,90.0","44.5,80.1 27.3,85.0 10.0,90.0","66.6,73.3 66.6,90.0 78.6,90.0","66.6,73.3 66.6,90.0 78.6,90.0"]},{"h":[77.2,70.3],"p":["69.5,72.6 44.5,80.1","44.5,80.1 27.3,85.0 10.0,90.0","44.5,80.1 27.3,85.0 10.0,90.0","66.6,73.4 66.6,90.0 78.6,90.0","66.6,73.4 66.6,90.0 78.6,90.0"]},{"h":[77.2,70.5],"p":["69.5,72.7 44.6,80.1","44.6,80.1 27.3,85.0 10.0,90.0","44.6,80.1 27.3,85.0 10.0,90.0","66.7,73.5 66.7,90.0 78.7,90.0","66.7,73.5 66.7,90.0 78.7,90.0"]},{"h":[77.3,70.7],"p":["69.6,72.9 44.6,80.1","44.6,80.1 27.3,85.0 10.0,90.0","44.6,80.1 27.3,85.0 10.0,90.0","66.7,73.7 66.7,90.0 78.7,90.0","66.7,73.7 66.7,90.0 78.7,90.0"]},{"h":[77.4,70.9],"p":["69.7,73.1 44.6,80.1","44.6,80.1 27.3,85.0 10.0,90.0","44.6,80.1 27.3,85.0 10.0,90.0","66.8,73.9 66.8,90.0 78.8,90.0","66.8,73.9 66.8,90.0 78.8,90.0"]},{"h":[77.4,71.1],"p":["69.7,73.3 44.7,80.1","44.7,80.1 27.3,85.0 10.0,90.0","44.7,80.1 27.3,85.0 10.0,90.0","66.8,74.1 66.8,90.0 78.8,90.0","66.8,74.1 66.8,90.0 78.8,90.0"]},{"h":[77.4,71.2],"p":["69.7,73.3 44.7,80.1","44.7,80.1 27.3,85.0 10.0,90.0","44.7,80.1 27.3,85.0 10.0,90.0","66.8,74.1 66.8,90.0 78.8,90.0","66.8,74.1 66.8,90.0 78.8,90.0"]},{"h":[77.4,71.1],"p":["69.7,73.3 44.7,80.1","44.7,80.1 27.3,85.0 10.0,90.0","44.7,80.1 27.3,85.0 10.0,90.0","66.8,74.1 66.8,90.0 78.8,90.0","66.8,74.1 66.8,90.0 78.8,90.0"]},{"h":[77.4,70.9],"p":["69.7,73.1 44.6,80.1","44.6,80.1 27.3,85.0 10.0,90.0","44.6,80.1 27.3,85.0 10.0,90.0","66.8,73.9 66.8,90.0 78.8,90.0","66.8,73.9 66.8,90.0 78.8,90.0"]}],"smooth":true,"cycle":3.0,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
   FIGS.crawl = {"poses":[{"h":[74.0,60],"p":["67.0,63.0 36.0,64.0","36.0,64.0 39.9,81.6 24.0,90.0","36.0,64.0 44.5,79.9 28.0,87.0","64.0,64.0 60.3,76.5 66.0,87.0","64.0,64.0 60.4,76.5 62.0,90.0"]},{"h":[75.5,60],"p":["68.5,63.0 37.5,64.0","37.5,64.0 37.4,82.0 21.3,90.0","37.5,64.0 46.9,79.4 30.7,87.2","65.5,64.0 62.9,76.7 68.7,87.2","65.5,64.0 61.7,76.4 59.3,89.8"]},{"h":[76.8,60],"p":["69.8,63.0 38.8,64.0","38.8,64.0 35.0,81.6 19.1,90.0","38.8,64.0 48.7,79.1 32.9,87.9","66.8,64.0 65.9,77.0 70.9,87.9","66.8,64.0 61.5,75.9 57.5,88.9"]},{"h":[77.7,60],"p":["70.7,63.0 39.7,64.0","39.7,64.0 32.9,80.7 17.5,90.0","39.7,64.0 49.6,79.1 34.5,88.9","67.7,64.0 69.8,76.8 72.5,88.9","67.7,64.0 61.4,75.4 56.4,88.0"]},{"h":[78.0,60],"p":["71.0,63.0 40.0,64.0","40.0,64.0 32.1,80.2 17.0,90.0","40.0,64.0 49.5,79.3 35.0,90.0","68.0,64.0 70.1,76.8 73.0,90.0","68.0,64.0 61.5,75.2 56.1,87.8"]},{"h":[77.7,60],"p":["70.7,63.0 39.7,64.0","39.7,64.0 33.7,81.0 17.5,88.9","39.7,64.0 49.0,79.4 34.5,90.0","67.7,64.0 69.7,76.8 72.5,90.0","67.7,64.0 61.3,75.3 56.0,87.9"]},{"h":[76.8,60],"p":["69.8,63.0 38.8,64.0","38.8,64.0 36.0,81.8 19.1,87.9","38.8,64.0 47.7,79.7 32.9,90.0","66.8,64.0 68.5,76.9 70.9,90.0","66.8,64.0 59.0,74.4 57.1,87.9"]},{"h":[75.5,60],"p":["68.5,63.0 37.5,64.0","37.5,64.0 38.5,82.0 21.3,87.2","37.5,64.0 45.7,80.1 30.7,90.0","65.5,64.0 66.7,76.9 68.7,90.0","65.5,64.0 56.9,73.8 59.3,87.2"]},{"h":[74.0,60],"p":["67.0,63.0 36.0,64.0","36.0,64.0 41.1,81.3 24.0,87.0","36.0,64.0 43.3,80.5 28.0,90.0","64.0,64.0 64.6,77.0 66.0,90.0","64.0,64.0 56.4,74.6 62.0,87.0"]},{"h":[72.5,60],"p":["65.5,63.0 34.5,64.0","34.5,64.0 43.1,79.8 26.7,87.2","34.5,64.0 40.8,80.8 25.3,90.0","62.5,64.0 62.5,77.0 63.3,90.0","62.5,64.0 57.2,75.9 64.7,87.2"]},{"h":[71.2,60],"p":["64.2,63.0 33.2,64.0","33.2,64.0 44.2,78.3 28.9,87.9","33.2,64.0 38.7,81.1 23.1,90.0","61.2,64.0 60.8,77.0 61.1,90.0","61.2,64.0 59.0,76.8 66.9,87.9"]},{"h":[70.3,60],"p":["63.3,63.0 32.3,64.0","32.3,64.0 44.3,77.4 30.5,88.9","32.3,64.0 37.3,81.3 21.5,90.0","60.3,64.0 59.6,77.0 59.5,90.0","60.3,64.0 62.1,76.9 68.5,88.9"]},{"h":[70.0,60],"p":["63.0,63.0 32.0,64.0","32.0,64.0 43.9,77.5 31.0,90.0","32.0,64.0 36.8,81.4 21.0,90.0","60.0,64.0 59.1,77.0 59.0,90.0","60.0,64.0 63.5,76.5 68.7,89.1"]},{"h":[70.3,60],"p":["63.3,63.0 32.3,64.0","32.3,64.0 43.8,77.9 30.5,90.0","32.3,64.0 37.8,81.1 21.5,88.9","60.3,64.0 58.6,76.9 59.5,88.9","60.3,64.0 63.4,76.6 68.3,89.3"]},{"h":[71.2,60],"p":["64.2,63.0 33.2,64.0","33.2,64.0 43.2,79.0 28.9,90.0","33.2,64.0 39.6,80.8 23.1,87.9","61.2,64.0 57.4,76.4 61.1,87.9","61.2,64.0 63.2,76.9 66.9,89.9"]},{"h":[72.5,60],"p":["65.5,63.0 34.5,64.0","34.5,64.0 41.9,80.4 26.7,90.0","34.5,64.0 42.0,80.4 25.3,87.2","62.5,64.0 58.3,76.3 63.3,87.2","62.5,64.0 61.0,76.9 64.7,90.0"]}],"smooth":true,"cycle":1.6,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
   FIGS.bridge = {"poses":[{"h":[14,85.0],"p":["22.0,87.0 48.0,86.1","48.0,86.1 61.5,74.2 70.0,90.0","48.0,86.1 61.5,74.2 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 48.0,85.6","48.0,85.6 61.7,74.0 70.0,90.0","48.0,85.6 61.7,74.0 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 47.8,84.1","47.8,84.1 62.5,73.6 70.0,90.0","47.8,84.1 62.5,73.6 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 47.5,81.9","47.5,81.9 63.3,73.3 70.0,90.0","47.5,81.9 63.3,73.3 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 46.9,79.4","46.9,79.4 63.7,73.1 70.0,90.0","46.9,79.4 63.7,73.1 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 46.0,76.9","46.0,76.9 63.6,73.2 70.0,90.0","46.0,76.9 63.6,73.2 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 45.0,75.0","45.0,75.0 63.0,73.4 70.0,90.0","45.0,75.0 63.0,73.4 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 44.3,73.7","44.3,73.7 62.3,73.7 70.0,90.0","44.3,73.7 62.3,73.7 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 44.0,73.2","44.0,73.2 62.0,73.9 70.0,90.0","44.0,73.2 62.0,73.9 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 44.3,73.7","44.3,73.7 62.3,73.7 70.0,90.0","44.3,73.7 62.3,73.7 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 45.0,75.0","45.0,75.0 63.0,73.4 70.0,90.0","45.0,75.0 63.0,73.4 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 46.0,76.9","46.0,76.9 63.6,73.2 70.0,90.0","46.0,76.9 63.6,73.2 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 46.9,79.4","46.9,79.4 63.7,73.1 70.0,90.0","46.9,79.4 63.7,73.1 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 47.5,81.9","47.5,81.9 63.3,73.3 70.0,90.0","47.5,81.9 63.3,73.3 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 47.8,84.1","47.8,84.1 62.5,73.6 70.0,90.0","47.8,84.1 62.5,73.6 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]},{"h":[14,85.0],"p":["22.0,87.0 48.0,85.6","48.0,85.6 61.7,74.0 70.0,90.0","48.0,85.6 61.7,74.0 70.0,90.0","25.0,88.0 36.0,89.0 46.0,89.0","25.0,88.0 36.0,89.0 46.0,89.0"]}],"smooth":true,"cycle":2.4,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
@@ -3591,6 +3649,15 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   // 2026-12-06 night run 4:37 (b): Donkey kicks (side view, hands and knees) + Reverse tabletop (side view, hips up into a table), passed the FIGURE AUDIT.
   FIGS.donkeykick = {"poses":[{"h":[70.4,61.8],"p":["62.8,64.2 38.0,72.0","38.0,72.0 38.0,90.0 20.0,90.0","38.0,72.0 38.0,90.0 20.0,90.0","59.9,65.1 59.9,78.1 59.9,90.0","59.9,65.1 59.9,78.1 59.9,90.0"]},{"h":[70.4,61.8],"p":["62.8,64.2 38.0,72.0","38.0,72.0 38.0,90.0 20.0,90.0","38.0,72.0 38.0,90.0 20.0,90.0","59.9,65.1 59.9,78.1 59.9,90.0","59.9,65.1 59.9,78.1 59.9,90.0"]},{"h":[70.4,61.8],"p":["62.8,64.2 38.0,72.0","38.0,72.0 38.0,90.0 20.0,90.0","38.0,72.0 29.5,87.9 13.6,79.4","59.9,65.1 59.9,78.1 59.9,90.0","59.9,65.1 59.9,78.1 59.9,90.0"]},{"h":[70.4,61.8],"p":["62.8,64.2 38.0,72.0","38.0,72.0 38.0,90.0 20.0,90.0","38.0,72.0 20.0,72.1 19.9,54.1","59.9,65.1 59.9,78.1 59.9,90.0","59.9,65.1 59.9,78.1 59.9,90.0"]},{"h":[70.4,61.8],"p":["62.8,64.2 38.0,72.0","38.0,72.0 38.0,90.0 20.0,90.0","38.0,72.0 20.3,68.9 23.4,51.1","59.9,65.1 59.9,78.1 59.9,90.0","59.9,65.1 59.9,78.1 59.9,90.0"]},{"h":[70.4,61.8],"p":["62.8,64.2 38.0,72.0","38.0,72.0 38.0,90.0 20.0,90.0","38.0,72.0 20.3,68.9 23.4,51.1","59.9,65.1 59.9,78.1 59.9,90.0","59.9,65.1 59.9,78.1 59.9,90.0"]},{"h":[70.4,61.8],"p":["62.8,64.2 38.0,72.0","38.0,72.0 38.0,90.0 20.0,90.0","38.0,72.0 21.7,79.7 14.0,63.4","59.9,65.1 59.9,78.1 59.9,90.0","59.9,65.1 59.9,78.1 59.9,90.0"]},{"h":[70.4,61.8],"p":["62.8,64.2 38.0,72.0","38.0,72.0 38.0,90.0 20.0,90.0","38.0,72.0 34.8,89.7 17.0,86.5","59.9,65.1 59.9,78.1 59.9,90.0","59.9,65.1 59.9,78.1 59.9,90.0"]}],"smooth":true,"cycle":2.6,"styles":{"1":"opacity:.4","4":"opacity:.4"}};
   FIGS.revtable = {"poses":[{"h":[24.7,61.7],"p":["30.7,67.1 50.0,84.5","50.0,84.5 63.3,73.4 69.4,90.0","50.0,84.5 63.9,73.1 70.0,90.0","30.7,67.1 32.9,69.1 25.1,79.5 31.5,89.6","30.7,67.1 32.9,69.1 25.7,79.5 32.1,89.6"]},{"h":[24.7,61.7],"p":["30.7,67.1 50.0,84.5","50.0,84.5 63.3,73.4 69.4,90.0","50.0,84.5 63.9,73.1 70.0,90.0","30.7,67.1 32.9,69.1 25.1,79.5 31.5,89.6","30.7,67.1 32.9,69.1 25.7,79.5 32.1,89.6"]},{"h":[23.4,61.0],"p":["29.8,65.8 50.6,81.4","50.6,81.4 65.6,72.7 69.4,90.0","50.6,81.4 66.2,72.4 70.0,90.0","29.8,65.8 32.2,67.6 25.9,79.0 31.5,89.6","29.8,65.8 32.2,67.6 26.5,79.0 32.1,89.6"]},{"h":[21.2,59.8],"p":["28.4,63.3 51.8,74.6","51.8,74.6 69.0,72.3 69.4,90.0","51.8,74.6 69.6,72.0 70.0,90.0","28.4,63.3 31.1,64.6 30.8,77.6 31.5,89.6","28.4,63.3 31.1,64.6 31.4,77.6 32.1,89.6"]},{"h":[20.9,59.7],"p":["28.2,62.9 52.0,73.5","52.0,73.5 69.3,72.3 69.4,90.0","52.0,73.5 69.9,72.0 70.0,90.0","28.2,62.9 31.0,64.1 30.8,77.1 31.5,89.1","28.2,62.9 31.0,64.1 31.4,77.1 32.1,89.1"]},{"h":[20.9,59.7],"p":["28.2,62.9 52.0,73.5","52.0,73.5 69.3,72.3 69.4,90.0","52.0,73.5 69.9,72.0 70.0,90.0","28.2,62.9 31.0,64.1 30.8,77.1 31.5,89.1","28.2,62.9 31.0,64.1 31.4,77.1 32.1,89.1"]},{"h":[20.9,59.7],"p":["28.2,62.9 52.0,73.5","52.0,73.5 69.3,72.3 69.4,90.0","52.0,73.5 69.9,72.0 70.0,90.0","28.2,62.9 31.0,64.1 30.8,77.1 31.5,89.1","28.2,62.9 31.0,64.1 31.4,77.1 32.1,89.1"]},{"h":[22.0,60.2],"p":["28.9,64.2 51.3,77.4","51.3,77.4 67.9,72.4 69.4,90.0","51.3,77.4 68.5,72.1 70.0,90.0","28.9,64.2 31.4,65.8 27.7,78.2 31.5,89.6","28.9,64.2 31.4,65.8 28.3,78.2 32.1,89.6"]},{"h":[24.2,61.4],"p":["30.3,66.6 50.2,83.4","50.2,83.4 64.2,73.1 69.4,90.0","50.2,83.4 64.8,72.8 70.0,90.0","30.3,66.6 32.6,68.5 25.3,79.3 31.5,89.6","30.3,66.6 32.6,68.5 25.9,79.3 32.1,89.6"]}],"smooth":true,"cycle":3.8,"styles":{"1":"opacity:.4","4":"opacity:.4"}};
+  // 2026-12-07 night run 2:37: Scapular pulls (front view, bar hang, shoulders pull down) + Inverted row (side view, heels down, chest to a low bar), passed the FIGURE AUDIT.
+  FIGS.scappull = {"poses":[{"h":[50.0,29.8],"p":["50.0,37.8 50.0,63.8","50.0,63.8 44.6,79.9 45.4,89.8","50.0,63.8 55.4,79.9 54.6,89.8","50.0,37.8 45.0,34.0 40.1,21.9 39.0,10.0","50.0,37.8 55.0,34.0 59.9,21.9 61.0,10.0"]},{"h":[50.0,29.8],"p":["50.0,37.8 50.0,63.8","50.0,63.8 44.6,79.9 45.4,89.8","50.0,63.8 55.4,79.9 54.6,89.8","50.0,37.8 45.0,34.0 40.1,21.9 39.0,10.0","50.0,37.8 55.0,34.0 59.9,21.9 61.0,10.0"]},{"h":[50.0,27.1],"p":["50.0,35.1 50.0,61.1","50.0,61.1 44.6,77.2 45.4,87.1","50.0,61.1 55.4,77.2 54.6,87.1","50.0,35.1 45.0,33.9 39.8,22.0 39.0,10.0","50.0,35.1 55.0,33.9 60.2,22.0 61.0,10.0"]},{"h":[50.0,21.3],"p":["50.0,29.3 50.0,55.3","50.0,55.3 44.6,71.4 45.4,81.3","50.0,55.3 55.4,71.4 54.6,81.3","50.0,29.3 45.0,33.6 39.2,22.0 39.0,10.0","50.0,29.3 55.0,33.6 60.8,22.0 61.0,10.0"]},{"h":[50.0,20.3],"p":["50.0,28.3 50.0,54.3","50.0,54.3 44.6,70.4 45.4,80.3","50.0,54.3 55.4,70.4 54.6,80.3","50.0,28.3 45.0,33.6 39.1,22.0 39.0,10.0","50.0,28.3 55.0,33.6 60.9,22.0 61.0,10.0"]},{"h":[50.0,20.3],"p":["50.0,28.3 50.0,54.3","50.0,54.3 44.6,70.4 45.4,80.3","50.0,54.3 55.4,70.4 54.6,80.3","50.0,28.3 45.0,33.6 39.1,22.0 39.0,10.0","50.0,28.3 55.0,33.6 60.9,22.0 61.0,10.0"]},{"h":[50.0,23.6],"p":["50.0,31.6 50.0,57.6","50.0,57.6 44.6,73.7 45.4,83.6","50.0,57.6 55.4,73.7 54.6,83.6","50.0,31.6 45.0,33.7 39.4,22.0 39.0,10.0","50.0,31.6 55.0,33.7 60.6,22.0 61.0,10.0"]},{"h":[50.0,28.8],"p":["50.0,36.8 50.0,62.8","50.0,62.8 44.6,78.9 45.4,88.8","50.0,62.8 55.4,78.9 54.6,88.8","50.0,36.8 45.0,34.0 40.0,22.0 39.0,10.0","50.0,36.8 55.0,34.0 60.0,22.0 61.0,10.0"]}],"smooth":true,"cycle":3.0,"prop":"<line class=\"ground\" x1=\"28\" y1=\"9.5\" x2=\"72\" y2=\"9.5\" style=\"stroke-width:3;stroke-linecap:round\"/><line class=\"ground\" x1=\"28\" y1=\"9.5\" x2=\"28\" y2=\"92\"/><line class=\"ground\" x1=\"72\" y1=\"9.5\" x2=\"72\" y2=\"92\"/>"};
+  FIGS.invrow = {"poses":[{"h":[79.7,72.2],"p":["72.0,74.2 46.8,80.8","46.8,80.8 29.4,85.4 12.0,90.0","46.8,80.8 29.4,85.4 12.0,90.0","72.0,74.2 69.1,75.0 61.6,64.3 58.6,52.7","72.0,74.2 69.1,75.0 61.6,64.3 58.6,52.7"]},{"h":[79.7,72.2],"p":["72.0,74.2 46.8,80.8","46.8,80.8 29.4,85.4 12.0,90.0","46.8,80.8 29.4,85.4 12.0,90.0","72.0,74.2 69.1,75.0 61.6,64.3 58.6,52.7","72.0,74.2 69.1,75.0 61.6,64.3 58.6,52.7"]},{"h":[78.2,67.1],"p":["70.6,69.8 46.0,78.2","46.0,78.2 29.0,84.1 12.0,90.0","46.0,78.2 29.0,84.1 12.0,90.0","70.6,69.8 67.8,70.7 56.4,64.5 58.6,52.7","70.6,69.8 67.8,70.7 56.4,64.5 58.6,52.7"]},{"h":[73.6,56.7],"p":["66.5,60.5 43.7,72.9","43.7,72.9 27.8,81.4 12.0,90.0","43.7,72.9 27.8,81.4 12.0,90.0","66.5,60.5 63.9,61.9 50.9,61.9 58.6,52.7","66.5,60.5 63.9,61.9 50.9,61.9 58.6,52.7"]},{"h":[72.6,55.0],"p":["65.7,59.0 43.2,72.0","43.2,72.0 27.6,81.0 12.0,90.0","43.2,72.0 27.6,81.0 12.0,90.0","65.7,59.0 63.1,60.5 50.1,61.2 58.6,52.7","65.7,59.0 63.1,60.5 50.1,61.2 58.6,52.7"]},{"h":[72.6,55.0],"p":["65.7,59.0 43.2,72.0","43.2,72.0 27.6,81.0 12.0,90.0","43.2,72.0 27.6,81.0 12.0,90.0","65.7,59.0 63.1,60.5 50.1,61.2 58.6,52.7","65.7,59.0 63.1,60.5 50.1,61.2 58.6,52.7"]},{"h":[75.6,60.8],"p":["68.4,64.2 44.7,75.0","44.7,75.0 28.4,82.5 12.0,90.0","44.7,75.0 28.4,82.5 12.0,90.0","68.4,64.2 65.6,65.4 52.8,63.2 58.6,52.7","68.4,64.2 65.6,65.4 52.8,63.2 58.6,52.7"]},{"h":[79.2,70.3],"p":["71.5,72.6 46.5,79.9","46.5,79.9 29.3,84.9 12.0,90.0","46.5,79.9 29.3,84.9 12.0,90.0","71.5,72.6 68.6,73.4 59.0,64.7 58.6,52.7","71.5,72.6 68.6,73.4 59.0,64.7 58.6,52.7"]}],"smooth":true,"cycle":2.8,"styles":{"2":"opacity:.4","4":"opacity:.4"},"prop":"<line class=\"ground\" x1=\"58.6\" y1=\"52.7\" x2=\"58.6\" y2=\"92\" style=\"opacity:.5\"/><circle class=\"ground\" cx=\"58.6\" cy=\"52.7\" r=\"2.2\" style=\"stroke-width:2\"/>"};
+  // 2026-12-07 night run 3:37: Hollow hold (side view, on the back) + Flexed-arm hang (front view, chin over a low bar), passed the FIGURE AUDIT.
+  FIGS.hollow = {"poses":[{"h":[17.5,78.6],"p":["25.1,80.9 50.0,88.5","50.0,88.5 67.2,83.2 84.4,78.0","50.0,88.5 67.2,83.2 84.4,78.0","25.1,80.9 28.0,81.8 40.8,79.7 52.7,77.9","25.1,80.9 28.0,81.8 40.8,79.7 52.7,77.9"]},{"h":[17.5,78.6],"p":["25.1,80.9 50.0,88.5","50.0,88.5 67.2,83.2 84.4,78.0","50.0,88.5 67.2,83.2 84.4,78.0","25.1,80.9 28.0,81.8 40.8,79.7 52.7,77.9","25.1,80.9 28.0,81.8 40.8,79.7 52.7,77.9"]},{"h":[17.9,77.4],"p":["25.4,80.0 50.0,88.5","50.0,88.5 67.1,82.8 84.1,77.1","50.0,88.5 67.1,82.8 84.1,77.1","25.4,80.0 28.3,81.0 41.0,78.6 52.8,76.5","25.4,80.0 28.3,81.0 41.0,78.6 52.8,76.5"]},{"h":[18.3,76.3],"p":["25.7,79.2 50.0,88.5","50.0,88.5 66.9,82.3 83.8,76.2","50.0,88.5 66.9,82.3 83.8,76.2","25.7,79.2 28.5,80.3 41.2,77.6 53.0,75.1","25.7,79.2 28.5,80.3 41.2,77.6 53.0,75.1"]},{"h":[18.3,76.3],"p":["25.7,79.2 50.0,88.5","50.0,88.5 66.9,82.3 83.8,76.2","50.0,88.5 66.9,82.3 83.8,76.2","25.7,79.2 28.5,80.3 41.2,77.6 53.0,75.1","25.7,79.2 28.5,80.3 41.2,77.6 53.0,75.1"]},{"h":[17.9,77.4],"p":["25.4,80.0 50.0,88.5","50.0,88.5 67.1,82.8 84.1,77.1","50.0,88.5 67.1,82.8 84.1,77.1","25.4,80.0 28.3,81.0 41.0,78.6 52.8,76.5","25.4,80.0 28.3,81.0 41.0,78.6 52.8,76.5"]}],"smooth":true,"cycle":3.2,"styles":{"2":"opacity:.4","4":"opacity:.4","feet":"point"}};
+  FIGS.flexhang = {"poses":[{"h":[50.0,15.5],"p":["50.0,23.5 50.0,49.5","50.0,49.5 44.6,65.6 45.4,75.5","50.0,49.5 55.4,65.6 54.6,75.5","50.0,23.5 45.0,25.5 35.0,33.8 39.0,22.5","50.0,23.5 55.0,25.5 65.0,33.8 61.0,22.5"]},{"h":[50.0,15.5],"p":["50.0,23.5 50.0,49.5","50.0,49.5 44.6,65.6 45.4,75.5","50.0,49.5 55.4,65.6 54.6,75.5","50.0,23.5 45.0,25.5 35.0,33.8 39.0,22.5","50.0,23.5 55.0,25.5 65.0,33.8 61.0,22.5"]},{"h":[50.0,16.1],"p":["50.0,24.1 50.0,50.1","50.0,50.1 44.6,66.2 45.4,76.1","50.0,50.1 55.4,66.2 54.6,76.1","50.0,24.1 45.0,26.1 34.4,33.6 39.0,22.5","50.0,24.1 55.0,26.1 65.6,33.6 61.0,22.5"]},{"h":[50.0,16.7],"p":["50.0,24.7 50.0,50.7","50.0,50.7 44.6,66.8 45.4,76.7","50.0,50.7 55.4,66.8 54.6,76.7","50.0,24.7 45.0,26.7 33.8,33.3 39.0,22.5","50.0,24.7 55.0,26.7 66.2,33.3 61.0,22.5"]},{"h":[50.0,16.7],"p":["50.0,24.7 50.0,50.7","50.0,50.7 44.6,66.8 45.4,76.7","50.0,50.7 55.4,66.8 54.6,76.7","50.0,24.7 45.0,26.7 33.8,33.3 39.0,22.5","50.0,24.7 55.0,26.7 66.2,33.3 61.0,22.5"]},{"h":[50.0,16.1],"p":["50.0,24.1 50.0,50.1","50.0,50.1 44.6,66.2 45.4,76.1","50.0,50.1 55.4,66.2 54.6,76.1","50.0,24.1 45.0,26.1 34.4,33.6 39.0,22.5","50.0,24.1 55.0,26.1 65.6,33.6 61.0,22.5"]}],"smooth":true,"cycle":3.0,"prop":"<line class=\"ground\" x1=\"28\" y1=\"21.5\" x2=\"72\" y2=\"21.5\" style=\"stroke-width:3;stroke-linecap:round\"/><line class=\"ground\" x1=\"28\" y1=\"21.5\" x2=\"28\" y2=\"92\"/><line class=\"ground\" x1=\"72\" y1=\"21.5\" x2=\"72\" y2=\"92\"/>"};
+  // 2026-12-07 night run 4:37: Negative pull-up + Pull-up (front view, low bar), passed the FIGURE AUDIT.
+  FIGS.negpull = {"poses":[{"h":[50.0,15.5],"p":["50.0,23.5 50.0,49.5","50.0,49.5 44.6,65.6 45.4,75.5","50.0,49.5 55.4,65.6 54.6,75.5","50.0,23.5 45.0,25.5 35.0,33.8 39.0,22.5","50.0,23.5 55.0,25.5 65.0,33.8 61.0,22.5"]},{"h":[50.0,15.5],"p":["50.0,23.5 50.0,49.5","50.0,49.5 44.6,65.6 45.4,75.5","50.0,49.5 55.4,65.6 54.6,75.5","50.0,23.5 45.0,25.5 35.0,33.8 39.0,22.5","50.0,23.5 55.0,25.5 65.0,33.8 61.0,22.5"]},{"h":[50.0,19.7],"p":["50.0,27.7 50.0,53.7","50.0,53.7 44.6,68.9 45.4,78.3","50.0,53.7 55.4,68.9 54.6,78.3","50.0,27.7 45.0,29.7 32.3,32.5 39.0,22.5","50.0,27.7 55.0,29.7 67.7,32.5 61.0,22.5"]},{"h":[50.0,23.8],"p":["50.0,31.8 50.0,57.8","50.0,57.8 44.6,72.3 45.4,81.2","50.0,57.8 55.4,72.3 54.6,81.2","50.0,31.8 45.0,33.8 32.1,32.3 39.0,22.5","50.0,31.8 55.0,33.8 67.9,32.3 61.0,22.5"]},{"h":[50.0,28.0],"p":["50.0,36.0 50.0,62.0","50.0,62.0 44.6,75.6 45.4,84.0","50.0,62.0 55.4,75.6 54.6,84.0","50.0,36.0 45.0,38.0 33.0,32.9 39.0,22.5","50.0,36.0 55.0,38.0 67.0,32.9 61.0,22.5"]},{"h":[50.0,32.1],"p":["50.0,40.1 50.0,66.1","50.0,66.1 44.6,79.0 45.4,86.8","50.0,66.1 55.4,79.0 54.6,86.8","50.0,40.1 45.0,42.1 35.0,33.8 39.0,22.5","50.0,40.1 55.0,42.1 65.0,33.8 61.0,22.5"]},{"h":[50.0,36.3],"p":["50.0,44.3 50.0,70.3","50.0,70.3 44.6,82.3 45.4,89.7","50.0,70.3 55.4,82.3 54.6,89.7","50.0,44.3 45.0,46.3 39.6,34.5 39.0,22.5","50.0,44.3 55.0,46.3 60.4,34.5 61.0,22.5"]},{"h":[50.0,36.3],"p":["50.0,44.3 50.0,70.3","50.0,70.3 44.6,82.3 45.4,89.7","50.0,70.3 55.4,82.3 54.6,89.7","50.0,44.3 45.0,46.3 39.6,34.5 39.0,22.5","50.0,44.3 55.0,46.3 60.4,34.5 61.0,22.5"]}],"smooth":true,"cycle":5.0,"prop":"<line class=\"ground\" x1=\"28\" y1=\"21.5\" x2=\"72\" y2=\"21.5\" style=\"stroke-width:3;stroke-linecap:round\"/><line class=\"ground\" x1=\"28\" y1=\"21.5\" x2=\"28\" y2=\"92\"/><line class=\"ground\" x1=\"72\" y1=\"21.5\" x2=\"72\" y2=\"92\"/>"};
+  FIGS.pullup = {"poses":[{"h":[50.0,36.3],"p":["50.0,44.3 50.0,70.3","50.0,70.3 44.6,82.3 45.4,89.7","50.0,70.3 55.4,82.3 54.6,89.7","50.0,44.3 45.0,46.3 39.6,34.5 39.0,22.5","50.0,44.3 55.0,46.3 60.4,34.5 61.0,22.5"]},{"h":[50.0,36.3],"p":["50.0,44.3 50.0,70.3","50.0,70.3 44.6,82.3 45.4,89.7","50.0,70.3 55.4,82.3 54.6,89.7","50.0,44.3 45.0,46.3 39.6,34.5 39.0,22.5","50.0,44.3 55.0,46.3 60.4,34.5 61.0,22.5"]},{"h":[50.0,29.0],"p":["50.0,37.0 50.0,63.0","50.0,63.0 44.6,76.4 45.4,84.7","50.0,63.0 55.4,76.4 54.6,84.7","50.0,37.0 45.0,39.0 33.4,33.1 39.0,22.5","50.0,37.0 55.0,39.0 66.6,33.1 61.0,22.5"]},{"h":[50.0,16.8],"p":["50.0,24.8 50.0,50.8","50.0,50.8 44.6,66.6 45.4,76.4","50.0,50.8 55.4,66.6 54.6,76.4","50.0,24.8 45.0,26.8 33.8,33.3 39.0,22.5","50.0,24.8 55.0,26.8 66.2,33.3 61.0,22.5"]},{"h":[50.0,15.5],"p":["50.0,23.5 50.0,49.5","50.0,49.5 44.6,65.6 45.4,75.5","50.0,49.5 55.4,65.6 54.6,75.5","50.0,23.5 45.0,25.5 35.0,33.8 39.0,22.5","50.0,23.5 55.0,25.5 65.0,33.8 61.0,22.5"]},{"h":[50.0,15.5],"p":["50.0,23.5 50.0,49.5","50.0,49.5 44.6,65.6 45.4,75.5","50.0,49.5 55.4,65.6 54.6,75.5","50.0,23.5 45.0,25.5 35.0,33.8 39.0,22.5","50.0,23.5 55.0,25.5 65.0,33.8 61.0,22.5"]},{"h":[50.0,22.8],"p":["50.0,30.8 50.0,56.8","50.0,56.8 44.6,71.5 45.4,80.5","50.0,56.8 55.4,71.5 54.6,80.5","50.0,30.8 45.0,32.8 32.0,32.3 39.0,22.5","50.0,30.8 55.0,32.8 68.0,32.3 61.0,22.5"]},{"h":[50.0,35.0],"p":["50.0,43.0 50.0,69.0","50.0,69.0 44.6,81.3 45.4,88.8","50.0,69.0 55.4,81.3 54.6,88.8","50.0,43.0 45.0,45.0 37.5,34.4 39.0,22.5","50.0,43.0 55.0,45.0 62.5,34.4 61.0,22.5"]}],"smooth":true,"cycle":3.2,"prop":"<line class=\"ground\" x1=\"28\" y1=\"21.5\" x2=\"72\" y2=\"21.5\" style=\"stroke-width:3;stroke-linecap:round\"/><line class=\"ground\" x1=\"28\" y1=\"21.5\" x2=\"28\" y2=\"92\"/><line class=\"ground\" x1=\"72\" y1=\"21.5\" x2=\"72\" y2=\"92\"/>"};
   // Rest figure: stands tall and breathes slowly, arms float up and down.
   FIGS.breathe = { a: { h: [50, 16], p: ["50,24 50,56", "42,90 50,56 58,90", "36,52 42,40 50,30 58,40 64,52"] }, b: { h: [50, 14], p: ["50,22 50,56", "42,90 50,56 58,90", "30,10 38,22 50,28 62,22 70,10"] } };
   FIGS.breathe = {"poses":[{"h":[50,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 42.3,44.7 41.0,56.7","50.0,28.0 55.0,32.0 57.7,44.7 59.0,56.7"]},{"h":[50,19.9],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 41.8,44.6 40.1,56.4","50.0,28.0 55.0,32.0 58.2,44.6 59.9,56.4"]},{"h":[50,19.8],"p":["50.0,27.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.8 45.0,31.8 40.4,44.0 37.4,55.6","50.0,27.8 55.0,31.8 59.6,44.0 62.6,55.6"]},{"h":[50,19.6],"p":["50.0,27.6 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.6 45.0,31.6 38.5,42.9 33.7,53.9","50.0,27.6 55.0,31.6 61.5,42.9 66.3,53.9"]},{"h":[50,19.3],"p":["50.0,27.4 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.4 45.0,31.4 36.5,41.2 29.6,51.0","50.0,27.4 55.0,31.4 63.5,41.2 70.4,51.0"]},{"h":[50,19.0],"p":["50.0,27.2 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.2 45.0,31.2 34.7,39.2 26.1,47.5","50.0,27.2 55.0,31.2 65.3,39.2 73.9,47.5"]},{"h":[50,18.8],"p":["50.0,27.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.0 45.0,31.0 33.6,37.2 23.7,44.0","50.0,27.0 55.0,31.0 66.4,37.2 76.3,44.0"]},{"h":[50,18.7],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 33.0,35.8 22.4,41.4","50.0,26.8 55.0,30.8 67.0,35.8 77.6,41.4"]},{"h":[50,18.6],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 32.8,35.2 22.0,40.5","50.0,26.8 55.0,30.8 67.2,35.2 78.0,40.5"]},{"h":[50,18.7],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 33.0,35.8 22.4,41.4","50.0,26.8 55.0,30.8 67.0,35.8 77.6,41.4"]},{"h":[50,18.8],"p":["50.0,27.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.0 45.0,31.0 33.6,37.2 23.7,44.0","50.0,27.0 55.0,31.0 66.4,37.2 76.3,44.0"]},{"h":[50,19.0],"p":["50.0,27.2 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.2 45.0,31.2 34.7,39.2 26.1,47.5","50.0,27.2 55.0,31.2 65.3,39.2 73.9,47.5"]},{"h":[50,19.3],"p":["50.0,27.4 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.4 45.0,31.4 36.5,41.2 29.6,51.0","50.0,27.4 55.0,31.4 63.5,41.2 70.4,51.0"]},{"h":[50,19.6],"p":["50.0,27.6 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.6 45.0,31.6 38.5,42.9 33.7,53.9","50.0,27.6 55.0,31.6 61.5,42.9 66.3,53.9"]},{"h":[50,19.8],"p":["50.0,27.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.8 45.0,31.8 40.4,44.0 37.4,55.6","50.0,27.8 55.0,31.8 59.6,44.0 62.6,55.6"]},{"h":[50,19.9],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 41.8,44.6 40.1,56.4","50.0,28.0 55.0,32.0 58.2,44.6 59.9,56.4"]}],"smooth":true,"cycle":4.5};
@@ -3795,7 +3862,12 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       ["Bear crawl", "crawl", ["Hands and feet on the grass.", "Lift your knees just off the ground.", "Crawl forward a few steps, then back."], "Keep your back flat like a table."],
       ["Leg swings", "legswing", ["Hold a tree or the bench.", "Swing one leg forward and back.", "Switch legs halfway."], "Small swings first, then bigger."],
       ["Toy soldiers", "soldier", ["Stand tall, arms by your sides.", "Kick one straight leg forward and reach the other hand toward your toes.", "Lower it and switch legs. Keep a steady beat."], "Only kick as high as feels easy. Your leg gets higher with time."],
-      ["Bar hang", "barhang", ["Find a low bar you can reach standing (a playground bar).", "Hold it with both hands, arms long. Bend your knees so your feet lift.", "Hang 10 to 20 seconds, drop down feet first, shake out, hang again."], "Only a bar you can reach from the ground. Land soft. No bar? Do wall push-ups."]
+      ["Bar hang", "barhang", ["Find a low bar you can reach standing (a playground bar).", "Hold it with both hands, arms long. Bend your knees so your feet lift.", "Hang 10 to 20 seconds, drop down feet first, shake out, hang again."], "Only a bar you can reach from the ground. Land soft. No bar? Do wall push-ups."],
+      ["Scapular pulls", "scappull", ["Hang from a low bar with both hands, arms long, knees bent.", "Pull your shoulders down, away from your ears. Your body rises a little. Arms stay straight.", "Relax back down slowly. Do 5, then drop down and rest."], "Small, slow move. Only a bar you can reach from the ground. Land soft."],
+      ["Inverted row", "invrow", ["Find a low, strong bar at about waist height. Lie under it and hold it, hands shoulder-width.", "Heels on the ground, body straight like a plank.", "Pull your chest up to the bar, then lower slowly with control."], "Test the bar first. It must not move. Bend your knees to make it easier."],
+      ["Flexed-arm hang", "flexhang", ["Stand on a bench or step under a low bar. Hold it, hands shoulder-width.", "Step up so your chin is over the bar, elbows bent.", "Hold 5 to 10 seconds, then step down. Don't drop."], "Always step down, never drop. Only a bar you can reach from a step."],
+      ["Negative pull-up", "negpull", ["Stand on a bench or step under a low bar. Hold it, hands shoulder-width.", "Step up so your chin is over the bar.", "Lower yourself very slowly, 3 to 5 seconds, until your arms are long. Step up and repeat."], "Always step down at the end, never drop. Stop if your elbows or shoulders hurt."],
+      ["Pull-up", "pullup", ["Hang from the bar, hands shoulder-width, arms long.", "Pull your elbows down to your sides. Bring your chin over the bar.", "Lower slowly. Even 1 pull-up is a big win!"], "No swinging or kicking. Step down at the end, never drop."]
     ] },
     { id: "gym", name: "Gym Starter", place: "Gym", gear: "School or local gym.", desc: "Your first gym plan. Easy machines and light weights only. Ask a coach if you are not sure.", moves: [
       ["Bike warm up", "bike", ["Set the seat so your knee bends a little at the bottom.", "Pedal at an easy pace.", "Go a bit faster near the end."], "Easy is fine. This is a warm up."],
@@ -3850,6 +3922,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       ["Heel taps", "heeltap", ["Lie on your back, knees bent, feet flat.", "Lift your shoulders a little off the floor.", "Reach to tap one heel, then the other side."], "Keep your neck relaxed. Look at your knees, not your chest."],
       ["Bird dog", "birddog", ["Get on your hands and knees. Hands under shoulders, knees under hips.", "Slowly reach one arm forward and the OTHER leg back.", "Hold for a breath, come back, then switch sides."], "Keep your back flat like a table. Move slowly, no swinging."],
       ["Flutter kicks", "flutter", ["Lie on your back, hands under your hips or by your sides.", "Press your low back into the floor. Lift your legs a little.", "Kick small and fast, one leg up, one leg down."], "If your low back lifts, raise your legs higher or bend your knees."],
+      ["Hollow hold", "hollow", ["Lie on your back on a mat. Press your low back into the floor.", "Reach your arms toward your toes. Lift your shoulders and long legs a little.", "Hold and breathe. Rest, then go again."], "Low back stays down. Bend your knees to make it easier."],
       ["Standing cross crunch", "crosscrunch", ["Stand tall, hands lightly by your head, elbows wide.", "Lift one knee up and bring the other elbow down to meet it.", "Stand tall again and switch sides. Keep it smooth."], "Don't pull on your neck. Hands just rest by your head."],
       ["Cobra stretch", "cobra", ["Lie on your tummy, hands under your shoulders.", "Gently press up and lift your chest. Hips stay down.", "Hold and breathe, then lower slowly."], "Only lift as high as feels good. No pinching in your lower back."],
       ["Inchworm", "inchworm", ["Stand tall, then fold forward and put your hands on the floor. Bend your knees if you need to.", "Walk your hands forward, one by one, until you are in a straight plank.", "Walk your hands back to your feet and roll up to stand."], "Keep your belly tight in the plank. Small steps with your hands are fine."],
@@ -3986,7 +4059,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     "Short sprints": "c", "Bear crawl": "ar", "Tall walk": "cb", "Leg swings": "s", "Hamstring stretch": "s", "Squat jumps": "gc",
     "Side shuffles": "cg", "Bike warm up": "c", "Treadmill walk": "c", "Bodyweight squats": "g", "Light dumbbell rows": "br",
     "Wall push-ups": "r", "Step-ups on a box": "g", "Dead bug": "a", "Mirror check-in": "", "Mat stretch": "s", "Hip flexor stretch": "s",
-    "Rowing machine": "cb", "Front kicks": "gc", "Side kicks": "gc", "Knee strikes": "ca", "Fast feet": "cg", "Overhead punches": "rc", "Seal jacks": "cr", "Single-leg balance": "ga", "Side leg raises": "g", "Plank shoulder taps": "ar", "Side arm raises": "r", "Toy soldiers": "cgs", "Wall calf stretch": "gs", "Knee hug": "bs", "Goblet squat": "g", "Romanian deadlift": "gb", "Dumbbell shoulder press": "r", "Wall lat stretch": "bs", "Dumbbell floor press": "r", "Lat pulldown": "rb", "Seated cable row": "rb", "Leg press": "g", "Figure-4 glute stretch": "gs", "Bar hang": "rb", "Push-ups": "ra", "Seated forward fold": "s", "Butterfly stretch": "gs", "Standing hip circles": "g", "Donkey kicks": "g", "Reverse tabletop": "gb", "Standing cross crunch": "ac", "Triangle pose": "s", "Flutter kicks": "a", "Step touch": "c", "Ski hops": "cg", "Standing side bend": "s", "Breaststroke arms": "rb", "Chair pose": "ga", "Downward dog": "sbr", "Inchworm": "asr", "Swim strokes": "rbc", "Warrior 2": "gs", "Tree pose": "ga", "Frog jumps": "gc", "Spider jump": "cg", "Crab walk": "ra", "Hero landing": "g", "Pretend jump rope": "cg", "Sumo squats": "g", "Grapevine": "c",
+    "Rowing machine": "cb", "Front kicks": "gc", "Side kicks": "gc", "Knee strikes": "ca", "Fast feet": "cg", "Overhead punches": "rc", "Seal jacks": "cr", "Single-leg balance": "ga", "Side leg raises": "g", "Plank shoulder taps": "ar", "Side arm raises": "r", "Toy soldiers": "cgs", "Wall calf stretch": "gs", "Knee hug": "bs", "Goblet squat": "g", "Romanian deadlift": "gb", "Dumbbell shoulder press": "r", "Wall lat stretch": "bs", "Dumbbell floor press": "r", "Lat pulldown": "rb", "Seated cable row": "rb", "Leg press": "g", "Figure-4 glute stretch": "gs", "Bar hang": "rb", "Push-ups": "ra", "Seated forward fold": "s", "Butterfly stretch": "gs", "Standing hip circles": "g", "Donkey kicks": "g", "Reverse tabletop": "gb", "Scapular pulls": "rb", "Inverted row": "rba", "Hollow hold": "a", "Flexed-arm hang": "rb", "Negative pull-up": "rb", "Pull-up": "rba", "Standing cross crunch": "ac", "Triangle pose": "s", "Flutter kicks": "a", "Step touch": "c", "Ski hops": "cg", "Standing side bend": "s", "Breaststroke arms": "rb", "Chair pose": "ga", "Downward dog": "sbr", "Inchworm": "asr", "Swim strokes": "rbc", "Warrior 2": "gs", "Tree pose": "ga", "Frog jumps": "gc", "Spider jump": "cg", "Crab walk": "ra", "Hero landing": "g", "Pretend jump rope": "cg", "Sumo squats": "g", "Grapevine": "c",
     "Bird dog": "ba", "Wall angels": "bs", "Prone Y-T-W raises": "b", "Good mornings": "bg", "Mountain climbers": "ac", "Side plank (knees down)": "a", "Reverse crunch": "a", "Heel taps": "a", "Chair dips": "r", "Incline push-ups": "r", "Arm circles": "r", "Shadow boxing": "rc", "High knees": "cg", "Butt kicks": "c", "Beginner burpee": "cga", "Calf raises": "g", "Step jacks": "c", "Reverse lunges": "g", "Skater steps": "cg", "Star jumps": "c", "Child's pose": "s", "Cobra stretch": "s", "Cross-body shoulder stretch": "s", "Standing quad stretch": "s", "Chest opener stretch": "s"
   };
   var CB_PLACES = [["bedroom", "Home", "No gear, small space"], ["gym", "Gym", "Machines + light weights"], ["park", "Park", "Bench and open space"]];
@@ -3999,7 +4072,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     function add(m) { if (m && !pool.some(function (x) { return x[0] === m[0]; })) pool.push(m); }
     function find(name) { var all = MOVES.bedroom.concat(MOVES.park, MOVES.gym); for (var i = 0; i < all.length; i++) if (all[i][0] === name) return all[i]; return null; }
     // No-gear moves work anywhere, so share them between places.
-    var NOGEAR = ["Donkey kicks", "Reverse tabletop", "Butterfly stretch", "Standing hip circles", "Push-ups", "Seated forward fold", "Figure-4 glute stretch", "Wall lat stretch", "Wall calf stretch", "Knee hug", "Side arm raises", "Toy soldiers", "Plank shoulder taps", "Standing cross crunch", "Single-leg balance", "Side leg raises", "Overhead punches", "Seal jacks", "Fast feet", "Triangle pose", "Flutter kicks", "Step touch", "Ski hops", "Standing side bend", "Knee strikes", "Breaststroke arms", "Chair pose", "Squats", "Glute bridge", "Plank hold", "Jumping jacks", "Knee push-ups", "Superman", "Side lunges", "Dead bug", "Bear crawl", "Cat and cow", "Toe touch stretch", "Hip flexor stretch", "Mat stretch", "Wall push-ups", "March in place", "Squat jumps", "Side shuffles", "Walking lunges"].concat(["Side kicks", "Downward dog", "Inchworm", "Pretend jump rope", "Sumo squats", "Grapevine", "Front kicks", "Swim strokes", "Warrior 2", "Tree pose", "Bird dog", "Prone Y-T-W raises", "Good mornings", "Mountain climbers", "Side plank (knees down)", "Reverse crunch", "Heel taps", "Arm circles", "Shadow boxing", "High knees", "Butt kicks", "Beginner burpee", "Calf raises", "Step jacks", "Reverse lunges", "Skater steps", "Star jumps", "Child's pose", "Cobra stretch", "Cross-body shoulder stretch", "Standing quad stretch", "Chest opener stretch", "Frog jumps", "Spider jump", "Crab walk", "Hero landing"]);
+    var NOGEAR = ["Hollow hold", "Donkey kicks", "Reverse tabletop", "Butterfly stretch", "Standing hip circles", "Push-ups", "Seated forward fold", "Figure-4 glute stretch", "Wall lat stretch", "Wall calf stretch", "Knee hug", "Side arm raises", "Toy soldiers", "Plank shoulder taps", "Standing cross crunch", "Single-leg balance", "Side leg raises", "Overhead punches", "Seal jacks", "Fast feet", "Triangle pose", "Flutter kicks", "Step touch", "Ski hops", "Standing side bend", "Knee strikes", "Breaststroke arms", "Chair pose", "Squats", "Glute bridge", "Plank hold", "Jumping jacks", "Knee push-ups", "Superman", "Side lunges", "Dead bug", "Bear crawl", "Cat and cow", "Toe touch stretch", "Hip flexor stretch", "Mat stretch", "Wall push-ups", "March in place", "Squat jumps", "Side shuffles", "Walking lunges"].concat(["Side kicks", "Downward dog", "Inchworm", "Pretend jump rope", "Sumo squats", "Grapevine", "Front kicks", "Swim strokes", "Warrior 2", "Tree pose", "Bird dog", "Prone Y-T-W raises", "Good mornings", "Mountain climbers", "Side plank (knees down)", "Reverse crunch", "Heel taps", "Arm circles", "Shadow boxing", "High knees", "Butt kicks", "Beginner burpee", "Calf raises", "Step jacks", "Reverse lunges", "Skater steps", "Star jumps", "Child's pose", "Cobra stretch", "Cross-body shoulder stretch", "Standing quad stretch", "Chest opener stretch", "Frog jumps", "Spider jump", "Crab walk", "Hero landing"]);
     if (place === "gym") MOVES.bedroom.forEach(add);
     NOGEAR.forEach(function (n) { add(find(n)); });
     pool = pool.filter(function (m) { return BODY[m[0]] !== ""; });
@@ -4060,7 +4133,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   function customDone() {
     var c = cbData(), tk = todayKey(), wasMoved = moved(tk), day = ensureDay(), id = "custom-" + c.focus;
     if (day.cards.indexOf(id) < 0) day.cards.push(id);
-    day.mins += realMins(c.mins); S.customDone = (S.customDone || 0) + 1; save();
+    day.mins += ptsAdd(day, realMins(c.mins), starsOf("custom:" + c.focus)); S.customDone = (S.customDone || 0) + 1; save();
     renderStreak(); renderFeel(); syncStreak(); confetti(220);
     toast(!wasMoved ? "Workout done! Streak: " + streak() + "!" : "Your own workout, done. You are glowing!");
     afterActivity();
@@ -4072,7 +4145,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       return '<button class="plan-pick" data-plan="' + q.id + '" aria-pressed="' + (q.id === p.id) + '"><span class="pi">' + (i < 9 ? "0" : "") + (i + 1) + '</span><b>' + q.place + '</b><small>' + q.moves.length + ' moves, ' + libMins(q) + ' min</small><small class="long">' + q.gear + '</small></button>';
     }).join("");
     $("libHead").innerHTML = (gymNext && p.id === "afterstretch" ? '<div class="gym-next" role="status"><b>Great lifting! 💪 Now stretch for ' + libMins(p) + ' min.</b><span>Your muscles just worked hard. Stretching after helps you feel less stiff tomorrow.</span></div>' : '') + '<div class="stack" style="gap:8px"><div class="eyebrow">' + (p.work ? "Stretch plan" : p.safe ? "Gym plan" : "Starter plan") + '</div><h2>' + p.name + '</h2><p>' + p.desc + '</p>' + (p.safe ? '<div class="gym-safe"><b>Gym safety</b> ' + p.safe + '</div>' : '') +
-      '<div class="lib-meta"><span class="tag">' + p.moves.length + ' moves</span><span class="tag">' + t.work + ' sec on, ' + t.rest + ' sec rest</span><span class="tag">About ' + libMins(p) + ' min</span>' + (n ? '<span class="tag">Done ' + n + (n === 1 ? ' time' : ' times') + '</span>' : '') + '</div></div>' +
+      '<div class="lib-meta"><span class="tag">' + p.moves.length + ' moves</span><span class="tag">' + t.work + ' sec on, ' + t.rest + ' sec rest</span><span class="tag">About ' + libMins(p) + ' min</span><span class="tag"><span class="stars">' + starTxt(starsOf("lib:" + p.id)) + '</span> ' + ptsFor(libMins(p), starsOf("lib:" + p.id)) + ' pts</span>' + (n ? '<span class="tag">Done ' + n + (n === 1 ? ' time' : ' times') + '</span>' : '') + '</div></div>' +
       (p.noWarm ? '' : wcLine(p.moves.map(function (m) { return { name: m[0] }; }))) + gearHtml(p.moves.map(function (m) { return m[0]; })) + '<div class="lib-acts"><button class="btn cyan" id="libStart">Start this plan</button></div><p class="note" style="margin:0">Counts when you finish it with the timer. Trained without your phone? Log it on Today\'s plan under "Moved some other way".</p>';
     $("libCount").textContent = "Learn each move";
     $("moveGrid").innerHTML = p.moves.map(function (m, i) {
@@ -4089,7 +4162,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     var p = libPlan(id), tk = todayKey(), wasMoved = moved(tk);
     var day = ensureDay();
     if (day.cards.indexOf("lib-" + id) < 0) day.cards.push("lib-" + id);
-    day.mins += realMins(libMins(p));
+    day.mins += ptsAdd(day, realMins(libMins(p)), starsOf("lib:" + p.id));
     S.lib.done[id] = (S.lib.done[id] || 0) + 1; S.lib.last = id;
     save(); renderStreak(); renderFeel(); renderLib();
     $("topStreakNum").textContent = streak(); $("navStreak").textContent = streak(); $("homeStreak").textContent = streak();
@@ -4255,7 +4328,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     var r = PROG_RUN, st = progState(); PROG_RUN = null; if (!r || !st || st.P.id !== r.id) { return; }
     var P = st.P, tk = todayKey(), wasMoved = moved(tk), day = ensureDay(), id = "prog-" + P.id + "-" + r.n;
     if (day.cards.indexOf(id) < 0) day.cards.push(id);
-    day.mins += realMins(r.mins);
+    day.mins += ptsAdd(day, realMins(r.mins), starsOf("prog:" + P.id));
     S.prog.done["d" + r.n] = tk;
     var fin = progCount(S.prog) >= P.days;
     if (fin) { S.progDone = S.progDone || []; if (S.progDone.indexOf(P.id) < 0) S.progDone.push(P.id); }
@@ -4291,11 +4364,145 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   });
   setInterval(progNudge, 60000); setTimeout(function () { progPaint(); progNudge(); }, 0);
 
+  // ---------- TODAY'S MISSION + LOW-ENERGY DAY (2026-12-07 night run 2:37, BUILD ORDER v7 item 1c1) ----------
+  // The Move goal card is now a mission you build: add lessons until the minutes reach your goal (60 min, or 15 min on a low-energy day).
+  // S.days[day].mis = [lesson keys] (card:<id> | lib:<id> | walk | prog | easy:<n>); S.days[day].easy = { r: reason, part? } (device only: cloudSafe strips "easy").
+  var MIS = { open: "", pick: false };
+  var EASY_R = [["notime", "No time"], ["out", "Going out"], ["period", "Period"], ["tired", "Feeling tired"], ["injured", "Injured"]];
+  var EASY_PART = [["legs", "Legs or feet"], ["arms", "Arms or hands"], ["back", "Back"], ["neck", "Neck or shoulders"]];
+  var EASY_S = {
+    calm: { t: "Gentle stretch", ms: ["Cat and cow", "Child's pose", "Toe touch stretch", "Cross-body shoulder stretch", "Power pose + breathe"], work: 45, rest: 10 },
+    yoga: { t: "Calm yoga flow", ms: ["Tree pose", "Warrior 2", "Triangle pose", "Downward dog", "Child's pose"], work: 40, rest: 10 },
+    legs: { t: "Upper body stretch (rest your legs)", ms: ["Cross-body shoulder stretch", "Chest opener stretch", "Wall lat stretch", "Power pose + breathe"], work: 45, rest: 10 },
+    arms: { t: "Leg stretch (rest your arms)", ms: ["Standing quad stretch", "Hamstring stretch", "Wall calf stretch", "Toe touch stretch"], work: 45, rest: 10 },
+    back: { t: "Easy leg stretch (rest your back)", ms: ["Standing quad stretch", "Wall calf stretch", "Power pose + breathe"], work: 45, rest: 10 },
+    neck: { t: "Leg stretch (rest your neck)", ms: ["Standing quad stretch", "Hamstring stretch", "Wall calf stretch", "Power pose + breathe"], work: 45, rest: 10 }
+  };
+  function misDay() { return S.days[todayKey()] || null; }
+  function misEasy() { var d = misDay(); return d && d.easy && d.easy.r ? d.easy : null; }
+  function misGoal() { return misEasy() ? 15 : 60; }
+  function misEasyKey(e) { return e.r === "injured" ? (e.part || "legs") : e.r === "tired" || e.r === "period" ? "calm" : e.r === "out" ? "yoga" : "calm"; }
+  function misBlock(k) { var s = EASY_S[k]; return { work: s.work, rest: s.rest, noWarm: true, moves: applyNoMat(s.ms.map(progMove), ageBand(S.answers || {})) }; }
+  function misInfo(key) { var x = misInfo0(key); if (x) { var a = key.split(":"); x.st = starsOf(a[0] === "easy" ? "easy" : a[0] === "walk" ? "walk:walk" : key); x.pts = ptsFor(x.mins, x.st); } return x; }
+  function misInfo0(key) {
+    var d = misDay() || { cards: [], other: [] }, cards = d.cards || [], a = key.split(":"), i, p;
+    if (a[0] === "card") { for (i = 0; i < plan.length; i++) if (plan[i].id === a[1]) return { t: plan[i].name, mins: 5, fig: plan[i].moves[0].fig, done: cards.indexOf(a[1]) >= 0, i: i }; return null; }
+    if (a[0] === "lib") { p = null; for (i = 0; i < LIB.length; i++) if (LIB[i].id === a[1]) p = LIB[i]; return p ? { t: p.name, mins: libMins(p), fig: p.moves[0][1], done: cards.indexOf("lib-" + p.id) >= 0 } : null; }
+    if (a[0] === "walk") { var wm = (d.other || []).filter(function (o) { return o.live; }).reduce(function (t, o) { return t + (o.m || 0); }, 0); return { t: misEasy() ? "Easy walk outside" : "Walk, run or hike outside", mins: misEasy() ? 10 : 20, fig: "walk", done: wm >= 10 }; }
+    if (a[0] === "prog") { var st = progState(); if (!st || st.finished) return null; var s = progDay(st.P, st.next); return { t: st.P.name + ": Day " + (st.today ? st.done : st.next), mins: progMins(s), fig: st.P.fig, done: st.today }; }
+    if (a[0] === "easy") { var s2 = EASY_S[a[1]]; if (!s2) return null; var b = misBlock(a[1]); return { t: s2.t, mins: Math.max(2, Math.round((b.moves.length * b.work + (b.moves.length - 1) * b.rest) / 60)), fig: b.moves[0].fig, done: cards.indexOf("easy-" + a[1]) >= 0 }; }
+    return null;
+  }
+  function misOptions() {
+    var o = [];
+    if (misEasy()) { var e = misEasy(), k = misEasyKey(e); o.push("easy:" + k); if (e.r !== "injured") { o.push("easy:" + (k === "calm" ? "yoga" : "calm")); if (e.r !== "period" || true) o.push("walk"); } return o; }
+    var st = progState(); if (st && !st.finished) o.push("prog");
+    plan.forEach(function (b) { o.push("card:" + b.id); });
+    var home = placeFor(S.answers), pl = (S.answers && S.answers.places) || [home], gym = pl.indexOf("gym") >= 0 || home === "gym";
+    var ORDER = [home, "core", "cardio", "arms", "posture", "classic", "fun", "groove", "styles", "bedroom", "park", "gym", "gyma", "gymb", "afterstretch"];
+    LIB.filter(function (q) { return !q.hidden && (gym || !/^(gym|gyma|gymb|afterstretch)$/.test(q.id)); }).sort(function (a, b) { var x = ORDER.indexOf(a.id), y = ORDER.indexOf(b.id); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }).forEach(function (q) { o.push("lib:" + q.id); });
+    o.push("walk");
+    return o;
+  }
+  function misList() { var d = misDay(); return (d && d.mis) || []; }
+  function misPaint() {
+    var box = $("misBody"); if (!box || !S || !S.days) return;
+    var tk = todayKey(), d = S.days[tk], done = Math.round((d && d.mins) || 0), goal = misGoal(), e = misEasy(), list = misList().filter(misInfo);
+    var planned = list.reduce(function (t, k) { var x = misInfo(k); return t + (x && !x.done ? x.mins : 0); }, 0);
+    $("mgTitle").textContent = e ? "Today's mission: " + goal + " min (easy day)" : "Today's mission: " + goal + " min";
+    $("mgNum").textContent = done + " / " + goal + " min";
+    $("mgBar").style.width = Math.min(100, done / goal * 100) + "%";
+    $("mgPlan").style.width = Math.max(0, Math.min(100 - Math.min(100, done / goal * 100), planned / goal * 100)) + "%";
+    $("mgSub").textContent = done >= goal ? (e ? "Easy day done! It still counts for your streak. 💚" : "Mission complete! 60 minutes today. Your body says thank you. 💪") : done + planned >= goal ? "Your mission is full. Now do the lessons!" : "Add lessons until the bar is full. PE, sports and walks count too.";
+    var h = '<div class="mis-pts"><b>✨ ' + fmtPts(ptsToday()) + '</b> Glow Points today <span>' + fmtPts(ptsTotal()) + ' total</span></div>';
+    if (e) h += '<div class="mis-easy">🌙 Easy day: ' + esc(EASY_R.filter(function (r) { return r[0] === e.r; })[0][1]) + (e.r === "injured" ? '. <b>Rest the hurt part.</b> Tell a parent, and see a doctor if it still hurts.' : '. Gentle moves only. It still counts for your streak.') + ' <button class="linkish" type="button" data-mis="normal">Back to a normal day</button></div>';
+    if (list.length) h += '<ul class="mis-list">' + list.map(function (k) { var x = misInfo(k); return '<li class="' + (x.done ? "done" : "") + '"><i class="mini-fig">' + figSvg(x.fig, 1.8, true) + '</i><span><b>' + esc(x.t) + '</b><small>' + x.mins + ' min <span class="stars" aria-label="' + x.st + ' of 3 stars">' + starTxt(x.st) + '</span> ' + x.pts + ' pts</small></span>' + (x.done ? '<em>✓ Done</em>' : '<button class="btn cyan sm" type="button" data-mis-go="' + k + '">Start</button><button class="mis-x" type="button" data-mis-rm="' + k + '" aria-label="Remove ' + esc(x.t) + '">✕</button>') + '</li>'; }).join("") + '</ul>';
+    else h += '<p class="note" style="margin:0">' + (e ? "Pick one gentle lesson below." : "Your mission is empty. Tap Fill it for me, or add lessons yourself.") + '</p>';
+    h += '<div class="pr-acts"><button class="btn" type="button" data-mis="fill">Fill it for me</button><button class="btn ghost" type="button" data-mis="add">' + (MIS.pick ? "Close" : "+ Add a lesson") + '</button>' + (e ? '' : '<button class="btn ghost" type="button" data-mis="easy">🌙 Low-energy day</button>') + '</div>';
+    h += '<details class="mis-how"><summary>How do Glow Points work?</summary><p>Every lesson has stars. Harder lessons give more points. Every 5 minutes: ★ = 25 points, ★★ = 50, ★★★ = 100. With the camera on, you also get +1 for each good rep and +5 for every 5 good reps in a row. PE, sports and walks count too.</p></details>';
+    if (MIS.pick) h += '<div class="mis-pick">' + misOptions().filter(function (k) { return list.indexOf(k) < 0 && misInfo(k); }).map(function (k) { var x = misInfo(k); return '<button type="button" data-mis-add="' + k + '"' + (x.done ? ' disabled' : '') + '>+ ' + esc(x.t) + ' <small>' + x.mins + ' min</small></button>'; }).join("") + '</div>';
+    if (MIS.open === "easy") h += '<div class="mis-why"><b>What kind of day is it?</b><div class="pr-pick">' + EASY_R.map(function (r) { return '<button type="button" data-mis-r="' + r[0] + '">' + r[1] + '</button>'; }).join("") + '</div><small>Only saved on this device, just for today. Never shared.</small></div>';
+    if (MIS.open === "part") h += '<div class="mis-why"><b>What hurts?</b><div class="pr-pick">' + EASY_PART.map(function (r) { return '<button type="button" data-mis-p="' + r[0] + '">' + r[1] + '</button>'; }).join("") + '</div><small>We never train the hurt part. Tell a parent, and see a doctor if it hurts.</small></div>';
+    box.innerHTML = h;
+  }
+  function misSet(list) { var d = ensureDay(); d.mis = list; save(); }
+  function misFill() {
+    var list = misList().slice(), goal = misGoal(), d = misDay(), have = Math.round((d && d.mins) || 0);
+    list.forEach(function (k) { var x = misInfo(k); if (x && !x.done) have += x.mins; });
+    misOptions().forEach(function (k) { if (have >= goal || list.indexOf(k) >= 0) return; var x = misInfo(k); if (!x || x.done) return; list.push(k); have += x.mins; });
+    misSet(list); MIS.pick = false; misPaint(); toast(have >= goal ? "Mission ready! " + list.length + " lessons." : "Added what we have. Walks and PE count too!");
+  }
+  function misGo(k) {
+    var a = k.split(":"), x = misInfo(k); if (!x) return;
+    if (a[0] === "card") startTimer(x.i);
+    else if (a[0] === "lib") { var p = libPlan(a[1]), t = libTiming(p); startTimer(-1, { work: t.work, rest: t.rest, noWarm: !!p.noWarm, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }), ageBand(S.answers || {})) }, p.id); }
+    else if (a[0] === "prog") progStart();
+    else if (a[0] === "easy") { MIS.run = a[1]; startTimer(-1, misBlock(a[1]), "__easy"); }
+    else if (a[0] === "walk") { var w = $("wkCard"); if (w) w.scrollIntoView({ block: "center", behavior: "smooth" }); toast("Pick Walk, Run or Hike, then tap Start."); }
+  }
+  function easyDone() {
+    var k = MIS.run; MIS.run = null; if (!k) return;
+    var tk = todayKey(), wasMoved = moved(tk), day = ensureDay(), b = misBlock(k), mins = Math.max(2, Math.round((b.moves.length * b.work + (b.moves.length - 1) * b.rest) / 60));
+    if (day.cards.indexOf("easy-" + k) < 0) day.cards.push("easy-" + k);
+    day.mins += ptsAdd(day, realMins(mins), 1); save(); renderStreak(); renderFeel(); syncStreak(); confetti(160);
+    toast(!wasMoved ? "Easy day done! Streak: " + streak() + "!" : "Gentle session done. Rest well 💚");
+    afterActivity(); misPaint();
+  }
+  $("moveGoal").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-mis],[data-mis-go],[data-mis-rm],[data-mis-add],[data-mis-r],[data-mis-p]"); if (!b) return;
+    var a = b.getAttribute("data-mis"), d;
+    if (b.hasAttribute("data-mis-go")) { misGo(b.getAttribute("data-mis-go")); return; }
+    if (b.hasAttribute("data-mis-rm")) { misSet(misList().filter(function (k) { return k !== b.getAttribute("data-mis-rm"); })); misPaint(); return; }
+    if (b.hasAttribute("data-mis-add")) { var l = misList().slice(); l.push(b.getAttribute("data-mis-add")); misSet(l); misPaint(); return; }
+    if (b.hasAttribute("data-mis-r")) {
+      var r = b.getAttribute("data-mis-r"); if (r === "injured") { MIS.open = "part"; misPaint(); return; }
+      d = ensureDay(); d.easy = { r: r }; d.mis = []; MIS.open = ""; MIS.pick = false; save(); misPaint(); toast("Easy day! 15 minutes of gentle moves still counts."); return;
+    }
+    if (b.hasAttribute("data-mis-p")) { d = ensureDay(); d.easy = { r: "injured", part: b.getAttribute("data-mis-p") }; d.mis = []; MIS.open = ""; MIS.pick = false; save(); misPaint(); toast("Rest the hurt part. Here is a gentle stretch for the rest of you."); return; }
+    if (a === "fill") misFill();
+    else if (a === "add") { MIS.pick = !MIS.pick; MIS.open = ""; misPaint(); }
+    else if (a === "easy") { MIS.open = MIS.open ? "" : "easy"; MIS.pick = false; misPaint(); }
+    else if (a === "normal") { d = ensureDay(); delete d.easy; d.mis = []; save(); misPaint(); }
+  });
+  setTimeout(misPaint, 0);
+
+  // ---------- GLOW POINTS BY DIFFICULTY (2026-12-07 night run 3:37, v7 item 1c1a) ----------
+  // Every lesson has 1 to 3 stars. Points per 5 minutes: 1 star = 25, 2 stars = 50, 3 stars = 100.
+  // Camera bonus: +1 per good rep, +5 for every 5 good reps in a row. Saved per day in S.days[day].pts (synced with the days).
+  // The check-in score is now called "Day score", so only one thing is called Glow.
+  var PT_PER5 = { 1: 25, 2: 50, 3: 100 };
+  var LIB_STARS = { bedroom: 1, park: 2, gym: 2, gyma: 3, gymb: 3, afterstretch: 1, sore: 1, core: 2, posture: 1, arms: 2, cardio: 3, styles: 2, fun: 2, groove: 2, classic: 2 };
+  var PROG_STARS = { kick7: 1, stretch14: 1, push14: 2, gym21: 3, sleep7: 1, glow30: 1 };
+  var LOG_STARS = { sport: 2, pe: 2, walk: 1, dance: 2, play: 1 };
+  var WK_STARS = { walk: 1, run: 2, hike: 2, treadmill: 2 };
+  function cardStars() { var lv = S.answers && S.answers.level; return lv === "lots" ? 3 : lv === "some" ? 2 : 1; }
+  function starsOf(key) {
+    var a = String(key).split(":");
+    if (a[0] === "lib") return LIB_STARS[a[1]] || 2;
+    if (a[0] === "prog") { var st = typeof progState === "function" ? progState() : null; return PROG_STARS[a[1] || (st && st.P.id)] || 1; }
+    if (a[0] === "card") return cardStars();
+    if (a[0] === "custom") return a[1] === "s" ? 1 : 2;
+    if (a[0] === "log") return LOG_STARS[a[1]] || 1;
+    if (a[0] === "wk" || a[0] === "walk") return WK_STARS[a[1]] || 1;
+    if (a[0] === "surprise") return 2;
+    return 1; // easy, lazy, camtry
+  }
+  function starTxt(n) { return "★★★".slice(0, n) + '<span class="st-off">' + "★★★".slice(0, 3 - n) + "</span>"; }
+  function ptsFor(mins, st) { return Math.round((mins || 0) * PT_PER5[st || 1] / 5); }
+  function ptsAdd(day, mins, st) { day.pts = (day.pts || 0) + ptsFor(mins, st); return mins; } // returns mins so it wraps "day.mins += ..."
+  function ptsToday() { var d = S.days[todayKey()]; return (d && d.pts) || 0; }
+  function ptsTotal() { return Object.keys(S.days).reduce(function (t, k) { return t + ((S.days[k] && S.days[k].pts) || 0); }, 0); }
+  function ptsCam(m) { // camera bonus at the end of a move
+    var b = (m && m.good || 0) + 5 * ((m && m.c5) || 0); if (!b) return;
+    var day = ensureDay(); day.pts = (day.pts || 0) + b; day.camPts = (day.camPts || 0) + b; toast("+" + b + " Glow Points for good form! ✨");
+  }
+  function fmtPts(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
   // ---------- me ----------
   function renderMe() {
     var keys = Object.keys(S.days).filter(moved), mins = keys.reduce(function (t, k) { return t + (S.days[k].mins || 0); }, 0);
     $("sStreak").textContent = streak(); $("sBest").textContent = Math.max(S.best, streak());
-    $("sDays").textContent = keys.length; $("sMins").textContent = mins;
+    $("sDays").textContent = keys.length; $("sMins").textContent = mins; $("sPts").textContent = fmtPts(ptsTotal());
     $("meTags").innerHTML = tagsHtml();
     $("sTried").textContent = Object.keys(S.hacks.tried).length;
     $("sSaved").textContent = Object.keys(S.hacks.saved).length;
@@ -5069,7 +5276,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   function surpriseDone() {
     var tk = todayKey(), wasMoved = moved(tk), day = ensureDay();
     if (day.cards.indexOf("surprise") < 0) day.cards.push("surprise");
-    day.mins += realMins(5); save();
+    day.mins += ptsAdd(day, realMins(5), starsOf("surprise")); save();
     renderStreak(); renderFeel(); syncStreak(); confetti(160);
     toast(!wasMoved ? "Surprise workout done! Streak: " + streak() + "!" : "Surprise workout done. Nice!");
     afterActivity();
@@ -5077,7 +5284,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   function camTryDone() {
     var tk = todayKey(), wasMoved = moved(tk), day = ensureDay();
     if (day.cards.indexOf("camtry") < 0) day.cards.push("camtry");
-    day.mins += realMins(2); save();
+    day.mins += ptsAdd(day, realMins(2), 1); save();
     renderStreak(); renderFeel(); syncStreak(); confetti(160);
     toast(!wasMoved ? "Camera squats done! Streak: " + streak() + "!" : "Camera squats done. Nice form!");
     afterActivity();
@@ -5089,7 +5296,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   function lazyDone() {
     var tk = todayKey(), wasMoved = moved(tk), day = ensureDay();
     if (day.cards.indexOf("lazy") < 0) day.cards.push("lazy");
-    day.mins += realMins(2); S.lazy++; save();
+    day.mins += ptsAdd(day, realMins(2), 1); S.lazy++; save();
     renderStreak(); renderFeel(); syncStreak(); confetti(160);
     toast(!wasMoved ? "Streak: " + streak() + "! Lazy days count too." : "2 more minutes. Nice!");
     afterActivity();
@@ -5136,7 +5343,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   $("logAdd").addEventListener("click", function () {
     if (!logT || !logM) return;
     var wasMoved = moved(todayKey()), day = ensureDay();
-    day.other.push({ t: logT, m: logM }); day.mins += logM; save();
+    day.other.push({ t: logT, m: logM }); day.mins += ptsAdd(day, logM, starsOf("log:" + logT)); save();
     var label = tName(logT) + ", " + logM + " min";
     logT = ""; logM = 0; $("logTypeTxt").value = ""; $("logMinsTxt").value = ""; $("logMinsOut").textContent = "";
     renderLog(); renderStreak(); renderFeel(); syncStreak(); confetti(120);
@@ -5149,7 +5356,8 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   // A running session is kept on this device in "glowup.walk" (not in S) so a reload can pick it up again (paused).
   // Finishing adds an entry to today's "other" list ({ t: "custom:Walk", m, steps?, km? }) + day.mins, and day.steps (new optional field).
   var WK_KEY = "glowup.walk", WK_MAXMS = 8 * 3600000;
-  var WK_MODES = { walk: ["Walk", "🚶"], run: ["Run", "🏃"], hike: ["Hike", "🥾"] };
+  var WK_MODES = { walk: ["Walk", "🚶"], run: ["Run", "🏃"], hike: ["Hike", "🥾"], treadmill: ["Treadmill", "👟"] }; // WALK v2 (2026-12-07 night run 4:37): treadmill = timer only, distance typed at the end
+  function wkNoSensor() { var fine = window.matchMedia && matchMedia("(pointer: fine)").matches, touch = "ontouchstart" in window || (navigator.maxTouchPoints || 0) > 0; return typeof window.DeviceMotionEvent === "undefined" || (fine && !touch); }
   var WK = { mode: "walk", run: false, open: false, start: 0, acc: 0, steps: 0, dist: 0, gps: false, iv: 0, lock: null, last: null, watch: null, listen: false, seen: false, mag: 9.8, up: false, lastStep: 0, spoke: 0, done: false, saveT: 0 };
   function wkMs() { return Math.min(WK_MAXMS, WK.acc + (WK.run ? Date.now() - WK.start : 0)); }
   function wkClockTxt(ms) { var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x; }
@@ -5163,19 +5371,26 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     $("wkGo").textContent = "Start " + wkName().toLowerCase();
     var day = S.days[todayKey()], st = (day && day.steps) || 0, o = ((day && day.other) || []).filter(function (x) { return x.live; });
     var mins = o.reduce(function (t, x) { return t + x.m; }, 0);
-    $("wkToday").textContent = st || mins ? "Today: " + (mins ? mins + " min outdoors" : "") + (mins && st ? ", " : "") + (st ? wkNum(st) + " steps" : "") + "." : "";
+    var km = (day && day.km) || 0, bits = [];
+    if (mins) bits.push(mins + " min"); if (st) bits.push(wkNum(st) + " steps"); if (km) bits.push(km.toFixed(2) + " km");
+    $("wkToday").textContent = bits.length ? "Today: " + bits.join(", ") + "." : "";
+    var tm = WK.mode === "treadmill"; $("wkGpsRow").hidden = tm;
+    $("wkDev").hidden = !(tm || wkNoSensor());
+    $("wkDev").textContent = tm ? "Treadmill: just a timer. At the end, type the distance or steps from the treadmill screen." : "Distance and steps need a phone, outdoors for GPS. On a laptop, type them in at the end.";
   }
   document.body.insertAdjacentHTML("beforeend",
     '<div class="wk-ov" id="wkOv" hidden role="dialog" aria-modal="true" aria-label="Outdoor mode"><div class="wk-in">' +
     '<div class="eyebrow" id="wkMode">Walk</div><div class="wk-clock" id="wkClock">0:00</div>' +
     '<div class="wk-stats"><div><b id="wkSteps">0</b><small>steps</small></div><div id="wkDistBox" hidden><b id="wkDist">0.00 km</b><small>distance</small></div></div>' +
     '<p class="wk-note" id="wkNote"></p>' +
+    '<div class="wk-ask" id="wkAsk" hidden><b>How far did you go?</b><div class="wk-row"><input class="log-in" id="wkAskIn" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 2.5" aria-label="How far"><div class="chips wk-unit" id="wkAskUnit" role="group" aria-label="Unit"><button type="button" data-u="km" aria-pressed="true">km</button><button type="button" data-u="steps" aria-pressed="false">steps</button></div></div>' +
+    '<div class="wk-acts"><button class="btn" id="wkAskSave" type="button">Save</button><button class="btn ghost" id="wkAskSkip" type="button">Skip</button></div></div>' +
     '<div class="wk-acts"><button class="btn cyan" id="wkPause" type="button">Pause</button><button class="btn" id="wkEnd" type="button">Finish</button></div>' +
     '<button class="sl-cancel wk-cancel" id="wkCancel" type="button">Cancel (don\'t save)</button></div></div>');
   function wkPaint() {
-    $("wkMode").textContent = WK_MODES[WK.mode][1] + " " + wkName() + (WK.done ? " done!" : WK.run ? "" : " (paused)");
+    $("wkMode").textContent = WK_MODES[WK.mode][1] + " " + wkName() + (WK.done ? " done!" : WK.run || !$("wkAsk").hidden ? "" : " (paused)");
     $("wkClock").textContent = wkClockTxt(wkMs());
-    $("wkSteps").textContent = WK.seen || WK.steps ? wkNum(WK.steps) : "--";
+    $("wkSteps").textContent = WK.seen || WK.steps ? wkNum(WK.steps) : "--"; $("wkSteps").parentNode.hidden = WK.mode === "treadmill";
     $("wkDistBox").hidden = !WK.gps; $("wkDist").textContent = wkKm(WK.dist);
     $("wkPause").textContent = WK.run ? "Pause" : "Resume";
   }
@@ -5199,7 +5414,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   }
   function wkNote() {
     if (WK.done) return;
-    var t = !WK.seen && wkMs() > 3000 ? "Steps can't be counted here (a laptop, or motion is turned off). Your time still counts." : "Keep this page open with the screen on. If you lock your phone, steps stop counting.";
+    var t = WK.mode === "treadmill" ? "Timer only. Your time counts. At the end, type the distance or steps from the treadmill screen." : !WK.seen && wkMs() > 3000 ? "Steps can't be counted here (a laptop, or motion is turned off). Your time still counts. You can type them in at the end." : "Keep this page open with the screen on. If you lock your phone, steps stop counting.";
     if (WK.gpsErr) t += " Location is off, so no distance.";
     $("wkNote").textContent = t;
   }
@@ -5237,21 +5452,26 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     clearInterval(WK.iv); if (on) WK.iv = setInterval(wkTick, 1000);
   }
   function wkStart() {
-    WK.acc = 0; WK.steps = 0; WK.dist = 0; WK.spoke = 0; WK.done = false; WK.gpsErr = false; WK.run = false;
-    WK.gps = !!$("wkGps").checked; $("wkCancel").hidden = false; $("wkPause").hidden = false; $("wkEnd").textContent = "Finish";
+    WK.acc = 0; WK.steps = 0; WK.dist = 0; WK.spoke = 0; WK.done = false; WK.gpsErr = false; WK.run = false; WK.asked = false; WK.manKm = 0; WK.manSteps = 0; $("wkAsk").hidden = true; $("wkEnd").hidden = false;
+    WK.gps = WK.mode !== "treadmill" && !!$("wkGps").checked; $("wkCancel").hidden = false; $("wkPause").hidden = false; $("wkEnd").textContent = "Finish";
     wkListen(); wkOpen(true); wkSet(true); wkNote();
     say(wkName() + " started. Have fun out there!", true);
   }
   function wkFinish() {
     if (WK.done) { WK.done = false; wkOpen(false); wkCardPaint(); return; }
     wkSet(false); wkLock(false);
-    var mins = Math.floor(wkMs() / 60000), steps = Math.round(WK.steps), km = WK.gps && WK.dist >= 10 ? Math.round(WK.dist / 10) / 100 : 0;
+    if (!WK.asked && wkMs() >= 60000 && (WK.mode === "treadmill" || (!WK.steps && !(WK.gps && WK.dist >= 10)))) { // WALK v2: ask how far
+      WK.asked = true; $("wkAsk").hidden = false; $("wkPause").hidden = true; $("wkEnd").hidden = true; $("wkAskIn").value = "";
+      wkUnitSet("wkAskUnit", WK.mode === "treadmill" ? "km" : "steps"); $("wkNote").textContent = "Time saved so far: " + Math.floor(wkMs() / 60000) + " min. Type your distance or steps, or tap Skip."; wkPaint(); try { $("wkAskIn").focus(); } catch (e) {} return;
+    }
+    $("wkAsk").hidden = true; $("wkEnd").hidden = false;
+    var mins = Math.floor(wkMs() / 60000), steps = Math.round(WK.steps) || WK.manSteps || 0, km = WK.gps && WK.dist >= 10 ? Math.round(WK.dist / 10) / 100 : WK.manKm || 0;
     wkClear();
     if (mins < 1) { wkOpen(false); toast("Less than a minute, so nothing was saved. Try again!"); return; }
     mins = Math.min(mins, LOG_MAX);
     var wasMoved = moved(todayKey()), day = ensureDay(), e = { t: "custom:" + wkName(), m: mins, live: 1 };
     if (steps) e.steps = steps; if (km) e.km = km;
-    day.other.push(e); day.mins += mins; if (steps) day.steps = (day.steps || 0) + steps;
+    day.other.push(e); day.mins += ptsAdd(day, mins, starsOf("wk:" + WK.mode)); if (steps) day.steps = (day.steps || 0) + steps; if (km) day.km = Math.round(((day.km || 0) + km) * 100) / 100;
     save(); renderLog(); renderStreak(); renderFeel(); syncStreak(); wkCardPaint();
     WK.done = true; wkPaint();
     $("wkNote").textContent = "Great " + wkName().toLowerCase() + "! " + mins + " min" + (steps ? ", " + wkNum(steps) + " steps" : "") + (km ? ", " + km.toFixed(2) + " km" : "") + ". Added to today's Move goal." + (!wasMoved ? " Streak: " + streak() + "!" : "");
@@ -5265,11 +5485,21 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   $("wkPause").addEventListener("click", function () { wkSet(!WK.run); wkNote(); });
   $("wkEnd").addEventListener("click", wkFinish);
   $("wkCancel").addEventListener("click", wkCancel);
+  function wkUnitSet(id, u) { $(id).querySelectorAll("[data-u]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-u") === u)); }); var inp = id === "wkAskUnit" ? $("wkAskIn") : $("wkStepsIn"); inp.placeholder = u === "km" ? "km, e.g. 2.5" : "Steps, e.g. 4500"; inp.setAttribute("aria-label", u === "km" ? "How many km" : "How many steps"); }
+  function wkUnit(id) { var b = $(id).querySelector('[aria-pressed="true"]'); return b ? b.getAttribute("data-u") : "steps"; }
+  function wkRead(v, u) { // returns { km } or { steps } or null with a toast
+    var n = +String(v).replace(",", ".");
+    if (u === "km") { if (!(n >= 0.01 && n <= 100)) { toast("Type your distance, from 0.01 to 100 km."); return null; } return { km: Math.round(n * 100) / 100 }; }
+    n = Math.round(n); if (!(n >= 1 && n <= 60000)) { toast("Type your steps, from 1 to 60,000."); return null; } return { steps: n };
+  }
+  ["wkAddUnit", "wkAskUnit"].forEach(function (id) { $(id).addEventListener("click", function (e) { var b = e.target.closest("[data-u]"); if (b) wkUnitSet(id, b.getAttribute("data-u")); }); });
+  $("wkAskSave").addEventListener("click", function () { var r = wkRead($("wkAskIn").value, wkUnit("wkAskUnit")); if (!r) return; WK.manKm = r.km || 0; WK.manSteps = r.steps || 0; wkFinish(); });
+  $("wkAskSkip").addEventListener("click", function () { WK.manKm = 0; WK.manSteps = 0; wkFinish(); });
   $("wkStepsAdd").addEventListener("click", function () {
-    var n = Math.round(+$("wkStepsIn").value);
-    if (!(n >= 1 && n <= 60000)) { toast("Type your steps, from 1 to 60,000."); return; }
-    var day = ensureDay(); day.steps = (day.steps || 0) + n; save(); $("wkStepsIn").value = ""; wkCardPaint();
-    toast("Added " + wkNum(n) + " steps to today. Nice walking!");
+    var r = wkRead($("wkStepsIn").value, wkUnit("wkAddUnit")); if (!r) return;
+    var day = ensureDay(); if (r.steps) day.steps = (day.steps || 0) + r.steps; else day.km = Math.round(((day.km || 0) + r.km) * 100) / 100;
+    save(); $("wkStepsIn").value = ""; wkCardPaint();
+    toast(r.steps ? "Added " + wkNum(r.steps) + " steps to today. Nice walking!" : "Added " + r.km.toFixed(2) + " km to today. Nice!");
   });
   document.addEventListener("visibilitychange", function () { if (!document.hidden && WK.run) wkLock(true); if (document.hidden && WK.run) wkStore(); });
   setTimeout(function () { // reloaded during a walk: pick it up again, paused, counting time up to the last save
@@ -5461,7 +5691,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   function ciHead() {
     var tk = todayKey(), c = ci(tk), sc = ciScore(tk);
     $("ciNum").textContent = sc;
-    $("ciScoreBox").setAttribute("aria-label", "Glow Score " + sc + " out of 100");
+    $("ciScoreBox").setAttribute("aria-label", "Day score " + sc + " out of 100");
     $("ciTitle").textContent = c.saved ? (sc >= 70 ? "Great day! You are glowing." : "Checked in. Nice!") : "How is today going?";
     $("ciSub").textContent = sc >= 70 ? "70+ is a great score. Keep it up!" : "Tap your answers. 70+ is a great score.";
     $("ciSave").textContent = c.saved ? "Update my check-in" : "Save my check-in";
@@ -5576,7 +5806,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       toast("30 days of check-ins! You earned the Glow 30 badge."); return;
     }
     save();
-    if (first) { confetti(sc >= 70 ? 200 : 120); toast("Glow Score " + sc + "! Day " + ri.x + " of 30."); }
+    if (first) { confetti(sc >= 70 ? 200 : 120); toast("Day score " + sc + "! Day " + ri.x + " of 30."); }
     else toast("Check-in updated. Score " + sc + ".");
   });
   function renderHomeCi() {
@@ -5605,7 +5835,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       desc.push(dn + " " + (has ? v : "none"));
     }
     $("chart7").innerHTML = '<div class="line70"></div>' + cols;
-    $("chart7").setAttribute("aria-label", "Glow Score, last 7 days: " + desc.join(", "));
+    $("chart7").setAttribute("aria-label", "Day score, last 7 days: " + desc.join(", "));
     $("days7").innerHTML = lbl;
     var mon = mondayOf(now), sug = 0;
     for (var j = 0; j < 7; j++) { var c = S.checkins[key(addDays(mon, j))]; if (c && typeof c.sugar === "number") sug += c.sugar; }
@@ -5662,7 +5892,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   function fcEndMove() {
     var m = FC.m; FC.m = null; FC.said = {}; fcCoachReset(false);
     if (!m || !m.reps) return;
-    fcEndCard(m);
+    fcEndCard(m); ptsCam(m);
     var f = fcData(); f.sessions++; if (m.pts > (f.best[m.name] || 0)) f.best[m.name] = m.pts; save();
     if (m.kind) { later(fcSummary(m)); return; }
     var avg = m.pts / m.reps;
@@ -6441,6 +6671,77 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     inPos: function (d) { return d.knee < 130; },
     check: function (d) { return d.line < 150 ? ["Lift your hips up to make a flat table.", FC_TRUNK] : null; } };
   CAM_MOVES["Donkey kicks"] = "donkeykick"; CAM_MOVES["Reverse tabletop"] = "revtable"; // 2026-12-06 night run 4:37 (b)
+  // 2026-12-07 night run 2:37: Scapular pulls (rep, front: wrists over the head, shoulders pull down away from the wrists, arms stay long)
+  // + Inverted row (rep, side: elbow angle from straight to bent, body straight from shoulders to heels).
+  FC_RULES.scappull = { type: "rep", view: "front", keys: ["sh", "wr"], word: ["pull", "pulls"], start: "down",
+    ready: "Face the camera, hanging from the bar.", good: ["Strong shoulders!", "Nice pull!", "Smooth!", "Great control!", "Perfect!"], pink: [FC_ARMS],
+    read: function (P) {
+      var ok = P[11].v >= 0.4 && P[12].v >= 0.4 && P[15].v >= 0.4 && P[16].v >= 0.4, sw = Math.max(Math.abs(P[11].x - P[12].x), 0.02);
+      if (!ok || P[15].y > P[0].y || P[16].y > P[0].y) return { v: null };
+      return { v: ((P[11].y + P[12].y) - (P[15].y + P[16].y)) / 2 / sw, el: Math.min(fcAngle(P[11], P[13], P[15]), fcAngle(P[12], P[14], P[16])) };
+    },
+    step: function (m, d) {
+      if (d.v == null) return null;
+      if (m.phase === "down") { m.base = Math.max(m.base || 0, d.v); if (d.v < m.base - 0.12) { m.phase = "up"; m.r = { el: d.el }; } return null; }
+      m.r.el = Math.min(m.r.el, d.el);
+      if (d.v > m.base - 0.05) { m.phase = "down"; return { ok: [m.r.el >= 145], fix: ["Keep your arms long. The move comes from your shoulders, not your elbows."] }; }
+      return null;
+    } };
+  FC_RULES.invrow = { type: "rep", view: "side", keys: ["sh", "el", "wr", "hip"], word: ["row", "rows"], start: "down",
+    ready: "Side-on to the camera, under the bar, arms long.", good: ["Strong row!", "Chest to the bar!", "Straight body!", "Nice!", "So strong!"], pink: [FC_ARMS, FC_BODY],
+    read: function (P, S) { return { v: fcAngle(P[S.sh], P[S.el], P[S.wr]), line: P[S.an].v >= 0.5 ? fcAngle(P[S.sh], P[S.hip], P[S.an]) : 180 }; },
+    step: function (m, d) {
+      if (m.phase === "down") { if (d.v < 130) { m.phase = "up"; m.r = { min: d.v, line: d.line }; } return null; }
+      m.r.min = Math.min(m.r.min, d.v); m.r.line = Math.min(m.r.line, d.line);
+      if (d.v > 150) { m.phase = "down"; return { ok: [m.r.min <= 100, m.r.line >= 155], fix: ["Pull your chest closer to the bar.", "Keep your body straight. Squeeze your belly and butt."] }; }
+      return null;
+    } };
+  CAM_MOVES["Scapular pulls"] = "scappull"; CAM_MOVES["Inverted row"] = "invrow"; // 2026-12-07 night run 2:37
+  // 2026-12-07 night run 3:37: Hollow hold (hold, side: shoulders and ankles both lifted off the floor line, not too high)
+  // + Flexed-arm hang (hold, front: nose above both wrists = chin over the bar, elbows bent).
+  FC_RULES.hollow = { type: "hold", view: "side", keys: ["sh", "hip", "an"], word: ["point", "points"],
+    ready: "Side-on to the camera, lying on your back.", getIn: "Lie on your back. Lift your shoulders and legs a little.", okMsg: "Strong hollow! Breathe.",
+    good: ["Strong middle!", "Low back down!", "Breathe!", "So strong!", "Great!"],
+    read: function (P, S) { return { sh: fcFromFlat(P[S.sh], P[S.hip]), lg: fcFromFlat(P[S.an], P[S.hip]), low: P[S.hip].y > P[S.sh].y && P[S.hip].y > P[S.an].y }; },
+    inPos: function (d) { return d.sh < 50 && d.lg < 60; },
+    check: function (d) { return !d.low || d.sh < 6 ? ["Lift your shoulders a little off the floor.", FC_TRUNK] : d.lg < 6 ? ["Lift your legs a little. Keep them long.", FC_LEGS] : d.lg > 40 ? ["Lower your legs a bit. Your low back stays down.", FC_LEGS] : null; } };
+  FC_RULES.flexhang = { type: "hold", view: "front", keys: ["sh", "el"], word: ["point", "points"],
+    ready: "Face the camera, under the bar.", getIn: "Step up so your chin is over the bar, then hold.", okMsg: "Chin over the bar! Hold it!",
+    good: ["So strong!", "Hold it!", "Chin up!", "Great grip!", "Amazing!"],
+    read: function (P) {
+      var ok = P[15].v >= 0.4 && P[16].v >= 0.4;
+      return { up: ok && P[15].y < P[11].y && P[16].y < P[12].y, chin: ok && P[0].y < Math.max(P[15].y, P[16].y) + 0.02, el: Math.max(fcAngle(P[11], P[13], P[15]), fcAngle(P[12], P[14], P[16])) };
+    },
+    inPos: function (d) { return d.up; },
+    check: function (d) { return !d.chin ? ["Chin over the bar! Step up again if you need to.", FC_ARMS] : d.el > 110 ? ["Keep your elbows bent. Pull the bar to your chest.", FC_ARMS] : null; } };
+  CAM_MOVES["Hollow hold"] = "hollow"; CAM_MOVES["Flexed-arm hang"] = "flexhang"; // 2026-12-07 night run 3:37
+  // 2026-12-07 night run 4:37: Negative pull-up (rep, front: from chin over the wrists down to long arms; slow = 2.5 s or more)
+  // + Pull-up (rep, front: from long arms up until the nose is over the wrists, then down again).
+  function fcBarRead(P) {
+    var ok = P[0].v >= 0.4 && P[15].v >= 0.4 && P[16].v >= 0.4, sw = Math.max(Math.abs(P[11].x - P[12].x), 0.02);
+    if (!ok) return { v: null };
+    return { v: (P[0].y - (P[15].y + P[16].y) / 2) / sw, el: Math.min(fcAngle(P[11], P[13], P[15]), fcAngle(P[12], P[14], P[16])) };
+  }
+  FC_RULES.negpull = { type: "rep", view: "front", keys: ["sh", "el", "wr"], word: ["negative", "negatives"], start: "down",
+    ready: "Face the camera, under the bar. Step up, chin over the bar.", good: ["So slow and strong!", "Great control!", "Nice!", "Strong!", "Perfect!"], pink: [FC_ARMS],
+    read: fcBarRead,
+    step: function (m, d) {
+      if (d.v == null) return null;
+      if (d.v < 0) { m.phase = "up"; m.t0 = Date.now(); return null; }
+      if (m.phase === "up" && d.v > 1.2) { m.phase = "down"; return { ok: [Date.now() - m.t0 >= 2500], fix: ["Slower! Take 3 to 5 seconds to lower down."] }; }
+      return null;
+    } };
+  FC_RULES.pullup = { type: "rep", view: "front", keys: ["sh", "el", "wr"], word: ["pull-up", "pull-ups"], start: "down",
+    ready: "Face the camera, hanging from the bar.", good: ["PULL-UP! Amazing!", "So strong!", "Chin over!", "Wow!", "Perfect!"], pink: [FC_ARMS],
+    read: fcBarRead,
+    step: function (m, d) {
+      if (d.v == null) return null;
+      if (m.phase === "down") { if (d.el < 140) { m.phase = "up"; m.r = { top: d.v < 0 }; } return null; }
+      if (d.v < 0) m.r.top = true;
+      if (d.el > 150) { m.phase = "down"; return { ok: [m.r.top], fix: ["Pull a bit higher, until your chin is over the bar."] }; }
+      return null;
+    } };
+  CAM_MOVES["Negative pull-up"] = "negpull"; CAM_MOVES["Pull-up"] = "pullup"; // 2026-12-07 night run 4:37
   // ---------- CAMERA COVERAGE (2026-12-02 night run 2:37): rules for moves that had no camera yet ----------
   // Rows (rep, side): elbow bends to pull, back hinged. Uses whichever arm is pulling (SIDES switch is fine).
   FC_RULES.row = { type: "rep", view: "side", keys: ["sh", "hip"], word: ["row", "rows"], start: "low",
@@ -6643,7 +6944,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       fcFixFlow(m, res.fix); fcMsg(fcCue(res.fix), "fix"); return;
     }
     m.reps++; m.streak++; m.badIds = []; m.hold = Date.now() + 900;
-    m.good = (m.good || 0) + 1; m.combo = (m.combo || 0) + 1; m.bestCombo = Math.max(m.bestCombo || 0, m.combo); fcComboShow(m);
+    m.good = (m.good || 0) + 1; m.combo = (m.combo || 0) + 1; if (m.combo % 5 === 0) m.c5 = (m.c5 || 0) + 1; m.bestCombo = Math.max(m.bestCombo || 0, m.combo); fcComboShow(m);
     var praised = fcFixFlow(m, null) === true;
     fcGive(m, 1, "");
     var line = m.streak % 10 === 0 ? m.streak + " in a row! You're on fire!" : fcPick(R.good.concat(FC_GEN));
@@ -6718,7 +7019,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   // One graded rep: grade pop, combo (good reps in a row), the one fix, the line on screen + voice.
   function fcSpeak(m, stars, fix, praise, word) {
     fcGradePop(stars);
-    m.good = (m.good || 0) + (stars >= 2 ? 1 : 0); m.combo = stars >= 2 ? (m.combo || 0) + 1 : 0; m.bestCombo = Math.max(m.bestCombo || 0, m.combo); fcComboShow(m);
+    m.good = (m.good || 0) + (stars >= 2 ? 1 : 0); m.combo = stars >= 2 ? (m.combo || 0) + 1 : 0; if (stars >= 2 && m.combo % 5 === 0) m.c5 = (m.c5 || 0) + 1; m.bestCombo = Math.max(m.bestCombo || 0, m.combo); fcComboShow(m);
     var fx = fcFixFlow(m, stars >= 3 ? null : fix);
     if (stars >= 3) {
       var line = (fx === true ? "Yes! That's it! " : "") + praise; fcMsg(line, "good");
