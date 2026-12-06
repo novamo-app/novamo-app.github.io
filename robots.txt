@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yvonnechen16412-cmyk.github.io/glowup/sitemap.xml
