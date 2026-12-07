@@ -1668,7 +1668,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
             <p class="note" style="margin:0" id="kidWhen"></p>
           </div>
           <button class="linkish" id="acctHome" type="button" hidden>Have an account? Sign in with Google</button>
-          <button class="linkish" id="moveHome" type="button">Already use Glow Up on another device? Bring your progress</button>
+          <button class="linkish" id="moveHome" type="button" hidden>Already use Glow Up on another device? Bring your progress</button>
         </div>
         <div id="homeGo" class="hh-btns" hidden>
           <button class="btn" id="goToday">Start today's plan</button>
@@ -2185,7 +2185,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
         <div class="qnav"><button class="btn ghost" id="acctOff" type="button">Sign out</button><button class="btn ghost" id="acctDel" type="button">Delete my account</button></div>
         <div id="acctDelConfirm" class="stack" hidden><p class="note" style="margin:0">This deletes your saved progress from our server for good. Your progress stays on this device.</p><div class="qnav"><button class="btn pink" id="acctDelYes" type="button">Yes, delete it</button><button class="btn ghost" id="acctDelNo" type="button">Keep it</button></div></div>
       </div>
-      <div id="acctNo" hidden><p class="note" style="margin:0">Accounts work on our website: <a href="https://yvonnechen16412-cmyk.github.io/glowup/" target="_blank" rel="noopener">yvonnechen16412-cmyk.github.io/glowup</a></p></div>
+      <div id="acctNo" hidden><p class="note" style="margin:0">Sign in to keep your progress on all your devices. Accounts work on our website: <a href="https://yvonnechen16412-cmyk.github.io/glowup/" target="_blank" rel="noopener">yvonnechen16412-cmyk.github.io/glowup</a></p></div>
       <details class="priv-sum"><summary>What we keep (privacy in simple words)</summary><ul>
         <li><b>We keep:</b> your email, the day you signed up, your streaks, and which workouts and programs you use. This helps us make Glow Up better.</li>
         <li><b>Only on this device:</b> your gender answer and your period days. They are never sent to us.</li>
@@ -2195,7 +2195,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       </ul></details>
       <a class="note" href="https://yvonnechen16412-cmyk.github.io/glowup/privacy.html" target="_blank" rel="noopener" id="acctPriv">Privacy: what we save and how to delete it</a>
     </div>
-    <div class="card stack" id="moveCard">
+    <div class="card stack" id="moveCard" hidden><!-- 2026-12-07 Yvonne: removed, people sign in instead (kept hidden so old magic-link code still works) -->
       <div class="eyebrow">Phone + laptop</div>
       <h3>Use Glow Up on your other device</h3>
       <p class="note" style="margin:0">Your progress is saved on this device. Send yourself a magic link to copy it to your phone or laptop.</p>
