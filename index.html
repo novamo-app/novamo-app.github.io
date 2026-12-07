@@ -1616,6 +1616,12 @@ svg.av-coach .avfig g polyline { stroke-width: 5; }
 #wLib { border-top: 1px dashed var(--edge); padding-top: 14px; margin-top: 6px; }
 #wLib .lib-title { font-size: 1.15rem; margin: 0; }
 #wLib .lib-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.set-card .set-row { display: flex; flex-direction: column; gap: 8px; }
+.set-card .set-row > b { font-size: .95rem; }
+.set-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.set-b { font: inherit; font-weight: 700; font-size: .9rem; padding: 9px 14px; border-radius: 14px; border: 2px solid #E5E7EB; border-bottom-width: 4px; background: #fff; color: var(--text); cursor: pointer; }
+.set-b[aria-pressed="true"] { border-color: #9AD800; background: #F4FFD6; }
+.set-b:active { transform: translateY(2px); border-bottom-width: 2px; }
 .shop-need { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,200,0,.7); background: linear-gradient(160deg, rgba(255,214,0,.22), #fff 80%); }
 .shop-need .pr-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .shop-it .btn.sm { padding: 8px 12px; font-size: .85rem; min-height: 40px; }
@@ -2154,9 +2160,16 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       </div>
       <p class="note" style="margin:0" id="fcNote">Tap Camera coach in any workout. Good form earns points. The video stays on your phone.</p>
     </div>
+    <div class="card stack set-card" id="setCard">
+      <div class="eyebrow">Settings</div>
+      <h3>Goal, voice, mat</h3>
+      <div class="set-row"><b>🎯 Daily move goal</b><div class="goal-pick" id="goalPick" role="group" aria-label="My daily goal"></div></div>
+      <div class="set-row"><b>🔊 Coach voice</b><div class="set-opts" id="setVoice" role="group" aria-label="Coach voice"></div></div>
+      <div class="set-row"><b>🧘 Floor moves</b><div class="set-opts" id="setMat" role="group" aria-label="Floor moves"></div></div>
+      <div class="set-row"><b>📝 My quiz answers</b><div class="set-opts"><button type="button" class="set-b" data-set="quiz">Change my answers</button></div></div>
+    </div>
     <div class="card stack">
       <div class="eyebrow">My plan</div>
-      <div class="goal-pick" id="goalPick" role="group" aria-label="My daily goal"></div>
       <div class="tags" id="meTags"></div>
       <button class="btn cyan block" id="redoQuiz">Change my answers</button>
     </div>
@@ -2455,12 +2468,13 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       ["park", "🌳", "Park", "This means a bench and open space."],
       ["gym", "🏋️", "Gym", "This means a school or local gym."],
       ["mix", "🔄", "All of them", "This means bedroom, park and gym. Tap where you are each day."]] },
-    { id: "mins", q: "How many minutes a day?", why: "How long can one workout be? Pick what you can really do. You can set your daily goal any time in Your plan today.", opts: [
-      ["5", "⏱️", "5 min", "This means 1 short workout."],
-      ["10", "⏱️", "10 min", "This means 2 short workouts."],
-      ["15", "⏱️", "15 min", "This means 3 short workouts."],
-      ["20", "⏱️", "20 min", "This means 4 short workouts."],
-      ["30", "🔥", "30 min", "This means 6 short workouts."]] },
+    { id: "mins", q: "How many minutes a day do you want to move?", why: "This is your daily move goal. Workouts, PE, sports and walks all count. You can change it later in Settings.", opts: [
+      ["10", "⏱️", "10 min", "A small start."],
+      ["15", "⏱️", "15 min", "Easy to fit in."],
+      ["20", "⏱️", "20 min", "A good habit."],
+      ["30", "🔥", "30 min", "Half of the WHO aim."],
+      ["45", "🔥", "45 min", "Almost there."],
+      ["60", "🏆", "60 min", "The WHO aim for teens."]] },
     { id: "fav", q: "What are your favorite ways to move?", why: "Pick ALL that you like, 1 or all of them. Your plan mixes them in, and logging them counts for your streak.", opts: [
       ["dance", "💃", "Dance", "This means music on, just move."],
       ["running", "🏃", "Running", "This means fast feet and fresh air."],
@@ -2665,7 +2679,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       ["Your goal", goalsLabel(a) + (a.customNote && a.custom ? ". " + a.customNote : "")],
       ["Where", LABEL[a.place] + (a.place === "gym" ? (ageBand(a) === "young" ? ". Bodyweight moves and easy machines." : ". Light weights and easy machines.") : a.place === "mix" ? ". Tap where you are each day and your plan fits it." : ". No gear needed.")].map(function (x, k) { return k === 1 && a.place === "mix" ? placesLabel(a) + ". Tap where you are each day and your plan fits it." : x; }),
       ["Each day", p.length + (p.length === 1 ? " mission" : " missions") + " of 5 minutes, plus a quick warm-up and cool-down. " + t[0] + " sec on, " + t[1] + " sec rest."],
-      ["Daily goal", "You pick it in Your plan today: 15, 30, 45 or 60 minutes. Workouts, PE, sports and walks all count. The WHO aim is 60."],
+      ["Daily goal", "From your quiz answer. Change it in Progress, Settings: 10 to 60 minutes. Workouts, PE, sports and walks all count. The WHO aim is 60."],
       ["This week", "Up to " + (a.mins * 7) + " minutes if you go every day. Missing a day is okay."],
       ["First move", p[0].moves[0].name + ". " + p[0].moves[0].tip],
       ["Safety net", "You start with 1 Streak Saver. It protects your streak if you miss a day."]
@@ -2767,6 +2781,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     S.answers.ageSetOn = oldA.age === S.answers.age && oldA.ageSetOn ? oldA.ageSetOn : todayKey(); // when they told us their age
     if (draft.gender) S.gender = draft.gender; // GENDER QUESTION (2026-12-04): its own key, never in answers, never sent to friends or the form
     if (S.swaps) delete S.swaps[todayKey()]; // new answers = fresh plan today
+    delete S.goal; delete S.goalAt; // the move goal follows the quiz answer
     save(); renderReady(); window.scrollTo(0, 0);
     toast("Plan updated!" + (placesOf(S.answers).length > 1 ? " On Workouts, tap where you are today." : ""));
   });
@@ -3131,7 +3146,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var fav = pool.filter(hit);
     var rest = pool.filter(function (m) { return !hit(m); });
     function shuffle(arr) { arr = arr.slice(); for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var x = arr[i]; arr[i] = arr[j]; arr[j] = x; } return arr; }
-    var blocks = [], n = a.mins / 5, usedAll = {};
+    var blocks = [], n = Math.max(1, Math.min(+a.mins || 10, 30) / 5), usedAll = {}; // long goals: the rest comes from Fill it for me
     // fresh(): unused moves from the list first, then (2026-11-28) unused moves from the rest of the pool, and only then repeats
     function fresh(list, k, not) {
       not = not || [];
@@ -4699,7 +4714,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (e) h += '<div class="mis-easy">🌙 Easy day: ' + esc(EASY_R.filter(function (r) { return r[0] === e.r; })[0][1]) + (e.r === "injured" ? '. <b>Rest the hurt part.</b> Tell a parent, and see a doctor if it still hurts.' : '. Gentle moves only. It still counts for your streak.') + ' <button class="linkish" type="button" data-mis="normal">Back to a normal day</button></div>';
     if (list.length) h += '<ul class="mis-list">' + list.map(function (k) { var x = misInfo(k); return '<li class="' + (x.done ? "done" : "") + '"><i class="mini-fig">' + figSvg(x.fig, 1.8, true) + '</i><button class="mis-open" type="button" data-mis-peek="' + k + '" aria-expanded="' + (MIS.peek === k) + '"><b>' + esc(x.t) + '</b><small>' + x.mins + ' min <span class="stars" aria-label="' + x.st + ' of 3 stars">' + starTxt(x.st) + '</span> ' + x.pts + ' XP</small>' + misTagsHtml(k) + '<small class="mis-see">' + (MIS.peek === k ? "Hide moves &#9652;" : "See moves &#9662;") + '</small></button>' + (x.done ? '<em>✓ Done</em>' : '<button class="btn cyan sm" type="button" data-mis-go="' + k + '">Start</button><button class="mis-x" type="button" data-mis-rm="' + k + '" aria-label="Remove ' + esc(x.t) + '">✕</button>') + (MIS.peek === k ? misPeekHtml(k, x.done) : '') + '</li>'; }).join("") + '</ul>';
     else h += '<p class="note" style="margin:0">' + (e ? "Pick one gentle workout below." : "Your plan is empty. Tap Fill it for me, or add workouts yourself.") + '</p>';
-    h += '<div class="pr-acts"><button class="btn" type="button" data-mis="fill">Fill it for me</button><button class="btn ghost" type="button" data-mis="add">' + (MIS.pick ? "Close library" : "+ Add a workout") + '</button>' + (e ? '' : '<button class="btn ghost" type="button" data-mis="easy">🌙 Easy day</button>') + '</div>';
+    h += '<div class="pr-acts"><button class="btn" type="button" data-mis="fill">Fill it for me</button><button class="btn ghost" type="button" data-mis="add">' + (MIS.pick ? "Close library" : "+ Add a workout") + '</button>' + '</div>';
     h += '<details class="mis-how"><summary>How do XP and bolts work?</summary><p>Every workout has stars. Harder workouts give more XP. Every 5 minutes: ★ = 25 XP, ★★ = 50, ★★★ = 100. With the camera on, you also get +1 XP for each good rep and +5 for every 5 good reps in a row. A saved check-in gives XP too. All your XP together is your Glow Score.</p><p>Every 25 XP gives you 1 ⚡ bolt, and streaks give bonus bolts. Spend bolts in the shop on Streak Savers, app colours and figure outfits.</p></details>';
     if (MIS.pick && e) h += misPickHtml(list);
     if (MIS.open === "easy") h += '<div class="mis-why"><b>What kind of day is it?</b><div class="pr-pick">' + EASY_R.map(function (r) { return '<button type="button" data-mis-r="' + r[0] + '">' + r[1] + '</button>'; }).join("") + '</div><small>Only saved on this device, just for today. Never shared.</small></div>';
@@ -4875,7 +4890,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     c.insertBefore(b, c.firstChild); c.classList.add("folded");
     b.addEventListener("click", function () { var shut = c.classList.toggle("folded"); b.setAttribute("aria-expanded", String(!shut)); });
   }
-  var FOLD_ICO = { "Day score": "📊", "Camera form check": "📷", "My plan": "🗒️", "Glow map": "🗓️", "Badges": "🏅", "My profile": "🙂", "Friend streaks": "🔥", "Coming soon": "✨", "Your account": "🔐", "Phone + laptop": "📱", "Start over": "↺" };
+  var FOLD_ICO = { "Settings": "⚙️", "Day score": "📊", "Camera form check": "📷", "My plan": "🗒️", "Glow map": "🗓️", "Badges": "🏅", "My profile": "🙂", "Friend streaks": "🔥", "Coming soon": "✨", "Your account": "🔐", "Phone + laptop": "📱", "Start over": "↺" };
   function foldInit() {
     try {
       foldMake($("ciCard"), "💧 Daily check-in", "20 seconds");
@@ -5015,13 +5030,17 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 
   // ---------- DAILY GOAL YOU PICK (2026-12-07 day chat) ----------
   // S.goal = 15 | 30 | 45 | 60. No goal yet: start from the quiz level (just starting 15, sometimes 30, a lot 60). WHO's 60 min stays the long-term aim.
-  var GOALS = [15, 30, 45, 60];
-  function dayGoal() { if ([15, 30, 45, 60].indexOf(S.goal) >= 0) return S.goal; var lv = S.answers && S.answers.level; return lv === "lots" ? 60 : lv === "some" ? 30 : 15; }
+  var GOALS = [10, 15, 20, 30, 45, 60];
+  function dayGoal() {
+    if ([10, 15, 20, 30, 45, 60].indexOf(S.goal) >= 0) return S.goal;
+    var m = S.answers && +S.answers.mins; if (m) { for (var i = 0; i < 6; i++) if ([10, 15, 20, 30, 45, 60][i] >= m) return [10, 15, 20, 30, 45, 60][i]; return 60; }
+    var lv = S.answers && S.answers.level; return lv === "lots" ? 60 : lv === "some" ? 30 : 15;
+  }
   function goalHits(n) { var c = 0, g = dayGoal(); for (var i = 1; i <= n; i++) { var d = S.days[key(addDays(new Date(), -i))]; if (d && (d.mins || 0) >= g) c++; } return c; }
   function goalPaint() {
     var el = document.getElementById("goalPick"); if (!el) return;
     var g = dayGoal(), up = g < 60 && goalHits(7) >= 5 ? GOALS[GOALS.indexOf(g) + 1] : 0;
-    el.innerHTML = '<span>🎯 My daily goal</span>' + GOALS.map(function (n) { return '<button type="button" data-goal="' + n + '" aria-pressed="' + (n === g) + '">' + n + ' min</button>'; }).join("") +
+    el.innerHTML = '' + GOALS.map(function (n) { return '<button type="button" data-goal="' + n + '" aria-pressed="' + (n === g) + '">' + n + ' min</button>'; }).join("") +
       (up ? '<small class="goal-up">You hit ' + g + ' min on 5 of the last 7 days. Ready for ' + up + '? <button type="button" class="linkish" data-goal="' + up + '">Try ' + up + ' min</button></small>' : '');
   }
   // 2026-12-07 Yvonne: the goal was too easy to change on a whim. Now it lives in My plan and changes at most once a week
@@ -5031,12 +5050,30 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var b = e.target.closest && e.target.closest("[data-goal]"); if (!b) return;
     var ng = +b.getAttribute("data-goal"), og = dayGoal(); if (ng === og) return;
     var upOk = ng > og && goalHits(7) >= 5;
-    if (S.goalAt && Date.now() < goalNext() && !upOk) { toast("🎯 Keep " + og + " min for now. You can change it on " + new Date(goalNext()).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }) + ". Sticking with one goal builds the habit!"); return; }
+    if (false && S.goalAt && Date.now() < goalNext() && !upOk) { toast("🎯 Keep " + og + " min for now. You can change it on " + new Date(goalNext()).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }) + ". Sticking with one goal builds the habit!"); return; }
     S.goal = ng; S.goalAt = Date.now(); save(); goalPaint();
     if (typeof misList === "function") { var keep = misList().filter(function (k) { var x = misInfo(k); return x && x.done; }); if (misList().length) { misSet(keep); misFill(); } else misPaint(); }
     toast(S.goal === 60 ? "60 minutes a day, like the WHO says. Let's go! 💪" : "Daily goal: " + S.goal + " min. Small steps add up!");
   });
 
+  // ---------- SETTINGS (2026-12-07, Yvonne): goal, coach voice, floor moves, quiz answers in one place ----------
+  function setPaint() {
+    var v = $("setVoice"), m = $("setMat"); if (!v || !m) return;
+    var on = coachOn(), rec = S.voiceMode !== "phone";
+    v.innerHTML = '<button type="button" class="set-b" data-set="v-rec" aria-pressed="' + (on && rec) + '">🎙️ Glow Coach</button><button type="button" class="set-b" data-set="v-phone" aria-pressed="' + (on && !rec) + '">📱 Phone voice</button><button type="button" class="set-b" data-set="v-off" aria-pressed="' + !on + '">🔇 Off</button>';
+    m.innerHTML = '<button type="button" class="set-b" data-nomat="0" aria-pressed="' + !S.noMat + '">🧘 I have a mat</button><button type="button" class="set-b" data-nomat="1" aria-pressed="' + !!S.noMat + '">🧍 Standing only</button>';
+    goalPaint();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-set],[data-nomat],[data-goal]"); if (!b) return;
+    var k = b.getAttribute("data-set");
+    if (k === "quiz") { var r = $("redoQuiz"); if (r) r.click(); return; }
+    if (k === "v-rec") { S.sound = true; S.voiceMode = "coach"; save(); try { soundBtn(); pickVoice(); vcCtx(); say("Hi! This is how I sound. You're doing great.", true); } catch (x) {} }
+    else if (k === "v-phone") { S.sound = true; S.voiceMode = "phone"; save(); try { soundBtn(); pickVoice(); say("Hi! This is how I sound. You're doing great.", true); } catch (x) {} }
+    else if (k === "v-off") { S.sound = false; save(); try { hush(); soundBtn(); } catch (x) {} toast("Coach voice off."); }
+    setTimeout(setPaint, 0);
+  });
+  setTimeout(setPaint, 0);
   // ---------- HOW YOU FEEL, THIS WEEK (2026-12-07 day chat) ----------
   function feelWeek() {
     var el = document.getElementById("feelWk"); if (!el) return;
