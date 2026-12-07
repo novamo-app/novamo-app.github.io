@@ -1643,6 +1643,12 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 .fold-head { grid-column: 1 / -1; }
 .card.folded.wk-card { display: block; }
 .duo > .folded { align-self: start; }
+/* CALM LAYOUT (2026-12-07 day chat): fewer words, icon chips */
+.pts-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pts-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--edge); font-weight: 700; font-size: .85rem; }
+.pts-chips b { font-family: var(--future); font-size: .78rem; color: #3A6600; }
+.lazy h3, .cam-try h3 { font-size: 1.15rem; }
+.card { line-height: 1.5; }
 </style>
 
 <header class="top wrap">
@@ -1835,7 +1841,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       <button id="segLib" aria-pressed="false">Library</button>
       <button id="segCustom" aria-pressed="false">Build my own</button>
     </div>
-    <div class="sore-strip"><span><b>Legs sore?</b> Totally normal after a workout. Try a gentle 5-minute stretch.</span><button class="btn pink" id="soreGo" type="button">My legs are sore</button></div>
+    <div class="sore-strip" hidden><span><b>Legs sore?</b> Totally normal after a workout. Try a gentle 5-minute stretch.</span><button class="btn pink" id="soreGo" type="button">My legs are sore</button></div>
     <div id="wCustom" class="stack" hidden>
       <div class="today-head">
         <div class="eyebrow">Just for today</div>
@@ -1911,7 +1917,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     </div>
 
     <div class="card cam-try">
-      <div><div class="eyebrow">Surprise me</div><h3>Random 5-minute workout</h3><p class="note" style="margin:4px 0 0">5 surprise moves for where you are today: cardio, legs, core, arms and a stretch. 40 seconds each with short rests.</p></div>
+      <div><div class="eyebrow">Surprise me</div><h3>Random 5-minute workout</h3><p class="note" style="margin:4px 0 0">🎲 5 moves · 40 sec each</p></div>
       <button class="btn pink" id="surpriseGo">Surprise me</button>
     </div>
     <div class="mission-head" hidden><div class="eyebrow">Quick 5-minute workouts</div><div class="swipe-hint"><span class="m-only">Swipe</span><span class="d-only">Pick one</span> &rarr;</div></div>
@@ -1922,7 +1928,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       <div class="card lazy stack">
         <div class="eyebrow">Easy day</div>
         <h3>Low energy today?</h3>
-        <p class="note" style="margin:0">Tired, busy, on your period or hurt? Make today an Easy day: a 15-minute goal with gentle moves. Or just do 2 easy minutes. Both keep your streak alive.</p>
+        <p class="note" style="margin:0">😴 Tired · 📚 Busy · 🩸 Period · 🤕 Hurt<br>Gentle moves still keep your streak.</p>
         <div class="pr-acts"><button class="btn cyan" id="lazyGo">2 easy minutes</button><button class="btn ghost" type="button" id="easyDayGo">🌙 Make today an Easy day</button></div>
       </div>
       <div class="card logc stack">
@@ -1988,7 +1994,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     <div class="today-head">
       <div class="eyebrow">Menu Hacks</div>
       <h1>Eat smart, not less.</h1>
-      <p>Small swaps for when you want fast food or snacks. Treats are still fine. This is just a smarter pick when you want one.</p>
+      <p>Small swaps. Treats are still fine. 🍟 ➜ 🥗</p>
     </div>
     <div class="seg" role="group" aria-label="Food section">
       <button id="segSwaps" aria-pressed="true">Swaps</button>
@@ -2042,7 +2048,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     <div class="today-head">
       <div class="eyebrow">Glow Guide · Trusted answers</div>
       <h1>Ask the <span class="hl">Glow Guide</span></h1>
-      <p>Questions about moving, food, sleep, growing or feelings? Every answer is checked against trusted health sites like the NHS, KidsHealth, the CDC, WHO and Malaysia's Ministry of Health.</p>
+      <p>Ask about moving, food, sleep or feelings. ✅ Checked with NHS, WHO, CDC and KidsHealth.</p>
     </div>
     <div class="card stack gg-ask">
       <label for="ggQ"><b>Type your question</b></label>
@@ -2054,7 +2060,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     <div class="gg-topics" id="ggTopics" role="group" aria-label="Topics"></div>
     <div id="ggList" class="stack"></div>
     <div class="card stack" id="ggMine" hidden></div>
-    <div class="card stack gg-path">
+    <div class="card stack gg-path" data-fold-me>
       <div class="eyebrow">How the Glow Guide grows, step by step</div>
       <ol>
         <li><b>Now:</b> a library of answers we checked on trusted health sites. Each one shows its source.</li>
@@ -2090,7 +2096,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
         <div class="stack">
           <div class="gs-today"><b class="gs-num" id="gsNum">0</b><div><h3 id="gsTitle">Today's score</h3><p id="gsSub">Out of 100</p></div></div>
           <span class="good70">Good score = 70+</span>
-          <p class="note" style="margin:0">Your score is out of 100. Moving gets 30 points. Sleeping 8+ hours gets 20 (7 to 8 hours gets 10). A smart food pick gets 20. Water gets up to 15 (6 cups = 1.5 L or more). 0 or 1 sweet treats gets 15. Score 70 or more and you had a great day.</p>
+          <div class="pts-chips" aria-label="How the Day score works: moving 30, sleep 20, smart food 20, water 15, 0 or 1 sweet treats 15"><span>🏃 Move <b>30</b></span><span>😴 Sleep 8h+ <b>20</b></span><span>🥗 Smart food <b>20</b></span><span>💧 6 cups <b>15</b></span><span>🍬 0 to 1 sweets <b>15</b></span></div>
           <button class="btn cyan" id="gsGo">Open today's check-in</button>
         </div>
         <div class="stack">
@@ -2135,7 +2141,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       <h3 id="wkTitle">0 of 420 active minutes</h3>
       <div class="wbar" role="progressbar" aria-label="Weekly active minutes" aria-valuemin="0" aria-valuemax="420" id="wkBarBox"><span id="wkBar"></span></div>
       <div class="wk-nums"><span><b id="wkDays">0</b> / 7 active days</span><span><b id="wkStr">0</b> / 3 workout days</span><span><b id="wkFrz">0</b> Streak Savers left</span></div>
-      <p class="note" style="margin:0">The WHO says teens should average 60 minutes of moving a day across the week, with muscle and bone workouts at least 3 days a week. Sports, PE, walking and dancing all count. Every minute here gets you closer.</p>
+      <p class="note" style="margin:0">🎯 WHO aim: 60 min a day · 💪 3 strong days a week<br>⚽ PE, walks and dance all count.</p>
     </div>
     <div class="card stack wide">
       <div class="eyebrow">Glow map</div>
@@ -4805,15 +4811,17 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     c.insertBefore(b, c.firstChild); c.classList.add("folded");
     b.addEventListener("click", function () { var shut = c.classList.toggle("folded"); b.setAttribute("aria-expanded", String(!shut)); });
   }
+  var FOLD_ICO = { "Day score": "📊", "Camera form check": "📷", "My plan": "🗒️", "Glow map": "🗓️", "Badges": "🏅", "My profile": "🙂", "Friend streaks": "🔥", "Coming soon": "✨", "Your account": "🔐", "Phone + laptop": "📱", "Start over": "↺" };
   function foldInit() {
     try {
-      foldMake($("ciCard"), "Daily check-in", "Water, sleep, sweets and mood. 20 seconds.");
-      foldMake($("wkCard"), "Walk, run, hike or treadmill", "A big timer that counts your minutes");
-      var lg = document.querySelector("#wToday .logc"); foldMake(lg, "Moved some other way?", "PE, sports, dance, walking to school");
+      foldMake($("ciCard"), "💧 Daily check-in", "20 seconds");
+      foldMake($("wkCard"), "🚶 Walk, run or hike", "Counts your minutes");
+      var lg = document.querySelector("#wToday .logc"); foldMake(lg, "🏸 Moved some other way?", "PE, sports, dance");
       Array.prototype.forEach.call(document.querySelectorAll("#vMe > .card"), function (c) {
         var e = c.querySelector(".eyebrow"), t = e ? e.textContent.trim() : ""; if (!t || /^(How moving makes you feel|This week)$/.test(t)) return;
-        var h = c.querySelector("h2, h3"); foldMake(c, t, h ? h.textContent.trim() : "");
+        var h = c.querySelector("h2, h3"), ico = FOLD_ICO[t] || "•"; foldMake(c, ico + " " + t, h ? h.textContent.trim() : "");
       });
+      var gp = document.querySelector("[data-fold-me]"); if (gp) foldMake(gp, "🌱 How the Guide grows", "");
     } catch (e) {}
   }
   setTimeout(foldInit, 0);
