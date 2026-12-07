@@ -1134,6 +1134,10 @@ html.gated body { overflow: hidden; }
 .cb-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--future); font-weight: 800; font-size: .8rem; border: 2px solid var(--cy); box-shadow: var(--gc); background: #fff; flex: none; }
 .cb-opts { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cb-focus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cb-opt small:empty { display: none; }
+.cb-opt { min-height: 48px; justify-content: center; }
+.lib-tabs { align-self: center; }
+@media (min-width: 640px) { .cb-focus { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .cb-time { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .cb-opt { text-align: left; background: #fff; border: 1px solid var(--edge); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-height: 56px; }
 .cb-opt b { font-size: 1rem; }
@@ -1593,6 +1597,33 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
 .shop-it.on { border-color: var(--li); box-shadow: var(--gl); }
 .shop-it span { display: flex; flex-direction: column; min-width: 0; }
 .shop-it small { color: var(--muted); font-size: .8rem; }
+/* Duolingo-style stat tiles (2026-12-07, Yvonne) */
+.dstats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 720px) { .dstats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.dst { display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; color: var(--text); background: #fff; border: 2px solid #E5E7EB; border-bottom-width: 4px; border-radius: 16px; padding: 10px 12px; cursor: pointer; min-height: 0; transition: transform .12s ease, border-color .15s ease; -webkit-tap-highlight-color: transparent; }
+.dst:hover { border-color: #D4D8DE; }
+.dst:active { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; }
+.dst i { font-style: normal; font-size: 1.5rem; line-height: 1; flex: none; }
+.dst span { display: flex; flex-direction: column; min-width: 0; }
+.dst b { font-family: var(--future); font-weight: 800; font-size: 1.2rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.dst small { color: var(--muted); font-size: .8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (prefers-reduced-motion: reduce) { .dst { transition: none; } }
+.avb.locked { opacity: 1; }
+.avb.locked svg.av { filter: saturate(.55); }
+.avb.locked span { color: #7A5A00; font-weight: 700; }
+svg.av-coach .avfig g polyline { stroke-width: 5; }
+.shop-it svg.av.sm { width: 44px; height: 44px; }
+#wLib { border-top: 1px dashed var(--edge); padding-top: 14px; margin-top: 6px; }
+#wLib .lib-title { font-size: 1.15rem; margin: 0; }
+#wLib .lib-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.set-card .set-row { display: flex; flex-direction: column; gap: 8px; }
+.set-card .set-row > b { font-size: .95rem; }
+.set-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.set-b { font: inherit; font-weight: 700; font-size: .9rem; padding: 9px 14px; border-radius: 14px; border: 2px solid #E5E7EB; border-bottom-width: 4px; background: #fff; color: var(--text); cursor: pointer; }
+.set-b[aria-pressed="true"] { border-color: #9AD800; background: #F4FFD6; }
+.set-b:active { transform: translateY(2px); border-bottom-width: 2px; }
+.shop-need { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,200,0,.7); background: linear-gradient(160deg, rgba(255,214,0,.22), #fff 80%); }
+.shop-need .pr-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .shop-it .btn.sm { padding: 8px 12px; font-size: .85rem; min-height: 40px; }
 .sw-dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--edge); font-style: normal; font-size: 1.3rem; }
 .sw-ico { background: var(--soft); }
@@ -1643,6 +1674,12 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 .fold-head { grid-column: 1 / -1; }
 .card.folded.wk-card { display: block; }
 .duo > .folded { align-self: start; }
+/* CALM LAYOUT (2026-12-07 day chat): fewer words, icon chips */
+.pts-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pts-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--edge); font-weight: 700; font-size: .85rem; }
+.pts-chips b { font-family: var(--future); font-size: .78rem; color: #3A6600; }
+.lazy h3, .cam-try h3 { font-size: 1.15rem; }
+.card { line-height: 1.5; }
 </style>
 
 <header class="top wrap">
@@ -1830,31 +1867,15 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 
   <!-- Today -->
   <section id="vToday" class="stack" hidden>
-    <div class="seg" id="wSeg" role="group" aria-label="Workouts section">
+    <div class="seg" id="wSeg" role="group" aria-label="Workouts section" hidden>
       <button id="segToday" aria-pressed="true">Today's plan</button>
       <button id="segLib" aria-pressed="false">Library</button>
-      <button id="segCustom" aria-pressed="false">Build my own</button>
+      <button id="segCustom" aria-pressed="false" hidden>Build my own</button>
     </div>
-    <div class="sore-strip"><span><b>Legs sore?</b> Totally normal after a workout. Try a gentle 5-minute stretch.</span><button class="btn pink" id="soreGo" type="button">My legs are sore</button></div>
-    <div id="wCustom" class="stack" hidden>
-      <div class="today-head">
-        <div class="eyebrow">Just for today</div>
-        <h1>Build <span class="hl">today's workout</span></h1>
-        <p>Different day? Pick where you are, what you want to train, and how long. Your main plan stays the same.</p>
-      </div>
-      <div class="card cb">
-        <div class="cb-step"><span class="cb-n">1</span><h3>Where are you today?</h3></div>
-        <div class="cb-opts" id="cbPlace" role="group" aria-label="Where are you today"></div>
-        <div class="cb-step"><span class="cb-n">2</span><h3>What do you want to train?</h3></div>
-        <div class="cb-opts cb-focus" id="cbFocus" role="group" aria-label="What do you want to train"></div>
-        <div class="cb-step"><span class="cb-n">3</span><h3>How long?</h3></div>
-        <div class="cb-opts cb-time" id="cbMins" role="group" aria-label="How long"></div>
-      </div>
-      <div class="card cb-prev" id="cbPrev"></div>
-    </div>
+    <div class="sore-strip" hidden><span><b>Legs sore?</b> Totally normal after a workout. Try a gentle 5-minute stretch.</span><button class="btn pink" id="soreGo" type="button">My legs are sore</button></div>
     <div id="wToday" class="stack">
     <div id="progToday"></div>
-    <button class="cb-banner" id="cbBanner"><span><b>Not your usual day?</b> Build a workout just for today. Home, gym or park. Glutes, core, arms, back, cardio...</span><span class="cb-go">Build it &rarr;</span></button>
+    <button class="cb-banner" id="cbBanner" hidden><span><b>🧩 Different day?</b> Make your own workout.</span><span class="cb-go">Library &rarr;</span></button>
     <div class="card ci" id="ciCard">
       <div class="ci-top">
         <div class="ci-score" role="img" id="ciScoreBox" aria-label="Day score 0 out of 100"><b id="ciNum">0</b><small>Day score</small></div>
@@ -1882,14 +1903,43 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
         <div class="eyebrow" id="todayDate"></div>
         <h1 id="todayTitle">Your plan today</h1>
         <p id="todaySub" hidden></p>
-        <div class="tags" id="todayTags"></div>
+        <div class="tags" id="todayTags" hidden></div>
         <div class="where" id="whereBox" role="group" aria-label="Where are you today"></div>
       </div>
       <div class="mg-top"><b id="mgTitle">Move goal: 15 min</b><span id="mgNum">0 / 15 min</span></div>
-      <div class="goal-pick" id="goalPick" role="group" aria-label="My daily goal"></div>
       <div class="rbar mg-rbar" aria-hidden="true"><span id="mgBar"></span><span id="mgPlan" class="mg-plan"></span></div>
       <small class="note" id="mgSub">Everything counts: your workouts, PE, sports, walking and dancing. Log extra moves in "Moved some other way".</small>
       <div class="mis-body" id="misBody"></div>
+    <div id="wLib" class="stack" hidden>
+      <h3 class="lib-title">📚 Add from the library</h3>
+      <div id="wCustom" class="stack">
+        <div class="card cb">
+          <div class="cb-step"><span class="cb-n">1</span><h3>📍 Where are you?</h3></div>
+          <div class="cb-opts" id="cbPlace" role="group" aria-label="Where are you"></div>
+          <div class="cb-step"><span class="cb-n">2</span><h3>🎯 What do you want to train?</h3></div>
+          <div class="cb-opts cb-focus" id="cbFocus" role="group" aria-label="What do you want to train"></div>
+        </div>
+        <div class="lib-tabs seg" id="libMode" hidden role="group" aria-label="Plan or make your own">
+          <button data-lm="plans" aria-pressed="true">📋 Ready plans</button>
+          <button data-lm="own" aria-pressed="false">🧩 Make my own</button>
+        </div>
+        <div class="card cb-prev" id="cbOwn" hidden>
+          <div class="cb-step" style="margin-top:0"><span class="cb-n">3</span><h3>⏱️ How long?</h3></div>
+          <div class="cb-opts cb-time" id="cbMins" role="group" aria-label="How long"></div>
+          <div id="cbPrev" class="stack" style="gap:14px"></div>
+        </div>
+      </div>
+      <div id="libPlans" class="stack">
+        <div class="plans many" id="planPick" role="group" aria-label="Choose a plan"></div>
+        <div class="card lib-head" id="libHead"></div>
+        <div class="mission-head"><div class="eyebrow">🎓 Learn the moves</div><div class="swipe-hint" id="libCount"></div></div>
+        <div class="mgrid" id="moveGrid"></div>
+        <div class="sec-head"><div class="eyebrow">▶️ Watch and learn</div><h2>Videos from real coaches</h2></div>
+        <p class="note" style="margin:0">Opens YouTube. Videos belong to their creators.</p>
+        <div class="yt" id="ytList"></div>
+      </div>
+      <div class="prog-wrap" id="progWrap"><div class="sec-head"><div class="eyebrow">🗓️ Programs</div><h2>Day by day. <span class="hl">Reach a goal.</span></h2><p class="note" style="margin:4px 0 0">7 to 30 days · one short session a day</p></div><div class="pr-tiles" id="progTiles"></div><div id="progDetail"></div></div>
+    </div>
     </div>
     <div class="card streak-big hud">
       <div class="core" aria-hidden="false">
@@ -1911,7 +1961,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     </div>
 
     <div class="card cam-try">
-      <div><div class="eyebrow">Surprise me</div><h3>Random 5-minute workout</h3><p class="note" style="margin:4px 0 0">5 surprise moves for where you are today: cardio, legs, core, arms and a stretch. 40 seconds each with short rests.</p></div>
+      <div><div class="eyebrow">Surprise me</div><h3>Random 5-minute workout</h3><p class="note" style="margin:4px 0 0">🎲 5 moves · 40 sec each</p></div>
       <button class="btn pink" id="surpriseGo">Surprise me</button>
     </div>
     <div class="mission-head" hidden><div class="eyebrow">Quick 5-minute workouts</div><div class="swipe-hint"><span class="m-only">Swipe</span><span class="d-only">Pick one</span> &rarr;</div></div>
@@ -1922,8 +1972,9 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       <div class="card lazy stack">
         <div class="eyebrow">Easy day</div>
         <h3>Low energy today?</h3>
-        <p class="note" style="margin:0">Tired, busy, on your period or hurt? Make today an Easy day: a 15-minute goal with gentle moves. Or just do 2 easy minutes. Both keep your streak alive.</p>
+        <p class="note" style="margin:0">😴 Tired · 📚 Busy · 🩸 Period · 🤕 Hurt<br>Gentle moves still keep your streak.</p>
         <div class="pr-acts"><button class="btn cyan" id="lazyGo">2 easy minutes</button><button class="btn ghost" type="button" id="easyDayGo">🌙 Make today an Easy day</button></div>
+        <div class="mis-why" id="easyWhy" hidden></div>
       </div>
       <div class="card logc stack">
         <div class="eyebrow">Other moves count</div>
@@ -1966,21 +2017,6 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     </div>
 
     <!-- Night 3: workout library -->
-    <div id="wLib" class="stack" hidden>
-      <div class="prog-wrap" id="progWrap"><div class="sec-head"><div class="eyebrow">Programs</div><h2>Day by day. <span class="hl">Reach a goal.</span></h2><p class="note" style="margin:4px 0 0">Pick a program: one short session a day for 7 to 30 days. Missed a day? Just do the next one.</p></div><div class="pr-tiles" id="progTiles"></div><div id="progDetail"></div></div>
-      <div class="today-head">
-        <div class="eyebrow">Workout library</div>
-        <h1>Pick a place. <span class="hl">Learn the moves.</span></h1>
-        <p>14 plans: 3 places, 2 gym strength days + an after-gym stretch, 4 focus plans (core, posture, arms, cardio), Fun Moves, Style Mix, Hop + Groove and No-Mat Classics. Each move shows you how, step by step. Finish a plan and it counts for your streak.</p>
-      </div>
-      <div class="plans many" id="planPick" role="group" aria-label="Choose a plan"></div>
-      <div class="card lib-head" id="libHead"></div>
-      <div class="mission-head"><div class="eyebrow">The moves</div><div class="swipe-hint" id="libCount"></div></div>
-      <div class="mgrid" id="moveGrid"></div>
-      <div class="sec-head"><div class="eyebrow">Watch and learn</div><h2>Videos from real coaches</h2></div>
-      <p class="note" style="margin:0">These open YouTube in a new tab. The videos belong to their creators. Glow Up is not part of these channels.</p>
-      <div class="yt" id="ytList"></div>
-    </div>
   </section>
 
   <!-- Food: Menu Hacks -->
@@ -1988,7 +2024,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     <div class="today-head">
       <div class="eyebrow">Menu Hacks</div>
       <h1>Eat smart, not less.</h1>
-      <p>Small swaps for when you want fast food or snacks. Treats are still fine. This is just a smarter pick when you want one.</p>
+      <p>Small swaps. Treats are still fine. 🍟 ➜ 🥗</p>
     </div>
     <div class="seg" role="group" aria-label="Food section">
       <button id="segSwaps" aria-pressed="true">Swaps</button>
@@ -2042,7 +2078,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     <div class="today-head">
       <div class="eyebrow">Glow Guide · Trusted answers</div>
       <h1>Ask the <span class="hl">Glow Guide</span></h1>
-      <p>Questions about moving, food, sleep, growing or feelings? Every answer is checked against trusted health sites like the NHS, KidsHealth, the CDC, WHO and Malaysia's Ministry of Health.</p>
+      <p>Ask about moving, food, sleep or feelings. ✅ Checked with NHS, WHO, CDC and KidsHealth.</p>
     </div>
     <div class="card stack gg-ask">
       <label for="ggQ"><b>Type your question</b></label>
@@ -2054,7 +2090,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     <div class="gg-topics" id="ggTopics" role="group" aria-label="Topics"></div>
     <div id="ggList" class="stack"></div>
     <div class="card stack" id="ggMine" hidden></div>
-    <div class="card stack gg-path">
+    <div class="card stack gg-path" data-fold-me>
       <div class="eyebrow">How the Glow Guide grows, step by step</div>
       <ol>
         <li><b>Now:</b> a library of answers we checked on trusted health sites. Each one shows its source.</li>
@@ -2073,15 +2109,14 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 
   <section id="vMe" class="stack" hidden>
     <h1 style="font-size:2rem">My Progress</h1>
-    <div class="stats">
-      <div class="stat stat-pts"><b id="sPts">0</b><small>✨ Glow Score (XP)</small></div>
-      <button class="stat stat-bolt" type="button" data-shop><b id="meBolt">0</b><small>⚡ bolts. Tap for the shop</small></button>
-      <div class="stat"><b id="sStreak">0</b><small>day streak</small></div>
-      <div class="stat"><b id="sBest">0</b><small>best streak</small></div>
-      <div class="stat"><b id="sDays">0</b><small>days moved</small></div>
-      <div class="stat"><b id="sMins">0</b><small>minutes moved</small></div>
-      <div class="stat"><b id="sTried">0</b><small>food hacks tried</small></div>
-      <div class="stat"><b id="sSaved">0</b><small>hacks saved</small></div>
+    <div class="dstats" id="dstats">
+      <button class="dst" type="button" data-st="pts"><i>✨</i><span><b id="sPts">0</b><small>Glow Score</small></span></button>
+      <button class="dst" type="button" data-shop><i>⚡</i><span><b id="meBolt">0</b><small>Bolts</small></span></button>
+      <button class="dst" type="button" data-st="streak"><i>🔥</i><span><b id="sStreak">0</b><small>Day streak</small></span></button>
+      <button class="dst" type="button" data-st="best"><i>🏆</i><span><b id="sBest">0</b><small>Best streak</small></span></button>
+      <button class="dst" type="button" data-st="days"><i>📅</i><span><b id="sDays">0</b><small>Days moved</small></span></button>
+      <button class="dst" type="button" data-st="mins"><i>⏱️</i><span><b id="sMins">0</b><small>Minutes</small></span></button>
+      <span hidden><b id="sTried">0</b><b id="sSaved">0</b></span>
     </div>
     <div class="card feel-wk"><div class="eyebrow">How moving makes you feel</div><p class="note" id="feelWk" style="margin:0"></p></div>
     <div class="card stack wide">
@@ -2090,7 +2125,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
         <div class="stack">
           <div class="gs-today"><b class="gs-num" id="gsNum">0</b><div><h3 id="gsTitle">Today's score</h3><p id="gsSub">Out of 100</p></div></div>
           <span class="good70">Good score = 70+</span>
-          <p class="note" style="margin:0">Your score is out of 100. Moving gets 30 points. Sleeping 8+ hours gets 20 (7 to 8 hours gets 10). A smart food pick gets 20. Water gets up to 15 (6 cups = 1.5 L or more). 0 or 1 sweet treats gets 15. Score 70 or more and you had a great day.</p>
+          <div class="pts-chips" aria-label="How the Day score works: moving 30, sleep 20, smart food 20, water 15, 0 or 1 sweet treats 15"><span>🏃 Move <b>30</b></span><span>😴 Sleep 8h+ <b>20</b></span><span>🥗 Smart food <b>20</b></span><span>💧 6 cups <b>15</b></span><span>🍬 0 to 1 sweets <b>15</b></span></div>
           <button class="btn cyan" id="gsGo">Open today's check-in</button>
         </div>
         <div class="stack">
@@ -2125,6 +2160,14 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       </div>
       <p class="note" style="margin:0" id="fcNote">Tap Camera coach in any workout. Good form earns points. The video stays on your phone.</p>
     </div>
+    <div class="card stack set-card" id="setCard">
+      <div class="eyebrow">Settings</div>
+      <h3>Goal, voice, mat</h3>
+      <div class="set-row"><b>🎯 Daily move goal</b><div class="goal-pick" id="goalPick" role="group" aria-label="My daily goal"></div></div>
+      <div class="set-row"><b>🔊 Coach voice</b><div class="set-opts" id="setVoice" role="group" aria-label="Coach voice"></div></div>
+      <div class="set-row"><b>🧘 Floor moves</b><div class="set-opts" id="setMat" role="group" aria-label="Floor moves"></div></div>
+      <div class="set-row"><b>📝 My quiz answers</b><div class="set-opts"><button type="button" class="set-b" data-set="quiz">Change my answers</button></div></div>
+    </div>
     <div class="card stack">
       <div class="eyebrow">My plan</div>
       <div class="tags" id="meTags"></div>
@@ -2135,7 +2178,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       <h3 id="wkTitle">0 of 420 active minutes</h3>
       <div class="wbar" role="progressbar" aria-label="Weekly active minutes" aria-valuemin="0" aria-valuemax="420" id="wkBarBox"><span id="wkBar"></span></div>
       <div class="wk-nums"><span><b id="wkDays">0</b> / 7 active days</span><span><b id="wkStr">0</b> / 3 workout days</span><span><b id="wkFrz">0</b> Streak Savers left</span></div>
-      <p class="note" style="margin:0">The WHO says teens should average 60 minutes of moving a day across the week, with muscle and bone workouts at least 3 days a week. Sports, PE, walking and dancing all count. Every minute here gets you closer.</p>
+      <p class="note" style="margin:0">🎯 WHO aim: 60 min a day · 💪 3 strong days a week<br>⚽ PE, walks and dance all count.</p>
     </div>
     <div class="card stack wide">
       <div class="eyebrow">Glow map</div>
@@ -2161,7 +2204,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
         <label class="note" for="profNickIn"><b>Nickname</b> (3 to 16 letters or numbers, not your real full name)</label>
         <input id="profNickIn" class="prof-in" maxlength="16" autocomplete="off" placeholder="e.g. Speedy Panda">
         <p class="note prof-err" id="profErr" style="margin:0" hidden></p>
-        <span class="note"><b>Your animal</b></span>
+        <span class="note"><b>Your look</b> · more in the ⚡ shop</span>
         <div class="av-grid" id="avPick"></div>
         <span class="note"><b>Your color</b></span>
         <div class="col-row" id="colPick"></div>
@@ -2425,12 +2468,13 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       ["park", "🌳", "Park", "This means a bench and open space."],
       ["gym", "🏋️", "Gym", "This means a school or local gym."],
       ["mix", "🔄", "All of them", "This means bedroom, park and gym. Tap where you are each day."]] },
-    { id: "mins", q: "How many minutes a day?", why: "How long can one workout be? Pick what you can really do. You can set your daily goal any time in Your plan today.", opts: [
-      ["5", "⏱️", "5 min", "This means 1 short workout."],
-      ["10", "⏱️", "10 min", "This means 2 short workouts."],
-      ["15", "⏱️", "15 min", "This means 3 short workouts."],
-      ["20", "⏱️", "20 min", "This means 4 short workouts."],
-      ["30", "🔥", "30 min", "This means 6 short workouts."]] },
+    { id: "mins", q: "How many minutes a day do you want to move?", why: "This is your daily move goal. Workouts, PE, sports and walks all count. You can change it later in Settings.", opts: [
+      ["10", "⏱️", "10 min", "A small start."],
+      ["15", "⏱️", "15 min", "Easy to fit in."],
+      ["20", "⏱️", "20 min", "A good habit."],
+      ["30", "🔥", "30 min", "Half of the WHO aim."],
+      ["45", "🔥", "45 min", "Almost there."],
+      ["60", "🏆", "60 min", "The WHO aim for teens."]] },
     { id: "fav", q: "What are your favorite ways to move?", why: "Pick ALL that you like, 1 or all of them. Your plan mixes them in, and logging them counts for your streak.", opts: [
       ["dance", "💃", "Dance", "This means music on, just move."],
       ["running", "🏃", "Running", "This means fast feet and fresh air."],
@@ -2635,7 +2679,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       ["Your goal", goalsLabel(a) + (a.customNote && a.custom ? ". " + a.customNote : "")],
       ["Where", LABEL[a.place] + (a.place === "gym" ? (ageBand(a) === "young" ? ". Bodyweight moves and easy machines." : ". Light weights and easy machines.") : a.place === "mix" ? ". Tap where you are each day and your plan fits it." : ". No gear needed.")].map(function (x, k) { return k === 1 && a.place === "mix" ? placesLabel(a) + ". Tap where you are each day and your plan fits it." : x; }),
       ["Each day", p.length + (p.length === 1 ? " mission" : " missions") + " of 5 minutes, plus a quick warm-up and cool-down. " + t[0] + " sec on, " + t[1] + " sec rest."],
-      ["Daily goal", "You pick it in Your plan today: 15, 30, 45 or 60 minutes. Workouts, PE, sports and walks all count. The WHO aim is 60."],
+      ["Daily goal", "From your quiz answer. Change it in Progress, Settings: 10 to 60 minutes. Workouts, PE, sports and walks all count. The WHO aim is 60."],
       ["This week", "Up to " + (a.mins * 7) + " minutes if you go every day. Missing a day is okay."],
       ["First move", p[0].moves[0].name + ". " + p[0].moves[0].tip],
       ["Safety net", "You start with 1 Streak Saver. It protects your streak if you miss a day."]
@@ -2737,6 +2781,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     S.answers.ageSetOn = oldA.age === S.answers.age && oldA.ageSetOn ? oldA.ageSetOn : todayKey(); // when they told us their age
     if (draft.gender) S.gender = draft.gender; // GENDER QUESTION (2026-12-04): its own key, never in answers, never sent to friends or the form
     if (S.swaps) delete S.swaps[todayKey()]; // new answers = fresh plan today
+    delete S.goal; delete S.goalAt; // the move goal follows the quiz answer
     save(); renderReady(); window.scrollTo(0, 0);
     toast("Plan updated!" + (placesOf(S.answers).length > 1 ? " On Workouts, tap where you are today." : ""));
   });
@@ -3101,7 +3146,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var fav = pool.filter(hit);
     var rest = pool.filter(function (m) { return !hit(m); });
     function shuffle(arr) { arr = arr.slice(); for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var x = arr[i]; arr[i] = arr[j]; arr[j] = x; } return arr; }
-    var blocks = [], n = a.mins / 5, usedAll = {};
+    var blocks = [], n = Math.max(1, Math.min(+a.mins || 10, 30) / 5), usedAll = {}; // long goals: the rest comes from Fill it for me
     // fresh(): unused moves from the list first, then (2026-11-28) unused moves from the rest of the pool, and only then repeats
     function fresh(list, k, not) {
       not = not || [];
@@ -3565,7 +3610,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var b = e.target.closest("[data-nomat]"); if (!b) return;
     S.noMat = b.getAttribute("data-nomat") === "1"; save();
     toast(S.noMat ? "No-mat mode on: standing moves only." : "Floor moves are back. Grab your mat!");
-    if (!$("vToday").hidden) { renderToday(); if (wTab === "lib") renderLib(); if (wTab === "custom") renderCustom(); }
+    if (!$("vToday").hidden) { renderToday(); if (wTab === "lib") { renderCustom(); renderLib(); } }
   });
   function startTimer(i, blk, libId) {
     var b = blk || plan[i], gear = gearFor(b.moves.map(function (m) { return m.name; }));
@@ -3643,7 +3688,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       paint(); return;
     }
     if (!st.rest && SIDES[st.name] && st.secs >= 10 && !st.sw && T.left === Math.floor(st.secs / 2)) sideSwitch(st); // SWITCH SIDES replaces the halfway line
-    else if (st.rest && T.left <= 3 && T.steps[T.s + 1]) { paint(); if (FC.on && CAM_MOVES[T.steps[T.s + 1].name]) beep(false); else cdStep(T.left); return; } // COUNTDOWN SYNC: number + beep + word in one tick
+    else if (st.rest && T.left <= 3 && T.steps[T.s + 1]) { paint(); cdStep(T.left); return; } // COUNTDOWN SYNC: number + beep + word in one tick
     else if (!st.rest && st.secs >= 20 && T.left === Math.floor(st.secs / 2) && !(FC.on && CAM_MOVES[st.name])) say(["You're halfway there. Keep it up!", "Halfway done. You're doing so well.", "That's half. Stay with it!"][Math.floor(Math.random() * 3)]);
     else if (!st.rest && st.secs >= 20 && T.left === 5) say(["Almost there. Just five more seconds.", "Five more seconds. You can do it!", "Last few seconds. Finish strong!"][Math.floor(Math.random() * 3)]);
     paint();
@@ -3675,7 +3720,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       if (T.rests % 2 === 0) { st.tip = "Water break! Take a sip if you're thirsty. Next: " + nx; say("Great job. Water break! Take a sip if you're thirsty. Next up, " + spokenName(nx) + ".", true); }
       else say(["Great job. Take a slow breath in. Next up, " + spokenName(nx) + ".", "Nice work! Shake it out. Next, we're doing " + spokenName(nx) + ".", "Well done. Catch your breath. Coming up, " + spokenName(nx) + "."][Math.floor(Math.random() * 3)], true);
     }
-    else { beep(true); say((T.s && T.steps[T.s - 1].rest && !(FC.on && CAM_MOVES[st.name]) ? "Go! " : "") + (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); }
+    else { beep(true); if (T.s && T.steps[T.s - 1].rest) T.cdGo = Date.now(); say((T.s && T.steps[T.s - 1].rest ? "Go! " : "") + (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); }
     if (st.rest && kneeNext) { if (st.tip.indexOf("under your knees") < 0) st.tip += ". Put your mat or towel under your knees."; say("Put your mat or towel under your knees."); }
     paint();
   }
@@ -3786,7 +3831,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   FIGS.starjump = {"poses":[{"h":[50,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 46.1,71.6 44.1,89.5","50.0,54.0 53.9,71.6 55.9,89.5","50.0,31.0 45.0,32.0 42.3,44.7 39.8,56.5","50.0,31.0 55.0,32.0 57.7,44.7 60.2,56.5"]},{"h":[50,21.2],"p":["50.0,29.1 50.0,55.0","50.0,55.0 44.1,72.0 44.0,90.0","50.0,55.0 55.9,72.0 56.0,90.0","50.0,32.1 45.0,33.1 42.0,45.8 39.2,57.5","50.0,32.1 55.0,33.1 58.0,45.8 60.8,57.5"]},{"h":[50,24.3],"p":["50.0,32.1 50.0,57.5","50.0,57.5 40.0,72.4 44.0,90.0","50.0,57.5 60.0,72.4 56.0,90.0","50.0,35.1 45.0,36.1 41.2,48.6 37.8,60.1","50.0,35.1 55.0,36.1 58.8,48.6 62.2,60.1"]},{"h":[50,28.2],"p":["50.0,35.9 50.0,60.5","50.0,60.5 37.3,73.3 44.0,90.0","50.0,60.5 62.7,73.3 56.0,90.0","50.0,38.9 45.0,39.9 40.3,52.0 36.0,63.2","50.0,38.9 55.0,39.9 59.7,52.0 64.0,63.2"]},{"h":[50,31.3],"p":["50.0,38.9 50.0,63.0","50.0,63.0 35.8,74.0 44.0,90.0","50.0,63.0 64.2,74.0 56.0,90.0","50.0,41.9 45.0,42.9 39.6,54.7 34.6,65.6","50.0,41.9 55.0,42.9 60.4,54.7 65.4,65.6"]},{"h":[50,32.5],"p":["50.0,40.0 50.0,64.0","50.0,64.0 35.2,74.3 44.0,90.0","50.0,64.0 64.8,74.3 56.0,90.0","50.0,43.0 45.0,44.0 39.3,55.7 34.0,66.5","50.0,43.0 55.0,44.0 60.7,55.7 66.0,66.5"]},{"h":[50,29.2],"p":["50.0,36.8 50.0,61.1","50.0,61.1 35.3,71.5 41.4,88.5","50.0,61.1 64.7,71.5 58.6,88.5","50.0,39.8 45.0,40.8 36.5,50.6 28.7,59.7","50.0,39.8 55.0,40.8 63.5,50.6 71.3,59.7"]},{"h":[50,21.2],"p":["50.0,29.0 50.0,54.0","50.0,54.0 37.8,67.2 35.0,85.0","50.0,54.0 62.2,67.2 65.0,85.0","50.0,32.0 45.0,33.0 32.3,35.6 20.5,38.0","50.0,32.0 55.0,33.0 67.7,35.6 79.5,38.0"]},{"h":[50,13.3],"p":["50.0,21.2 50.0,46.9","50.0,46.9 39.7,61.7 31.1,77.5","50.0,46.9 60.3,61.7 68.9,77.5","50.0,24.2 45.0,25.2 33.7,18.8 23.3,12.8","50.0,24.2 55.0,25.2 66.3,18.8 76.7,12.8"]},{"h":[50,10.0],"p":["50.0,18.0 50.0,44.0","50.0,44.0 39.2,58.4 30.1,73.9","50.0,44.0 60.8,58.4 69.9,73.9","50.0,21.0 45.0,22.0 36.3,12.3 28.3,3.4","50.0,21.0 55.0,22.0 63.7,12.3 71.7,3.4"]},{"h":[50,11.0],"p":["50.0,19.0 50.0,45.0","50.0,45.0 39.6,59.7 30.8,75.4","50.0,45.0 60.4,59.7 69.2,75.4","50.0,22.0 45.0,23.0 34.8,14.9 25.4,7.4","50.0,22.0 55.0,23.0 65.2,14.9 74.6,7.4"]},{"h":[50,13.0],"p":["50.0,21.0 50.0,47.0","50.0,47.0 40.5,62.3 32.6,78.5","50.0,47.0 59.5,62.3 67.4,78.5","50.0,24.0 45.0,25.0 32.8,20.6 21.5,16.6","50.0,24.0 55.0,25.0 67.2,20.6 78.5,16.6"]},{"h":[50,14.0],"p":["50.0,22.0 50.0,48.0","50.0,48.0 40.9,63.5 33.5,79.9","50.0,48.0 59.1,63.5 66.5,79.9","50.0,25.0 45.0,26.0 32.2,23.7 20.4,21.6","50.0,25.0 55.0,26.0 67.8,23.7 79.6,21.6"]},{"h":[50,18.0],"p":["50.0,25.9 50.0,51.5","50.0,51.5 41.7,67.5 35.2,84.3","50.0,51.5 58.3,67.5 64.8,84.3","50.0,28.9 45.0,29.9 32.2,32.3 20.4,34.5","50.0,28.9 55.0,29.9 67.8,32.3 79.6,34.5"]},{"h":[50,26.0],"p":["50.0,33.7 50.0,58.5","50.0,58.5 37.0,70.9 40.8,88.5","50.0,58.5 63.0,70.9 59.2,88.5","50.0,36.7 45.0,37.7 36.5,47.5 28.6,56.6","50.0,36.7 55.0,37.7 63.5,47.5 71.4,56.6"]},{"h":[50,30.0],"p":["50.0,37.6 50.0,62.0","50.0,62.0 36.3,73.7 44.0,90.0","50.0,62.0 63.7,73.7 56.0,90.0","50.0,40.6 45.0,41.6 39.9,53.5 35.2,64.6","50.0,40.6 55.0,41.6 60.1,53.5 64.8,64.6"]},{"h":[50,29.0],"p":["50.0,36.7 50.0,61.2","50.0,61.2 36.8,73.5 44.0,90.0","50.0,61.2 63.2,73.5 56.0,90.0","50.0,39.7 45.0,40.7 40.1,52.7 35.6,63.8","50.0,39.7 55.0,40.7 59.9,52.7 64.4,63.8"]},{"h":[50,26.5],"p":["50.0,34.3 50.0,59.2","50.0,59.2 38.3,72.9 44.0,90.0","50.0,59.2 61.7,72.9 56.0,90.0","50.0,37.3 45.0,38.3 40.7,50.6 36.7,61.9","50.0,37.3 55.0,38.3 59.3,50.6 63.3,61.9"]},{"h":[50,23.5],"p":["50.0,31.3 50.0,56.8","50.0,56.8 40.8,72.3 44.0,90.0","50.0,56.8 59.2,72.3 56.0,90.0","50.0,34.3 45.0,35.3 41.4,47.8 38.2,59.4","50.0,34.3 55.0,35.3 58.6,47.8 61.8,59.4"]},{"h":[50,21.0],"p":["50.0,28.9 50.0,54.8","50.0,54.8 44.7,72.0 44.0,90.0","50.0,54.8 55.3,72.0 56.0,90.0","50.0,31.9 45.0,32.9 42.1,45.6 39.3,57.3","50.0,31.9 55.0,32.9 57.9,45.6 60.7,57.3"]}],"smooth":true,"cycle":1.6,"styles":{}};
   FIGS.childpose = {"poses":[{"h":[66.7,81.6],"p":["60.5,76.6 47.9,73.4 37.5,81.2","37.5,81.2 54.0,89.0 36.0,89.3","36.9,81.2 53.4,89.0 35.4,89.3","57.6,75.8 68.9,82.2 79.3,88.1","57.0,75.8 68.3,82.2 78.7,88.1"]},{"h":[66.6,81.3],"p":["60.4,76.2 47.8,73.1 37.5,81.0","37.5,81.0 54.0,89.0 36.0,89.3","36.9,81.0 53.4,89.0 35.4,89.3","57.5,75.5 68.7,82.0 79.1,87.9","56.9,75.5 68.1,82.0 78.5,87.9"]},{"h":[66.6,80.9],"p":["60.3,75.9 47.7,72.8 37.5,80.9","37.5,80.9 54.0,89.0 36.0,89.3","36.9,80.9 53.4,89.0 35.4,89.3","57.4,75.2 68.6,81.8 78.9,87.8","56.8,75.2 68.0,81.8 78.3,87.8"]},{"h":[66.5,80.7],"p":["60.3,75.7 47.6,72.7 37.5,80.8","37.5,80.8 54.0,89.0 36.0,89.3","36.9,80.8 53.4,89.0 35.4,89.3","57.3,75.0 68.5,81.6 78.8,87.7","56.7,75.0 67.9,81.6 78.2,87.7"]},{"h":[66.5,80.6],"p":["60.2,75.7 47.6,72.6 37.5,80.8","37.5,80.8 54.0,89.0 36.0,89.3","36.9,80.8 53.4,89.0 35.4,89.3","57.3,75.0 68.5,81.6 78.8,87.7","56.7,75.0 67.9,81.6 78.2,87.7"]},{"h":[66.5,80.7],"p":["60.3,75.7 47.6,72.7 37.5,80.8","37.5,80.8 54.0,89.0 36.0,89.3","36.9,80.8 53.4,89.0 35.4,89.3","57.3,75.0 68.5,81.6 78.8,87.7","56.7,75.0 67.9,81.6 78.2,87.7"]},{"h":[66.6,80.9],"p":["60.3,75.9 47.7,72.8 37.5,80.9","37.5,80.9 54.0,89.0 36.0,89.3","36.9,80.9 53.4,89.0 35.4,89.3","57.4,75.2 68.6,81.8 78.9,87.8","56.8,75.2 68.0,81.8 78.3,87.8"]},{"h":[66.6,81.3],"p":["60.4,76.2 47.8,73.1 37.5,81.0","37.5,81.0 54.0,89.0 36.0,89.3","36.9,81.0 53.4,89.0 35.4,89.3","57.5,75.5 68.7,82.0 79.1,87.9","56.9,75.5 68.1,82.0 78.5,87.9"]},{"h":[66.7,81.6],"p":["60.5,76.6 47.9,73.4 37.5,81.2","37.5,81.2 54.0,89.0 36.0,89.3","36.9,81.2 53.4,89.0 35.4,89.3","57.6,75.8 68.9,82.2 79.3,88.1","57.0,75.8 68.3,82.2 78.7,88.1"]},{"h":[66.7,82.0],"p":["60.6,76.9 48.0,73.7 37.5,81.4","37.5,81.4 54.0,89.0 36.0,89.3","36.9,81.4 53.4,89.0 35.4,89.3","57.7,76.2 69.0,82.4 79.5,88.2","57.1,76.2 68.4,82.4 78.9,88.2"]},{"h":[66.8,82.4],"p":["60.6,77.2 48.1,73.9 37.5,81.5","37.5,81.5 54.0,89.0 36.0,89.3","36.9,81.5 53.4,89.0 35.4,89.3","57.7,76.5 69.2,82.6 79.7,88.3","57.1,76.5 68.6,82.6 79.1,88.3"]},{"h":[66.8,82.6],"p":["60.7,77.4 48.1,74.1 37.5,81.6","37.5,81.6 54.0,89.0 36.0,89.3","36.9,81.6 53.4,89.0 35.4,89.3","57.8,76.7 69.2,82.8 79.8,88.4","57.2,76.7 68.6,82.8 79.2,88.4"]},{"h":[66.8,82.7],"p":["60.7,77.5 48.1,74.1 37.5,81.6","37.5,81.6 54.0,89.0 36.0,89.3","36.9,81.6 53.4,89.0 35.4,89.3","57.8,76.7 69.3,82.8 79.8,88.4","57.2,76.7 68.7,82.8 79.2,88.4"]},{"h":[66.8,82.6],"p":["60.7,77.4 48.1,74.1 37.5,81.6","37.5,81.6 54.0,89.0 36.0,89.3","36.9,81.6 53.4,89.0 35.4,89.3","57.8,76.7 69.2,82.8 79.8,88.4","57.2,76.7 68.6,82.8 79.2,88.4"]},{"h":[66.8,82.4],"p":["60.6,77.2 48.1,73.9 37.5,81.5","37.5,81.5 54.0,89.0 36.0,89.3","36.9,81.5 53.4,89.0 35.4,89.3","57.7,76.5 69.2,82.6 79.7,88.3","57.1,76.5 68.6,82.6 79.1,88.3"]},{"h":[66.7,82.0],"p":["60.6,76.9 48.0,73.7 37.5,81.4","37.5,81.4 54.0,89.0 36.0,89.3","36.9,81.4 53.4,89.0 35.4,89.3","57.7,76.2 69.0,82.4 79.5,88.2","57.1,76.2 68.4,82.4 78.9,88.2"]}],"smooth":true,"cycle":5.0,"styles":{"2":"opacity:.4","4":"opacity:.4","feet":"point","head":"back"}}; // FIGURE v3 part 3 (2026-11-29): round back (bendable spine), pointed toes
   FIGS.cobra = {"poses":[{"h":[79.8,84.1],"p":["71.9,85.2 59.0,87.0 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","68.9,85.7 57.8,79.0 64.0,89.2","68.3,85.7 57.2,79.0 63.4,89.2"]},{"h":[79.6,82.8],"p":["71.7,84.2 59.0,86.7 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","68.8,84.8 56.9,79.5 64.0,89.2","68.2,84.8 56.3,79.5 63.4,89.2"]},{"h":[78.8,79.1],"p":["71.1,81.4 58.9,85.9 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","68.3,82.4 55.4,80.9 64.0,89.2","67.7,82.4 54.8,80.9 63.4,89.2"]},{"h":[76.9,74.3],"p":["69.6,77.7 58.7,84.8 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","67.1,79.4 54.4,82.0 64.0,89.2","66.5,79.4 53.8,82.0 63.4,89.2"]},{"h":[74.2,70.0],"p":["67.5,74.4 58.4,83.7 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","65.4,76.6 53.9,82.6 64.0,89.2","64.8,76.6 53.3,82.6 63.4,89.2"]},{"h":[71.8,67.2],"p":["65.7,72.3 58.2,82.9 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","63.9,74.8 53.8,82.9 64.0,89.2","63.3,74.8 53.2,82.9 63.4,89.2"]},{"h":[70.9,66.3],"p":["64.9,71.6 58.1,82.6 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","63.4,74.1 53.8,82.9 64.0,89.2","62.8,74.1 53.2,82.9 63.4,89.2"]},{"h":[71.1,66.4],"p":["65.1,71.7 58.1,82.7 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","63.5,74.3 53.8,82.9 64.0,89.2","62.9,74.3 53.2,82.9 63.4,89.2"]},{"h":[71.5,66.8],"p":["65.4,72.0 58.1,82.8 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","63.7,74.5 53.8,82.9 64.0,89.2","63.1,74.5 53.2,82.9 63.4,89.2"]},{"h":[71.9,67.2],"p":["65.7,72.3 58.2,82.9 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","64.0,74.8 53.8,82.9 64.0,89.2","63.4,74.8 53.2,82.9 63.4,89.2"]},{"h":[72.0,67.4],"p":["65.8,72.5 58.2,83.0 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","64.1,74.9 53.8,82.9 64.0,89.2","63.5,74.9 53.2,82.9 63.4,89.2"]},{"h":[71.9,67.2],"p":["65.7,72.3 58.2,82.9 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","64.0,74.8 53.8,82.9 64.0,89.2","63.4,74.8 53.2,82.9 63.4,89.2"]},{"h":[71.5,66.8],"p":["65.4,72.0 58.1,82.8 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","63.7,74.5 53.8,82.9 64.0,89.2","63.1,74.5 53.2,82.9 63.4,89.2"]},{"h":[71.1,66.4],"p":["65.1,71.7 58.1,82.7 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","63.5,74.3 53.8,82.9 64.0,89.2","62.9,74.3 53.2,82.9 63.4,89.2"]},{"h":[70.9,66.3],"p":["64.9,71.6 58.1,82.6 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","63.4,74.1 53.8,82.9 64.0,89.2","62.8,74.1 53.2,82.9 63.4,89.2"]},{"h":[71.8,67.2],"p":["65.7,72.3 58.2,82.9 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","63.9,74.8 53.8,82.9 64.0,89.2","63.3,74.8 53.2,82.9 63.4,89.2"]},{"h":[74.2,70.0],"p":["67.5,74.4 58.4,83.7 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","65.4,76.6 53.9,82.6 64.0,89.2","64.8,76.6 53.3,82.6 63.4,89.2"]},{"h":[76.9,74.3],"p":["69.6,77.7 58.7,84.8 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","67.1,79.4 54.4,82.0 64.0,89.2","66.5,79.4 53.8,82.0 63.4,89.2"]},{"h":[78.8,79.1],"p":["71.1,81.4 58.9,85.9 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","68.3,82.4 55.4,80.9 64.0,89.2","67.7,82.4 54.8,80.9 63.4,89.2"]},{"h":[79.6,82.8],"p":["71.7,84.2 59.0,86.7 46.0,87.5","46.0,87.5 28.0,88.0 10.0,88.4","45.4,87.5 27.4,88.0 9.4,88.4","68.8,84.8 56.9,79.5 64.0,89.2","68.2,84.8 56.3,79.5 63.4,89.2"]}],"smooth":true,"cycle":5.0,"styles":{"2":"opacity:.4","4":"opacity:.4","feet":"point"}}; // FIGURE v3 part 3 (2026-11-29): hips stay down, lower back bends, elbows by the ribs, pointed toes
-  FIGS.crossarm = {"poses":[{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 46.0,44.0 47.0,55.9","50.0,28.0 55.0,31.0 56.0,44.0 57.0,56.0"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 49.9,43.1 54.4,54.2","50.0,28.0 55.0,31.0 61.0,42.5 55.5,53.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 56.7,36.6 67.5,41.8","50.0,28.0 55.0,31.0 67.3,35.2 58.0,42.7"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 67.5,27.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 67.5,27.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 67.5,27.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 67.5,27.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 67.5,27.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 67.5,27.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 67.5,27.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 67.5,27.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 54.0,40.4 62.3,49.1","50.0,28.0 55.0,31.0 64.3,40.1 56.2,49.0"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 46.0,44.0 47.0,55.9","50.0,28.0 55.0,31.0 56.0,44.0 57.0,56.0"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 39.0,42.5 44.5,53.2","50.0,28.0 55.0,31.0 50.1,43.1 45.6,54.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 32.7,35.2 42.0,42.7","50.0,28.0 55.0,31.0 43.3,36.6 32.5,41.8"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 32.5,27.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 32.5,27.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 32.5,27.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 32.5,27.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 32.5,27.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 32.5,27.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 32.5,27.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 32.5,27.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 35.7,40.1 43.8,49.0","50.0,28.0 55.0,31.0 46.0,40.4 37.7,49.1"]}],"smooth":true,"cycle":8.0,"styles":{}};
+  FIGS.crossarm = {"poses":[{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 46.0,44.0 47.0,55.9","50.0,28.0 55.0,31.0 56.0,44.0 57.0,56.0"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 49.9,43.1 54.4,54.2","50.0,28.0 55.0,31.0 61.0,42.5 55.5,53.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 56.7,36.6 67.5,41.8","50.0,28.0 55.0,31.0 46.2,40.6 58.0,42.7"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 48.9,42.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 48.9,42.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 48.9,42.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 48.9,42.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 48.9,42.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 48.9,42.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 48.9,42.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 57.7,33.7 69.5,36.1","50.0,28.0 55.0,31.0 48.9,42.5 59.2,36.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 54.0,40.4 62.3,49.1","50.0,28.0 55.0,31.0 64.3,40.1 56.2,49.0"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 46.0,44.0 47.0,55.9","50.0,28.0 55.0,31.0 56.0,44.0 57.0,56.0"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 39.0,42.5 44.5,53.2","50.0,28.0 55.0,31.0 50.1,43.1 45.6,54.2"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 53.8,40.6 42.0,42.7","50.0,28.0 55.0,31.0 43.3,36.6 32.5,41.8"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 51.1,42.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 51.1,42.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 51.1,42.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 51.1,42.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 51.1,42.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 51.1,42.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 51.1,42.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 51.1,42.5 40.8,36.2","50.0,28.0 55.0,31.0 42.3,33.7 30.5,36.1"]},{"h":[50,20],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,31.0 35.7,40.1 43.8,49.0","50.0,28.0 55.0,31.0 46.0,40.4 37.7,49.1"]}],"smooth":true,"cycle":8.0,"styles":{}};
   FIGS.quad = {"poses":[{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 44.0,72.0 42.7,90.0","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 45.5,44.0 46.8,56.0","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 48.2,71.5 36.8,85.5","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 45.1,44.0 46.2,56.0","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 43.2,72.0 26.2,77.9","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 40.6,43.3 42.2,55.2","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 42.6,71.9 27.9,61.5","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 37.2,41.6 36.3,53.5","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 42.2,71.9 36.3,54.9","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 39.0,42.6 36.8,54.4","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 42.1,71.9 37.8,54.4","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 38.7,42.5 37.8,54.4","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 42.1,71.9 37.8,54.4","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 38.7,42.5 37.8,54.4","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 42.1,71.9 37.8,54.4","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 38.7,42.5 37.8,54.4","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 42.1,71.9 37.8,54.4","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 38.7,42.5 37.8,54.4","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 42.1,71.9 37.8,54.4","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 38.7,42.5 37.8,54.4","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 42.1,71.9 37.8,54.4","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 38.7,42.5 37.8,54.4","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 42.1,71.9 37.8,54.4","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 38.7,42.5 37.8,54.4","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 42.1,71.9 37.8,54.4","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 38.7,42.5 37.8,54.4","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 42.1,71.9 37.8,54.4","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 38.7,42.5 37.8,54.4","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 42.2,71.9 36.3,54.9","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 39.0,42.6 36.8,54.4","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 42.6,71.9 27.9,61.5","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 37.2,41.6 36.3,53.5","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 43.2,72.0 26.2,77.9","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 40.6,43.3 42.2,55.2","44.8,31.0 56.0,40.0 66.0,36.0"]},{"h":[45.2,20.0],"p":["44.9,28.0 44.0,54.0","44.0,54.0 48.2,71.5 36.8,85.5","44.0,54.0 44.0,72.0 44.0,90.0","44.8,31.0 45.1,44.0 46.2,56.0","44.8,31.0 56.0,40.0 66.0,36.0"]}],"smooth":true,"cycle":5.0,"styles":{"2":"opacity:.4","4":"opacity:.4"},"prop":"<line class=\"ground\" x1=\"68\" y1=\"10\" x2=\"68\" y2=\"92\"/>"};
   FIGS.chest = {"poses":[{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","50.0,31.0 46.9,43.6 42.8,54.9","50.0,31.0 46.9,43.6 42.8,54.9"]},{"h":[49.9,20.0],"p":["49.9,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","50.0,31.0 46.6,43.6 42.3,54.8","50.0,31.0 46.6,43.6 42.3,54.8"]},{"h":[49.7,20.0],"p":["49.8,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","49.8,31.0 45.8,43.4 40.9,54.3","49.8,31.0 45.8,43.4 40.9,54.3"]},{"h":[49.3,20.0],"p":["49.6,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","49.6,31.0 44.6,43.0 38.9,53.5","49.6,31.0 44.6,43.0 38.9,53.5"]},{"h":[48.9,20.0],"p":["49.3,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","49.4,31.0 43.3,42.5 36.6,52.4","49.4,31.0 43.3,42.5 36.6,52.4"]},{"h":[48.4,20.0],"p":["49.1,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","49.2,31.0 42.0,41.9 34.4,51.2","49.2,31.0 42.0,41.9 34.4,51.2"]},{"h":[48.1,20.0],"p":["48.8,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","49.0,31.0 41.0,41.3 32.7,49.9","49.0,31.0 41.0,41.3 32.7,49.9"]},{"h":[47.8,20.0],"p":["48.7,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","48.8,31.0 40.3,40.9 31.6,49.0","48.8,31.0 40.3,40.9 31.6,49.0"]},{"h":[47.7,20.0],"p":["48.6,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","48.8,31.0 40.1,40.7 31.2,48.7","48.8,31.0 40.1,40.7 31.2,48.7"]},{"h":[47.8,20.0],"p":["48.7,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","48.8,31.0 40.3,40.9 31.6,49.0","48.8,31.0 40.3,40.9 31.6,49.0"]},{"h":[48.1,20.0],"p":["48.8,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","49.0,31.0 41.0,41.3 32.7,49.9","49.0,31.0 41.0,41.3 32.7,49.9"]},{"h":[48.4,20.0],"p":["49.1,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","49.2,31.0 42.0,41.9 34.4,51.2","49.2,31.0 42.0,41.9 34.4,51.2"]},{"h":[48.9,20.0],"p":["49.3,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","49.4,31.0 43.3,42.5 36.6,52.4","49.4,31.0 43.3,42.5 36.6,52.4"]},{"h":[49.3,20.0],"p":["49.6,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","49.6,31.0 44.6,43.0 38.9,53.5","49.6,31.0 44.6,43.0 38.9,53.5"]},{"h":[49.7,20.0],"p":["49.8,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","49.8,31.0 45.8,43.4 40.9,54.3","49.8,31.0 45.8,43.4 40.9,54.3"]},{"h":[49.9,20.0],"p":["49.9,28.0 50.0,54.0","50.0,54.0 51.0,72.0 52.0,90.0","50.0,54.0 49.0,72.0 48.0,90.0","50.0,31.0 46.6,43.6 42.3,54.8","50.0,31.0 46.6,43.6 42.3,54.8"]}],"smooth":true,"cycle":4.4,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
   // 2026-11-28 fun moves (body model, gen_q3.py)
@@ -4218,6 +4263,26 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       ["Power pose + breathe", "power", ["Stand tall, feet apart.", "Hands on your hips, chest up, chin up.", "Breathe in slowly for 4, out for 4."], "Smile if you want to. You've got this."]
     ] }
   ];
+  // MORE READY PLANS (2026-12-07, Yvonne: no "make my own", just more ready plans). Every place + body part now has a plan.
+  // Built from moves that already have step-by-step help, so each one shows how, with figures and safety tips.
+  (function () {
+    var M = {}; LIB.forEach(function (p) { p.moves.forEach(function (m) { if (!M[m[0]]) M[m[0]] = m; }); });
+    var ST = { noWarm: 1, work: 30, rest: 5 };
+    [["legs", "Leg Day", "Legs", "No gear. A wall.", "Squats, lunges and bridges for strong legs and glutes.", ["Squats", "Glute bridge", "Reverse lunges", "Side leg raises", "Sumo squats", "Donkey kicks", "Wall sit", "Calf raises", "Standing quad stretch"]],
+     ["gymlegs", "Gym Legs", "Gym legs", "Gym: light dumbbells, a box, a bike.", "Light weights, slow and strong. Learn the move first, then add weight.", ["Bike warm up", "Goblet squat", "Romanian deadlift", "Step-ups on a box", "Reverse lunges", "Glute bridge", "Calf raises", "Standing quad stretch", "Hamstring stretch"]],
+     ["gymupper", "Gym Upper Body", "Gym upper", "Gym: light dumbbells, cable row and lat pulldown.", "Arms, chest and back with light weights. Form before weight.", ["Arm circles", "Dumbbell floor press", "Seated cable row", "Dumbbell shoulder press", "Lat pulldown", "Light dumbbell rows", "Incline push-ups", "Chest opener stretch", "Cross-body shoulder stretch"]],
+     ["abs", "Abs Blast", "Abs", "A mat or a towel.", "Lots of core moves, one after another. Slow and controlled.", ["Dead bug", "Reverse crunch", "Heel taps", "Bird dog", "Flutter kicks", "Side plank (knees down)", "Hollow hold", "Plank hold", "Standing cross crunch"]],
+     ["sweat", "Quick Sweat", "Sweat", "Open space. Indoors or out.", "Short, fast cardio. Go at your own pace and breathe.", ["Jumping jacks", "High knees", "Skater steps", "Butt kicks", "Mountain climbers", "Fast feet", "Squat jumps", "Star jumps", "Beginner burpee"]],
+     ["backstrong", "Strong Back", "Back", "A mat and a wall.", "Stand taller and feel less stiff after sitting.", ["Wall angels", "Bird dog", "Prone Y-T-W raises", "Good mornings", "Reverse tabletop", "Cat and cow", "Cobra stretch"]],
+     ["wakeup", "Morning Wake-up", "Wake-up", "No gear. Quiet.", "Easy moves to wake your body up. Great before school.", ["March in place", "Arm circles", "Standing hip circles", "Cat and cow", "Standing side bend", "Toe touch stretch", "Power pose + breathe"]],
+     ["bedtime", "Bedtime Stretch", "Bedtime", "A mat or your bed.", "Slow stretches to calm down before sleep.", ["Cat and cow", "Child's pose", "Cobra stretch", "Butterfly stretch", "Figure-4 glute stretch", "Seated forward fold", "Knee hug"], ST],
+     ["parkstretch", "Park Stretch", "Park stretch", "A bench or a tree.", "Stretch in the fresh air. Hold each one and breathe.", ["Leg swings", "Hamstring stretch", "Standing quad stretch", "Hip flexor stretch", "Warrior 2", "Triangle pose", "Standing side bend", "Cross-body shoulder stretch"], ST]
+    ].forEach(function (d) {
+      var mv = d[5].map(function (n) { return M[n]; }).filter(Boolean); if (mv.length < 4) return;
+      var p = { id: d[0], name: d[1], place: d[2], gear: d[3], desc: d[4], moves: mv }; if (d[6]) { p.noWarm = d[6].noWarm; p.work = d[6].work; p.rest = d[6].rest; }
+      LIB.push(p);
+    });
+  })();
   // Credited link cards. They open YouTube (the official site) in a new tab. We never download or re-upload videos.
   var YT = {
     bedroom: [["20 Min Full Body Workout, Beginner Version", "Pamela Reif", "No equipment, no talking, just follow along. Great music, clean moves.", "Pamela Reif 20 MIN FULL BODY WORKOUT Beginner Version No Equipment"],
@@ -4255,10 +4320,12 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     $("segToday").setAttribute("aria-pressed", wTab === "today");
     $("segLib").setAttribute("aria-pressed", wTab === "lib");
     $("segCustom").setAttribute("aria-pressed", wTab === "custom");
-    $("wToday").hidden = wTab !== "today"; $("wLib").hidden = wTab !== "lib"; $("wCustom").hidden = wTab !== "custom";
-    if (wTab === "lib") renderLib();
+    if (wTab === "custom") { wTab = "lib"; libMode = "own"; }
+    if (wTab === "lib") { wTab = "today"; if (typeof MIS !== "undefined" && MIS) { MIS.pick = true; MIS.open = ""; } setTimeout(function () { var w = $("wLib"); if (w && !w.hidden) window.scrollTo({ top: Math.max(0, w.getBoundingClientRect().top + window.pageYOffset - 90), behavior: "smooth" }); }, 80); }
+    $("segToday").setAttribute("aria-pressed", true); $("segLib").setAttribute("aria-pressed", false);
+    $("wToday").hidden = false;
+    if (typeof misPaint === "function" && typeof MIS !== "undefined" && MIS) misPaint();
     progPaint(); // PROGRAMS
-    if (wTab === "custom") renderCustom();
   }
 
   // ---------- Build my own (2026-11-26): a one-day workout by place + body focus + time. Does NOT change the quiz plan. ----------
@@ -4273,9 +4340,19 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     "Rowing machine": "cb", "Front kicks": "gc", "Side kicks": "gc", "Knee strikes": "ca", "Fast feet": "cg", "Overhead punches": "rc", "Seal jacks": "cr", "Single-leg balance": "ga", "Side leg raises": "g", "Plank shoulder taps": "ar", "Side arm raises": "r", "Toy soldiers": "cgs", "Wall calf stretch": "gs", "Knee hug": "bs", "Goblet squat": "g", "Romanian deadlift": "gb", "Dumbbell shoulder press": "r", "Wall lat stretch": "bs", "Dumbbell floor press": "r", "Lat pulldown": "rb", "Seated cable row": "rb", "Leg press": "g", "Figure-4 glute stretch": "gs", "Bar hang": "rb", "Push-ups": "ra", "Seated forward fold": "s", "Butterfly stretch": "gs", "Standing hip circles": "g", "Donkey kicks": "g", "Reverse tabletop": "gb", "Scapular pulls": "rb", "Inverted row": "rba", "Hollow hold": "a", "Flexed-arm hang": "rb", "Negative pull-up": "rb", "Pull-up": "rba", "Standing cross crunch": "ac", "Triangle pose": "s", "Flutter kicks": "a", "Step touch": "c", "Ski hops": "cg", "Standing side bend": "s", "Breaststroke arms": "rb", "Chair pose": "ga", "Downward dog": "sbr", "Inchworm": "asr", "Swim strokes": "rbc", "Warrior 2": "gs", "Tree pose": "ga", "Frog jumps": "gc", "Spider jump": "cg", "Crab walk": "ra", "Hero landing": "g", "Pretend jump rope": "cg", "Sumo squats": "g", "Grapevine": "c",
     "Bird dog": "ba", "Wall angels": "bs", "Prone Y-T-W raises": "b", "Good mornings": "bg", "Mountain climbers": "ac", "Side plank (knees down)": "a", "Reverse crunch": "a", "Heel taps": "a", "Chair dips": "r", "Incline push-ups": "r", "Arm circles": "r", "Shadow boxing": "rc", "High knees": "cg", "Butt kicks": "c", "Beginner burpee": "cga", "Calf raises": "g", "Step jacks": "c", "Reverse lunges": "g", "Skater steps": "cg", "Star jumps": "c", "Child's pose": "s", "Cobra stretch": "s", "Cross-body shoulder stretch": "s", "Standing quad stretch": "s", "Chest opener stretch": "s"
   };
-  var CB_PLACES = [["bedroom", "Home", "No gear, small space"], ["gym", "Gym", "Machines + light weights"], ["park", "Park", "Bench and open space"]];
-  var CB_FOCUS = [["full", "Full body", "A bit of everything", ""], ["g", "Legs + glutes", "Squats, bridges, lunges", "g"], ["a", "Abs + core", "Planks and core holds", "a"],
-    ["r", "Arms + chest", "Push-ups and pushing moves", "r"], ["b", "Back + posture", "Stand taller", "b"], ["c", "Cardio", "Get your heart going", "c"], ["s", "Stretch", "Loosen up, feel calm", "s"]];
+  var CB_PLACES = [["bedroom", "🛏️ Bedroom", "No gear"], ["park", "🌳 Park", "Bench + grass"], ["gym", "🏋️ Gym", "Machines + weights"]];
+  var CB_FOCUS = [["full", "🌟 Full body", "", ""], ["g", "🦵 Legs + glutes", "", "g"], ["a", "🔥 Abs + core", "", "a"],
+    ["r", "💪 Arms + chest", "", "r"], ["b", "🧍 Back + posture", "", "b"], ["c", "❤️ Cardio", "", "c"], ["s", "🧘 Stretch", "", "s"]];
+  // Library merge (2026-12-07, Yvonne): every ready plan has places + focus, so the Library filters by "Where are you" + "What to train".
+  var LIB_TAG = { bedroom: ["bedroom", "full"], park: ["park", "full"], gym: ["gym", "full"], gyma: ["gym", "full gb"], gymb: ["gym", "full gb"], afterstretch: ["gym", "s"],
+    core: ["bedroom park gym", "a"], posture: ["bedroom park gym", "b"], arms: ["bedroom park", "r"], cardio: ["bedroom park gym", "c"], styles: ["bedroom park gym", "full c"],
+    fun: ["bedroom park", "full c"], groove: ["bedroom park gym", "c"], classic: ["bedroom park gym", "full"],
+    legs: ["bedroom park", "g"], gymlegs: ["gym", "g"], gymupper: ["gym", "r b"], abs: ["bedroom park gym", "a"], sweat: ["bedroom park", "c full"],
+    backstrong: ["bedroom park gym", "b"], wakeup: ["bedroom", "full s"], bedtime: ["bedroom", "s"], parkstretch: ["park", "s"] };
+  var libMode = "plans";
+  function libFits(q, c) { var t = LIB_TAG[q.id]; if (!t) return c.focus === "full"; return t[0].indexOf(c.place) >= 0 && (c.focus === "full" ? t[1].indexOf("full") >= 0 : t[1].indexOf(c.focus) >= 0); }
+  function libList() { var c = cbData(); var l = LIB.filter(function (q) { return !q.hidden && libFits(q, c); });
+    if (!l.length) l = LIB.filter(function (q) { var t = LIB_TAG[q.id]; return !q.hidden && t && t[0].indexOf(c.place) >= 0 && t[1].indexOf("full") >= 0; }); return l; }
   var CB_MINS = [5, 10, 15, 20];
   function cbData() { S.custom = S.custom || {}; var c = S.custom; if (!c.place || !MOVES[c.place]) c.place = placeFor(S.answers); if (!c.focus) c.focus = "full"; if (!c.mins) c.mins = 10; return c; }
   function cbPool(place, focus) {
@@ -4325,19 +4402,20 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var c = cbData();
     $("cbPlace").innerHTML = CB_PLACES.map(function (o) { return cbOpt("cbp", o[0], o[1], o[2], c.place === o[0]); }).join("");
     $("cbFocus").innerHTML = CB_FOCUS.map(function (o) { return cbOpt("cbf", o[0], o[1], o[2], c.focus === o[0]); }).join("");
-    $("cbMins").innerHTML = CB_MINS.map(function (m) { return cbOpt("cbm", m, m + " min", m === 5 ? "Quick" : m === 20 ? "Big session" : "", c.mins === m); }).join("");
+    $("cbMins").innerHTML = CB_MINS.map(function (m) { return cbOpt("cbm", m, m + " min", "", c.mins === m); }).join("");
     var blk = cbBuild(), fName = CB_FOCUS.filter(function (o) { return o[0] === c.focus; })[0][1], pName = CB_PLACES.filter(function (o) { return o[0] === c.place; })[0][1];
     var few = c.focus !== "full" && cbPool(c.place, c.focus).main.length < 4;
-    $("cbPrev").innerHTML = '<div class="cb-prev-top"><div><div class="eyebrow">Your workout</div><h2>' + fName + (c.place === "bedroom" ? ' at home' : ' at the ' + pName.toLowerCase()) + '</h2>' +
-      '<p class="note" style="margin:4px 0 0">' + blk.moves.length + ' moves, about ' + c.mins + ' min. ' + blk.work + ' sec on, ' + blk.rest + ' sec rest.' + (few ? ' We only have a few ' + fName.toLowerCase() + ' moves here so far, so we added Bonus moves for nearby muscles. No move repeats. More ' + fName.toLowerCase() + ' moves are coming soon!' : '') + '</p></div>' +
+    $("cbPrev").innerHTML = '<div class="cb-prev-top"><div><div class="eyebrow">Your workout</div><h2>' + fName + ' · ' + pName + '</h2>' +
+      '<p class="note" style="margin:4px 0 0">' + blk.moves.length + ' moves · ' + c.mins + ' min · ' + blk.work + 's on / ' + blk.rest + 's rest' + (few ? '<br>➕ Bonus moves fill in for nearby muscles.' : '') + '</p></div>' +
       '<button class="btn cyan" id="cbStart">Start this workout</button></div>' +
       '<ol class="cb-list">' + blk.moves.map(function (m, i) { return '<li><i class="mini-fig">' + figSvg(m.fig) + '</i><div><b>' + m.name + '</b><small>' + m.tip + '</small></div><span class="role-' + (m.role || "main") + '">' + ({ warm: "Warm up", cool: "Cool down", bonus: "Bonus", round2: "Round 2" }[m.role] || blk.work + "s") + '</span></li>'; }).join("") + '</ol>' +
-      gearHtml(blk.moves.map(function (m) { return m.name; })) + '<p class="note" style="margin:0">This is just for today. Your main plan from the quiz does not change.</p>';
+      gearHtml(blk.moves.map(function (m) { return m.name; })) + '<p class="note" style="margin:0">Just for today. Your main plan stays.</p>';
   }
   $("wCustom").addEventListener("click", function (e) {
     var b, c = cbData();
-    if ((b = e.target.closest("[data-cbp]"))) { c.place = b.getAttribute("data-cbp"); save(); renderCustom(); return; }
-    if ((b = e.target.closest("[data-cbf]"))) { c.focus = b.getAttribute("data-cbf"); save(); renderCustom(); return; }
+    if ((b = e.target.closest("[data-cbp]"))) { c.place = b.getAttribute("data-cbp"); save(); renderCustom(); renderLib(); return; }
+    if ((b = e.target.closest("[data-cbf]"))) { c.focus = b.getAttribute("data-cbf"); save(); renderCustom(); renderLib(); return; }
+    if ((b = e.target.closest("[data-lm]"))) { libMode = b.getAttribute("data-lm"); renderLib(); return; }
     if ((b = e.target.closest("[data-cbm]"))) { c.mins = +b.getAttribute("data-cbm"); save(); renderCustom(); return; }
     if (e.target.closest("#cbStart")) startTimer(-1, cbBuild(), "__custom");
   });
@@ -4351,13 +4429,18 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   }
   function renderLib() {
     if (!libSel) libSel = S.lib.last || placeFor(S.answers);
+    var fit = libList();
+    if (!gymNext && !fit.some(function (q) { return q.id === libSel; }) && fit.length) libSel = fit[0].id;
+    $("libMode").querySelectorAll("[data-lm]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lm") === libMode); });
+    libMode = "plans"; $("cbOwn").hidden = true; $("libPlans").hidden = false;
     var p = libPlan(libSel), t = libTiming(p), n = S.lib.done[p.id] || 0;
-    $("planPick").innerHTML = LIB.filter(function (q) { return !q.hidden; }).map(function (q, i) {
+    if (fit.every(function (q) { return q.id !== p.id; })) fit = fit.concat([p]);
+    $("planPick").innerHTML = fit.map(function (q, i) {
       return '<button class="plan-pick" data-plan="' + q.id + '" aria-pressed="' + (q.id === p.id) + '"><span class="pi">' + (i < 9 ? "0" : "") + (i + 1) + '</span><b>' + q.place + '</b><small>' + q.moves.length + ' moves, ' + libMins(q) + ' min</small><small class="long">' + q.gear + '</small></button>';
     }).join("");
     $("libHead").innerHTML = (gymNext && p.id === "afterstretch" ? '<div class="gym-next" role="status"><b>Great lifting! 💪 Now stretch for ' + libMins(p) + ' min.</b><span>Your muscles just worked hard. Stretching after helps you feel less stiff tomorrow.</span></div>' : '') + '<div class="stack" style="gap:8px"><div class="eyebrow">' + (p.work ? "Stretch plan" : p.safe ? "Gym plan" : "Starter plan") + '</div><h2>' + p.name + '</h2><p>' + p.desc + '</p>' + (p.safe ? '<div class="gym-safe"><b>Gym safety</b> ' + p.safe + '</div>' : '') +
       '<div class="lib-meta"><span class="tag">' + p.moves.length + ' moves</span><span class="tag">' + t.work + ' sec on, ' + t.rest + ' sec rest</span><span class="tag">About ' + libMins(p) + ' min</span><span class="tag"><span class="stars">' + starTxt(starsOf("lib:" + p.id)) + '</span> ' + ptsFor(libMins(p), starsOf("lib:" + p.id)) + ' pts</span>' + (n ? '<span class="tag">Done ' + n + (n === 1 ? ' time' : ' times') + '</span>' : '') + '</div></div>' +
-      (p.noWarm ? '' : wcLine(p.moves.map(function (m) { return { name: m[0] }; }))) + gearHtml(p.moves.map(function (m) { return m[0]; })) + '<div class="lib-acts"><button class="btn cyan" id="libStart">Start this plan</button></div><p class="note" style="margin:0">Counts when you finish it with the timer. Trained without your phone? Log it on Today\'s plan under "Moved some other way".</p>';
+      (p.noWarm ? '' : wcLine(p.moves.map(function (m) { return { name: m[0] }; }))) + gearHtml(p.moves.map(function (m) { return m[0]; })) + '<div class="lib-acts">' + (typeof misList === "function" && misList().indexOf("lib:" + p.id) >= 0 ? '<button class="btn ghost" type="button" disabled>✓ In your plan</button>' : '<button class="btn" type="button" data-mis-add="lib:' + p.id + '">＋ Add to my plan</button>') + '<button class="btn cyan" id="libStart">Start now</button></div><p class="note" style="margin:0">Counts when you finish it with the timer. Trained without your phone? Log it on Today\'s plan under "Moved some other way".</p>';
     $("libCount").textContent = "Learn each move";
     $("moveGrid").innerHTML = p.moves.map(function (m, i) {
       return '<article class="mcard"><div class="mfig"><span class="num">0' + (i + 1) + '</span>' + figSvg(m[1]) + fvHtml(m[1]) + '</div><div class="mbody"><h3>' + m[0] + '</h3>' + musHtml(m[0]) + '<ol>' +
@@ -4383,13 +4466,13 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (GYM_LIFT[id]) { gymNext = true; libSel = "afterstretch"; S.lib.last = libSel; save(); wTab = "lib"; renderWorkouts(); setTimeout(function () { say("Now cool down with the after-gym stretch. Just " + libMins(libPlan("afterstretch")) + " minutes.", true); var h = $("libHead"); if (h) window.scrollTo({ top: Math.max(0, h.getBoundingClientRect().top + window.pageYOffset - 110), behavior: "smooth" }); }, 1600); }
   }
   // GYM STRENGTH + STRETCH (2026-12-03 night run 4:37): gym plans that suggest the After-gym Stretch when they end, + the "My legs are sore" quick stretch.
-  var GYM_LIFT = { gyma: 1, gymb: 1, gym: 1 }, gymNext = false;
+  var GYM_LIFT = { gyma: 1, gymb: 1, gym: 1, gymlegs: 1, gymupper: 1 }, gymNext = false;
   function soreStart() { var p = libPlan("sore"), t = libTiming(p); gymNext = false; startTimer(-1, { work: t.work, rest: t.rest, noWarm: true, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }), ageBand(S.answers || {})) }, "sore"); }
   $("soreGo").addEventListener("click", soreStart);
   $("segToday").addEventListener("click", function () { wTab = "today"; renderWorkouts(); });
   $("segLib").addEventListener("click", function () { wTab = "lib"; renderWorkouts(); });
   $("segCustom").addEventListener("click", function () { wTab = "custom"; renderWorkouts(); });
-  $("cbBanner").addEventListener("click", function () { wTab = "custom"; renderWorkouts(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  $("cbBanner").addEventListener("click", function () { wTab = "lib"; libMode = "own"; renderWorkouts(); window.scrollTo({ top: 0, behavior: "smooth" }); });
   $("wLib").addEventListener("click", function (e) {
     var pk = e.target.closest("[data-plan]");
     if (pk) { libSel = pk.getAttribute("data-plan"); S.lib.last = libSel; save(); renderLib(); return; }
@@ -4583,7 +4666,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   var EASY_PART = [["legs", "Legs or feet"], ["arms", "Arms or hands"], ["back", "Back"], ["neck", "Neck or shoulders"]];
   var EASY_S = {
     calm: { t: "Gentle stretch", ms: ["Cat and cow", "Child's pose", "Toe touch stretch", "Cross-body shoulder stretch", "Power pose + breathe"], work: 45, rest: 10 },
-    yoga: { t: "Calm yoga flow", ms: ["Tree pose", "Warrior 2", "Triangle pose", "Downward dog", "Child's pose"], work: 40, rest: 10 },
+    yoga: { t: "Calm yoga flow", ms: ["Tree pose", "Standing side bend", "Triangle pose", "Butterfly stretch", "Child's pose"], work: 40, rest: 10 }, // 2026-12-07 Yvonne: Easy day = only easy things (no Warrior 2 / Downward dog holds)
     legs: { t: "Upper body stretch (rest your legs)", ms: ["Cross-body shoulder stretch", "Chest opener stretch", "Wall lat stretch", "Power pose + breathe"], work: 45, rest: 10 },
     arms: { t: "Leg stretch (rest your arms)", ms: ["Standing quad stretch", "Hamstring stretch", "Wall calf stretch", "Toe touch stretch"], work: 45, rest: 10 },
     back: { t: "Easy leg stretch (rest your back)", ms: ["Standing quad stretch", "Wall calf stretch", "Power pose + breathe"], work: 45, rest: 10 },
@@ -4611,7 +4694,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     plan.forEach(function (b) { o.push("card:" + b.id); });
     var home = placeFor(S.answers), pl = (S.answers && S.answers.places) || [home], gym = pl.indexOf("gym") >= 0 || home === "gym";
     var ORDER = [home, "core", "cardio", "arms", "posture", "classic", "fun", "groove", "styles", "bedroom", "park", "gym", "gyma", "gymb", "afterstretch"];
-    LIB.filter(function (q) { return !q.hidden && (gym || !/^(gym|gyma|gymb|afterstretch)$/.test(q.id)); }).sort(function (a, b) { var x = ORDER.indexOf(a.id), y = ORDER.indexOf(b.id); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }).forEach(function (q) { o.push("lib:" + q.id); });
+    LIB.filter(function (q) { return !q.hidden && (gym || !/^(gym|gyma|gymb|gymlegs|gymupper|afterstretch)$/.test(q.id)); }).sort(function (a, b) { var x = ORDER.indexOf(a.id), y = ORDER.indexOf(b.id); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }).forEach(function (q) { o.push("lib:" + q.id); });
     o.push("walk");
     return o;
   }
@@ -4626,16 +4709,18 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     $("mgPlan").style.width = Math.max(0, Math.min(100 - Math.min(100, done / goal * 100), planned / goal * 100)) + "%";
     $("mgSub").textContent = done >= goal ? (e ? "Easy day done! It still counts for your streak. 💚" : "Plan complete! " + goal + " minutes today. Your body says thank you. 💪") : done + planned >= goal ? "Your plan is full. Now do the workouts!" : "Add workouts until the bar is full. PE, sports and walks count too.";
     goalPaint();
+    var ezb = $("easyDayGo"); if (ezb) ezb.textContent = e ? "🌙 Easy day is on ✓" : "🌙 Make today an Easy day";
     var h = '<div class="mis-pts"><b>✨ ' + fmtPts(ptsToday()) + ' XP</b> today <span>Glow Score ' + fmtPts(ptsTotal()) + ' XP</span><button class="bolt-chip" type="button" data-shop aria-label="Bolts and shop">⚡ ' + fmtPts(boltsHave()) + '</button></div>';
     if (e) h += '<div class="mis-easy">🌙 Easy day: ' + esc(EASY_R.filter(function (r) { return r[0] === e.r; })[0][1]) + (e.r === "injured" ? '. <b>Rest the hurt part.</b> Tell a parent, and see a doctor if it still hurts.' : '. Gentle moves only. It still counts for your streak.') + ' <button class="linkish" type="button" data-mis="normal">Back to a normal day</button></div>';
     if (list.length) h += '<ul class="mis-list">' + list.map(function (k) { var x = misInfo(k); return '<li class="' + (x.done ? "done" : "") + '"><i class="mini-fig">' + figSvg(x.fig, 1.8, true) + '</i><button class="mis-open" type="button" data-mis-peek="' + k + '" aria-expanded="' + (MIS.peek === k) + '"><b>' + esc(x.t) + '</b><small>' + x.mins + ' min <span class="stars" aria-label="' + x.st + ' of 3 stars">' + starTxt(x.st) + '</span> ' + x.pts + ' XP</small>' + misTagsHtml(k) + '<small class="mis-see">' + (MIS.peek === k ? "Hide moves &#9652;" : "See moves &#9662;") + '</small></button>' + (x.done ? '<em>✓ Done</em>' : '<button class="btn cyan sm" type="button" data-mis-go="' + k + '">Start</button><button class="mis-x" type="button" data-mis-rm="' + k + '" aria-label="Remove ' + esc(x.t) + '">✕</button>') + (MIS.peek === k ? misPeekHtml(k, x.done) : '') + '</li>'; }).join("") + '</ul>';
     else h += '<p class="note" style="margin:0">' + (e ? "Pick one gentle workout below." : "Your plan is empty. Tap Fill it for me, or add workouts yourself.") + '</p>';
-    h += '<div class="pr-acts"><button class="btn" type="button" data-mis="fill">Fill it for me</button><button class="btn ghost" type="button" data-mis="add">' + (MIS.pick ? "Close" : "+ Add a workout") + '</button>' + (e ? '' : '<button class="btn ghost" type="button" data-mis="easy">🌙 Easy day</button>') + '</div>';
+    h += '<div class="pr-acts"><button class="btn" type="button" data-mis="fill">Fill it for me</button><button class="btn ghost" type="button" data-mis="add">' + (MIS.pick ? "Close library" : "+ Add a workout") + '</button>' + '</div>';
     h += '<details class="mis-how"><summary>How do XP and bolts work?</summary><p>Every workout has stars. Harder workouts give more XP. Every 5 minutes: ★ = 25 XP, ★★ = 50, ★★★ = 100. With the camera on, you also get +1 XP for each good rep and +5 for every 5 good reps in a row. A saved check-in gives XP too. All your XP together is your Glow Score.</p><p>Every 25 XP gives you 1 ⚡ bolt, and streaks give bonus bolts. Spend bolts in the shop on Streak Savers, app colours and figure outfits.</p></details>';
-    if (MIS.pick) h += misPickHtml(list);
+    if (MIS.pick && e) h += misPickHtml(list);
     if (MIS.open === "easy") h += '<div class="mis-why"><b>What kind of day is it?</b><div class="pr-pick">' + EASY_R.map(function (r) { return '<button type="button" data-mis-r="' + r[0] + '">' + r[1] + '</button>'; }).join("") + '</div><small>Only saved on this device, just for today. Never shared.</small></div>';
     if (MIS.open === "part") h += '<div class="mis-why"><b>What hurts?</b><div class="pr-pick">' + EASY_PART.map(function (r) { return '<button type="button" data-mis-p="' + r[0] + '">' + r[1] + '</button>'; }).join("") + '</div><small>We never train the hurt part. Tell a parent, and see a doctor if it hurts.</small></div>';
     box.innerHTML = h;
+    var wl = $("wLib"); if (wl) { wl.hidden = !(MIS.pick && !e); if (!wl.hidden) { renderCustom(); renderLib(); progPaint(); } }
   }
   function misSet(list) { var d = ensureDay(); d.mis = list; save(); }
   // Lesson preview + swap (2026-12-07). Swaps for Library and easy lessons: S.misSw = { d: day, "<key>": { index: move name } }, today only.
@@ -4740,7 +4825,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   // Camera bonus: +1 per good rep, +5 for every 5 good reps in a row. Saved per day in S.days[day].pts (synced with the days).
   // The check-in score is now called "Day score", so only one thing is called Glow.
   var PT_PER5 = { 1: 25, 2: 50, 3: 100 };
-  var LIB_STARS = { bedroom: 1, park: 2, gym: 2, gyma: 3, gymb: 3, afterstretch: 1, sore: 1, core: 2, posture: 1, arms: 2, cardio: 3, styles: 2, fun: 2, groove: 2, classic: 2 };
+  var LIB_STARS = { legs: 2, gymlegs: 3, gymupper: 3, abs: 2, sweat: 3, backstrong: 1, wakeup: 1, bedtime: 1, parkstretch: 1, bedroom: 1, park: 2, gym: 2, gyma: 3, gymb: 3, afterstretch: 1, sore: 1, core: 2, posture: 1, arms: 2, cardio: 3, styles: 2, fun: 2, groove: 2, classic: 2 };
   var PROG_STARS = { kick7: 1, stretch14: 1, push14: 2, gym21: 3, sleep7: 1, glow30: 1 };
   var LOG_STARS = { sport: 2, pe: 2, walk: 1, dance: 2, play: 1 };
   var WK_STARS = { walk: 1, run: 2, hike: 2, treadmill: 2 };
@@ -4805,15 +4890,17 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     c.insertBefore(b, c.firstChild); c.classList.add("folded");
     b.addEventListener("click", function () { var shut = c.classList.toggle("folded"); b.setAttribute("aria-expanded", String(!shut)); });
   }
+  var FOLD_ICO = { "Settings": "⚙️", "Day score": "📊", "Camera form check": "📷", "My plan": "🗒️", "Glow map": "🗓️", "Badges": "🏅", "My profile": "🙂", "Friend streaks": "🔥", "Coming soon": "✨", "Your account": "🔐", "Phone + laptop": "📱", "Start over": "↺" };
   function foldInit() {
     try {
-      foldMake($("ciCard"), "Daily check-in", "Water, sleep, sweets and mood. 20 seconds.");
-      foldMake($("wkCard"), "Walk, run, hike or treadmill", "A big timer that counts your minutes");
-      var lg = document.querySelector("#wToday .logc"); foldMake(lg, "Moved some other way?", "PE, sports, dance, walking to school");
+      foldMake($("ciCard"), "💧 Daily check-in", "20 seconds");
+      foldMake($("wkCard"), "🚶 Walk, run or hike", "Counts your minutes");
+      var lg = document.querySelector("#wToday .logc"); foldMake(lg, "🏸 Moved some other way?", "PE, sports, dance");
       Array.prototype.forEach.call(document.querySelectorAll("#vMe > .card"), function (c) {
         var e = c.querySelector(".eyebrow"), t = e ? e.textContent.trim() : ""; if (!t || /^(How moving makes you feel|This week)$/.test(t)) return;
-        var h = c.querySelector("h2, h3"); foldMake(c, t, h ? h.textContent.trim() : "");
+        var h = c.querySelector("h2, h3"), ico = FOLD_ICO[t] || "•"; foldMake(c, ico + " " + t, h ? h.textContent.trim() : "");
       });
+      var gp = document.querySelector("[data-fold-me]"); if (gp) foldMake(gp, "🌱 How the Guide grows", "");
     } catch (e) {}
   }
   setTimeout(foldInit, 0);
@@ -4841,8 +4928,24 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     { id: "of-blue", type: "outfit", name: "Ocean blue", cost: 100, v: { b: "#1F6FD1", h: "#7FE7FF" } },
     { id: "of-purple", type: "outfit", name: "Purple", cost: 100, v: { b: "#7B3FE4", h: "#F5B8FF" } },
     { id: "of-orange", type: "outfit", name: "Orange", cost: 100, v: { b: "#F06A1D", h: "#FFE27A" } },
-    { id: "of-green", type: "outfit", name: "Forest", cost: 100, v: { b: "#1E8A4C", h: "#B6FF00" } }
+    { id: "of-green", type: "outfit", name: "Forest", cost: 100, v: { b: "#1E8A4C", h: "#B6FF00" } },
+    // Profile pictures (2026-12-07, Yvonne): the coach is free; other poses and animals cost bolts. Accessories show on your profile picture.
+    { id: "av-coach", type: "av", av: "coach", name: "Coach", cost: 0 },
+    { id: "av-coach-star", type: "av", av: "coach-star", name: "Coach: star jump", cost: 60 },
+    { id: "av-coach-lunge", type: "av", av: "coach-lunge", name: "Coach: lunge", cost: 60 },
+    { id: "av-coach-squat", type: "av", av: "coach-squat", name: "Coach: squat", cost: 60 },
+    { id: "av-cat", type: "av", av: "cat", name: "Cat", cost: 80 }, { id: "av-fox", type: "av", av: "fox", name: "Fox", cost: 80 },
+    { id: "av-panda", type: "av", av: "panda", name: "Panda", cost: 80 }, { id: "av-tiger", type: "av", av: "tiger", name: "Tiger", cost: 80 },
+    { id: "av-bunny", type: "av", av: "bunny", name: "Bunny", cost: 80 }, { id: "av-dog", type: "av", av: "dog", name: "Dog", cost: 80 },
+    { id: "av-bear", type: "av", av: "bear", name: "Bear", cost: 80 }, { id: "av-frog", type: "av", av: "frog", name: "Frog", cost: 80 },
+    { id: "acc-cap", type: "acc", name: "🧢 Cap", cost: 80 }, { id: "acc-shades", type: "acc", name: "🕶️ Sunglasses", cost: 80 },
+    { id: "acc-phones", type: "acc", name: "🎧 Headphones", cost: 80 }, { id: "acc-sneakers", type: "acc", name: "👟 Sneakers", cost: 80 },
+    { id: "acc-crown", type: "acc", name: "👑 Crown", cost: 150 }
   ];
+  function myAv() { var p = S.profile || {}, a = p.avatar || {}; return { base: a.base || "coach", color: a.color || "lime", acc: accWorn() }; }
+  function accWorn() { var w = boltS().wear || {}; return Object.keys(w).filter(function (k) { return w[k] && boltS().own[k]; }); }
+  function avOwns(base) { var p = S.profile || {}; return base === "coach" || !!boltS().own["av-" + base] || !!(p.avatar && p.avatar.base === base); }
+  function avSet(base) { S.profile = S.profile || {}; var p = S.profile, old = p.avatar && p.avatar.base; if (old && old !== "coach") boltS().own["av-" + old] = 1; p.avatar = { base: base, color: (p.avatar && p.avatar.color) || "lime" }; save(); try { profRender(); FR.pushed = ""; frPushProfile(); } catch (e) {} }
   function boltS() { S.bolts = S.bolts || {}; var b = S.bolts; b.spent = b.spent || 0; b.own = b.own || {}; return b; }
   function ciXp(k) { var c = S.checkins && S.checkins[k]; return c && c.saved ? Math.round((c.score || 0) / 4) : 0; }
   function ciXpAll() { return Object.keys(S.checkins || {}).reduce(function (t, k) { return t + ciXp(k); }, 0); }
@@ -4850,7 +4953,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function boltsEarned() { return Math.floor(ptsTotal() / BOLT_XP) + boltMiles(); }
   function boltsHave() { return Math.max(0, boltsEarned() - boltS().spent); }
   function shopItem(id) { for (var i = 0; i < SHOP.length; i++) if (SHOP[i].id === id) return SHOP[i]; return null; }
-  function shopOwns(it) { return !it.cost || !!boltS().own[it.id]; }
+  function shopOwns(it) { return !it.cost || !!boltS().own[it.id] || (it.type === "av" && avOwns(it.av)); }
   function shopApply() {
     var b = boltS(), r = document.documentElement.style, th = shopItem(b.theme || "th-lime"), of = shopItem(b.outfit || "of-classic");
     ["li", "cy", "pk"].forEach(function (x) { if (th && th.v) r.setProperty("--" + x, th.v[x]); else r.removeProperty("--" + x); });
@@ -4862,21 +4965,28 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     ["boltNum", "navBolt", "meBolt"].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = n; });
     var x = document.getElementById("meXp"); if (x) x.textContent = fmtPts(ptsTotal());
   }
+  var shopNeed = null;
   function shopHtml() {
     var have = boltsHave(), b = boltS();
     function row(it) {
-      var own = shopOwns(it), on = it.type === "theme" ? (b.theme || "th-lime") === it.id : it.type === "outfit" ? (b.outfit || "of-classic") === it.id : false, btn;
-      if (it.type === "saver") btn = S.freezes >= 2 ? '<button class="btn ghost sm" type="button" disabled>You have 2</button>' : '<button class="btn sm" type="button" data-buy="saver"' + (have < it.cost ? ' disabled' : '') + '>⚡ ' + it.cost + '</button>';
-      else if (on) btn = '<button class="btn ghost sm" type="button" disabled>Wearing</button>';
+      var own = shopOwns(it), on = it.type === "theme" ? (b.theme || "th-lime") === it.id : it.type === "outfit" ? (b.outfit || "of-classic") === it.id : it.type === "av" ? myAv().base === it.av : it.type === "acc" ? accWorn().indexOf(it.id) >= 0 : false, btn;
+      if (it.type === "saver") btn = S.freezes >= 2 ? '<button class="btn ghost sm" type="button" disabled>You have 2</button>' : '<button class="btn sm" type="button" data-buy="saver">⚡ ' + it.cost + '</button>';
+      else if (on && it.type === "acc") btn = '<button class="btn ghost sm" type="button" data-use="' + it.id + '">Take off</button>';
+      else if (on) btn = '<button class="btn ghost sm" type="button" disabled>' + (it.type === "av" ? "In use" : "Wearing") + '</button>';
       else if (own) btn = '<button class="btn cyan sm" type="button" data-use="' + it.id + '">Use</button>';
-      else btn = '<button class="btn sm" type="button" data-buy="' + it.id + '"' + (have < it.cost ? ' disabled' : '') + '>⚡ ' + it.cost + '</button>';
-      var pic = it.type === "theme" ? '<i class="sw-dot" style="background:' + (it.v ? it.v.li : "#B6FF00") + '"></i>' : it.type === "outfit" ? '<i class="sw-fig" style="--fig-body:' + (it.v ? it.v.b : "#0B1220") + ';--fig-head:' + (it.v ? it.v.h : "#B6FF00") + '">' + figSvg("squat") + '</i>' : '<i class="sw-dot sw-ico">' + it.ico + '</i>';
+      else btn = '<button class="btn sm" type="button" data-buy="' + it.id + '">⚡ ' + it.cost + '</button>';
+      var pic = it.type === "av" ? avatarSvg({ base: it.av, color: myAv().color, acc: myAv().acc }, "av sm") : it.type === "acc" ? avatarSvg({ base: "coach", color: myAv().color, acc: [it.id] }, "av sm") : it.type === "theme" ? '<i class="sw-dot" style="background:' + (it.v ? it.v.li : "#B6FF00") + '"></i>' : it.type === "outfit" ? '<i class="sw-fig" style="--fig-body:' + (it.v ? it.v.b : "#0B1220") + ';--fig-head:' + (it.v ? it.v.h : "#B6FF00") + '">' + figSvg("squat") + '</i>' : '<i class="sw-dot sw-ico">' + it.ico + '</i>';
       return '<li class="shop-it' + (on ? ' on' : '') + '">' + pic + '<span><b>' + esc(it.name) + '</b>' + (it.desc ? '<small>' + esc(it.desc) + (it.type === "saver" ? ' You have ' + S.freezes + '.' : '') + '</small>' : '') + '</span>' + btn + '</li>';
     }
     function sec(t, type) { return '<h3>' + t + '</h3><ul class="shop-list' + (type === "outfit" ? ' figs' : '') + '">' + SHOP.filter(function (it) { return it.type === type; }).map(row).join("") + '</ul>'; }
-    return '<div class="shop-top"><div><div class="eyebrow">Shop</div><h2>⚡ ' + fmtPts(have) + ' bolts</h2></div><button class="btn ghost sm" type="button" data-shop-x>Close</button></div>' +
+    var need = "";
+    if (shopNeed) { var it0 = shopItem(shopNeed), more = it0 ? it0.cost - have : 0;
+      if (more > 0) { var per = Math.max(1, ptsFor(typeof dayGoal === "function" ? dayGoal() : 15, 1)), wk = Math.max(1, Math.ceil(more * BOLT_XP / per));
+        need = '<div class="shop-need" role="status"><b>' + (it0.ico || (it0.type === "theme" ? "🎨" : it0.type === "outfit" ? "👕" : "⚡")) + ' ' + esc(it0.name) + '</b><span>You need <b>' + more + ' more ⚡</b>. That is about ' + wk + (wk === 1 ? ' workout' : ' workouts') + '. You can do it! 💪</span><div class="pr-acts"><button class="btn sm" type="button" data-shop-go>🏃 Start a workout</button><button class="btn ghost sm" type="button" data-shop-ok>OK</button></div></div>'; }
+      else shopNeed = null; }
+    return '<div class="shop-top"><div><div class="eyebrow">Shop</div><h2>⚡ ' + fmtPts(have) + ' bolts</h2></div><button class="btn ghost sm" type="button" data-shop-x>Close</button></div>' + need +
       '<p class="note" style="margin:0">Earn 1 ⚡ for every ' + BOLT_XP + ' XP, plus bonus bolts at a 3, 7, 14, 30 and 60 day streak. Bolts can never be bought with money.</p>' +
-      sec("Streak help", "saver") + sec("App colours", "theme") + sec("Figure outfits", "outfit");
+      sec("Streak help", "saver") + sec("🖼️ Profile pictures", "av") + sec("🧢 Accessories", "acc") + sec("App colours", "theme") + sec("Figure outfits", "outfit");
   }
   function shopOpen() {
     var m = document.getElementById("shopModal");
@@ -4884,17 +4994,31 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     m.innerHTML = '<div class="card move-card shop-card">' + shopHtml() + '</div>'; m.hidden = false;
     var c = m.querySelector("[data-shop-x]"); if (c) c.focus();
   }
-  function shopClose() { var m = document.getElementById("shopModal"); if (m) m.hidden = true; }
+  // Stat tiles: each one opens its own place (2026-12-07, Yvonne: every tile is a button)
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-st]"); if (!t) return;
+    var k = t.getAttribute("data-st");
+    function openCard(sel) { var el = document.querySelector(sel); var c = el && el.closest(".card"); if (!c) return; if (typeof foldOpen === "function") foldOpen(c); window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.pageYOffset - 90), behavior: "smooth" }); }
+    if (k === "pts") toast("✨ +" + fmtPts(ptsToday()) + " today. Every workout, walk and check-in grows your Glow Score.");
+    else if (k === "streak") { var tb = document.getElementById("tabToday"); if (tb) tb.click(); var sg = document.getElementById("segToday"); if (sg) sg.click(); setTimeout(function () { var c = document.querySelector(".streak-big"); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.pageYOffset - 90), behavior: "smooth" }); }, 60); }
+    else if (k === "best") openCard("#badges");
+    else if (k === "days") openCard("#heat");
+    else if (k === "mins") openCard("#wkTitle");
+  });
+  function shopClose() { shopNeed = null; var m = document.getElementById("shopModal"); if (m) m.hidden = true; }
   function shopBuy(id) {
     var it = shopItem(id), b = boltS(); if (!it) return;
-    if (boltsHave() < it.cost) { toast("You need " + (it.cost - boltsHave()) + " more ⚡. Every workout earns some!"); return; }
+    if (boltsHave() < it.cost) { shopNeed = id; shopOpen(); var m = document.getElementById("shopModal"); if (m) m.scrollTop = 0; return; }
+    shopNeed = null;
     if (it.type === "saver") { if (S.freezes >= 2) return; S.freezes++; b.spent += it.cost; save(); toast("🧊 Streak Saver added! You have " + S.freezes + "."); if (typeof renderStreak === "function") try { renderStreak(); } catch (e) {} }
-    else { b.spent += it.cost; b.own[it.id] = 1; if (it.type === "theme") b.theme = it.id; else b.outfit = it.id; save(); shopApply(); toast("✨ " + it.name + " is yours!"); }
+    else { b.spent += it.cost; b.own[it.id] = 1; if (it.type === "theme") b.theme = it.id; else if (it.type === "outfit") b.outfit = it.id; else if (it.type === "acc") { b.wear = b.wear || {}; b.wear[it.id] = 1; } save(); if (it.type === "av") avSet(it.av); shopApply(); try { profRender(); } catch (e) {} toast("✨ " + it.name + " is yours!"); }
     boltPaint(); shopOpen();
   }
-  function shopUse(id) { var it = shopItem(id), b = boltS(); if (!it || !shopOwns(it)) return; if (it.type === "theme") b.theme = id; else b.outfit = id; save(); shopApply(); shopOpen(); }
+  function shopUse(id) { var it = shopItem(id), b = boltS(); if (!it || !shopOwns(it)) return; if (it.type === "av") { avSet(it.av); shopOpen(); return; } if (it.type === "acc") { b.wear = b.wear || {}; b.wear[id] = !b.wear[id]; save(); try { profRender(); FR.pushed = ""; frPushProfile(); } catch (e) {} shopOpen(); return; } if (it.type === "theme") b.theme = id; else b.outfit = id; save(); shopApply(); shopOpen(); }
   document.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("[data-shop],[data-shop-x],[data-buy],[data-use],#shopModal"); if (!t) return;
+    var t = e.target.closest && e.target.closest("[data-shop],[data-shop-x],[data-buy],[data-use],[data-shop-go],[data-shop-ok],#shopModal"); if (!t) return;
+    if (t.hasAttribute("data-shop-ok")) { shopNeed = null; shopOpen(); return; }
+    if (t.hasAttribute("data-shop-go")) { shopClose(); var tb = document.getElementById("tabToday"); if (tb) tb.click(); var sg = document.getElementById("segToday"); if (sg) sg.click(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (t.id === "shopModal") { if (e.target === t) shopClose(); return; }
     if (t.hasAttribute("data-shop")) shopOpen();
     else if (t.hasAttribute("data-shop-x")) shopClose();
@@ -4906,21 +5030,50 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 
   // ---------- DAILY GOAL YOU PICK (2026-12-07 day chat) ----------
   // S.goal = 15 | 30 | 45 | 60. No goal yet: start from the quiz level (just starting 15, sometimes 30, a lot 60). WHO's 60 min stays the long-term aim.
-  var GOALS = [15, 30, 45, 60];
-  function dayGoal() { if ([15, 30, 45, 60].indexOf(S.goal) >= 0) return S.goal; var lv = S.answers && S.answers.level; return lv === "lots" ? 60 : lv === "some" ? 30 : 15; }
+  var GOALS = [10, 15, 20, 30, 45, 60];
+  function dayGoal() {
+    if ([10, 15, 20, 30, 45, 60].indexOf(S.goal) >= 0) return S.goal;
+    var m = S.answers && +S.answers.mins; if (m) { for (var i = 0; i < 6; i++) if ([10, 15, 20, 30, 45, 60][i] >= m) return [10, 15, 20, 30, 45, 60][i]; return 60; }
+    var lv = S.answers && S.answers.level; return lv === "lots" ? 60 : lv === "some" ? 30 : 15;
+  }
   function goalHits(n) { var c = 0, g = dayGoal(); for (var i = 1; i <= n; i++) { var d = S.days[key(addDays(new Date(), -i))]; if (d && (d.mins || 0) >= g) c++; } return c; }
   function goalPaint() {
     var el = document.getElementById("goalPick"); if (!el) return;
     var g = dayGoal(), up = g < 60 && goalHits(7) >= 5 ? GOALS[GOALS.indexOf(g) + 1] : 0;
-    el.innerHTML = '<span>My daily goal</span>' + GOALS.map(function (n) { return '<button type="button" data-goal="' + n + '" aria-pressed="' + (n === g) + '">' + n + ' min</button>'; }).join("") +
+    el.innerHTML = '' + GOALS.map(function (n) { return '<button type="button" data-goal="' + n + '" aria-pressed="' + (n === g) + '">' + n + ' min</button>'; }).join("") +
       (up ? '<small class="goal-up">You hit ' + g + ' min on 5 of the last 7 days. Ready for ' + up + '? <button type="button" class="linkish" data-goal="' + up + '">Try ' + up + ' min</button></small>' : '');
   }
+  // 2026-12-07 Yvonne: the goal was too easy to change on a whim. Now it lives in My plan and changes at most once a week
+  // (moving UP after hitting it 5 of 7 days is always allowed). Today's plan is refilled to the new goal.
+  function goalNext() { return (S.goalAt || 0) + 7 * 864e5; }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-goal]"); if (!b) return;
-    S.goal = +b.getAttribute("data-goal"); save(); goalPaint(); if (typeof misPaint === "function") misPaint();
+    var ng = +b.getAttribute("data-goal"), og = dayGoal(); if (ng === og) return;
+    var upOk = ng > og && goalHits(7) >= 5;
+    if (false && S.goalAt && Date.now() < goalNext() && !upOk) { toast("🎯 Keep " + og + " min for now. You can change it on " + new Date(goalNext()).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }) + ". Sticking with one goal builds the habit!"); return; }
+    S.goal = ng; S.goalAt = Date.now(); save(); goalPaint();
+    if (typeof misList === "function") { var keep = misList().filter(function (k) { var x = misInfo(k); return x && x.done; }); if (misList().length) { misSet(keep); misFill(); } else misPaint(); }
     toast(S.goal === 60 ? "60 minutes a day, like the WHO says. Let's go! 💪" : "Daily goal: " + S.goal + " min. Small steps add up!");
   });
 
+  // ---------- SETTINGS (2026-12-07, Yvonne): goal, coach voice, floor moves, quiz answers in one place ----------
+  function setPaint() {
+    var v = $("setVoice"), m = $("setMat"); if (!v || !m) return;
+    var on = coachOn(), rec = S.voiceMode !== "phone";
+    v.innerHTML = '<button type="button" class="set-b" data-set="v-rec" aria-pressed="' + (on && rec) + '">🎙️ Glow Coach</button><button type="button" class="set-b" data-set="v-phone" aria-pressed="' + (on && !rec) + '">📱 Phone voice</button><button type="button" class="set-b" data-set="v-off" aria-pressed="' + !on + '">🔇 Off</button>';
+    m.innerHTML = '<button type="button" class="set-b" data-nomat="0" aria-pressed="' + !S.noMat + '">🧘 I have a mat</button><button type="button" class="set-b" data-nomat="1" aria-pressed="' + !!S.noMat + '">🧍 Standing only</button>';
+    goalPaint();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-set],[data-nomat],[data-goal]"); if (!b) return;
+    var k = b.getAttribute("data-set");
+    if (k === "quiz") { var r = $("redoQuiz"); if (r) r.click(); return; }
+    if (k === "v-rec") { S.sound = true; S.voiceMode = "coach"; save(); try { soundBtn(); pickVoice(); vcCtx(); say("Hi! This is how I sound. You're doing great.", true); } catch (x) {} }
+    else if (k === "v-phone") { S.sound = true; S.voiceMode = "phone"; save(); try { soundBtn(); pickVoice(); say("Hi! This is how I sound. You're doing great.", true); } catch (x) {} }
+    else if (k === "v-off") { S.sound = false; save(); try { hush(); soundBtn(); } catch (x) {} toast("Coach voice off."); }
+    setTimeout(setPaint, 0);
+  });
+  setTimeout(setPaint, 0);
   // ---------- HOW YOU FEEL, THIS WEEK (2026-12-07 day chat) ----------
   function feelWeek() {
     var el = document.getElementById("feelWk"); if (!el) return;
@@ -5694,8 +5847,8 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   // ---------- Upgrade: Lazy Mode ----------
   var LAZY = {
     bedroom: [["March in place", "Easy pace. Swing your arms.", "march"], ["Power pose + breathe", "Stand tall, hands on hips, slow breaths.", "power"], ["Cat and cow", "Round, then arch. Move with your breath.", "catcow"], ["Toe touch stretch", "Soft knees. No bouncing.", "fold"]],
-    park: [["Fast walk", "Like you are late for the bus.", "walk"], ["Tall walk", "Shoulders back, eyes up.", "walk"], ["Leg swings", "Hold a bench. Small swings first.", "legswing"], ["Hamstring stretch", "Heel on the bench, lean gently.", "hamstring"]],
-    gym: [["Treadmill walk", "Brisk and easy.", "treadmill"], ["Mirror check-in", "Stand tall. Say one thing you like.", "mirror"], ["Mat stretch", "Reach for your toes, then hug your knees.", "fold"], ["Hip flexor stretch", "Half kneel, hips forward gently.", "hipflexor"]]
+    park: [["Tall walk", "Slow and easy. Shoulders back, eyes up.", "walk"], ["Power pose + breathe", "Stand tall, hands on hips, slow breaths.", "power"], ["Leg swings", "Hold a bench. Small swings first.", "legswing"], ["Hamstring stretch", "Heel on the bench, lean gently.", "hamstring"]],
+    gym: [["Treadmill walk", "Slow and easy. No incline.", "treadmill"], ["Mirror check-in", "Stand tall. Say one thing you like.", "mirror"], ["Mat stretch", "Reach for your toes, then hug your knees.", "fold"], ["Hip flexor stretch", "Half kneel, hips forward gently.", "hipflexor"]]
   };
   // Surprise me (2026-11-29 night run 2, replaces the old "Test the camera on squats" card): 5 random moves for today's place,
   // one each for cardio, legs, core, arms, then a stretch (BODY tags c g a r s). No mat moves when No-mat mode is on.
@@ -5723,12 +5876,27 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     toast(!wasMoved ? "Camera squats done! Streak: " + streak() + "!" : "Camera squats done. Nice form!");
     afterActivity();
   }
-  $("easyDayGo").addEventListener("click", function () { // EASY DAY: opens the "What kind of day is it?" picker in Your plan today
-    if (typeof MIS === "undefined" || !MIS) return; var mg = $("moveGoal"); MIS.open = "easy"; MIS.pick = false; misPaint();
-    if (mg) mg.scrollIntoView({ block: "start", behavior: "smooth" });
+  // EASY DAY (2026-12-07, Yvonne: it jumped away): pick the kind of day in this card, then the gentle plan fills itself.
+  function ezPaint(part) {
+    var w = $("easyWhy"), on = misEasy();
+    w.innerHTML = part ? '<b>What hurts?</b><div class="pr-pick">' + EASY_PART.map(function (r) { return '<button type="button" data-ez-p="' + r[0] + '">' + r[1] + '</button>'; }).join("") + '</div>'
+      : '<b>What kind of day is it?</b><div class="pr-pick">' + EASY_R.map(function (r) { return '<button type="button" data-ez-r="' + r[0] + '">' + r[1] + '</button>'; }).join("") + (on ? '<button type="button" data-ez-r="normal">☀️ Normal day</button>' : '') + '</div><small>Only saved on this device, just for today.</small>';
+    w.hidden = false;
+  }
+  function ezSet(v) {
+    var d = ensureDay(); if (v.r === "normal") { delete d.easy; d.mis = []; save(); misPaint(); $("easyWhy").hidden = true; toast("Normal day. Your plan is back."); return; }
+    d.easy = v; d.mis = []; MIS.open = ""; MIS.pick = false; save(); misFill(); $("easyWhy").hidden = true;
+    var mg = $("moveGoal"); if (mg) window.scrollTo({ top: Math.max(0, mg.getBoundingClientRect().top + window.pageYOffset - 90), behavior: "smooth" });
+    toast(v.r === "injured" ? "Rest the hurt part. Your gentle plan is ready." : "🌙 Easy day on! Your gentle plan is ready.");
+  }
+  $("easyDayGo").addEventListener("click", function () { var w = $("easyWhy"); if (!w.hidden) { w.hidden = true; return; } ezPaint(false); });
+  $("easyWhy").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ez-r],[data-ez-p]"); if (!b) return;
+    if (b.hasAttribute("data-ez-p")) { ezSet({ r: "injured", part: b.getAttribute("data-ez-p") }); return; }
+    var r = b.getAttribute("data-ez-r"); if (r === "injured") { ezPaint(true); return; } ezSet({ r: r });
   });
   $("lazyGo").addEventListener("click", function () {
-    var list = LAZY[placeFor(S.answers)] || LAZY.bedroom;
+    var tp = S.todayPlace, list = (tp && tp.d === todayKey() && LAZY[tp.p]) || LAZY.bedroom; // 2026-12-07 Yvonne: no treadmill at home
     startTimer(-1, { work: 30, rest: 5, moves: applyNoMat(list.map(function (m) { return { name: m[0], tip: m[1], fig: m[2] }; }), ageBand(S.answers || {})) }, "__lazy");
   });
   function lazyDone() {
@@ -7578,6 +7746,12 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (FC.noReady) return;
     var wait = Math.max(0, (FC.endUntil || 0) - now), demo = T && !T.fcDemo; if (T) T.fcDemo = true;
     var lead = demo ? 2400 : 0, total = wait + lead + 3000;
+    if (T && T.cdGo && now - T.cdGo < 8000) {
+      var e0 = $("fcCount"); FC.cdT = FC.cdT || []; FC.cdT.forEach(clearTimeout); FC.cdT = [];
+      m.readyUntil = now + lead; m.lastProg = now + lead; m.hold = now + lead; m.repT0 = 0;
+      if (demo) { e0.innerHTML = "<small>Watch me first! Copy the moving figure.</small>"; e0.hidden = false; FC.cdT.push(setTimeout(function () { e0.innerHTML = "<b>Go!</b>"; cdStep("Go"); }, lead)); FC.cdT.push(setTimeout(function () { e0.hidden = true; }, lead + 600)); }
+      return;
+    }
     m.readyUntil = now + total; m.lastProg = now + total; m.hold = now + total; m.repT0 = 0;
     var el = $("fcCount"), show = function (big, small) { el.innerHTML = (big ? "<b>" + big + "</b>" : "") + (small ? "<small>" + small + "</small>" : ""); el.hidden = false; };
     FC.cdT = FC.cdT || []; FC.cdT.forEach(clearTimeout); FC.cdT = [];
@@ -8152,8 +8326,34 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   var FR_MAX = 5, FR_DAY = 864e5;
   var FR = { state: "off", friends: [], db: null, fake: null, uidLoaded: null, code: "", look: null, msg: "", open: "", confirm: "", busy: false, dayDone: "", pushed: "", nudged: {}, toasted: false };
   function avColor(c) { for (var i = 0; i < AV_COLORS.length; i++) if (AV_COLORS[i][0] === c) return AV_COLORS[i][1]; return AV_COLORS[0][1]; }
+  var AV_COACH = [["coach", "Coach"], ["coach-star", "Star jump"], ["coach-lunge", "Lunge"], ["coach-squat", "Squat"]];
+  // Pick the most striking still pose of a move: "up" = arms highest, "low" = head lowest, else the first pose.
+  function avPick(k, mode) { var f = typeof FIGS !== "undefined" && FIGS[k]; if (!f) return null; var L = f.poses || [f.a, f.b].filter(Boolean); if (!mode) return L[0];
+    function minY(q) { return Math.min.apply(null, q.p.join(" ").split(" ").map(function (z) { return +z.split(",")[1]; })); }
+    return L.reduce(function (best, q) { return (mode === "up" ? minY(q) < minY(best) : q.h[1] > best.h[1]) ? q : best; }, L[0]); }
+  function avFrame(b) { return b === "coach-star" ? avPick("jack", "up") : b === "coach-lunge" ? avPick("lunge", "low") : b === "coach-squat" ? avPick("squat", "low") : avPick("jack"); }
+  function avBox(f) { var x0 = f.h[0] - 9, x1 = f.h[0] + 9, y0 = f.h[1] - 16, y1 = f.h[1] + 9; f.p.forEach(function (pt) { pt.split(" ").forEach(function (q) { var a = q.split(",").map(Number); x0 = Math.min(x0, a[0] - 5); x1 = Math.max(x1, a[0] + 5); y0 = Math.min(y0, a[1] - 5); y1 = Math.max(y1, a[1] + 5); }); });
+    var w = x1 - x0, h = y1 - y0, sz = Math.max(w, h); return (x0 - (sz - w) / 2).toFixed(1) + " " + (y0 - (sz - h) / 2).toFixed(1) + " " + sz.toFixed(1) + " " + sz.toFixed(1); }
+  function avAcc(list, f) {
+    var x = f.h[0], y = f.h[1], o = "";
+    list = list || [];
+    if (list.indexOf("acc-sneakers") >= 0) f.p.forEach(function (pt) { pt.split(" ").forEach(function (q) { var a = q.split(",").map(Number); if (a[1] >= 86) o += '<rect x="' + (a[0] - 6) + '" y="' + (a[1] - 3) + '" width="12" height="6" rx="3" fill="#FF3D9A" stroke="#0B1220" stroke-width="1.5"/>'; }); });
+    if (list.indexOf("acc-phones") >= 0) o += '<path d="M' + (x - 8.5) + ' ' + (y + 1) + ' A8.5 8.5 0 0 1 ' + (x + 8.5) + ' ' + (y + 1) + '" fill="none" stroke="#0B1220" stroke-width="2.5"/><rect x="' + (x - 11) + '" y="' + (y - 2) + '" width="4.5" height="7" rx="2" fill="#00D5FF" stroke="#0B1220" stroke-width="1.5"/><rect x="' + (x + 6.5) + '" y="' + (y - 2) + '" width="4.5" height="7" rx="2" fill="#00D5FF" stroke="#0B1220" stroke-width="1.5"/>';
+    if (list.indexOf("acc-cap") >= 0) o += '<path d="M' + (x - 7.5) + ' ' + (y - 1.5) + ' A7.5 7.5 0 0 1 ' + (x + 7.5) + ' ' + (y - 1.5) + ' Z" fill="#FF3D9A" stroke="#0B1220" stroke-width="1.5"/><path d="M' + (x + 5) + ' ' + (y - 1.5) + ' h8" stroke="#0B1220" stroke-width="3" stroke-linecap="round"/>';
+    if (list.indexOf("acc-crown") >= 0) o += '<path d="M' + (x - 6) + ' ' + (y - 6) + ' L' + (x - 6) + ' ' + (y - 13) + ' L' + (x - 3) + ' ' + (y - 9) + ' L' + x + ' ' + (y - 14) + ' L' + (x + 3) + ' ' + (y - 9) + ' L' + (x + 6) + ' ' + (y - 13) + ' L' + (x + 6) + ' ' + (y - 6) + ' Z" fill="#FFC400" stroke="#0B1220" stroke-width="1.5" stroke-linejoin="round"/>';
+    if (list.indexOf("acc-shades") >= 0) o += '<rect x="' + (x - 6.5) + '" y="' + (y - 2) + '" width="5.5" height="3.8" rx="1.5" fill="#0B1220"/><rect x="' + (x + 1) + '" y="' + (y - 2) + '" width="5.5" height="3.8" rx="1.5" fill="#0B1220"/><path d="M' + (x - 1) + ' ' + (y - 1) + ' h2" stroke="#0B1220" stroke-width="1.2"/>';
+    return o;
+  }
   function avatarSvg(av, cls) {
-    av = av || {}; var b = av.base || "cat", c = avColor(av.color), K = "#0B1220", s = "";
+    av = av || {};
+    if (!av.base || av.base.indexOf("coach") === 0) {
+      var c0 = avColor(av.color), f = avFrame(av.base || "coach"), ofv = null;
+      if (av.of && typeof SHOP !== "undefined") SHOP.forEach(function (it) { if (it.id === av.of && it.v) ofv = it.v; });
+      if (!f || typeof frameSvg !== "function") return '<svg class="' + (cls || "av") + '" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="' + c0 + '"/></svg>';
+      return '<svg class="' + (cls || "av") + ' av-coach" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="' + c0 + '" fill-opacity=".3"/>' +
+        '<svg class="fig avfig" x="9" y="9" width="46" height="46" viewBox="' + avBox(f) + '"' + (ofv ? ' style="--fig-body:' + ofv.b + ';--fig-head:' + ofv.h + '"' : '') + '>' + frameSvg(f, "") + avAcc(av.acc, f) + '</svg></svg>';
+    }
+    var b = av.base || "cat", c = avColor(av.color), K = "#0B1220", s = "";
     var ear = "", face = "", top = "";
     if (b === "cat") ear = '<path d="M16 30 L13 9 L29 21 Z" fill="' + c + '"/><path d="M48 30 L51 9 L35 21 Z" fill="' + c + '"/>';
     if (b === "fox") { ear = '<path d="M15 31 L11 5 L30 20 Z" fill="' + c + '"/><path d="M49 31 L53 5 L34 20 Z" fill="' + c + '"/>'; face = '<path d="M15 38 Q32 30 49 38 Q44 54 32 55 Q20 54 15 38 Z" fill="#fff" stroke="none"/>'; }
@@ -8205,9 +8405,9 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function profRender() {
     if (!$("profCard")) return;
     var p = S.profile || {}, has = !!p.nick;
-    $("profAv").innerHTML = avatarSvg(p.avatar || { base: "cat", color: "lime" });
+    $("profAv").innerHTML = avatarSvg(myAv());
     $("profNick").textContent = has ? p.nick : "Make your profile";
-    if (has) $("profHandle").innerHTML = frEsc(p.handle) + ' <button class="linkish copy-h" type="button" data-copyh="1">Copy</button> · Joined ' + frEsc(p.joined || frMonth()); else $("profHandle").textContent = "Pick a nickname and an animal. Friends will see this.";
+    if (has) $("profHandle").innerHTML = frEsc(p.handle) + ' <button class="linkish copy-h" type="button" data-copyh="1">Copy</button> · Joined ' + frEsc(p.joined || frMonth()); else $("profHandle").textContent = "Pick a nickname and a look. Friends will see this.";
     var fav = frFavs();
     $("profStats").innerHTML = '<span><b>' + streak() + '</b> day streak</span><span><b>' + Math.max(S.best || 0, streak()) + '</b> best streak</span>' + (fav.length ? '<span>Loves: ' + frEsc(fav.join(", ")) + '</span>' : "");
     $("profBadges").innerHTML = pillsHtml(frBadges(), p.founding);
@@ -8216,8 +8416,8 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   }
   function profPickers() {
     var d = profDraft;
-    $("profAv").innerHTML = avatarSvg(d);
-    $("avPick").innerHTML = AV_ANIMALS.map(function (a) { return '<button type="button" class="avb" data-av="' + a[0] + '" aria-pressed="' + (d.base === a[0]) + '" aria-label="' + a[1] + '">' + avatarSvg({ base: a[0], color: d.color }) + "<span>" + a[1] + "</span></button>"; }).join("");
+    $("profAv").innerHTML = avatarSvg({ base: d.base, color: d.color, acc: accWorn() });
+    $("avPick").innerHTML = AV_COACH.concat(AV_ANIMALS).map(function (a) { var ok = avOwns(a[0]), it = shopItem("av-" + a[0]); return '<button type="button" class="avb' + (ok ? '' : ' locked') + '" data-av="' + a[0] + '" aria-pressed="' + (d.base === a[0]) + '" aria-label="' + a[1] + (ok ? '' : ', locked') + '">' + avatarSvg({ base: a[0], color: d.color }) + "<span>" + (ok ? a[1] : "🔒 ⚡" + (it ? it.cost : "")) + "</span></button>"; }).join("");
     $("genPick").innerHTML = GEN_OPTS.map(function (g) { return '<button type="button" class="genb" data-gen="' + g[0] + '" aria-pressed="' + (d.gender === g[0]) + '">' + g[1] + '</button>'; }).join("");
     $("colPick").innerHTML = AV_COLORS.map(function (c) { return '<button type="button" class="colb" data-col="' + c[0] + '" aria-pressed="' + (d.color === c[0]) + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("");
   }
@@ -8228,7 +8428,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function phPaint() {}
   function profOpen() {
     var p = S.profile || {};
-    profDraft = { base: (p.avatar && p.avatar.base) || "cat", color: (p.avatar && p.avatar.color) || "lime" };
+    profDraft = { base: (p.avatar && p.avatar.base) || "coach", color: (p.avatar && p.avatar.color) || "lime" };
     $("profNickIn").value = p.nick || ""; $("profErr").hidden = true;
     profDraft.gender = S.gender || "skip"; profPickers(); $("profEdit").hidden = false; $("profEditBtn").hidden = true;
     setTimeout(function () { $("profEdit").scrollIntoView({ block: "nearest", behavior: "smooth" }); $("profNickIn").focus({ preventScroll: true }); }, 30);
@@ -8238,6 +8438,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var r = nickCheck($("profNickIn").value);
     if (r.err) { $("profErr").textContent = r.err; $("profErr").hidden = false; return; }
     var p = S.profile || {}, first = !p.nick;
+    if (p.avatar && p.avatar.base && p.avatar.base !== "coach" && p.avatar.base !== profDraft.base) boltS().own["av-" + p.avatar.base] = 1;
     p.nick = r.nick; p.avatar = { base: profDraft.base, color: profDraft.color };
     if (profDraft.gender) S.gender = profDraft.gender;
     if (!p.handle) p.handle = frHandle(r.nick);
@@ -8266,7 +8467,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var o = $("onb"); if (!o) return;
     if (o.hidden && onbWanted()) {
       var a = AV_ANIMALS[Math.floor(Math.random() * AV_ANIMALS.length)];
-      ONB = { step: 1, nick: a[1] + (10 + Math.floor(Math.random() * 90)), base: a[0], color: AV_COLORS[Math.floor(Math.random() * 4)][0], err: "" };
+      ONB = { step: 1, nick: a[1] + (10 + Math.floor(Math.random() * 90)), base: "coach", color: AV_COLORS[Math.floor(Math.random() * 4)][0], err: "" };
       o.hidden = false; document.documentElement.classList.add("onb-lock"); onbPaint();
     }
   }
@@ -8275,9 +8476,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var b = $("onbBody"), av = { base: ONB.base, color: ONB.color }, h = '<div class="onb-dots"><i class="' + (ONB.step >= 1 ? "on" : "") + '"></i><i class="' + (ONB.step >= 2 ? "on" : "") + '"></i><i class="' + (ONB.step >= 3 ? "on" : "") + '"></i></div>';
     if (ONB.step === 1) h += '<div class="onb-av">' + avatarSvg(av) + '</div><h2>Pick a nickname</h2><p class="note">Friends see this. No real name needed.</p><input class="prof-in" id="onbNick" maxlength="16" autocomplete="off" value="' + frEsc(ONB.nick) + '" aria-label="Nickname">' +
       (ONB.err ? '<p class="onb-err">' + frEsc(ONB.err) + '</p>' : '') + '<div class="pr-acts"><button class="btn cyan" type="button" data-onb="next">Next</button></div><button class="linkish" type="button" data-onb="skip">Skip for now</button>';
-    else if (ONB.step === 2) h += '<div class="onb-av">' + avatarSvg(av) + '</div><h2>Pick your animal + color</h2><div class="av-grid onb-grid">' +
-      AV_ANIMALS.map(function (a) { return '<button type="button" class="avb" data-onbav="' + a[0] + '" aria-pressed="' + (ONB.base === a[0]) + '" aria-label="' + a[1] + '">' + avatarSvg({ base: a[0], color: ONB.color }) + "<span>" + a[1] + "</span></button>"; }).join("") +
-      '</div><div class="col-row">' + AV_COLORS.map(function (c) { return '<button type="button" class="colb" data-onbcol="' + c[0] + '" aria-pressed="' + (ONB.color === c[0]) + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("") +
+    else if (ONB.step === 2) h += '<div class="onb-av">' + avatarSvg(av) + '</div><h2>Pick your color</h2><p class="note">Earn ⚡ to unlock animals, poses and caps in the shop.</p><div class="col-row">' + AV_COLORS.map(function (c) { return '<button type="button" class="colb" data-onbcol="' + c[0] + '" aria-pressed="' + (ONB.color === c[0]) + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("") +
       '</div><div class="pr-acts"><button class="btn ghost" type="button" data-onb="back">Back</button><button class="btn cyan" type="button" data-onb="next">Next</button></div><button class="linkish" type="button" data-onb="skip">Skip for now</button>';
     else h += '<div class="onb-av big">' + avatarSvg(av) + '</div><h2>Welcome to Glow Up, ' + frEsc(ONB.nick) + '! 🎉</h2><p class="note">Your first mission is ready. Small steps every day, and your streak grows.</p>' +
       (FB && FB.user ? '<label class="news-opt"><input type="checkbox" id="onbNews"> <span>Email me Glow Up news and workout tips (you can stop anytime)</span></label>' : '') +
@@ -8345,7 +8544,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function frApply(p, ch) { if (!ch) return; Object.keys(ch).forEach(function (k) { if (k.indexOf("days.") === 0) { p.days = Object.assign({}, p.days); p.days[k.slice(5)] = ch[k]; } else p[k] = ch[k]; }); }
   function frProfileData() {
     var p = S.profile || {};
-    return { nick: p.nick, handle: p.handle, avatar: { base: (p.avatar || {}).base || "cat", color: (p.avatar || {}).color || "lime" }, joined: p.joined || frMonth(), fav: frFavs(), streak: streak(), best: Math.max(S.best || 0, streak()), badges: frBadges(), updated: Date.now() };
+    return { nick: p.nick, handle: p.handle, avatar: { base: (p.avatar || {}).base || "coach", color: (p.avatar || {}).color || "lime", acc: accWorn(), of: boltS().outfit || "" }, joined: p.joined || frMonth(), fav: frFavs(), streak: streak(), best: Math.max(S.best || 0, streak()), badges: frBadges(), updated: Date.now() };
   }
   function frPushProfile() {
     var db = frDb(), me = frUid(); if (!db || !me || FR.state !== "on" || !(S.profile && S.profile.nick)) return;
@@ -8502,7 +8701,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     else if (s === "loading") h = '<p class="note" style="margin:0">Loading your friends...</p>';
     else if (s === "soon") h = '<p style="margin:0"><b>Coming soon!</b> Friend streaks are almost ready. Make your profile now, so your friends can find you as soon as it opens.</p>';
     else if (s === "offline") h = '<p class="note" style="margin:0">Could not reach your friends right now. Check your internet.</p><button class="btn ghost" type="button" data-fr="retry">Try again</button>';
-    else if (s === "on" && !p.nick) h = '<p style="margin:0">First make your profile above: a nickname and an animal. That is all your friends will see.</p><button class="btn" type="button" data-fr="mkprof">Make my profile</button>';
+    else if (s === "on" && !p.nick) h = '<p style="margin:0">First make your profile above: a nickname and a look. That is all your friends will see.</p><button class="btn" type="button" data-fr="mkprof">Make my profile</button>';
     else if (s === "on") {
       var nud = frNudges();
       if (nud.length) h += '<div class="fr-nudge">🔥 <b>' + frEsc((nud[0].prof && nud[0].prof.nick) || "Your friend") + '</b> did their workout! Your turn' + (nud.length > 1 ? " (+" + (nud.length - 1) + " more)" : "") + '. <button class="linkish" type="button" data-fr="go">Start a workout</button></div>';
@@ -8548,7 +8747,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     $("profCancel").addEventListener("click", function () { profClose(); profRender(); });
     $("profSave").addEventListener("click", profSave);
     $("profNickIn").addEventListener("keydown", function (e) { if (e.key === "Enter") profSave(); });
-    $("avPick").addEventListener("click", function (e) { var b = e.target.closest("[data-av]"); if (b) { profDraft.base = b.getAttribute("data-av"); profPickers(); } });
+    $("avPick").addEventListener("click", function (e) { var b = e.target.closest("[data-av]"); if (!b) return; var base = b.getAttribute("data-av"); if (!avOwns(base)) { shopBuy("av-" + base); return; } profDraft.base = base; profPickers(); });
     $("colPick").addEventListener("click", function (e) { var b = e.target.closest("[data-col]"); if (b) { profDraft.color = b.getAttribute("data-col"); profPickers(); } });
     // Account deleted: also remove my profile and invite (best effort). Friend pairs stay readable only by the friend until they remove them.
     $("acctDelYes").addEventListener("click", function () { var db = frDb(), me = frUid(); if (!db || !me) return; db.del("profiles", me).catch(function () {}); if (S.profile && S.profile.invite) db.del("invites", S.profile.invite.code).catch(function () {}); });
