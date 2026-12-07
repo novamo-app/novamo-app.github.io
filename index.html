@@ -1001,10 +1001,21 @@ nav.tabs button[aria-current="page"] { background: var(--li); color: var(--text)
 .fc-tap { position: absolute; right: 12px; top: 50%; margin-top: -26px; z-index: 2; min-height: 44px; padding: 8px 14px; border-radius: 14px; border: 1px solid rgba(0,150,210,.35); background: rgba(255,255,255,.92); color: var(--text); font-weight: 800; font-size: .9rem; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 160ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
 .fc-tap:active { transform: scale(0.97); }
 .fc-tap small { display: block; font-weight: 600; font-size: .72rem; color: var(--muted); }
-.fc-help { display: flex; gap: 12px; align-items: flex-start; font-size: .9rem; line-height: 1.5; cursor: pointer; }
-.fc-help input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: #7DB800; }
-.fc-help-row { display: flex; gap: 16px; flex-wrap: wrap; }
-.fc-help-row .linkish { min-height: 44px; width: auto; margin: 0; touch-action: manipulation; }
+.rp-ov { position: fixed; inset: 0; z-index: 9995; display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); background: rgba(11,18,32,.55); overflow-y: auto; }
+.rp-card { width: min(420px, 100%); background: #fff; color: var(--text); border-radius: 24px; padding: 20px 16px 16px; display: flex; flex-direction: column; gap: 12px; text-align: center; box-shadow: 0 20px 60px -20px rgba(0,0,0,.5); animation: rpIn 240ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
+@keyframes rpIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rp-card { animation: none; } }
+.rp-card h3 { margin: 0; font-size: 1.25rem; }
+.rp-screen { position: relative; border-radius: 16px; overflow: hidden; background: #0B1220; aspect-ratio: 4 / 3; }
+.rp-screen canvas { width: 100%; height: 100%; display: block; }
+.rp-tag { position: absolute; left: 12px; top: 12px; border-radius: 12px; padding: 4px 12px; font-weight: 800; font-size: .85rem; background: var(--li); color: var(--text); }
+.rp-tag.fix { background: #FF8A00; color: #fff; }
+.rp-tip { margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 700; }
+.rp-dots { display: flex; justify-content: center; gap: 8px; }
+.rp-dots i { width: 8px; height: 8px; border-radius: 50%; background: #D5DCE6; }
+.rp-dots i.good { background: #7DB800; } .rp-dots i.fix { background: #FF8A00; }
+.rp-dots i.on { outline: 2px solid var(--text); outline-offset: 2px; }
+.rp-note { color: var(--muted); font-size: .8rem; line-height: 1.5; }
 .fc-panel { position: absolute; inset: 0; z-index: 4; background: #fff; overflow-y: auto; padding: 18px 18px 16px; text-align: left; display: flex; flex-direction: column; gap: 10px; color: var(--text); }
 .fc-panel h3 { font-size: 1.3rem; }
 .fc-panel ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
@@ -2112,9 +2123,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
         <div><b id="fcBest">0</b><small>best camera set</small></div>
         <div><b id="fcSess">0</b><small>camera sets</small></div>
       </div>
-      <p class="note" style="margin:0" id="fcNote">Start any workout, then tap Camera coach in the timer. It scores squats, push-ups, jacks, lunges, planks, yoga holds and stretches, and counts the seconds you keep moving in dance, kick and swim moves. Points come from good form, not speed. The video stays on your device.</p>
-      <label class="fc-help"><input type="checkbox" id="fcLogOn"><span>Help make the camera coach better. Keeps a numbers-only log on this device: which move, reps it caught, reps you tapped. No pictures or video, and nothing is sent.</span></label>
-      <div class="fc-help-row" id="fcLogRow" hidden><button class="linkish" id="fcLogCopy">Copy my camera numbers</button><button class="linkish" id="fcTuneReset">Reset camera tuning</button></div>
+      <p class="note" style="margin:0" id="fcNote">Tap Camera coach in any workout. Good form earns points. The video stays on your phone.</p>
     </div>
     <div class="card stack">
       <div class="eyebrow">My plan</div>
@@ -2230,6 +2239,18 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   <div class="side-note"><span class="streak-mini"><i class="flame"></i><b id="navStreak">0</b> day streak</span><button class="bolt-pill" type="button" data-shop aria-label="Bolts and shop">⚡<b id="navBolt">0</b></button></div>
 </nav>
 
+<div class="rp-ov" id="rpOv" hidden role="dialog" aria-modal="true" aria-label="Your replay">
+  <div class="rp-card">
+    <div class="eyebrow">Your replay · <span id="rpCount">1 of 1</span></div>
+    <h3 id="rpTitle">Squats</h3>
+    <div class="rp-screen"><canvas id="rpCan" width="240" height="180" aria-label="Replay of your move"></canvas><span class="rp-tag" id="rpTag">Perfect ★★★</span></div>
+    <p class="rp-tip" id="rpTip"></p>
+    <div class="rp-dots" id="rpDots" aria-hidden="true"></div>
+    <div class="row2"><button class="btn ghost" id="rpPrev">Back</button><button class="btn ghost" id="rpNext">Next</button></div>
+    <button class="btn" id="rpDone">Done</button>
+    <small class="rp-note">This replay is only in your phone's memory. It is never saved or sent, and it's deleted when you tap Done.</small>
+  </div>
+</div>
 <div class="overlay" id="timer" hidden role="dialog" aria-label="Workout timer">
   <div id="fc" class="fc" hidden>
     <video id="fcVid" playsinline muted aria-label="Your camera, mirrored. It stays on your device."></video>
@@ -3658,7 +3679,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (st.rest && kneeNext) { if (st.tip.indexOf("under your knees") < 0) st.tip += ". Put your mat or towel under your knees."; say("Put your mat or towel under your knees."); }
     paint();
   }
-  function stopTimer() { if (!T) return; clearTimeout(T.swT); if ($("tSwitch")) $("tSwitch").hidden = true; fcEndMove(); fcStop(); hush(); $("timer").classList.remove("cd"); clearInterval(T.iv); try { T.lock && T.lock.release(); } catch (e) {} T = null; $("timer").hidden = true; }
+  function stopTimer() { if (!T) return; clearTimeout(T.swT); if ($("tSwitch")) $("tSwitch").hidden = true; fcEndMove(); fcStop(); hush(); $("timer").classList.remove("cd"); clearInterval(T.iv); try { T.lock && T.lock.release(); } catch (e) {} T = null; $("timer").hidden = true; rpOpen(); }
   $("tPause").addEventListener("click", function () { if (!T) return; T.paused = !T.paused; this.textContent = T.paused ? "Resume" : "Pause"; if (T.paused) { say("No rush. Take your time.", true); } else say("Welcome back. Let's keep going.", true); });
   $("tSkip").addEventListener("click", function () { if (T) { clearTimeout(T.swT); $("tSwitch").hidden = true; next(); } });
   $("tQuit").addEventListener("click", stopTimer);
@@ -6272,7 +6293,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 
   // ---------- Night 8 (2026-11-26): CAMERA FORM CHECK (opt-in). Squats first. See project doc claude/form-check-spec.md. ----------
   // The pose model is Google's official @mediapipe/pose package (33 body points), loaded from cdn.jsdelivr.net and run on the device.
-  // The video never leaves the device: nothing is recorded, saved or uploaded. If the camera or the model cannot load,
+  // The video never leaves the device: nothing is saved or uploaded (the replay keeps small frames in memory only, deleted on Done). If the camera or the model cannot load,
   // a friendly message shows and the normal timer keeps going.
   var MP_BASE = "https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/";
   var CAM_MOVES = { "Squats": "squat", "Bodyweight squats": "squat" }; // Night 8d moves are added after FC_RULES below
@@ -6288,7 +6309,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   // reps are missed, the coach widens what it counts as up and down for YOU. Tuning and the opt-in log are numbers only,
   // kept on this device (never in the cloud, see cloudSafe). No pictures, video or body points are ever saved.
   function fcTune(kind) { S.camTune = S.camTune || {}; return S.camTune[kind] || (S.camTune[kind] = { ease: 0 }); }
-  function fcLog(kind, key) { if (!S.camLog || !S.camLog.on || !kind) return; var L = S.camLog.moves || (S.camLog.moves = {}), r = L[kind] || (L[kind] = {}); r[key] = (r[key] || 0) + 1; }
+  function fcLog(kind, key) { if (!kind) return; S.camLog = S.camLog || {}; var L = S.camLog.moves || (S.camLog.moves = {}), r = L[kind] || (L[kind] = {}); r[key] = (r[key] || 0) + 1; }
   // Stretch the move signal around the middle of the last 4 seconds, so the top and the bottom are easier to reach. ease 0 to 3.
   function fcStretch(v, vals, ease) { if (!ease || vals.length < 5) return v; var hi = Math.max.apply(null, vals), lo = Math.min.apply(null, vals), mid = (hi + lo) / 2; return mid + (v - mid) * (1 + 0.2 * ease); }
   function fcEase(m, now) { if ((m.ease || 0) >= 3) return false; m.ease = (m.ease || 0) + 1; m.easeT = now; fcTune(m.kind || "squat").ease = m.ease; save(); return true; }
@@ -6296,7 +6317,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function fcMissCheck(m, range, big, now) {
     if (!m.missT0) m.missT0 = now;
     if (range < big || now - Math.max(m.missT0, m.lastRepT || 0, m.readyUntil || 0, m.easeT || 0, m.tapT || 0) < 5000) return;
-    m.easeT = now; fcLog(m.kind || "squat", "auto");
+    m.easeT = now; m.autoN = (m.autoN || 0) + 1; fcLog(m.kind || "squat", "auto");
     if (fcEase(m, now)) { fcMsg("Tuning in to how you move. Keep going!", ""); m.hold = now + 1500; }
   }
   // Points flicker for a moment (fast move, arm in front of the body): keep the rep going for up to 0.9 s instead of starting over.
@@ -6316,11 +6337,51 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var w = R ? R.word : ["squat", "squats"];
     fcMsg("Counted! " + m.reps + " " + w[m.reps === 1 ? 0 : 1] + ". I'll watch more closely.", "good");
   }
-  function fcLogText() {
-    var L = (S.camLog && S.camLog.moves) || {}, t = S.camTune || {}, lines = ["Glow Up camera numbers (numbers only, no pictures)", "Since " + ((S.camLog && S.camLog.since) || "-") + ", body model: " + (S.camLite ? "light" : "full")];
-    Object.keys(L).sort().forEach(function (k) { var r = L[k]; lines.push(k + ": " + (r.reps || 0) + " caught, " + (r.tap || 0) + " tapped, " + (r.auto || 0) + " missed while moving, " + (r.lost || 0) + " lost sight, tuning " + ((t[k] && t[k].ease) || 0)); });
-    if (lines.length === 2) lines.push("No camera moves yet.");
-    return lines.join("\n");
+  // A clean set (5+ reps, nothing missed or tapped) makes the coach a little stricter again, so tuning never gets stuck loose.
+  function fcTuneBack(m) { if (!m || !m.ease || m.taps || m.autoN || m.reps < 5) return; var t = fcTune(m.kind || "squat"); t.ease = Math.max(0, m.ease - 1); }
+  // ---------- REPLAY (2026-12-07, Yvonne's idea): after a camera workout, short clips of perfect reps and reps to fix, each with a tip ----------
+  // Small frames (240x180) are kept ONLY in this page's memory. Never saved to storage, never uploaded. Deleted when Done is tapped.
+  var RP = { buf: [], clips: [], grabT: 0, i: 0, iv: 0, imgs: null };
+  function fcGrab() {
+    var now = Date.now(), v = $("fcVid"), cv = $("fcCan"); if (!FC.on || !FC.m || !T || T.paused || now - RP.grabT < 110 || !v || v.readyState < 2) return;
+    RP.grabT = now;
+    var c = document.createElement("canvas"); c.width = 240; c.height = 180; var x = c.getContext("2d");
+    x.setTransform(-1, 0, 0, 1, 240, 0); try { x.drawImage(v, 0, 0, 240, 180); if (cv && cv.width) x.drawImage(cv, 0, 0, 240, 180); } catch (e) { return; }
+    var fr = { t: now, b: null }; RP.buf.push(fr); while (RP.buf.length && now - RP.buf[0].t > 2600) RP.buf.shift();
+    if (c.toBlob) c.toBlob(function (b) { fr.b = b; }, "image/jpeg", 0.6);
+  }
+  function fcClip(m, good, tip) {
+    var frames = RP.buf.slice(); if (frames.length < 6) return;
+    setTimeout(function () {
+      var fs = frames.filter(function (f) { return f.b; }).map(function (f) { return f.b; }); if (fs.length < 6) return;
+      var key = m.name + (good ? "+" : "-");
+      RP.clips = RP.clips.filter(function (c) { return c.key !== key; }); // one perfect + one to-fix clip per move: the latest
+      RP.clips.push({ key: key, name: m.name, good: good, tip: good ? "Great form! Make every rep look like this." : fcCue(tip || "") || "Try this one again, slow and steady.", frames: fs });
+      while (RP.clips.length > 10) RP.clips.shift();
+    }, 400);
+  }
+  function rpOpen() {
+    RP.buf = [];
+    if (!RP.clips.length) return;
+    var clips = RP.clips.filter(function (c) { return c.good; }).concat(RP.clips.filter(function (c) { return !c.good; }));
+    RP.clips = clips; RP.i = 0;
+    RP.imgs = clips.map(function (c) { return c.frames.map(function (b) { var im = new Image(); im.src = URL.createObjectURL(b); return im; }); });
+    $("rpDots").innerHTML = clips.map(function (c) { return '<i class="' + (c.good ? "good" : "fix") + '"></i>'; }).join("");
+    $("rpOv").hidden = false; rpShow(0);
+  }
+  function rpShow(i) {
+    var n = RP.clips.length; RP.i = (i + n) % n; var c = RP.clips[RP.i], f = 0, x = $("rpCan").getContext("2d"), imgs = RP.imgs[RP.i];
+    $("rpTitle").textContent = c.name; $("rpTag").textContent = c.good ? "Perfect ★★★" : "Let's fix this";
+    $("rpTag").className = "rp-tag" + (c.good ? "" : " fix"); $("rpTip").textContent = (c.good ? "" : "💡 ") + c.tip;
+    [].forEach.call($("rpDots").children, function (d, j) { d.classList.toggle("on", j === RP.i); });
+    $("rpPrev").hidden = $("rpNext").hidden = n < 2; $("rpCount").textContent = (RP.i + 1) + " of " + n;
+    clearInterval(RP.iv);
+    RP.iv = setInterval(function () { var im = imgs[Math.min(f, imgs.length - 1)]; if (im.complete && im.naturalWidth) x.drawImage(im, 0, 0, 240, 180); f = f >= imgs.length + 4 ? 0 : f + 1; }, 110); // small pause at the end, then loop
+  }
+  function rpClose() {
+    clearInterval(RP.iv); (RP.imgs || []).forEach(function (l) { l.forEach(function (im) { URL.revokeObjectURL(im.src); }); });
+    RP.imgs = null; RP.clips = []; RP.buf = []; $("rpOv").hidden = true;
+    var x = $("rpCan").getContext("2d"); x.clearRect(0, 0, 240, 180);
   }
   function fcData() { S.form = S.form || { total: 0, best: {}, sessions: 0 }; S.form.best = S.form.best || {}; return S.form; }
   function fcMsg(t, kind) { var el = $("fcMsg"); if (!el) return; if (el.textContent !== t) el.textContent = t; el.className = "fc-msg" + (kind ? " " + kind : ""); }
@@ -6336,6 +6397,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   }
   // Called by startTimer, paint, next and stopTimer.
   function fcStart() {
+    if (!$("rpOv").hidden) rpClose(); RP.clips = []; RP.buf = [];
     FC.m = null; FC.said = {}; fcBtn(); if (FC.on) { $("fcPts").textContent = "0"; $("fcStars").textContent = ""; }
     // Ask BEFORE the workout (2026-11-26, Yvonne): if this workout has a camera move, offer the camera first (unless they said don't ask).
     if (!FC.on && S.camAsk !== "never" && T && T.lib !== "__lazy" && T.steps.some(function (x) { return !x.rest && CAM_MOVES[x.name]; })) setTimeout(function () { if (T && !FC.on) fcAsk(); }, 250);
@@ -6347,7 +6409,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     else if (!FC.m || FC.m.s !== T.s) { var R = FC_RULES[CAM_MOVES[st.name]]; fcMsg(R && R.move ? "Keep moving for " + st.name.toLowerCase() + "! Any way you face is fine." : R && R.view === "front" ? "Face the camera for " + st.name.toLowerCase() + "." : "Turn side-on to the camera for " + st.name.toLowerCase() + "."); }
   }
   function fcEndMove() {
-    var m = FC.m; FC.m = null; FC.said = {}; fcCoachReset(false);
+    var m = FC.m; FC.m = null; FC.said = {}; fcCoachReset(false); fcTuneBack(m);
     if (!m || !m.reps) return;
     fcEndCard(m); ptsCam(m);
     var f = fcData(); f.sessions++; if (m.pts > (f.best[m.name] || 0)) f.best[m.name] = m.pts; save();
@@ -6373,7 +6435,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function fcAsk() {
     if (T && !T.paused) { T.paused = true; FC.askPaused = true; $("tPause").textContent = "Resume"; }
     fcShowPanel('<div class="eyebrow">Camera form check (beta)</div><h3>Use the camera coach?</h3>' +
-      '<ul><li>It checks your form, counts reps and gives you points on ' + Object.keys(CAM_MOVES).length + ' moves: squats, push-ups, jacks, lunges, planks, yoga holds and stretches. For dance, kicks and swim moves it counts the seconds you keep moving.</li><li>The video stays on your device. Nothing is recorded, saved or sent.</li><li>Tell a parent or guardian you are using the camera.</li></ul>' +
+      '<ul><li>It checks your form, counts reps and gives you points on ' + Object.keys(CAM_MOVES).length + ' moves: squats, push-ups, jacks, lunges, planks, yoga holds and stretches. For dance, kicks and swim moves it counts the seconds you keep moving.</li><li>The video stays on your device. Nothing is saved or sent. A short replay of your best reps and reps to fix stays in your phone\'s memory and is deleted when you close it.</li><li>Tell a parent or guardian you are using the camera.</li></ul>' +
       '<div class="fc-setup">' + FC_PIC + '<small>Put your phone or laptop 2 to 3 big steps away, so your whole body fits in the box. The coach tells you when to turn side-on or face it. A bright room helps.</small></div>' +
       '<div class="row2"><button class="btn" id="fcYes">Turn on camera</button><button class="btn ghost" id="fcNo">Not now</button></div><button class="linkish" id="fcNever" style="margin-top:8px">Don\'t ask me before workouts</button>');
   }
@@ -6549,7 +6611,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     m.reps++; fcLog("squat", "reps"); m.legBad = !depthOk; m.idleSaid = false; m.hold = Date.now() + 1600;
     if (stars >= 2) { var f = fcData(); f.total += stars; m.pts += stars; save(); fcBumpPts(m.pts, "+" + stars); fcChime(stars); }
     $("fcStars").textContent = stars === 3 ? "★★★" : stars === 2 ? "★★" : "★";
-    m.streak = stars === 3 ? (m.streak || 0) + 1 : 0;
+    m.streak = stars === 3 ? (m.streak || 0) + 1 : 0; fcClip(m, stars === 3, fix);
     fcSpeak(m, stars, fix, stars === 3 ? (m.streak > 0 && m.streak % 5 === 0 ? m.streak + " perfect in a row! You're on fire!" : m.streak === 3 ? "3 perfect in a row! Excellent!" : fcPick(FC_GOOD)) : "", ["squat", "squats"]);
   }
   // ---------- Night 8d (2026-11-27): CAMERA FORM CHECK part 2 ----------
@@ -7415,10 +7477,11 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     m.reps++; fcLog(m.kind, "reps"); m.hold = Date.now() + 1600;
     m.badIds = [].concat(res.ok[0] ? [] : R.pink[0], res.ok[1] ? [] : R.pink[1]);
     if (stars >= 2) fcGive(m, stars, stars === 3 ? "★★★" : "★★"); else $("fcStars").textContent = "★"; // CAMERA v4: only good reps count
-    m.streak = stars === 3 ? m.streak + 1 : 0;
+    m.streak = stars === 3 ? m.streak + 1 : 0; fcClip(m, stars === 3, fix);
     fcSpeak(m, stars, fix, stars === 3 ? (m.streak > 0 && m.streak % 5 === 0 ? m.streak + " perfect in a row! You're on fire!" : m.streak === 3 ? "3 perfect in a row! Excellent!" : fcPick(R.good.concat(FC_GEN))) : "", R.word);
   }
   function fcCount(m, R, res) {
+    fcClip(m, !!res.ok, res.fix);
     if (!res.ok) {
       m.streak = 0; m.badIds = R.pink; m.hold = Date.now() + 1200; m.combo = 0; fcComboShow(m);
       fcFixFlow(m, res.fix); fcMsg(fcCue(res.fix), "fix"); return;
@@ -7590,21 +7653,14 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       x.shadowColor = c; x.fillStyle = c; x.strokeStyle = "#fff"; x.lineWidth = Math.max(2, w / 260);
       x.beginPath(); x.arc(p.x * w, p.y * h, Math.max(5, w / 90), 0, 6.283); x.fill(); x.stroke();
     });
-    x.shadowBlur = 0;
+    x.shadowBlur = 0; fcGrab();
   }
   $("tCam").addEventListener("click", function () { if (FC.on || FC.starting || !$("fc").hidden) fcStop(); else { audioWake(); fcAsk(); } });
   $("fcOff").addEventListener("click", fcStop);
   $("fcTap").addEventListener("click", fcTapRep);
-  $("fcLogOn").addEventListener("change", function () {
-    S.camLog = S.camLog || { moves: {} }; S.camLog.on = this.checked; if (this.checked && !S.camLog.since) S.camLog.since = todayKey();
-    save(); renderForm(); toast(this.checked ? "Thanks! Only numbers, kept on this device." : "Okay, the camera log is off.");
-  });
-  $("fcLogCopy").addEventListener("click", function () {
-    var txt = fcLogText();
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast("Copied! Paste it to the Glow Up team if you want."); }, function () { window.prompt("Copy your camera numbers:", txt); });
-    else window.prompt("Copy your camera numbers:", txt);
-  });
-  $("fcTuneReset").addEventListener("click", function () { S.camTune = {}; delete S.camLite; save(); toast("Camera tuning reset."); });
+  $("rpPrev").addEventListener("click", function () { rpShow(RP.i - 1); });
+  $("rpNext").addEventListener("click", function () { rpShow(RP.i + 1); });
+  $("rpDone").addEventListener("click", rpClose);
   $("fcPanel").addEventListener("click", function (e) {
     if (e.target.closest("#fcYes") || e.target.closest("#fcRetry")) fcTurnOn();
     else if (e.target.closest("#fcNo")) fcStop();
@@ -7613,7 +7669,6 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function renderForm() {
     var f = fcData(), best = 0; Object.keys(f.best).forEach(function (k) { if (f.best[k] > best) best = f.best[k]; });
     $("fcTotal").textContent = f.total; $("fcBest").textContent = best; $("fcSess").textContent = f.sessions;
-    var lg = !!(S.camLog && S.camLog.on); $("fcLogOn").checked = lg; $("fcLogRow").hidden = !lg && !(S.camTune && Object.keys(S.camTune).length);
     if (f.sessions) $("fcNote").textContent = "Points come from good form, not speed. 3 stars = every check good (like deep squat + chest up). Holds: 1 point for every 2 good seconds. Dance, kick and swim moves: 1 point for every 2 seconds you keep moving. The video stays on your device.";
   }
   // Test hook for the build robot (only when the page address ends with #fctest): feeds fake body points into the scorer.
