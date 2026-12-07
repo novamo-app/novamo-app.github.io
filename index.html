@@ -1134,6 +1134,10 @@ html.gated body { overflow: hidden; }
 .cb-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--future); font-weight: 800; font-size: .8rem; border: 2px solid var(--cy); box-shadow: var(--gc); background: #fff; flex: none; }
 .cb-opts { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cb-focus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cb-opt small:empty { display: none; }
+.cb-opt { min-height: 48px; justify-content: center; }
+.lib-tabs { align-self: center; }
+@media (min-width: 640px) { .cb-focus { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .cb-time { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .cb-opt { text-align: left; background: #fff; border: 1px solid var(--edge); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-height: 56px; }
 .cb-opt b { font-size: 1rem; }
@@ -1593,6 +1597,8 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
 .shop-it.on { border-color: var(--li); box-shadow: var(--gl); }
 .shop-it span { display: flex; flex-direction: column; min-width: 0; }
 .shop-it small { color: var(--muted); font-size: .8rem; }
+.shop-need { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,200,0,.7); background: linear-gradient(160deg, rgba(255,214,0,.22), #fff 80%); }
+.shop-need .pr-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .shop-it .btn.sm { padding: 8px 12px; font-size: .85rem; min-height: 40px; }
 .sw-dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--edge); font-style: normal; font-size: 1.3rem; }
 .sw-ico { background: var(--soft); }
@@ -1839,28 +1845,12 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     <div class="seg" id="wSeg" role="group" aria-label="Workouts section">
       <button id="segToday" aria-pressed="true">Today's plan</button>
       <button id="segLib" aria-pressed="false">Library</button>
-      <button id="segCustom" aria-pressed="false">Build my own</button>
+      <button id="segCustom" aria-pressed="false" hidden>Build my own</button>
     </div>
     <div class="sore-strip" hidden><span><b>Legs sore?</b> Totally normal after a workout. Try a gentle 5-minute stretch.</span><button class="btn pink" id="soreGo" type="button">My legs are sore</button></div>
-    <div id="wCustom" class="stack" hidden>
-      <div class="today-head">
-        <div class="eyebrow">Just for today</div>
-        <h1>Build <span class="hl">today's workout</span></h1>
-        <p>Different day? Pick where you are, what you want to train, and how long. Your main plan stays the same.</p>
-      </div>
-      <div class="card cb">
-        <div class="cb-step"><span class="cb-n">1</span><h3>Where are you today?</h3></div>
-        <div class="cb-opts" id="cbPlace" role="group" aria-label="Where are you today"></div>
-        <div class="cb-step"><span class="cb-n">2</span><h3>What do you want to train?</h3></div>
-        <div class="cb-opts cb-focus" id="cbFocus" role="group" aria-label="What do you want to train"></div>
-        <div class="cb-step"><span class="cb-n">3</span><h3>How long?</h3></div>
-        <div class="cb-opts cb-time" id="cbMins" role="group" aria-label="How long"></div>
-      </div>
-      <div class="card cb-prev" id="cbPrev"></div>
-    </div>
     <div id="wToday" class="stack">
     <div id="progToday"></div>
-    <button class="cb-banner" id="cbBanner"><span><b>Not your usual day?</b> Build a workout just for today. Home, gym or park. Glutes, core, arms, back, cardio...</span><span class="cb-go">Build it &rarr;</span></button>
+    <button class="cb-banner" id="cbBanner"><span><b>🧩 Different day?</b> Make your own workout.</span><span class="cb-go">Library &rarr;</span></button>
     <div class="card ci" id="ciCard">
       <div class="ci-top">
         <div class="ci-score" role="img" id="ciScoreBox" aria-label="Day score 0 out of 100"><b id="ciNum">0</b><small>Day score</small></div>
@@ -1973,19 +1963,37 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 
     <!-- Night 3: workout library -->
     <div id="wLib" class="stack" hidden>
-      <div class="prog-wrap" id="progWrap"><div class="sec-head"><div class="eyebrow">Programs</div><h2>Day by day. <span class="hl">Reach a goal.</span></h2><p class="note" style="margin:4px 0 0">Pick a program: one short session a day for 7 to 30 days. Missed a day? Just do the next one.</p></div><div class="pr-tiles" id="progTiles"></div><div id="progDetail"></div></div>
       <div class="today-head">
         <div class="eyebrow">Workout library</div>
-        <h1>Pick a place. <span class="hl">Learn the moves.</span></h1>
-        <p>14 plans: 3 places, 2 gym strength days + an after-gym stretch, 4 focus plans (core, posture, arms, cardio), Fun Moves, Style Mix, Hop + Groove and No-Mat Classics. Each move shows you how, step by step. Finish a plan and it counts for your streak.</p>
+        <h1>Pick a place. <span class="hl">Pick what to train.</span></h1>
       </div>
-      <div class="plans many" id="planPick" role="group" aria-label="Choose a plan"></div>
-      <div class="card lib-head" id="libHead"></div>
-      <div class="mission-head"><div class="eyebrow">The moves</div><div class="swipe-hint" id="libCount"></div></div>
-      <div class="mgrid" id="moveGrid"></div>
-      <div class="sec-head"><div class="eyebrow">Watch and learn</div><h2>Videos from real coaches</h2></div>
-      <p class="note" style="margin:0">These open YouTube in a new tab. The videos belong to their creators. Glow Up is not part of these channels.</p>
-      <div class="yt" id="ytList"></div>
+      <div id="wCustom" class="stack">
+        <div class="card cb">
+          <div class="cb-step"><span class="cb-n">1</span><h3>📍 Where are you?</h3></div>
+          <div class="cb-opts" id="cbPlace" role="group" aria-label="Where are you"></div>
+          <div class="cb-step"><span class="cb-n">2</span><h3>🎯 What do you want to train?</h3></div>
+          <div class="cb-opts cb-focus" id="cbFocus" role="group" aria-label="What do you want to train"></div>
+        </div>
+        <div class="lib-tabs seg" id="libMode" role="group" aria-label="Plan or make your own">
+          <button data-lm="plans" aria-pressed="true">📋 Ready plans</button>
+          <button data-lm="own" aria-pressed="false">🧩 Make my own</button>
+        </div>
+        <div class="card cb-prev" id="cbOwn" hidden>
+          <div class="cb-step" style="margin-top:0"><span class="cb-n">3</span><h3>⏱️ How long?</h3></div>
+          <div class="cb-opts cb-time" id="cbMins" role="group" aria-label="How long"></div>
+          <div id="cbPrev" class="stack" style="gap:14px"></div>
+        </div>
+      </div>
+      <div id="libPlans" class="stack">
+        <div class="plans many" id="planPick" role="group" aria-label="Choose a plan"></div>
+        <div class="card lib-head" id="libHead"></div>
+        <div class="mission-head"><div class="eyebrow">🎓 Learn the moves</div><div class="swipe-hint" id="libCount"></div></div>
+        <div class="mgrid" id="moveGrid"></div>
+        <div class="sec-head"><div class="eyebrow">▶️ Watch and learn</div><h2>Videos from real coaches</h2></div>
+        <p class="note" style="margin:0">Opens YouTube. Videos belong to their creators.</p>
+        <div class="yt" id="ytList"></div>
+      </div>
+      <div class="prog-wrap" id="progWrap"><div class="sec-head"><div class="eyebrow">🗓️ Programs</div><h2>Day by day. <span class="hl">Reach a goal.</span></h2><p class="note" style="margin:4px 0 0">7 to 30 days · one short session a day</p></div><div class="pr-tiles" id="progTiles"></div><div id="progDetail"></div></div>
     </div>
   </section>
 
@@ -3571,7 +3579,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var b = e.target.closest("[data-nomat]"); if (!b) return;
     S.noMat = b.getAttribute("data-nomat") === "1"; save();
     toast(S.noMat ? "No-mat mode on: standing moves only." : "Floor moves are back. Grab your mat!");
-    if (!$("vToday").hidden) { renderToday(); if (wTab === "lib") renderLib(); if (wTab === "custom") renderCustom(); }
+    if (!$("vToday").hidden) { renderToday(); if (wTab === "lib") { renderCustom(); renderLib(); } }
   });
   function startTimer(i, blk, libId) {
     var b = blk || plan[i], gear = gearFor(b.moves.map(function (m) { return m.name; }));
@@ -4261,10 +4269,11 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     $("segToday").setAttribute("aria-pressed", wTab === "today");
     $("segLib").setAttribute("aria-pressed", wTab === "lib");
     $("segCustom").setAttribute("aria-pressed", wTab === "custom");
-    $("wToday").hidden = wTab !== "today"; $("wLib").hidden = wTab !== "lib"; $("wCustom").hidden = wTab !== "custom";
-    if (wTab === "lib") renderLib();
+    if (wTab === "custom") { wTab = "lib"; libMode = "own"; }
+    $("segLib").setAttribute("aria-pressed", wTab === "lib");
+    $("wToday").hidden = wTab !== "today"; $("wLib").hidden = wTab !== "lib";
+    if (wTab === "lib") { renderCustom(); renderLib(); }
     progPaint(); // PROGRAMS
-    if (wTab === "custom") renderCustom();
   }
 
   // ---------- Build my own (2026-11-26): a one-day workout by place + body focus + time. Does NOT change the quiz plan. ----------
@@ -4279,9 +4288,17 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     "Rowing machine": "cb", "Front kicks": "gc", "Side kicks": "gc", "Knee strikes": "ca", "Fast feet": "cg", "Overhead punches": "rc", "Seal jacks": "cr", "Single-leg balance": "ga", "Side leg raises": "g", "Plank shoulder taps": "ar", "Side arm raises": "r", "Toy soldiers": "cgs", "Wall calf stretch": "gs", "Knee hug": "bs", "Goblet squat": "g", "Romanian deadlift": "gb", "Dumbbell shoulder press": "r", "Wall lat stretch": "bs", "Dumbbell floor press": "r", "Lat pulldown": "rb", "Seated cable row": "rb", "Leg press": "g", "Figure-4 glute stretch": "gs", "Bar hang": "rb", "Push-ups": "ra", "Seated forward fold": "s", "Butterfly stretch": "gs", "Standing hip circles": "g", "Donkey kicks": "g", "Reverse tabletop": "gb", "Scapular pulls": "rb", "Inverted row": "rba", "Hollow hold": "a", "Flexed-arm hang": "rb", "Negative pull-up": "rb", "Pull-up": "rba", "Standing cross crunch": "ac", "Triangle pose": "s", "Flutter kicks": "a", "Step touch": "c", "Ski hops": "cg", "Standing side bend": "s", "Breaststroke arms": "rb", "Chair pose": "ga", "Downward dog": "sbr", "Inchworm": "asr", "Swim strokes": "rbc", "Warrior 2": "gs", "Tree pose": "ga", "Frog jumps": "gc", "Spider jump": "cg", "Crab walk": "ra", "Hero landing": "g", "Pretend jump rope": "cg", "Sumo squats": "g", "Grapevine": "c",
     "Bird dog": "ba", "Wall angels": "bs", "Prone Y-T-W raises": "b", "Good mornings": "bg", "Mountain climbers": "ac", "Side plank (knees down)": "a", "Reverse crunch": "a", "Heel taps": "a", "Chair dips": "r", "Incline push-ups": "r", "Arm circles": "r", "Shadow boxing": "rc", "High knees": "cg", "Butt kicks": "c", "Beginner burpee": "cga", "Calf raises": "g", "Step jacks": "c", "Reverse lunges": "g", "Skater steps": "cg", "Star jumps": "c", "Child's pose": "s", "Cobra stretch": "s", "Cross-body shoulder stretch": "s", "Standing quad stretch": "s", "Chest opener stretch": "s"
   };
-  var CB_PLACES = [["bedroom", "Home", "No gear, small space"], ["gym", "Gym", "Machines + light weights"], ["park", "Park", "Bench and open space"]];
-  var CB_FOCUS = [["full", "Full body", "A bit of everything", ""], ["g", "Legs + glutes", "Squats, bridges, lunges", "g"], ["a", "Abs + core", "Planks and core holds", "a"],
-    ["r", "Arms + chest", "Push-ups and pushing moves", "r"], ["b", "Back + posture", "Stand taller", "b"], ["c", "Cardio", "Get your heart going", "c"], ["s", "Stretch", "Loosen up, feel calm", "s"]];
+  var CB_PLACES = [["bedroom", "🛏️ Bedroom", "No gear"], ["park", "🌳 Park", "Bench + grass"], ["gym", "🏋️ Gym", "Machines + weights"]];
+  var CB_FOCUS = [["full", "🌟 Full body", "", ""], ["g", "🦵 Legs + glutes", "", "g"], ["a", "🔥 Abs + core", "", "a"],
+    ["r", "💪 Arms + chest", "", "r"], ["b", "🧍 Back + posture", "", "b"], ["c", "❤️ Cardio", "", "c"], ["s", "🧘 Stretch", "", "s"]];
+  // Library merge (2026-12-07, Yvonne): every ready plan has places + focus, so the Library filters by "Where are you" + "What to train".
+  var LIB_TAG = { bedroom: ["bedroom", "full"], park: ["park", "full"], gym: ["gym", "full"], gyma: ["gym", "full gb"], gymb: ["gym", "full gb"], afterstretch: ["gym", "s"],
+    core: ["bedroom park gym", "a"], posture: ["bedroom park gym", "b"], arms: ["bedroom park", "r"], cardio: ["bedroom park gym", "c"], styles: ["bedroom park gym", "full c"],
+    fun: ["bedroom park", "full c"], groove: ["bedroom park gym", "c"], classic: ["bedroom park gym", "full"] };
+  var libMode = "plans";
+  function libFits(q, c) { var t = LIB_TAG[q.id]; if (!t) return c.focus === "full"; return t[0].indexOf(c.place) >= 0 && (c.focus === "full" ? t[1].indexOf("full") >= 0 : t[1].indexOf(c.focus) >= 0); }
+  function libList() { var c = cbData(); var l = LIB.filter(function (q) { return !q.hidden && libFits(q, c); });
+    if (!l.length) l = LIB.filter(function (q) { var t = LIB_TAG[q.id]; return !q.hidden && t && t[0].indexOf(c.place) >= 0 && t[1].indexOf("full") >= 0; }); return l; }
   var CB_MINS = [5, 10, 15, 20];
   function cbData() { S.custom = S.custom || {}; var c = S.custom; if (!c.place || !MOVES[c.place]) c.place = placeFor(S.answers); if (!c.focus) c.focus = "full"; if (!c.mins) c.mins = 10; return c; }
   function cbPool(place, focus) {
@@ -4331,19 +4348,20 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var c = cbData();
     $("cbPlace").innerHTML = CB_PLACES.map(function (o) { return cbOpt("cbp", o[0], o[1], o[2], c.place === o[0]); }).join("");
     $("cbFocus").innerHTML = CB_FOCUS.map(function (o) { return cbOpt("cbf", o[0], o[1], o[2], c.focus === o[0]); }).join("");
-    $("cbMins").innerHTML = CB_MINS.map(function (m) { return cbOpt("cbm", m, m + " min", m === 5 ? "Quick" : m === 20 ? "Big session" : "", c.mins === m); }).join("");
+    $("cbMins").innerHTML = CB_MINS.map(function (m) { return cbOpt("cbm", m, m + " min", "", c.mins === m); }).join("");
     var blk = cbBuild(), fName = CB_FOCUS.filter(function (o) { return o[0] === c.focus; })[0][1], pName = CB_PLACES.filter(function (o) { return o[0] === c.place; })[0][1];
     var few = c.focus !== "full" && cbPool(c.place, c.focus).main.length < 4;
-    $("cbPrev").innerHTML = '<div class="cb-prev-top"><div><div class="eyebrow">Your workout</div><h2>' + fName + (c.place === "bedroom" ? ' at home' : ' at the ' + pName.toLowerCase()) + '</h2>' +
-      '<p class="note" style="margin:4px 0 0">' + blk.moves.length + ' moves, about ' + c.mins + ' min. ' + blk.work + ' sec on, ' + blk.rest + ' sec rest.' + (few ? ' We only have a few ' + fName.toLowerCase() + ' moves here so far, so we added Bonus moves for nearby muscles. No move repeats. More ' + fName.toLowerCase() + ' moves are coming soon!' : '') + '</p></div>' +
+    $("cbPrev").innerHTML = '<div class="cb-prev-top"><div><div class="eyebrow">Your workout</div><h2>' + fName + ' · ' + pName + '</h2>' +
+      '<p class="note" style="margin:4px 0 0">' + blk.moves.length + ' moves · ' + c.mins + ' min · ' + blk.work + 's on / ' + blk.rest + 's rest' + (few ? '<br>➕ Bonus moves fill in for nearby muscles.' : '') + '</p></div>' +
       '<button class="btn cyan" id="cbStart">Start this workout</button></div>' +
       '<ol class="cb-list">' + blk.moves.map(function (m, i) { return '<li><i class="mini-fig">' + figSvg(m.fig) + '</i><div><b>' + m.name + '</b><small>' + m.tip + '</small></div><span class="role-' + (m.role || "main") + '">' + ({ warm: "Warm up", cool: "Cool down", bonus: "Bonus", round2: "Round 2" }[m.role] || blk.work + "s") + '</span></li>'; }).join("") + '</ol>' +
-      gearHtml(blk.moves.map(function (m) { return m.name; })) + '<p class="note" style="margin:0">This is just for today. Your main plan from the quiz does not change.</p>';
+      gearHtml(blk.moves.map(function (m) { return m.name; })) + '<p class="note" style="margin:0">Just for today. Your main plan stays.</p>';
   }
   $("wCustom").addEventListener("click", function (e) {
     var b, c = cbData();
-    if ((b = e.target.closest("[data-cbp]"))) { c.place = b.getAttribute("data-cbp"); save(); renderCustom(); return; }
-    if ((b = e.target.closest("[data-cbf]"))) { c.focus = b.getAttribute("data-cbf"); save(); renderCustom(); return; }
+    if ((b = e.target.closest("[data-cbp]"))) { c.place = b.getAttribute("data-cbp"); save(); renderCustom(); renderLib(); return; }
+    if ((b = e.target.closest("[data-cbf]"))) { c.focus = b.getAttribute("data-cbf"); save(); renderCustom(); renderLib(); return; }
+    if ((b = e.target.closest("[data-lm]"))) { libMode = b.getAttribute("data-lm"); renderLib(); return; }
     if ((b = e.target.closest("[data-cbm]"))) { c.mins = +b.getAttribute("data-cbm"); save(); renderCustom(); return; }
     if (e.target.closest("#cbStart")) startTimer(-1, cbBuild(), "__custom");
   });
@@ -4357,8 +4375,13 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   }
   function renderLib() {
     if (!libSel) libSel = S.lib.last || placeFor(S.answers);
+    var fit = libList();
+    if (!gymNext && !fit.some(function (q) { return q.id === libSel; }) && fit.length) libSel = fit[0].id;
+    $("libMode").querySelectorAll("[data-lm]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lm") === libMode); });
+    $("cbOwn").hidden = libMode !== "own"; $("libPlans").hidden = libMode !== "plans";
     var p = libPlan(libSel), t = libTiming(p), n = S.lib.done[p.id] || 0;
-    $("planPick").innerHTML = LIB.filter(function (q) { return !q.hidden; }).map(function (q, i) {
+    if (fit.every(function (q) { return q.id !== p.id; })) fit = fit.concat([p]);
+    $("planPick").innerHTML = fit.map(function (q, i) {
       return '<button class="plan-pick" data-plan="' + q.id + '" aria-pressed="' + (q.id === p.id) + '"><span class="pi">' + (i < 9 ? "0" : "") + (i + 1) + '</span><b>' + q.place + '</b><small>' + q.moves.length + ' moves, ' + libMins(q) + ' min</small><small class="long">' + q.gear + '</small></button>';
     }).join("");
     $("libHead").innerHTML = (gymNext && p.id === "afterstretch" ? '<div class="gym-next" role="status"><b>Great lifting! 💪 Now stretch for ' + libMins(p) + ' min.</b><span>Your muscles just worked hard. Stretching after helps you feel less stiff tomorrow.</span></div>' : '') + '<div class="stack" style="gap:8px"><div class="eyebrow">' + (p.work ? "Stretch plan" : p.safe ? "Gym plan" : "Starter plan") + '</div><h2>' + p.name + '</h2><p>' + p.desc + '</p>' + (p.safe ? '<div class="gym-safe"><b>Gym safety</b> ' + p.safe + '</div>' : '') +
@@ -4395,7 +4418,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   $("segToday").addEventListener("click", function () { wTab = "today"; renderWorkouts(); });
   $("segLib").addEventListener("click", function () { wTab = "lib"; renderWorkouts(); });
   $("segCustom").addEventListener("click", function () { wTab = "custom"; renderWorkouts(); });
-  $("cbBanner").addEventListener("click", function () { wTab = "custom"; renderWorkouts(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  $("cbBanner").addEventListener("click", function () { wTab = "lib"; libMode = "own"; renderWorkouts(); window.scrollTo({ top: 0, behavior: "smooth" }); });
   $("wLib").addEventListener("click", function (e) {
     var pk = e.target.closest("[data-plan]");
     if (pk) { libSel = pk.getAttribute("data-plan"); S.lib.last = libSel; save(); renderLib(); return; }
@@ -4870,19 +4893,25 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     ["boltNum", "navBolt", "meBolt"].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = n; });
     var x = document.getElementById("meXp"); if (x) x.textContent = fmtPts(ptsTotal());
   }
+  var shopNeed = null;
   function shopHtml() {
     var have = boltsHave(), b = boltS();
     function row(it) {
       var own = shopOwns(it), on = it.type === "theme" ? (b.theme || "th-lime") === it.id : it.type === "outfit" ? (b.outfit || "of-classic") === it.id : false, btn;
-      if (it.type === "saver") btn = S.freezes >= 2 ? '<button class="btn ghost sm" type="button" disabled>You have 2</button>' : '<button class="btn sm" type="button" data-buy="saver"' + (have < it.cost ? ' disabled' : '') + '>⚡ ' + it.cost + '</button>';
+      if (it.type === "saver") btn = S.freezes >= 2 ? '<button class="btn ghost sm" type="button" disabled>You have 2</button>' : '<button class="btn sm" type="button" data-buy="saver">⚡ ' + it.cost + '</button>';
       else if (on) btn = '<button class="btn ghost sm" type="button" disabled>Wearing</button>';
       else if (own) btn = '<button class="btn cyan sm" type="button" data-use="' + it.id + '">Use</button>';
-      else btn = '<button class="btn sm" type="button" data-buy="' + it.id + '"' + (have < it.cost ? ' disabled' : '') + '>⚡ ' + it.cost + '</button>';
+      else btn = '<button class="btn sm" type="button" data-buy="' + it.id + '">⚡ ' + it.cost + '</button>';
       var pic = it.type === "theme" ? '<i class="sw-dot" style="background:' + (it.v ? it.v.li : "#B6FF00") + '"></i>' : it.type === "outfit" ? '<i class="sw-fig" style="--fig-body:' + (it.v ? it.v.b : "#0B1220") + ';--fig-head:' + (it.v ? it.v.h : "#B6FF00") + '">' + figSvg("squat") + '</i>' : '<i class="sw-dot sw-ico">' + it.ico + '</i>';
       return '<li class="shop-it' + (on ? ' on' : '') + '">' + pic + '<span><b>' + esc(it.name) + '</b>' + (it.desc ? '<small>' + esc(it.desc) + (it.type === "saver" ? ' You have ' + S.freezes + '.' : '') + '</small>' : '') + '</span>' + btn + '</li>';
     }
     function sec(t, type) { return '<h3>' + t + '</h3><ul class="shop-list' + (type === "outfit" ? ' figs' : '') + '">' + SHOP.filter(function (it) { return it.type === type; }).map(row).join("") + '</ul>'; }
-    return '<div class="shop-top"><div><div class="eyebrow">Shop</div><h2>⚡ ' + fmtPts(have) + ' bolts</h2></div><button class="btn ghost sm" type="button" data-shop-x>Close</button></div>' +
+    var need = "";
+    if (shopNeed) { var it0 = shopItem(shopNeed), more = it0 ? it0.cost - have : 0;
+      if (more > 0) { var per = Math.max(1, ptsFor(typeof dayGoal === "function" ? dayGoal() : 15, 1)), wk = Math.max(1, Math.ceil(more * BOLT_XP / per));
+        need = '<div class="shop-need" role="status"><b>' + (it0.ico || (it0.type === "theme" ? "🎨" : it0.type === "outfit" ? "👕" : "⚡")) + ' ' + esc(it0.name) + '</b><span>You need <b>' + more + ' more ⚡</b>. That is about ' + wk + (wk === 1 ? ' workout' : ' workouts') + '. You can do it! 💪</span><div class="pr-acts"><button class="btn sm" type="button" data-shop-go>🏃 Start a workout</button><button class="btn ghost sm" type="button" data-shop-ok>OK</button></div></div>'; }
+      else shopNeed = null; }
+    return '<div class="shop-top"><div><div class="eyebrow">Shop</div><h2>⚡ ' + fmtPts(have) + ' bolts</h2></div><button class="btn ghost sm" type="button" data-shop-x>Close</button></div>' + need +
       '<p class="note" style="margin:0">Earn 1 ⚡ for every ' + BOLT_XP + ' XP, plus bonus bolts at a 3, 7, 14, 30 and 60 day streak. Bolts can never be bought with money.</p>' +
       sec("Streak help", "saver") + sec("App colours", "theme") + sec("Figure outfits", "outfit");
   }
@@ -4892,17 +4921,20 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     m.innerHTML = '<div class="card move-card shop-card">' + shopHtml() + '</div>'; m.hidden = false;
     var c = m.querySelector("[data-shop-x]"); if (c) c.focus();
   }
-  function shopClose() { var m = document.getElementById("shopModal"); if (m) m.hidden = true; }
+  function shopClose() { shopNeed = null; var m = document.getElementById("shopModal"); if (m) m.hidden = true; }
   function shopBuy(id) {
     var it = shopItem(id), b = boltS(); if (!it) return;
-    if (boltsHave() < it.cost) { toast("You need " + (it.cost - boltsHave()) + " more ⚡. Every workout earns some!"); return; }
+    if (boltsHave() < it.cost) { shopNeed = id; shopOpen(); var m = document.getElementById("shopModal"); if (m) m.scrollTop = 0; return; }
+    shopNeed = null;
     if (it.type === "saver") { if (S.freezes >= 2) return; S.freezes++; b.spent += it.cost; save(); toast("🧊 Streak Saver added! You have " + S.freezes + "."); if (typeof renderStreak === "function") try { renderStreak(); } catch (e) {} }
     else { b.spent += it.cost; b.own[it.id] = 1; if (it.type === "theme") b.theme = it.id; else b.outfit = it.id; save(); shopApply(); toast("✨ " + it.name + " is yours!"); }
     boltPaint(); shopOpen();
   }
   function shopUse(id) { var it = shopItem(id), b = boltS(); if (!it || !shopOwns(it)) return; if (it.type === "theme") b.theme = id; else b.outfit = id; save(); shopApply(); shopOpen(); }
   document.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("[data-shop],[data-shop-x],[data-buy],[data-use],#shopModal"); if (!t) return;
+    var t = e.target.closest && e.target.closest("[data-shop],[data-shop-x],[data-buy],[data-use],[data-shop-go],[data-shop-ok],#shopModal"); if (!t) return;
+    if (t.hasAttribute("data-shop-ok")) { shopNeed = null; shopOpen(); return; }
+    if (t.hasAttribute("data-shop-go")) { shopClose(); var tb = document.getElementById("tabToday"); if (tb) tb.click(); var sg = document.getElementById("segToday"); if (sg) sg.click(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (t.id === "shopModal") { if (e.target === t) shopClose(); return; }
     if (t.hasAttribute("data-shop")) shopOpen();
     else if (t.hasAttribute("data-shop-x")) shopClose();
