@@ -1869,7 +1869,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     <div class="sore-strip" hidden><span><b>Legs sore?</b> Totally normal after a workout. Try a gentle 5-minute stretch.</span><button class="btn pink" id="soreGo" type="button">My legs are sore</button></div>
     <div id="wToday" class="stack">
     <div id="progToday"></div>
-    <button class="cb-banner" id="cbBanner"><span><b>🧩 Different day?</b> Make your own workout.</span><span class="cb-go">Library &rarr;</span></button>
+    <button class="cb-banner" id="cbBanner" hidden><span><b>🧩 Different day?</b> Make your own workout.</span><span class="cb-go">Library &rarr;</span></button>
     <div class="card ci" id="ciCard">
       <div class="ci-top">
         <div class="ci-score" role="img" id="ciScoreBox" aria-label="Day score 0 out of 100"><b id="ciNum">0</b><small>Day score</small></div>
@@ -1913,7 +1913,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
           <div class="cb-step"><span class="cb-n">2</span><h3>🎯 What do you want to train?</h3></div>
           <div class="cb-opts cb-focus" id="cbFocus" role="group" aria-label="What do you want to train"></div>
         </div>
-        <div class="lib-tabs seg" id="libMode" role="group" aria-label="Plan or make your own">
+        <div class="lib-tabs seg" id="libMode" hidden role="group" aria-label="Plan or make your own">
           <button data-lm="plans" aria-pressed="true">📋 Ready plans</button>
           <button data-lm="own" aria-pressed="false">🧩 Make my own</button>
         </div>
@@ -4248,6 +4248,26 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       ["Power pose + breathe", "power", ["Stand tall, feet apart.", "Hands on your hips, chest up, chin up.", "Breathe in slowly for 4, out for 4."], "Smile if you want to. You've got this."]
     ] }
   ];
+  // MORE READY PLANS (2026-12-07, Yvonne: no "make my own", just more ready plans). Every place + body part now has a plan.
+  // Built from moves that already have step-by-step help, so each one shows how, with figures and safety tips.
+  (function () {
+    var M = {}; LIB.forEach(function (p) { p.moves.forEach(function (m) { if (!M[m[0]]) M[m[0]] = m; }); });
+    var ST = { noWarm: 1, work: 30, rest: 5 };
+    [["legs", "Leg Day", "Legs", "No gear. A wall.", "Squats, lunges and bridges for strong legs and glutes.", ["Squats", "Glute bridge", "Reverse lunges", "Side leg raises", "Sumo squats", "Donkey kicks", "Wall sit", "Calf raises", "Standing quad stretch"]],
+     ["gymlegs", "Gym Legs", "Gym legs", "Gym: light dumbbells, a box, a bike.", "Light weights, slow and strong. Learn the move first, then add weight.", ["Bike warm up", "Goblet squat", "Romanian deadlift", "Step-ups on a box", "Reverse lunges", "Glute bridge", "Calf raises", "Standing quad stretch", "Hamstring stretch"]],
+     ["gymupper", "Gym Upper Body", "Gym upper", "Gym: light dumbbells, cable row and lat pulldown.", "Arms, chest and back with light weights. Form before weight.", ["Arm circles", "Dumbbell floor press", "Seated cable row", "Dumbbell shoulder press", "Lat pulldown", "Light dumbbell rows", "Incline push-ups", "Chest opener stretch", "Cross-body shoulder stretch"]],
+     ["abs", "Abs Blast", "Abs", "A mat or a towel.", "Lots of core moves, one after another. Slow and controlled.", ["Dead bug", "Reverse crunch", "Heel taps", "Bird dog", "Flutter kicks", "Side plank (knees down)", "Hollow hold", "Plank hold", "Standing cross crunch"]],
+     ["sweat", "Quick Sweat", "Sweat", "Open space. Indoors or out.", "Short, fast cardio. Go at your own pace and breathe.", ["Jumping jacks", "High knees", "Skater steps", "Butt kicks", "Mountain climbers", "Fast feet", "Squat jumps", "Star jumps", "Beginner burpee"]],
+     ["backstrong", "Strong Back", "Back", "A mat and a wall.", "Stand taller and feel less stiff after sitting.", ["Wall angels", "Bird dog", "Prone Y-T-W raises", "Good mornings", "Reverse tabletop", "Cat and cow", "Cobra stretch"]],
+     ["wakeup", "Morning Wake-up", "Wake-up", "No gear. Quiet.", "Easy moves to wake your body up. Great before school.", ["March in place", "Arm circles", "Standing hip circles", "Cat and cow", "Standing side bend", "Toe touch stretch", "Power pose + breathe"]],
+     ["bedtime", "Bedtime Stretch", "Bedtime", "A mat or your bed.", "Slow stretches to calm down before sleep.", ["Cat and cow", "Child's pose", "Cobra stretch", "Butterfly stretch", "Figure-4 glute stretch", "Seated forward fold", "Knee hug"], ST],
+     ["parkstretch", "Park Stretch", "Park stretch", "A bench or a tree.", "Stretch in the fresh air. Hold each one and breathe.", ["Leg swings", "Hamstring stretch", "Standing quad stretch", "Hip flexor stretch", "Warrior 2", "Triangle pose", "Standing side bend", "Cross-body shoulder stretch"], ST]
+    ].forEach(function (d) {
+      var mv = d[5].map(function (n) { return M[n]; }).filter(Boolean); if (mv.length < 4) return;
+      var p = { id: d[0], name: d[1], place: d[2], gear: d[3], desc: d[4], moves: mv }; if (d[6]) { p.noWarm = d[6].noWarm; p.work = d[6].work; p.rest = d[6].rest; }
+      LIB.push(p);
+    });
+  })();
   // Credited link cards. They open YouTube (the official site) in a new tab. We never download or re-upload videos.
   var YT = {
     bedroom: [["20 Min Full Body Workout, Beginner Version", "Pamela Reif", "No equipment, no talking, just follow along. Great music, clean moves.", "Pamela Reif 20 MIN FULL BODY WORKOUT Beginner Version No Equipment"],
@@ -4311,7 +4331,9 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   // Library merge (2026-12-07, Yvonne): every ready plan has places + focus, so the Library filters by "Where are you" + "What to train".
   var LIB_TAG = { bedroom: ["bedroom", "full"], park: ["park", "full"], gym: ["gym", "full"], gyma: ["gym", "full gb"], gymb: ["gym", "full gb"], afterstretch: ["gym", "s"],
     core: ["bedroom park gym", "a"], posture: ["bedroom park gym", "b"], arms: ["bedroom park", "r"], cardio: ["bedroom park gym", "c"], styles: ["bedroom park gym", "full c"],
-    fun: ["bedroom park", "full c"], groove: ["bedroom park gym", "c"], classic: ["bedroom park gym", "full"] };
+    fun: ["bedroom park", "full c"], groove: ["bedroom park gym", "c"], classic: ["bedroom park gym", "full"],
+    legs: ["bedroom park", "g"], gymlegs: ["gym", "g"], gymupper: ["gym", "r b"], abs: ["bedroom park gym", "a"], sweat: ["bedroom park", "c full"],
+    backstrong: ["bedroom park gym", "b"], wakeup: ["bedroom", "full s"], bedtime: ["bedroom", "s"], parkstretch: ["park", "s"] };
   var libMode = "plans";
   function libFits(q, c) { var t = LIB_TAG[q.id]; if (!t) return c.focus === "full"; return t[0].indexOf(c.place) >= 0 && (c.focus === "full" ? t[1].indexOf("full") >= 0 : t[1].indexOf(c.focus) >= 0); }
   function libList() { var c = cbData(); var l = LIB.filter(function (q) { return !q.hidden && libFits(q, c); });
@@ -4395,7 +4417,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var fit = libList();
     if (!gymNext && !fit.some(function (q) { return q.id === libSel; }) && fit.length) libSel = fit[0].id;
     $("libMode").querySelectorAll("[data-lm]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lm") === libMode); });
-    $("cbOwn").hidden = libMode !== "own"; $("libPlans").hidden = libMode !== "plans";
+    libMode = "plans"; $("cbOwn").hidden = true; $("libPlans").hidden = false;
     var p = libPlan(libSel), t = libTiming(p), n = S.lib.done[p.id] || 0;
     if (fit.every(function (q) { return q.id !== p.id; })) fit = fit.concat([p]);
     $("planPick").innerHTML = fit.map(function (q, i) {
@@ -4429,7 +4451,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (GYM_LIFT[id]) { gymNext = true; libSel = "afterstretch"; S.lib.last = libSel; save(); wTab = "lib"; renderWorkouts(); setTimeout(function () { say("Now cool down with the after-gym stretch. Just " + libMins(libPlan("afterstretch")) + " minutes.", true); var h = $("libHead"); if (h) window.scrollTo({ top: Math.max(0, h.getBoundingClientRect().top + window.pageYOffset - 110), behavior: "smooth" }); }, 1600); }
   }
   // GYM STRENGTH + STRETCH (2026-12-03 night run 4:37): gym plans that suggest the After-gym Stretch when they end, + the "My legs are sore" quick stretch.
-  var GYM_LIFT = { gyma: 1, gymb: 1, gym: 1 }, gymNext = false;
+  var GYM_LIFT = { gyma: 1, gymb: 1, gym: 1, gymlegs: 1, gymupper: 1 }, gymNext = false;
   function soreStart() { var p = libPlan("sore"), t = libTiming(p); gymNext = false; startTimer(-1, { work: t.work, rest: t.rest, noWarm: true, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }), ageBand(S.answers || {})) }, "sore"); }
   $("soreGo").addEventListener("click", soreStart);
   $("segToday").addEventListener("click", function () { wTab = "today"; renderWorkouts(); });
@@ -4657,7 +4679,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     plan.forEach(function (b) { o.push("card:" + b.id); });
     var home = placeFor(S.answers), pl = (S.answers && S.answers.places) || [home], gym = pl.indexOf("gym") >= 0 || home === "gym";
     var ORDER = [home, "core", "cardio", "arms", "posture", "classic", "fun", "groove", "styles", "bedroom", "park", "gym", "gyma", "gymb", "afterstretch"];
-    LIB.filter(function (q) { return !q.hidden && (gym || !/^(gym|gyma|gymb|afterstretch)$/.test(q.id)); }).sort(function (a, b) { var x = ORDER.indexOf(a.id), y = ORDER.indexOf(b.id); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }).forEach(function (q) { o.push("lib:" + q.id); });
+    LIB.filter(function (q) { return !q.hidden && (gym || !/^(gym|gyma|gymb|gymlegs|gymupper|afterstretch)$/.test(q.id)); }).sort(function (a, b) { var x = ORDER.indexOf(a.id), y = ORDER.indexOf(b.id); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }).forEach(function (q) { o.push("lib:" + q.id); });
     o.push("walk");
     return o;
   }
@@ -4788,7 +4810,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   // Camera bonus: +1 per good rep, +5 for every 5 good reps in a row. Saved per day in S.days[day].pts (synced with the days).
   // The check-in score is now called "Day score", so only one thing is called Glow.
   var PT_PER5 = { 1: 25, 2: 50, 3: 100 };
-  var LIB_STARS = { bedroom: 1, park: 2, gym: 2, gyma: 3, gymb: 3, afterstretch: 1, sore: 1, core: 2, posture: 1, arms: 2, cardio: 3, styles: 2, fun: 2, groove: 2, classic: 2 };
+  var LIB_STARS = { legs: 2, gymlegs: 3, gymupper: 3, abs: 2, sweat: 3, backstrong: 1, wakeup: 1, bedtime: 1, parkstretch: 1, bedroom: 1, park: 2, gym: 2, gyma: 3, gymb: 3, afterstretch: 1, sore: 1, core: 2, posture: 1, arms: 2, cardio: 3, styles: 2, fun: 2, groove: 2, classic: 2 };
   var PROG_STARS = { kick7: 1, stretch14: 1, push14: 2, gym21: 3, sleep7: 1, glow30: 1 };
   var LOG_STARS = { sport: 2, pe: 2, walk: 1, dance: 2, play: 1 };
   var WK_STARS = { walk: 1, run: 2, hike: 2, treadmill: 2 };
