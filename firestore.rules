@@ -1,0 +1,123 @@
+rules_version = '2';
+// Glow Up Firestore rules v3 (2026-12-07): v2 + find friends (users_public, requests), friend news (feed), weekly leagues.
+// Paste in Firebase console > Firestore Database > Rules > Publish. Replace PASTE_YVONNE_UID with your uid first (same as in v2).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function paired(a, b) { return exists(/databases/$(database)/documents/pairs/$(a + '_' + b)) || exists(/databases/$(database)/documents/pairs/$(b + '_' + a)); }
+    function blocked(by, who) { return exists(/databases/$(database)/documents/blocks/$(by + '_' + who)); }
+
+    match /users/{uid} {
+      allow read, write: if signedIn() && me() == uid;
+    }
+
+    // Friend profiles: only the owner and accepted friends can read. "founding" can only be set by Yvonne in the Firebase console.
+    match /profiles/{uid} {
+      allow read: if signedIn() && (me() == uid || paired(me(), uid));
+      allow create: if signedIn() && me() == uid && !('founding' in request.resource.data);
+      allow update: if signedIn() && me() == uid && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['founding']);
+      allow delete: if signedIn() && me() == uid;
+    }
+
+    // Invite codes: read one code at a time (no listing), only the maker can make or delete it.
+    match /invites/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.from == me();
+      allow delete: if signedIn() && resource.data.from == me();
+    }
+
+    // Friend pairs (id = the two uids sorted, joined with "_"). Made from an invite code, or by accepting a friend request (code "req").
+    match /pairs/{pid} {
+      allow read: if signedIn() && me() in resource.data.members;
+      allow create: if signedIn()
+        && request.resource.data.by == me()
+        && request.resource.data.inviter != me()
+        && (
+          (request.resource.data.code == 'req'
+            && get(/databases/$(database)/documents/requests/$(request.resource.data.inviter + '_' + me())).data.to == me())
+          ||
+          (get(/databases/$(database)/documents/invites/$(request.resource.data.code)).data.from == request.resource.data.inviter
+            && get(/databases/$(database)/documents/invites/$(request.resource.data.code)).data.exp > request.time.toMillis())
+        )
+        && request.resource.data.members.hasAll([me(), request.resource.data.inviter])
+        && request.resource.data.members.size() == 2
+        && (pid == me() + '_' + request.resource.data.inviter || pid == request.resource.data.inviter + '_' + me())
+        && !blocked(request.resource.data.inviter, me())
+        && !blocked(me(), request.resource.data.inviter);
+      allow update: if signedIn() && me() in resource.data.members
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['days', 'streak', 'best', 'last', 'updated'])
+        && request.resource.data.days.diff(resource.data.days).affectedKeys().hasOnly([me()]);
+      allow delete: if signedIn() && me() in resource.data.members;
+    }
+
+    // Blocks: "me_other". Stops the other person from adding you or sending requests.
+    match /blocks/{id} {
+      allow create: if signedIn() && request.resource.data.by == me() && id == me() + '_' + request.resource.data.blocked;
+      allow read, delete: if signedIn() && resource.data.by == me();
+    }
+
+    // TEAM STATS (2026-12-06): each user writes only their own numbers doc; only Yvonne's uid can read (and list) all of them.
+    match /stats/{uid} {
+      allow read, write: if signedIn() && me() == uid;
+      allow read: if signedIn() && me() == "PASTE_YVONNE_UID";
+    }
+
+    // FIND FRIENDS (2026-12-07): a small public card (nickname, handle, picture, streak) only while "Let people find me" is on.
+    // Search = at most 20 results at a time; no other fields allowed.
+    match /users_public/{uid} {
+      allow get: if signedIn();
+      allow list: if signedIn() && request.query.limit <= 20;
+      allow create, update: if signedIn() && me() == uid
+        && request.resource.data.keys().hasOnly(['nick', 'nickLower', 'handle', 'handleLower', 'avatar', 'streak', 'updated'])
+        && request.resource.data.nick is string && request.resource.data.nick.size() <= 16;
+      allow delete: if signedIn() && me() == uid;
+    }
+
+    // FRIEND REQUESTS: id "from_to". Only the two people can see or delete it. Blocked people can't send one.
+    match /requests/{id} {
+      allow read: if signedIn() && (resource.data.to == me() || resource.data.from == me());
+      allow create: if signedIn()
+        && request.resource.data.from == me()
+        && request.resource.data.to != me()
+        && id == me() + '_' + request.resource.data.to
+        && request.resource.data.keys().hasOnly(['from', 'to', 'nick', 'handle', 'avatar', 'at'])
+        && !blocked(request.resource.data.to, me());
+      allow delete: if signedIn() && (resource.data.to == me() || resource.data.from == me());
+    }
+
+    // FRIEND NEWS: one doc per user. The owner writes items; friends can read it and add only their own high-fives (h5.<their uid>).
+    match /feed/{uid} {
+      allow read: if signedIn() && (me() == uid || paired(me(), uid));
+      allow create, delete: if signedIn() && me() == uid;
+      allow update: if signedIn() && (me() == uid || (paired(me(), uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['h5'])
+        && request.resource.data.h5.diff(resource.data.get('h5', {})).affectedKeys().hasOnly([me()])
+        && request.resource.data.h5[me()].size() <= 30));
+    }
+
+    // WEEKLY LEAGUES: leagueMeta/{week} counts the newest group (g) and its size (c, max 30). leagues/{week}_{g}.m.<uid> = { nick, av, xp, at }.
+    // Everyone writes only their own entry; points only go up and stay under the weekly cap.
+    function okEntry(e) { return e.keys().hasOnly(['nick', 'av', 'xp', 'at']) && e.nick is string && e.nick.size() <= 16 && e.xp is int && e.xp >= 0 && e.xp <= 10000; }
+    match /leagueMeta/{wk} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.g == 1 && request.resource.data.c == 1 && request.resource.data.keys().hasOnly(['g', 'c']);
+      allow update: if signedIn() && request.resource.data.keys().hasOnly(['g', 'c'])
+        && ((request.resource.data.g == resource.data.g && request.resource.data.c == resource.data.c + 1 && request.resource.data.c <= 30)
+          || (request.resource.data.g == resource.data.g + 1 && request.resource.data.c == 1 && resource.data.c >= 30));
+    }
+    match /leagues/{id} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['m'])
+        && request.resource.data.m.keys().hasOnly([me()]) && okEntry(request.resource.data.m[me()]);
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['m'])
+        && request.resource.data.m.diff(resource.data.m).affectedKeys().hasOnly([me()])
+        && okEntry(request.resource.data.m[me()])
+        && (!(me() in resource.data.m) || request.resource.data.m[me()].xp >= resource.data.m[me()].xp)
+        && request.resource.data.m.size() <= 30;
+    }
+  }
+}
