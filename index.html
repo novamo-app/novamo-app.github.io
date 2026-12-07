@@ -1597,6 +1597,17 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
 .shop-it.on { border-color: var(--li); box-shadow: var(--gl); }
 .shop-it span { display: flex; flex-direction: column; min-width: 0; }
 .shop-it small { color: var(--muted); font-size: .8rem; }
+/* Duolingo-style stat tiles (2026-12-07, Yvonne) */
+.dstats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 720px) { .dstats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.dst { display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; color: var(--text); background: #fff; border: 2px solid #E5E7EB; border-bottom-width: 4px; border-radius: 16px; padding: 10px 12px; cursor: pointer; min-height: 0; transition: transform .12s ease, border-color .15s ease; -webkit-tap-highlight-color: transparent; }
+.dst:hover { border-color: #D4D8DE; }
+.dst:active { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; }
+.dst i { font-style: normal; font-size: 1.5rem; line-height: 1; flex: none; }
+.dst span { display: flex; flex-direction: column; min-width: 0; }
+.dst b { font-family: var(--future); font-weight: 800; font-size: 1.2rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.dst small { color: var(--muted); font-size: .8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (prefers-reduced-motion: reduce) { .dst { transition: none; } }
 .shop-need { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,200,0,.7); background: linear-gradient(160deg, rgba(255,214,0,.22), #fff 80%); }
 .shop-need .pr-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .shop-it .btn.sm { padding: 8px 12px; font-size: .85rem; min-height: 40px; }
@@ -2087,15 +2098,14 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 
   <section id="vMe" class="stack" hidden>
     <h1 style="font-size:2rem">My Progress</h1>
-    <div class="stats">
-      <div class="stat stat-pts"><b id="sPts">0</b><small>✨ Glow Score (XP)</small></div>
-      <button class="stat stat-bolt" type="button" data-shop><b id="meBolt">0</b><small>⚡ bolts. Tap for the shop</small></button>
-      <div class="stat"><b id="sStreak">0</b><small>day streak</small></div>
-      <div class="stat"><b id="sBest">0</b><small>best streak</small></div>
-      <div class="stat"><b id="sDays">0</b><small>days moved</small></div>
-      <div class="stat"><b id="sMins">0</b><small>minutes moved</small></div>
-      <div class="stat"><b id="sTried">0</b><small>food hacks tried</small></div>
-      <div class="stat"><b id="sSaved">0</b><small>hacks saved</small></div>
+    <div class="dstats" id="dstats">
+      <button class="dst" type="button" data-st="pts"><i>✨</i><span><b id="sPts">0</b><small>Glow Score</small></span></button>
+      <button class="dst" type="button" data-shop><i>⚡</i><span><b id="meBolt">0</b><small>Bolts</small></span></button>
+      <button class="dst" type="button" data-st="streak"><i>🔥</i><span><b id="sStreak">0</b><small>Day streak</small></span></button>
+      <button class="dst" type="button" data-st="best"><i>🏆</i><span><b id="sBest">0</b><small>Best streak</small></span></button>
+      <button class="dst" type="button" data-st="days"><i>📅</i><span><b id="sDays">0</b><small>Days moved</small></span></button>
+      <button class="dst" type="button" data-st="mins"><i>⏱️</i><span><b id="sMins">0</b><small>Minutes</small></span></button>
+      <span hidden><b id="sTried">0</b><b id="sSaved">0</b></span>
     </div>
     <div class="card feel-wk"><div class="eyebrow">How moving makes you feel</div><p class="note" id="feelWk" style="margin:0"></p></div>
     <div class="card stack wide">
@@ -4921,6 +4931,17 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     m.innerHTML = '<div class="card move-card shop-card">' + shopHtml() + '</div>'; m.hidden = false;
     var c = m.querySelector("[data-shop-x]"); if (c) c.focus();
   }
+  // Stat tiles: each one opens its own place (2026-12-07, Yvonne: every tile is a button)
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-st]"); if (!t) return;
+    var k = t.getAttribute("data-st");
+    function openCard(sel) { var el = document.querySelector(sel); var c = el && el.closest(".card"); if (!c) return; if (typeof foldOpen === "function") foldOpen(c); window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.pageYOffset - 90), behavior: "smooth" }); }
+    if (k === "pts") toast("✨ +" + fmtPts(ptsToday()) + " today. Every workout, walk and check-in grows your Glow Score.");
+    else if (k === "streak") { var tb = document.getElementById("tabToday"); if (tb) tb.click(); var sg = document.getElementById("segToday"); if (sg) sg.click(); setTimeout(function () { var c = document.querySelector(".streak-big"); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.pageYOffset - 90), behavior: "smooth" }); }, 60); }
+    else if (k === "best") openCard("#badges");
+    else if (k === "days") openCard("#heat");
+    else if (k === "mins") openCard("#wkTitle");
+  });
   function shopClose() { shopNeed = null; var m = document.getElementById("shopModal"); if (m) m.hidden = true; }
   function shopBuy(id) {
     var it = shopItem(id), b = boltS(); if (!it) return;
