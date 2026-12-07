@@ -998,6 +998,13 @@ nav.tabs button[aria-current="page"] { background: var(--li); color: var(--text)
 .fc-msg.good { box-shadow: var(--gl); }
 .fc-warn { position: absolute; left: 50%; top: 48px; transform: translateX(-50%); z-index: 2; max-width: calc(100% - 24px); text-align: center; background: #FFF6CC; color: var(--text); border: 1px solid #FFC400; border-radius: 12px; padding: 6px 12px; font-size: .82rem; font-weight: 700; }
 .fc-msg.fix { box-shadow: var(--gp); }
+.fc-tap { position: absolute; right: 12px; top: 50%; margin-top: -26px; z-index: 2; min-height: 44px; padding: 8px 14px; border-radius: 14px; border: 1px solid rgba(0,150,210,.35); background: rgba(255,255,255,.92); color: var(--text); font-weight: 800; font-size: .9rem; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 160ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
+.fc-tap:active { transform: scale(0.97); }
+.fc-tap small { display: block; font-weight: 600; font-size: .72rem; color: var(--muted); }
+.fc-help { display: flex; gap: 12px; align-items: flex-start; font-size: .9rem; line-height: 1.5; cursor: pointer; }
+.fc-help input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: #7DB800; }
+.fc-help-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.fc-help-row .linkish { min-height: 44px; width: auto; margin: 0; touch-action: manipulation; }
 .fc-panel { position: absolute; inset: 0; z-index: 4; background: #fff; overflow-y: auto; padding: 18px 18px 16px; text-align: left; display: flex; flex-direction: column; gap: 10px; color: var(--text); }
 .fc-panel h3 { font-size: 1.3rem; }
 .fc-panel ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
@@ -1199,6 +1206,10 @@ html.gated body { overflow: hidden; }
 .orb-mid .flame { width: 34px; height: 34px; margin-bottom: 2px; }
 .orb-ring::after { transform-origin: 50% 50%; }
 .move-goal { display: flex; flex-direction: column; gap: 8px; }
+/* Your plan today = one card (2026-12-07): page head + move goal + lessons together */
+.plan-card { gap: 12px; }
+.plan-card .today-head { padding-bottom: 16px; margin-bottom: 4px; border-bottom: 1px solid var(--edge); }
+.plan-card .today-head h1 { margin: 4px 0 0; }
 .mg-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .mg-top span { font-weight: 800; font-variant-numeric: tabular-nums; }
 #mgBar { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #B6FF00, #00D5FF); transition: width .6s; }
@@ -1513,6 +1524,30 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
 .mis-list li small span { display: inline; flex: none; }
 .mis-how { margin: 10px 0 0; font-size: 13px; }
 .mis-how summary { cursor: pointer; font-weight: 700; }
+/* Lesson preview inside Your plan today (2026-12-07): tap a lesson to see its moves, how to do them, time and Swap */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+.mis-list li { flex-wrap: wrap; }
+.mis-open { flex: 1; display: grid; gap: 2px; min-width: 0; min-height: 44px; text-align: left; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 160ms var(--ease-out); }
+.mis-open:active { transform: scale(0.97); }
+.mis-open .mis-see { color: var(--cyText, #0077a8); font-weight: 700; }
+.mis-prev { flex-basis: 100%; display: grid; gap: 8px; padding-top: 4px; }
+.mis-prev .moves { padding: 4px 0 0; gap: 12px; }
+.mis-prev .moves li { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; padding: 0; border: 0; background: none; }
+.mis-list li.done .mis-prev .moves li { background: none; }
+.mis-prev .moves li em { color: var(--muted); font-weight: 400; font-size: .9rem; line-height: 1.5; }
+/* Lesson labels + filters (2026-12-07): mat or no mat, jumping or not, body focus, so people pick what fits them today */
+.mis-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.mis-tags i { font-style: normal; font-size: .78rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--soft); border: 1px solid var(--edge); color: var(--text); }
+.mis-tags i.warn { background: #FFF4DB; border-color: #F5D48A; }
+.mis-pick2 { display: grid; gap: 12px; padding: 12px; border-radius: 16px; background: var(--soft); }
+.mis-pick2 > b { font-size: 1rem; }
+.mis-filt { display: flex; flex-wrap: wrap; gap: 8px; }
+.mis-filt button { min-height: 36px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--edge); background: #fff; font: inherit; font-size: .9rem; font-weight: 700; color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 160ms var(--ease-out); }
+.mis-filt button:active { transform: scale(0.97); }
+.mis-filt button[aria-pressed="true"] { background: var(--lime, #B6FF00); border-color: var(--lime, #B6FF00); color: #0B1220; }
+.mis-filt small { color: var(--muted); align-self: center; }
+@media (prefers-reduced-motion: reduce) { .mis-filt button { transition: none; } .mis-filt button:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mis-open { transition: none; } .mis-open:active { transform: none; } }
 .mis-how p { margin: 6px 0 0; }
 .stat-pts { grid-column: 1 / -1; }
 .wk-dev { margin: 0; padding: 8px 10px; border-radius: 10px; background: #EEF6FF; border: 1px solid #CFE3FF; font-size: .9rem; }
@@ -1521,10 +1556,87 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
 .wk-ask { display: grid; gap: 10px; width: 100%; justify-items: center; }
 .wk-ask .wk-row { margin-top: 0; justify-content: center; width: 100%; }
 .wk-ask .log-in { max-width: 160px; }
+/* ---------- XP + BOLTS + SHOP, daily goal, muscle names (2026-12-07 day chat) ---------- */
+.fig g polyline:not(.far) { stroke: var(--fig-body, var(--text)); }
+.fig g circle:not(.dot):not(.eye):not(.far) { fill: var(--fig-head, var(--li)); }
+.bolt-pill { margin-left: auto; margin-right: 8px; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid #FFC400; background: #fff; font-family: var(--future); font-weight: 800; font-size: .95rem; color: var(--text); box-shadow: var(--gy); touch-action: manipulation; user-select: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.bolt-pill:active, .bolt-chip:active, .stat-bolt:active { transform: scale(.97); }
+.side-note .bolt-pill { margin: 0 0 0 10px; min-height: 32px; font-size: .85rem; }
+@media (min-width: 900px) { .side-note { display: flex; align-items: center; } }
+.bolt-chip { margin-left: auto; border: 1px solid #FFC400; background: #FFF8DB; border-radius: 999px; padding: 4px 10px; font-weight: 800; min-height: 32px; touch-action: manipulation; }
+.mis-pts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.stat-bolt { text-align: left; font: inherit; color: var(--text); cursor: pointer; border-top: 3px solid #FFC400 !important; }
+.stat-bolt b { color: var(--text); }
+.goal-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.goal-pick > span { font-weight: 800; font-size: .85rem; margin-right: 4px; }
+.goal-pick > button { min-height: 40px; padding: 6px 12px; border-radius: 12px; border: 1px solid var(--edge); background: #fff; font-weight: 800; font-size: .88rem; touch-action: manipulation; }
+.goal-pick > button[aria-pressed="true"] { background: var(--li); border-color: var(--li); box-shadow: var(--gl); }
+.goal-up { flex-basis: 100%; color: #3A6600; font-weight: 700; }
+.shop-modal { z-index: 85; align-items: flex-start; overflow-y: auto; padding-block: max(16px, env(safe-area-inset-top, 0px)) 24px; }
+.shop-card { max-width: 520px; display: flex; flex-direction: column; gap: 12px; }
+.shop-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.shop-top h2 { font-family: var(--future); font-size: 1.6rem; }
+.shop-card h3 { font-size: 1.05rem; margin-top: 6px; }
+.shop-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.shop-it { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--edge); border-radius: 14px; background: #fff; }
+.shop-it.on { border-color: var(--li); box-shadow: var(--gl); }
+.shop-it span { display: flex; flex-direction: column; min-width: 0; }
+.shop-it small { color: var(--muted); font-size: .8rem; }
+.shop-it .btn.sm { padding: 8px 12px; font-size: .85rem; min-height: 40px; }
+.sw-dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--edge); font-style: normal; font-size: 1.3rem; }
+.sw-ico { background: var(--soft); }
+.sw-fig { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--soft); }
+.sw-fig .fig { width: 42px; height: 42px; }
+.mus { display: block; font-size: .82rem; font-weight: 700; color: var(--cyText); }
+.mus abbr { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+.overlay .tmus { font-weight: 700; color: var(--cyText); font-size: .9rem; max-width: 32ch; }
+.overlay .tmus:empty { display: none; }
+.feel-wk p b { color: var(--text); }
+@media (max-width: 420px) { .bolt-pill { padding: 4px 10px; } }
+/* ---------- SIMPLE LAYOUT (2026-12-07 day chat, Yvonne: clear buttons, only the crucial ones on each screen) ---------- */
+/* Home for people who already have a plan: hero + Start + check-in. Everything else sits behind "More about Glow Up". */
+body.member:not(.home-open) #vWelcome > :not(.home-hero):not(#homeMore) { display: none !important; }
+body.member .hh-txt .lead, body.member .hh-art .float, body.member .hh-txt > .eyebrow { display: none; }
+#homeMore { display: none; align-self: center; }
+body.member #homeMore { display: inline-flex; }
+body.member .home-hero { min-height: 0; gap: 18px; }
+body.member .hh-art { min-height: 0; }
+body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
+#goToday { font-size: 1.1rem; padding: 16px 24px; }
+/* Workouts: Your plan today first, then the streak. Extras below, folded. */
+#wToday > #moveGoal { order: -4; }
+#wToday > #feelCard { order: -3; }
+#wToday > .streak-big { order: -2; }
+#wToday > #ciCard { order: 1; }
+#wToday > .cam-try { order: 2; }
+#wToday > .duo { order: 3; }
+#wToday > #wkCard { order: 4; }
+#wToday > #progToday { order: 5; }
+#wToday > #cbBanner { order: 6; }
+#vToday > .sore-strip { order: 5; }
+#vToday > #wSeg { order: -1; }
+/* Fold: a card shows one tidy row until you tap it */
+.fold-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: var(--text); touch-action: manipulation; user-select: none; cursor: pointer; }
+.fold-head span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fold-head b { font-family: var(--display); font-size: 1.1rem; }
+.fold-head small { color: var(--muted); font-size: .82rem; font-weight: 600; }
+.fold-head i { font-style: normal; flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--soft); border: 1px solid var(--edge); transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.fold-head[aria-expanded="true"] i { transform: rotate(180deg); }
+.fold-head:active { transform: scale(.99); }
+.folded > :not(.fold-head) { display: none !important; }
+.card.folded { padding-block: 10px; box-shadow: none; }
+.card.folded.ci, .card.folded.wk-card { background: #fff; }
+/* Progress: the 4 numbers that matter, then the rest folded */
+#vMe .stats .stat:nth-child(n+7) { display: none; }
+@media (prefers-reduced-motion: reduce) { .fold-head i { transition: none; } }
+.fold-head { grid-column: 1 / -1; }
+.card.folded.wk-card { display: block; }
+.duo > .folded { align-self: start; }
 </style>
 
 <header class="top wrap">
   <div class="logo">GLOW<span>UP</span></div>
+  <button class="bolt-pill" type="button" id="boltPill" data-shop aria-label="Bolts and shop">⚡<span id="boltNum">0</span></button>
   <div class="streak-pill" id="topStreak" aria-label="Streak"><i class="flame"></i><span id="topStreakNum">0</span></div>
 </header>
 
@@ -1537,7 +1649,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       <div class="stack hh-txt">
         <div class="eyebrow">Glow up for you · Teens 13+</div>
         <h1>Confidence is the <span class="hl">best look.</span></h1>
-        <p class="lead">Tiny workouts. Real food. Streaks that keep you going, even on lazy days. Answer 8 quick questions and get your plan.</p>
+        <p class="lead">Tiny workouts. Real food. Streaks that keep you going, even on easy days. Answer 8 quick questions and get your plan.</p>
         <div id="ageCard" class="card stack age-card">
           <div class="stack" id="bdayBox">
             <b>When were you born?</b>
@@ -1559,7 +1671,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
           <button class="linkish" id="moveHome" type="button">Already use Glow Up on another device? Bring your progress</button>
         </div>
         <div id="homeGo" class="hh-btns" hidden>
-          <button class="btn" id="goToday">Start today's mission</button>
+          <button class="btn" id="goToday">Start today's plan</button>
           <button class="btn ghost" id="goFood">See Menu Hacks</button>
         </div>
         <a class="wl-mini" href="#waitlist" id="wlJump">Got an idea? Send us feedback</a>
@@ -1581,11 +1693,13 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       </div>
       <div class="hh-art" aria-hidden="true">
         <div class="orb"><div class="orb-ring"></div><div class="orb-mid"><b id="homeStreak">0</b><small>day streak</small></div></div>
-        <div class="float f1">5 min mission</div>
+        <div class="float f1">5 min workout</div>
         <div class="float f2">Smart swap saved</div>
         <div class="float f3">Friend streaks 🔥</div>
       </div>
     </div>
+
+    <button class="btn ghost" type="button" id="homeMore" aria-expanded="false">More about Glow Up ▾</button>
 
     <div class="trust">
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>13+ only</span>
@@ -1596,7 +1710,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
 
     <div class="sec-head"><div class="eyebrow">What you get</div><h2>Four ways to glow</h2></div>
     <div class="pillars p4">
-      <button class="pillar p-move" data-go="today"><span class="pi">01</span><h3>Workouts</h3><p>5 to 15 minute missions for the gym, the park or your bedroom. A timer tells you every move, and the library shows you how.</p><span class="go">Open workouts &rarr;</span></button>
+      <button class="pillar p-move" data-go="today"><span class="pi">01</span><h3>Workouts</h3><p>5 to 15 minute workouts for the gym, the park or your bedroom. A timer tells you every move, and the library shows you how.</p><span class="go">Open workouts &rarr;</span></button>
       <button class="pillar p-food" data-go="food"><span class="pi">02</span><h3>Menu Hacks</h3><p>Keep the food you love, just smarter. 20 swaps, protein foods and 14 easy recipes. No calorie counting.</p><span class="go">Open Menu Hacks &rarr;</span></button>
       <button class="pillar p-glow" data-go="me"><span class="pi">03</span><h3>My Progress</h3><p>A daily Day score, a 30-day check-in reward, badges, and a glow map of every day you moved.</p><span class="go">Open my progress &rarr;</span></button>
       <button class="pillar p-guide" data-go="guide"><span class="pi">04</span><h3>Glow Guide</h3><p>Ask about sleep, food, growing, periods or stress. Short answers checked on trusted health sites, with the source.</p><span id="ggHomeNew" hidden></span><span class="go">Ask a question &rarr;</span></button>
@@ -1613,7 +1727,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       </div>
       <div class="calc-r">
         <div><b id="calcTotal">300</b><small>minutes moved</small></div>
-        <div><b id="calcMissions">60</b><small>missions done</small></div>
+        <div><b id="calcMissions">60</b><small>workouts done</small></div>
         <div><b>30</b><small>day streak</small></div>
       </div>
     </div>
@@ -1629,7 +1743,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     <div class="sec-head"><div class="eyebrow">How it works</div><h2>Start in 2 minutes</h2></div>
     <div class="steps3">
       <div class="step"><span>1</span><h3>Take the quiz</h3><p>Pick your goal, your level, where you work out, your minutes and your favorite way to move.</p></div>
-      <div class="step"><span>2</span><h3>Do one mission</h3><p>Hit Start and follow the timer to the end. That is one day.</p></div>
+      <div class="step"><span>2</span><h3>Do one workout</h3><p>Hit Start and follow the timer to the end. That is one day.</p></div>
       <div class="step"><span>3</span><h3>Keep the streak</h3><p>Come back tomorrow. Watch your power core fill up.</p></div>
     </div>
     <div><button class="btn" data-cta>I'm ready, let's go</button></div>
@@ -1729,7 +1843,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     </div>
     <div id="wToday" class="stack">
     <div id="progToday"></div>
-    <button class="cb-banner" id="cbBanner"><span><b>Not your usual day?</b> Build a workout just for today. Home, gym or park. Butt, abs, arms, back, cardio...</span><span class="cb-go">Build it &rarr;</span></button>
+    <button class="cb-banner" id="cbBanner"><span><b>Not your usual day?</b> Build a workout just for today. Home, gym or park. Glutes, core, arms, back, cardio...</span><span class="cb-go">Build it &rarr;</span></button>
     <div class="card ci" id="ciCard">
       <div class="ci-top">
         <div class="ci-score" role="img" id="ciScoreBox" aria-label="Day score 0 out of 100"><b id="ciNum">0</b><small>Day score</small></div>
@@ -1752,17 +1866,18 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
         </div>
       </div>
     </div>
-    <div class="today-head">
-      <div class="eyebrow" id="todayDate"></div>
-      <h1 id="todayTitle">Your plan today</h1>
-      <p id="todaySub"></p>
-      <div class="tags" id="todayTags"></div>
-      <div class="where" id="whereBox" role="group" aria-label="Where are you today"></div>
-    </div>
-    <div class="card move-goal" id="moveGoal">
-      <div class="mg-top"><b id="mgTitle">Today's mission: 60 min</b><span id="mgNum">0 / 60 min</span></div>
+    <div class="card move-goal plan-card" id="moveGoal">
+      <div class="today-head">
+        <div class="eyebrow" id="todayDate"></div>
+        <h1 id="todayTitle">Your plan today</h1>
+        <p id="todaySub" hidden></p>
+        <div class="tags" id="todayTags"></div>
+        <div class="where" id="whereBox" role="group" aria-label="Where are you today"></div>
+      </div>
+      <div class="mg-top"><b id="mgTitle">Move goal: 15 min</b><span id="mgNum">0 / 15 min</span></div>
+      <div class="goal-pick" id="goalPick" role="group" aria-label="My daily goal"></div>
       <div class="rbar mg-rbar" aria-hidden="true"><span id="mgBar"></span><span id="mgPlan" class="mg-plan"></span></div>
-      <small class="note" id="mgSub">Everything counts: your missions, PE, sports, walking and dancing. Log extra moves in "Moved some other way".</small>
+      <small class="note" id="mgSub">Everything counts: your workouts, PE, sports, walking and dancing. Log extra moves in "Moved some other way".</small>
       <div class="mis-body" id="misBody"></div>
     </div>
     <div class="card streak-big hud">
@@ -1777,8 +1892,8 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       <div class="hud-txt">
         <div class="eyebrow">Power core</div>
         <h3 id="streakMsg">Start your streak today</h3>
-        <div class="note" id="streakSub">One card a day. That is it.</div>
-        <div class="core-count" id="coreTxt">0 / 0 missions today</div>
+        <div class="note" id="streakSub">One workout a day keeps your streak going.</div>
+        <div class="core-count" id="coreTxt">0 / 15 min today</div>
         <div class="saver" id="saverTxt"><i class="frzbox"></i><span>Streak Savers: 1 / 2</span></div>
       </div>
       <div class="week" id="week" style="grid-column: 1 / -1"></div>
@@ -1788,16 +1903,16 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       <div><div class="eyebrow">Surprise me</div><h3>Random 5-minute workout</h3><p class="note" style="margin:4px 0 0">5 surprise moves for where you are today: cardio, legs, core, arms and a stretch. 40 seconds each with short rests.</p></div>
       <button class="btn pink" id="surpriseGo">Surprise me</button>
     </div>
-    <div class="mission-head"><div class="eyebrow">Today's missions</div><div class="swipe-hint"><span class="m-only">Swipe</span><span class="d-only">Pick one</span> &rarr;</div></div>
-    <div class="feed" id="feed" aria-label="Today's workouts"></div>
-    <div class="dots" id="dots"></div>
+    <div class="mission-head" hidden><div class="eyebrow">Quick 5-minute workouts</div><div class="swipe-hint"><span class="m-only">Swipe</span><span class="d-only">Pick one</span> &rarr;</div></div>
+    <div class="feed" id="feed" aria-label="Today's workouts" hidden></div>
+    <div class="dots" id="dots" hidden></div>
 
     <div class="duo">
       <div class="card lazy stack">
-        <div class="eyebrow">Lazy Mode</div>
+        <div class="eyebrow">Easy day</div>
         <h3>Low energy today?</h3>
-        <p class="note" style="margin:0">Do 2 easy minutes of gentle moves. It still keeps your streak alive.</p>
-        <button class="btn cyan" id="lazyGo">Start 2-minute mission</button>
+        <p class="note" style="margin:0">Tired, busy, on your period or hurt? Make today an Easy day: a 15-minute goal with gentle moves. Or just do 2 easy minutes. Both keep your streak alive.</p>
+        <div class="pr-acts"><button class="btn cyan" id="lazyGo">2 easy minutes</button><button class="btn ghost" type="button" id="easyDayGo">🌙 Make today an Easy day</button></div>
       </div>
       <div class="card logc stack">
         <div class="eyebrow">Other moves count</div>
@@ -1948,7 +2063,8 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   <section id="vMe" class="stack" hidden>
     <h1 style="font-size:2rem">My Progress</h1>
     <div class="stats">
-      <div class="stat stat-pts"><b id="sPts">0</b><small>✨ Glow Points (earn more on harder lessons)</small></div>
+      <div class="stat stat-pts"><b id="sPts">0</b><small>✨ Glow Score (XP)</small></div>
+      <button class="stat stat-bolt" type="button" data-shop><b id="meBolt">0</b><small>⚡ bolts. Tap for the shop</small></button>
       <div class="stat"><b id="sStreak">0</b><small>day streak</small></div>
       <div class="stat"><b id="sBest">0</b><small>best streak</small></div>
       <div class="stat"><b id="sDays">0</b><small>days moved</small></div>
@@ -1956,6 +2072,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       <div class="stat"><b id="sTried">0</b><small>food hacks tried</small></div>
       <div class="stat"><b id="sSaved">0</b><small>hacks saved</small></div>
     </div>
+    <div class="card feel-wk"><div class="eyebrow">How moving makes you feel</div><p class="note" id="feelWk" style="margin:0"></p></div>
     <div class="card stack wide">
       <div class="eyebrow">Day score</div>
       <div class="gs">
@@ -1996,6 +2113,8 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
         <div><b id="fcSess">0</b><small>camera sets</small></div>
       </div>
       <p class="note" style="margin:0" id="fcNote">Start any workout, then tap Camera coach in the timer. It scores squats, push-ups, jacks, lunges, planks, yoga holds and stretches, and counts the seconds you keep moving in dance, kick and swim moves. Points come from good form, not speed. The video stays on your device.</p>
+      <label class="fc-help"><input type="checkbox" id="fcLogOn"><span>Help make the camera coach better. Keeps a numbers-only log on this device: which move, reps it caught, reps you tapped. No pictures or video, and nothing is sent.</span></label>
+      <div class="fc-help-row" id="fcLogRow" hidden><button class="linkish" id="fcLogCopy">Copy my camera numbers</button><button class="linkish" id="fcTuneReset">Reset camera tuning</button></div>
     </div>
     <div class="card stack">
       <div class="eyebrow">My plan</div>
@@ -2108,7 +2227,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     <button id="tabGuide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.2v.1"/></svg><span>Guide</span></button>
     <button id="tabMe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Progress</span></button>
   </div>
-  <div class="side-note"><span class="streak-mini"><i class="flame"></i><b id="navStreak">0</b> day streak</span></div>
+  <div class="side-note"><span class="streak-mini"><i class="flame"></i><b id="navStreak">0</b> day streak</span><button class="bolt-pill" type="button" data-shop aria-label="Bolts and shop">⚡<b id="navBolt">0</b></button></div>
 </nav>
 
 <div class="overlay" id="timer" hidden role="dialog" aria-label="Workout timer">
@@ -2117,6 +2236,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     <canvas id="fcCan" aria-hidden="true"></canvas>
     <div class="fc-top"><span class="fc-live"><i></i>Camera coach</span><button class="fc-x" id="fcOff">Camera off</button></div>
     <div class="fc-pts" aria-live="polite"><small>Form points</small><b id="fcPts">0</b><span id="fcStars" aria-hidden="true"></span></div>
+    <button class="fc-tap" id="fcTap" hidden>+1 rep<small>Missed one? Tap</small></button>
     <div class="fc-pop" id="fcPop" aria-hidden="true" hidden>+3</div>
     <div class="fc-combo" id="fcCombo" hidden></div>
     <div class="fc-grade" id="fcGrade" aria-live="polite" hidden></div>
@@ -2139,6 +2259,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     <text id="tNum" x="100" y="116" text-anchor="middle">5</text>
   </svg>
   <div class="tip" id="tTip"></div>
+  <div class="tmus" id="tMus"></div>
   <div class="next" id="tNext"></div>
   <div class="t-active" id="tActive" aria-live="off"></div>
   <div class="row">
@@ -2201,13 +2322,14 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   "use strict";
   var KEY = "glowup.v1";
   function load() { try { var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
-  function save() { S.updatedAt = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} cloudPush(); gatePaint(); moveGoalPaint(); frOnSave(); if (typeof STATS !== "undefined" && STATS) statsPush(); }
+  function save() { S.updatedAt = Date.now(); if (typeof boltPaint === "function") try { boltPaint(); } catch (e) {} try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} cloudPush(); gatePaint(); moveGoalPaint(); frOnSave(); if (typeof STATS !== "undefined" && STATS) statsPush(); }
   function moveGoalPaint() {
     var el = document.getElementById("mgNum"); if (!el || !S || !S.days) return;
     var d = new Date(), k = d.getFullYear() + "-" + (d.getMonth() < 9 ? "0" : "") + (d.getMonth() + 1) + "-" + (d.getDate() < 10 ? "0" : "") + d.getDate();
     var m = Math.round((S.days[k] && S.days[k].mins) || 0);
-    el.textContent = m + " / 60 min"; document.getElementById("mgBar").style.width = Math.min(100, m / 60 * 100) + "%";
-    document.getElementById("mgSub").textContent = m >= 60 ? "You hit 60 minutes today! Your body says thank you. 💪" : "Everything counts: your missions, PE, sports, walking and dancing. Log extra moves in \"Moved some other way\".";
+    var g60 = typeof dayGoal === "function" ? dayGoal() : 60;
+    el.textContent = m + " / " + g60 + " min"; document.getElementById("mgBar").style.width = Math.min(100, m / g60 * 100) + "%";
+    document.getElementById("mgSub").textContent = m >= g60 ? "You hit your " + g60 + " minutes today! Your body says thank you. 💪" : "Everything counts: your workouts, PE, sports, walking and dancing. Log extra moves in \"Moved some other way\".";
     if (typeof MIS !== "undefined" && MIS) misPaint(); // TODAY'S MISSION
   }
   var S = load() || {};
@@ -2264,7 +2386,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       ["boy", "🙋‍♂️", "Boy", "Nothing else changes."],
       ["other", "🙋", "Another way", "Period + exercise answers show first in the Guide."],
       ["skip", "🤐", "Prefer not to say", "Totally fine. Nothing changes."]] },
-    { id: "goals", type: "goals", q: "What do you want most?", why: "Pick as many as you want, even all of them! Your missions mix them every day.", opts: [
+    { id: "goals", type: "goals", q: "What do you want most?", why: "Pick as many as you want, even all of them! Your plan mixes them every day.", opts: [
       ["strength", "💪", "Get stronger", "This means push, squat and hold moves."],
       ["energy", "⚡", "More energy", "This means moves that wake your body up."],
       ["confidence", "✨", "Feel confident", "This means stand tall and feel good."],
@@ -2282,12 +2404,12 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       ["park", "🌳", "Park", "This means a bench and open space."],
       ["gym", "🏋️", "Gym", "This means a school or local gym."],
       ["mix", "🔄", "All of them", "This means bedroom, park and gym. Tap where you are each day."]] },
-    { id: "mins", q: "How many minutes a day?", why: "Each mission is 5 minutes. Pick what you can really do. PE, sports and walks also count toward 60 minutes a day.", opts: [
-      ["5", "⏱️", "5 min", "This means 1 mission a day."],
-      ["10", "⏱️", "10 min", "This means 2 missions a day."],
-      ["15", "⏱️", "15 min", "This means 3 missions a day."],
-      ["20", "⏱️", "20 min", "This means 4 missions a day."],
-      ["30", "🔥", "30 min", "This means 6 missions a day."]] },
+    { id: "mins", q: "How many minutes a day?", why: "How long can one workout be? Pick what you can really do. You can set your daily goal any time in Your plan today.", opts: [
+      ["5", "⏱️", "5 min", "This means 1 short workout."],
+      ["10", "⏱️", "10 min", "This means 2 short workouts."],
+      ["15", "⏱️", "15 min", "This means 3 short workouts."],
+      ["20", "⏱️", "20 min", "This means 4 short workouts."],
+      ["30", "🔥", "30 min", "This means 6 short workouts."]] },
     { id: "fav", q: "What are your favorite ways to move?", why: "Pick ALL that you like, 1 or all of them. Your plan mixes them in, and logging them counts for your streak.", opts: [
       ["dance", "💃", "Dance", "This means music on, just move."],
       ["running", "🏃", "Running", "This means fast feet and fresh air."],
@@ -2309,7 +2431,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       ["motivation", "💤", "I start, then stop", "This means it is hard to keep going."],
       ["phone", "📱", "My phone distracts me", "This means you scroll instead of move."],
       ["sore", "😣", "I get sore or tired", "This means your body feels it the next day."]] },
-    { id: "time", q: "When is the best time for you?", why: "So we can tell you a good moment for your mission.", opts: [
+    { id: "time", q: "When is the best time for you?", why: "So we can tell you a good moment for your workout.", opts: [
       ["morning", "🌅", "Morning", "This means before school."],
       ["afternoon", "🎒", "After school", "This means right when you get home."],
       ["evening", "🌆", "Evening", "This means after dinner."],
@@ -2330,18 +2452,18 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       : { sleep: "8 to 10 hours of sleep a night", move: "60 minutes of movement a day (walking and PE count)", src: "CDC, WHO" };
   }
   var STRUGGLE_FIX = {
-    time: "No time? Every mission is only 5 minutes. On busy days, Lazy Mode takes 1 tap.",
-    bored: "Bored fast? Your missions mix new moves every day, and the Library has 10 plans, including Fun Moves, Style Mix and Hop + Groove.",
-    lazy: "Feel lazy? Just start 1 mission. Lazy Mode and Streak Savers have your back.",
-    how: "Not sure how? Every move has a moving figure and simple steps. The camera coach checks your form on more than 50 moves.",
+    time: "No time? Pick a 15-minute daily goal. On busy days, an Easy day of 2 gentle minutes still counts.",
+    bored: "Bored fast? Your plan mixes new moves every day, and the Library has 14 plans, including Fun Moves, Style Mix and Hop + Groove.",
+    lazy: "Low energy? Just start 1 workout. Easy days and Streak Savers have your back.",
+    how: "Not sure how? Every move has a moving figure and simple steps. The camera coach checks your form on more than 100 moves.",
     shy: "Feel shy? Every plan works in your own room with the door closed. The camera coach never records or sends anything.",
-    motivation: "Start, then stop? Keep it tiny. 1 mission keeps your streak alive, and Streak Savers catch the off days.",
-    phone: "Phone gets you? Do your mission first, then scroll. Turn the voice coach on and put your phone face down.",
+    motivation: "Start, then stop? Keep it tiny. 1 workout keeps your streak alive, and Streak Savers catch the off days.",
+    phone: "Phone gets you? Do your workout first, then scroll. Turn the voice coach on and put your phone face down.",
     sore: "Sore or tired? That is normal when you start. Do the warm-up, rest between days, and sleep well. Sharp pain means stop and tell an adult."
   };
   var TIME_TIP = {
     morning: "Morning: do it right after you brush your teeth.",
-    afternoon: "After school: drop your bag, do 1 mission, then have a snack.",
+    afternoon: "After school: drop your bag, do 1 workout, then have a snack.",
     evening: "Evening: after dinner. Finish 1 hour before bed so you sleep well.",
     any: "Any free 5 minutes works. Try the same time most days."
   };
@@ -2492,7 +2614,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       ["Your goal", goalsLabel(a) + (a.customNote && a.custom ? ". " + a.customNote : "")],
       ["Where", LABEL[a.place] + (a.place === "gym" ? (ageBand(a) === "young" ? ". Bodyweight moves and easy machines." : ". Light weights and easy machines.") : a.place === "mix" ? ". Tap where you are each day and your plan fits it." : ". No gear needed.")].map(function (x, k) { return k === 1 && a.place === "mix" ? placesLabel(a) + ". Tap where you are each day and your plan fits it." : x; }),
       ["Each day", p.length + (p.length === 1 ? " mission" : " missions") + " of 5 minutes, plus a quick warm-up and cool-down. " + t[0] + " sec on, " + t[1] + " sec rest."],
-      ["Move goal", "60 minutes of moving a day in total. Your missions, PE, sports and walks all count."],
+      ["Daily goal", "You pick it in Your plan today: 15, 30, 45 or 60 minutes. Workouts, PE, sports and walks all count. The WHO aim is 60."],
       ["This week", "Up to " + (a.mins * 7) + " minutes if you go every day. Missing a day is okay."],
       ["First move", p[0].moves[0].name + ". " + p[0].moves[0].tip],
       ["Safety net", "You start with 1 Streak Saver. It protects your streak if you miss a day."]
@@ -3001,7 +3123,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     time: "No time", bored: "Gets bored", lazy: "Feels lazy", how: "Learning how",
     shy: "Feels shy", motivation: "Starts, then stops", phone: "Phone distracts", sore: "Gets sore",
     morning: "Morning", afternoon: "After school", evening: "Evening", any: "Any time" };
-  function tagsHtml() { var a = S.answers; return (a.age ? [builtFor(a)] : []).concat(aGoals(a).map(function (g) { return LABEL[g]; }), [LABEL[a.level], a.place === "mix" ? placesLabel(a) + " (today: " + LABEL[placeFor(a)] + ")" : LABEL[a.place], a.mins + " min a day"]).concat(favsOf(a).length ? ["Loves " + favsOf(a).map(function (f) { return LABEL[f]; }).join(" + ")] : []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join(""); }
+  function tagsHtml() { var a = S.answers; return (a.age ? [builtFor(a)] : []).concat(aGoals(a).map(function (g) { return LABEL[g]; }), [LABEL[a.level], a.place === "mix" ? placesLabel(a) + " (today: " + LABEL[placeFor(a)] + ")" : LABEL[a.place], a.mins + " min workouts"]).concat(favsOf(a).length ? ["Loves " + favsOf(a).map(function (f) { return LABEL[f]; }).join(" + ")] : []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join(""); }
 
   var plan = [];
   // Where am I today (2026-11-26): "All of them" in the quiz, or a one-day switch for anyone. Does not change the quiz answers.
@@ -3047,13 +3169,14 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     var s = streak(), tk = todayKey();
     if (s > S.best) { S.best = s; save(); }
     $("bigStreak").textContent = s; $("topStreakNum").textContent = s;
-    var dn = ((S.days[tk] && S.days[tk].cards) || []).filter(function (id) { return plan.some(function (p) { return p.id === id; }); }).length, tot = plan.length || 1;
-    $("coreArc").setAttribute("stroke-dashoffset", (326.7 * (1 - dn / tot)).toFixed(1));
-    $("coreTxt").textContent = dn + " / " + plan.length + " missions today";
+    var dn = Math.round((S.days[tk] && S.days[tk].mins) || 0), tot = typeof misGoal === "function" ? misGoal() : 15; // Power core = minutes toward today's goal
+    $("coreArc").setAttribute("stroke-dashoffset", (326.7 * (1 - Math.min(1, dn / tot))).toFixed(1));
+    $("coreTxt").textContent = dn + " / " + tot + " min today";
     if (moved(tk)) { $("streakMsg").textContent = s === 1 ? "Day 1. Streak started!" : s + " days in a row!"; $("streakSub").textContent = "You showed up today. See you tomorrow."; }
-    else if (s > 0) { $("streakMsg").textContent = "Keep your " + s + "-day streak"; $("streakSub").textContent = "Do one card today, or 2 minutes of Lazy Mode."; }
-    else if (S.best > 0) { $("streakMsg").textContent = "Welcome back!"; $("streakSub").textContent = "Missed days happen to everyone. One card starts a new streak."; }
-    else { $("streakMsg").textContent = "Start your streak today"; $("streakSub").textContent = "One card a day. That is it."; }
+    else if (s > 0) { $("streakMsg").textContent = "Keep your " + s + "-day streak"; $("streakSub").textContent = "Do one workout today, or 2 easy minutes."; }
+    else if (S.best > 0) { var wk7 = 0; for (var w7 = 1; w7 <= 7; w7++) if (moved(key(addDays(new Date(), -w7)))) wk7++; // KIND STREAK: show what you did, not only what you lost
+      $("streakMsg").textContent = wk7 ? "You moved " + wk7 + " of the last 7 days 🎉" : "Welcome back!"; $("streakSub").textContent = wk7 ? "That still counts. One workout today starts a new streak." : "Missed days happen to everyone. One workout starts a new streak."; }
+    else { $("streakMsg").textContent = "Start your streak today"; $("streakSub").textContent = "One workout a day keeps your streak going."; }
     $("saverTxt").lastChild.textContent = "Streak Savers: " + S.freezes + " / 2";
     var h = "", now = new Date();
     for (var i = 6; i >= 0; i--) {
@@ -3151,23 +3274,90 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     var sel = $("tVoice"); if (!sel) return;
     try {
       var en = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/i.test(v.lang); }).sort(function (a, b) { return voiceScore(b) - voiceScore(a); });
-      sel.innerHTML = en.length ? en.map(function (v) { return '<option value="' + v.name.replace(/"/g, "&quot;") + '"' + (VOICE && VOICE.name === v.name ? " selected" : "") + '>' + v.name.replace(/</g, "") + '</option>'; }).join("") : '<option>Default voice</option>';
-      sel.parentNode.hidden = !en.length;
+      var vc = vcMode();
+      sel.innerHTML = '<option value="__coach"' + (vc ? " selected" : "") + '>Glow Coach (recorded voice)</option>' + en.map(function (v) { return '<option value="' + v.name.replace(/"/g, "&quot;") + '"' + (!vc && VOICE && VOICE.name === v.name ? " selected" : "") + '>Phone voice: ' + v.name.replace(/</g, "") + '</option>'; }).join("");
+      sel.parentNode.hidden = false;
     } catch (e) {}
   }
   function onVoices() { pickVoice(); fillVoices(); }
   try { pickVoice(); if (window.speechSynthesis) speechSynthesis.addEventListener("voiceschanged", onVoices); } catch (e) {}
   setTimeout(fillVoices, 0);
-  $("tVoice").addEventListener("change", function () { S.voiceName = this.value; save(); pickVoice(); if (!coachOn()) { S.sound = true; save(); soundBtn(); } say("Hi! This is how I sound. You're doing great.", true); });
+  $("tVoice").addEventListener("change", function () { if (this.value === "__coach") S.voiceMode = "coach"; else { S.voiceMode = "phone"; S.voiceName = this.value; } save(); pickVoice(); vcCtx(); if (!coachOn()) { S.sound = true; save(); soundBtn(); } say("Hi! This is how I sound. You're doing great.", true); });
   // COUNTDOWN SYNC (2026-12-06, Yvonne): every 3-2-1-Go shows the number, beeps and speaks ONE short word in the SAME tick.
   // Old speech is cancelled first and nothing waits for speech to end, so the voice can never fall behind the numbers.
   function cdWord(w) {
     if (!coachOn()) return;
+    if (vcMode() && vcCd(w)) return; // COACH VOICE CLIPS
     try { var sp = window.speechSynthesis; if (!sp) return; sp.cancel(); var u = new SpeechSynthesisUtterance(w); if (VOICE) u.voice = VOICE; u.lang = (VOICE && VOICE.lang) || "en-US"; u.rate = 1.1; u.volume = 0.9; sp.speak(u); } catch (e) {}
   }
   function cdStep(n) { var go = !(+n); beep(go); cdWord(go ? "Go!" : String(n)); if (window.__cdLog) window.__cdLog.push({ n: String(n), t: Date.now() }); }
+  // ---------- COACH VOICE CLIPS (2026-12-07 day chat): Yvonne's recorded coach voice (245 clips in voice/*.mp3) ----------
+  // say() and the 3-2-1-Go countdown play a recorded clip when the line (or a sentence of it) matches one; anything else falls back to the phone voice.
+  // Web Audio: one AudioContext, unlocked by the first tap, so clips play on time on iPhone too. S.voiceMode = "phone" switches back to the phone voice.
+  var VC_TXT = {"A01":"3","A02":"2","A03":"1","A04":"Go!","A05":"Hi! I'm your coach. We'll do this together, nice and easy.","A06":"Hi! This is how I sound. You're doing great.","A07":"Watch the figure first.","A08":"Warm-up.","A09":"Before we start, grab a yoga mat or a towel for the floor moves.","A10":"Before we start, grab a yoga mat or a folded towel, so your knees don't hurt.","A11":"Put your mat or towel under your knees.","A12":"Welcome back. Let's keep going.","A13":"Halfway done. You're doing so well.","A14":"That's half. Stay with it!","A15":"You're halfway there. Keep it up!","A16":"Almost there. Just five more seconds.","A17":"Five more seconds. You can do it!","A18":"Last few seconds. Finish strong!","A19":"No rush. Take your time.","A20":"Switch sides!","A21":"Great job. Take a slow breath in. Next up,","A22":"Great job. Water break! Take a sip if you're thirsty. Next up,","A23":"Nice work! Shake it out. Next, we're doing","A24":"Well done. Catch your breath. Coming up,","A25":"Cool-down stretch. Hold it gently.","A26":"Great job!","A27":"Have some water and a good stretch.","A28":"Now cool down with the after-gym stretch.","A29":"Looks like you skipped most of that one. Do at least half of the moves and it counts. You've got this!","A30":"Mission complete!","A31":"New best!","B001":"Almost perfect!","B002":"Amazing form!","B003":"Arms up, yes!","B004":"Beautiful line!","B005":"Beautiful!","B006":"Big jack!","B007":"Big jump!","B008":"Big star!","B009":"Boing! So good!","B010":"Bouncy!","B011":"Breathe and hold!","B012":"Breathe out!","B013":"Breathe!","B014":"Chest down, power up!","B015":"Chest open!","B016":"Confidence!","B017":"Don't stop now!","B018":"Epic!","B019":"Excellent!","B020":"Fast and strong!","B021":"Fast feet!","B022":"Flat back, yes!","B023":"Flying high!","B024":"Gentle and calm!","B025":"Gentle and strong!","B026":"Good one!","B027":"Great angel!","B028":"Great back!","B029":"Great balance!","B030":"Great bridge!","B031":"Great control!","B032":"Great dip!","B033":"Great height!","B034":"Great hinge!","B035":"Great jump!","B036":"Great kick!","B037":"Great kicks!","B038":"Great knee drive!","B039":"Great lift!","B040":"Great lunge!","B041":"Great push-up!","B042":"Great rhythm!","B043":"Great row!","B044":"Great side lunge!","B045":"Great side plank!","B046":"Great stretch!","B047":"Great!","B048":"Heels up!","B049":"Hero landing!","B050":"Hips up, so strong!","B051":"Hips up, yes!","B052":"Hold it!","B053":"Holding like a pro!","B054":"Keep climbing!","B055":"Keep it going!","B056":"Keep marching!","B057":"Knees up!","B058":"Knees up, yes!","B059":"Long and strong!","B060":"Long arms!","B061":"Long arms, yes!","B062":"Long back leg!","B063":"Long back!","B064":"Love that energy!","B065":"Love that squeeze!","B066":"Lovely and slow!","B067":"Lovely rainbow!","B068":"Lovely rest!","B069":"Lovely stretch!","B070":"Lovely triangle!","B071":"Lovely!","B072":"Nice and calm!","B073":"Nice and deep!","B074":"Nice and low!","B075":"Nice and slow!","B076":"Nice and smooth!","B077":"Nice and straight!","B078":"Nice control!","B079":"Nice curl!","B080":"Nice hang!","B081":"Nice lift!","B082":"Nice march!","B083":"Nice step!","B084":"Nice straight body!","B085":"Nice stretch!","B086":"Nice wings!","B087":"Nice!","B088":"Own it!","B089":"Perfect bridge!","B090":"Perfect chair!","B091":"Perfect knees!","B092":"Perfect line!","B093":"Perfect plank!","B094":"Perfect posture!","B095":"Perfect!","B096":"Power!","B097":"Quick feet!","B098":"Quiet and strong!","B099":"Relax!","B100":"Rock solid!","B101":"Shine bright!","B102":"Smooth and strong!","B103":"Smooth push!","B104":"Smooth!","B105":"So bouncy!","B106":"So calm!","B107":"So good!","B108":"So much power!","B109":"So smooth!","B110":"So steady!","B111":"So strong!","B112":"Soft landing!","B113":"Soft landing, nice!","B114":"Star power!","B115":"Steady as a table!","B116":"Steady tree!","B117":"Steady!","B118":"Strong V!","B119":"Strong and slow!","B120":"Strong arms!","B121":"Strong back!","B122":"Strong calves!","B123":"Strong core!","B124":"Strong glutes!","B125":"Strong grip!","B126":"Strong legs!","B127":"Strong press!","B128":"Strong pull!","B129":"Strong roots!","B130":"Strong shoulders!","B131":"Strong sides!","B132":"Strong squeeze!","B133":"Strong tummy!","B134":"Strong!","B135":"Super star!","B136":"Super steady!","B137":"Super strong!","B138":"Super!","B139":"Tall and calm!","B140":"Tall and proud!","B141":"Tall and smooth!","B142":"Tall and strong!","B143":"Tall soldier!","B144":"That's a good one!","B145":"Thumbs up!","B146":"Up high!","B147":"Up to the sky!","B148":"Warrior power!","B149":"Wobbling is okay!","B150":"Yes! Just like that!","B151":"Yoga power!","B152":"You look strong!","B153":"You're a chair! Nice!","B154":"You're flying!","B155":"You're moving!","B156":"You're so strong!","B157":"You've got rhythm!","C01":"Arms all the way up.","C02":"Bend both knees more.","C03":"Bend your elbows a little more.","C04":"Bend your front knee, like sitting on a chair.","C05":"Bring your knee closer to your chest!","C06":"Chest up like a trophy!","C07":"Curl your knees in a little closer.","C08":"Hinge a little further, flat back.","C09":"Hinge forward a bit, flat back.","C10":"It's a bit dark in here. Turn on a light or face a window, so I can see you better.","C11":"Jump your feet a little wider.","C12":"Keep going, don't stop!","C13":"Keep the kicking leg long and straight.","C14":"Keep the other leg long.","C15":"Keep your arms long. Elbows just a little soft.","C16":"Keep your back close to the chair.","C17":"Keep your body in a straight line.","C18":"Keep your knees soft, not a squat.","C19":"Keep your shoulders relaxed on the mat.","C20":"Kick a little higher. Toes up!","C21":"Kick your heels up higher!","C22":"Knees up higher!","C23":"Knees up to hip height!","C24":"Lie flat on your back, head down.","C25":"Lift up to shoulder height, like wings.","C26":"Lift your knees a little higher!","C27":"Lift your leg a little higher.","C28":"Lower the platform slowly until your knees are bent like a chair.","C29":"Lower your chest a bit more.","C30":"Lower your chest, then push the floor away.","C31":"Move both arms together.","C32":"Now jump up! Land soft.","C33":"Press all the way up. Long arms over your chest!","C34":"Press all the way up. Long arms!","C35":"Press both arms up together.","C36":"Pull the bar all the way to your upper chest.","C37":"Pull the handle all the way to your belly. Elbows back!","C38":"Pull your elbow up past your ribs.","C39":"Push your hips higher.","C40":"Ribs down. Stand tall, don't lean back.","C41":"Rise up high on your toes.","C42":"Sit back into the bent leg.","C43":"Sit back like there's a chair. A bit lower!","C44":"Sit tall. Don't swing your body.","C45":"Sit tall. Lean back only a little.","C46":"Slide your arms all the way up.","C47":"Slow down. 2 seconds down, 1 up.","C48":"Squat a little lower first.","C49":"Squeeze and hold at the top.","C50":"Squeeze your tummy. Body straight like a board.","C51":"Stand still. Lift with your arms, not your back.","C52":"Stand tall, tummy tight.","C53":"Stand tall.","C54":"Stand tall. Chest up like a soldier.","C55":"Stand tall. Don't lean over.","C56":"Stop at your shoulders. Not higher.","C57":"Yes! That's it!"};
+  var VC = { ctx: null, buf: {}, load: {}, q: [], busy: false, src: null, gen: 0, base: "voice/", keys: {}, pre: false };
+  function vcNorm(t) { return String(t).toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim(); }
+  Object.keys(VC_TXT).forEach(function (id) { var k = vcNorm(VC_TXT[id]); if (k && !VC.keys[k]) VC.keys[k] = id; });
+  function vcMode() { return S.voiceMode !== "phone" && !!(window.AudioContext || window.webkitAudioContext) && !!window.fetch; }
+  function vcCtx() {
+    try { if (!VC.ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; VC.ctx = new C(); } if (VC.ctx.state === "suspended") VC.ctx.resume(); } catch (e) { return null; }
+    return VC.ctx;
+  }
+  function vcGet(id) {
+    if (VC.buf[id]) return Promise.resolve(VC.buf[id]);
+    if (!VC.load[id]) {
+      VC.load[id] = fetch(VC.base + id + ".mp3").then(function (r) { if (!r.ok) throw new Error("clip " + r.status); return r.arrayBuffer(); })
+        .then(function (a) { var c = vcCtx(); if (!c) throw new Error("no audio"); return new Promise(function (res, rej) { c.decodeAudioData(a, res, rej); }); })
+        .then(function (b) { VC.buf[id] = b; return b; });
+      VC.load[id].catch(function () { delete VC.load[id]; });
+    }
+    return VC.load[id];
+  }
+  function vcPreload() { if (VC.pre || !vcMode()) return; VC.pre = true; Object.keys(VC_TXT).forEach(function (id) { if (id.charAt(0) === "A") vcGet(id).catch(function () {}); }); }
+  document.addEventListener("pointerdown", function () { if (vcMode()) { vcCtx(); vcPreload(); } }, true);
+  function vcPlan(t) {
+    var parts = String(t).match(/[^.!?,]+[.!?,]*/g) || [], segs = [], any = false, i = 0;
+    while (i < parts.length) {
+      var hit = null, j;
+      for (j = Math.min(parts.length, i + 5); j > i; j--) { var id = VC.keys[vcNorm(parts.slice(i, j).join(""))]; if (id) { hit = id; break; } }
+      if (hit) { segs.push({ id: hit }); any = true; i = j; }
+      else { var last = segs[segs.length - 1]; if (last && last.tts != null) last.tts += parts[i]; else segs.push({ tts: parts[i] }); i++; }
+    }
+    return any ? segs : null;
+  }
+  function vcStop() { VC.gen++; VC.q = []; VC.busy = false; try { if (VC.src) VC.src.stop(); } catch (e) {} VC.src = null; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+  function vcTts(text, done) {
+    try {
+      var sp = window.speechSynthesis; if (!sp || !String(text).trim()) { done(); return; }
+      var u = new SpeechSynthesisUtterance(String(text).trim()); if (VOICE) u.voice = VOICE; u.lang = (VOICE && VOICE.lang) || "en-US"; u.rate = 0.95; u.volume = 0.9;
+      var fin = false, end = function () { if (!fin) { fin = true; done(); } }; u.onend = end; u.onerror = end; setTimeout(end, 1200 + String(text).length * 110); sp.speak(u);
+    } catch (e) { done(); }
+  }
+  function vcNext() {
+    if (VC.busy) return; var s = VC.q.shift(); if (!s) return; VC.busy = true;
+    var g = VC.gen, done = function () { if (g !== VC.gen) return; VC.busy = false; VC.src = null; vcNext(); };
+    if (s.tts != null) { vcTts(s.tts, done); return; }
+    vcGet(s.id).then(function (b) {
+      if (g !== VC.gen) return; var c = vcCtx(); if (!c) throw new Error("no audio");
+      var src = c.createBufferSource(); src.buffer = b; src.connect(c.destination); src.onended = done; VC.src = src; src.start(0);
+    }).catch(function () { if (g === VC.gen) vcTts(VC_TXT[s.id], done); });
+  }
+  function vcSay(t, cut) {
+    var segs = vcPlan(t); if (!segs) return false;
+    if (cut) vcStop();
+    VC.q = VC.q.concat(segs); vcNext(); return true;
+  }
+  function vcCd(w) {
+    var id = VC.keys[vcNorm(w)]; if (!id) return false;
+    vcStop(); var g = VC.gen, c = vcCtx(); if (!c) return false;
+    if (VC.buf[id]) { var src = c.createBufferSource(); src.buffer = VC.buf[id]; src.connect(c.destination); VC.src = src; src.start(0); return true; }
+    vcGet(id).then(function (b) { if (g !== VC.gen) return; var s2 = c.createBufferSource(); s2.buffer = b; s2.connect(c.destination); VC.src = s2; s2.start(0); }).catch(function () {});
+    return true;
+  }
   function say(t, cut) {
     if (!coachOn()) return;
+    if (vcMode() && vcSay(t, cut)) return; // COACH VOICE CLIPS
+    if (cut) vcStop();
     try {
       var sp = window.speechSynthesis; if (!sp) return;
       if (cut) sp.cancel();
@@ -3379,7 +3569,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     var st = T.steps[T.s], cd = st.rest && T.left <= 3 && !!T.steps[T.s + 1];
     $("timer").classList.toggle("cd", cd);
     $("tPhase").textContent = cd ? "Starting in " + T.left : st.ph; $("tPhase").className = "phase" + (st.rest ? " rest" : "");
-    $("tMove").textContent = st.name; $("tTip").textContent = st.tip; $("tNum").textContent = T.left;
+    $("tMove").textContent = st.name; $("tTip").textContent = st.tip; $("tNum").textContent = T.left; $("tMus").textContent = !st.rest && musOf(st.name) ? "💪 Works: " + musOf(st.name) : "";
     var tf = $("tFig"), fk = st.fig ? st.fig + (st.rest ? ":rest" : "") + ":" + figView(st.fig) : ""; tf.classList.toggle("preview", !!st.rest); tf.classList.toggle("mirror", !!(st.sw && !st.rest && SIDES[st.name] !== "dir"));
     if (st.fig) {
       if (tf.getAttribute("data-f") !== fk) {
@@ -4063,7 +4253,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     "Bird dog": "ba", "Wall angels": "bs", "Prone Y-T-W raises": "b", "Good mornings": "bg", "Mountain climbers": "ac", "Side plank (knees down)": "a", "Reverse crunch": "a", "Heel taps": "a", "Chair dips": "r", "Incline push-ups": "r", "Arm circles": "r", "Shadow boxing": "rc", "High knees": "cg", "Butt kicks": "c", "Beginner burpee": "cga", "Calf raises": "g", "Step jacks": "c", "Reverse lunges": "g", "Skater steps": "cg", "Star jumps": "c", "Child's pose": "s", "Cobra stretch": "s", "Cross-body shoulder stretch": "s", "Standing quad stretch": "s", "Chest opener stretch": "s"
   };
   var CB_PLACES = [["bedroom", "Home", "No gear, small space"], ["gym", "Gym", "Machines + light weights"], ["park", "Park", "Bench and open space"]];
-  var CB_FOCUS = [["full", "Full body", "A bit of everything", ""], ["g", "Legs + butt", "Squats, bridges, lunges", "g"], ["a", "Abs + core", "Planks and core holds", "a"],
+  var CB_FOCUS = [["full", "Full body", "A bit of everything", ""], ["g", "Legs + glutes", "Squats, bridges, lunges", "g"], ["a", "Abs + core", "Planks and core holds", "a"],
     ["r", "Arms + chest", "Push-ups and pushing moves", "r"], ["b", "Back + posture", "Stand taller", "b"], ["c", "Cardio", "Get your heart going", "c"], ["s", "Stretch", "Loosen up, feel calm", "s"]];
   var CB_MINS = [5, 10, 15, 20];
   function cbData() { S.custom = S.custom || {}; var c = S.custom; if (!c.place || !MOVES[c.place]) c.place = placeFor(S.answers); if (!c.focus) c.focus = "full"; if (!c.mins) c.mins = 10; return c; }
@@ -4149,7 +4339,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       (p.noWarm ? '' : wcLine(p.moves.map(function (m) { return { name: m[0] }; }))) + gearHtml(p.moves.map(function (m) { return m[0]; })) + '<div class="lib-acts"><button class="btn cyan" id="libStart">Start this plan</button></div><p class="note" style="margin:0">Counts when you finish it with the timer. Trained without your phone? Log it on Today\'s plan under "Moved some other way".</p>';
     $("libCount").textContent = "Learn each move";
     $("moveGrid").innerHTML = p.moves.map(function (m, i) {
-      return '<article class="mcard"><div class="mfig"><span class="num">0' + (i + 1) + '</span>' + figSvg(m[1]) + fvHtml(m[1]) + '</div><div class="mbody"><h3>' + m[0] + '</h3><ol>' +
+      return '<article class="mcard"><div class="mfig"><span class="num">0' + (i + 1) + '</span>' + figSvg(m[1]) + fvHtml(m[1]) + '</div><div class="mbody"><h3>' + m[0] + '</h3>' + musHtml(m[0]) + '<ol>' +
         m[2].map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ol><div class="safe"><b>Careful:</b> ' + m[3] + '</div></div></article>';
     }).join("");
     $("ytList").innerHTML = (YT[p.id] || []).map(function (v) {
@@ -4380,7 +4570,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   };
   function misDay() { return S.days[todayKey()] || null; }
   function misEasy() { var d = misDay(); return d && d.easy && d.easy.r ? d.easy : null; }
-  function misGoal() { return misEasy() ? 15 : 60; }
+  function misGoal() { return misEasy() ? 15 : dayGoal(); }
   function misEasyKey(e) { return e.r === "injured" ? (e.part || "legs") : e.r === "tired" || e.r === "period" ? "calm" : e.r === "out" ? "yoga" : "calm"; }
   function misBlock(k) { var s = EASY_S[k]; return { work: s.work, rest: s.rest, noWarm: true, moves: applyNoMat(s.ms.map(progMove), ageBand(S.answers || {})) }; }
   function misInfo(key) { var x = misInfo0(key); if (x) { var a = key.split(":"); x.st = starsOf(a[0] === "easy" ? "easy" : a[0] === "walk" ? "walk:walk" : key); x.pts = ptsFor(x.mins, x.st); } return x; }
@@ -4409,36 +4599,91 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     var box = $("misBody"); if (!box || !S || !S.days) return;
     var tk = todayKey(), d = S.days[tk], done = Math.round((d && d.mins) || 0), goal = misGoal(), e = misEasy(), list = misList().filter(misInfo);
     var planned = list.reduce(function (t, k) { var x = misInfo(k); return t + (x && !x.done ? x.mins : 0); }, 0);
-    $("mgTitle").textContent = e ? "Today's mission: " + goal + " min (easy day)" : "Today's mission: " + goal + " min";
+    $("mgTitle").textContent = e ? "Move goal: " + goal + " min (easy day)" : "Move goal: " + goal + " min";
     $("mgNum").textContent = done + " / " + goal + " min";
     $("mgBar").style.width = Math.min(100, done / goal * 100) + "%";
     $("mgPlan").style.width = Math.max(0, Math.min(100 - Math.min(100, done / goal * 100), planned / goal * 100)) + "%";
-    $("mgSub").textContent = done >= goal ? (e ? "Easy day done! It still counts for your streak. 💚" : "Mission complete! 60 minutes today. Your body says thank you. 💪") : done + planned >= goal ? "Your mission is full. Now do the lessons!" : "Add lessons until the bar is full. PE, sports and walks count too.";
-    var h = '<div class="mis-pts"><b>✨ ' + fmtPts(ptsToday()) + '</b> Glow Points today <span>' + fmtPts(ptsTotal()) + ' total</span></div>';
+    $("mgSub").textContent = done >= goal ? (e ? "Easy day done! It still counts for your streak. 💚" : "Plan complete! " + goal + " minutes today. Your body says thank you. 💪") : done + planned >= goal ? "Your plan is full. Now do the workouts!" : "Add workouts until the bar is full. PE, sports and walks count too.";
+    goalPaint();
+    var h = '<div class="mis-pts"><b>✨ ' + fmtPts(ptsToday()) + ' XP</b> today <span>Glow Score ' + fmtPts(ptsTotal()) + ' XP</span><button class="bolt-chip" type="button" data-shop aria-label="Bolts and shop">⚡ ' + fmtPts(boltsHave()) + '</button></div>';
     if (e) h += '<div class="mis-easy">🌙 Easy day: ' + esc(EASY_R.filter(function (r) { return r[0] === e.r; })[0][1]) + (e.r === "injured" ? '. <b>Rest the hurt part.</b> Tell a parent, and see a doctor if it still hurts.' : '. Gentle moves only. It still counts for your streak.') + ' <button class="linkish" type="button" data-mis="normal">Back to a normal day</button></div>';
-    if (list.length) h += '<ul class="mis-list">' + list.map(function (k) { var x = misInfo(k); return '<li class="' + (x.done ? "done" : "") + '"><i class="mini-fig">' + figSvg(x.fig, 1.8, true) + '</i><span><b>' + esc(x.t) + '</b><small>' + x.mins + ' min <span class="stars" aria-label="' + x.st + ' of 3 stars">' + starTxt(x.st) + '</span> ' + x.pts + ' pts</small></span>' + (x.done ? '<em>✓ Done</em>' : '<button class="btn cyan sm" type="button" data-mis-go="' + k + '">Start</button><button class="mis-x" type="button" data-mis-rm="' + k + '" aria-label="Remove ' + esc(x.t) + '">✕</button>') + '</li>'; }).join("") + '</ul>';
-    else h += '<p class="note" style="margin:0">' + (e ? "Pick one gentle lesson below." : "Your mission is empty. Tap Fill it for me, or add lessons yourself.") + '</p>';
-    h += '<div class="pr-acts"><button class="btn" type="button" data-mis="fill">Fill it for me</button><button class="btn ghost" type="button" data-mis="add">' + (MIS.pick ? "Close" : "+ Add a lesson") + '</button>' + (e ? '' : '<button class="btn ghost" type="button" data-mis="easy">🌙 Low-energy day</button>') + '</div>';
-    h += '<details class="mis-how"><summary>How do Glow Points work?</summary><p>Every lesson has stars. Harder lessons give more points. Every 5 minutes: ★ = 25 points, ★★ = 50, ★★★ = 100. With the camera on, you also get +1 for each good rep and +5 for every 5 good reps in a row. PE, sports and walks count too.</p></details>';
-    if (MIS.pick) h += '<div class="mis-pick">' + misOptions().filter(function (k) { return list.indexOf(k) < 0 && misInfo(k); }).map(function (k) { var x = misInfo(k); return '<button type="button" data-mis-add="' + k + '"' + (x.done ? ' disabled' : '') + '>+ ' + esc(x.t) + ' <small>' + x.mins + ' min</small></button>'; }).join("") + '</div>';
+    if (list.length) h += '<ul class="mis-list">' + list.map(function (k) { var x = misInfo(k); return '<li class="' + (x.done ? "done" : "") + '"><i class="mini-fig">' + figSvg(x.fig, 1.8, true) + '</i><button class="mis-open" type="button" data-mis-peek="' + k + '" aria-expanded="' + (MIS.peek === k) + '"><b>' + esc(x.t) + '</b><small>' + x.mins + ' min <span class="stars" aria-label="' + x.st + ' of 3 stars">' + starTxt(x.st) + '</span> ' + x.pts + ' XP</small>' + misTagsHtml(k) + '<small class="mis-see">' + (MIS.peek === k ? "Hide moves &#9652;" : "See moves &#9662;") + '</small></button>' + (x.done ? '<em>✓ Done</em>' : '<button class="btn cyan sm" type="button" data-mis-go="' + k + '">Start</button><button class="mis-x" type="button" data-mis-rm="' + k + '" aria-label="Remove ' + esc(x.t) + '">✕</button>') + (MIS.peek === k ? misPeekHtml(k, x.done) : '') + '</li>'; }).join("") + '</ul>';
+    else h += '<p class="note" style="margin:0">' + (e ? "Pick one gentle workout below." : "Your plan is empty. Tap Fill it for me, or add workouts yourself.") + '</p>';
+    h += '<div class="pr-acts"><button class="btn" type="button" data-mis="fill">Fill it for me</button><button class="btn ghost" type="button" data-mis="add">' + (MIS.pick ? "Close" : "+ Add a workout") + '</button>' + (e ? '' : '<button class="btn ghost" type="button" data-mis="easy">🌙 Easy day</button>') + '</div>';
+    h += '<details class="mis-how"><summary>How do XP and bolts work?</summary><p>Every workout has stars. Harder workouts give more XP. Every 5 minutes: ★ = 25 XP, ★★ = 50, ★★★ = 100. With the camera on, you also get +1 XP for each good rep and +5 for every 5 good reps in a row. A saved check-in gives XP too. All your XP together is your Glow Score.</p><p>Every 25 XP gives you 1 ⚡ bolt, and streaks give bonus bolts. Spend bolts in the shop on Streak Savers, app colours and figure outfits.</p></details>';
+    if (MIS.pick) h += misPickHtml(list);
     if (MIS.open === "easy") h += '<div class="mis-why"><b>What kind of day is it?</b><div class="pr-pick">' + EASY_R.map(function (r) { return '<button type="button" data-mis-r="' + r[0] + '">' + r[1] + '</button>'; }).join("") + '</div><small>Only saved on this device, just for today. Never shared.</small></div>';
     if (MIS.open === "part") h += '<div class="mis-why"><b>What hurts?</b><div class="pr-pick">' + EASY_PART.map(function (r) { return '<button type="button" data-mis-p="' + r[0] + '">' + r[1] + '</button>'; }).join("") + '</div><small>We never train the hurt part. Tell a parent, and see a doctor if it hurts.</small></div>';
     box.innerHTML = h;
   }
   function misSet(list) { var d = ensureDay(); d.mis = list; save(); }
+  // Lesson preview + swap (2026-12-07). Swaps for Library and easy lessons: S.misSw = { d: day, "<key>": { index: move name } }, today only.
+  function misMoves(k) {
+    var a = k.split(":"), tk = todayKey(), band = ageBand(S.answers || {}), sw = (S.misSw && S.misSw.d === tk && S.misSw[k]) || {}, b, x;
+    if (a[0] === "card") { x = misInfo0(k); if (!x || !plan[x.i]) return null; var pb = plan[x.i]; return { work: pb.work, rest: pb.rest, moves: pb.moves, swap: "card", i: x.i }; }
+    if (a[0] === "prog") { var st = progState(); if (!st || st.finished) return null; var pB = progBlock(progDay(st.P, st.today ? st.done : st.next)); return { work: pB.work, rest: pB.rest, noWarm: pB.noWarm, moves: pB.moves, fixed: true }; }
+    if (a[0] === "lib") { var p = libPlan(a[1]), t = libTiming(p); b = { work: t.work, rest: t.rest, noWarm: !!p.noWarm, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2].join(" "), fig: m[1] }; }), band) }; }
+    else if (a[0] === "easy" && EASY_S[a[1]]) b = misBlock(a[1]);
+    else return null;
+    b.moves = b.moves.map(function (m, i) { return sw[i] ? moveObj(sw[i], band) : m; }); b.swap = "mis"; return b;
+  }
+  var MIS_F = [["nomat", "No mat"], ["quiet", "No jumping"], ["easy", "Easy"], ["short", "10 min or less"], ["g", "Legs"], ["a", "Core"], ["r", "Arms"], ["c", "Cardio"], ["s", "Stretch"]];
+  var MIS_JUMP = /jump|jacks|burpee|\bhops?\b|\bskips?\b|tuck|frog|skater|high knees|plyo|squat thrust/i;
+  function misTags(k) {
+    if (k === "walk") return { mat: false, jump: false, parts: ["c"], list: ["Outside", "No mat", "Cardio"] };
+    var b = misMoves(k); if (!b) return null;
+    var names = b.moves.map(function (m) { return m.name; }), mat = names.some(function (n) { return !!NO_MAT_ALT[n]; }), jump = names.some(function (n) { return MIS_JUMP.test(n); });
+    var parts = bodyParts(b.moves).slice(0, 2), st = names.filter(function (n) { return (BODY[n] || "").indexOf("s") >= 0; }).length;
+    if (st * 2 >= names.length) parts.unshift("s");
+    var nm = { g: "Legs", a: "Core", r: "Arms", b: "Back", c: "Cardio", s: "Stretch" }, out = [mat ? "Needs a mat" : "No mat", jump ? "Has jumping" : "No jumping"];
+    parts.slice(0, 2).forEach(function (p) { if (nm[p]) out.push(nm[p]); });
+    if (k.indexOf("lib:gym") === 0 || k === "lib:afterstretch") out.push("Gym");
+    return { mat: mat, jump: jump, parts: parts, list: out };
+  }
+  function misTagsHtml(k) { var t = misTags(k); return t ? '<div class="mis-tags">' + t.list.map(function (s) { return '<i' + (s === "Needs a mat" || s === "Has jumping" ? ' class="warn"' : '') + '>' + s + '</i>'; }).join("") + '</div>' : ''; }
+  function misPickHtml(list) {
+    var f = S.misF || {}, on = Object.keys(f).filter(function (x) { return f[x]; }), focus = on.filter(function (x) { return x.length === 1; });
+    var opts = misOptions().filter(function (k) { return list.indexOf(k) < 0 && misInfo(k); }).filter(function (k) {
+      var x = misInfo(k), t = misTags(k); if (!t) return false;
+      if (f.nomat && t.mat) return false; if (f.quiet && t.jump) return false; if (f.easy && x.st > 1) return false; if (f.short && x.mins > 10) return false;
+      if (focus.length && !focus.some(function (p) { return t.parts.indexOf(p) >= 0; })) return false;
+      return true;
+    });
+    var h = '<div class="mis-pick2"><b>What fits you today?</b><div class="mis-filt" role="group" aria-label="Filter workouts">' + MIS_F.map(function (o) { return '<button type="button" data-mis-f="' + o[0] + '" aria-pressed="' + !!f[o[0]] + '">' + o[1] + '</button>'; }).join("") + '<small>' + opts.length + (opts.length === 1 ? ' workout' : ' workouts') + '</small></div>';
+    if (!opts.length) return h + '<p class="note" style="margin:0">No workouts match. Try turning off a filter.</p></div>';
+    return h + '<ul class="mis-list">' + opts.map(function (k) { var x = misInfo(k); return '<li class="' + (x.done ? "done" : "") + '"><i class="mini-fig">' + figSvg(x.fig, 1.8, true) + '</i><button class="mis-open" type="button" data-mis-peek="' + k + '" aria-expanded="' + (MIS.peek === k) + '"><b>' + esc(x.t) + '</b><small>' + x.mins + ' min <span class="stars" aria-label="' + x.st + ' of 3 stars">' + starTxt(x.st) + '</span> ' + x.pts + ' XP</small>' + misTagsHtml(k) + '<small class="mis-see">' + (MIS.peek === k ? "Hide moves &#9652;" : "See moves &#9662;") + '</small></button>' + (x.done ? '<em>✓ Done</em>' : '<button class="btn cyan sm" type="button" data-mis-add="' + k + '">+ Add</button>') + (MIS.peek === k ? misPeekHtml(k, x.done) : '') + '</li>'; }).join("") + '</ul></div>';
+  }
+  function misRun(k) { var b = misMoves(k); return { work: b.work, rest: b.rest, noWarm: !!b.noWarm, moves: b.moves }; }
+  function misPeekHtml(k, done) {
+    if (k === "walk") return '<div class="mis-prev"><p class="note" style="margin:0">Go outside and walk, run or hike. Open Outdoor mode on this page, pick one and tap Start. It counts your minutes for you.</p></div>';
+    var b = misMoves(k); if (!b) return "";
+    return '<div class="mis-prev"><ul class="moves">' + b.moves.map(function (m, mi) { return '<li><i class="mini-fig">' + figSvg(m.fig) + '</i><b>' + esc(m.name) + '</b><span>' + b.work + 's</span><em>' + esc(m.tip || "") + (musOf(m.name) ? '<br>💪 Works: ' + musOf(m.name) : '') + '</em>' + (done || b.fixed ? '' : '<button class="swap" type="button" data-mis-sw="' + k + '|' + mi + '" aria-label="Swap ' + esc(m.name) + ' for another move">&#8635; Swap</button>') + '</li>'; }).join("") + '</ul><small class="note">' + b.work + ' sec on, ' + b.rest + ' sec rest. ' + b.moves.length + ' moves.' + (b.fixed ? ' This is a step-by-step path, so the moves stay the same.' : '') + '</small></div>';
+  }
+  function misSwap(v) {
+    var p = v.split("|"), k = p[0], mi = +p[1], b = misMoves(k); if (!b || !b.moves[mi]) return;
+    var place = placeFor(S.answers), opts = swapOptions(b.moves, mi, place);
+    if (!opts.length) { toast("No other moves for this spot yet. More are coming!"); return; }
+    var nm = opts[Math.floor(Math.random() * opts.length)], old = b.moves[mi].name, tk = todayKey();
+    if (b.swap === "card") {
+      var blk = plan[b.i], key2 = place + ":" + blk.id;
+      S.swaps = S.swaps || {}; Object.keys(S.swaps).forEach(function (d) { if (d !== tk) delete S.swaps[d]; });
+      S.swaps[tk] = S.swaps[tk] || {}; S.swaps[tk][key2] = S.swaps[tk][key2] || {}; S.swaps[tk][key2][mi] = nm; save(); renderToday();
+    } else { if (!S.misSw || S.misSw.d !== tk) S.misSw = { d: tk }; S.misSw[k] = S.misSw[k] || {}; S.misSw[k][mi] = nm; save(); misPaint(); }
+    toast("Swapped " + old + " for " + nm + ".");
+  }
   function misFill() {
     var list = misList().slice(), goal = misGoal(), d = misDay(), have = Math.round((d && d.mins) || 0);
     list.forEach(function (k) { var x = misInfo(k); if (x && !x.done) have += x.mins; });
     misOptions().forEach(function (k) { if (have >= goal || list.indexOf(k) >= 0) return; var x = misInfo(k); if (!x || x.done) return; list.push(k); have += x.mins; });
-    misSet(list); MIS.pick = false; misPaint(); toast(have >= goal ? "Mission ready! " + list.length + " lessons." : "Added what we have. Walks and PE count too!");
+    misSet(list); MIS.pick = false; misPaint(); toast(have >= goal ? "Plan ready! " + list.length + " workouts." : "Added what we have. Walks and PE count too!");
   }
   function misGo(k) {
     var a = k.split(":"), x = misInfo(k); if (!x) return;
     if (a[0] === "card") startTimer(x.i);
-    else if (a[0] === "lib") { var p = libPlan(a[1]), t = libTiming(p); startTimer(-1, { work: t.work, rest: t.rest, noWarm: !!p.noWarm, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }), ageBand(S.answers || {})) }, p.id); }
+    else if (a[0] === "lib") startTimer(-1, misRun(k), libPlan(a[1]).id);
     else if (a[0] === "prog") progStart();
-    else if (a[0] === "easy") { MIS.run = a[1]; startTimer(-1, misBlock(a[1]), "__easy"); }
-    else if (a[0] === "walk") { var w = $("wkCard"); if (w) w.scrollIntoView({ block: "center", behavior: "smooth" }); toast("Pick Walk, Run or Hike, then tap Start."); }
+    else if (a[0] === "easy") { MIS.run = a[1]; startTimer(-1, misRun(k), "__easy"); }
+    else if (a[0] === "walk") { var w = $("wkCard"); foldOpen(w); if (w) w.scrollIntoView({ block: "center", behavior: "smooth" }); toast("Pick Walk, Run or Hike, then tap Start."); }
   }
   function easyDone() {
     var k = MIS.run; MIS.run = null; if (!k) return;
@@ -4449,11 +4694,14 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     afterActivity(); misPaint();
   }
   $("moveGoal").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-mis],[data-mis-go],[data-mis-rm],[data-mis-add],[data-mis-r],[data-mis-p]"); if (!b) return;
+    var b = e.target.closest("[data-mis],[data-mis-go],[data-mis-rm],[data-mis-add],[data-mis-r],[data-mis-p],[data-mis-peek],[data-mis-sw],[data-mis-f]"); if (!b) return;
+    if (b.hasAttribute("data-mis-f")) { var fk = b.getAttribute("data-mis-f"); S.misF = S.misF || {}; S.misF[fk] = !S.misF[fk]; if (!S.misF[fk]) delete S.misF[fk]; save(); misPaint(); return; }
+    if (b.hasAttribute("data-mis-peek")) { var pk = b.getAttribute("data-mis-peek"); MIS.peek = MIS.peek === pk ? "" : pk; misPaint(); return; }
+    if (b.hasAttribute("data-mis-sw")) { misSwap(b.getAttribute("data-mis-sw")); return; }
     var a = b.getAttribute("data-mis"), d;
     if (b.hasAttribute("data-mis-go")) { misGo(b.getAttribute("data-mis-go")); return; }
     if (b.hasAttribute("data-mis-rm")) { misSet(misList().filter(function (k) { return k !== b.getAttribute("data-mis-rm"); })); misPaint(); return; }
-    if (b.hasAttribute("data-mis-add")) { var l = misList().slice(); l.push(b.getAttribute("data-mis-add")); misSet(l); misPaint(); return; }
+    if (b.hasAttribute("data-mis-add")) { var l = misList().slice(), ak = b.getAttribute("data-mis-add"); l.push(ak); misSet(l); misPaint(); toast("Added " + ((misInfo(ak) || {}).t || "lesson") + "."); return; }
     if (b.hasAttribute("data-mis-r")) {
       var r = b.getAttribute("data-mis-r"); if (r === "injured") { MIS.open = "part"; misPaint(); return; }
       d = ensureDay(); d.easy = { r: r }; d.mis = []; MIS.open = ""; MIS.pick = false; save(); misPaint(); toast("Easy day! 15 minutes of gentle moves still counts."); return;
@@ -4490,13 +4738,175 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   function starTxt(n) { return "★★★".slice(0, n) + '<span class="st-off">' + "★★★".slice(0, 3 - n) + "</span>"; }
   function ptsFor(mins, st) { return Math.round((mins || 0) * PT_PER5[st || 1] / 5); }
   function ptsAdd(day, mins, st) { day.pts = (day.pts || 0) + ptsFor(mins, st); return mins; } // returns mins so it wraps "day.mins += ..."
-  function ptsToday() { var d = S.days[todayKey()]; return (d && d.pts) || 0; }
-  function ptsTotal() { return Object.keys(S.days).reduce(function (t, k) { return t + ((S.days[k] && S.days[k].pts) || 0); }, 0); }
+  function ptsToday() { var d = S.days[todayKey()]; return ((d && d.pts) || 0) + ciXp(todayKey()); }
+  function ptsTotal() { return Object.keys(S.days).reduce(function (t, k) { return t + ((S.days[k] && S.days[k].pts) || 0); }, 0) + ciXpAll(); }
   function ptsCam(m) { // camera bonus at the end of a move
     var b = (m && m.good || 0) + 5 * ((m && m.c5) || 0); if (!b) return;
-    var day = ensureDay(); day.pts = (day.pts || 0) + b; day.camPts = (day.camPts || 0) + b; toast("+" + b + " Glow Points for good form! ✨");
+    var day = ensureDay(); day.pts = (day.pts || 0) + b; day.camPts = (day.camPts || 0) + b; toast("+" + b + " XP for good form! ✨");
   }
   function fmtPts(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  // ---------- MUSCLE NAMES (2026-12-07 day chat): the same standard names everywhere (Yvonne's muscle chart) ----------
+  // pecs, traps, delts, biceps, triceps, forearms, upper abs, lower abs, obliques, lats, back, lower back, neck, quads, hams, glutes, calves. Cardio moves add "heart".
+  var MUS = {
+    "March in place": "quads, calves, heart", "Jumping jacks": "calves, delts, heart", "Squats": "quads, glutes, hams", "Knee push-ups": "pecs, triceps, delts", "Glute bridge": "glutes, hams, lower back",
+    "Plank hold": "upper abs, lower abs, delts", "Wall sit": "quads, glutes", "Superman": "lower back, glutes, back", "Cat and cow": "back, lower back, neck", "Toe touch stretch": "hams, lower back, calves",
+    "Side lunges": "quads, glutes, hams", "Dance break": "quads, calves, heart", "Fast walk": "quads, calves, heart", "Skips": "calves, quads, heart", "Bench step-ups": "quads, glutes",
+    "Bench push-ups": "pecs, triceps, delts", "Walking lunges": "quads, glutes, hams", "Short sprints": "quads, hams, glutes, heart", "Bear crawl": "delts, upper abs, quads", "Tall walk": "back, calves, heart",
+    "Leg swings": "hams, glutes", "Hamstring stretch": "hams, calves", "Squat jumps": "quads, glutes, calves, heart", "Side shuffles": "quads, glutes, heart", "Bike warm up": "quads, hams, heart",
+    "Treadmill walk": "quads, calves, heart", "Bodyweight squats": "quads, glutes, hams", "Light dumbbell rows": "lats, back, biceps", "Wall push-ups": "pecs, triceps, delts", "Step-ups on a box": "quads, glutes",
+    "Dead bug": "lower abs, upper abs, obliques", "Mat stretch": "hams, lower back, back", "Hip flexor stretch": "quads, glutes", "Rowing machine": "back, lats, quads, heart", "Front kicks": "quads, lower abs, heart",
+    "Side kicks": "glutes, obliques, heart", "Knee strikes": "lower abs, obliques, heart", "Fast feet": "calves, quads, heart", "Overhead punches": "delts, triceps, heart", "Seal jacks": "pecs, delts, heart",
+    "Single-leg balance": "glutes, calves, lower abs", "Side leg raises": "glutes, quads", "Plank shoulder taps": "upper abs, obliques, delts", "Side arm raises": "delts, traps", "Toy soldiers": "hams, lower abs, heart",
+    "Wall calf stretch": "calves", "Knee hug": "lower back, glutes", "Goblet squat": "quads, glutes, upper abs", "Romanian deadlift": "hams, glutes, lower back", "Dumbbell shoulder press": "delts, triceps, traps",
+    "Wall lat stretch": "lats, delts", "Dumbbell floor press": "pecs, triceps, delts", "Lat pulldown": "lats, biceps, back", "Seated cable row": "back, lats, biceps", "Leg press": "quads, glutes, hams",
+    "Figure-4 glute stretch": "glutes, lower back", "Bar hang": "forearms, lats, delts", "Push-ups": "pecs, triceps, delts, upper abs", "Seated forward fold": "hams, lower back", "Butterfly stretch": "glutes, quads",
+    "Standing hip circles": "glutes, lower back", "Donkey kicks": "glutes, hams", "Reverse tabletop": "glutes, hams, delts, triceps", "Scapular pulls": "lats, traps, forearms", "Inverted row": "back, lats, biceps",
+    "Hollow hold": "upper abs, lower abs", "Flexed-arm hang": "biceps, lats, forearms", "Negative pull-up": "lats, biceps, forearms", "Pull-up": "lats, biceps, forearms, back", "Standing cross crunch": "obliques, lower abs, heart",
+    "Triangle pose": "obliques, hams", "Flutter kicks": "lower abs", "Step touch": "calves, quads, heart", "Ski hops": "calves, quads, heart", "Standing side bend": "obliques, lats",
+    "Breaststroke arms": "delts, back, traps", "Chair pose": "quads, glutes", "Downward dog": "hams, calves, delts", "Inchworm": "hams, upper abs, delts", "Swim strokes": "delts, lats, heart",
+    "Warrior 2": "quads, glutes", "Tree pose": "calves, glutes, lower abs", "Frog jumps": "quads, glutes, calves, heart", "Spider jump": "quads, glutes, heart", "Crab walk": "triceps, delts, glutes",
+    "Hero landing": "quads, glutes", "Pretend jump rope": "calves, heart", "Sumo squats": "glutes, quads", "Grapevine": "calves, quads, heart", "Bird dog": "lower back, glutes, upper abs",
+    "Wall angels": "traps, delts, back", "Prone Y-T-W raises": "traps, delts, back", "Good mornings": "hams, lower back, glutes", "Mountain climbers": "upper abs, lower abs, delts, heart", "Side plank (knees down)": "obliques, delts",
+    "Reverse crunch": "lower abs", "Heel taps": "obliques, upper abs", "Chair dips": "triceps, delts, pecs", "Incline push-ups": "pecs, triceps, delts", "Arm circles": "delts, traps",
+    "Shadow boxing": "delts, obliques, heart", "High knees": "quads, lower abs, heart", "Butt kicks": "hams, calves, heart", "Beginner burpee": "quads, pecs, upper abs, heart", "Calf raises": "calves",
+    "Step jacks": "calves, delts, heart", "Reverse lunges": "quads, glutes, hams", "Skater steps": "glutes, quads, heart", "Star jumps": "quads, calves, heart", "Child's pose": "lower back, lats",
+    "Cobra stretch": "upper abs, lower back", "Cross-body shoulder stretch": "delts, back", "Standing quad stretch": "quads", "Chest opener stretch": "pecs, delts", "Power pose + breathe": "back, neck"
+  };
+  var MUS_HELP = { pecs: "chest", traps: "top of the back and neck", delts: "shoulders", biceps: "front of the upper arm", triceps: "back of the upper arm", forearms: "lower arm and grip", "upper abs": "top of the tummy muscles", "lower abs": "bottom of the tummy muscles", obliques: "sides of your middle", lats: "the wide muscles on the sides of your back", back: "middle of the back", "lower back": "lower back", neck: "neck", quads: "front of the thighs", hams: "back of the thighs (hamstrings)", glutes: "hip and seat muscles", calves: "back of the lower legs", heart: "your heart and lungs (cardio)" };
+  function musOf(name) { return MUS[name] || ""; }
+  function musHtml(name) { var m = musOf(name); return m ? '<small class="mus">💪 Works: ' + m.split(", ").map(function (x) { return '<abbr title="' + (MUS_HELP[x] || x) + '">' + x + '</abbr>'; }).join(", ") + '</small>' : ''; }
+  // ---------- SIMPLE LAYOUT (2026-12-07 day chat): fold extra cards into one tidy row each ----------
+  function foldOpen(c) { if (c && c.classList.contains("folded")) { c.classList.remove("folded"); var h = c.querySelector(".fold-head"); if (h) h.setAttribute("aria-expanded", "true"); } }
+  function foldMake(c, title, sub) {
+    if (!c || c.getAttribute("data-folded-init")) return; c.setAttribute("data-folded-init", "1");
+    var b = document.createElement("button"); b.type = "button"; b.className = "fold-head"; b.setAttribute("aria-expanded", "false");
+    b.innerHTML = '<span><b>' + esc(title) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span><i aria-hidden="true">&#9662;</i>';
+    c.insertBefore(b, c.firstChild); c.classList.add("folded");
+    b.addEventListener("click", function () { var shut = c.classList.toggle("folded"); b.setAttribute("aria-expanded", String(!shut)); });
+  }
+  function foldInit() {
+    try {
+      foldMake($("ciCard"), "Daily check-in", "Water, sleep, sweets and mood. 20 seconds.");
+      foldMake($("wkCard"), "Walk, run, hike or treadmill", "A big timer that counts your minutes");
+      var lg = document.querySelector("#wToday .logc"); foldMake(lg, "Moved some other way?", "PE, sports, dance, walking to school");
+      Array.prototype.forEach.call(document.querySelectorAll("#vMe > .card"), function (c) {
+        var e = c.querySelector(".eyebrow"), t = e ? e.textContent.trim() : ""; if (!t || /^(How moving makes you feel|This week)$/.test(t)) return;
+        var h = c.querySelector("h2, h3"); foldMake(c, t, h ? h.textContent.trim() : "");
+      });
+    } catch (e) {}
+  }
+  setTimeout(foldInit, 0);
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("#hciGo,#gsGo,#homeMore,#wlJump"); if (!t) return;
+    if (t.id === "hciGo" || t.id === "gsGo") setTimeout(function () { var c = $("ciCard"); foldOpen(c); if (c) c.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60);
+    else if (t.id === "homeMore") { var o = document.body.classList.toggle("home-open"); t.setAttribute("aria-expanded", String(o)); t.textContent = o ? "Show less ▴" : "More about Glow Up ▾"; }
+    else if (t.id === "wlJump") document.body.classList.add("home-open");
+  }, true);
+  // ---------- XP + BOLTS + SHOP (2026-12-07 day chat, Duolingo-style) ----------
+  // XP = the old Glow Points (S.days[*].pts) + check-in XP (a saved check-in gives its Day score / 4). Shown as "Glow Score" in XP.
+  // Bolts ⚡ are earned, never bought: 1 bolt per 25 XP + streak milestone bonuses. They are worked out from the days, so they sync by themselves.
+  // Spending is saved in S.bolts = { spent: n, own: { id: 1 }, theme: id, outfit: id }. mergeS keeps the larger spent + every owned item.
+  var BOLT_XP = 25;
+  var BOLT_MILES = [[3, 5], [7, 15], [14, 30], [30, 60], [60, 100]];
+  var SHOP = [
+    { id: "saver", type: "saver", name: "Streak Saver", ico: "🧊", cost: 60, desc: "Saves your streak on a day you miss. You can hold 2." },
+    { id: "th-lime", type: "theme", name: "Lime (classic)", cost: 0, v: null },
+    { id: "th-bubble", type: "theme", name: "Bubblegum", cost: 150, v: { li: "#FF9AD5", cy: "#B892FF", pk: "#FF3D9A" } },
+    { id: "th-ocean", type: "theme", name: "Ocean", cost: 150, v: { li: "#5CE1FF", cy: "#4D7CFF", pk: "#FF6FAE" } },
+    { id: "th-sunset", type: "theme", name: "Sunset", cost: 150, v: { li: "#FFB547", cy: "#FF7A59", pk: "#E8458B" } },
+    { id: "th-mint", type: "theme", name: "Mint", cost: 150, v: { li: "#6BF5B8", cy: "#3DD9C9", pk: "#FF6FAE" } },
+    { id: "of-classic", type: "outfit", name: "Classic", cost: 0, v: null },
+    { id: "of-pink", type: "outfit", name: "Pink + gold", cost: 100, v: { b: "#E8458B", h: "#FFD23F" } },
+    { id: "of-blue", type: "outfit", name: "Ocean blue", cost: 100, v: { b: "#1F6FD1", h: "#7FE7FF" } },
+    { id: "of-purple", type: "outfit", name: "Purple", cost: 100, v: { b: "#7B3FE4", h: "#F5B8FF" } },
+    { id: "of-orange", type: "outfit", name: "Orange", cost: 100, v: { b: "#F06A1D", h: "#FFE27A" } },
+    { id: "of-green", type: "outfit", name: "Forest", cost: 100, v: { b: "#1E8A4C", h: "#B6FF00" } }
+  ];
+  function boltS() { S.bolts = S.bolts || {}; var b = S.bolts; b.spent = b.spent || 0; b.own = b.own || {}; return b; }
+  function ciXp(k) { var c = S.checkins && S.checkins[k]; return c && c.saved ? Math.round((c.score || 0) / 4) : 0; }
+  function ciXpAll() { return Object.keys(S.checkins || {}).reduce(function (t, k) { return t + ciXp(k); }, 0); }
+  function boltMiles() { var best = Math.max(S.best || 0, typeof streak === "function" ? streak() : 0); return BOLT_MILES.reduce(function (t, m) { return t + (best >= m[0] ? m[1] : 0); }, 0); }
+  function boltsEarned() { return Math.floor(ptsTotal() / BOLT_XP) + boltMiles(); }
+  function boltsHave() { return Math.max(0, boltsEarned() - boltS().spent); }
+  function shopItem(id) { for (var i = 0; i < SHOP.length; i++) if (SHOP[i].id === id) return SHOP[i]; return null; }
+  function shopOwns(it) { return !it.cost || !!boltS().own[it.id]; }
+  function shopApply() {
+    var b = boltS(), r = document.documentElement.style, th = shopItem(b.theme || "th-lime"), of = shopItem(b.outfit || "of-classic");
+    ["li", "cy", "pk"].forEach(function (x) { if (th && th.v) r.setProperty("--" + x, th.v[x]); else r.removeProperty("--" + x); });
+    if (of && of.v) { r.setProperty("--fig-body", of.v.b); r.setProperty("--fig-head", of.v.h); } else { r.removeProperty("--fig-body"); r.removeProperty("--fig-head"); }
+  }
+  function boltPaint() {
+    if (!BOLT_XP || !S) return;
+    var n = fmtPts(boltsHave());
+    ["boltNum", "navBolt", "meBolt"].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = n; });
+    var x = document.getElementById("meXp"); if (x) x.textContent = fmtPts(ptsTotal());
+  }
+  function shopHtml() {
+    var have = boltsHave(), b = boltS();
+    function row(it) {
+      var own = shopOwns(it), on = it.type === "theme" ? (b.theme || "th-lime") === it.id : it.type === "outfit" ? (b.outfit || "of-classic") === it.id : false, btn;
+      if (it.type === "saver") btn = S.freezes >= 2 ? '<button class="btn ghost sm" type="button" disabled>You have 2</button>' : '<button class="btn sm" type="button" data-buy="saver"' + (have < it.cost ? ' disabled' : '') + '>⚡ ' + it.cost + '</button>';
+      else if (on) btn = '<button class="btn ghost sm" type="button" disabled>Wearing</button>';
+      else if (own) btn = '<button class="btn cyan sm" type="button" data-use="' + it.id + '">Use</button>';
+      else btn = '<button class="btn sm" type="button" data-buy="' + it.id + '"' + (have < it.cost ? ' disabled' : '') + '>⚡ ' + it.cost + '</button>';
+      var pic = it.type === "theme" ? '<i class="sw-dot" style="background:' + (it.v ? it.v.li : "#B6FF00") + '"></i>' : it.type === "outfit" ? '<i class="sw-fig" style="--fig-body:' + (it.v ? it.v.b : "#0B1220") + ';--fig-head:' + (it.v ? it.v.h : "#B6FF00") + '">' + figSvg("squat") + '</i>' : '<i class="sw-dot sw-ico">' + it.ico + '</i>';
+      return '<li class="shop-it' + (on ? ' on' : '') + '">' + pic + '<span><b>' + esc(it.name) + '</b>' + (it.desc ? '<small>' + esc(it.desc) + (it.type === "saver" ? ' You have ' + S.freezes + '.' : '') + '</small>' : '') + '</span>' + btn + '</li>';
+    }
+    function sec(t, type) { return '<h3>' + t + '</h3><ul class="shop-list' + (type === "outfit" ? ' figs' : '') + '">' + SHOP.filter(function (it) { return it.type === type; }).map(row).join("") + '</ul>'; }
+    return '<div class="shop-top"><div><div class="eyebrow">Shop</div><h2>⚡ ' + fmtPts(have) + ' bolts</h2></div><button class="btn ghost sm" type="button" data-shop-x>Close</button></div>' +
+      '<p class="note" style="margin:0">Earn 1 ⚡ for every ' + BOLT_XP + ' XP, plus bonus bolts at a 3, 7, 14, 30 and 60 day streak. Bolts can never be bought with money.</p>' +
+      sec("Streak help", "saver") + sec("App colours", "theme") + sec("Figure outfits", "outfit");
+  }
+  function shopOpen() {
+    var m = document.getElementById("shopModal");
+    if (!m) { m = document.createElement("div"); m.id = "shopModal"; m.className = "move-modal shop-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "Shop"); document.body.appendChild(m); }
+    m.innerHTML = '<div class="card move-card shop-card">' + shopHtml() + '</div>'; m.hidden = false;
+    var c = m.querySelector("[data-shop-x]"); if (c) c.focus();
+  }
+  function shopClose() { var m = document.getElementById("shopModal"); if (m) m.hidden = true; }
+  function shopBuy(id) {
+    var it = shopItem(id), b = boltS(); if (!it) return;
+    if (boltsHave() < it.cost) { toast("You need " + (it.cost - boltsHave()) + " more ⚡. Every workout earns some!"); return; }
+    if (it.type === "saver") { if (S.freezes >= 2) return; S.freezes++; b.spent += it.cost; save(); toast("🧊 Streak Saver added! You have " + S.freezes + "."); if (typeof renderStreak === "function") try { renderStreak(); } catch (e) {} }
+    else { b.spent += it.cost; b.own[it.id] = 1; if (it.type === "theme") b.theme = it.id; else b.outfit = it.id; save(); shopApply(); toast("✨ " + it.name + " is yours!"); }
+    boltPaint(); shopOpen();
+  }
+  function shopUse(id) { var it = shopItem(id), b = boltS(); if (!it || !shopOwns(it)) return; if (it.type === "theme") b.theme = id; else b.outfit = id; save(); shopApply(); shopOpen(); }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-shop],[data-shop-x],[data-buy],[data-use],#shopModal"); if (!t) return;
+    if (t.id === "shopModal") { if (e.target === t) shopClose(); return; }
+    if (t.hasAttribute("data-shop")) shopOpen();
+    else if (t.hasAttribute("data-shop-x")) shopClose();
+    else if (t.hasAttribute("data-buy")) shopBuy(t.getAttribute("data-buy"));
+    else if (t.hasAttribute("data-use")) shopUse(t.getAttribute("data-use"));
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") shopClose(); });
+  setTimeout(function () { try { shopApply(); boltPaint(); } catch (e) {} }, 0);
+
+  // ---------- DAILY GOAL YOU PICK (2026-12-07 day chat) ----------
+  // S.goal = 15 | 30 | 45 | 60. No goal yet: start from the quiz level (just starting 15, sometimes 30, a lot 60). WHO's 60 min stays the long-term aim.
+  var GOALS = [15, 30, 45, 60];
+  function dayGoal() { if ([15, 30, 45, 60].indexOf(S.goal) >= 0) return S.goal; var lv = S.answers && S.answers.level; return lv === "lots" ? 60 : lv === "some" ? 30 : 15; }
+  function goalHits(n) { var c = 0, g = dayGoal(); for (var i = 1; i <= n; i++) { var d = S.days[key(addDays(new Date(), -i))]; if (d && (d.mins || 0) >= g) c++; } return c; }
+  function goalPaint() {
+    var el = document.getElementById("goalPick"); if (!el) return;
+    var g = dayGoal(), up = g < 60 && goalHits(7) >= 5 ? GOALS[GOALS.indexOf(g) + 1] : 0;
+    el.innerHTML = '<span>My daily goal</span>' + GOALS.map(function (n) { return '<button type="button" data-goal="' + n + '" aria-pressed="' + (n === g) + '">' + n + ' min</button>'; }).join("") +
+      (up ? '<small class="goal-up">You hit ' + g + ' min on 5 of the last 7 days. Ready for ' + up + '? <button type="button" class="linkish" data-goal="' + up + '">Try ' + up + ' min</button></small>' : '');
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-goal]"); if (!b) return;
+    S.goal = +b.getAttribute("data-goal"); save(); goalPaint(); if (typeof misPaint === "function") misPaint();
+    toast(S.goal === 60 ? "60 minutes a day, like the WHO says. Let's go! 💪" : "Daily goal: " + S.goal + " min. Small steps add up!");
+  });
+
+  // ---------- HOW YOU FEEL, THIS WEEK (2026-12-07 day chat) ----------
+  function feelWeek() {
+    var el = document.getElementById("feelWk"); if (!el) return;
+    var n = 0, good = 0;
+    for (var i = 0; i < 7; i++) { var d = S.days[key(addDays(new Date(), -i))]; if (d && d.feel) { n++; if (/^(Good|Strong|Glowing)$/.test(d.feel)) good++; } }
+    el.innerHTML = n ? '<b>After ' + good + ' of ' + n + ' workouts this week you felt good, strong or glowing.</b> ' + (good * 2 >= n ? 'Moving is making you feel better. Keep going! 💚' : 'Some days feel harder, and that is normal. Easy days count too. 💚') : 'After a workout, tap how you feel. Here you will see how moving makes you feel each week.';
+  }
 
   // ---------- me ----------
   function renderMe() {
@@ -4506,7 +4916,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     $("meTags").innerHTML = tagsHtml();
     $("sTried").textContent = Object.keys(S.hacks.tried).length;
     $("sSaved").textContent = Object.keys(S.hacks.saved).length;
-    renderWeek(); renderHeat(); renderBadges(); renderGlow(); renderForm();
+    renderWeek(); renderHeat(); renderBadges(); renderGlow(); renderForm(); boltPaint(); feelWeek();
     if (FR) { profRender(); frPaint(); }
   }
   $("redoQuiz").addEventListener("click", function () { draft = Object.assign({}, S.answers, { mins: String(S.answers.mins), goals: aGoals(S.answers), places: placesOf(S.answers), favs: favsOf(S.answers).slice(), struggles: strugglesOf(S.answers).slice() }); ["fav", "age", "struggle", "time"].forEach(function (k) { if (!draft[k]) delete draft[k]; }); qi = 0; show("quiz"); });
@@ -4544,6 +4954,8 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     if (older.lib && older.lib.done) { m.lib = m.lib || { done: {} }; m.lib.done = m.lib.done || {}; Object.keys(older.lib.done).forEach(function (k) { if (!(k in m.lib.done)) m.lib.done[k] = older.lib.done[k]; }); }
     if (older.prog && m.prog && older.prog.id === m.prog.id) { m.prog.done = m.prog.done || {}; Object.keys(older.prog.done || {}).forEach(function (k) { if (!(k in m.prog.done)) m.prog.done[k] = older.prog.done[k]; }); } // PROGRAMS
     if (older.progDone) { m.progDone = m.progDone || []; older.progDone.forEach(function (x) { if (m.progDone.indexOf(x) < 0) m.progDone.push(x); }); }
+    if (older.bolts) { m.bolts = m.bolts || {}; m.bolts.spent = Math.max(m.bolts.spent || 0, older.bolts.spent || 0); m.bolts.own = Object.assign({}, older.bolts.own || {}, m.bolts.own || {}); } // BOLTS
+    if (!m.goal && older.goal) m.goal = older.goal;
     m.best = Math.max(a.best || 0, b.best || 0);
     if (!m.answers && older.answers) m.answers = older.answers;
     m.ageOk = !!(a.ageOk || b.ageOk);
@@ -4622,7 +5034,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   var ADMIN_UID = "PASTE_YVONNE_UID"; // Yvonne: Firebase > Authentication > Users > copy your User UID and paste it here (and in the Firestore rules)
   function cloudSafe(x) {
     var c = JSON.parse(JSON.stringify(x || {}));
-    delete c.gender; Object.keys(c).forEach(function (k) { if (/^period/i.test(k)) delete c[k]; });
+    delete c.gender; delete c.camLog; delete c.camTune; delete c.camLite; Object.keys(c).forEach(function (k) { if (/^period/i.test(k)) delete c[k]; });
     Object.keys(c.days || {}).forEach(function (k) { var d = c.days[k]; if (d && typeof d === "object") { delete d.easy; Object.keys(d).forEach(function (f) { if (/^period/i.test(f)) delete d[f]; }); } });
     return c;
   }
@@ -4630,6 +5042,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     [a, b].forEach(function (src) {
       if (!src) return;
       if (m.gender == null && src.gender != null) m.gender = src.gender;
+      ["camLog", "camTune", "camLite"].forEach(function (k) { if (m[k] == null && src[k] != null) m[k] = src[k]; }); // camera numbers stay on this device
       Object.keys(src.days || {}).forEach(function (k) { var d = src.days[k], t = m.days && m.days[k]; if (d && t && d.easy != null && t.easy == null) t.easy = d.easy; });
     });
     return m;
@@ -5210,11 +5623,11 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   // ---------- nav ----------
   function show(v) {
     if (!S.ageOk) v = "welcome"; else if (!S.answers && v !== "quiz" && v !== "welcome") v = "quiz";
-    if ($("goToday")) $("goToday").textContent = S.answers ? "Start today's mission" : "Finish my quiz";
+    if ($("goToday")) $("goToday").textContent = S.answers ? "Start today's plan" : "Finish my quiz";
     $("vWelcome").hidden = v !== "welcome"; $("vQuiz").hidden = v !== "quiz";
     $("vToday").hidden = v !== "today"; $("vMe").hidden = v !== "me"; $("vFood").hidden = v !== "food"; $("vGuide").hidden = v !== "guide";
     $("tabs").hidden = !(v === "today" || v === "me" || v === "food" || v === "guide" || (v === "welcome" && S.ageOk && S.answers));
-    $("ageCard").hidden = !!S.ageOk; $("homeGo").hidden = !S.ageOk;
+    $("ageCard").hidden = !!S.ageOk; $("homeGo").hidden = !S.ageOk; document.body.classList.toggle("member", !!(S.ageOk && S.answers)); // SIMPLE LAYOUT
     $("homeCi").hidden = !(S.ageOk && S.answers); if (v === "welcome" && S.answers) renderHomeCi(); if (v === "welcome" || v === "today") progPaint();
     $("tabHome").setAttribute("aria-current", v === "welcome" ? "page" : "false");
     document.body.classList.toggle("has-tabs", !$("tabs").hidden);
@@ -5289,6 +5702,10 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     toast(!wasMoved ? "Camera squats done! Streak: " + streak() + "!" : "Camera squats done. Nice form!");
     afterActivity();
   }
+  $("easyDayGo").addEventListener("click", function () { // EASY DAY: opens the "What kind of day is it?" picker in Your plan today
+    if (typeof MIS === "undefined" || !MIS) return; var mg = $("moveGoal"); MIS.open = "easy"; MIS.pick = false; misPaint();
+    if (mg) mg.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
   $("lazyGo").addEventListener("click", function () {
     var list = LAZY[placeFor(S.answers)] || LAZY.bedroom;
     startTimer(-1, { work: 30, rest: 5, moves: applyNoMat(list.map(function (m) { return { name: m[0], tip: m[1], fig: m[2] }; }), ageBand(S.answers || {})) }, "__lazy");
@@ -5298,7 +5715,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     if (day.cards.indexOf("lazy") < 0) day.cards.push("lazy");
     day.mins += ptsAdd(day, realMins(2), 1); S.lazy++; save();
     renderStreak(); renderFeel(); syncStreak(); confetti(160);
-    toast(!wasMoved ? "Streak: " + streak() + "! Lazy days count too." : "2 more minutes. Nice!");
+    toast(!wasMoved ? "Streak: " + streak() + "! Easy days count too." : "2 more minutes. Nice!");
     afterActivity();
   }
 
@@ -5555,7 +5972,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     ["s30", "Unstoppable", "Move 30 days in a row", function (x) { return x.best >= 30; }],
     ["m100", "100 minutes", "Move 100 minutes in total", function (x) { return x.mins >= 100; }],
     ["m500", "500 minutes", "Move 500 minutes in total", function (x) { return x.mins >= 500; }],
-    ["lazy", "Showed up anyway", "Finish a Lazy Mode mission", function (x) { return x.lazy >= 1; }],
+    ["lazy", "Showed up anyway", "Finish an Easy day workout", function (x) { return x.lazy >= 1; }],
     ["mix", "All-rounder", "Log a sport, walk or dance", function (x) { return x.other >= 1; }],
     ["swap1", "Smart swapper", "Try your first Menu Hack", function (x) { return x.tried >= 1; }],
     ["swap5", "Hack master", "Try 5 Menu Hacks", function (x) { return x.tried >= 5; }],
@@ -5676,7 +6093,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     var moodBtns = MOODS.map(function (m) { return '<button class="pick" data-mood="' + m[0] + '" aria-pressed="' + (c.mood === m[0]) + '">' + m[1] + '</button>'; }).join("");
     $("ciRows").innerHTML =
       '<div class="ci-row"><b>Moved today</b>' + ptsTag(mv ? 30 : 0, 30) + '<div class="ctl">' +
-        (mv ? '<span class="moved-pill on">Yes! ' + ((day && day.mins) || 0) + ' min today</span>' : '<span class="moved-pill">Not yet. Do a mission, Lazy Mode' + (fav ? ', or log ' + fav : ', or log a sport') + '.</span>') + '</div></div>' +
+        (mv ? '<span class="moved-pill on">Yes! ' + ((day && day.mins) || 0) + ' min today</span>' : '<span class="moved-pill">Not yet. Do a workout, 2 easy minutes' + (fav ? ', or log ' + fav : ', or log a sport') + '.</span>') + '</div></div>' +
       '<div class="ci-row"><b>Water</b>' + ptsTag(water, 15) + '<div class="ctl"><div class="cups" role="group" aria-label="Cups of water">' + cups + '</div><small id="ciMl">' + w + (w === 1 ? " cup = " : " cups = ") + mlTxt(w) + '</small></div><p class="ci-help">1 cup = 250 ml (a normal glass). 6 cups (1.5 L) gets full points.</p></div>' +
       '<div class="ci-row ci-sleep"><b>Sleep last night</b><span id="ciSleepPts">' + ptsTag(sleepPts(c), 20) + '</span><div class="ctl">' +
         '<label class="tpick"><span>🌙 What time did you go to bed?</span><input type="time" id="ciBed" value="' + esc(c.bed || "") + '"></label>' +
@@ -5864,7 +6281,47 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   function fcPick(list) { var i, t; do { i = Math.floor(Math.random() * list.length); t = list[i]; } while (list.length > 1 && t === FC.lastPraise); FC.lastPraise = t; return t; }
   var FC_BONES = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [24, 26], [26, 28]];
   var FC_DOTS = [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28];
-  var FC = { on: false, starting: false, stream: null, pose: null, busy: false, raf: 0, hist: [], m: null, lastSay: 0, lastSend: 0, ar: 4 / 3, errs: 0, askPaused: false, said: {} };
+  var FC = { on: false, starting: false, stream: null, pose: null, busy: false, raf: 0, hist: [], m: null, lastSay: 0, lastSend: 0, ar: 4 / 3, errs: 0, askPaused: false, said: {}, mc: 1, inf: 0, infN: 0 };
+  // ---------- CAMERA v5 (2026-12-07): catch moves better ----------
+  // Stronger body model on most devices (drops to the light one if the device is slow), a short grace when points flicker,
+  // smarter "where to stand" hints, a "+1 rep" tap when the camera misses one, and personal tuning: if you keep moving but
+  // reps are missed, the coach widens what it counts as up and down for YOU. Tuning and the opt-in log are numbers only,
+  // kept on this device (never in the cloud, see cloudSafe). No pictures, video or body points are ever saved.
+  function fcTune(kind) { S.camTune = S.camTune || {}; return S.camTune[kind] || (S.camTune[kind] = { ease: 0 }); }
+  function fcLog(kind, key) { if (!S.camLog || !S.camLog.on || !kind) return; var L = S.camLog.moves || (S.camLog.moves = {}), r = L[kind] || (L[kind] = {}); r[key] = (r[key] || 0) + 1; }
+  // Stretch the move signal around the middle of the last 4 seconds, so the top and the bottom are easier to reach. ease 0 to 3.
+  function fcStretch(v, vals, ease) { if (!ease || vals.length < 5) return v; var hi = Math.max.apply(null, vals), lo = Math.min.apply(null, vals), mid = (hi + lo) / 2; return mid + (v - mid) * (1 + 0.2 * ease); }
+  function fcEase(m, now) { if ((m.ease || 0) >= 3) return false; m.ease = (m.ease || 0) + 1; m.easeT = now; fcTune(m.kind || "squat").ease = m.ease; save(); return true; }
+  // Moving a lot but no rep for 5 seconds = the camera is missing reps, so tune in to how this person moves.
+  function fcMissCheck(m, range, big, now) {
+    if (!m.missT0) m.missT0 = now;
+    if (range < big || now - Math.max(m.missT0, m.lastRepT || 0, m.readyUntil || 0, m.easeT || 0, m.tapT || 0) < 5000) return;
+    m.easeT = now; fcLog(m.kind || "squat", "auto");
+    if (fcEase(m, now)) { fcMsg("Tuning in to how you move. Keep going!", ""); m.hold = now + 1500; }
+  }
+  // Points flicker for a moment (fast move, arm in front of the body): keep the rep going for up to 0.9 s instead of starting over.
+  function fcLost(m, now) { if (!m.lostT) m.lostT = now; if (m.vis && now - m.lostT < 900) return true; if (m.vis) fcLog(m.kind || "squat", "lost"); return false; }
+  function fcTapShow() {
+    var b = $("fcTap"); if (!b) return; var st = T && T.steps[T.s], k = FC.on && st && !st.rest && CAM_MOVES[st.name];
+    b.hidden = !k || (k !== "squat" && FC_RULES[k] && FC_RULES[k].type === "hold");
+  }
+  function fcTapRep() {
+    var st = T && T.steps[T.s], k = st && !st.rest && CAM_MOVES[st.name], now = Date.now(); if (!FC.on || !k) return;
+    var R = k === "squat" ? null : FC_RULES[k];
+    if (!FC.m || FC.m.s !== T.s) return; // the camera hasn't started this move yet
+    var m = FC.m; if (now - (m.tapT || 0) < 700) return;
+    m.tapT = now; m.reps++; m.taps = (m.taps || 0) + 1; m.lastRepT = now; m.lastProg = now; m.idleSaid = false; m.hold = now + 1600;
+    m.phase = R ? (R.start || "up") : "up"; if (m.legs) m.legs = [];
+    fcLog(k, "tap"); if (now - (m.easeT || 0) > 3000) fcEase(m, now); else save();
+    var w = R ? R.word : ["squat", "squats"];
+    fcMsg("Counted! " + m.reps + " " + w[m.reps === 1 ? 0 : 1] + ". I'll watch more closely.", "good");
+  }
+  function fcLogText() {
+    var L = (S.camLog && S.camLog.moves) || {}, t = S.camTune || {}, lines = ["Glow Up camera numbers (numbers only, no pictures)", "Since " + ((S.camLog && S.camLog.since) || "-") + ", body model: " + (S.camLite ? "light" : "full")];
+    Object.keys(L).sort().forEach(function (k) { var r = L[k]; lines.push(k + ": " + (r.reps || 0) + " caught, " + (r.tap || 0) + " tapped, " + (r.auto || 0) + " missed while moving, " + (r.lost || 0) + " lost sight, tuning " + ((t[k] && t[k].ease) || 0)); });
+    if (lines.length === 2) lines.push("No camera moves yet.");
+    return lines.join("\n");
+  }
   function fcData() { S.form = S.form || { total: 0, best: {}, sessions: 0 }; S.form.best = S.form.best || {}; return S.form; }
   function fcMsg(t, kind) { var el = $("fcMsg"); if (!el) return; if (el.textContent !== t) el.textContent = t; el.className = "fc-msg" + (kind ? " " + kind : ""); }
   function fcCoach(t, force) { var now = Date.now(); if (!force && now - FC.lastSay < 3000) return false; FC.lastSay = now; say(t); return true; }
@@ -5884,7 +6341,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     if (!FC.on && S.camAsk !== "never" && T && T.lib !== "__lazy" && T.steps.some(function (x) { return !x.rest && CAM_MOVES[x.name]; })) setTimeout(function () { if (T && !FC.on) fcAsk(); }, 250);
   }
   function fcPaint(st) {
-    fcBtn(); fcBeatShow(st); if (!FC.on) return;
+    fcBtn(); fcBeatShow(st); fcTapShow(); if (!FC.on) return;
     if (st.rest) { fcMsg(T.steps[T.s + 1] ? "Rest time. Next up: " + T.steps[T.s + 1].name : "Rest time."); }
     else if (!CAM_MOVES[st.name]) { FC.guide = false; fcMsg(FC_TIMER_ONLY[st.name] ? "This one is timer-only. Just move, the timer counts it!" : "The camera can't judge " + st.name.toLowerCase() + " yet. Follow the figure, the timer counts it!"); }
     else if (!FC.m || FC.m.s !== T.s) { var R = FC_RULES[CAM_MOVES[st.name]]; fcMsg(R && R.move ? "Keep moving for " + st.name.toLowerCase() + "! Any way you face is fine." : R && R.view === "front" ? "Face the camera for " + st.name.toLowerCase() + "." : "Turn side-on to the camera for " + st.name.toLowerCase() + "."); }
@@ -5903,7 +6360,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     try { if (FC.stream) FC.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
     FC.stream = null; var v = $("fcVid"); if (v) v.srcObject = null;
     $("fc").hidden = true; $("fcPanel").hidden = true; $("timer").classList.remove("cam-on");
-    FC.dark = false; FC.darkSaid = false; FC.guide = false; FC.last = []; if ($("fcWarn")) $("fcWarn").hidden = true;
+    FC.dark = false; FC.darkSaid = false; FC.guide = false; FC.last = []; if ($("fcTap")) $("fcTap").hidden = true; if ($("fcWarn")) $("fcWarn").hidden = true;
     fcCoachReset(true);
     if (FC.askPaused && T) { T.paused = false; $("tPause").textContent = "Pause"; } FC.askPaused = false;
     fcBtn();
@@ -5983,7 +6440,9 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       return fcTimeout(fcLoadLib().then(function () {
         if (!FC.pose) {
           FC.pose = new window.Pose({ locateFile: function (f) { return MP_BASE + f; } });
-          FC.pose.setOptions({ modelComplexity: 0, smoothLandmarks: true, enableSegmentation: false, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+          var slow = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+          FC.mc = S.camLite || slow ? 0 : 1; FC.inf = 0; FC.infN = 0;
+          FC.pose.setOptions({ modelComplexity: FC.mc, smoothLandmarks: true, enableSegmentation: false, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
           FC.pose.onResults(fcOnResults);
           return FC.pose.initialize ? FC.pose.initialize() : null;
         }
@@ -6010,7 +6469,12 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     if (FC.busy || !FC.pose || v.readyState < 2 || now - FC.lastSend < 70) return;
     FC.busy = true; FC.lastSend = now;
     if (v.videoWidth && v.videoHeight) FC.ar = v.videoWidth / v.videoHeight;
-    Promise.resolve(FC.pose.send({ image: v })).then(function () { FC.busy = false; }, function () { FC.busy = false; if (++FC.errs > 8) fcFail("The form coach stopped working on this device."); });
+    Promise.resolve(FC.pose.send({ image: v })).then(function () {
+      FC.busy = false; var dt = Date.now() - now; FC.infN++;
+      if (FC.infN > 5) FC.inf = FC.inf ? FC.inf * 0.9 + dt * 0.1 : dt;
+      // Too slow for the full model (fewer than about 7 checks a second): switch to the light model and remember it on this device.
+      if (FC.mc === 1 && FC.infN > 40 && FC.inf > 140) { FC.mc = 0; S.camLite = true; save(); try { FC.pose.setOptions({ modelComplexity: 0 }); } catch (e) {} }
+    }, function () { FC.busy = false; if (++FC.errs > 8) fcFail("The form coach stopped working on this device."); });
   }
   // Smooth the landmarks over the last 5 frames (spec). Detection v2 (2026-11-29): newer frames count more, low-confidence points
   // (visibility < 0.5) are ignored, and a point that drops out keeps its last good place (with low visibility, so scoring pauses).
@@ -6039,12 +6503,13 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     var st = T.steps[T.s], kind = st && !st.rest && CAM_MOVES[st.name];
     if (!kind || T.paused) { if (T.paused && kind) fcMsg("Paused. Tap Resume when you're ready."); return; }
     if (kind !== "squat") { fcScore2(P, kind, st); return; } // Night 8d moves
-    if (!FC.m || FC.m.s !== T.s) FC.m = { s: T.s, name: st.name, pts: 0, reps: 0, phase: "up", minKnee: 180, maxLean: 0, kn: [], legBad: false, chestBad: false, idleSaid: false, seen: false };
+    if (!FC.m || FC.m.s !== T.s) FC.m = { s: T.s, name: st.name, pts: 0, reps: 0, phase: "up", minKnee: 180, maxLean: 0, kn: [], legBad: false, chestBad: false, idleSaid: false, seen: false, ease: fcTune("squat").ease || 0 };
     var m = FC.m, now = Date.now();
     var L = [11, 23, 25, 27], R = [12, 24, 26, 28];
     var vis = function (ids) { return P ? Math.min.apply(null, ids.map(function (i) { return P[i].v; })) : 0; };
     var side = vis(L) >= vis(R) ? L : R;
-    if (!P || vis(side) < 0.6) { m.kn = []; fcAway(m, P); return; }
+    if (!P || vis(side) < (m.vis ? 0.45 : 0.6)) { if (fcLost(m, now)) return; m.kn = []; fcAway(m, P); return; }
+    m.lostT = 0;
     m.vis = true; FC.guide = false;
     if (fcViewCheck(m, "side", P, now)) return;
     var sh = P[side[0]], hip = P[side[1]], kneeP = P[side[2]], ank = P[side[3]];
@@ -6054,6 +6519,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     if (!m.seen) { m.seen = true; m.lastProg = now; if (!m.reps) fcMsg("I can see you! Squat down when you're ready.", "good"); fcReady(m, now); }
     if (now < (m.readyUntil || 0)) return;
     m.kn.push({ t: now, k: knee }); while (m.kn.length && now - m.kn[0].t > 4000) m.kn.shift();
+    if (m.ease) knee = fcStretch(knee, m.kn.map(function (q) { return q.k; }), m.ease);
     if (m.phase === "up") {
       if (knee < 110) { m.phase = "down"; m.minKnee = knee; m.maxLean = lean; m.lastProg = now; }
     } else {
@@ -6067,6 +6533,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       return;
     }
     if (range >= 15) m.idleSaid = false;
+    fcMissCheck(m, range, 30, now);
     if (now < (m.hold || 0)) return; // keep the coach's line from the last rep on screen for a moment
     if (m.phase === "down") {
       if (m.chestBad) fcMsg("Chest up!", "fix");
@@ -6079,7 +6546,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     var depthOk = m.minKnee <= 100, chestOk = m.maxLean < 45, stars = 1 + (depthOk ? 1 : 0) + (chestOk ? 1 : 0);
     var fix = !chestOk ? "Chest up." : !depthOk ? "Go a little lower." : null;
     if (fcTooFast(m, "squat") && stars === 3) { stars = 2; fix = FC_PACE; }
-    m.reps++; m.legBad = !depthOk; m.idleSaid = false; m.hold = Date.now() + 1600;
+    m.reps++; fcLog("squat", "reps"); m.legBad = !depthOk; m.idleSaid = false; m.hold = Date.now() + 1600;
     if (stars >= 2) { var f = fcData(); f.total += stars; m.pts += stars; save(); fcBumpPts(m.pts, "+" + stars); fcChime(stars); }
     $("fcStars").textContent = stars === 3 ? "★★★" : stars === 2 ? "★★" : "★";
     m.streak = stars === 3 ? (m.streak || 0) + 1 : 0;
@@ -6868,8 +7335,18 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   }
   function fcAway(m, P) {
     m.vis = false; FC.guide = true;
-    var t = FC.dark ? "It's a bit dark. Turn on a light so I can see you." : !P ? "I can't see you yet. Step into the box." : "Step back so your whole body fits in the box.";
-    fcMsg(t, "fix"); fcSayOnce("away" + T.s, t);
+    var t = FC.dark ? "It's a bit dark. Turn on a light so I can see you." : !P ? "I can't see you yet. Step into the box." : fcFrameHint(P);
+    fcMsg(t, "fix"); fcSayOnce("away" + T.s + t, t);
+  }
+  // Which part is missing? Feet cut off, head cut off, or just too small in the picture.
+  function fcFrameHint(P) {
+    var ok = function (ids) { return ids.every(function (i) { return P[i].v >= 0.5; }); }, any = function (ids) { return ids.some(function (i) { return P[i].v >= 0.5; }); };
+    var ys = FC_DOTS.filter(function (i) { return P[i].v >= 0.5; }).map(function (i) { return P[i].y; });
+    var tall = ys.length >= 4 ? Math.max.apply(null, ys) - Math.min.apply(null, ys) : 1;
+    if (any([0, 11, 12]) && !any([27, 28])) return any([25, 26]) ? "Step back a little so I can see your feet." : "Step back so I can see your legs and feet.";
+    if (any([27, 28]) && !any([0, 11, 12])) return "Tilt the camera up a little so I can see your head.";
+    if (ok([11, 12, 23, 24]) && tall < 0.3) return "Come a little closer so I can see you better.";
+    return "Step back so your whole body fits in the box.";
   }
   function fcLight(l) { // l = average brightness of the video, 0 to 255
     var was = !!FC.dark; FC.dark = was ? l < 58 : l < 42;
@@ -6901,9 +7378,10 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   }
   function fcScore2(P, kind, st) {
     var R = FC_RULES[kind], now = Date.now();
-    if (!FC.m || FC.m.s !== T.s) FC.m = { s: T.s, name: st.name, kind: kind, pts: 0, reps: 0, phase: R.start || "up", hist: [], streak: 0, legs: [], goodMs: 0, posMs: 0, badIds: [], seen: false, idleSaid: false };
+    if (!FC.m || FC.m.s !== T.s) FC.m = { s: T.s, name: st.name, kind: kind, pts: 0, reps: 0, phase: R.start || "up", hist: [], streak: 0, legs: [], goodMs: 0, posMs: 0, badIds: [], seen: false, idleSaid: false, ease: fcTune(kind).ease || 0 };
     var m = FC.m, sd = P ? fcSide(P, R.keys) : { v: 0 };
-    if (!P || sd.v < 0.6) { m.hist = []; m.lastT = 0; fcAway(m, P); return; }
+    if (!P || sd.v < (m.vis ? 0.45 : 0.6)) { if (fcLost(m, now)) return; m.hist = []; m.lastT = 0; fcAway(m, P); return; }
+    m.lostT = 0;
     m.vis = true; FC.guide = false;
     if (fcViewCheck(m, R.view, P, now)) return;
     var d = R.read(P, sd.S, m), dt = m.lastT ? Math.min(now - m.lastT, 300) : 0; m.lastT = now;
@@ -6911,6 +7389,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     if (now < (m.readyUntil || 0)) return;
     if (R.type === "hold") { fcHold(m, R, d, dt, now); return; }
     m.hist.push({ t: now, v: d.v }); while (m.hist.length && now - m.hist[0].t > 4000) m.hist.shift();
+    if (R.type === "rep" && m.ease) d.v = fcStretch(d.v, m.hist.map(function (q) { return q.v; }), m.ease);
     var ph = m.phase, res = R.step(m, d, now);
     if (m.phase !== ph) m.lastProg = now;
     if (res) {
@@ -6924,6 +7403,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       return;
     }
     if (range >= 12) m.idleSaid = false;
+    if (R.type === "rep") fcMissCheck(m, range, 30, now);
     if (now < (m.hold || 0)) return;
     var lv = R.live && R.live(m, d);
     if (lv) fcMsg(lv[0], lv[1]);
@@ -6932,7 +7412,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   function fcRep2(m, R, res) {
     var stars = 1 + (res.ok[0] ? 1 : 0) + (res.ok[1] ? 1 : 0), fix = !res.ok[0] ? res.fix[0] : !res.ok[1] ? res.fix[1] : null;
     if (fcTooFast(m, m.kind) && stars === 3) { stars = 2; fix = FC_PACE; }
-    m.reps++; m.hold = Date.now() + 1600;
+    m.reps++; fcLog(m.kind, "reps"); m.hold = Date.now() + 1600;
     m.badIds = [].concat(res.ok[0] ? [] : R.pink[0], res.ok[1] ? [] : R.pink[1]);
     if (stars >= 2) fcGive(m, stars, stars === 3 ? "★★★" : "★★"); else $("fcStars").textContent = "★"; // CAMERA v4: only good reps count
     m.streak = stars === 3 ? m.streak + 1 : 0;
@@ -6943,7 +7423,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
       m.streak = 0; m.badIds = R.pink; m.hold = Date.now() + 1200; m.combo = 0; fcComboShow(m);
       fcFixFlow(m, res.fix); fcMsg(fcCue(res.fix), "fix"); return;
     }
-    m.reps++; m.streak++; m.badIds = []; m.hold = Date.now() + 900;
+    m.reps++; fcLog(m.kind, "reps"); m.streak++; m.badIds = []; m.hold = Date.now() + 900;
     m.good = (m.good || 0) + 1; m.combo = (m.combo || 0) + 1; if (m.combo % 5 === 0) m.c5 = (m.c5 || 0) + 1; m.bestCombo = Math.max(m.bestCombo || 0, m.combo); fcComboShow(m);
     var praised = fcFixFlow(m, null) === true;
     fcGive(m, 1, "");
@@ -7114,6 +7594,17 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   }
   $("tCam").addEventListener("click", function () { if (FC.on || FC.starting || !$("fc").hidden) fcStop(); else { audioWake(); fcAsk(); } });
   $("fcOff").addEventListener("click", fcStop);
+  $("fcTap").addEventListener("click", fcTapRep);
+  $("fcLogOn").addEventListener("change", function () {
+    S.camLog = S.camLog || { moves: {} }; S.camLog.on = this.checked; if (this.checked && !S.camLog.since) S.camLog.since = todayKey();
+    save(); renderForm(); toast(this.checked ? "Thanks! Only numbers, kept on this device." : "Okay, the camera log is off.");
+  });
+  $("fcLogCopy").addEventListener("click", function () {
+    var txt = fcLogText();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast("Copied! Paste it to the Glow Up team if you want."); }, function () { window.prompt("Copy your camera numbers:", txt); });
+    else window.prompt("Copy your camera numbers:", txt);
+  });
+  $("fcTuneReset").addEventListener("click", function () { S.camTune = {}; delete S.camLite; save(); toast("Camera tuning reset."); });
   $("fcPanel").addEventListener("click", function (e) {
     if (e.target.closest("#fcYes") || e.target.closest("#fcRetry")) fcTurnOn();
     else if (e.target.closest("#fcNo")) fcStop();
@@ -7122,6 +7613,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   function renderForm() {
     var f = fcData(), best = 0; Object.keys(f.best).forEach(function (k) { if (f.best[k] > best) best = f.best[k]; });
     $("fcTotal").textContent = f.total; $("fcBest").textContent = best; $("fcSess").textContent = f.sessions;
+    var lg = !!(S.camLog && S.camLog.on); $("fcLogOn").checked = lg; $("fcLogRow").hidden = !lg && !(S.camTune && Object.keys(S.camTune).length);
     if (f.sessions) $("fcNote").textContent = "Points come from good form, not speed. 3 stars = every check good (like deep squat + chest up). Holds: 1 point for every 2 good seconds. Dance, kick and swim moves: 1 point for every 2 seconds you keep moving. The video stays on your device.";
   }
   // Test hook for the build robot (only when the page address ends with #fctest): feeds fake body points into the scorer.
@@ -7184,7 +7676,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
   };
   var GG_TOPICS = [["move", "🏃", "Moving"], ["sleep", "😴", "Sleep"], ["food", "🍳", "Food"], ["drinks", "💧", "Drinks"], ["body", "🌱", "Body + growing"], ["period", "🌸", "Periods"], ["feel", "🌈", "Feelings"], ["sport", "🏅", "Sports"]];
   var GG = [
-    ["m1", "move", "How much should I move every day?", "exercise daily minutes enough active hour", "Teens should move about 60 minutes a day. It does not have to be all at once: a walk, PE, a dance break and a 5-minute mission all add up. On at least 3 days a week, add moves that make you a bit out of breath and moves that make muscles work hard.", "CDC_KIDS"],
+    ["m1", "move", "How much should I move every day?", "exercise daily minutes enough active hour", "Teens should move about 60 minutes a day. It does not have to be all at once: a walk, PE, a dance break and a 5-minute workout all add up. On at least 3 days a week, add moves that make you a bit out of breath and moves that make muscles work hard.", "CDC_KIDS"],
     ["m2", "move", "Does a 5-minute workout even count?", "short quick tiny small workout worth it", "Yes! Every bit of moving counts and adds up over the day. Some moving is always better than none. Short workouts are also easier to do every day, and that is how habits start.", "WHO_PA"],
     ["m3", "move", "How many days a week should I work out?", "times per week often schedule frequency", "Try to move a little every day. Strength moves (like squats and push-ups) are great on about 3 days a week. Mix harder days with easy days like walks and stretching.", "CDC_KIDS"],
     ["m4", "move", "Is it okay to work out every day?", "everyday daily too much rest day overtraining", "Yes, moving every day is great. Just switch it up: a harder workout one day, then an easy walk or stretch the next. Rest when you feel very tired or sore. Rest days help your muscles get stronger.", "AAP_FIT", "", "If you feel like you must exercise even when sick or hurt, or you feel upset when you miss a workout, talk to a trusted adult."],
@@ -7325,7 +7817,7 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
     ["x23", "stretch", "What is a lat stretch?", "lat stretch lats armpit wall", "Your lats are the big back muscles under your arms. Put your hands on a wall, walk back, push your hips back and let your chest sink between your arms. It is in the After-gym Stretch.", "KH_SPORTS"],
     ["m25", "move", "How do I make exercise a habit?", "habit routine consistent every day stick streak", "Pick the same time every day, like right after school. Keep it tiny at first (5 minutes) and link it to something you already do. Track your streak and do it with a friend. On bad days, a tiny workout still counts.", "AAP_FIT"],
     ["m26", "move", "I'm too lazy to work out. What can I do?", "lazy no motivation dont feel like it", "Feeling lazy is normal. Start with just 2 minutes: once you start, you often keep going. Put your shoes out, pick a song you love, or try Lazy Mode. A little is always better than nothing.", "WHO_PA"],
-    ["m27", "move", "I don't have time to work out.", "busy no time school homework schedule", "Short bursts count. Try a 5-minute mission between homework, walk or bike to school, take the stairs, or dance during a break. Small moves add up to your 60 minutes.", "CDC_COUNTS"],
+    ["m27", "move", "I don't have time to work out.", "busy no time school homework schedule", "Short bursts count. Try a 5-minute workout between homework, walk or bike to school, take the stairs, or dance during a break. Small moves add up to your 60 minutes.", "CDC_COUNTS"],
     ["m28", "move", "What are fun ways to move?", "fun games bored ideas activities", "Dance, bike, swim, skate, play tag or a sport with friends, hike, jump rope, or try our Fun Moves and Hop + Groove plans. The best exercise is the one you enjoy.", "CDC_COUNTS"],
     ["m29", "move", "Is dancing good exercise?", "dance dancing tiktok kpop", "Yes! Dancing gets your heart pumping, builds coordination and is great for your mood. It counts toward your 60 minutes.", "CDC_COUNTS"],
     ["m30", "move", "How many steps should I walk a day?", "steps walking 10000 10k walk", "There is no one magic step number for teens. The main goal is about 60 minutes of moving a day. Walking more is always a good start: take the stairs, walk with friends, walk to the shop.", "CDC_KIDS"],
