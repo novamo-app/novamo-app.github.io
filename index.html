@@ -1608,6 +1608,11 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
 .dst b { font-family: var(--future); font-weight: 800; font-size: 1.2rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .dst small { color: var(--muted); font-size: .8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (prefers-reduced-motion: reduce) { .dst { transition: none; } }
+.avb.locked { opacity: 1; }
+.avb.locked svg.av { filter: saturate(.55); }
+.avb.locked span { color: #7A5A00; font-weight: 700; }
+svg.av-coach .avfig g polyline { stroke-width: 5; }
+.shop-it svg.av.sm { width: 44px; height: 44px; }
 .shop-need { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,200,0,.7); background: linear-gradient(160deg, rgba(255,214,0,.22), #fff 80%); }
 .shop-need .pr-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .shop-it .btn.sm { padding: 8px 12px; font-size: .85rem; min-height: 40px; }
@@ -2185,7 +2190,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
         <label class="note" for="profNickIn"><b>Nickname</b> (3 to 16 letters or numbers, not your real full name)</label>
         <input id="profNickIn" class="prof-in" maxlength="16" autocomplete="off" placeholder="e.g. Speedy Panda">
         <p class="note prof-err" id="profErr" style="margin:0" hidden></p>
-        <span class="note"><b>Your animal</b></span>
+        <span class="note"><b>Your look</b> · more in the ⚡ shop</span>
         <div class="av-grid" id="avPick"></div>
         <span class="note"><b>Your color</b></span>
         <div class="col-row" id="colPick"></div>
@@ -4882,8 +4887,24 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     { id: "of-blue", type: "outfit", name: "Ocean blue", cost: 100, v: { b: "#1F6FD1", h: "#7FE7FF" } },
     { id: "of-purple", type: "outfit", name: "Purple", cost: 100, v: { b: "#7B3FE4", h: "#F5B8FF" } },
     { id: "of-orange", type: "outfit", name: "Orange", cost: 100, v: { b: "#F06A1D", h: "#FFE27A" } },
-    { id: "of-green", type: "outfit", name: "Forest", cost: 100, v: { b: "#1E8A4C", h: "#B6FF00" } }
+    { id: "of-green", type: "outfit", name: "Forest", cost: 100, v: { b: "#1E8A4C", h: "#B6FF00" } },
+    // Profile pictures (2026-12-07, Yvonne): the coach is free; other poses and animals cost bolts. Accessories show on your profile picture.
+    { id: "av-coach", type: "av", av: "coach", name: "Coach", cost: 0 },
+    { id: "av-coach-star", type: "av", av: "coach-star", name: "Coach: star jump", cost: 60 },
+    { id: "av-coach-lunge", type: "av", av: "coach-lunge", name: "Coach: lunge", cost: 60 },
+    { id: "av-coach-squat", type: "av", av: "coach-squat", name: "Coach: squat", cost: 60 },
+    { id: "av-cat", type: "av", av: "cat", name: "Cat", cost: 80 }, { id: "av-fox", type: "av", av: "fox", name: "Fox", cost: 80 },
+    { id: "av-panda", type: "av", av: "panda", name: "Panda", cost: 80 }, { id: "av-tiger", type: "av", av: "tiger", name: "Tiger", cost: 80 },
+    { id: "av-bunny", type: "av", av: "bunny", name: "Bunny", cost: 80 }, { id: "av-dog", type: "av", av: "dog", name: "Dog", cost: 80 },
+    { id: "av-bear", type: "av", av: "bear", name: "Bear", cost: 80 }, { id: "av-frog", type: "av", av: "frog", name: "Frog", cost: 80 },
+    { id: "acc-cap", type: "acc", name: "🧢 Cap", cost: 80 }, { id: "acc-shades", type: "acc", name: "🕶️ Sunglasses", cost: 80 },
+    { id: "acc-phones", type: "acc", name: "🎧 Headphones", cost: 80 }, { id: "acc-sneakers", type: "acc", name: "👟 Sneakers", cost: 80 },
+    { id: "acc-crown", type: "acc", name: "👑 Crown", cost: 150 }
   ];
+  function myAv() { var p = S.profile || {}, a = p.avatar || {}; return { base: a.base || "coach", color: a.color || "lime", acc: accWorn() }; }
+  function accWorn() { var w = boltS().wear || {}; return Object.keys(w).filter(function (k) { return w[k] && boltS().own[k]; }); }
+  function avOwns(base) { var p = S.profile || {}; return base === "coach" || !!boltS().own["av-" + base] || !!(p.avatar && p.avatar.base === base); }
+  function avSet(base) { S.profile = S.profile || {}; var p = S.profile, old = p.avatar && p.avatar.base; if (old && old !== "coach") boltS().own["av-" + old] = 1; p.avatar = { base: base, color: (p.avatar && p.avatar.color) || "lime" }; save(); try { profRender(); FR.pushed = ""; frPushProfile(); } catch (e) {} }
   function boltS() { S.bolts = S.bolts || {}; var b = S.bolts; b.spent = b.spent || 0; b.own = b.own || {}; return b; }
   function ciXp(k) { var c = S.checkins && S.checkins[k]; return c && c.saved ? Math.round((c.score || 0) / 4) : 0; }
   function ciXpAll() { return Object.keys(S.checkins || {}).reduce(function (t, k) { return t + ciXp(k); }, 0); }
@@ -4891,7 +4912,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function boltsEarned() { return Math.floor(ptsTotal() / BOLT_XP) + boltMiles(); }
   function boltsHave() { return Math.max(0, boltsEarned() - boltS().spent); }
   function shopItem(id) { for (var i = 0; i < SHOP.length; i++) if (SHOP[i].id === id) return SHOP[i]; return null; }
-  function shopOwns(it) { return !it.cost || !!boltS().own[it.id]; }
+  function shopOwns(it) { return !it.cost || !!boltS().own[it.id] || (it.type === "av" && avOwns(it.av)); }
   function shopApply() {
     var b = boltS(), r = document.documentElement.style, th = shopItem(b.theme || "th-lime"), of = shopItem(b.outfit || "of-classic");
     ["li", "cy", "pk"].forEach(function (x) { if (th && th.v) r.setProperty("--" + x, th.v[x]); else r.removeProperty("--" + x); });
@@ -4907,12 +4928,13 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function shopHtml() {
     var have = boltsHave(), b = boltS();
     function row(it) {
-      var own = shopOwns(it), on = it.type === "theme" ? (b.theme || "th-lime") === it.id : it.type === "outfit" ? (b.outfit || "of-classic") === it.id : false, btn;
+      var own = shopOwns(it), on = it.type === "theme" ? (b.theme || "th-lime") === it.id : it.type === "outfit" ? (b.outfit || "of-classic") === it.id : it.type === "av" ? myAv().base === it.av : it.type === "acc" ? accWorn().indexOf(it.id) >= 0 : false, btn;
       if (it.type === "saver") btn = S.freezes >= 2 ? '<button class="btn ghost sm" type="button" disabled>You have 2</button>' : '<button class="btn sm" type="button" data-buy="saver">⚡ ' + it.cost + '</button>';
-      else if (on) btn = '<button class="btn ghost sm" type="button" disabled>Wearing</button>';
+      else if (on && it.type === "acc") btn = '<button class="btn ghost sm" type="button" data-use="' + it.id + '">Take off</button>';
+      else if (on) btn = '<button class="btn ghost sm" type="button" disabled>' + (it.type === "av" ? "In use" : "Wearing") + '</button>';
       else if (own) btn = '<button class="btn cyan sm" type="button" data-use="' + it.id + '">Use</button>';
       else btn = '<button class="btn sm" type="button" data-buy="' + it.id + '">⚡ ' + it.cost + '</button>';
-      var pic = it.type === "theme" ? '<i class="sw-dot" style="background:' + (it.v ? it.v.li : "#B6FF00") + '"></i>' : it.type === "outfit" ? '<i class="sw-fig" style="--fig-body:' + (it.v ? it.v.b : "#0B1220") + ';--fig-head:' + (it.v ? it.v.h : "#B6FF00") + '">' + figSvg("squat") + '</i>' : '<i class="sw-dot sw-ico">' + it.ico + '</i>';
+      var pic = it.type === "av" ? avatarSvg({ base: it.av, color: myAv().color, acc: myAv().acc }, "av sm") : it.type === "acc" ? avatarSvg({ base: "coach", color: myAv().color, acc: [it.id] }, "av sm") : it.type === "theme" ? '<i class="sw-dot" style="background:' + (it.v ? it.v.li : "#B6FF00") + '"></i>' : it.type === "outfit" ? '<i class="sw-fig" style="--fig-body:' + (it.v ? it.v.b : "#0B1220") + ';--fig-head:' + (it.v ? it.v.h : "#B6FF00") + '">' + figSvg("squat") + '</i>' : '<i class="sw-dot sw-ico">' + it.ico + '</i>';
       return '<li class="shop-it' + (on ? ' on' : '') + '">' + pic + '<span><b>' + esc(it.name) + '</b>' + (it.desc ? '<small>' + esc(it.desc) + (it.type === "saver" ? ' You have ' + S.freezes + '.' : '') + '</small>' : '') + '</span>' + btn + '</li>';
     }
     function sec(t, type) { return '<h3>' + t + '</h3><ul class="shop-list' + (type === "outfit" ? ' figs' : '') + '">' + SHOP.filter(function (it) { return it.type === type; }).map(row).join("") + '</ul>'; }
@@ -4923,7 +4945,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       else shopNeed = null; }
     return '<div class="shop-top"><div><div class="eyebrow">Shop</div><h2>⚡ ' + fmtPts(have) + ' bolts</h2></div><button class="btn ghost sm" type="button" data-shop-x>Close</button></div>' + need +
       '<p class="note" style="margin:0">Earn 1 ⚡ for every ' + BOLT_XP + ' XP, plus bonus bolts at a 3, 7, 14, 30 and 60 day streak. Bolts can never be bought with money.</p>' +
-      sec("Streak help", "saver") + sec("App colours", "theme") + sec("Figure outfits", "outfit");
+      sec("Streak help", "saver") + sec("🖼️ Profile pictures", "av") + sec("🧢 Accessories", "acc") + sec("App colours", "theme") + sec("Figure outfits", "outfit");
   }
   function shopOpen() {
     var m = document.getElementById("shopModal");
@@ -4948,10 +4970,10 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (boltsHave() < it.cost) { shopNeed = id; shopOpen(); var m = document.getElementById("shopModal"); if (m) m.scrollTop = 0; return; }
     shopNeed = null;
     if (it.type === "saver") { if (S.freezes >= 2) return; S.freezes++; b.spent += it.cost; save(); toast("🧊 Streak Saver added! You have " + S.freezes + "."); if (typeof renderStreak === "function") try { renderStreak(); } catch (e) {} }
-    else { b.spent += it.cost; b.own[it.id] = 1; if (it.type === "theme") b.theme = it.id; else b.outfit = it.id; save(); shopApply(); toast("✨ " + it.name + " is yours!"); }
+    else { b.spent += it.cost; b.own[it.id] = 1; if (it.type === "theme") b.theme = it.id; else if (it.type === "outfit") b.outfit = it.id; else if (it.type === "acc") { b.wear = b.wear || {}; b.wear[it.id] = 1; } save(); if (it.type === "av") avSet(it.av); shopApply(); try { profRender(); } catch (e) {} toast("✨ " + it.name + " is yours!"); }
     boltPaint(); shopOpen();
   }
-  function shopUse(id) { var it = shopItem(id), b = boltS(); if (!it || !shopOwns(it)) return; if (it.type === "theme") b.theme = id; else b.outfit = id; save(); shopApply(); shopOpen(); }
+  function shopUse(id) { var it = shopItem(id), b = boltS(); if (!it || !shopOwns(it)) return; if (it.type === "av") { avSet(it.av); shopOpen(); return; } if (it.type === "acc") { b.wear = b.wear || {}; b.wear[id] = !b.wear[id]; save(); try { profRender(); FR.pushed = ""; frPushProfile(); } catch (e) {} shopOpen(); return; } if (it.type === "theme") b.theme = id; else b.outfit = id; save(); shopApply(); shopOpen(); }
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-shop],[data-shop-x],[data-buy],[data-use],[data-shop-go],[data-shop-ok],#shopModal"); if (!t) return;
     if (t.hasAttribute("data-shop-ok")) { shopNeed = null; shopOpen(); return; }
@@ -8213,8 +8235,34 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   var FR_MAX = 5, FR_DAY = 864e5;
   var FR = { state: "off", friends: [], db: null, fake: null, uidLoaded: null, code: "", look: null, msg: "", open: "", confirm: "", busy: false, dayDone: "", pushed: "", nudged: {}, toasted: false };
   function avColor(c) { for (var i = 0; i < AV_COLORS.length; i++) if (AV_COLORS[i][0] === c) return AV_COLORS[i][1]; return AV_COLORS[0][1]; }
+  var AV_COACH = [["coach", "Coach"], ["coach-star", "Star jump"], ["coach-lunge", "Lunge"], ["coach-squat", "Squat"]];
+  // Pick the most striking still pose of a move: "up" = arms highest, "low" = head lowest, else the first pose.
+  function avPick(k, mode) { var f = typeof FIGS !== "undefined" && FIGS[k]; if (!f) return null; var L = f.poses || [f.a, f.b].filter(Boolean); if (!mode) return L[0];
+    function minY(q) { return Math.min.apply(null, q.p.join(" ").split(" ").map(function (z) { return +z.split(",")[1]; })); }
+    return L.reduce(function (best, q) { return (mode === "up" ? minY(q) < minY(best) : q.h[1] > best.h[1]) ? q : best; }, L[0]); }
+  function avFrame(b) { return b === "coach-star" ? avPick("jack", "up") : b === "coach-lunge" ? avPick("lunge", "low") : b === "coach-squat" ? avPick("squat", "low") : avPick("jack"); }
+  function avBox(f) { var x0 = f.h[0] - 9, x1 = f.h[0] + 9, y0 = f.h[1] - 16, y1 = f.h[1] + 9; f.p.forEach(function (pt) { pt.split(" ").forEach(function (q) { var a = q.split(",").map(Number); x0 = Math.min(x0, a[0] - 5); x1 = Math.max(x1, a[0] + 5); y0 = Math.min(y0, a[1] - 5); y1 = Math.max(y1, a[1] + 5); }); });
+    var w = x1 - x0, h = y1 - y0, sz = Math.max(w, h); return (x0 - (sz - w) / 2).toFixed(1) + " " + (y0 - (sz - h) / 2).toFixed(1) + " " + sz.toFixed(1) + " " + sz.toFixed(1); }
+  function avAcc(list, f) {
+    var x = f.h[0], y = f.h[1], o = "";
+    list = list || [];
+    if (list.indexOf("acc-sneakers") >= 0) f.p.forEach(function (pt) { pt.split(" ").forEach(function (q) { var a = q.split(",").map(Number); if (a[1] >= 86) o += '<rect x="' + (a[0] - 6) + '" y="' + (a[1] - 3) + '" width="12" height="6" rx="3" fill="#FF3D9A" stroke="#0B1220" stroke-width="1.5"/>'; }); });
+    if (list.indexOf("acc-phones") >= 0) o += '<path d="M' + (x - 8.5) + ' ' + (y + 1) + ' A8.5 8.5 0 0 1 ' + (x + 8.5) + ' ' + (y + 1) + '" fill="none" stroke="#0B1220" stroke-width="2.5"/><rect x="' + (x - 11) + '" y="' + (y - 2) + '" width="4.5" height="7" rx="2" fill="#00D5FF" stroke="#0B1220" stroke-width="1.5"/><rect x="' + (x + 6.5) + '" y="' + (y - 2) + '" width="4.5" height="7" rx="2" fill="#00D5FF" stroke="#0B1220" stroke-width="1.5"/>';
+    if (list.indexOf("acc-cap") >= 0) o += '<path d="M' + (x - 7.5) + ' ' + (y - 1.5) + ' A7.5 7.5 0 0 1 ' + (x + 7.5) + ' ' + (y - 1.5) + ' Z" fill="#FF3D9A" stroke="#0B1220" stroke-width="1.5"/><path d="M' + (x + 5) + ' ' + (y - 1.5) + ' h8" stroke="#0B1220" stroke-width="3" stroke-linecap="round"/>';
+    if (list.indexOf("acc-crown") >= 0) o += '<path d="M' + (x - 6) + ' ' + (y - 6) + ' L' + (x - 6) + ' ' + (y - 13) + ' L' + (x - 3) + ' ' + (y - 9) + ' L' + x + ' ' + (y - 14) + ' L' + (x + 3) + ' ' + (y - 9) + ' L' + (x + 6) + ' ' + (y - 13) + ' L' + (x + 6) + ' ' + (y - 6) + ' Z" fill="#FFC400" stroke="#0B1220" stroke-width="1.5" stroke-linejoin="round"/>';
+    if (list.indexOf("acc-shades") >= 0) o += '<rect x="' + (x - 6.5) + '" y="' + (y - 2) + '" width="5.5" height="3.8" rx="1.5" fill="#0B1220"/><rect x="' + (x + 1) + '" y="' + (y - 2) + '" width="5.5" height="3.8" rx="1.5" fill="#0B1220"/><path d="M' + (x - 1) + ' ' + (y - 1) + ' h2" stroke="#0B1220" stroke-width="1.2"/>';
+    return o;
+  }
   function avatarSvg(av, cls) {
-    av = av || {}; var b = av.base || "cat", c = avColor(av.color), K = "#0B1220", s = "";
+    av = av || {};
+    if (!av.base || av.base.indexOf("coach") === 0) {
+      var c0 = avColor(av.color), f = avFrame(av.base || "coach"), ofv = null;
+      if (av.of && typeof SHOP !== "undefined") SHOP.forEach(function (it) { if (it.id === av.of && it.v) ofv = it.v; });
+      if (!f || typeof frameSvg !== "function") return '<svg class="' + (cls || "av") + '" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="' + c0 + '"/></svg>';
+      return '<svg class="' + (cls || "av") + ' av-coach" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="' + c0 + '" fill-opacity=".3"/>' +
+        '<svg class="fig avfig" x="9" y="9" width="46" height="46" viewBox="' + avBox(f) + '"' + (ofv ? ' style="--fig-body:' + ofv.b + ';--fig-head:' + ofv.h + '"' : '') + '>' + frameSvg(f, "") + avAcc(av.acc, f) + '</svg></svg>';
+    }
+    var b = av.base || "cat", c = avColor(av.color), K = "#0B1220", s = "";
     var ear = "", face = "", top = "";
     if (b === "cat") ear = '<path d="M16 30 L13 9 L29 21 Z" fill="' + c + '"/><path d="M48 30 L51 9 L35 21 Z" fill="' + c + '"/>';
     if (b === "fox") { ear = '<path d="M15 31 L11 5 L30 20 Z" fill="' + c + '"/><path d="M49 31 L53 5 L34 20 Z" fill="' + c + '"/>'; face = '<path d="M15 38 Q32 30 49 38 Q44 54 32 55 Q20 54 15 38 Z" fill="#fff" stroke="none"/>'; }
@@ -8266,9 +8314,9 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function profRender() {
     if (!$("profCard")) return;
     var p = S.profile || {}, has = !!p.nick;
-    $("profAv").innerHTML = avatarSvg(p.avatar || { base: "cat", color: "lime" });
+    $("profAv").innerHTML = avatarSvg(myAv());
     $("profNick").textContent = has ? p.nick : "Make your profile";
-    if (has) $("profHandle").innerHTML = frEsc(p.handle) + ' <button class="linkish copy-h" type="button" data-copyh="1">Copy</button> · Joined ' + frEsc(p.joined || frMonth()); else $("profHandle").textContent = "Pick a nickname and an animal. Friends will see this.";
+    if (has) $("profHandle").innerHTML = frEsc(p.handle) + ' <button class="linkish copy-h" type="button" data-copyh="1">Copy</button> · Joined ' + frEsc(p.joined || frMonth()); else $("profHandle").textContent = "Pick a nickname and a look. Friends will see this.";
     var fav = frFavs();
     $("profStats").innerHTML = '<span><b>' + streak() + '</b> day streak</span><span><b>' + Math.max(S.best || 0, streak()) + '</b> best streak</span>' + (fav.length ? '<span>Loves: ' + frEsc(fav.join(", ")) + '</span>' : "");
     $("profBadges").innerHTML = pillsHtml(frBadges(), p.founding);
@@ -8277,8 +8325,8 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   }
   function profPickers() {
     var d = profDraft;
-    $("profAv").innerHTML = avatarSvg(d);
-    $("avPick").innerHTML = AV_ANIMALS.map(function (a) { return '<button type="button" class="avb" data-av="' + a[0] + '" aria-pressed="' + (d.base === a[0]) + '" aria-label="' + a[1] + '">' + avatarSvg({ base: a[0], color: d.color }) + "<span>" + a[1] + "</span></button>"; }).join("");
+    $("profAv").innerHTML = avatarSvg({ base: d.base, color: d.color, acc: accWorn() });
+    $("avPick").innerHTML = AV_COACH.concat(AV_ANIMALS).map(function (a) { var ok = avOwns(a[0]), it = shopItem("av-" + a[0]); return '<button type="button" class="avb' + (ok ? '' : ' locked') + '" data-av="' + a[0] + '" aria-pressed="' + (d.base === a[0]) + '" aria-label="' + a[1] + (ok ? '' : ', locked') + '">' + avatarSvg({ base: a[0], color: d.color }) + "<span>" + (ok ? a[1] : "🔒 ⚡" + (it ? it.cost : "")) + "</span></button>"; }).join("");
     $("genPick").innerHTML = GEN_OPTS.map(function (g) { return '<button type="button" class="genb" data-gen="' + g[0] + '" aria-pressed="' + (d.gender === g[0]) + '">' + g[1] + '</button>'; }).join("");
     $("colPick").innerHTML = AV_COLORS.map(function (c) { return '<button type="button" class="colb" data-col="' + c[0] + '" aria-pressed="' + (d.color === c[0]) + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("");
   }
@@ -8289,7 +8337,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function phPaint() {}
   function profOpen() {
     var p = S.profile || {};
-    profDraft = { base: (p.avatar && p.avatar.base) || "cat", color: (p.avatar && p.avatar.color) || "lime" };
+    profDraft = { base: (p.avatar && p.avatar.base) || "coach", color: (p.avatar && p.avatar.color) || "lime" };
     $("profNickIn").value = p.nick || ""; $("profErr").hidden = true;
     profDraft.gender = S.gender || "skip"; profPickers(); $("profEdit").hidden = false; $("profEditBtn").hidden = true;
     setTimeout(function () { $("profEdit").scrollIntoView({ block: "nearest", behavior: "smooth" }); $("profNickIn").focus({ preventScroll: true }); }, 30);
@@ -8299,6 +8347,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var r = nickCheck($("profNickIn").value);
     if (r.err) { $("profErr").textContent = r.err; $("profErr").hidden = false; return; }
     var p = S.profile || {}, first = !p.nick;
+    if (p.avatar && p.avatar.base && p.avatar.base !== "coach" && p.avatar.base !== profDraft.base) boltS().own["av-" + p.avatar.base] = 1;
     p.nick = r.nick; p.avatar = { base: profDraft.base, color: profDraft.color };
     if (profDraft.gender) S.gender = profDraft.gender;
     if (!p.handle) p.handle = frHandle(r.nick);
@@ -8327,7 +8376,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var o = $("onb"); if (!o) return;
     if (o.hidden && onbWanted()) {
       var a = AV_ANIMALS[Math.floor(Math.random() * AV_ANIMALS.length)];
-      ONB = { step: 1, nick: a[1] + (10 + Math.floor(Math.random() * 90)), base: a[0], color: AV_COLORS[Math.floor(Math.random() * 4)][0], err: "" };
+      ONB = { step: 1, nick: a[1] + (10 + Math.floor(Math.random() * 90)), base: "coach", color: AV_COLORS[Math.floor(Math.random() * 4)][0], err: "" };
       o.hidden = false; document.documentElement.classList.add("onb-lock"); onbPaint();
     }
   }
@@ -8336,9 +8385,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var b = $("onbBody"), av = { base: ONB.base, color: ONB.color }, h = '<div class="onb-dots"><i class="' + (ONB.step >= 1 ? "on" : "") + '"></i><i class="' + (ONB.step >= 2 ? "on" : "") + '"></i><i class="' + (ONB.step >= 3 ? "on" : "") + '"></i></div>';
     if (ONB.step === 1) h += '<div class="onb-av">' + avatarSvg(av) + '</div><h2>Pick a nickname</h2><p class="note">Friends see this. No real name needed.</p><input class="prof-in" id="onbNick" maxlength="16" autocomplete="off" value="' + frEsc(ONB.nick) + '" aria-label="Nickname">' +
       (ONB.err ? '<p class="onb-err">' + frEsc(ONB.err) + '</p>' : '') + '<div class="pr-acts"><button class="btn cyan" type="button" data-onb="next">Next</button></div><button class="linkish" type="button" data-onb="skip">Skip for now</button>';
-    else if (ONB.step === 2) h += '<div class="onb-av">' + avatarSvg(av) + '</div><h2>Pick your animal + color</h2><div class="av-grid onb-grid">' +
-      AV_ANIMALS.map(function (a) { return '<button type="button" class="avb" data-onbav="' + a[0] + '" aria-pressed="' + (ONB.base === a[0]) + '" aria-label="' + a[1] + '">' + avatarSvg({ base: a[0], color: ONB.color }) + "<span>" + a[1] + "</span></button>"; }).join("") +
-      '</div><div class="col-row">' + AV_COLORS.map(function (c) { return '<button type="button" class="colb" data-onbcol="' + c[0] + '" aria-pressed="' + (ONB.color === c[0]) + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("") +
+    else if (ONB.step === 2) h += '<div class="onb-av">' + avatarSvg(av) + '</div><h2>Pick your color</h2><p class="note">Earn ⚡ to unlock animals, poses and caps in the shop.</p><div class="col-row">' + AV_COLORS.map(function (c) { return '<button type="button" class="colb" data-onbcol="' + c[0] + '" aria-pressed="' + (ONB.color === c[0]) + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("") +
       '</div><div class="pr-acts"><button class="btn ghost" type="button" data-onb="back">Back</button><button class="btn cyan" type="button" data-onb="next">Next</button></div><button class="linkish" type="button" data-onb="skip">Skip for now</button>';
     else h += '<div class="onb-av big">' + avatarSvg(av) + '</div><h2>Welcome to Glow Up, ' + frEsc(ONB.nick) + '! 🎉</h2><p class="note">Your first mission is ready. Small steps every day, and your streak grows.</p>' +
       (FB && FB.user ? '<label class="news-opt"><input type="checkbox" id="onbNews"> <span>Email me Glow Up news and workout tips (you can stop anytime)</span></label>' : '') +
@@ -8406,7 +8453,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function frApply(p, ch) { if (!ch) return; Object.keys(ch).forEach(function (k) { if (k.indexOf("days.") === 0) { p.days = Object.assign({}, p.days); p.days[k.slice(5)] = ch[k]; } else p[k] = ch[k]; }); }
   function frProfileData() {
     var p = S.profile || {};
-    return { nick: p.nick, handle: p.handle, avatar: { base: (p.avatar || {}).base || "cat", color: (p.avatar || {}).color || "lime" }, joined: p.joined || frMonth(), fav: frFavs(), streak: streak(), best: Math.max(S.best || 0, streak()), badges: frBadges(), updated: Date.now() };
+    return { nick: p.nick, handle: p.handle, avatar: { base: (p.avatar || {}).base || "coach", color: (p.avatar || {}).color || "lime", acc: accWorn(), of: boltS().outfit || "" }, joined: p.joined || frMonth(), fav: frFavs(), streak: streak(), best: Math.max(S.best || 0, streak()), badges: frBadges(), updated: Date.now() };
   }
   function frPushProfile() {
     var db = frDb(), me = frUid(); if (!db || !me || FR.state !== "on" || !(S.profile && S.profile.nick)) return;
@@ -8563,7 +8610,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     else if (s === "loading") h = '<p class="note" style="margin:0">Loading your friends...</p>';
     else if (s === "soon") h = '<p style="margin:0"><b>Coming soon!</b> Friend streaks are almost ready. Make your profile now, so your friends can find you as soon as it opens.</p>';
     else if (s === "offline") h = '<p class="note" style="margin:0">Could not reach your friends right now. Check your internet.</p><button class="btn ghost" type="button" data-fr="retry">Try again</button>';
-    else if (s === "on" && !p.nick) h = '<p style="margin:0">First make your profile above: a nickname and an animal. That is all your friends will see.</p><button class="btn" type="button" data-fr="mkprof">Make my profile</button>';
+    else if (s === "on" && !p.nick) h = '<p style="margin:0">First make your profile above: a nickname and a look. That is all your friends will see.</p><button class="btn" type="button" data-fr="mkprof">Make my profile</button>';
     else if (s === "on") {
       var nud = frNudges();
       if (nud.length) h += '<div class="fr-nudge">🔥 <b>' + frEsc((nud[0].prof && nud[0].prof.nick) || "Your friend") + '</b> did their workout! Your turn' + (nud.length > 1 ? " (+" + (nud.length - 1) + " more)" : "") + '. <button class="linkish" type="button" data-fr="go">Start a workout</button></div>';
@@ -8609,7 +8656,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     $("profCancel").addEventListener("click", function () { profClose(); profRender(); });
     $("profSave").addEventListener("click", profSave);
     $("profNickIn").addEventListener("keydown", function (e) { if (e.key === "Enter") profSave(); });
-    $("avPick").addEventListener("click", function (e) { var b = e.target.closest("[data-av]"); if (b) { profDraft.base = b.getAttribute("data-av"); profPickers(); } });
+    $("avPick").addEventListener("click", function (e) { var b = e.target.closest("[data-av]"); if (!b) return; var base = b.getAttribute("data-av"); if (!avOwns(base)) { shopBuy("av-" + base); return; } profDraft.base = base; profPickers(); });
     $("colPick").addEventListener("click", function (e) { var b = e.target.closest("[data-col]"); if (b) { profDraft.color = b.getAttribute("data-col"); profPickers(); } });
     // Account deleted: also remove my profile and invite (best effort). Friend pairs stay readable only by the friend until they remove them.
     $("acctDelYes").addEventListener("click", function () { var db = frDb(), me = frUid(); if (!db || !me) return; db.del("profiles", me).catch(function () {}); if (S.profile && S.profile.invite) db.del("invites", S.profile.invite.code).catch(function () {}); });
