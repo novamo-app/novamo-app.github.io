@@ -3672,7 +3672,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       paint(); return;
     }
     if (!st.rest && SIDES[st.name] && st.secs >= 10 && !st.sw && T.left === Math.floor(st.secs / 2)) sideSwitch(st); // SWITCH SIDES replaces the halfway line
-    else if (st.rest && T.left <= 3 && T.steps[T.s + 1]) { paint(); if (FC.on && CAM_MOVES[T.steps[T.s + 1].name]) beep(false); else cdStep(T.left); return; } // COUNTDOWN SYNC: number + beep + word in one tick
+    else if (st.rest && T.left <= 3 && T.steps[T.s + 1]) { paint(); cdStep(T.left); return; } // COUNTDOWN SYNC: number + beep + word in one tick
     else if (!st.rest && st.secs >= 20 && T.left === Math.floor(st.secs / 2) && !(FC.on && CAM_MOVES[st.name])) say(["You're halfway there. Keep it up!", "Halfway done. You're doing so well.", "That's half. Stay with it!"][Math.floor(Math.random() * 3)]);
     else if (!st.rest && st.secs >= 20 && T.left === 5) say(["Almost there. Just five more seconds.", "Five more seconds. You can do it!", "Last few seconds. Finish strong!"][Math.floor(Math.random() * 3)]);
     paint();
@@ -3704,7 +3704,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       if (T.rests % 2 === 0) { st.tip = "Water break! Take a sip if you're thirsty. Next: " + nx; say("Great job. Water break! Take a sip if you're thirsty. Next up, " + spokenName(nx) + ".", true); }
       else say(["Great job. Take a slow breath in. Next up, " + spokenName(nx) + ".", "Nice work! Shake it out. Next, we're doing " + spokenName(nx) + ".", "Well done. Catch your breath. Coming up, " + spokenName(nx) + "."][Math.floor(Math.random() * 3)], true);
     }
-    else { beep(true); say((T.s && T.steps[T.s - 1].rest && !(FC.on && CAM_MOVES[st.name]) ? "Go! " : "") + (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); }
+    else { beep(true); if (T.s && T.steps[T.s - 1].rest) T.cdGo = Date.now(); say((T.s && T.steps[T.s - 1].rest ? "Go! " : "") + (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); }
     if (st.rest && kneeNext) { if (st.tip.indexOf("under your knees") < 0) st.tip += ". Put your mat or towel under your knees."; say("Put your mat or towel under your knees."); }
     paint();
   }
@@ -7661,6 +7661,12 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (FC.noReady) return;
     var wait = Math.max(0, (FC.endUntil || 0) - now), demo = T && !T.fcDemo; if (T) T.fcDemo = true;
     var lead = demo ? 2400 : 0, total = wait + lead + 3000;
+    if (T && T.cdGo && now - T.cdGo < 8000) {
+      var e0 = $("fcCount"); FC.cdT = FC.cdT || []; FC.cdT.forEach(clearTimeout); FC.cdT = [];
+      m.readyUntil = now + lead; m.lastProg = now + lead; m.hold = now + lead; m.repT0 = 0;
+      if (demo) { e0.innerHTML = "<small>Watch me first! Copy the moving figure.</small>"; e0.hidden = false; FC.cdT.push(setTimeout(function () { e0.innerHTML = "<b>Go!</b>"; cdStep("Go"); }, lead)); FC.cdT.push(setTimeout(function () { e0.hidden = true; }, lead + 600)); }
+      return;
+    }
     m.readyUntil = now + total; m.lastProg = now + total; m.hold = now + total; m.repT0 = 0;
     var el = $("fcCount"), show = function (big, small) { el.innerHTML = (big ? "<b>" + big + "</b>" : "") + (small ? "<small>" + small + "</small>" : ""); el.hidden = false; };
     FC.cdT = FC.cdT || []; FC.cdT.forEach(clearTimeout); FC.cdT = [];
