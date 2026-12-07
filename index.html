@@ -1134,6 +1134,10 @@ html.gated body { overflow: hidden; }
 .cb-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--future); font-weight: 800; font-size: .8rem; border: 2px solid var(--cy); box-shadow: var(--gc); background: #fff; flex: none; }
 .cb-opts { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cb-focus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cb-opt small:empty { display: none; }
+.cb-opt { min-height: 48px; justify-content: center; }
+.lib-tabs { align-self: center; }
+@media (min-width: 640px) { .cb-focus { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .cb-time { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .cb-opt { text-align: left; background: #fff; border: 1px solid var(--edge); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-height: 56px; }
 .cb-opt b { font-size: 1rem; }
@@ -1593,6 +1597,24 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
 .shop-it.on { border-color: var(--li); box-shadow: var(--gl); }
 .shop-it span { display: flex; flex-direction: column; min-width: 0; }
 .shop-it small { color: var(--muted); font-size: .8rem; }
+/* Duolingo-style stat tiles (2026-12-07, Yvonne) */
+.dstats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 720px) { .dstats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.dst { display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; color: var(--text); background: #fff; border: 2px solid #E5E7EB; border-bottom-width: 4px; border-radius: 16px; padding: 10px 12px; cursor: pointer; min-height: 0; transition: transform .12s ease, border-color .15s ease; -webkit-tap-highlight-color: transparent; }
+.dst:hover { border-color: #D4D8DE; }
+.dst:active { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; }
+.dst i { font-style: normal; font-size: 1.5rem; line-height: 1; flex: none; }
+.dst span { display: flex; flex-direction: column; min-width: 0; }
+.dst b { font-family: var(--future); font-weight: 800; font-size: 1.2rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.dst small { color: var(--muted); font-size: .8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (prefers-reduced-motion: reduce) { .dst { transition: none; } }
+.avb.locked { opacity: 1; }
+.avb.locked svg.av { filter: saturate(.55); }
+.avb.locked span { color: #7A5A00; font-weight: 700; }
+svg.av-coach .avfig g polyline { stroke-width: 5; }
+.shop-it svg.av.sm { width: 44px; height: 44px; }
+.shop-need { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,200,0,.7); background: linear-gradient(160deg, rgba(255,214,0,.22), #fff 80%); }
+.shop-need .pr-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .shop-it .btn.sm { padding: 8px 12px; font-size: .85rem; min-height: 40px; }
 .sw-dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--edge); font-style: normal; font-size: 1.3rem; }
 .sw-ico { background: var(--soft); }
@@ -1643,6 +1665,12 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 .fold-head { grid-column: 1 / -1; }
 .card.folded.wk-card { display: block; }
 .duo > .folded { align-self: start; }
+/* CALM LAYOUT (2026-12-07 day chat): fewer words, icon chips */
+.pts-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pts-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--edge); font-weight: 700; font-size: .85rem; }
+.pts-chips b { font-family: var(--future); font-size: .78rem; color: #3A6600; }
+.lazy h3, .cam-try h3 { font-size: 1.15rem; }
+.card { line-height: 1.5; }
 </style>
 
 <header class="top wrap">
@@ -1833,28 +1861,12 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     <div class="seg" id="wSeg" role="group" aria-label="Workouts section">
       <button id="segToday" aria-pressed="true">Today's plan</button>
       <button id="segLib" aria-pressed="false">Library</button>
-      <button id="segCustom" aria-pressed="false">Build my own</button>
+      <button id="segCustom" aria-pressed="false" hidden>Build my own</button>
     </div>
-    <div class="sore-strip"><span><b>Legs sore?</b> Totally normal after a workout. Try a gentle 5-minute stretch.</span><button class="btn pink" id="soreGo" type="button">My legs are sore</button></div>
-    <div id="wCustom" class="stack" hidden>
-      <div class="today-head">
-        <div class="eyebrow">Just for today</div>
-        <h1>Build <span class="hl">today's workout</span></h1>
-        <p>Different day? Pick where you are, what you want to train, and how long. Your main plan stays the same.</p>
-      </div>
-      <div class="card cb">
-        <div class="cb-step"><span class="cb-n">1</span><h3>Where are you today?</h3></div>
-        <div class="cb-opts" id="cbPlace" role="group" aria-label="Where are you today"></div>
-        <div class="cb-step"><span class="cb-n">2</span><h3>What do you want to train?</h3></div>
-        <div class="cb-opts cb-focus" id="cbFocus" role="group" aria-label="What do you want to train"></div>
-        <div class="cb-step"><span class="cb-n">3</span><h3>How long?</h3></div>
-        <div class="cb-opts cb-time" id="cbMins" role="group" aria-label="How long"></div>
-      </div>
-      <div class="card cb-prev" id="cbPrev"></div>
-    </div>
+    <div class="sore-strip" hidden><span><b>Legs sore?</b> Totally normal after a workout. Try a gentle 5-minute stretch.</span><button class="btn pink" id="soreGo" type="button">My legs are sore</button></div>
     <div id="wToday" class="stack">
     <div id="progToday"></div>
-    <button class="cb-banner" id="cbBanner"><span><b>Not your usual day?</b> Build a workout just for today. Home, gym or park. Glutes, core, arms, back, cardio...</span><span class="cb-go">Build it &rarr;</span></button>
+    <button class="cb-banner" id="cbBanner"><span><b>🧩 Different day?</b> Make your own workout.</span><span class="cb-go">Library &rarr;</span></button>
     <div class="card ci" id="ciCard">
       <div class="ci-top">
         <div class="ci-score" role="img" id="ciScoreBox" aria-label="Day score 0 out of 100"><b id="ciNum">0</b><small>Day score</small></div>
@@ -1911,7 +1923,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     </div>
 
     <div class="card cam-try">
-      <div><div class="eyebrow">Surprise me</div><h3>Random 5-minute workout</h3><p class="note" style="margin:4px 0 0">5 surprise moves for where you are today: cardio, legs, core, arms and a stretch. 40 seconds each with short rests.</p></div>
+      <div><div class="eyebrow">Surprise me</div><h3>Random 5-minute workout</h3><p class="note" style="margin:4px 0 0">🎲 5 moves · 40 sec each</p></div>
       <button class="btn pink" id="surpriseGo">Surprise me</button>
     </div>
     <div class="mission-head" hidden><div class="eyebrow">Quick 5-minute workouts</div><div class="swipe-hint"><span class="m-only">Swipe</span><span class="d-only">Pick one</span> &rarr;</div></div>
@@ -1922,7 +1934,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       <div class="card lazy stack">
         <div class="eyebrow">Easy day</div>
         <h3>Low energy today?</h3>
-        <p class="note" style="margin:0">Tired, busy, on your period or hurt? Make today an Easy day: a 15-minute goal with gentle moves. Or just do 2 easy minutes. Both keep your streak alive.</p>
+        <p class="note" style="margin:0">😴 Tired · 📚 Busy · 🩸 Period · 🤕 Hurt<br>Gentle moves still keep your streak.</p>
         <div class="pr-acts"><button class="btn cyan" id="lazyGo">2 easy minutes</button><button class="btn ghost" type="button" id="easyDayGo">🌙 Make today an Easy day</button></div>
       </div>
       <div class="card logc stack">
@@ -1967,19 +1979,37 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 
     <!-- Night 3: workout library -->
     <div id="wLib" class="stack" hidden>
-      <div class="prog-wrap" id="progWrap"><div class="sec-head"><div class="eyebrow">Programs</div><h2>Day by day. <span class="hl">Reach a goal.</span></h2><p class="note" style="margin:4px 0 0">Pick a program: one short session a day for 7 to 30 days. Missed a day? Just do the next one.</p></div><div class="pr-tiles" id="progTiles"></div><div id="progDetail"></div></div>
       <div class="today-head">
         <div class="eyebrow">Workout library</div>
-        <h1>Pick a place. <span class="hl">Learn the moves.</span></h1>
-        <p>14 plans: 3 places, 2 gym strength days + an after-gym stretch, 4 focus plans (core, posture, arms, cardio), Fun Moves, Style Mix, Hop + Groove and No-Mat Classics. Each move shows you how, step by step. Finish a plan and it counts for your streak.</p>
+        <h1>Pick a place. <span class="hl">Pick what to train.</span></h1>
       </div>
-      <div class="plans many" id="planPick" role="group" aria-label="Choose a plan"></div>
-      <div class="card lib-head" id="libHead"></div>
-      <div class="mission-head"><div class="eyebrow">The moves</div><div class="swipe-hint" id="libCount"></div></div>
-      <div class="mgrid" id="moveGrid"></div>
-      <div class="sec-head"><div class="eyebrow">Watch and learn</div><h2>Videos from real coaches</h2></div>
-      <p class="note" style="margin:0">These open YouTube in a new tab. The videos belong to their creators. Glow Up is not part of these channels.</p>
-      <div class="yt" id="ytList"></div>
+      <div id="wCustom" class="stack">
+        <div class="card cb">
+          <div class="cb-step"><span class="cb-n">1</span><h3>📍 Where are you?</h3></div>
+          <div class="cb-opts" id="cbPlace" role="group" aria-label="Where are you"></div>
+          <div class="cb-step"><span class="cb-n">2</span><h3>🎯 What do you want to train?</h3></div>
+          <div class="cb-opts cb-focus" id="cbFocus" role="group" aria-label="What do you want to train"></div>
+        </div>
+        <div class="lib-tabs seg" id="libMode" role="group" aria-label="Plan or make your own">
+          <button data-lm="plans" aria-pressed="true">📋 Ready plans</button>
+          <button data-lm="own" aria-pressed="false">🧩 Make my own</button>
+        </div>
+        <div class="card cb-prev" id="cbOwn" hidden>
+          <div class="cb-step" style="margin-top:0"><span class="cb-n">3</span><h3>⏱️ How long?</h3></div>
+          <div class="cb-opts cb-time" id="cbMins" role="group" aria-label="How long"></div>
+          <div id="cbPrev" class="stack" style="gap:14px"></div>
+        </div>
+      </div>
+      <div id="libPlans" class="stack">
+        <div class="plans many" id="planPick" role="group" aria-label="Choose a plan"></div>
+        <div class="card lib-head" id="libHead"></div>
+        <div class="mission-head"><div class="eyebrow">🎓 Learn the moves</div><div class="swipe-hint" id="libCount"></div></div>
+        <div class="mgrid" id="moveGrid"></div>
+        <div class="sec-head"><div class="eyebrow">▶️ Watch and learn</div><h2>Videos from real coaches</h2></div>
+        <p class="note" style="margin:0">Opens YouTube. Videos belong to their creators.</p>
+        <div class="yt" id="ytList"></div>
+      </div>
+      <div class="prog-wrap" id="progWrap"><div class="sec-head"><div class="eyebrow">🗓️ Programs</div><h2>Day by day. <span class="hl">Reach a goal.</span></h2><p class="note" style="margin:4px 0 0">7 to 30 days · one short session a day</p></div><div class="pr-tiles" id="progTiles"></div><div id="progDetail"></div></div>
     </div>
   </section>
 
@@ -1988,7 +2018,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     <div class="today-head">
       <div class="eyebrow">Menu Hacks</div>
       <h1>Eat smart, not less.</h1>
-      <p>Small swaps for when you want fast food or snacks. Treats are still fine. This is just a smarter pick when you want one.</p>
+      <p>Small swaps. Treats are still fine. 🍟 ➜ 🥗</p>
     </div>
     <div class="seg" role="group" aria-label="Food section">
       <button id="segSwaps" aria-pressed="true">Swaps</button>
@@ -2042,7 +2072,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     <div class="today-head">
       <div class="eyebrow">Glow Guide · Trusted answers</div>
       <h1>Ask the <span class="hl">Glow Guide</span></h1>
-      <p>Questions about moving, food, sleep, growing or feelings? Every answer is checked against trusted health sites like the NHS, KidsHealth, the CDC, WHO and Malaysia's Ministry of Health.</p>
+      <p>Ask about moving, food, sleep or feelings. ✅ Checked with NHS, WHO, CDC and KidsHealth.</p>
     </div>
     <div class="card stack gg-ask">
       <label for="ggQ"><b>Type your question</b></label>
@@ -2054,7 +2084,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     <div class="gg-topics" id="ggTopics" role="group" aria-label="Topics"></div>
     <div id="ggList" class="stack"></div>
     <div class="card stack" id="ggMine" hidden></div>
-    <div class="card stack gg-path">
+    <div class="card stack gg-path" data-fold-me>
       <div class="eyebrow">How the Glow Guide grows, step by step</div>
       <ol>
         <li><b>Now:</b> a library of answers we checked on trusted health sites. Each one shows its source.</li>
@@ -2073,15 +2103,14 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 
   <section id="vMe" class="stack" hidden>
     <h1 style="font-size:2rem">My Progress</h1>
-    <div class="stats">
-      <div class="stat stat-pts"><b id="sPts">0</b><small>✨ Glow Score (XP)</small></div>
-      <button class="stat stat-bolt" type="button" data-shop><b id="meBolt">0</b><small>⚡ bolts. Tap for the shop</small></button>
-      <div class="stat"><b id="sStreak">0</b><small>day streak</small></div>
-      <div class="stat"><b id="sBest">0</b><small>best streak</small></div>
-      <div class="stat"><b id="sDays">0</b><small>days moved</small></div>
-      <div class="stat"><b id="sMins">0</b><small>minutes moved</small></div>
-      <div class="stat"><b id="sTried">0</b><small>food hacks tried</small></div>
-      <div class="stat"><b id="sSaved">0</b><small>hacks saved</small></div>
+    <div class="dstats" id="dstats">
+      <button class="dst" type="button" data-st="pts"><i>✨</i><span><b id="sPts">0</b><small>Glow Score</small></span></button>
+      <button class="dst" type="button" data-shop><i>⚡</i><span><b id="meBolt">0</b><small>Bolts</small></span></button>
+      <button class="dst" type="button" data-st="streak"><i>🔥</i><span><b id="sStreak">0</b><small>Day streak</small></span></button>
+      <button class="dst" type="button" data-st="best"><i>🏆</i><span><b id="sBest">0</b><small>Best streak</small></span></button>
+      <button class="dst" type="button" data-st="days"><i>📅</i><span><b id="sDays">0</b><small>Days moved</small></span></button>
+      <button class="dst" type="button" data-st="mins"><i>⏱️</i><span><b id="sMins">0</b><small>Minutes</small></span></button>
+      <span hidden><b id="sTried">0</b><b id="sSaved">0</b></span>
     </div>
     <div class="card feel-wk"><div class="eyebrow">How moving makes you feel</div><p class="note" id="feelWk" style="margin:0"></p></div>
     <div class="card stack wide">
@@ -2090,7 +2119,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
         <div class="stack">
           <div class="gs-today"><b class="gs-num" id="gsNum">0</b><div><h3 id="gsTitle">Today's score</h3><p id="gsSub">Out of 100</p></div></div>
           <span class="good70">Good score = 70+</span>
-          <p class="note" style="margin:0">Your score is out of 100. Moving gets 30 points. Sleeping 8+ hours gets 20 (7 to 8 hours gets 10). A smart food pick gets 20. Water gets up to 15 (6 cups = 1.5 L or more). 0 or 1 sweet treats gets 15. Score 70 or more and you had a great day.</p>
+          <div class="pts-chips" aria-label="How the Day score works: moving 30, sleep 20, smart food 20, water 15, 0 or 1 sweet treats 15"><span>🏃 Move <b>30</b></span><span>😴 Sleep 8h+ <b>20</b></span><span>🥗 Smart food <b>20</b></span><span>💧 6 cups <b>15</b></span><span>🍬 0 to 1 sweets <b>15</b></span></div>
           <button class="btn cyan" id="gsGo">Open today's check-in</button>
         </div>
         <div class="stack">
@@ -2135,7 +2164,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       <h3 id="wkTitle">0 of 420 active minutes</h3>
       <div class="wbar" role="progressbar" aria-label="Weekly active minutes" aria-valuemin="0" aria-valuemax="420" id="wkBarBox"><span id="wkBar"></span></div>
       <div class="wk-nums"><span><b id="wkDays">0</b> / 7 active days</span><span><b id="wkStr">0</b> / 3 workout days</span><span><b id="wkFrz">0</b> Streak Savers left</span></div>
-      <p class="note" style="margin:0">The WHO says teens should average 60 minutes of moving a day across the week, with muscle and bone workouts at least 3 days a week. Sports, PE, walking and dancing all count. Every minute here gets you closer.</p>
+      <p class="note" style="margin:0">🎯 WHO aim: 60 min a day · 💪 3 strong days a week<br>⚽ PE, walks and dance all count.</p>
     </div>
     <div class="card stack wide">
       <div class="eyebrow">Glow map</div>
@@ -2161,7 +2190,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
         <label class="note" for="profNickIn"><b>Nickname</b> (3 to 16 letters or numbers, not your real full name)</label>
         <input id="profNickIn" class="prof-in" maxlength="16" autocomplete="off" placeholder="e.g. Speedy Panda">
         <p class="note prof-err" id="profErr" style="margin:0" hidden></p>
-        <span class="note"><b>Your animal</b></span>
+        <span class="note"><b>Your look</b> · more in the ⚡ shop</span>
         <div class="av-grid" id="avPick"></div>
         <span class="note"><b>Your color</b></span>
         <div class="col-row" id="colPick"></div>
@@ -2169,7 +2198,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
         <div class="gen-row" id="genPick" role="group" aria-label="How do you describe yourself"></div>
         <div class="qnav"><button class="btn" id="profSave" type="button">Save profile</button><button class="btn ghost" id="profCancel" type="button">Cancel</button></div>
       </div>
-      <p class="note" style="margin:0">Only friends you add can see your profile. Never your real name, photo, email, age, school or where you live.</p>
+      <p class="note" style="margin:0">Friends you add see your profile. Search shows only your nickname, picture and streak. Never your real name, photo, email, age, school or where you live.</p>
     </div>
     <div class="card stack" id="frCard">
       <div class="eyebrow">Friend streaks</div>
@@ -3565,7 +3594,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var b = e.target.closest("[data-nomat]"); if (!b) return;
     S.noMat = b.getAttribute("data-nomat") === "1"; save();
     toast(S.noMat ? "No-mat mode on: standing moves only." : "Floor moves are back. Grab your mat!");
-    if (!$("vToday").hidden) { renderToday(); if (wTab === "lib") renderLib(); if (wTab === "custom") renderCustom(); }
+    if (!$("vToday").hidden) { renderToday(); if (wTab === "lib") { renderCustom(); renderLib(); } }
   });
   function startTimer(i, blk, libId) {
     var b = blk || plan[i], gear = gearFor(b.moves.map(function (m) { return m.name; }));
@@ -3643,7 +3672,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       paint(); return;
     }
     if (!st.rest && SIDES[st.name] && st.secs >= 10 && !st.sw && T.left === Math.floor(st.secs / 2)) sideSwitch(st); // SWITCH SIDES replaces the halfway line
-    else if (st.rest && T.left <= 3 && T.steps[T.s + 1]) { paint(); if (FC.on && CAM_MOVES[T.steps[T.s + 1].name]) beep(false); else cdStep(T.left); return; } // COUNTDOWN SYNC: number + beep + word in one tick
+    else if (st.rest && T.left <= 3 && T.steps[T.s + 1]) { paint(); cdStep(T.left); return; } // COUNTDOWN SYNC: number + beep + word in one tick
     else if (!st.rest && st.secs >= 20 && T.left === Math.floor(st.secs / 2) && !(FC.on && CAM_MOVES[st.name])) say(["You're halfway there. Keep it up!", "Halfway done. You're doing so well.", "That's half. Stay with it!"][Math.floor(Math.random() * 3)]);
     else if (!st.rest && st.secs >= 20 && T.left === 5) say(["Almost there. Just five more seconds.", "Five more seconds. You can do it!", "Last few seconds. Finish strong!"][Math.floor(Math.random() * 3)]);
     paint();
@@ -3675,7 +3704,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       if (T.rests % 2 === 0) { st.tip = "Water break! Take a sip if you're thirsty. Next: " + nx; say("Great job. Water break! Take a sip if you're thirsty. Next up, " + spokenName(nx) + ".", true); }
       else say(["Great job. Take a slow breath in. Next up, " + spokenName(nx) + ".", "Nice work! Shake it out. Next, we're doing " + spokenName(nx) + ".", "Well done. Catch your breath. Coming up, " + spokenName(nx) + "."][Math.floor(Math.random() * 3)], true);
     }
-    else { beep(true); say((T.s && T.steps[T.s - 1].rest && !(FC.on && CAM_MOVES[st.name]) ? "Go! " : "") + (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); }
+    else { beep(true); if (T.s && T.steps[T.s - 1].rest) T.cdGo = Date.now(); say((T.s && T.steps[T.s - 1].rest ? "Go! " : "") + (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); }
     if (st.rest && kneeNext) { if (st.tip.indexOf("under your knees") < 0) st.tip += ". Put your mat or towel under your knees."; say("Put your mat or towel under your knees."); }
     paint();
   }
@@ -4255,10 +4284,11 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     $("segToday").setAttribute("aria-pressed", wTab === "today");
     $("segLib").setAttribute("aria-pressed", wTab === "lib");
     $("segCustom").setAttribute("aria-pressed", wTab === "custom");
-    $("wToday").hidden = wTab !== "today"; $("wLib").hidden = wTab !== "lib"; $("wCustom").hidden = wTab !== "custom";
-    if (wTab === "lib") renderLib();
+    if (wTab === "custom") { wTab = "lib"; libMode = "own"; }
+    $("segLib").setAttribute("aria-pressed", wTab === "lib");
+    $("wToday").hidden = wTab !== "today"; $("wLib").hidden = wTab !== "lib";
+    if (wTab === "lib") { renderCustom(); renderLib(); }
     progPaint(); // PROGRAMS
-    if (wTab === "custom") renderCustom();
   }
 
   // ---------- Build my own (2026-11-26): a one-day workout by place + body focus + time. Does NOT change the quiz plan. ----------
@@ -4273,9 +4303,17 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     "Rowing machine": "cb", "Front kicks": "gc", "Side kicks": "gc", "Knee strikes": "ca", "Fast feet": "cg", "Overhead punches": "rc", "Seal jacks": "cr", "Single-leg balance": "ga", "Side leg raises": "g", "Plank shoulder taps": "ar", "Side arm raises": "r", "Toy soldiers": "cgs", "Wall calf stretch": "gs", "Knee hug": "bs", "Goblet squat": "g", "Romanian deadlift": "gb", "Dumbbell shoulder press": "r", "Wall lat stretch": "bs", "Dumbbell floor press": "r", "Lat pulldown": "rb", "Seated cable row": "rb", "Leg press": "g", "Figure-4 glute stretch": "gs", "Bar hang": "rb", "Push-ups": "ra", "Seated forward fold": "s", "Butterfly stretch": "gs", "Standing hip circles": "g", "Donkey kicks": "g", "Reverse tabletop": "gb", "Scapular pulls": "rb", "Inverted row": "rba", "Hollow hold": "a", "Flexed-arm hang": "rb", "Negative pull-up": "rb", "Pull-up": "rba", "Standing cross crunch": "ac", "Triangle pose": "s", "Flutter kicks": "a", "Step touch": "c", "Ski hops": "cg", "Standing side bend": "s", "Breaststroke arms": "rb", "Chair pose": "ga", "Downward dog": "sbr", "Inchworm": "asr", "Swim strokes": "rbc", "Warrior 2": "gs", "Tree pose": "ga", "Frog jumps": "gc", "Spider jump": "cg", "Crab walk": "ra", "Hero landing": "g", "Pretend jump rope": "cg", "Sumo squats": "g", "Grapevine": "c",
     "Bird dog": "ba", "Wall angels": "bs", "Prone Y-T-W raises": "b", "Good mornings": "bg", "Mountain climbers": "ac", "Side plank (knees down)": "a", "Reverse crunch": "a", "Heel taps": "a", "Chair dips": "r", "Incline push-ups": "r", "Arm circles": "r", "Shadow boxing": "rc", "High knees": "cg", "Butt kicks": "c", "Beginner burpee": "cga", "Calf raises": "g", "Step jacks": "c", "Reverse lunges": "g", "Skater steps": "cg", "Star jumps": "c", "Child's pose": "s", "Cobra stretch": "s", "Cross-body shoulder stretch": "s", "Standing quad stretch": "s", "Chest opener stretch": "s"
   };
-  var CB_PLACES = [["bedroom", "Home", "No gear, small space"], ["gym", "Gym", "Machines + light weights"], ["park", "Park", "Bench and open space"]];
-  var CB_FOCUS = [["full", "Full body", "A bit of everything", ""], ["g", "Legs + glutes", "Squats, bridges, lunges", "g"], ["a", "Abs + core", "Planks and core holds", "a"],
-    ["r", "Arms + chest", "Push-ups and pushing moves", "r"], ["b", "Back + posture", "Stand taller", "b"], ["c", "Cardio", "Get your heart going", "c"], ["s", "Stretch", "Loosen up, feel calm", "s"]];
+  var CB_PLACES = [["bedroom", "🛏️ Bedroom", "No gear"], ["park", "🌳 Park", "Bench + grass"], ["gym", "🏋️ Gym", "Machines + weights"]];
+  var CB_FOCUS = [["full", "🌟 Full body", "", ""], ["g", "🦵 Legs + glutes", "", "g"], ["a", "🔥 Abs + core", "", "a"],
+    ["r", "💪 Arms + chest", "", "r"], ["b", "🧍 Back + posture", "", "b"], ["c", "❤️ Cardio", "", "c"], ["s", "🧘 Stretch", "", "s"]];
+  // Library merge (2026-12-07, Yvonne): every ready plan has places + focus, so the Library filters by "Where are you" + "What to train".
+  var LIB_TAG = { bedroom: ["bedroom", "full"], park: ["park", "full"], gym: ["gym", "full"], gyma: ["gym", "full gb"], gymb: ["gym", "full gb"], afterstretch: ["gym", "s"],
+    core: ["bedroom park gym", "a"], posture: ["bedroom park gym", "b"], arms: ["bedroom park", "r"], cardio: ["bedroom park gym", "c"], styles: ["bedroom park gym", "full c"],
+    fun: ["bedroom park", "full c"], groove: ["bedroom park gym", "c"], classic: ["bedroom park gym", "full"] };
+  var libMode = "plans";
+  function libFits(q, c) { var t = LIB_TAG[q.id]; if (!t) return c.focus === "full"; return t[0].indexOf(c.place) >= 0 && (c.focus === "full" ? t[1].indexOf("full") >= 0 : t[1].indexOf(c.focus) >= 0); }
+  function libList() { var c = cbData(); var l = LIB.filter(function (q) { return !q.hidden && libFits(q, c); });
+    if (!l.length) l = LIB.filter(function (q) { var t = LIB_TAG[q.id]; return !q.hidden && t && t[0].indexOf(c.place) >= 0 && t[1].indexOf("full") >= 0; }); return l; }
   var CB_MINS = [5, 10, 15, 20];
   function cbData() { S.custom = S.custom || {}; var c = S.custom; if (!c.place || !MOVES[c.place]) c.place = placeFor(S.answers); if (!c.focus) c.focus = "full"; if (!c.mins) c.mins = 10; return c; }
   function cbPool(place, focus) {
@@ -4325,19 +4363,20 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var c = cbData();
     $("cbPlace").innerHTML = CB_PLACES.map(function (o) { return cbOpt("cbp", o[0], o[1], o[2], c.place === o[0]); }).join("");
     $("cbFocus").innerHTML = CB_FOCUS.map(function (o) { return cbOpt("cbf", o[0], o[1], o[2], c.focus === o[0]); }).join("");
-    $("cbMins").innerHTML = CB_MINS.map(function (m) { return cbOpt("cbm", m, m + " min", m === 5 ? "Quick" : m === 20 ? "Big session" : "", c.mins === m); }).join("");
+    $("cbMins").innerHTML = CB_MINS.map(function (m) { return cbOpt("cbm", m, m + " min", "", c.mins === m); }).join("");
     var blk = cbBuild(), fName = CB_FOCUS.filter(function (o) { return o[0] === c.focus; })[0][1], pName = CB_PLACES.filter(function (o) { return o[0] === c.place; })[0][1];
     var few = c.focus !== "full" && cbPool(c.place, c.focus).main.length < 4;
-    $("cbPrev").innerHTML = '<div class="cb-prev-top"><div><div class="eyebrow">Your workout</div><h2>' + fName + (c.place === "bedroom" ? ' at home' : ' at the ' + pName.toLowerCase()) + '</h2>' +
-      '<p class="note" style="margin:4px 0 0">' + blk.moves.length + ' moves, about ' + c.mins + ' min. ' + blk.work + ' sec on, ' + blk.rest + ' sec rest.' + (few ? ' We only have a few ' + fName.toLowerCase() + ' moves here so far, so we added Bonus moves for nearby muscles. No move repeats. More ' + fName.toLowerCase() + ' moves are coming soon!' : '') + '</p></div>' +
+    $("cbPrev").innerHTML = '<div class="cb-prev-top"><div><div class="eyebrow">Your workout</div><h2>' + fName + ' · ' + pName + '</h2>' +
+      '<p class="note" style="margin:4px 0 0">' + blk.moves.length + ' moves · ' + c.mins + ' min · ' + blk.work + 's on / ' + blk.rest + 's rest' + (few ? '<br>➕ Bonus moves fill in for nearby muscles.' : '') + '</p></div>' +
       '<button class="btn cyan" id="cbStart">Start this workout</button></div>' +
       '<ol class="cb-list">' + blk.moves.map(function (m, i) { return '<li><i class="mini-fig">' + figSvg(m.fig) + '</i><div><b>' + m.name + '</b><small>' + m.tip + '</small></div><span class="role-' + (m.role || "main") + '">' + ({ warm: "Warm up", cool: "Cool down", bonus: "Bonus", round2: "Round 2" }[m.role] || blk.work + "s") + '</span></li>'; }).join("") + '</ol>' +
-      gearHtml(blk.moves.map(function (m) { return m.name; })) + '<p class="note" style="margin:0">This is just for today. Your main plan from the quiz does not change.</p>';
+      gearHtml(blk.moves.map(function (m) { return m.name; })) + '<p class="note" style="margin:0">Just for today. Your main plan stays.</p>';
   }
   $("wCustom").addEventListener("click", function (e) {
     var b, c = cbData();
-    if ((b = e.target.closest("[data-cbp]"))) { c.place = b.getAttribute("data-cbp"); save(); renderCustom(); return; }
-    if ((b = e.target.closest("[data-cbf]"))) { c.focus = b.getAttribute("data-cbf"); save(); renderCustom(); return; }
+    if ((b = e.target.closest("[data-cbp]"))) { c.place = b.getAttribute("data-cbp"); save(); renderCustom(); renderLib(); return; }
+    if ((b = e.target.closest("[data-cbf]"))) { c.focus = b.getAttribute("data-cbf"); save(); renderCustom(); renderLib(); return; }
+    if ((b = e.target.closest("[data-lm]"))) { libMode = b.getAttribute("data-lm"); renderLib(); return; }
     if ((b = e.target.closest("[data-cbm]"))) { c.mins = +b.getAttribute("data-cbm"); save(); renderCustom(); return; }
     if (e.target.closest("#cbStart")) startTimer(-1, cbBuild(), "__custom");
   });
@@ -4351,8 +4390,13 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   }
   function renderLib() {
     if (!libSel) libSel = S.lib.last || placeFor(S.answers);
+    var fit = libList();
+    if (!gymNext && !fit.some(function (q) { return q.id === libSel; }) && fit.length) libSel = fit[0].id;
+    $("libMode").querySelectorAll("[data-lm]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lm") === libMode); });
+    $("cbOwn").hidden = libMode !== "own"; $("libPlans").hidden = libMode !== "plans";
     var p = libPlan(libSel), t = libTiming(p), n = S.lib.done[p.id] || 0;
-    $("planPick").innerHTML = LIB.filter(function (q) { return !q.hidden; }).map(function (q, i) {
+    if (fit.every(function (q) { return q.id !== p.id; })) fit = fit.concat([p]);
+    $("planPick").innerHTML = fit.map(function (q, i) {
       return '<button class="plan-pick" data-plan="' + q.id + '" aria-pressed="' + (q.id === p.id) + '"><span class="pi">' + (i < 9 ? "0" : "") + (i + 1) + '</span><b>' + q.place + '</b><small>' + q.moves.length + ' moves, ' + libMins(q) + ' min</small><small class="long">' + q.gear + '</small></button>';
     }).join("");
     $("libHead").innerHTML = (gymNext && p.id === "afterstretch" ? '<div class="gym-next" role="status"><b>Great lifting! 💪 Now stretch for ' + libMins(p) + ' min.</b><span>Your muscles just worked hard. Stretching after helps you feel less stiff tomorrow.</span></div>' : '') + '<div class="stack" style="gap:8px"><div class="eyebrow">' + (p.work ? "Stretch plan" : p.safe ? "Gym plan" : "Starter plan") + '</div><h2>' + p.name + '</h2><p>' + p.desc + '</p>' + (p.safe ? '<div class="gym-safe"><b>Gym safety</b> ' + p.safe + '</div>' : '') +
@@ -4389,7 +4433,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   $("segToday").addEventListener("click", function () { wTab = "today"; renderWorkouts(); });
   $("segLib").addEventListener("click", function () { wTab = "lib"; renderWorkouts(); });
   $("segCustom").addEventListener("click", function () { wTab = "custom"; renderWorkouts(); });
-  $("cbBanner").addEventListener("click", function () { wTab = "custom"; renderWorkouts(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  $("cbBanner").addEventListener("click", function () { wTab = "lib"; libMode = "own"; renderWorkouts(); window.scrollTo({ top: 0, behavior: "smooth" }); });
   $("wLib").addEventListener("click", function (e) {
     var pk = e.target.closest("[data-plan]");
     if (pk) { libSel = pk.getAttribute("data-plan"); S.lib.last = libSel; save(); renderLib(); return; }
@@ -4805,15 +4849,17 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     c.insertBefore(b, c.firstChild); c.classList.add("folded");
     b.addEventListener("click", function () { var shut = c.classList.toggle("folded"); b.setAttribute("aria-expanded", String(!shut)); });
   }
+  var FOLD_ICO = { "Day score": "📊", "Camera form check": "📷", "My plan": "🗒️", "Glow map": "🗓️", "Badges": "🏅", "My profile": "🙂", "Friend streaks": "🔥", "Coming soon": "✨", "Your account": "🔐", "Phone + laptop": "📱", "Start over": "↺" };
   function foldInit() {
     try {
-      foldMake($("ciCard"), "Daily check-in", "Water, sleep, sweets and mood. 20 seconds.");
-      foldMake($("wkCard"), "Walk, run, hike or treadmill", "A big timer that counts your minutes");
-      var lg = document.querySelector("#wToday .logc"); foldMake(lg, "Moved some other way?", "PE, sports, dance, walking to school");
+      foldMake($("ciCard"), "💧 Daily check-in", "20 seconds");
+      foldMake($("wkCard"), "🚶 Walk, run or hike", "Counts your minutes");
+      var lg = document.querySelector("#wToday .logc"); foldMake(lg, "🏸 Moved some other way?", "PE, sports, dance");
       Array.prototype.forEach.call(document.querySelectorAll("#vMe > .card"), function (c) {
         var e = c.querySelector(".eyebrow"), t = e ? e.textContent.trim() : ""; if (!t || /^(How moving makes you feel|This week)$/.test(t)) return;
-        var h = c.querySelector("h2, h3"); foldMake(c, t, h ? h.textContent.trim() : "");
+        var h = c.querySelector("h2, h3"), ico = FOLD_ICO[t] || "•"; foldMake(c, ico + " " + t, h ? h.textContent.trim() : "");
       });
+      var gp = document.querySelector("[data-fold-me]"); if (gp) foldMake(gp, "🌱 How the Guide grows", "");
     } catch (e) {}
   }
   setTimeout(foldInit, 0);
@@ -4841,8 +4887,24 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     { id: "of-blue", type: "outfit", name: "Ocean blue", cost: 100, v: { b: "#1F6FD1", h: "#7FE7FF" } },
     { id: "of-purple", type: "outfit", name: "Purple", cost: 100, v: { b: "#7B3FE4", h: "#F5B8FF" } },
     { id: "of-orange", type: "outfit", name: "Orange", cost: 100, v: { b: "#F06A1D", h: "#FFE27A" } },
-    { id: "of-green", type: "outfit", name: "Forest", cost: 100, v: { b: "#1E8A4C", h: "#B6FF00" } }
+    { id: "of-green", type: "outfit", name: "Forest", cost: 100, v: { b: "#1E8A4C", h: "#B6FF00" } },
+    // Profile pictures (2026-12-07, Yvonne): the coach is free; other poses and animals cost bolts. Accessories show on your profile picture.
+    { id: "av-coach", type: "av", av: "coach", name: "Coach", cost: 0 },
+    { id: "av-coach-star", type: "av", av: "coach-star", name: "Coach: star jump", cost: 60 },
+    { id: "av-coach-lunge", type: "av", av: "coach-lunge", name: "Coach: lunge", cost: 60 },
+    { id: "av-coach-squat", type: "av", av: "coach-squat", name: "Coach: squat", cost: 60 },
+    { id: "av-cat", type: "av", av: "cat", name: "Cat", cost: 80 }, { id: "av-fox", type: "av", av: "fox", name: "Fox", cost: 80 },
+    { id: "av-panda", type: "av", av: "panda", name: "Panda", cost: 80 }, { id: "av-tiger", type: "av", av: "tiger", name: "Tiger", cost: 80 },
+    { id: "av-bunny", type: "av", av: "bunny", name: "Bunny", cost: 80 }, { id: "av-dog", type: "av", av: "dog", name: "Dog", cost: 80 },
+    { id: "av-bear", type: "av", av: "bear", name: "Bear", cost: 80 }, { id: "av-frog", type: "av", av: "frog", name: "Frog", cost: 80 },
+    { id: "acc-cap", type: "acc", name: "🧢 Cap", cost: 80 }, { id: "acc-shades", type: "acc", name: "🕶️ Sunglasses", cost: 80 },
+    { id: "acc-phones", type: "acc", name: "🎧 Headphones", cost: 80 }, { id: "acc-sneakers", type: "acc", name: "👟 Sneakers", cost: 80 },
+    { id: "acc-crown", type: "acc", name: "👑 Crown", cost: 150 }
   ];
+  function myAv() { var p = S.profile || {}, a = p.avatar || {}; return { base: a.base || "coach", color: a.color || "lime", acc: accWorn() }; }
+  function accWorn() { var w = boltS().wear || {}; return Object.keys(w).filter(function (k) { return w[k] && boltS().own[k]; }); }
+  function avOwns(base) { var p = S.profile || {}; return base === "coach" || !!boltS().own["av-" + base] || !!(p.avatar && p.avatar.base === base); }
+  function avSet(base) { S.profile = S.profile || {}; var p = S.profile, old = p.avatar && p.avatar.base; if (old && old !== "coach") boltS().own["av-" + old] = 1; p.avatar = { base: base, color: (p.avatar && p.avatar.color) || "lime" }; save(); try { profRender(); FR.pushed = ""; frPushProfile(); } catch (e) {} }
   function boltS() { S.bolts = S.bolts || {}; var b = S.bolts; b.spent = b.spent || 0; b.own = b.own || {}; return b; }
   function ciXp(k) { var c = S.checkins && S.checkins[k]; return c && c.saved ? Math.round((c.score || 0) / 4) : 0; }
   function ciXpAll() { return Object.keys(S.checkins || {}).reduce(function (t, k) { return t + ciXp(k); }, 0); }
@@ -4850,7 +4912,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function boltsEarned() { return Math.floor(ptsTotal() / BOLT_XP) + boltMiles(); }
   function boltsHave() { return Math.max(0, boltsEarned() - boltS().spent); }
   function shopItem(id) { for (var i = 0; i < SHOP.length; i++) if (SHOP[i].id === id) return SHOP[i]; return null; }
-  function shopOwns(it) { return !it.cost || !!boltS().own[it.id]; }
+  function shopOwns(it) { return !it.cost || !!boltS().own[it.id] || (it.type === "av" && avOwns(it.av)); }
   function shopApply() {
     var b = boltS(), r = document.documentElement.style, th = shopItem(b.theme || "th-lime"), of = shopItem(b.outfit || "of-classic");
     ["li", "cy", "pk"].forEach(function (x) { if (th && th.v) r.setProperty("--" + x, th.v[x]); else r.removeProperty("--" + x); });
@@ -4862,21 +4924,28 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     ["boltNum", "navBolt", "meBolt"].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = n; });
     var x = document.getElementById("meXp"); if (x) x.textContent = fmtPts(ptsTotal());
   }
+  var shopNeed = null;
   function shopHtml() {
     var have = boltsHave(), b = boltS();
     function row(it) {
-      var own = shopOwns(it), on = it.type === "theme" ? (b.theme || "th-lime") === it.id : it.type === "outfit" ? (b.outfit || "of-classic") === it.id : false, btn;
-      if (it.type === "saver") btn = S.freezes >= 2 ? '<button class="btn ghost sm" type="button" disabled>You have 2</button>' : '<button class="btn sm" type="button" data-buy="saver"' + (have < it.cost ? ' disabled' : '') + '>⚡ ' + it.cost + '</button>';
-      else if (on) btn = '<button class="btn ghost sm" type="button" disabled>Wearing</button>';
+      var own = shopOwns(it), on = it.type === "theme" ? (b.theme || "th-lime") === it.id : it.type === "outfit" ? (b.outfit || "of-classic") === it.id : it.type === "av" ? myAv().base === it.av : it.type === "acc" ? accWorn().indexOf(it.id) >= 0 : false, btn;
+      if (it.type === "saver") btn = S.freezes >= 2 ? '<button class="btn ghost sm" type="button" disabled>You have 2</button>' : '<button class="btn sm" type="button" data-buy="saver">⚡ ' + it.cost + '</button>';
+      else if (on && it.type === "acc") btn = '<button class="btn ghost sm" type="button" data-use="' + it.id + '">Take off</button>';
+      else if (on) btn = '<button class="btn ghost sm" type="button" disabled>' + (it.type === "av" ? "In use" : "Wearing") + '</button>';
       else if (own) btn = '<button class="btn cyan sm" type="button" data-use="' + it.id + '">Use</button>';
-      else btn = '<button class="btn sm" type="button" data-buy="' + it.id + '"' + (have < it.cost ? ' disabled' : '') + '>⚡ ' + it.cost + '</button>';
-      var pic = it.type === "theme" ? '<i class="sw-dot" style="background:' + (it.v ? it.v.li : "#B6FF00") + '"></i>' : it.type === "outfit" ? '<i class="sw-fig" style="--fig-body:' + (it.v ? it.v.b : "#0B1220") + ';--fig-head:' + (it.v ? it.v.h : "#B6FF00") + '">' + figSvg("squat") + '</i>' : '<i class="sw-dot sw-ico">' + it.ico + '</i>';
+      else btn = '<button class="btn sm" type="button" data-buy="' + it.id + '">⚡ ' + it.cost + '</button>';
+      var pic = it.type === "av" ? avatarSvg({ base: it.av, color: myAv().color, acc: myAv().acc }, "av sm") : it.type === "acc" ? avatarSvg({ base: "coach", color: myAv().color, acc: [it.id] }, "av sm") : it.type === "theme" ? '<i class="sw-dot" style="background:' + (it.v ? it.v.li : "#B6FF00") + '"></i>' : it.type === "outfit" ? '<i class="sw-fig" style="--fig-body:' + (it.v ? it.v.b : "#0B1220") + ';--fig-head:' + (it.v ? it.v.h : "#B6FF00") + '">' + figSvg("squat") + '</i>' : '<i class="sw-dot sw-ico">' + it.ico + '</i>';
       return '<li class="shop-it' + (on ? ' on' : '') + '">' + pic + '<span><b>' + esc(it.name) + '</b>' + (it.desc ? '<small>' + esc(it.desc) + (it.type === "saver" ? ' You have ' + S.freezes + '.' : '') + '</small>' : '') + '</span>' + btn + '</li>';
     }
     function sec(t, type) { return '<h3>' + t + '</h3><ul class="shop-list' + (type === "outfit" ? ' figs' : '') + '">' + SHOP.filter(function (it) { return it.type === type; }).map(row).join("") + '</ul>'; }
-    return '<div class="shop-top"><div><div class="eyebrow">Shop</div><h2>⚡ ' + fmtPts(have) + ' bolts</h2></div><button class="btn ghost sm" type="button" data-shop-x>Close</button></div>' +
+    var need = "";
+    if (shopNeed) { var it0 = shopItem(shopNeed), more = it0 ? it0.cost - have : 0;
+      if (more > 0) { var per = Math.max(1, ptsFor(typeof dayGoal === "function" ? dayGoal() : 15, 1)), wk = Math.max(1, Math.ceil(more * BOLT_XP / per));
+        need = '<div class="shop-need" role="status"><b>' + (it0.ico || (it0.type === "theme" ? "🎨" : it0.type === "outfit" ? "👕" : "⚡")) + ' ' + esc(it0.name) + '</b><span>You need <b>' + more + ' more ⚡</b>. That is about ' + wk + (wk === 1 ? ' workout' : ' workouts') + '. You can do it! 💪</span><div class="pr-acts"><button class="btn sm" type="button" data-shop-go>🏃 Start a workout</button><button class="btn ghost sm" type="button" data-shop-ok>OK</button></div></div>'; }
+      else shopNeed = null; }
+    return '<div class="shop-top"><div><div class="eyebrow">Shop</div><h2>⚡ ' + fmtPts(have) + ' bolts</h2></div><button class="btn ghost sm" type="button" data-shop-x>Close</button></div>' + need +
       '<p class="note" style="margin:0">Earn 1 ⚡ for every ' + BOLT_XP + ' XP, plus bonus bolts at a 3, 7, 14, 30 and 60 day streak. Bolts can never be bought with money.</p>' +
-      sec("Streak help", "saver") + sec("App colours", "theme") + sec("Figure outfits", "outfit");
+      sec("Streak help", "saver") + sec("🖼️ Profile pictures", "av") + sec("🧢 Accessories", "acc") + sec("App colours", "theme") + sec("Figure outfits", "outfit");
   }
   function shopOpen() {
     var m = document.getElementById("shopModal");
@@ -4884,17 +4953,31 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     m.innerHTML = '<div class="card move-card shop-card">' + shopHtml() + '</div>'; m.hidden = false;
     var c = m.querySelector("[data-shop-x]"); if (c) c.focus();
   }
-  function shopClose() { var m = document.getElementById("shopModal"); if (m) m.hidden = true; }
+  // Stat tiles: each one opens its own place (2026-12-07, Yvonne: every tile is a button)
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-st]"); if (!t) return;
+    var k = t.getAttribute("data-st");
+    function openCard(sel) { var el = document.querySelector(sel); var c = el && el.closest(".card"); if (!c) return; if (typeof foldOpen === "function") foldOpen(c); window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.pageYOffset - 90), behavior: "smooth" }); }
+    if (k === "pts") toast("✨ +" + fmtPts(ptsToday()) + " today. Every workout, walk and check-in grows your Glow Score.");
+    else if (k === "streak") { var tb = document.getElementById("tabToday"); if (tb) tb.click(); var sg = document.getElementById("segToday"); if (sg) sg.click(); setTimeout(function () { var c = document.querySelector(".streak-big"); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.pageYOffset - 90), behavior: "smooth" }); }, 60); }
+    else if (k === "best") openCard("#badges");
+    else if (k === "days") openCard("#heat");
+    else if (k === "mins") openCard("#wkTitle");
+  });
+  function shopClose() { shopNeed = null; var m = document.getElementById("shopModal"); if (m) m.hidden = true; }
   function shopBuy(id) {
     var it = shopItem(id), b = boltS(); if (!it) return;
-    if (boltsHave() < it.cost) { toast("You need " + (it.cost - boltsHave()) + " more ⚡. Every workout earns some!"); return; }
+    if (boltsHave() < it.cost) { shopNeed = id; shopOpen(); var m = document.getElementById("shopModal"); if (m) m.scrollTop = 0; return; }
+    shopNeed = null;
     if (it.type === "saver") { if (S.freezes >= 2) return; S.freezes++; b.spent += it.cost; save(); toast("🧊 Streak Saver added! You have " + S.freezes + "."); if (typeof renderStreak === "function") try { renderStreak(); } catch (e) {} }
-    else { b.spent += it.cost; b.own[it.id] = 1; if (it.type === "theme") b.theme = it.id; else b.outfit = it.id; save(); shopApply(); toast("✨ " + it.name + " is yours!"); }
+    else { b.spent += it.cost; b.own[it.id] = 1; if (it.type === "theme") b.theme = it.id; else if (it.type === "outfit") b.outfit = it.id; else if (it.type === "acc") { b.wear = b.wear || {}; b.wear[it.id] = 1; } save(); if (it.type === "av") avSet(it.av); shopApply(); try { profRender(); } catch (e) {} toast("✨ " + it.name + " is yours!"); }
     boltPaint(); shopOpen();
   }
-  function shopUse(id) { var it = shopItem(id), b = boltS(); if (!it || !shopOwns(it)) return; if (it.type === "theme") b.theme = id; else b.outfit = id; save(); shopApply(); shopOpen(); }
+  function shopUse(id) { var it = shopItem(id), b = boltS(); if (!it || !shopOwns(it)) return; if (it.type === "av") { avSet(it.av); shopOpen(); return; } if (it.type === "acc") { b.wear = b.wear || {}; b.wear[id] = !b.wear[id]; save(); try { profRender(); FR.pushed = ""; frPushProfile(); } catch (e) {} shopOpen(); return; } if (it.type === "theme") b.theme = id; else b.outfit = id; save(); shopApply(); shopOpen(); }
   document.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("[data-shop],[data-shop-x],[data-buy],[data-use],#shopModal"); if (!t) return;
+    var t = e.target.closest && e.target.closest("[data-shop],[data-shop-x],[data-buy],[data-use],[data-shop-go],[data-shop-ok],#shopModal"); if (!t) return;
+    if (t.hasAttribute("data-shop-ok")) { shopNeed = null; shopOpen(); return; }
+    if (t.hasAttribute("data-shop-go")) { shopClose(); var tb = document.getElementById("tabToday"); if (tb) tb.click(); var sg = document.getElementById("segToday"); if (sg) sg.click(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (t.id === "shopModal") { if (e.target === t) shopClose(); return; }
     if (t.hasAttribute("data-shop")) shopOpen();
     else if (t.hasAttribute("data-shop-x")) shopClose();
@@ -7578,6 +7661,12 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (FC.noReady) return;
     var wait = Math.max(0, (FC.endUntil || 0) - now), demo = T && !T.fcDemo; if (T) T.fcDemo = true;
     var lead = demo ? 2400 : 0, total = wait + lead + 3000;
+    if (T && T.cdGo && now - T.cdGo < 8000) {
+      var e0 = $("fcCount"); FC.cdT = FC.cdT || []; FC.cdT.forEach(clearTimeout); FC.cdT = [];
+      m.readyUntil = now + lead; m.lastProg = now + lead; m.hold = now + lead; m.repT0 = 0;
+      if (demo) { e0.innerHTML = "<small>Watch me first! Copy the moving figure.</small>"; e0.hidden = false; FC.cdT.push(setTimeout(function () { e0.innerHTML = "<b>Go!</b>"; cdStep("Go"); }, lead)); FC.cdT.push(setTimeout(function () { e0.hidden = true; }, lead + 600)); }
+      return;
+    }
     m.readyUntil = now + total; m.lastProg = now + total; m.hold = now + total; m.repT0 = 0;
     var el = $("fcCount"), show = function (big, small) { el.innerHTML = (big ? "<b>" + big + "</b>" : "") + (small ? "<small>" + small + "</small>" : ""); el.hidden = false; };
     FC.cdT = FC.cdT || []; FC.cdT.forEach(clearTimeout); FC.cdT = [];
@@ -8149,11 +8238,37 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   // Signed-in users only, max 5 friends, each friend accepts by typing the code, a shared flame per friend, NO CHAT.
   var AV_ANIMALS = [["cat", "Cat"], ["fox", "Fox"], ["panda", "Panda"], ["tiger", "Tiger"], ["bunny", "Bunny"], ["dog", "Dog"], ["bear", "Bear"], ["frog", "Frog"]];
   var AV_COLORS = [["lime", "#B6FF00"], ["cyan", "#00D5FF"], ["pink", "#FF3D9A"], ["yellow", "#FFC400"], ["orange", "#FF8A3D"], ["purple", "#A97BFF"], ["brown", "#C08A5B"], ["grey", "#A3B0C2"]];
-  var FR_MAX = 5, FR_DAY = 864e5;
+  var FR_MAX = 20, FR_DAY = 864e5;
   var FR = { state: "off", friends: [], db: null, fake: null, uidLoaded: null, code: "", look: null, msg: "", open: "", confirm: "", busy: false, dayDone: "", pushed: "", nudged: {}, toasted: false };
   function avColor(c) { for (var i = 0; i < AV_COLORS.length; i++) if (AV_COLORS[i][0] === c) return AV_COLORS[i][1]; return AV_COLORS[0][1]; }
+  var AV_COACH = [["coach", "Coach"], ["coach-star", "Star jump"], ["coach-lunge", "Lunge"], ["coach-squat", "Squat"]];
+  // Pick the most striking still pose of a move: "up" = arms highest, "low" = head lowest, else the first pose.
+  function avPick(k, mode) { var f = typeof FIGS !== "undefined" && FIGS[k]; if (!f) return null; var L = f.poses || [f.a, f.b].filter(Boolean); if (!mode) return L[0];
+    function minY(q) { return Math.min.apply(null, q.p.join(" ").split(" ").map(function (z) { return +z.split(",")[1]; })); }
+    return L.reduce(function (best, q) { return (mode === "up" ? minY(q) < minY(best) : q.h[1] > best.h[1]) ? q : best; }, L[0]); }
+  function avFrame(b) { return b === "coach-star" ? avPick("jack", "up") : b === "coach-lunge" ? avPick("lunge", "low") : b === "coach-squat" ? avPick("squat", "low") : avPick("jack"); }
+  function avBox(f) { var x0 = f.h[0] - 9, x1 = f.h[0] + 9, y0 = f.h[1] - 16, y1 = f.h[1] + 9; f.p.forEach(function (pt) { pt.split(" ").forEach(function (q) { var a = q.split(",").map(Number); x0 = Math.min(x0, a[0] - 5); x1 = Math.max(x1, a[0] + 5); y0 = Math.min(y0, a[1] - 5); y1 = Math.max(y1, a[1] + 5); }); });
+    var w = x1 - x0, h = y1 - y0, sz = Math.max(w, h); return (x0 - (sz - w) / 2).toFixed(1) + " " + (y0 - (sz - h) / 2).toFixed(1) + " " + sz.toFixed(1) + " " + sz.toFixed(1); }
+  function avAcc(list, f) {
+    var x = f.h[0], y = f.h[1], o = "";
+    list = list || [];
+    if (list.indexOf("acc-sneakers") >= 0) f.p.forEach(function (pt) { pt.split(" ").forEach(function (q) { var a = q.split(",").map(Number); if (a[1] >= 86) o += '<rect x="' + (a[0] - 6) + '" y="' + (a[1] - 3) + '" width="12" height="6" rx="3" fill="#FF3D9A" stroke="#0B1220" stroke-width="1.5"/>'; }); });
+    if (list.indexOf("acc-phones") >= 0) o += '<path d="M' + (x - 8.5) + ' ' + (y + 1) + ' A8.5 8.5 0 0 1 ' + (x + 8.5) + ' ' + (y + 1) + '" fill="none" stroke="#0B1220" stroke-width="2.5"/><rect x="' + (x - 11) + '" y="' + (y - 2) + '" width="4.5" height="7" rx="2" fill="#00D5FF" stroke="#0B1220" stroke-width="1.5"/><rect x="' + (x + 6.5) + '" y="' + (y - 2) + '" width="4.5" height="7" rx="2" fill="#00D5FF" stroke="#0B1220" stroke-width="1.5"/>';
+    if (list.indexOf("acc-cap") >= 0) o += '<path d="M' + (x - 7.5) + ' ' + (y - 1.5) + ' A7.5 7.5 0 0 1 ' + (x + 7.5) + ' ' + (y - 1.5) + ' Z" fill="#FF3D9A" stroke="#0B1220" stroke-width="1.5"/><path d="M' + (x + 5) + ' ' + (y - 1.5) + ' h8" stroke="#0B1220" stroke-width="3" stroke-linecap="round"/>';
+    if (list.indexOf("acc-crown") >= 0) o += '<path d="M' + (x - 6) + ' ' + (y - 6) + ' L' + (x - 6) + ' ' + (y - 13) + ' L' + (x - 3) + ' ' + (y - 9) + ' L' + x + ' ' + (y - 14) + ' L' + (x + 3) + ' ' + (y - 9) + ' L' + (x + 6) + ' ' + (y - 13) + ' L' + (x + 6) + ' ' + (y - 6) + ' Z" fill="#FFC400" stroke="#0B1220" stroke-width="1.5" stroke-linejoin="round"/>';
+    if (list.indexOf("acc-shades") >= 0) o += '<rect x="' + (x - 6.5) + '" y="' + (y - 2) + '" width="5.5" height="3.8" rx="1.5" fill="#0B1220"/><rect x="' + (x + 1) + '" y="' + (y - 2) + '" width="5.5" height="3.8" rx="1.5" fill="#0B1220"/><path d="M' + (x - 1) + ' ' + (y - 1) + ' h2" stroke="#0B1220" stroke-width="1.2"/>';
+    return o;
+  }
   function avatarSvg(av, cls) {
-    av = av || {}; var b = av.base || "cat", c = avColor(av.color), K = "#0B1220", s = "";
+    av = av || {};
+    if (!av.base || av.base.indexOf("coach") === 0) {
+      var c0 = avColor(av.color), f = avFrame(av.base || "coach"), ofv = null;
+      if (av.of && typeof SHOP !== "undefined") SHOP.forEach(function (it) { if (it.id === av.of && it.v) ofv = it.v; });
+      if (!f || typeof frameSvg !== "function") return '<svg class="' + (cls || "av") + '" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="' + c0 + '"/></svg>';
+      return '<svg class="' + (cls || "av") + ' av-coach" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="' + c0 + '" fill-opacity=".3"/>' +
+        '<svg class="fig avfig" x="9" y="9" width="46" height="46" viewBox="' + avBox(f) + '"' + (ofv ? ' style="--fig-body:' + ofv.b + ';--fig-head:' + ofv.h + '"' : '') + '>' + frameSvg(f, "") + avAcc(av.acc, f) + '</svg></svg>';
+    }
+    var b = av.base || "cat", c = avColor(av.color), K = "#0B1220", s = "";
     var ear = "", face = "", top = "";
     if (b === "cat") ear = '<path d="M16 30 L13 9 L29 21 Z" fill="' + c + '"/><path d="M48 30 L51 9 L35 21 Z" fill="' + c + '"/>';
     if (b === "fox") { ear = '<path d="M15 31 L11 5 L30 20 Z" fill="' + c + '"/><path d="M49 31 L53 5 L34 20 Z" fill="' + c + '"/>'; face = '<path d="M15 38 Q32 30 49 38 Q44 54 32 55 Q20 54 15 38 Z" fill="#fff" stroke="none"/>'; }
@@ -8205,9 +8320,9 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function profRender() {
     if (!$("profCard")) return;
     var p = S.profile || {}, has = !!p.nick;
-    $("profAv").innerHTML = avatarSvg(p.avatar || { base: "cat", color: "lime" });
+    $("profAv").innerHTML = avatarSvg(myAv());
     $("profNick").textContent = has ? p.nick : "Make your profile";
-    if (has) $("profHandle").innerHTML = frEsc(p.handle) + ' <button class="linkish copy-h" type="button" data-copyh="1">Copy</button> · Joined ' + frEsc(p.joined || frMonth()); else $("profHandle").textContent = "Pick a nickname and an animal. Friends will see this.";
+    if (has) $("profHandle").innerHTML = frEsc(p.handle) + ' <button class="linkish copy-h" type="button" data-copyh="1">Copy</button> · Joined ' + frEsc(p.joined || frMonth()); else $("profHandle").textContent = "Pick a nickname and a look. Friends will see this.";
     var fav = frFavs();
     $("profStats").innerHTML = '<span><b>' + streak() + '</b> day streak</span><span><b>' + Math.max(S.best || 0, streak()) + '</b> best streak</span>' + (fav.length ? '<span>Loves: ' + frEsc(fav.join(", ")) + '</span>' : "");
     $("profBadges").innerHTML = pillsHtml(frBadges(), p.founding);
@@ -8216,8 +8331,8 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   }
   function profPickers() {
     var d = profDraft;
-    $("profAv").innerHTML = avatarSvg(d);
-    $("avPick").innerHTML = AV_ANIMALS.map(function (a) { return '<button type="button" class="avb" data-av="' + a[0] + '" aria-pressed="' + (d.base === a[0]) + '" aria-label="' + a[1] + '">' + avatarSvg({ base: a[0], color: d.color }) + "<span>" + a[1] + "</span></button>"; }).join("");
+    $("profAv").innerHTML = avatarSvg({ base: d.base, color: d.color, acc: accWorn() });
+    $("avPick").innerHTML = AV_COACH.concat(AV_ANIMALS).map(function (a) { var ok = avOwns(a[0]), it = shopItem("av-" + a[0]); return '<button type="button" class="avb' + (ok ? '' : ' locked') + '" data-av="' + a[0] + '" aria-pressed="' + (d.base === a[0]) + '" aria-label="' + a[1] + (ok ? '' : ', locked') + '">' + avatarSvg({ base: a[0], color: d.color }) + "<span>" + (ok ? a[1] : "🔒 ⚡" + (it ? it.cost : "")) + "</span></button>"; }).join("");
     $("genPick").innerHTML = GEN_OPTS.map(function (g) { return '<button type="button" class="genb" data-gen="' + g[0] + '" aria-pressed="' + (d.gender === g[0]) + '">' + g[1] + '</button>'; }).join("");
     $("colPick").innerHTML = AV_COLORS.map(function (c) { return '<button type="button" class="colb" data-col="' + c[0] + '" aria-pressed="' + (d.color === c[0]) + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("");
   }
@@ -8228,7 +8343,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function phPaint() {}
   function profOpen() {
     var p = S.profile || {};
-    profDraft = { base: (p.avatar && p.avatar.base) || "cat", color: (p.avatar && p.avatar.color) || "lime" };
+    profDraft = { base: (p.avatar && p.avatar.base) || "coach", color: (p.avatar && p.avatar.color) || "lime" };
     $("profNickIn").value = p.nick || ""; $("profErr").hidden = true;
     profDraft.gender = S.gender || "skip"; profPickers(); $("profEdit").hidden = false; $("profEditBtn").hidden = true;
     setTimeout(function () { $("profEdit").scrollIntoView({ block: "nearest", behavior: "smooth" }); $("profNickIn").focus({ preventScroll: true }); }, 30);
@@ -8238,6 +8353,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var r = nickCheck($("profNickIn").value);
     if (r.err) { $("profErr").textContent = r.err; $("profErr").hidden = false; return; }
     var p = S.profile || {}, first = !p.nick;
+    if (p.avatar && p.avatar.base && p.avatar.base !== "coach" && p.avatar.base !== profDraft.base) boltS().own["av-" + p.avatar.base] = 1;
     p.nick = r.nick; p.avatar = { base: profDraft.base, color: profDraft.color };
     if (profDraft.gender) S.gender = profDraft.gender;
     if (!p.handle) p.handle = frHandle(r.nick);
@@ -8266,7 +8382,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var o = $("onb"); if (!o) return;
     if (o.hidden && onbWanted()) {
       var a = AV_ANIMALS[Math.floor(Math.random() * AV_ANIMALS.length)];
-      ONB = { step: 1, nick: a[1] + (10 + Math.floor(Math.random() * 90)), base: a[0], color: AV_COLORS[Math.floor(Math.random() * 4)][0], err: "" };
+      ONB = { step: 1, nick: a[1] + (10 + Math.floor(Math.random() * 90)), base: "coach", color: AV_COLORS[Math.floor(Math.random() * 4)][0], err: "" };
       o.hidden = false; document.documentElement.classList.add("onb-lock"); onbPaint();
     }
   }
@@ -8275,9 +8391,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var b = $("onbBody"), av = { base: ONB.base, color: ONB.color }, h = '<div class="onb-dots"><i class="' + (ONB.step >= 1 ? "on" : "") + '"></i><i class="' + (ONB.step >= 2 ? "on" : "") + '"></i><i class="' + (ONB.step >= 3 ? "on" : "") + '"></i></div>';
     if (ONB.step === 1) h += '<div class="onb-av">' + avatarSvg(av) + '</div><h2>Pick a nickname</h2><p class="note">Friends see this. No real name needed.</p><input class="prof-in" id="onbNick" maxlength="16" autocomplete="off" value="' + frEsc(ONB.nick) + '" aria-label="Nickname">' +
       (ONB.err ? '<p class="onb-err">' + frEsc(ONB.err) + '</p>' : '') + '<div class="pr-acts"><button class="btn cyan" type="button" data-onb="next">Next</button></div><button class="linkish" type="button" data-onb="skip">Skip for now</button>';
-    else if (ONB.step === 2) h += '<div class="onb-av">' + avatarSvg(av) + '</div><h2>Pick your animal + color</h2><div class="av-grid onb-grid">' +
-      AV_ANIMALS.map(function (a) { return '<button type="button" class="avb" data-onbav="' + a[0] + '" aria-pressed="' + (ONB.base === a[0]) + '" aria-label="' + a[1] + '">' + avatarSvg({ base: a[0], color: ONB.color }) + "<span>" + a[1] + "</span></button>"; }).join("") +
-      '</div><div class="col-row">' + AV_COLORS.map(function (c) { return '<button type="button" class="colb" data-onbcol="' + c[0] + '" aria-pressed="' + (ONB.color === c[0]) + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("") +
+    else if (ONB.step === 2) h += '<div class="onb-av">' + avatarSvg(av) + '</div><h2>Pick your color</h2><p class="note">Earn ⚡ to unlock animals, poses and caps in the shop.</p><div class="col-row">' + AV_COLORS.map(function (c) { return '<button type="button" class="colb" data-onbcol="' + c[0] + '" aria-pressed="' + (ONB.color === c[0]) + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("") +
       '</div><div class="pr-acts"><button class="btn ghost" type="button" data-onb="back">Back</button><button class="btn cyan" type="button" data-onb="next">Next</button></div><button class="linkish" type="button" data-onb="skip">Skip for now</button>';
     else h += '<div class="onb-av big">' + avatarSvg(av) + '</div><h2>Welcome to Glow Up, ' + frEsc(ONB.nick) + '! 🎉</h2><p class="note">Your first mission is ready. Small steps every day, and your streak grows.</p>' +
       (FB && FB.user ? '<label class="news-opt"><input type="checkbox" id="onbNews"> <span>Email me Glow Up news and workout tips (you can stop anytime)</span></label>' : '') +
@@ -8345,11 +8459,11 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function frApply(p, ch) { if (!ch) return; Object.keys(ch).forEach(function (k) { if (k.indexOf("days.") === 0) { p.days = Object.assign({}, p.days); p.days[k.slice(5)] = ch[k]; } else p[k] = ch[k]; }); }
   function frProfileData() {
     var p = S.profile || {};
-    return { nick: p.nick, handle: p.handle, avatar: { base: (p.avatar || {}).base || "cat", color: (p.avatar || {}).color || "lime" }, joined: p.joined || frMonth(), fav: frFavs(), streak: streak(), best: Math.max(S.best || 0, streak()), badges: frBadges(), updated: Date.now() };
+    return { nick: p.nick, handle: p.handle, avatar: { base: (p.avatar || {}).base || "coach", color: (p.avatar || {}).color || "lime", acc: accWorn(), of: boltS().outfit || "" }, joined: p.joined || frMonth(), fav: frFavs(), streak: streak(), best: Math.max(S.best || 0, streak()), badges: frBadges(), wk: { id: lgWeek(), xp: weekXp() }, medals: S.medals || {}, updated: Date.now() };
   }
   function frPushProfile() {
     var db = frDb(), me = frUid(); if (!db || !me || FR.state !== "on" || !(S.profile && S.profile.nick)) return;
-    var d = frProfileData(), k = JSON.stringify([d.nick, d.handle, d.avatar, d.fav, d.streak, d.best, d.badges]);
+    var d = frProfileData(), k = JSON.stringify([d.nick, d.handle, d.avatar, d.fav, d.streak, d.best, d.badges, d.wk, d.medals]);
     if (k === FR.pushed) return; FR.pushed = k;
     db.set("profiles", me, d, true).catch(function () { FR.pushed = ""; });
   }
@@ -8395,7 +8509,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       }, function () { FR.dayDone = ""; });
     });
   }
-  function frOnSave() { if (!FR || FR.state !== "on") return; frMyDay(); frPushProfile(); }
+  function frOnSave() { if (!FR || FR.state !== "on") return; frMyDay(); frPushProfile(); socOnSave(); }
   function frNudges() {
     var t = todayKey();
     if (moved(t)) return [];
@@ -8502,7 +8616,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     else if (s === "loading") h = '<p class="note" style="margin:0">Loading your friends...</p>';
     else if (s === "soon") h = '<p style="margin:0"><b>Coming soon!</b> Friend streaks are almost ready. Make your profile now, so your friends can find you as soon as it opens.</p>';
     else if (s === "offline") h = '<p class="note" style="margin:0">Could not reach your friends right now. Check your internet.</p><button class="btn ghost" type="button" data-fr="retry">Try again</button>';
-    else if (s === "on" && !p.nick) h = '<p style="margin:0">First make your profile above: a nickname and an animal. That is all your friends will see.</p><button class="btn" type="button" data-fr="mkprof">Make my profile</button>';
+    else if (s === "on" && !p.nick) h = '<p style="margin:0">First make your profile above: a nickname and a look. That is all your friends will see.</p><button class="btn" type="button" data-fr="mkprof">Make my profile</button>';
     else if (s === "on") {
       var nud = frNudges();
       if (nud.length) h += '<div class="fr-nudge">🔥 <b>' + frEsc((nud[0].prof && nud[0].prof.nick) || "Your friend") + '</b> did their workout! Your turn' + (nud.length > 1 ? " (+" + (nud.length - 1) + " more)" : "") + '. <button class="linkish" type="button" data-fr="go">Start a workout</button></div>';
@@ -8516,8 +8630,8 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
         else h += '<div class="fr-have"><label class="note" for="frCodeIn">Got a code from a friend?</label><div class="fr-inrow"><input id="frCodeIn" class="prof-in" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="ABC123" value="' + frEsc(FR.code) + '"><button class="btn cyan" type="button" data-fr="look"' + (FR.busy ? " disabled" : "") + '>Check</button></div>' + (FR.msg ? '<p class="note prof-err" style="margin:0">' + frEsc(FR.msg) + "</p>" : "") + "</div>";
       }
     }
-    h += '<p class="note" style="margin:0">No chat. Only friends you add see your nickname, animal, streaks and badges.</p>';
-    el.innerHTML = h;
+    h += '<p class="note" style="margin:0">No chat. Only friends you add see your streaks, badges and workouts.</p>';
+    el.innerHTML = h; socFrExtra(el);
   }
   function frClick(e) {
     var b = e.target.closest("[data-fr]"); if (!b) return;
@@ -8548,7 +8662,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     $("profCancel").addEventListener("click", function () { profClose(); profRender(); });
     $("profSave").addEventListener("click", profSave);
     $("profNickIn").addEventListener("keydown", function (e) { if (e.key === "Enter") profSave(); });
-    $("avPick").addEventListener("click", function (e) { var b = e.target.closest("[data-av]"); if (b) { profDraft.base = b.getAttribute("data-av"); profPickers(); } });
+    $("avPick").addEventListener("click", function (e) { var b = e.target.closest("[data-av]"); if (!b) return; var base = b.getAttribute("data-av"); if (!avOwns(base)) { shopBuy("av-" + base); return; } profDraft.base = base; profPickers(); });
     $("colPick").addEventListener("click", function (e) { var b = e.target.closest("[data-col]"); if (b) { profDraft.color = b.getAttribute("data-col"); profPickers(); } });
     // Account deleted: also remove my profile and invite (best effort). Friend pairs stay readable only by the friend until they remove them.
     $("acctDelYes").addEventListener("click", function () { var db = frDb(), me = frUid(); if (!db || !me) return; db.del("profiles", me).catch(function () {}); if (S.profile && S.profile.invite) db.del("invites", S.profile.invite.code).catch(function () {}); });
@@ -8562,6 +8676,407 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     }
     profRender(); frRefresh();
   }
+
+  // ---------- RANKINGS + SOCIAL (2026-12-07 day thread "Add rankings and social features", roadmap v7 items 1d + 1e) ----------
+  // WEEKLY LEAGUE: every signed-in user who moved this week joins a random group of up to 30 (nickname + picture + XP only).
+  //   Week = Mon 00:00 to Sun 23:59 Malaysia time. League XP = the week's XP (day pts capped at 1200 a day + check-in XP). Top 3 get a medal (S.medals).
+  //   Data: leagueMeta/{wk} = { g, c } (newest group + its size), leagues/{wk}_{g} = { m: { uid: { nick, av, xp, at } } } (you write only your own key).
+  // FRIENDS RANKING: friends' weekly XP from profiles/{uid}.wk (frProfileData). FEED: feed/{uid} = { items: [{ id, k, v, at }], h5: { friendUid: [itemIds] } }
+  //   written by the owner (moved minutes per day, streak milestones, badges, medals; never health data), readable by friends; friends add only their own high-fives.
+  // FIND FRIENDS: users_public/{uid} = { nick, nickLower, handle, handleLower, avatar, streak } only while "Let people find me" is on (default on).
+  //   Search needs 3+ letters, max 20 results. Add friend = requests/{from_to}; the other person accepts (creates pairs/{id} with code "req"), says no or blocks.
+  // QR: "My QR" draws the invite link (MOVE_SITE#friend=CODE) as a QR code made right here (no outside server); "Scan code" uses the camera (BarcodeDetector) after a tap.
+  // NEW S keys: league { w, g, done, rank }, medals { g, s, b }, medalLast { w, k }, findMe (false = hidden), socShare (false = don't post), socAt { itemId: ms }.
+  var LG_MAX = 30, LG_DAYCAP = 1200;
+  var SOC = { tab: "league", lg: { state: "", doc: null, id: "", err: "" }, pushedXp: -1, feed: null, feedAt: 0, feedBusy: false, pub: "", posted: "", find: false, q: "", res: null, msg: "", reqIn: [], reqOut: {}, reqAt: 0, blocks: null, busy: false, qrWant: false, scan: null };
+  // ---- QR code maker (byte mode, error level M, versions 1 to 9) ----
+  var QR = (function () {
+    var ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22], BLK = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5];
+    function raw(v) { var r = (16 * v + 128) * v + 64; if (v >= 2) { var n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; }
+    function cap(v) { return Math.floor(raw(v) / 8) - ECC[v] * BLK[v]; }
+    function mul(x, y) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 255; }
+    function div(d) { var r = []; for (var i = 0; i < d; i++) r.push(0); r[d - 1] = 1; var root = 1; for (i = 0; i < d; i++) { for (var j = 0; j < d; j++) { r[j] = mul(r[j], root); if (j + 1 < d) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; }
+    function rem(data, dv) { var r = dv.map(function () { return 0; }); data.forEach(function (b) { var f = b ^ r.shift(); r.push(0); dv.forEach(function (c, i) { r[i] ^= mul(c, f); }); }); return r; }
+    function align(v) { if (v === 1) return []; var n = Math.floor(v / 7) + 2, step = Math.ceil((v * 4 + 4) / (n * 2 - 2)) * 2, r = [6]; for (var p = v * 4 + 10; r.length < n; p -= step) r.splice(1, 0, p); return r; }
+    function make(text) {
+      var bytes = unescape(encodeURIComponent(text)).split("").map(function (c) { return c.charCodeAt(0); }), v = 1;
+      while (v < 9 && 4 + 8 + bytes.length * 8 > cap(v) * 8) v++;
+      if (4 + 8 + bytes.length * 8 > cap(v) * 8) return null;
+      var bits = [], put = function (val, n) { for (var i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+      put(4, 4); put(bytes.length, 8); bytes.forEach(function (b) { put(b, 8); });
+      var cb = cap(v) * 8; put(0, Math.min(4, cb - bits.length)); put(0, (8 - bits.length % 8) % 8);
+      for (var pad = 0xEC; bits.length < cb; pad ^= 0xEC ^ 0x11) put(pad, 8);
+      var data = []; for (var i = 0; i < bits.length; i += 8) { var x = 0; for (var j = 0; j < 8; j++) x = (x << 1) | bits[i + j]; data.push(x); }
+      var nb = BLK[v], el = ECC[v], rc = Math.floor(raw(v) / 8), ns = nb - rc % nb, sl = Math.floor(rc / nb), dv = div(el), blocks = [], k = 0;
+      for (i = 0; i < nb; i++) { var d = data.slice(k, k + sl - el + (i < ns ? 0 : 1)); k += d.length; var e = rem(d, dv); if (i < ns) d.push(0); blocks.push(d.concat(e)); }
+      var all = []; for (i = 0; i < blocks[0].length; i++) for (j = 0; j < nb; j++) if (i !== sl - el || j >= ns) all.push(blocks[j][i]);
+      var n = v * 4 + 17, M = [], F = [];
+      for (i = 0; i < n; i++) { M.push(new Array(n).fill(false)); F.push(new Array(n).fill(false)); }
+      function set(x, y, on) { M[y][x] = on; F[y][x] = true; }
+      for (i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+      [[3, 3], [n - 4, 3], [3, n - 4]].forEach(function (c) { for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) { var xx = c[0] + dx, yy = c[1] + dy, dd = Math.max(Math.abs(dx), Math.abs(dy)); if (xx >= 0 && xx < n && yy >= 0 && yy < n) set(xx, yy, dd !== 2 && dd !== 4); } });
+      var ap = align(v), last = ap.length - 1;
+      ap.forEach(function (a, ia) { ap.forEach(function (b, ib) { if ((ia === 0 && ib === 0) || (ia === 0 && ib === last) || (ia === last && ib === 0)) return; for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) set(a + dx, b + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }); });
+      function fmt(mask) {
+        var dd = mask, r = dd; for (var q = 0; q < 10; q++) r = (r << 1) ^ ((r >>> 9) * 0x537); var b = ((dd << 10) | r) ^ 0x5412, bit = function (q) { return ((b >>> q) & 1) !== 0; };
+        for (q = 0; q <= 5; q++) set(8, q, bit(q)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+        for (q = 9; q < 15; q++) set(14 - q, 8, bit(q)); for (q = 0; q < 8; q++) set(n - 1 - q, 8, bit(q)); for (q = 8; q < 15; q++) set(8, n - 15 + q, bit(q)); set(8, n - 8, true);
+      }
+      fmt(0);
+      if (v >= 7) { var r7 = v; for (i = 0; i < 12; i++) r7 = (r7 << 1) ^ ((r7 >>> 11) * 0x1F25); var vb = (v << 12) | r7; for (i = 0; i < 18; i++) { var bt = ((vb >>> i) & 1) !== 0, a = n - 11 + i % 3, b = Math.floor(i / 3); set(a, b, bt); set(b, a, bt); } }
+      var bi = 0;
+      for (var right = n - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (var vert = 0; vert < n; vert++) for (j = 0; j < 2; j++) { var xx = right - j, up = ((right + 1) & 2) === 0, yy = up ? n - 1 - vert : vert; if (!F[yy][xx] && bi < all.length * 8) { M[yy][xx] = ((all[bi >>> 3] >>> (7 - (bi & 7))) & 1) !== 0; bi++; } } }
+      var MASKS = [function (x, y) { return (x + y) % 2 === 0; }, function (x, y) { return y % 2 === 0; }, function (x) { return x % 3 === 0; }, function (x, y) { return (x + y) % 3 === 0; },
+        function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; }, function (x, y) { return x * y % 2 + x * y % 3 === 0; }, function (x, y) { return (x * y % 2 + x * y % 3) % 2 === 0; }, function (x, y) { return ((x + y) % 2 + x * y % 3) % 2 === 0; }];
+      function flip(m) { for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (!F[y][x] && MASKS[m](x, y)) M[y][x] = !M[y][x]; }
+      function score() { var s = 0, dark = 0;
+        for (var y = 0; y < n; y++) { var run = 1, runc = 1; for (var x = 0; x < n; x++) { if (M[y][x]) dark++; if (x > 0) { if (M[y][x] === M[y][x - 1]) { run++; if (run === 5) s += 3; else if (run > 5) s++; } else run = 1; if (M[x][y] === M[x - 1][y]) { runc++; if (runc === 5) s += 3; else if (runc > 5) s++; } else runc = 1; }
+          if (x < n - 1 && y < n - 1 && M[y][x] === M[y][x + 1] && M[y][x] === M[y + 1][x] && M[y][x] === M[y + 1][x + 1]) s += 3; } }
+        return s + Math.floor(Math.abs(dark * 20 - n * n * 10) / (n * n)) * 10; }
+      var best = 0, bs = Infinity;
+      for (var m = 0; m < 8; m++) { flip(m); fmt(m); var sc = score(); if (sc < bs) { bs = sc; best = m; } flip(m); }
+      flip(best); fmt(best);
+      return M;
+    }
+    function svg(text, cls) {
+      var M = make(text); if (!M) return "";
+      var n = M.length, w = n + 8, d = "";
+      for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (M[y][x]) d += "M" + (x + 4) + " " + (y + 4) + "h1v1h-1z";
+      return '<svg class="' + (cls || "qr") + '" viewBox="0 0 ' + w + " " + w + '" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="' + w + '" height="' + w + '" fill="#fff"/><path d="' + d + '" fill="#0B1220"/></svg>';
+    }
+    return { make: make, svg: svg };
+  })();
+  // ---- week + XP ----
+  function lgMonMs() { var d = new Date(Date.now() + 8 * 3600e3), wd = (d.getUTCDay() + 6) % 7; return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - wd); }
+  function lgWeek() { return "w" + new Date(lgMonMs()).toISOString().slice(0, 10); }
+  function lgEndsIn() { var ms = lgMonMs() - 8 * 3600e3 + 7 * 864e5 - Date.now(), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 3600e3); return d > 0 ? d + "d " + h + "h" : h > 0 ? h + "h" : Math.max(1, Math.floor(ms / 6e4)) + "m"; }
+  function weekXp() { var m = mondayOf(new Date()), t = 0; for (var i = 0; i < 7; i++) { var k = key(addDays(m, i)), d = S.days[k]; t += Math.min((d && d.pts) || 0, LG_DAYCAP) + ciXp(k); } return Math.round(t); }
+  function lgEntry() { var p = S.profile || {}; return { nick: p.nick || "Glow friend", av: myAv(), xp: weekXp(), at: Date.now() }; }
+  function socMedals() { var m = S.medals || {}; return (m.g ? "🥇" + m.g + " " : "") + (m.s ? "🥈" + m.s + " " : "") + (m.b ? "🥉" + m.b : ""); }
+  // ---- database helpers (real Firestore, or the fake one in tests) ----
+  var SOC_FS = {
+    q: function (col, field, op, val, lim) {
+      var r = FB.db.collection(col); r = op === "pre" ? r.where(field, ">=", val).where(field, "<=", val + "") : r.where(field, op, val);
+      return r.limit(lim || 20).get().then(function (s) { var a = []; s.forEach(function (d) { var x = d.data(); x.id = d.id; a.push(x); }); return a; });
+    },
+    join: function (wk) {
+      var ref = FB.db.collection("leagueMeta").doc(wk);
+      return FB.db.runTransaction(function (t) { return t.get(ref).then(function (d) { var m = d.exists ? d.data() : null, n = !m ? { g: 1, c: 1 } : m.c >= LG_MAX ? { g: m.g + 1, c: 1 } : { g: m.g, c: m.c + 1 }; t.set(ref, n); return n.g; }); });
+    }
+  };
+  function socDb() { var d = frDb(); if (!d) return null; return d === FR_FS ? Object.assign({}, FR_FS, SOC_FS) : d; }
+  function socOn() { return FR && FR.state === "on" && !!(S.profile && S.profile.nick) && !!frUid() && !!socDb(); }
+  function socErr(e) { return e && e.code === "permission-denied" ? "soon" : "offline"; }
+  // ---- league ----
+  function lgId() { return S.league ? S.league.w + "_" + S.league.g : ""; }
+  function lgRefresh() {
+    var L = SOC.lg, me = frUid(), db = socDb(), wk = lgWeek();
+    if (!CLOUD_OK && !FR.db) { L.state = "site"; return lgPaint(); }
+    if (!me) { L.state = "signin"; return lgPaint(); }
+    if (FR.state === "soon") { L.state = "soon"; return lgPaint(); }
+    if (!db || FR.state !== "on") { L.state = "loading"; return lgPaint(); }
+    if (!(S.profile && S.profile.nick)) { L.state = "noprof"; return lgPaint(); }
+    if (S.league && S.league.w !== wk && !S.league.done) return lgSettle(db, me).then(lgRefresh, lgRefresh);
+    if (S.league && S.league.w === wk) { L.state = L.doc ? "on" : "loading"; lgPaint(); return lgLoad(db, me); }
+    if (weekXp() <= 0) { L.state = "nojoin"; return lgPaint(); }
+    if (L.joining) return; L.joining = true; L.state = "loading"; lgPaint();
+    db.join(wk).then(function (g) {
+      L.joining = false; S.league = { w: wk, g: g }; save(); SOC.pushedXp = -1;
+      return lgPush(true).then(function () { return lgLoad(db, me); });
+    }, function (e) { L.joining = false; L.state = socErr(e); lgPaint(); });
+  }
+  function lgLoad(db, me) {
+    var L = SOC.lg, id = lgId();
+    return db.get("leagues", id).then(function (doc) {
+      L.doc = doc || { m: {} }; L.id = id;
+      var mine = L.doc.m && L.doc.m[me]; if (!mine || mine.xp !== weekXp()) { SOC.pushedXp = -1; lgPush(); }
+      L.state = "on"; lgPaint();
+    }, function (e) { L.state = socErr(e); lgPaint(); });
+  }
+  function lgPush(force) {
+    var db = socDb(), me = frUid(), wk = lgWeek(); if (!db || !me || !S.league || S.league.w !== wk) return Promise.resolve();
+    var e = lgEntry(); if (!force && e.xp === SOC.pushedXp) return Promise.resolve(); SOC.pushedXp = e.xp;
+    var m = {}; m[me] = e;
+    return db.set("leagues", lgId(), { m: m }, true).then(function () { var L = SOC.lg; if (L.doc && L.id === lgId()) { L.doc.m = L.doc.m || {}; L.doc.m[me] = e; lgPaint(); } }, function () { SOC.pushedXp = -1; });
+  }
+  function lgRows(doc) { var m = (doc && doc.m) || {}; return Object.keys(m).map(function (u) { var x = m[u]; return { uid: u, nick: x.nick, av: x.av, xp: x.xp || 0 }; }).sort(function (a, b) { return b.xp - a.xp || (a.nick > b.nick ? 1 : -1); }); }
+  // A new week started: look at last week's group once, give a medal to the top 3.
+  function lgSettle(db, me) {
+    var old = S.league;
+    return db.get("leagues", old.w + "_" + old.g).then(function (doc) {
+      var rows = lgRows(doc), r = 0; rows.forEach(function (x, i) { if (x.uid === me) r = i + 1; });
+      var mine = rows[r - 1]; S.league = { w: old.w, g: old.g, done: 1, rank: r };
+      if (r && r <= 3 && mine && mine.xp > 0) {
+        S.medals = S.medals || {}; var k = ["g", "s", "b"][r - 1]; S.medals[k] = (S.medals[k] || 0) + 1;
+        S.socAt = S.socAt || {}; S.socAt["m" + old.w] = Date.now(); S.medalLast = { w: old.w, k: k };
+        later("You won " + ["🥇 gold", "🥈 silver", "🥉 bronze"][r - 1] + " in last week's league!"); try { confetti(60); } catch (e) {}
+      }
+      save(); SOC.lg.doc = null;
+    }, function () { S.league = { w: old.w, g: old.g, done: 1 }; save(); });
+  }
+  function lgRowHtml(x, i, me) {
+    var medal = i < 3 && x.xp > 0 ? ["🥇", "🥈", "🥉"][i] : String(i + 1);
+    return '<li class="lg-row' + (x.uid === me ? " me" : "") + '"><span class="lg-rk">' + medal + '</span>' + avatarSvg(x.av, "av sm") + '<b class="lg-nk">' + frEsc(x.nick || "Glow friend") + '</b><span class="lg-xp">' + (x.xp || 0) + ' XP</span></li>';
+  }
+  function lgPaint() {
+    var el = $("lgBody"); if (!el) return;
+    var L = SOC.lg, me = frUid(), h = "", t = SOC.tab;
+    $("lgTabs") && Array.prototype.forEach.call($("lgTabs").children, function (b) { var on = b.getAttribute("data-lgtab") === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
+    $("lgEnds").textContent = "Ends in " + lgEndsIn();
+    var md = socMedals(); $("lgMedals").textContent = md; $("lgMedals").hidden = !md;
+    if (t === "league") {
+      if (L.state === "site") h = '<div class="lg-empty"><span>🏆</span><p>Leagues work on our website.</p><a class="btn" href="' + MOVE_SITE + '" target="_blank" rel="noopener">Open Glow Up</a></div>';
+      else if (L.state === "signin") h = '<div class="lg-empty"><span>🏆</span><p>Sign in to join a weekly league.</p><button class="btn" type="button" data-lg="signin">Sign in</button></div>';
+      else if (L.state === "noprof") h = '<div class="lg-empty"><span>🙂</span><p>Pick a nickname first. That\'s all others see.</p><button class="btn" type="button" data-lg="prof">Make my profile</button></div>';
+      else if (L.state === "soon") h = '<div class="lg-empty"><span>🏆</span><p><b>Coming soon!</b> Leagues open in a few days.</p></div>';
+      else if (L.state === "offline") h = '<div class="lg-empty"><span>📶</span><p>Could not load the league.</p><button class="btn ghost" type="button" data-lg="retry">Try again</button></div>';
+      else if (L.state === "nojoin") h = '<div class="lg-empty"><span>🏆</span><p>Do 1 workout to join this week\'s league.</p><button class="btn" type="button" data-lg="go">Start a workout</button></div>';
+      else if (L.state === "on") {
+        var rows = lgRows(L.doc); if (!rows.some(function (x) { return x.uid === me; })) rows.push({ uid: me, nick: (S.profile || {}).nick, av: myAv(), xp: weekXp() }), rows = rows.sort(function (a, b) { return b.xp - a.xp; });
+        h = '<ol class="lg-list">' + rows.map(function (x, i) { return lgRowHtml(x, i, me); }).join("") + '</ol><p class="note lg-foot">Every move counts. See you next week 💚</p>';
+      } else h = '<p class="note">Loading...</p>';
+    } else if (t === "friends") {
+      if (FR.state !== "on" || !(S.profile && S.profile.nick)) h = '<div class="lg-empty"><span>👯</span><p>Add friends to race them each week.</p><button class="btn" type="button" data-lg="friends">Friends</button></div>';
+      else {
+        var wk = lgWeek(), list = [{ uid: me, nick: S.profile.nick, av: myAv(), xp: weekXp() }].concat(FR.friends.map(function (f) { var x = f.prof || {}; return { uid: f.other, nick: x.nick, av: x.avatar, xp: x.wk && x.wk.id === wk ? x.wk.xp || 0 : 0 }; }));
+        list.sort(function (a, b) { return b.xp - a.xp; });
+        h = '<ol class="lg-list">' + list.map(function (x, i) { return lgRowHtml(x, i, me); }).join("") + "</ol>" + (FR.friends.length ? "" : '<div class="lg-empty sm"><p>Just you so far.</p><button class="btn" type="button" data-lg="friends">Add a friend</button></div>');
+      }
+    } else h = feedHtml();
+    el.innerHTML = h;
+  }
+  // ---- feed + high-fives ----
+  var FEED_MILES = [3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 365];
+  function feedMine() {
+    var it = [], now = Date.now(), at = S.socAt = S.socAt || {}, stamp = function (id, fb) { if (!at[id]) at[id] = fb || now; return at[id]; };
+    for (var i = 0; i < 7; i++) { var k = key(addDays(new Date(), -i)); if (moved(k)) it.push({ id: "d" + k, k: "d", v: Math.round(minsOn(k)), at: stamp("d" + k, i ? new Date(k + "T18:00:00").getTime() : now) }); }
+    var s = streak(); if (FEED_MILES.indexOf(s) >= 0) it.push({ id: "s" + s, k: "s", v: s, at: stamp("s" + s) });
+    Object.keys(S.seenBadges || {}).forEach(function (b) { var d = S.seenBadges[b]; if (typeof d === "string" && daysSince(d) < 7 && frBadgeName(b)) it.push({ id: "b" + b, k: "b", v: b, at: stamp("b" + b, d === todayKey() ? now : new Date(d + "T18:00:00").getTime()) }); });
+    var ml = S.medalLast; if (ml && at["m" + ml.w] && now - at["m" + ml.w] < 7 * 864e5) it.push({ id: "m" + ml.w, k: "m", v: ml.k, at: at["m" + ml.w] });
+    Object.keys(at).forEach(function (id) { if (now - at[id] > 14 * 864e5) delete at[id]; });
+    return it.sort(function (a, b) { return b.at - a.at; }).slice(0, 15);
+  }
+  function feedPost() {
+    var db = socDb(), me = frUid(); if (!socOn()) return;
+    var items = S.socShare === false ? [] : feedMine(), k = JSON.stringify(items);
+    if (k === SOC.posted) return; SOC.posted = k;
+    db.set("feed", me, { items: items, updated: Date.now() }, true).catch(function () { SOC.posted = ""; });
+  }
+  function feedLoad(force) {
+    var db = socDb(), me = frUid(); if (!socOn() || SOC.feedBusy) return;
+    if (!force && SOC.feed && Date.now() - SOC.feedAt < 60e3) return;
+    SOC.feedBusy = true;
+    var who = [{ uid: me, prof: { nick: S.profile.nick, avatar: myAv() } }].concat(FR.friends.map(function (f) { return { uid: f.other, prof: f.prof || {} }; }));
+    Promise.all(who.map(function (w) { return db.get("feed", w.uid).then(function (d) { return { w: w, d: d }; }, function () { return { w: w, d: null }; }); })).then(function (list) {
+      SOC.feedBusy = false; SOC.feedAt = Date.now(); SOC.feed = list; if (SOC.tab === "feed") lgPaint();
+    });
+  }
+  function feedTxt(it) {
+    if (it.k === "d") return "moved " + it.v + " min 💪";
+    if (it.k === "s") return "hit a " + it.v + "-day streak 🔥";
+    if (it.k === "b") return "earned the " + frBadgeName(it.v) + " badge 🏅";
+    if (it.k === "m") return "won " + ({ g: "🥇 gold", s: "🥈 silver", b: "🥉 bronze" }[it.v] || "a medal") + " in the league";
+    return "";
+  }
+  function h5Count(d, id) { var h = (d && d.h5) || {}; return Object.keys(h).filter(function (u) { return (h[u] || []).indexOf(id) >= 0; }).length; }
+  function feedHtml() {
+    if (!socOn()) return '<div class="lg-empty"><span>🙌</span><p>Add friends to see their wins and give high-fives.</p><button class="btn" type="button" data-lg="friends">Friends</button></div>';
+    if (!SOC.feed) { feedLoad(); return '<p class="note">Loading...</p>'; }
+    var me = frUid(), mineD = null, rows = [], wk = Date.now() - 7 * 864e5;
+    SOC.feed.forEach(function (x) { if (x.w.uid === me) { mineD = x.d; return; } ((x.d && x.d.items) || []).forEach(function (it) { if (it.at > wk && feedTxt(it)) rows.push({ who: x.w, d: x.d, it: it }); }); });
+    rows.sort(function (a, b) { return b.it.at - a.it.at; }); rows = rows.slice(0, 20);
+    var got = 0; ((mineD && mineD.items) || []).forEach(function (it) { got += h5Count(mineD, it.id); });
+    var h = got ? '<p class="fd-got">🙌 <b>' + got + '</b> high-five' + (got === 1 ? "" : "s") + ' from friends this week</p>' : "";
+    if (!rows.length) h += '<div class="lg-empty sm"><span>🙌</span><p>' + (FR.friends.length ? "No news from friends yet this week." : "Add friends to see their wins.") + '</p>' + (FR.friends.length ? "" : '<button class="btn" type="button" data-lg="friends">Add a friend</button>') + "</div>";
+    else h += '<ul class="fd-list">' + rows.map(function (r) {
+      var mine = ((r.d.h5 || {})[me] || []).indexOf(r.it.id) >= 0, n = h5Count(r.d, r.it.id);
+      return '<li class="fd-row">' + avatarSvg(r.who.prof.avatar, "av sm") + '<span class="fd-t"><b>' + frEsc(r.who.prof.nick || "Friend") + "</b> " + frEsc(feedTxt(r.it)) + '<small>' + frEsc(socAgo(r.it.at)) + '</small></span><button class="fd-h5' + (mine ? " on" : "") + '" type="button" data-h5="' + frEsc(r.who.uid) + '" data-it="' + frEsc(r.it.id) + '"' + (mine ? ' aria-pressed="true"' : "") + ' aria-label="High-five">🙌' + (n ? " " + n : "") + "</button></li>";
+    }).join("") + "</ul>";
+    return h + '<p class="note lg-foot">Only friends see this. Just workouts and badges.</p>';
+  }
+  function socAgo(ms) { var m = Math.floor((Date.now() - ms) / 6e4); return m < 60 ? (m < 2 ? "just now" : m + " min ago") : m < 1440 ? Math.floor(m / 60) + "h ago" : Math.floor(m / 1440) + "d ago"; }
+  function feedH5(uid, id) {
+    var db = socDb(), me = frUid(), x = (SOC.feed || []).filter(function (f) { return f.w.uid === uid; })[0]; if (!db || !x || !x.d) return;
+    x.d.h5 = x.d.h5 || {}; var list = (x.d.h5[me] || []).slice(); if (list.indexOf(id) >= 0) return;
+    list.push(id); list = list.slice(-30); x.d.h5[me] = list; lgPaint();
+    var h = {}; h[me] = list;
+    db.set("feed", uid, { h5: h }, true).then(function () { toast("High-five sent 🙌"); }, function () { x.d.h5[me] = list.filter(function (q) { return q !== id; }); lgPaint(); toast("Could not send it right now."); });
+  }
+  // ---- find friends: search, requests ----
+  function socPub() {
+    var db = socDb(), me = frUid(); if (!socOn()) return;
+    var p = S.profile;
+    if (S.findMe === false) { if (SOC.pub !== "off") { SOC.pub = "off"; db.del("users_public", me).catch(function () { SOC.pub = ""; }); } return; }
+    var d = { nick: p.nick, nickLower: String(p.nick).toLowerCase(), handle: p.handle || "", handleLower: String(p.handle || "").toLowerCase(), avatar: frProfileData().avatar, streak: streak(), updated: Date.now() };
+    var k = JSON.stringify([d.nick, d.handle, d.avatar, d.streak]); if (k === SOC.pub) return; SOC.pub = k;
+    db.set("users_public", me, d).catch(function () { SOC.pub = ""; });
+  }
+  function socReqLoad(force) {
+    var db = socDb(), me = frUid(); if (!socOn()) return;
+    if (!force && Date.now() - SOC.reqAt < 30e3) return; SOC.reqAt = Date.now();
+    Promise.all([db.q("requests", "to", "==", me, 20), db.q("requests", "from", "==", me, 20)]).then(function (r) {
+      var fr = {}; FR.friends.forEach(function (f) { fr[f.other] = 1; });
+      SOC.reqIn = r[0].filter(function (x) { if (fr[x.from]) { db.del("requests", x.id).catch(function () {}); return false; } return true; });
+      SOC.reqOut = {}; r[1].forEach(function (x) { if (fr[x.to]) db.del("requests", x.id).catch(function () {}); else SOC.reqOut[x.to] = 1; });
+      frPaint();
+    }, function () {});
+  }
+  function socSearch(raw) {
+    var db = socDb(), me = frUid(), q = String(raw || "").trim().toLowerCase(); SOC.q = raw; SOC.res = null; SOC.msg = "";
+    if (q.replace(/^@/, "").length < 3) { SOC.msg = "Type 3 or more letters."; return frPaint(); }
+    if (!db) return;
+    SOC.busy = true; frPaint();
+    var blk = SOC.blocks ? Promise.resolve(SOC.blocks) : db.q("blocks", "by", "==", me, 50).then(function (a) { SOC.blocks = a.map(function (b) { return b.blocked; }); return SOC.blocks; }, function () { return []; });
+    blk.then(function (bl) { return db.q("users_public", q[0] === "@" ? "handleLower" : "nickLower", "pre", q, 20).then(function (a) {
+      SOC.busy = false; SOC.res = a.filter(function (x) { return x.id !== me && bl.indexOf(x.id) < 0; }); if (!SOC.res.length) SOC.msg = "Nobody found. Check the spelling, or ask for their code."; frPaint();
+    }); }).catch(function (e) { SOC.busy = false; SOC.msg = e && e.code === "permission-denied" ? "Search opens soon. Use a code for now." : "Could not search right now."; frPaint(); });
+  }
+  function socAdd(uid) {
+    var db = socDb(), me = frUid(), x = (SOC.res || []).filter(function (r) { return r.id === uid; })[0]; if (!db || !x) return;
+    var back = SOC.reqIn.filter(function (r) { return r.from === uid; })[0]; if (back) return socAccept(back.id);
+    if (FR.friends.length >= FR_MAX) { toast("You have " + FR_MAX + " friends. Remove one to add someone new."); return; }
+    var p = S.profile; SOC.reqOut[uid] = 1; frPaint();
+    db.set("requests", me + "_" + uid, { from: me, to: uid, nick: p.nick, handle: p.handle || "", avatar: frProfileData().avatar, at: Date.now() }).then(function () { toast("Request sent! They tap Accept to be friends."); }, function () { toast("Request sent!"); });
+  }
+  function socAccept(rid) {
+    var db = socDb(), me = frUid(), r = SOC.reqIn.filter(function (x) { return x.id === rid; })[0]; if (!db || !r || SOC.busy) return;
+    if (FR.friends.length >= FR_MAX) { toast("You have " + FR_MAX + " friends. Remove one to add someone new."); return; }
+    var ids = [me, r.from].sort(), days = {}; if (moved(todayKey())) days[me] = todayKey();
+    SOC.busy = true; frPaint();
+    db.set("pairs", ids.join("_"), { members: ids, by: me, inviter: r.from, code: "req", days: days, streak: 0, best: 0, last: "", created: Date.now(), updated: Date.now() }).then(function () {
+      SOC.busy = false; db.del("requests", rid).catch(function () {}); SOC.reqIn = SOC.reqIn.filter(function (x) { return x.id !== rid; });
+      toast("You and " + (r.nick || "your friend") + " are friends now! 🔥"); try { confetti(40); } catch (e) {} frLoad();
+    }, function () { SOC.busy = false; toast("Could not add this friend right now."); frPaint(); });
+  }
+  function socDecline(rid, block) {
+    var db = socDb(), me = frUid(), r = SOC.reqIn.filter(function (x) { return x.id === rid; })[0]; if (!db || !r) return;
+    SOC.reqIn = SOC.reqIn.filter(function (x) { return x.id !== rid; }); frPaint();
+    var first = block ? db.set("blocks", me + "_" + r.from, { by: me, blocked: r.from, at: Date.now() }) : Promise.resolve();
+    first.then(function () { if (block && SOC.blocks) SOC.blocks.push(r.from); return db.del("requests", rid); }).then(function () { toast(block ? "Blocked. They can't ask again." : "OK, request removed."); }, function () {});
+  }
+  // ---- QR + scan ----
+  function socOv(html) {
+    var o = $("socOv"); if (!o) { o = document.createElement("div"); o.id = "socOv"; o.className = "soc-ov"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); document.body.appendChild(o); o.addEventListener("click", socClick); }
+    o.innerHTML = '<div class="card soc-box">' + html + "</div>"; o.hidden = false;
+  }
+  function socClose() { var o = $("socOv"); if (o) { o.hidden = true; o.innerHTML = ""; } scanStop(); }
+  function socQr() {
+    var inv = S.profile && S.profile.invite && S.profile.invite.exp > Date.now() ? S.profile.invite : null;
+    if (!inv) { SOC.qrWant = true; frMakeInvite(false); return; }
+    socOv('<b class="soc-h">My QR code</b>' + QR.svg(frLink(inv.code), "qr") + '<b class="fr-big">' + frEsc(inv.code) + '</b><p class="note">Your friend scans it with Glow Up or their phone camera.<br>Works for 7 days. Only show friends you know.</p><button class="btn block" type="button" data-soc="close">Done</button>');
+  }
+  function scanStop() { var s = SOC.scan; SOC.scan = null; if (s) { clearInterval(s.t); if (s.st) s.st.getTracks().forEach(function (t) { t.stop(); }); } }
+  function scanFound(txt) {
+    var m = /friend=([A-Za-z0-9]{6})/.exec(txt || "") || /^([A-Za-z0-9]{6})$/.exec(String(txt || "").trim()); if (!m) return false;
+    socClose(); var c = $("frCard"); foldOpen(c); if (c) c.scrollIntoView({ block: "start", behavior: "smooth" });
+    FR.code = m[1].toUpperCase(); frLookup(FR.code); return true;
+  }
+  function socScan() {
+    var can = "BarcodeDetector" in window && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+    if (!can) { socOv('<b class="soc-h">Scan a friend\'s code</b><p class="soc-big">📷</p><p>Open your phone\'s <b>camera app</b> and point it at their QR code. Tap the link and Glow Up opens with the code ready.</p><p class="note">Or type their 6-letter code in the Friends box.</p><button class="btn block" type="button" data-soc="close">OK</button>'); return; }
+    socOv('<b class="soc-h">Point at a Glow Up QR code</b><div class="scan-box"><video id="scanV" playsinline muted></video><i></i></div><p class="note">The camera only looks for the code. Nothing is saved.</p><button class="btn ghost block" type="button" data-soc="close">Cancel</button>');
+    var det; try { det = new BarcodeDetector({ formats: ["qr_code"] }); } catch (e) { det = null; }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false }).then(function (st) {
+      var v = $("scanV"); if (!v || !det) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
+      SOC.scan = { st: st }; v.srcObject = st; v.play().catch(function () {});
+      SOC.scan.t = setInterval(function () { if (!SOC.scan || v.readyState < 2) return; det.detect(v).then(function (a) { for (var i = 0; i < a.length; i++) if (scanFound(a[i].rawValue)) return; }, function () {}); }, 350);
+    }, function () { socOv('<b class="soc-h">Camera not allowed</b><p>Use your phone\'s camera app to scan the code, or type the 6-letter code.</p><button class="btn block" type="button" data-soc="close">OK</button>'); });
+  }
+  // ---- Friends card extras (called at the end of frPaint) ----
+  function socFrExtra(el) {
+    if (typeof SOC === "undefined" || !SOC || !el) return;
+    if (SOC.qrWant && S.profile && S.profile.invite && S.profile.invite.exp > Date.now()) { SOC.qrWant = false; setTimeout(socQr, 0); }
+    var seen = FR.state + ":" + FR.friends.length + ":" + frUid(); if (seen !== SOC.frSeen) { SOC.frSeen = seen; setTimeout(function () { lgRefresh(); socOnSave(); }, 0); }
+    if (!socOn()) return;
+    socReqLoad(false);
+    var top = "";
+    SOC.reqIn.forEach(function (r) { top += '<div class="fr-look soc-req">' + avatarSvg(r.avatar, "av sm") + '<span class="fr-who"><b>' + frEsc(r.nick || "Someone") + '</b><small>' + frEsc(r.handle || "") + '</small><small>wants to be friends</small></span><div class="qnav"><button class="btn" type="button" data-soc="acc" data-rid="' + frEsc(r.id) + '">Accept</button><button class="btn ghost" type="button" data-soc="no" data-rid="' + frEsc(r.id) + '">No thanks</button><button class="btn ghost" type="button" data-soc="blk" data-rid="' + frEsc(r.id) + '">Block</button></div></div>'; });
+    var h = top + '<div class="soc-acts"><button class="soc-tile" type="button" data-soc="find" aria-expanded="' + SOC.find + '"><i>🔍</i><span>Find</span></button><button class="soc-tile" type="button" data-soc="scan"><i>📷</i><span>Scan code</span></button><button class="soc-tile" type="button" data-soc="qr"><i>🔳</i><span>My QR</span></button></div>';
+    if (SOC.find) {
+      h += '<div class="fr-have"><div class="fr-inrow"><input id="socQ" class="prof-in" maxlength="20" autocomplete="off" placeholder="Nickname or @handle" value="' + frEsc(SOC.q) + '"><button class="btn cyan" type="button" data-soc="go"' + (SOC.busy ? " disabled" : "") + '>Search</button></div>';
+      if (SOC.msg) h += '<p class="note" style="margin:0">' + frEsc(SOC.msg) + "</p>";
+      if (SOC.res && SOC.res.length) {
+        var fr = {}; FR.friends.forEach(function (f) { fr[f.other] = 1; });
+        h += '<div class="fr-list">' + SOC.res.map(function (x) {
+          var st = fr[x.id] ? '<span class="soc-ok">Friends ✓</span>' : SOC.reqOut[x.id] ? '<span class="soc-ok">Sent</span>' : '<button class="btn sm" type="button" data-soc="add" data-uid="' + frEsc(x.id) + '">Add</button>';
+          return '<div class="fr-row soc-res">' + avatarSvg(x.avatar, "av sm") + '<span class="fr-who"><b>' + frEsc(x.nick) + '</b><small>' + frEsc(x.handle || "") + " · 🔥 " + (+x.streak || 0) + "</small></span>" + st + "</div>";
+        }).join("") + "</div>";
+      }
+      h += "</div>";
+    }
+    el.insertAdjacentHTML("afterbegin", h);
+    h = '<label class="soc-sw"><input type="checkbox" data-soc="findme"' + (S.findMe === false ? "" : " checked") + '> Let people find me by nickname</label><label class="soc-sw"><input type="checkbox" data-soc="share"' + (S.socShare === false ? "" : " checked") + '> Show my workouts to friends</label>';
+    var last = el.lastElementChild; if (last) last.insertAdjacentHTML("beforebegin", h); else el.insertAdjacentHTML("beforeend", h);
+  }
+  function socClick(e) {
+    var b = e.target.closest("[data-soc],[data-lg],[data-lgtab],[data-h5]"); if (!b) { if (e.target.id === "socOv") socClose(); return; }
+    if (b.hasAttribute("data-lgtab")) { SOC.tab = b.getAttribute("data-lgtab"); if (SOC.tab === "feed") feedLoad(false); lgPaint(); return; }
+    if (b.hasAttribute("data-h5")) { feedH5(b.getAttribute("data-h5"), b.getAttribute("data-it")); return; }
+    var lg = b.getAttribute("data-lg");
+    if (lg === "signin") acctSignIn();
+    else if (lg === "prof") profOpen();
+    else if (lg === "retry") { SOC.lg.doc = null; lgRefresh(); }
+    else if (lg === "go") { show("today"); scrollTo(0, 0); }
+    else if (lg === "friends") { var c = $("frCard"); foldOpen(c); if (c) c.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    var a = b.getAttribute("data-soc"); if (!a) return;
+    if (a === "close") socClose();
+    else if (a === "qr") socQr();
+    else if (a === "scan") socScan();
+    else if (a === "find") { SOC.find = !SOC.find; frPaint(); if (SOC.find) setTimeout(function () { var i = $("socQ"); if (i) i.focus(); }, 0); }
+    else if (a === "go") socSearch(($("socQ") || {}).value);
+    else if (a === "add") socAdd(b.getAttribute("data-uid"));
+    else if (a === "acc") socAccept(b.getAttribute("data-rid"));
+    else if (a === "no") socDecline(b.getAttribute("data-rid"), false);
+    else if (a === "blk") socDecline(b.getAttribute("data-rid"), true);
+    else if (a === "findme") { S.findMe = b.checked ? true : false; save(); socPub(); }
+    else if (a === "share") { S.socShare = b.checked ? true : false; save(); feedPost(); }
+  }
+  // Called from frOnSave (after every save while friends are on) and when the friends list loads.
+  function socOnSave() { if (typeof SOC === "undefined" || !SOC || !socOn()) return; socPub(); feedPost(); lgPush(false); }
+  (function socInit() {
+    var st = document.createElement("style");
+    st.textContent = [
+      ".lg-card{padding:16px}.lg-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.lg-head h3{margin:0;font-size:1.15rem}",
+      ".lg-meta{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted);font-weight:700}.lg-meta b{color:var(--text)}",
+      ".lg-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 8px}",
+      ".lg-tabs button{font:inherit;font-weight:800;font-size:.9rem;padding:10px 6px;border-radius:12px;border:2px solid #E5E7EB;border-bottom-width:4px;background:#fff;color:var(--muted);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}",
+      ".lg-tabs button:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}.lg-tabs button.on{border-color:#8BC34A;background:#F2FFD9;color:var(--text)}",
+      ".lg-list,.fd-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}",
+      ".lg-row,.fd-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px}.lg-row.me{background:#F2FFD9;box-shadow:inset 0 0 0 2px #B6FF00}",
+      ".lg-rk{width:28px;text-align:center;font-weight:800;color:var(--muted);flex:none;font-size:1rem}.lg-row .av,.fd-row .av{width:36px;height:36px;flex:none}",
+      ".lg-nk{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.lg-xp{font-weight:800;font-size:.9rem;color:var(--muted);flex:none}",
+      ".lg-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:12px 8px}.lg-empty>span{font-size:2.2rem;line-height:1}.lg-empty p{margin:0}.lg-empty.sm{padding:8px}",
+      ".lg-foot{text-align:center;margin:8px 0 0}.lg-medals{font-weight:800;font-size:.9rem}",
+      ".fd-t{flex:1;min-width:0;line-height:1.35}.fd-t small{display:block;color:var(--muted);font-size:.8rem}",
+      ".fd-h5{font:inherit;font-weight:800;border:2px solid #E5E7EB;border-bottom-width:4px;border-radius:12px;background:#fff;padding:6px 10px;min-height:44px;min-width:52px;cursor:pointer;flex:none;touch-action:manipulation;user-select:none;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}",
+      ".fd-h5:active{transform:scale(.97)}.fd-h5.on{background:#FFF4CC;border-color:#FFC400}.fd-got{margin:0 0 6px;text-align:center}",
+      ".soc-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}",
+      ".soc-tile{display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;font-weight:800;font-size:.85rem;padding:10px 4px;border:2px solid #E5E7EB;border-bottom-width:4px;border-radius:14px;background:#fff;color:var(--text);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}",
+      ".soc-tile i{font-style:normal;font-size:1.4rem;line-height:1}.soc-tile:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}",
+      ".soc-sw{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);min-height:32px}.soc-sw input{width:20px;height:20px;accent-color:#7CB800}",
+      ".soc-ok{font-weight:800;font-size:.85rem;color:var(--muted);flex:none}.soc-res{display:flex;align-items:center;gap:10px}.soc-res .fr-who{flex:1}",
+      ".btn.sm{padding:8px 14px;font-size:.9rem}",
+      ".soc-ov{position:fixed;inset:0;z-index:9700;background:rgba(11,18,32,.45);display:flex;align-items:center;justify-content:center;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom))}",
+      ".soc-ov[hidden]{display:none}.soc-box{width:min(380px,100%);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;animation:socIn 220ms cubic-bezier(0.23,1,0.32,1)}",
+      ".soc-box p{margin:0}.soc-h{font-size:1.15rem}.soc-big{font-size:2.6rem}.qr{width:min(260px,70vw);height:auto;border-radius:12px;box-shadow:0 0 0 1px #E5E7EB}",
+      ".scan-box{position:relative;width:min(300px,80vw);aspect-ratio:1;border-radius:18px;overflow:hidden;background:#0B1220}.scan-box video{width:100%;height:100%;object-fit:cover}.scan-box i{position:absolute;inset:18%;border:3px solid #B6FF00;border-radius:14px}",
+      "@keyframes socIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}",
+      "@media (prefers-reduced-motion:reduce){.soc-box{animation:none}.lg-tabs button,.soc-tile,.fd-h5{transition:none}}"
+    ].join("\n");
+    document.head.appendChild(st);
+    var ds = $("dstats"); if (!ds || $("lgCard")) return;
+    ds.insertAdjacentHTML("afterend", '<div class="card stack lg-card" id="lgCard"><div class="lg-head"><h3>🏆 This week</h3><div class="lg-meta"><span class="lg-medals" id="lgMedals" hidden></span><span id="lgEnds"></span></div></div>' +
+      '<div class="lg-tabs" id="lgTabs" role="tablist"><button type="button" role="tab" data-lgtab="league">League</button><button type="button" role="tab" data-lgtab="friends">Friends</button><button type="button" role="tab" data-lgtab="feed">🙌 News</button></div><div id="lgBody"></div></div>');
+    $("lgCard").addEventListener("click", socClick);
+    if ($("frBody")) { $("frBody").addEventListener("click", socClick); $("frBody").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "socQ") socSearch(e.target.value); }); }
+    var ia = document.querySelector("#invAsk .pr-acts");
+    if (ia) { ia.insertAdjacentHTML("beforeend", '<button class="btn ghost" type="button" id="invQr">Show my QR</button>'); $("invQr").addEventListener("click", function () { S.invAsk = todayKey(); save(); $("invAsk").hidden = true; show("me"); setTimeout(function () { var c = $("frCard"); foldOpen(c); socQr(); }, 120); }); }
+    // Repaint when Progress opens, and keep the league in step with the friends list.
+    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#tabMe,[data-view=me]")) setTimeout(function () { lgRefresh(); if (SOC.tab === "feed") feedLoad(false); }, 50); }, true);
+    setInterval(function () { if ($("vMe") && !$("vMe").hidden) lgPaint(); }, 60e3);
+    if (/frtest/.test(location.hash) && window.__frTest) { window.__frTest.soc = SOC; window.__frTest.qr = QR; window.__frTest.weekXp = weekXp; window.__frTest.lgWeek = lgWeek; window.__frTest.lgRefresh = lgRefresh; window.__frTest.feedLoad = feedLoad; window.__frTest.reqLoad = socReqLoad; window.__frTest.onSave = socOnSave; }
+    lgRefresh(); frPaint();
+  })();
 
   var FB_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSd45WEIzLd6XvGUiu5dfe6XV5ofp3GY-gUQGtSVs5xD2HGerQ/";
   var FB_E = { stars: "entry.418083094", fix: "entry.1061458710", love: "entry.2048240633", mail: "entry.385265416" };
