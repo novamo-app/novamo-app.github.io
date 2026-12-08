@@ -7,8 +7,8 @@
 <meta name="description" content="Glow Up: a free fitness and healthy food website for teens 13+. Short workouts with a camera coach, friend streaks, food swaps and easy recipes. No calorie counting.">
 <meta property="og:title" content="Glow Up: teen fitness + food">
 <meta property="og:description" content="Short workouts with a camera coach, friend streaks and easy food swaps for teens 13+.">
-<meta property="og:image" content="https://yvonnechen16412-cmyk.github.io/glowup/favicon-192.png">
-<link rel="canonical" href="https://yvonnechen16412-cmyk.github.io/glowup/">
+<meta property="og:image" content="https://novamo-app.github.io/favicon-192.png">
+<link rel="canonical" href="https://novamo-app.github.io/">
 </head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2291,7 +2291,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
         <div class="qnav"><button class="btn ghost" id="acctOff" type="button">Sign out</button><button class="btn ghost" id="acctDel" type="button">Delete my account</button></div>
         <div id="acctDelConfirm" class="stack" hidden><p class="note" style="margin:0">This deletes your saved progress from our server for good. Your progress stays on this device.</p><div class="qnav"><button class="btn pink" id="acctDelYes" type="button">Yes, delete it</button><button class="btn ghost" id="acctDelNo" type="button">Keep it</button></div></div>
       </div>
-      <div id="acctNo" hidden><p class="note" style="margin:0">Sign in to keep your progress on all your devices. Accounts work on our website: <a href="https://yvonnechen16412-cmyk.github.io/glowup/" target="_blank" rel="noopener">yvonnechen16412-cmyk.github.io/glowup</a></p></div>
+      <div id="acctNo" hidden><p class="note" style="margin:0">Sign in to keep your progress on all your devices. Accounts work on our website: <a href="https://novamo-app.github.io/" target="_blank" rel="noopener">novamo-app.github.io</a></p></div>
       <details class="priv-sum"><summary>What we keep (privacy in simple words)</summary><ul>
         <li><b>We keep:</b> your email, the day you signed up, your streaks, and which workouts and programs you use. This helps us make Glow Up better.</li>
         <li><b>Only on this device:</b> your gender answer and your period days. They are never sent to us.</li>
@@ -2299,7 +2299,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
         <li><b>Delete:</b> tap "Delete my account" and we delete your saved progress and stats.</li>
         <li><b>Glow Up is free</b> and has no ads. We never sell your data.</li>
       </ul></details>
-      <a class="note" href="https://yvonnechen16412-cmyk.github.io/glowup/privacy.html" target="_blank" rel="noopener" id="acctPriv">Privacy: what we save and how to delete it</a>
+      <a class="note" href="https://novamo-app.github.io/privacy.html" target="_blank" rel="noopener" id="acctPriv">Privacy: what we save and how to delete it</a>
     </div>
     <div class="card stack" id="moveCard" hidden><!-- 2026-12-07 Yvonne: removed, people sign in instead (kept hidden so old magic-link code still works) -->
       <div class="eyebrow">Phone + laptop</div>
@@ -2408,7 +2408,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   <p class="note" id="gateMsg" style="margin:0;color:#B0145F" hidden></p>
   <p class="note" id="gateErr" style="margin:0;color:#B0145F" hidden>Could not reach sign-in. Check your internet, then tap the button again.</p>
   <button class="linkish" id="gateSkip" type="button">I don't have an email</button>
-  <p class="note" style="margin:0">Glow Up is for teens 13+. Tell a parent or guardian you are using it. <a href="https://yvonnechen16412-cmyk.github.io/glowup/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+  <p class="note" style="margin:0">Glow Up is for teens 13+. Tell a parent or guardian you are using it. <a href="https://novamo-app.github.io/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
   <button class="linkish" id="gateRedo" type="button" hidden>Redo my quiz</button>
 </div></div>
 <div class="move-modal" id="ageUp" hidden><div class="card stack move-card" role="dialog" aria-modal="true" aria-labelledby="ageUpTitle">
@@ -5840,7 +5840,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   setTimeout(ageCheck, 1500);
 
   // ---------- Move progress to another device (2026-11-26) ----------
-  var MOVE_TAG = "move=", MOVE_SITE = "https://yvonnechen16412-cmyk.github.io/glowup/", MOVE_PENDING = null;
+  var MOVE_TAG = "move=", MOVE_SITE = "https://novamo-app.github.io/", MOVE_PENDING = null;
   function b64u(bytes) { var t = ""; for (var i = 0; i < bytes.length; i += 8192) t += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192)); return btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function unb64u(t) { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; var r = atob(t), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; }
   function pipeBytes(bytes, ts) { return new Response(new Blob([bytes]).stream().pipeThrough(ts)).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
@@ -9204,7 +9204,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function frPaint() {
     var el = $("frBody"); if (!el) return;
     var s = FR.state, h = "", p = S.profile || {};
-    if (s === "site") h = '<p class="note" style="margin:0">Friend streaks work on our website: <a href="' + MOVE_SITE + '" target="_blank" rel="noopener">yvonnechen16412-cmyk.github.io/glowup</a></p>';
+    if (s === "site") h = '<p class="note" style="margin:0">Friend streaks work on our website: <a href="' + MOVE_SITE + '" target="_blank" rel="noopener">novamo-app.github.io</a></p>';
     else if (s === "signin") h = '<p style="margin:0">Sign in to add friends. You each do your workout every day and grow a shared flame together.</p>' + (FR.code ? '<p class="note" style="margin:0">Your friend\'s code <b>' + frEsc(FR.code) + '</b> is ready. Sign in, then tap Add friend.</p>' : "") + '<button class="btn" type="button" data-fr="signin">Sign in to add friends</button>';
     else if (s === "loading") h = '<p class="note" style="margin:0">Loading your friends...</p>';
     else if (s === "soon") h = '<p style="margin:0"><b>Coming soon!</b> Friend streaks are almost ready. Make your profile now, so your friends can find you as soon as it opens.</p>';
@@ -9704,7 +9704,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       });
     });
     $("fbShare").addEventListener("click", function () {
-      var url = "https://yvonnechen16412-cmyk.github.io/glowup/", text = "Try Glow Up with me: tiny workouts, a camera coach and streaks! 💪";
+      var url = "https://novamo-app.github.io/", text = "Try Glow Up with me: tiny workouts, a camera coach and streaks! 💪";
       if (navigator.share) { navigator.share({ title: "Glow Up", text: text, url: url }).catch(function () {}); return; }
       var done = function () { toast("Link copied! Send it to a friend."); };
       if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, function () { window.prompt("Copy this link:", url); });
