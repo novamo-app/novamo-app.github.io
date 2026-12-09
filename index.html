@@ -2584,7 +2584,66 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     <div class="stack" id="shopPage"></div>
   </section>
 
-  <section id="vProfile" class="stack" hidden>
+  <section id="vCoach" class="stack" hidden>
+    <style>
+      #vCoach { max-width: 760px; margin-inline: auto; }
+      .co-hero { background: linear-gradient(150deg, rgba(182,255,0,.28), #fff 70%); }
+      .co-hero h3, .co-card h3 { margin: 0 0 6px; }
+      .co-sub { color: var(--muted); font-size: .92rem; margin: 0 0 10px; }
+      .co-row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .co-pick { flex: 1 1 140px; border: var(--line); border-radius: 16px; background: #fff; padding: 12px; text-align: left; font: inherit; cursor: pointer; min-height: 64px; }
+      .co-pick b { display: block; font-size: 1.02rem; }
+      .co-pick small { color: var(--muted); }
+      .co-pick[aria-pressed="true"] { background: var(--lime); box-shadow: var(--pop); }
+      .co-pick .ic { font-size: 1.5rem; display: block; }
+      .co-chip { border: var(--line); border-radius: 999px; background: #fff; padding: 8px 12px; font: inherit; font-weight: 700; cursor: pointer; }
+      .co-chip[data-st="grow"] { background: var(--lime); }
+      .co-chip[data-st="lean"] { background: #E6F7FF; }
+      .co-chip i { font-style: normal; font-size: .8rem; color: var(--muted); margin-left: 4px; }
+      .co-in { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+      .co-in label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: .9rem; }
+      .co-in input, .co-in select { font: inherit; font-size: 16px; border: var(--line); border-radius: 12px; padding: 10px; background: #fff; min-width: 0; }
+      .co-in label small { font-weight: 500; color: var(--muted); }
+      .co-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+      .co-tabs button { border: var(--line); border-radius: 999px; background: #fff; padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; }
+      .co-tabs button[aria-pressed="true"] { background: var(--ink, #15132B); color: #fff; }
+      .co-chart svg { width: 100%; height: auto; display: block; }
+      .co-big { font-size: 1.8rem; font-weight: 900; line-height: 1.1; }
+      .co-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+      .co-stat { border: var(--line); border-radius: 14px; padding: 10px; background: #fff; }
+      .co-stat small { display: block; color: var(--muted); font-weight: 700; }
+      .co-stat b { font-size: 1.25rem; }
+      .co-stat .up, .co-stat .dn { font-weight: 800; font-size: .9rem; margin-left: 4px; }
+      .co-good { color: #0A8A3A; } .co-meh { color: #8A6A00; }
+      .co-bar { position: relative; height: 16px; border-radius: 999px; background: linear-gradient(90deg, #FFE9A8 0 18%, #C9F27A 18% 72%, #FFD2A8 72% 100%); border: var(--line); margin: 26px 0 22px; }
+      .co-bar .mk { position: absolute; top: -24px; transform: translateX(-50%); font-size: .78rem; font-weight: 800; white-space: nowrap; }
+      .co-bar .mk::after { content: ""; position: absolute; left: 50%; top: 18px; width: 3px; height: 22px; background: #15132B; border-radius: 2px; transform: translateX(-50%); }
+      .co-bar .mk.goal { top: 22px; color: #FF3D9A; } .co-bar .mk.goal::after { background: #FF3D9A; top: -22px; }
+      .co-bar .lb { position: absolute; top: 20px; font-size: .72rem; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+      .co-tip { border-radius: 14px; padding: 12px; background: #FFF6DA; border: var(--line); }
+      .co-ms { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+      .co-ms div { border: var(--line); border-radius: 14px; padding: 10px; background: #fff; }
+      .co-ms small { color: var(--muted); font-weight: 700; display: block; }
+      .co-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+      .co-week div { border: var(--line); border-radius: 10px; padding: 6px 2px; text-align: center; font-size: .72rem; background: #fff; }
+      .co-week div.on { background: var(--lime); font-weight: 800; }
+      .co-week div span { display: block; font-size: 1.15rem; }
+      .co-swap { display: flex; align-items: center; gap: 8px; border: var(--line); border-radius: 14px; padding: 10px; background: #fff; }
+      .co-swap b { flex: 1; }
+      .co-plate { display: flex; gap: 14px; align-items: center; }
+      .co-plate svg { width: 96px; height: 96px; flex: none; }
+      details.co-more summary { cursor: pointer; font-weight: 800; padding: 6px 0; }
+      .co-home { display: flex; gap: 12px; align-items: center; cursor: pointer; text-align: left; width: 100%; font: inherit; }
+      .co-home .ic { font-size: 2rem; }
+      .co-home b { display: block; font-size: 1.05rem; }
+      .co-home small { color: var(--muted); }
+      .co-lock { font-size: .8rem; color: var(--muted); text-align: center; }
+    </style>
+    <div class="pp-head"><button class="pp-back" id="coBack" type="button" aria-label="Back">←</button><h2>🧭 My coach</h2></div>
+    <div class="stack" id="coPage"></div>
+  </section>
+
+<section id="vProfile" class="stack" hidden>
     <div class="pp-head"><button class="pp-back" id="ppBack" type="button" aria-label="Back">←</button><h2>My profile</h2></div>
     <div class="pp-cards stack" id="ppCards"></div>
   </section>
@@ -4144,7 +4203,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       REAL_MIN = Math.max(1, Math.round(realS / 60));
       beep(true); say(PRAISE[Math.floor(Math.random() * PRAISE.length)] + " Have some water and a good stretch.", true);
       later("You really moved for " + fmtTime(realS) + ". That's what counts!");
-      if (lib === "__lazy") lazyDone(); else if (lib === "__camtry") camTryDone(); else if (lib === "__surprise") surpriseDone(); else if (lib === "__custom") customDone(); else if (lib === "__prog") progDayDone(); else if (lib === "__easy") easyDone(); else if (lib) libDone(lib); else markDone(i); resShow(resD); return; }
+      if (lib === "__lazy") lazyDone(); else if (lib === "__camtry") camTryDone(); else if (lib === "__surprise") surpriseDone(); else if (lib === "__custom") customDone(); else if (lib === "__coach") coachDone(); else if (lib === "__prog") progDayDone(); else if (lib === "__easy") easyDone(); else if (lib) libDone(lib); else markDone(i); resShow(resD); return; }
     var st = T.steps[T.s]; T.left = st.secs;
     if (st.rest) {
       var nx = T.steps[T.s + 1] ? T.steps[T.s + 1].name : "the last one";
@@ -5343,7 +5402,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function resTitle(i, lib) {
     if (lib === "__prog" && PROG_RUN) { var P = progById(PROG_RUN.id); return P ? P.name + ": " + prW(P) + " " + PROG_RUN.n : "Program"; }
     if (lib === "__easy") return (EASY_S[MIS.run] && EASY_S[MIS.run].t) || "Easy day workout";
-    var t = { __lazy: "Lazy mode", __camtry: "Camera try", __surprise: "Surprise workout", __custom: "My own workout" }[lib]; if (t) return t;
+    var t = { __lazy: "Lazy mode", __camtry: "Camera try", __surprise: "Surprise workout", __custom: "My own workout", __coach: "Coach workout" }[lib]; if (t) return t;
     if (lib) { var p = libPlan(lib); return p ? p.name : "Workout"; }
     return plan[i] ? plan[i].name : "Workout";
   }
@@ -6834,8 +6893,8 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (!S.ageOk) v = "welcome"; else if (!S.answers && v !== "quiz" && v !== "welcome") v = "quiz";
     if ($("goToday")) $("goToday").textContent = S.answers ? "Start today's plan" : "Finish my quiz";
     $("vWelcome").hidden = v !== "welcome"; $("vQuiz").hidden = v !== "quiz";
-    $("vToday").hidden = v !== "today"; $("vMe").hidden = v !== "me"; if ($("vProfile")) $("vProfile").hidden = v !== "profile"; if ($("vCheckin")) $("vCheckin").hidden = v !== "checkin"; if ($("vShop")) $("vShop").hidden = v !== "shop"; if ($("vMins")) $("vMins").hidden = v !== "mins"; $("vFood").hidden = v !== "food"; $("vGuide").hidden = v !== "guide";
-    $("tabs").hidden = !(v === "today" || v === "me" || v === "profile" || v === "checkin" || v === "shop" || v === "mins" || v === "food" || v === "guide" || (v === "welcome" && S.ageOk && S.answers));
+    $("vToday").hidden = v !== "today"; $("vMe").hidden = v !== "me"; if ($("vProfile")) $("vProfile").hidden = v !== "profile"; if ($("vCheckin")) $("vCheckin").hidden = v !== "checkin"; if ($("vShop")) $("vShop").hidden = v !== "shop"; if ($("vMins")) $("vMins").hidden = v !== "mins"; if ($("vCoach")) $("vCoach").hidden = v !== "coach"; $("vFood").hidden = v !== "food"; $("vGuide").hidden = v !== "guide";
+    $("tabs").hidden = !(v === "today" || v === "me" || v === "profile" || v === "checkin" || v === "shop" || v === "mins" || v === "coach" || v === "food" || v === "guide" || (v === "welcome" && S.ageOk && S.answers));
     $("ageCard").hidden = !!S.ageOk; $("homeGo").hidden = !S.ageOk; document.body.classList.toggle("member", !!(S.ageOk && S.answers)); // SIMPLE LAYOUT
     $("homeCi").hidden = !(S.ageOk && S.answers); if (typeof waterPaint === "function") waterPaint(); if (v === "welcome" && S.answers) { renderHomeCi(); if (typeof hdPaint === "function") hdPaint(); } if (v === "welcome" || v === "today") progPaint();
     $("tabHome").setAttribute("aria-current", v === "welcome" ? "page" : "false");
@@ -6850,6 +6909,8 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (v === "profile" && typeof lookRender === "function") lookRender();
     if (v === "shop" && typeof shopRenderPage === "function") shopRenderPage();
     if (v === "mins" && typeof minsRender === "function") minsRender();
+    if (v === "coach" && typeof coRender === "function") coRender();
+    if (v === "welcome" && typeof coHome === "function") try { coHome(); } catch (e) {}
     if (v === "checkin" && typeof renderCi === "function") renderCi();
     document.querySelectorAll("[data-me-btn]").forEach(function (b) { b.setAttribute("aria-current", v === "profile" ? "page" : "false"); });
     if (v === "food") renderFood();
@@ -10578,6 +10639,341 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   // Novamo Guide questions go to the same form (no stars, page tag "Glow Guide question <id>", old tag kept so the feedback watcher still finds them) so the day chat can answer them in answers.json.
   function fbGuideQ(id, txt) { try { fbPost({ fix: "[Glow Guide question " + id + "] " + txt }).catch(function () {}); } catch (e) {} }
   fbInit();
+  // ---------- NOVAMO COACH (2026-12-09, Yvonne): a personal coach built around each person's body goal ----------
+  // Goal paths: lose fat / build muscle + tone / gain healthy weight. Daily scale numbers (weight, fat %, muscle %, waist, more).
+  // Body numbers stay on THIS device only: own localStorage key, never synced, never sent anywhere.
+  // Quiet teen safety: WHO BMI-for-age (2007, 5-19 y) for under 19, 7-day trend lines, 0.25-0.5 kg/week pace,
+  // fuel never below a sensible minimum, low goals get a "strong & toned" suggestion, big goals suggest a parent or doctor.
+  var CO_KEY = "novamo.body";
+  var CB = (function () { try { return JSON.parse(localStorage.getItem(CO_KEY)) || {}; } catch (e) { return {}; } })();
+  CB.log = CB.log || {};
+  function coSave() { try { localStorage.setItem(CO_KEY, JSON.stringify(CB)); } catch (e) {} }
+  // WHO 2007 growth reference, BMI-for-age, LMS every 3 months from 10 to 19 years (source: who.int growth reference 5-19 years).
+  var CO_LMS = {"m":[[10.0,-1.7407,16.4433,0.10566],[10.25,-1.7578,16.5578,0.10695],[10.5,-1.771,16.6786,0.10823],[10.75,-1.7804,16.8059,0.10948],[11.0,-1.7862,16.9392,0.1107],[11.25,-1.7884,17.0784,0.11189],[11.5,-1.7873,17.2236,0.11304],[11.75,-1.7828,17.3752,0.11415],[12.0,-1.7751,17.5334,0.11522],[12.25,-1.7645,17.6985,0.11623],[12.5,-1.7511,17.8704,0.1172],[12.75,-1.7352,18.0488,0.11811],[13.0,-1.7168,18.233,0.11898],[13.25,-1.6962,18.4221,0.11979],[13.5,-1.6732,18.6148,0.12055],[13.75,-1.6482,18.8095,0.12125],[14.0,-1.6211,19.005,0.12191],[14.25,-1.5921,19.2,0.12253],[14.5,-1.5615,19.3937,0.1231],[14.75,-1.5294,19.5853,0.12363],[15.0,-1.4961,19.7744,0.12412],[15.25,-1.4617,19.9603,0.12458],[15.5,-1.4263,20.1427,0.12501],[15.75,-1.39,20.3211,0.12541],[16.0,-1.3529,20.4951,0.12579],[16.25,-1.3149,20.6644,0.12615],[16.5,-1.2762,20.8287,0.1265],[16.75,-1.2366,20.9881,0.12683],[17.0,-1.1962,21.1423,0.12715],[17.25,-1.155,21.2914,0.12746],[17.5,-1.1129,21.4354,0.12777],[17.75,-1.0699,21.5742,0.12807],[18.0,-1.026,21.7077,0.12836],[18.25,-0.9812,21.8358,0.12864],[18.5,-0.9356,21.9585,0.12893],[18.75,-0.8892,22.076,0.1292],[19.0,-0.8419,22.1883,0.12948]],"f":[[10.0,-1.4864,16.6133,0.12307],[10.25,-1.4839,16.7595,0.12422],[10.5,-1.4787,16.9136,0.12534],[10.75,-1.4708,17.0757,0.12643],[11.0,-1.4606,17.2459,0.12748],[11.25,-1.4482,17.4238,0.12849],[11.5,-1.4339,17.6088,0.12946],[11.75,-1.418,17.8001,0.1304],[12.0,-1.4006,17.9966,0.13129],[12.25,-1.3819,18.1967,0.13214],[12.5,-1.3621,18.3986,0.13295],[12.75,-1.3413,18.6006,0.13372],[13.0,-1.3195,18.8012,0.13445],[13.25,-1.297,18.9991,0.13514],[13.5,-1.2739,19.1931,0.1358],[13.75,-1.2504,19.382,0.13642],[14.0,-1.2266,19.5647,0.137],[14.25,-1.2027,19.74,0.13756],[14.5,-1.1788,19.907,0.13808],[14.75,-1.1549,20.0648,0.13858],[15.0,-1.1311,20.2125,0.13904],[15.25,-1.1074,20.3499,0.13949],[15.5,-1.0838,20.4769,0.13991],[15.75,-1.0603,20.5938,0.14031],[16.0,-1.0368,20.7008,0.1407],[16.25,-1.0134,20.7982,0.14106],[16.5,-0.9898,20.8863,0.14142],[16.75,-0.9661,20.9656,0.14176],[17.0,-0.9423,21.0367,0.14208],[17.25,-0.9184,21.1007,0.1424],[17.5,-0.8944,21.1586,0.14271],[17.75,-0.8703,21.2116,0.14301],[18.0,-0.8462,21.2603,0.1433],[18.25,-0.8221,21.3055,0.14359],[18.5,-0.798,21.348,0.14386],[18.75,-0.7738,21.3884,0.14414],[19.0,-0.7496,21.4269,0.14441]]};
+  function coLms(sex, age) {
+    var t = CO_LMS[sex === "boy" ? "m" : "f"], a = Math.max(10, Math.min(19, age));
+    for (var i = 0; i < t.length - 1; i++) if (a <= t[i + 1][0]) { var r = (a - t[i][0]) / (t[i + 1][0] - t[i][0]); return [0, 1, 2, 3].map(function (k) { return t[i][k] + (t[i + 1][k] - t[i][k]) * r; }); }
+    return t[t.length - 1];
+  }
+  function coBmiAtZ(sex, age, z) {
+    if (sex !== "girl" && sex !== "boy") return (coBmiAtZ("girl", age, z) + coBmiAtZ("boy", age, z)) / 2;
+    var p = coLms(sex, age), L = p[1], M = p[2], Sx = p[3]; return M * Math.pow(1 + L * Sx * z, 1 / L);
+  }
+  function coZ(sex, age, bmi) {
+    if (sex !== "girl" && sex !== "boy") return (coZ("girl", age, bmi) + coZ("boy", age, bmi)) / 2;
+    var p = coLms(sex, age), L = p[1], M = p[2], Sx = p[3]; return (Math.pow(bmi / M, L) - 1) / (L * Sx);
+  }
+  function coAge() {
+    if (S.birth) { var b = String(S.birth).split("-").map(Number), d = new Date(b[0], b[1] - 1, b[2] || 1); return (Date.now() - d.getTime()) / 31557600000; }
+    return +CB.age || 0;
+  }
+  function coSex() { return S.gender === "girl" || S.gender === "boy" ? S.gender : (CB.sex || ""); }
+  function coTeen() { return coAge() < 19; }
+  // Healthy weight range for this height: teens = WHO BMI-for-age between -2 SD and +1 SD; adults = BMI 18.5 to 25.
+  function coRange() {
+    var h = +CB.h / 100; if (!h) return null;
+    var lo, hi, a = coAge(), sx = coSex();
+    if (coTeen()) { lo = coBmiAtZ(sx, a, -2); hi = coBmiAtZ(sx, a, 1); } else { lo = 18.5; hi = 24.9; }
+    return { lo: lo * h * h, hi: hi * h * h, bmiLo: lo, bmiHi: hi, soft: (coTeen() ? coBmiAtZ(sx, a, -1) : 19.5) * h * h };
+  }
+  function coDays(n) { var out = [], d = new Date(); for (var i = n - 1; i >= 0; i--) out.push(key(addDays(d, -i))); return out; }
+  function coVal(k, f) { var e = CB.log[k]; return e && e[f] != null && e[f] !== "" && !isNaN(+e[f]) ? +e[f] : null; }
+  // 7-day average ending on day k (only days with a number count).
+  function coAvg(k, f) {
+    var d = new Date(k + "T12:00:00"), s = 0, n = 0;
+    for (var i = 0; i < 7; i++) { var v = coVal(key(addDays(d, -i)), f); if (v != null) { s += v; n++; } }
+    return n ? s / n : null;
+  }
+  function coLatest(f) { var ks = Object.keys(CB.log).sort(); for (var i = ks.length - 1; i >= 0; i--) { var v = coVal(ks[i], f); if (v != null) return { k: ks[i], v: v }; } return null; }
+  function coNow(f) { var l = coLatest(f); if (!l) return null; var a = coAvg(l.k, f); return a == null ? l.v : a; }
+  function r1(x) { return Math.round(x * 10) / 10; }
+  var CO_GOALS = {
+    fat: { ic: "🔥", t: "Lose fat", s: "Less fat, keep your muscle" },
+    muscle: { ic: "💪", t: "Build muscle & tone", s: "Stronger, more shape" },
+    gain: { ic: "🌱", t: "Gain healthy weight", s: "Grow strong, eat enough" }
+  };
+  var CO_PARTS = [["glutes", "🍑", "Glutes"], ["back", "🦅", "Back"], ["arms", "💪", "Arms"], ["shoulders", "🤸", "Shoulders"], ["core", "🎯", "Core"], ["legs", "🦵", "Legs"]];
+  var CO_TIME = [[4, "1 month"], [8, "2 months"], [12, "3 months"], [26, "6 months"], [52, "1 year"]];
+  // Moves for each body part (all already in the app with figures + step-by-step help). No gear needed.
+  var CO_MOVES = {
+    glutes: ["Glute bridge", "Donkey kicks", "Glute bridge march", "Side leg raises", "Single-leg deadlift", "Good mornings", "Bird dog"],
+    back: ["Superman", "Prone Y-T-W raises", "Bird dog", "Wall angels", "Reverse tabletop", "Good mornings", "Swim strokes"],
+    arms: ["Knee push-ups", "Chair dips", "Incline push-ups", "Plank shoulder taps", "Pike push-ups", "Uppercuts"],
+    shoulders: ["Pike push-ups", "Arm circles", "Prone Y-T-W raises", "Side arm raises", "Overhead punches", "Wall angels"],
+    core: ["Plank hold", "Dead bug", "Bicycle crunch", "Reverse crunch", "Hollow hold", "Side plank (knees down)", "Flutter kicks"],
+    legs: ["Squats", "Reverse lunges", "Split squats", "Wall sit", "Calf raises", "Side lunges"],
+    full: ["Squats", "Knee push-ups", "Glute bridge", "Superman", "Plank hold", "Reverse lunges", "Dead bug"]
+  };
+  // Sweat circuit: fast moves that really get the heart going (Yvonne: fat-loss workouts must make you sweat).
+  var CO_SWEAT = ["Jumping jacks", "High knees", "Squat jumps", "Mountain climbers", "Skater steps", "Beginner burpee", "Star jumps", "Fast feet", "Plank shoulder taps", "Ski hops", "Seal jacks", "Butt kicks", "Shadow boxing", "Pretend jump rope"];
+  var CO_LEG_HEAVY = { "Squats": 1, "Reverse lunges": 1, "Split squats": 1, "Wall sit": 1, "Side lunges": 1, "Squat jumps": 1, "Calf raises": 1 };
+  function coParts(st) { var p = (CB.goal && CB.goal.parts) || {}; return CO_PARTS.map(function (x) { return x[0]; }).filter(function (k) { return p[k] === st; }); }
+  function coWeekNo() { var g = CB.goal; if (!g || !g.start) return 0; return Math.max(0, Math.floor((Date.now() - new Date(g.start + "T00:00:00").getTime()) / 604800000)); }
+  function coFocus(w) {
+    var grow = coParts("grow"), lean = coParts("lean");
+    if (!grow.length) grow = ["core", "back", "glutes", "arms", "shoulders", "legs"].filter(function (k) { return lean.indexOf(k) < 0; });
+    return grow[(w == null ? coWeekNo() : w) % grow.length];
+  }
+  // Week shape by goal, Monday first. sweat = sweat circuit, focus = this week's body part, core, easy = walk/stretch, rest.
+  var CO_SHAPE = {
+    fat: ["sweat", "focus", "sweat", "focus", "sweat", "easy", "rest"],
+    muscle: ["focus", "sweat", "focus", "core", "focus", "easy", "rest"],
+    gain: ["focus", "rest", "focus", "core", "focus", "easy", "rest"]
+  };
+  var CO_DAYT = { sweat: ["🔥", "Sweat circuit"], focus: ["🏋️", "Body-part day"], core: ["🎯", "Core day"], easy: ["🚶", "Easy day: walk + stretch"], rest: ["😴", "Rest day"] };
+  function coToday() { var g = CB.goal; if (!g) return null; var d = (new Date().getDay() + 6) % 7; return CO_SHAPE[g.type][d]; }
+  function coPick(list, n, seed) { var a = list.slice(), out = []; var x = seed; while (a.length && out.length < n) { x = (x * 9301 + 49297) % 233280; out.push(a.splice(x % a.length, 1)[0]); } return out; }
+  function coBlock(kind) {
+    var lean = coParts("lean"), noLeg = lean.indexOf("legs") >= 0, seed = +todayKey().replace(/-/g, "") % 233280;
+    var mins = Math.max(15, Math.min(45, +S.goal || 20)), names, work = 40, rest = 15, rounds;
+    if (kind === "sweat") { names = coPick(CO_SWEAT.filter(function (m) { return !noLeg || m !== "Squat jumps"; }), 6, seed); work = 40; rest = 15; }
+    else {
+      var part = kind === "core" ? "core" : coFocus();
+      names = coPick(CO_MOVES[part].filter(function (m) { return !(noLeg && part !== "legs" && CO_LEG_HEAVY[m]); }), 5, seed);
+      if (part !== "core") names.push(coPick(CO_MOVES.core, 1, seed + 7)[0]);
+      work = 45; rest = 15;
+    }
+    names = names.filter(function (m) { return MOVE_FIG[m]; });
+    rounds = Math.max(2, Math.min(4, Math.round(mins * 60 / (names.length * (work + rest)))));
+    var one = names.map(function (m) { return { name: m, tip: coTip(m), fig: MOVE_FIG[m] || "jack" }; }), moves = [];
+    for (var r = 0; r < rounds; r++) moves = moves.concat(one.map(function (m) { return { name: m.name, tip: m.tip, fig: m.fig }; }));
+    try { moves = applyNoMat(moves, ageBand(S.answers || {})); } catch (e) {}
+    return { work: work, rest: rest, moves: moves, rounds: rounds, names: names };
+  }
+  function coTip(name) {
+    var t = "";
+    Object.keys(MOVES).some(function (p) { return MOVES[p].some(function (m) { if (m[0] === name) { t = m[2]; return true; } }); });
+    return t || "Strong and steady. You've got this!";
+  }
+  var CO_RUN = null;
+  function coStart(kind) {
+    if (kind === "easy") { show("today"); toast("Easy day: a walk or a stretch from your plan is perfect 🚶"); return; }
+    if (kind === "rest") kind = "core";
+    var b = coBlock(kind); CO_RUN = kind;
+    startTimer(-1, { work: b.work, rest: b.rest, moves: b.moves }, "__coach");
+  }
+  function coachDone() {
+    var tk = todayKey(), wasMoved = moved(tk), day = ensureDay(), id = "custom-coach-" + (CO_RUN || "focus");
+    if (day.cards.indexOf(id) < 0) day.cards.push(id);
+    day.mins += ptsAdd(day, realMins(20), CO_RUN === "sweat" ? 3 : 2); S.customDone = (S.customDone || 0) + 1; save();
+    renderStreak(); renderFeel(); syncStreak(); confetti(220);
+    toast(!wasMoved ? "Coach workout done! Streak: " + streak() + " 🔥" : "Coach workout done! You're getting there 💪");
+    afterActivity(); CO_RUN = null;
+  }
+  // Daily fuel (a guide, not a count). Teens: IOM 2005 estimated energy needs (low-active), small change only, with a floor.
+  function coFuel() {
+    var w = coNow("w"), h = +CB.h / 100, a = coAge(), sx = coSex() || "girl"; if (!w || !h || !a) return null;
+    var e;
+    if (a < 19) e = sx === "boy" ? 88.5 - 61.9 * a + 1.13 * (26.7 * w + 903 * h) + 25 : 135.3 - 30.8 * a + 1.16 * (10 * w + 934 * h) + 25;
+    else e = (sx === "boy" ? 10 * w + 625 * h - 5 * a + 5 : 10 * w + 625 * h - 5 * a - 161) * 1.45;
+    var g = CB.goal ? CB.goal.type : "muscle", floor = a < 19 ? (sx === "boy" ? 2200 : 1800) : (sx === "boy" ? 1800 : 1500);
+    var t = g === "fat" ? Math.max(e - 300, e * 0.88, floor) : g === "gain" ? e + 300 : e;
+    var prot = Math.round(w * (g === "gain" ? 1.3 : 1.2));
+    return { kcal: Math.round(t / 50) * 50, prot: prot };
+  }
+  var CO_SWAPS = [
+    ["🍗", "Chicken nuggets", "🌯", "Grilled chicken wrap or satay"],
+    ["🍫", "Brownie", "🍓", "Yogurt + berries (or 2 squares dark chocolate)"],
+    ["🍟", "Fries for lunch", "🍚", "Rice + chicken + veg"],
+    ["🧋", "Bubble tea", "🧋", "25% sugar, no pearls"],
+    ["🍜", "Instant noodles", "🍜", "Noodles + egg + veg, half the soup packet"],
+    ["🍪", "Cookies", "🍎", "Apple + a handful of nuts"],
+    ["🥤", "Soda", "🫧", "Sparkling water + lime"],
+    ["🍰", "Cake", "🍌", "Banana + peanut butter toast"],
+    ["🍩", "Donut", "🥪", "Egg sandwich"],
+    ["🍕", "2nd slice of pizza", "🥗", "1 slice + a big salad"]
+  ];
+  var CO_FOODTIP = {
+    fat: ["Protein + veg first, treats after a meal (not alone).", "1 small treat a day is fine. No banned foods = no rebound.", "Drink water before snack time. Thirst feels like hunger."],
+    muscle: ["Protein at every meal: egg, tofu, chicken, fish, milk.", "After a workout: milk or yogurt within 2 hours.", "Don't skip carbs. Rice and oats fuel your muscles."],
+    gain: ["Add 1 more snack: milk + toast + peanut butter.", "Eat every 3-4 hours. Small and often is easier.", "Smoothie = easy extra fuel: banana, milk, oats."]
+  };
+  function coSvgChart(f) {
+    var ds = coDays(28), pts = [], av = [], vals = [];
+    ds.forEach(function (k, i) { var v = coVal(k, f); if (v != null) { pts.push([i, v]); vals.push(v); } var a = coAvg(k, f); if (a != null && v != null) av.push([i, a]); });
+    if (!vals.length) return '<p class="co-sub" style="margin:14px 0">No numbers yet. Your first check-in starts the line 📈</p>';
+    var tgt = null, g = CB.goal || {};
+    if (f === "w" && g.target) tgt = +g.target; if (f === "f" && g.fatT) tgt = +g.fatT;
+    var all = vals.concat(tgt != null ? [tgt] : []), lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    var pad = Math.max((hi - lo) * 0.15, f === "w" ? 0.5 : 0.5); lo -= pad; hi += pad;
+    var W = 600, H = 200, X = function (i) { return 30 + i * (W - 50) / 27; }, Y = function (v) { return 14 + (hi - v) * (H - 40) / (hi - lo); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Last 4 weeks">';
+    [lo + pad, hi - pad].forEach(function (v) { s += '<text x="0" y="' + (Y(v) + 4) + '" font-size="12" fill="#55526E">' + r1(v) + '</text>'; });
+    if (tgt != null) s += '<line x1="30" x2="' + (W - 20) + '" y1="' + Y(tgt) + '" y2="' + Y(tgt) + '" stroke="#FF3D9A" stroke-width="2" stroke-dasharray="6 6"/><text x="' + (W - 20) + '" y="' + (Y(tgt) - 6) + '" font-size="12" text-anchor="end" fill="#FF3D9A" font-weight="700">🎯 ' + tgt + '</text>';
+    pts.forEach(function (p) { s += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="4" fill="#C9C6E0"/>'; });
+    if (av.length > 1) s += '<polyline fill="none" stroke="#15132B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="' + av.map(function (p) { return X(p[0]) + "," + Y(p[1]); }).join(" ") + '"/>';
+    if (av.length) { var l = av[av.length - 1]; s += '<circle cx="' + X(l[0]) + '" cy="' + Y(l[1]) + '" r="7" fill="#B6FF00" stroke="#15132B" stroke-width="3"/>'; }
+    s += '<text x="30" y="' + (H - 4) + '" font-size="12" fill="#55526E">4 weeks ago</text><text x="' + (W - 20) + '" y="' + (H - 4) + '" font-size="12" text-anchor="end" fill="#55526E">today</text></svg>';
+    return s + '<p class="co-sub" style="margin:6px 0 0">⚫ line = 7-day average · grey dots = daily. Daily jumps (water, salt, food) are normal. Watch the line.</p>';
+  }
+  var CO_F = { w: ["Weight", "kg"], f: ["Fat", "%"], m: ["Muscle", "%"], waist: ["Waist", "cm"] };
+  var coTab = "w", coEdit = false;
+  function coSetupHtml() {
+    var g = CB.goal || {}, sx = coSex(), h = '';
+    h += '<div class="card stack co-hero"><h3>🎯 Set your goal</h3><p class="co-sub">30 seconds. Your coach builds the plan from this.</p>';
+    h += '<div class="co-in">' + (S.birth ? '' : '<label>Age<input id="coAgeIn" type="number" inputmode="numeric" min="10" max="99" value="' + (CB.age || "") + '"></label>') +
+      '<label>Height <small>cm</small><input id="coH" type="number" inputmode="decimal" min="120" max="220" step="0.5" value="' + (CB.h || "") + '" placeholder="160"></label>' +
+      '<label>Weight now <small>kg</small><input id="coW0" type="number" inputmode="decimal" min="25" max="200" step="0.1" value="' + (coNow("w") ? r1(coNow("w")) : "") + '" placeholder="56.0"></label>' +
+      (S.gender === "girl" || S.gender === "boy" ? '' : '<label>Body type for the charts<select id="coSex"><option value="">Choose</option><option value="girl"' + (sx === "girl" ? " selected" : "") + '>Girl</option><option value="boy"' + (sx === "boy" ? " selected" : "") + '>Boy</option></select></label>') + '</div>';
+    h += '<h3 style="margin-top:8px">What do you want most?</h3><div class="co-row" id="coType">' + Object.keys(CO_GOALS).map(function (k) { var x = CO_GOALS[k]; return '<button type="button" class="co-pick" data-ty="' + k + '" aria-pressed="' + (g.type === k) + '"><span class="ic">' + x.ic + '</span><b>' + x.t + '</b><small>' + x.s + '</small></button>'; }).join("") + '</div>';
+    h += '<div class="co-in"><label>Goal weight <small>kg, optional</small><input id="coTgt" type="number" inputmode="decimal" step="0.1" value="' + (g.target || "") + '" placeholder="54.0"></label>' +
+      '<label>Goal fat % <small>optional</small><input id="coFatT" type="number" inputmode="decimal" step="0.1" value="' + (g.fatT || "") + '" placeholder="22"></label>' +
+      '<label>How long?<select id="coWeeks">' + CO_TIME.map(function (t) { return '<option value="' + t[0] + '"' + ((+g.weeks || 12) === t[0] ? " selected" : "") + '>' + t[1] + '</option>'; }).join("") + '</select></label></div>';
+    h += '<h3 style="margin-top:8px">Your shape</h3><p class="co-sub">Tap a part: once = 💪 grow it, twice = 🪶 keep it lean, again = normal.</p><div class="co-row" id="coParts">' +
+      CO_PARTS.map(function (p) { var st = (g.parts || {})[p[0]] || ""; return '<button type="button" class="co-chip" data-pt="' + p[0] + '" data-st="' + st + '">' + p[1] + ' ' + p[2] + '<i>' + (st === "grow" ? "💪 grow" : st === "lean" ? "🪶 lean" : "") + '</i></button>'; }).join("") + '</div>';
+    h += '<button class="btn" type="button" id="coSaveGoal">Make my plan ✨</button>' + (CB.goal ? '<button class="btn ghost" type="button" id="coCancel">Cancel</button>' : '') + '</div>';
+    return h;
+  }
+  function coGoalCheck() {
+    var g = CB.goal, rg = coRange(), w = coNow("w"); if (!g || !rg) return "";
+    var t = +g.target, out = "";
+    if (t && t < rg.lo) out = '<div class="co-tip">🌱 <b>' + t + ' kg is under the healthy range for your age and height</b> (starts at about ' + r1(rg.lo) + ' kg). Let\'s go for <b>strong & toned</b> instead: fat % down, muscle up. That changes how you look more than the scale does 💪<div class="co-row" style="margin-top:8px"><button class="btn" type="button" id="coToned">Make it a toned goal</button></div><p class="co-sub" style="margin:8px 0 0">👨‍👩‍👧 Show this plan to a parent or your doctor too.</p></div>';
+    else if (t && t < rg.soft && g.type === "fat") out = '<div class="co-tip">💡 ' + t + ' kg is at the low end for your height. Great news: you can look leaner by building muscle and dropping fat %, without chasing the scale. Your plan focuses on <b>fat % and waist</b> first.</div>';
+    if (w && t && Math.abs(t - w) >= 6) out += '<div class="co-tip">👨‍👩‍👧 Big goal! Show this plan to a parent or doctor so they can cheer you on.</div>';
+    return out;
+  }
+  function coPlanMath() {
+    var g = CB.goal, w = coNow("w"); if (!g || !w) return null;
+    var rg = coRange(), t = +g.target || null, weeks = +g.weeks || 12, msg = "";
+    if (t && rg && t < rg.lo) t = r1(rg.lo);
+    var pace = 0, need = weeks;
+    if (t && t < w) { pace = Math.min(0.5, Math.max(0.25, (w - t) / weeks)); need = Math.ceil((w - t) / pace); if (need > weeks) msg = "I stretched it to " + need + " weeks. Slow and steady = no bounce back 💚"; }
+    else if (t && t > w) { pace = -Math.min(0.35, Math.max(0.2, (t - w) / weeks)); need = Math.ceil((t - w) / -pace); if (need > weeks) msg = "I stretched it to " + need + " weeks so it's healthy muscle, not just fat 💚"; }
+    var fat = coNow("f"), mus = coNow("m"), fatT = +g.fatT || null;
+    var fpm = g.type === "gain" ? 0 : 0.6, mpm = g.type === "fat" ? 0.2 : 0.5; // realistic change per month (%)
+    var at = function (wk) {
+      return { w: t ? r1(pace > 0 ? Math.max(t, w - pace * wk) : Math.min(t, w - pace * wk)) : null,
+        f: fat != null ? r1(fatT ? Math.max(fatT, fat - fpm * wk / 4.35) : fat - fpm * wk / 4.35) : null,
+        m: mus != null ? r1(mus + mpm * wk / 4.35) : null };
+    };
+    return { t: t, pace: pace, need: Math.max(weeks, need), msg: msg, at: at };
+  }
+  function coReport() {
+    var ds = coDays(7), prev = coDays(14).slice(0, 7), out = '', logged = ds.filter(function (k) { return CB.log[k]; }).length;
+    var mean = function (list, f) { var s = 0, n = 0; list.forEach(function (k) { var v = coVal(k, f); if (v != null) { s += v; n++; } }); return n ? s / n : null; };
+    var g = CB.goal ? CB.goal.type : "fat", good = { w: g === "gain" ? 1 : g === "fat" ? -1 : 0, f: -1, m: 1, waist: g === "gain" ? 0 : -1 };
+    var wins = [];
+    out += '<div class="co-stats">' + Object.keys(CO_F).map(function (f) {
+      var a = mean(ds, f), b = mean(prev, f); if (a == null) return '<div class="co-stat"><small>' + CO_F[f][0] + '</small><b>–</b></div>';
+      var d = b == null ? null : a - b, arrow = "";
+      if (d != null && Math.abs(d) >= 0.05) { var ok = good[f] === 0 ? null : (d > 0) === (good[f] > 0); arrow = '<span class="' + (ok ? "co-good" : "co-meh") + '">' + (d > 0 ? "▲ " : "▼ ") + r1(Math.abs(d)) + '</span>'; if (ok) wins.push(f); }
+      return '<div class="co-stat"><small>' + CO_F[f][0] + '</small><b>' + r1(a) + '</b> ' + CO_F[f][1] + ' ' + arrow + '</div>';
+    }).join("") + '</div>';
+    var msg = logged === 0 ? "Log your scale numbers this week and I'll tell you what's working." :
+      wins.indexOf("f") >= 0 && wins.indexOf("m") >= 0 ? "Fat down, muscle up. This is exactly how a glow up looks 🔥" :
+      wins.indexOf("f") >= 0 ? "Fat % is going down. Keep going! 🔥" :
+      wins.indexOf("m") >= 0 ? "Muscle is going up 💪 The scale can stay the same and you still look better." :
+      wins.indexOf("waist") >= 0 ? "Waist is shrinking 📏 Nice!" :
+      "Weeks like this happen. Keep showing up, the trend line moves slowly 💚";
+    return '<p class="co-sub" style="margin:0 0 8px">Average of the last 7 days vs the week before · ' + logged + '/7 days logged</p>' + out + '<p style="margin:10px 0 0;font-weight:700">' + msg + '</p>';
+  }
+  function coLogHtml() {
+    var e = CB.log[todayKey()] || {}, v = function (f) { return e[f] != null ? e[f] : ""; };
+    var inp = function (f, lbl, unit, ph, st) { return '<label>' + lbl + ' <small>' + unit + '</small><input data-lf="' + f + '" type="number" inputmode="decimal" step="' + (st || "0.1") + '" value="' + v(f) + '" placeholder="' + ph + '"></label>'; };
+    return '<div class="card stack co-card" id="coLog"><h3>📏 Today\'s numbers</h3><p class="co-sub">From your smart scale, same time each day (morning, after the bathroom, before breakfast) is best.</p>' +
+      '<div class="co-in">' + inp("w", "⚖️ Weight", "kg", "56.0") + inp("f", "🧈 Fat", "%", "25.0") + inp("m", "💪 Muscle", "%", "40.0") + inp("waist", "📏 Waist", "cm", "68") + '</div>' +
+      '<details class="co-more"><summary>More from my scale ▸</summary><div class="co-in">' + inp("vf", "Visceral fat", "level", "3", "1") + inp("water", "Body water", "%", "52") + inp("bone", "Bone mass", "kg", "2.2") + inp("sub", "Under-skin fat", "%", "20") + inp("prot", "Protein", "%", "17") + inp("bmr", "BMR", "kcal", "1300", "1") + inp("skm", "Skeletal muscle", "kg", "22") + inp("age", "Body age", "", "15", "1") + '</div></details>' +
+      '<button class="btn" type="button" id="coLogSave">' + (CB.log[todayKey()] ? "Update today ✓" : "Save today ✓") + '</button><p class="co-lock">🔒 Your body numbers stay on this device. Never shared, never synced.</p></div>';
+  }
+  function coRender() {
+    var pg = $("coPage"); if (!pg) return;
+    if (!CB.goal || coEdit) { pg.innerHTML = coSetupHtml(); coWireSetup(); return; }
+    var g = CB.goal, G = CO_GOALS[g.type], pm = coPlanMath(), rg = coRange(), w = coNow("w"), h = '';
+    // 1. Goal hero
+    h += '<div class="card stack co-hero"><div class="eyebrow">My goal</div><div class="co-big">' + G.ic + ' ' + G.t + '</div>';
+    if (pm && pm.t) h += '<p style="margin:0;font-weight:700">' + r1(w) + ' kg → 🎯 ' + pm.t + ' kg · about ' + pm.need + ' weeks' + (pm.pace ? ' · ' + r1(Math.abs(pm.pace)) + ' kg/week' : '') + '</p>';
+    var grow = coParts("grow"), lean = coParts("lean"), nm = function (k) { var p = CO_PARTS.filter(function (x) { return x[0] === k; })[0]; return p[1] + " " + p[2]; };
+    if (grow.length || lean.length) h += '<p class="co-sub" style="margin:0">' + (grow.length ? '💪 Grow: ' + grow.map(nm).join(", ") : '') + (grow.length && lean.length ? ' · ' : '') + (lean.length ? '🪶 Keep lean: ' + lean.map(nm).join(", ") : '') + '</p>';
+    if (pm && pm.msg) h += '<p class="co-sub" style="margin:0">' + pm.msg + '</p>';
+    h += '<div class="co-row"><button class="btn ghost" type="button" id="coEditGoal">✏️ Change goal</button></div></div>';
+    h += coGoalCheck();
+    // 2. Today's workout
+    var td = coToday(), T0 = CO_DAYT[td], fo = coFocus(), foName = nm(fo);
+    var wk = CO_SHAPE[g.type], dn = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], di = (new Date().getDay() + 6) % 7;
+    h += '<div class="card stack co-card"><div class="eyebrow">Today · Week ' + (coWeekNo() + 1) + ' focus: ' + foName + '</div><h3>' + T0[0] + ' ' + (td === "focus" ? foName + " day" : T0[1]) + '</h3>';
+    if (td !== "easy" && td !== "rest") { var b = coBlock(td); h += '<p class="co-sub" style="margin:0">' + b.names.join(" · ") + '<br>' + b.rounds + ' rounds · ' + b.work + 's on / ' + b.rest + 's rest' + (td === "sweat" ? ' · get sweaty 💦' : '') + '</p><button class="btn" type="button" data-co-start="' + td + '">▶ Start</button>'; }
+    else if (td === "easy") h += '<p class="co-sub" style="margin:0">A 20-minute walk or a stretch. Recovery is part of the plan.</p><button class="btn ghost" type="button" data-co-start="easy">🚶 Go to my plan</button>';
+    else h += '<p class="co-sub" style="margin:0">Muscles grow while you rest 😴 Want to move anyway? Do a short core workout.</p><button class="btn ghost" type="button" data-co-start="core">🎯 Core instead</button>';
+    h += '<div class="co-week">' + wk.map(function (k, i) { return '<div class="' + (i === di ? "on" : "") + '"><span>' + CO_DAYT[k][0] + '</span>' + dn[i] + '</div>'; }).join("") + '</div>';
+    var nextF = [1, 2, 3].map(function (n) { return nm(coFocus(coWeekNo() + n)); });
+    h += '<p class="co-sub" style="margin:0">Next weeks: ' + nextF.join(" → ") + (lean.indexOf("legs") >= 0 ? ' · 🦵 legs: no heavy leg moves' : '') + '</p></div>';
+    // 3. Today's numbers
+    h += coLogHtml();
+    // 4. Trend
+    h += '<div class="card stack co-card co-chart"><h3>📈 My trend</h3><div class="co-tabs" id="coTabs">' + Object.keys(CO_F).map(function (f) { return '<button type="button" data-ct="' + f + '" aria-pressed="' + (coTab === f) + '">' + CO_F[f][0] + '</button>'; }).join("") + '</div>' + coSvgChart(coTab) + '</div>';
+    // 5. Milestones
+    if (pm) {
+      var cards = [[1, "This week"], [4, "1 month"], [13, "3 months"], [pm.need, "Goal day"]].filter(function (x, i, a) { return x[0] <= pm.need && (i === 3 || x[0] < pm.need); });
+      h += '<div class="card stack co-card"><h3>🏁 Milestones</h3><div class="co-ms">' + cards.map(function (c) { var a = pm.at(c[0]); return '<div><small>' + c[1] + '</small>' + (a.w != null ? '⚖️ <b>' + a.w + '</b> kg<br>' : '') + (a.f != null ? '🧈 ' + a.f + '% fat<br>' : '') + (a.m != null ? '💪 ' + a.m + '% muscle' : '') + '</div>'; }).join("") + '</div><p class="co-sub" style="margin:0">Fat and muscle numbers come from your scale. If you\'re still growing, height counts too 🌱</p></div>';
+    }
+    // 6. Healthy range
+    if (rg && w) {
+      var lo = rg.lo * 0.85, hi = rg.hi * 1.15, P = function (x) { return Math.max(2, Math.min(98, (x - lo) / (hi - lo) * 100)); };
+      var bar = '<div class="co-bar" style="background:linear-gradient(90deg,#FFE9A8 0 ' + P(rg.lo) + '%,#C9F27A ' + P(rg.lo) + '% ' + P(rg.hi) + '%,#FFD2A8 ' + P(rg.hi) + '% 100%)">' +
+        '<span class="mk" style="left:' + P(w) + '%">You ' + r1(w) + '</span>' + (pm && pm.t ? '<span class="mk goal" style="left:' + P(pm.t) + '%">🎯 ' + pm.t + '</span>' : '') +
+        '</div>';
+      var bmi = w / Math.pow(CB.h / 100, 2), pct = coTeen() ? Math.round(100 * coCdf(coZ(coSex(), coAge(), bmi))) : null;
+      h += '<div class="card stack co-card"><h3>✅ Healthy range for you</h3><p class="co-sub" style="margin:0">' + r1(rg.lo) + '–' + r1(rg.hi) + ' kg for ' + CB.h + ' cm, at age ' + Math.floor(coAge()) + '.</p>' + bar +
+        '<p class="co-sub" style="margin:0">' + (coTeen() ? 'Teens use the <a href="https://www.who.int/tools/growth-Reference-Data-for-5to19-years/indicators/bmi-for-Age" target="_blank" rel="noopener">WHO BMI-for-age chart</a>, because adult numbers don\'t fit growing bodies. Your BMI ' + r1(bmi) + ' is around the ' + pct + 'th percentile for your age.' : 'Adults: BMI 18.5–25 (WHO). Your BMI is ' + r1(bmi) + '.') + ' Fat % and muscle % tell you more than weight alone.</p></div>';
+    }
+    // 7. Food today
+    var fu = coFuel(), sw = coPick(CO_SWAPS, 3, +todayKey().replace(/-/g, "") % 233280), tips = CO_FOODTIP[g.type], tip = tips[new Date().getDate() % tips.length];
+    h += '<div class="card stack co-card"><h3>🍱 Food today</h3><div class="co-plate"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#15132B" stroke-width="3"/><path d="M50 50 L50 6 A44 44 0 0 1 50 94 Z" fill="#C9F27A"/><path d="M50 50 L50 94 A44 44 0 0 1 6 50 Z" fill="#FFD2A8"/><path d="M50 50 L6 50 A44 44 0 0 1 50 6 Z" fill="#FFE9A8"/></svg><div><b>🥦 ½ veg + fruit</b><br><b>🍗 ¼ protein</b><br><b>🍚 ¼ rice, noodles, bread</b></div></div>';
+    if (fu) h += '<div class="co-stats"><div class="co-stat"><small>⚡ Fuel</small><b>~' + fu.kcal + '</b> kcal</div><div class="co-stat"><small>🍗 Protein</small><b>~' + fu.prot + '</b> g</div></div><p class="co-sub" style="margin:0">A guide, not a rule. No need to count every bite. Hungry after training? Eat 🙂</p>';
+    h += '<p style="margin:0;font-weight:700">💡 ' + tip + '</p><div class="eyebrow">Today\'s swaps</div>' + sw.map(function (x) { return '<div class="co-swap"><span>' + x[0] + '</span><span>' + x[1] + '</span><span>➜</span><span>' + x[2] + '</span><b>' + x[3] + '</b></div>'; }).join("") + '</div>';
+    // 8. Weekly report
+    var sun = new Date().getDay() === 0;
+    h += '<div class="card stack co-card"><h3>📊 ' + (sun ? "Sunday report" : "This week so far") + '</h3>' + coReport() + '</div>';
+    pg.innerHTML = h; coWireMain();
+  }
+  function coCdf(z) { var t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; }
+  function coWireSetup() {
+    var pg = $("coPage"), draftT = (CB.goal && CB.goal.type) || "", parts = JSON.parse(JSON.stringify((CB.goal && CB.goal.parts) || {}));
+    pg.querySelectorAll("[data-ty]").forEach(function (b) { b.addEventListener("click", function () { draftT = b.getAttribute("data-ty"); pg.querySelectorAll("[data-ty]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); }); });
+    pg.querySelectorAll("[data-pt]").forEach(function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-pt"), n = { "": "grow", grow: "lean", lean: "" }[parts[k] || ""]; if (n) parts[k] = n; else delete parts[k]; b.setAttribute("data-st", n); b.querySelector("i").textContent = n === "grow" ? "💪 grow" : n === "lean" ? "🪶 lean" : ""; }); });
+    if ($("coCancel")) $("coCancel").addEventListener("click", function () { coEdit = false; coRender(); });
+    $("coSaveGoal").addEventListener("click", function () {
+      var hh = +$("coH").value, w0 = +$("coW0").value;
+      if (!draftT) { toast("Pick what you want most first 🎯"); return; }
+      if (!(hh >= 120 && hh <= 220)) { toast("Add your height in cm"); $("coH").focus(); return; }
+      if (!(w0 >= 25 && w0 <= 200)) { toast("Add your weight now in kg"); $("coW0").focus(); return; }
+      if ($("coAgeIn")) { var ag = +$("coAgeIn").value; if (!(ag >= 10 && ag <= 99)) { toast("Add your age"); return; } CB.age = ag; }
+      if ($("coSex")) CB.sex = $("coSex").value;
+      CB.h = hh;
+      var tk = todayKey(); CB.log[tk] = CB.log[tk] || {}; if (CB.log[tk].w == null) CB.log[tk].w = w0;
+      var old = CB.goal || {};
+      CB.goal = { type: draftT, target: +$("coTgt").value || null, fatT: +$("coFatT").value || null, weeks: +$("coWeeks").value || 12, parts: parts, start: old.type === draftT && old.start ? old.start : tk };
+      coSave(); coEdit = false; coRender(); if (typeof coHome === "function") coHome(); window.scrollTo(0, 0); toast("Your plan is ready ✨");
+    });
+  }
+  function coWireMain() {
+    var pg = $("coPage");
+    $("coEditGoal").addEventListener("click", function () { coEdit = true; coRender(); window.scrollTo(0, 0); });
+    if ($("coToned")) $("coToned").addEventListener("click", function () { CB.goal.type = "muscle"; CB.goal.target = null; coSave(); coRender(); toast("Strong & toned it is 💪"); });
+    pg.querySelectorAll("[data-co-start]").forEach(function (b) { b.addEventListener("click", function () { coStart(b.getAttribute("data-co-start")); }); });
+    pg.querySelectorAll("[data-ct]").forEach(function (b) { b.addEventListener("click", function () { coTab = b.getAttribute("data-ct"); var y = window.scrollY; coRender(); window.scrollTo(0, y); }); });
+    $("coLogSave").addEventListener("click", function () {
+      var tk = todayKey(), e = {}, any = false;
+      pg.querySelectorAll("[data-lf]").forEach(function (i) { var v = i.value.trim(); if (v !== "" && !isNaN(+v) && +v > 0) { e[i.getAttribute("data-lf")] = +v; any = true; } });
+      if (!any) { toast("Add at least one number"); return; }
+      if (e.w != null && (e.w < 25 || e.w > 250)) { toast("Check your weight (kg)"); return; }
+      if ((e.f != null && e.f > 70) || (e.m != null && e.m > 90)) { toast("Check your % numbers"); return; }
+      var first = !CB.log[tk]; CB.log[tk] = e; coSave();
+      var y = window.scrollY; coRender(); window.scrollTo(0, y); if (typeof coHome === "function") coHome();
+      toast(first ? "Saved! Every day you log makes your line smarter 📈" : "Updated ✓");
+    });
+  }
+  // Home card: the coach is the first thing members see.
+  function coHome() {
+    var hd = $("homeDash"); if (!hd) return;
+    var c = $("coHomeCard");
+    if (!c) { c = document.createElement("button"); c.type = "button"; c.id = "coHomeCard"; c.className = "card co-home"; c.addEventListener("click", function () { show("coach"); }); var hi = hd.querySelector(".hd-hi"); if (hi && hi.nextSibling) hd.insertBefore(c, hi.nextSibling); else hd.insertBefore(c, hd.firstChild); }
+    if (!CB.goal) { c.innerHTML = '<span class="ic">🧭</span><span><b>Set your body goal</b><small>Lose fat, build muscle or gain healthy weight. Your coach makes the plan.</small></span><span aria-hidden="true">›</span>'; return; }
+    var td = coToday(), T0 = CO_DAYT[td], logged = !!CB.log[todayKey()], G = CO_GOALS[CB.goal.type];
+    c.innerHTML = '<span class="ic">' + G.ic + '</span><span style="flex:1"><b>My coach · ' + G.t + '</b><small>Today: ' + T0[0] + ' ' + (td === "focus" ? CO_PARTS.filter(function (x) { return x[0] === coFocus(); })[0][2] + " day" : T0[1]) + (logged ? ' · ✅ numbers logged' : ' · 📏 log today\'s numbers') + '</small></span><span aria-hidden="true">›</span>';
+  }
+  if ($("coBack")) $("coBack").addEventListener("click", function () { show("welcome"); });
+  try { coHome(); } catch (e) {}
 })();
 </script>
 
