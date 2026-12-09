@@ -10818,8 +10818,8 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     h += '<h3 style="margin-top:8px">What do you want most?</h3><div class="co-row" id="coType">' + Object.keys(CO_GOALS).map(function (k) { var x = CO_GOALS[k]; return '<button type="button" class="co-pick" data-ty="' + k + '" aria-pressed="' + (g.type === k) + '"><span class="ic">' + x.ic + '</span><b>' + x.t + '</b><small>' + x.s + '</small></button>'; }).join("") + '</div>';
     h += '<div class="co-in"><label>Goal weight <small>kg, optional</small><input id="coTgt" type="number" inputmode="decimal" step="0.1" value="' + (g.target || "") + '" placeholder="54.0"></label>' +
       '<label>Goal fat % <small>optional</small><input id="coFatT" type="number" inputmode="decimal" step="0.1" value="' + (g.fatT || "") + '" placeholder="22"></label>' +
-      '<label>How long?<select id="coWeeks">' + CO_TIME.map(function (t) { return '<option value="' + t[0] + '"' + ((+g.weeks || 12) === t[0] ? " selected" : "") + '>' + t[1] + '</option>'; }).join("") + '</select></label></div>';
-    h += '<h3 style="margin-top:8px">Your shape</h3><p class="co-sub">Tap a part: once = 💪 grow it, twice = 🪶 keep it lean, again = normal.</p><div class="co-row" id="coParts">' +
+      '<label>How long?<select id="coWeeks">' + CO_TIME.map(function (t) { return '<option value="' + t[0] + '"' + ((+g.weeks || 12) === t[0] ? " selected" : "") + '>' + t[1] + '</option>'; }).join("") + '</select></label></div><div class="co-tip" id="coReal" hidden></div>';
+    h += '<h3 style="margin-top:8px">Your shape</h3><p class="co-sub">Tap a part: once = 💪 grow it, twice = 🪶 keep it lean (burn fat there, no big muscle), again = normal.</p><div class="co-row" id="coParts">' +
       CO_PARTS.map(function (p) { var st = (g.parts || {})[p[0]] || ""; return '<button type="button" class="co-chip" data-pt="' + p[0] + '" data-st="' + st + '">' + p[1] + ' ' + p[2] + '<i>' + (st === "grow" ? "💪 grow" : st === "lean" ? "🪶 lean" : "") + '</i></button>'; }).join("") + '</div>';
     h += '<button class="btn" type="button" id="coSaveGoal">Make my plan ✨</button>' + (CB.goal ? '<button class="btn ghost" type="button" id="coCancel">Cancel</button>' : '') + '</div>';
     return h;
@@ -10931,6 +10931,25 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var pg = $("coPage"), draftT = (CB.goal && CB.goal.type) || "", parts = JSON.parse(JSON.stringify((CB.goal && CB.goal.parts) || {}));
     pg.querySelectorAll("[data-ty]").forEach(function (b) { b.addEventListener("click", function () { draftT = b.getAttribute("data-ty"); pg.querySelectorAll("[data-ty]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); }); });
     pg.querySelectorAll("[data-pt]").forEach(function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-pt"), n = { "": "grow", grow: "lean", lean: "" }[parts[k] || ""]; if (n) parts[k] = n; else delete parts[k]; b.setAttribute("data-st", n); b.querySelector("i").textContent = n === "grow" ? "💪 grow" : n === "lean" ? "🪶 lean" : ""; }); });
+    // REALISTIC? (2026-12-09, Yvonne: "say if it's realistic first") Live check while they pick goal + time.
+    function coRealPaint() {
+      var el = $("coReal"); if (!el) return;
+      var w0 = +$("coW0").value, t = +$("coTgt").value, wk = +$("coWeeks").value || 12, fT = +$("coFatT").value, hh = +$("coH").value, msg = [];
+      var lbl = function (n) { var m = Math.max(1, Math.round(n / 4.35)); return m >= 12 ? "about " + r1(m / 12) + " year" + (m >= 18 ? "s" : "") : "about " + m + " month" + (m > 1 ? "s" : ""); };
+      if (t && w0 && hh) { var keep = CB.h; CB.h = hh; var rg = coRange(); CB.h = keep; if (rg && t < rg.lo) msg.push("🌱 " + t + " kg is under the healthy range for your height (from about " + r1(rg.lo) + " kg). A <b>strong & toned</b> goal gets you the look you want 💪"); }
+      if (t && w0 && t < w0 && !msg.length) {
+        var d = w0 - t, rate = d / wk, safe = Math.ceil(d / 0.5), best = Math.ceil(d / 0.35);
+        msg.push(rate > 0.5 ? "⏳ <b>A bit fast.</b> " + r1(d) + " kg in " + lbl(wk) + " = " + r1(rate) + " kg/week. Fastest safe pace is " + safe + " weeks, best is about " + best + " weeks (" + lbl(best) + "). Slow = it stays off 💚"
+          : "✅ <b>Realistic!</b> " + r1(d) + " kg = about " + r1(rate) + " kg a week. " + (rate < 0.25 ? "Nice and easy pace." : "Great pace."));
+      }
+      if (t && w0 && t > w0) { var dg = t - w0, rg2 = dg / wk; msg.push(rg2 > 0.35 ? "⏳ <b>A bit fast.</b> Healthy gain is about 0.2–0.35 kg a week, so about " + Math.ceil(dg / 0.3) + " weeks (" + lbl(Math.ceil(dg / 0.3)) + ")." : "✅ <b>Realistic!</b> About " + r1(rg2) + " kg a week."); }
+      var f0 = coNow("f");
+      if (fT && f0 && fT < f0) { var per = (f0 - fT) / (wk / 4.35), need = Math.ceil((f0 - fT) / 0.75 * 4.35); msg.push(per > 1 ? "⏳ Fat % " + r1(f0) + " → " + fT + " needs about " + need + " weeks (" + lbl(need) + "). Most people drop 0.5–1% a month." : "✅ Fat % " + r1(f0) + " → " + fT + ": realistic (about " + r1(per) + "% a month)."); }
+      if (!t && !fT && w0) msg.push("💡 No goal number? Fine! Your coach tracks fat %, muscle % and waist and cheers every win.");
+      el.innerHTML = msg.join("<br><br>"); el.hidden = !msg.length;
+    }
+    ["coW0", "coTgt", "coWeeks", "coFatT", "coH"].forEach(function (id) { if ($(id)) { $(id).addEventListener("input", coRealPaint); $(id).addEventListener("change", coRealPaint); } });
+    coRealPaint();
     if ($("coCancel")) $("coCancel").addEventListener("click", function () { coEdit = false; coRender(); });
     $("coSaveGoal").addEventListener("click", function () {
       var hh = +$("coH").value, w0 = +$("coW0").value;
