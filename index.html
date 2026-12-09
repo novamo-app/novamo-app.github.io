@@ -1713,6 +1713,24 @@ svg.av-coach .av-cl circle.dot { fill: var(--avb) !important; }
 #profEdit .look-old { display: none !important; }
 /* Shop page */
 #vShop { max-width: 980px; margin-inline: auto; }
+#vMins { max-width: 720px; margin-inline: auto; }
+.mn-today { display: flex; align-items: center; gap: 18px; }
+.mn-ring { width: 120px; height: 120px; flex: none; }
+.mn-ring .bg { fill: none; stroke: #EEF2F8; stroke-width: 12; } .mn-ring .fg { fill: none; stroke: #9BD400; stroke-width: 12; stroke-linecap: round; }
+.mn-ring text { font-family: var(--future); font-weight: 800; font-size: 26px; fill: #0B1220; } .mn-ring .sm { font-size: 11px; font-family: var(--body); font-weight: 700; fill: #5B6B7F; }
+.mn-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 150px; position: relative; padding-top: 6px; }
+.mn-day { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; font-size: .75rem; font-weight: 700; color: #5B6B7F; }
+.mn-bar { width: 100%; max-width: 36px; border-radius: 8px 8px 4px 4px; background: #D9E2EC; min-height: 4px; }
+.mn-bar.hit { background: #9BD400; }
+.mn-day.today { color: #0B1220; }
+.mn-goal-line { position: absolute; left: 0; right: 0; border-top: 2px dashed #FF3D9A; pointer-events: none; }
+.mn-goal-line span { position: absolute; left: 0; top: -20px; font-size: .72rem; font-weight: 800; color: #E8458B; background: #fff; padding: 0 4px; }
+.mn-goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mn-goals button { min-height: 56px; border-radius: 14px; border: 2px solid #E5E7EB; border-bottom-width: 4px; background: #fff; font: inherit; font-weight: 800; font-size: 1.05rem; color: #0B1220; cursor: pointer; }
+.mn-goals button[aria-pressed="true"] { border-color: #0B1220; background: var(--li); }
+.mn-goals button small { display: block; font-size: .7rem; font-weight: 700; color: #7A5A00; }
+.mn-rule { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.mn-rule li { display: flex; gap: 8px; align-items: flex-start; }
 .shop-hero { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 18px 20px; border-radius: 22px; background: linear-gradient(135deg, #FFF6C2, #fff 55%, #E8FBFF); border: 1px solid rgba(255,196,0,.55); }
 .shop-hero h2 { font-family: var(--future); font-size: 2rem; margin: 0; }
 .shop-hero .note { margin: 0; max-width: 46ch; }
@@ -1762,19 +1780,39 @@ body.member .hd-foot #homeMore, .hd-foot .linkish { min-height: 44px; padding: 1
 .hd-hi h1 { font-size: clamp(1.6rem, 6vw, 2.2rem); text-transform: none; overflow-wrap: anywhere; }
 .hd-hi span { color: var(--muted); font-weight: 700; font-size: .9rem; flex: none; }
 .hd-grid { display: grid; gap: 12px; }
+.hd-grid > * { min-width: 0; }
 .hd-today { padding: 20px; display: flex; flex-direction: column; gap: 16px; border: 2px solid rgba(150,220,0,.6); }
-.hd-top { display: flex; align-items: center; gap: 14px; }
-.hd-fig { width: 64px; height: 64px; flex: none; border-radius: 18px; background: rgba(182,255,0,.18); display: grid; place-items: center; font-size: 2rem; }
-.hd-tt { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
-.hd-lbl { font-size: .78rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-.hd-tt h2 { font-size: 1.35rem; }
-.hd-bar { height: 8px; border-radius: 99px; background: var(--soft); overflow: hidden; margin-top: 4px; }
-.hd-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--li, #B6FF00); transition: width 300ms cubic-bezier(0.23, 1, 0.32, 1); }
-.hd-tt small { color: var(--muted); font-weight: 700; font-size: .82rem; }
+.hd-top { display: flex; align-items: center; gap: 16px; }
+.hd-ring { position: relative; flex: none; width: 132px; height: 132px; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; touch-action: manipulation; user-select: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.hd-ring:active { transform: scale(0.97); }
+.hd-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.hr-track { fill: #fff; stroke: #EAF3F8; stroke-width: 11; }
+.hr-arc { fill: none; stroke: url(#hdGrad); stroke-width: 11; stroke-linecap: round; transition: stroke-dashoffset 600ms cubic-bezier(0.23, 1, 0.32, 1); }
+.hd-ring.done .hr-arc { filter: drop-shadow(0 0 6px rgba(150,230,0,.8)); }
+.hr-mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.hr-fl { font-size: 1.3rem; filter: grayscale(1) opacity(.45); }
+.hd-ring.lit .hr-fl { filter: none; }
+.hr-mid b { font-family: var(--display); font-size: 2.3rem; color: var(--text); }
+.hr-mid small { font-size: .72rem; font-weight: 800; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.hd-tt { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.hd-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.hd-day { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .7rem; font-weight: 800; color: var(--muted); }
+.hd-day i { font-style: normal; width: 34px; height: 34px; border-radius: 50%; background: #EEF3F7; display: grid; place-items: center; font-size: .8rem; }
+.hd-day.on i { background: #FFF1E6; box-shadow: inset 0 0 0 2px #FFB020; }
+.hd-day.now i { box-shadow: inset 0 0 0 2px #9BD800; background: #fff; }
+.hd-day.now.on i { box-shadow: inset 0 0 0 2px #9BD800; background: #FFF1E6; }
+.hd-day.now { color: var(--text); }
+.hd-day.later i { opacity: .5; }
+.hd-chips { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.hd-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--soft); border-radius: 99px; padding: 8px 14px; font-size: .95rem; font-weight: 800; color: var(--text); }
+.hd-mini { display: inline-block; width: 48px; height: 6px; border-radius: 99px; background: #DDE6EE; overflow: hidden; }
+.hd-mini i { display: block; height: 100%; width: 0; background: #FFB020; border-radius: inherit; transition: width 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+.hd-title { font-size: 1.3rem; }
+@media (max-width: 380px) { .hd-ring { width: 112px; height: 112px; } .hd-day i { width: 30px; height: 30px; } }
 .hd-start { width: 100%; font-size: 1.15rem; padding: 18px; box-shadow: 0 5px 0 #86C000; touch-action: manipulation; user-select: none; }
 .hd-start:active { transform: translateY(3px); box-shadow: 0 2px 0 #86C000; }
 .hd-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.hd-tile { padding: 14px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; border-bottom-width: 4px; min-height: 76px; font: inherit; color: var(--text); touch-action: manipulation; user-select: none; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.hd-tile { padding: 14px; display: grid; align-content: center; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; border-bottom-width: 4px; min-height: 76px; font: inherit; color: var(--text); touch-action: manipulation; user-select: none; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
 .hd-tile:active { transform: scale(0.97); }
 .hd-tile .ic { grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; }
 .hd-tile b { font-family: var(--display); font-size: 1.5rem; line-height: 1.1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1795,11 +1833,18 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   .hd-hi { margin: 12px 0 20px; }
   .hd-grid { grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: stretch; }
   .hd-today { padding: 28px; justify-content: space-between; }
-  .hd-fig { width: 88px; height: 88px; font-size: 2.6rem; }
-  .hd-tt h2 { font-size: 1.8rem; }
+  .hd-ring { width: 170px; height: 170px; }
+  .hr-mid b { font-size: 3rem; }
+  .hd-top { gap: 28px; }
+  .hd-day i { width: 40px; height: 40px; font-size: 1.1rem; }
+  .hd-title { font-size: 1.6rem; }
+  .hd-tile { grid-template-columns: 1fr; grid-template-rows: auto; justify-items: center; text-align: center; row-gap: 6px; }
+  .hd-tile .ic { grid-row: auto; width: 60px; height: 60px; font-size: 2rem; border-radius: 18px; margin-bottom: 6px; }
+  .hd-tile b { font-size: 2rem; }
+  .hd-tile small { font-size: .9rem; }
   .hd-slot { margin-top: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { .hd-tile, .hd-bar i { transition: none; } .hd-tile:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hd-tile, .hr-arc, .hd-mini i { transition: none; } .hd-tile:hover { transform: none; } }
 /* Workouts: Your plan today first, then the streak. Extras below, folded. */
 #wToday > #moveGoal { order: -4; }
 #wToday > #feelCard { order: -3; }
@@ -1881,11 +1926,21 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       <div class="hd-hi"><h1 id="hdHi">Hi 👋</h1><span id="hdDay"></span></div>
       <div class="hd-grid">
         <div class="card hd-today">
-          <div class="hd-top"><div class="hd-fig" aria-hidden="true">💪</div><div class="hd-tt"><div class="hd-lbl">Today's plan</div><h2 id="hdTitle">Your workout</h2><div class="hd-bar" aria-hidden="true"><i id="hdBar"></i></div><small id="hdMins">0 / 15 min</small></div></div>
+          <div class="hd-top">
+            <button class="hd-ring" type="button" data-hd="streak" aria-label="Day streak">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="hdGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B6FF00"/><stop offset="1" stop-color="#00D5FF"/></linearGradient></defs><circle class="hr-track" cx="60" cy="60" r="52"/><circle class="hr-arc" id="hdArc" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+              <span class="hr-mid"><span class="hr-fl" aria-hidden="true">🔥</span><b id="hdStreak">0</b><small>days</small></span>
+            </button>
+            <div class="hd-tt">
+              <div class="hd-chips"><span class="hd-chip" title="Today's minutes">⏱ <b id="hdMins">0/15</b></span><span class="hd-chip hd-badge" title="Next streak badge">🏅 <i class="hd-mini"><i id="hdBadgeBar"></i></i> <b id="hdBadge">0/3</b></span></div>
+            </div>
+          </div>
+          <div class="hd-week" id="hdWeek" aria-label="This week"></div>
+          <h2 class="hd-title" id="hdTitle">Your workout</h2>
           <button class="btn hd-start" type="button" id="hdStart">▶ Start</button>
         </div>
         <div class="hd-tiles">
-          <button class="card hd-tile t-fire" type="button" data-hd="streak"><span class="ic" aria-hidden="true">🔥</span><b id="hdStreak">0</b><small>Day streak</small></button>
+          <button class="card hd-tile t-fire" type="button" data-hd="streak"><span class="ic" aria-hidden="true">🏆</span><b id="hdBest">0</b><small>Best streak</small></button>
           <button class="card hd-tile t-ci" type="button" data-hd="ci"><span class="ic" aria-hidden="true">✅</span><b><span id="hdCi">0</span><em>/30</em></b><small id="hdCiL">Check in</small></button>
           <button class="card hd-tile t-wa" type="button" data-hd="water" aria-expanded="false"><span class="ic" aria-hidden="true">💧</span><b><span id="hdWa">0</span><em id="hdWaG">/6</em></b><small>Water</small></button>
           <button class="card hd-tile t-fd" type="button" data-hd="food"><span class="ic" aria-hidden="true">🥗</span><b id="hdFd">Food</b><small>Menu Hacks</small></button>
@@ -2481,6 +2536,12 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   </section>
 
   <!-- 2026-12-09: the bolts shop is its own page (was a pop-up) -->
+  <!-- 2026-12-09: tap Minutes on Progress: your own minutes page with the daily goal (free to change, bonus for going up) -->
+  <section id="vMins" class="stack" hidden>
+    <div class="pp-head"><button class="pp-back" id="minsBack" type="button" aria-label="Back">←</button><h2>⏱️ My minutes</h2></div>
+    <div class="stack" id="minsPage"></div>
+  </section>
+
   <section id="vShop" class="stack" hidden>
     <div class="pp-head"><button class="pp-back" id="shopBack" type="button" aria-label="Back">←</button><h2>⚡ Shop</h2></div>
     <div class="stack" id="shopPage"></div>
@@ -5587,7 +5648,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     else if (k === "streak") { var tb = document.getElementById("tabToday"); if (tb) tb.click(); var sg = document.getElementById("segToday"); if (sg) sg.click(); setTimeout(function () { var c = document.querySelector(".streak-big"); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.pageYOffset - 90), behavior: "smooth" }); }, 60); }
     else if (k === "best") openCard("#badges");
     else if (k === "days") openCard("#heat");
-    else if (k === "mins") openCard("#wkTitle");
+    else if (k === "mins") { MINS_BACK = "me"; show("mins"); }
   });
   function shopClose() { shopNeed = null; var m = document.getElementById("shopModal"); if (m) m.hidden = true; if (document.getElementById("vShop") && !document.getElementById("vShop").hidden) show(SHOP_BACK || "welcome"); }
   function accWear(id, on) { var b = boltS(); b.wear = b.wear || {}; if (on && ACC_HATS.indexOf(id) >= 0) ACC_HATS.forEach(function (h) { b.wear[h] = 0; }); b.wear[id] = on ? 1 : 0; }
@@ -5710,10 +5771,17 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   // The first time today's minutes reach today's goal (the goal they picked, or 15 on an Easy day), S.days[today].goalB = bolts, paid ONCE.
   // Bolts are worked out from the days (boltsEarned adds goalBoltsAll), so they sync like the rest. 15 min = 5, 30 = 10, 45 = 15, 60 = 20.
   function goalBoltN(g) { return Math.max(3, Math.round(g / 3)); }
-  function goalBoltsAll() { return Object.keys(S.days || {}).reduce(function (t, k) { return t + ((S.days[k] && +S.days[k].goalB) || 0); }, 0); }
+  function goalBoltsAll() { return Object.keys(S.days || {}).reduce(function (t, k) { return t + ((S.days[k] && +S.days[k].goalB) || 0) + ((S.days[k] && +S.days[k].upB) || 0); }, 0); }
+  var GOAL_UP_B = 10; // 2026-12-09 Yvonne: changing the goal is free; going UP pays a one-time bonus the first day you hit the new goal
+  function goalUpCheck(d) {
+    var g = S.goalUp; if (!g || !d || d.upB) return; S.goalUpPaid = S.goalUpPaid || {};
+    if (S.goalUpPaid[g] || dayGoal() < g || (d.mins || 0) < g) return;
+    S.goalUpPaid[g] = 1; d.upB = GOAL_UP_B; S.goalUp = 0;
+    setTimeout(function () { try { later("🚀 You hit your new " + g + " min goal! Bonus +" + GOAL_UP_B + " ⚡"); confetti(120); } catch (e) {} }, 900);
+  }
   function goalBoltCheck() {
     if (!S || !S.days || typeof misGoal !== "function") return;
-    var d = S.days[todayKey()]; if (!d || d.goalB) return;
+    var d = S.days[todayKey()]; try { goalUpCheck(d); } catch (e) {} if (!d || d.goalB) return;
     var g = misGoal(); if (!g || (d.mins || 0) < g) return;
     d.goalB = goalBoltN(g);
     setTimeout(function () { try { later("🎯 Goal done! +" + d.goalB + " ⚡ bolts"); confetti(90); } catch (e) {} }, 300);
@@ -5742,10 +5810,32 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var ng = +b.getAttribute("data-goal"), og = dayGoal(); if (ng === og) return;
     var upOk = ng > og && goalHits(7) >= 5;
     if (false && S.goalAt && Date.now() < goalNext() && !upOk) { toast("🎯 Keep " + og + " min for now. You can change it on " + new Date(goalNext()).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }) + ". Sticking with one goal builds the habit!"); return; }
-    S.goal = ng; S.goalAt = Date.now(); save(); goalPaint();
+    S.goal = ng; S.goalAt = Date.now();
+    if (ng > og && !(S.goalUpPaid || {})[ng]) S.goalUp = ng; else if (ng < og) S.goalUp = 0;
+    save(); goalPaint(); try { if ($("vMins") && !$("vMins").hidden) minsRender(); } catch (e) {}
     if (typeof misList === "function") { var keep = misList().filter(function (k) { var x = misInfo(k); return x && x.done; }); if (misList().length) { misSet(keep); misFill(); } else misPaint(); }
-    toast(S.goal === 60 ? "60 minutes a day, like the WHO says. Let's go! 💪" : "Daily goal: " + S.goal + " min. Small steps add up!");
+    toast(ng < og ? "Daily goal: " + ng + " min. Rest is part of getting fit 💚" : S.goalUp === ng ? "Daily goal: " + ng + " min! Hit it once for a +" + GOAL_UP_B + " ⚡ bonus 🚀" : S.goal === 60 ? "60 minutes a day, like the WHO says. Let's go! 💪" : "Daily goal: " + S.goal + " min. Small steps add up!");
   });
+  // ---------- MY MINUTES PAGE (2026-12-09, Yvonne: tap Minutes on Progress to see them and change the goal) ----------
+  var MINS_BACK = "me";
+  function minsRender() {
+    var el = $("minsPage"); if (!el) return;
+    var g = dayGoal(), mg = misGoal(), td = S.days[todayKey()] || {}, now = td.mins || 0, pct = Math.min(1, now / (mg || 1)), C = 2 * Math.PI * 50;
+    var wk = [], mx = g; for (var i = 6; i >= 0; i--) { var dt = addDays(new Date(), -i), d = S.days[key(dt)] || {}; wk.push({ m: d.mins || 0, l: i === 0 ? "Today" : dt.toLocaleDateString(undefined, { weekday: "short" }), t: i === 0 }); mx = Math.max(mx, d.mins || 0); }
+    var tot = Object.keys(S.days || {}).reduce(function (t, k) { return t + ((S.days[k] && S.days[k].mins) || 0); }, 0), hits = wk.filter(function (x) { return x.m >= g; }).length;
+    var up = g < 60 && goalHits(7) >= 5 ? GOALS[GOALS.indexOf(g) + 1] : 0, paid = S.goalUpPaid || {};
+    var h = '<div class="card stack"><div class="eyebrow">Today</div><div class="mn-today"><svg class="mn-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - pct)).toFixed(1) + '"/><text x="60" y="62" text-anchor="middle">' + now + '</text><text class="sm" x="60" y="80" text-anchor="middle">of ' + mg + ' min</text></svg>' +
+      '<div class="stack" style="gap:4px"><h3 style="margin:0">' + (now >= mg ? "Goal done today! 🎉" : (mg - now) + " min to go") + '</h3><p class="note" style="margin:0">' + (mg !== g ? "Easy day: today counts as 15 min." : "Any moving counts: workouts, walks and sports.") + '</p>' +
+      (S.goalUp && S.goalUp === g && !paid[g] ? '<p class="note" style="margin:0"><b>🚀 Hit ' + g + ' min once for +' + GOAL_UP_B + ' ⚡ bonus</b></p>' : '') + '</div></div></div>';
+    h += '<div class="card stack"><div class="eyebrow">Last 7 days</div><div class="mn-week">' + wk.map(function (x) { return '<div class="mn-day' + (x.t ? ' today' : '') + '"><small>' + x.m + '</small><div class="mn-bar' + (x.m >= g ? ' hit' : '') + '" style="height:' + Math.round(x.m / mx * 100) + 'px"></div><span>' + frEsc(x.l) + '</span></div>'; }).join("") +
+      '<div class="mn-goal-line" style="bottom:' + (Math.round(g / mx * 100) + 38) + 'px"><span>' + g + ' min goal</span></div></div><p class="note" style="margin:0">You hit your goal on <b>' + hits + ' of 7</b> days. All time: <b>' + tot + ' min</b> of moving.</p></div>';
+    h += '<div class="card stack"><div class="eyebrow">My daily goal</div><h3 style="margin:0">How many minutes a day?</h3><div class="mn-goals" role="group" aria-label="My daily goal">' + GOALS.map(function (n) { var bonus = n > g && !paid[n]; return '<button type="button" data-goal="' + n + '" aria-pressed="' + (n === g) + '">' + n + ' min' + (bonus ? '<small>+' + GOAL_UP_B + ' ⚡ bonus</small>' : '') + '</button>'; }).join("") + '</div>' +
+      (up ? '<p class="note goal-up" style="margin:0">💪 You hit ' + g + ' min on 5 of the last 7 days. Ready for ' + up + '?</p>' : '') +
+      '<ul class="mn-rule note"><li>🆓 <span>Changing your goal is always free.</span></li><li>🚀 <span>Go up, and the first day you hit the new goal you get <b>+' + GOAL_UP_B + ' ⚡</b>.</span></li><li>💚 <span>Tired, sick or busy? Going down is fine. Rest is part of getting fit.</span></li><li>🌍 <span>The long-term aim is 60 min a day, like the WHO says. Get there step by step.</span></li></ul></div>';
+    el.innerHTML = h;
+    try { var wkEl = el.querySelector(".mn-week"), bar = wkEl.querySelector(".mn-bar"), ln = wkEl.querySelector(".mn-goal-line"); ln.style.bottom = Math.round(wkEl.getBoundingClientRect().bottom - bar.getBoundingClientRect().bottom + g / mx * 100) + "px"; } catch (e) {}
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#minsBack")) show(MINS_BACK || "me"); });
 
   // ---------- SETTINGS (2026-12-07, Yvonne): goal, coach voice, floor moves, quiz answers in one place ----------
   function setPaint() {
@@ -6546,8 +6636,8 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (!S.ageOk) v = "welcome"; else if (!S.answers && v !== "quiz" && v !== "welcome") v = "quiz";
     if ($("goToday")) $("goToday").textContent = S.answers ? "Start today's plan" : "Finish my quiz";
     $("vWelcome").hidden = v !== "welcome"; $("vQuiz").hidden = v !== "quiz";
-    $("vToday").hidden = v !== "today"; $("vMe").hidden = v !== "me"; if ($("vProfile")) $("vProfile").hidden = v !== "profile"; if ($("vCheckin")) $("vCheckin").hidden = v !== "checkin"; if ($("vShop")) $("vShop").hidden = v !== "shop"; $("vFood").hidden = v !== "food"; $("vGuide").hidden = v !== "guide";
-    $("tabs").hidden = !(v === "today" || v === "me" || v === "profile" || v === "checkin" || v === "shop" || v === "food" || v === "guide" || (v === "welcome" && S.ageOk && S.answers));
+    $("vToday").hidden = v !== "today"; $("vMe").hidden = v !== "me"; if ($("vProfile")) $("vProfile").hidden = v !== "profile"; if ($("vCheckin")) $("vCheckin").hidden = v !== "checkin"; if ($("vShop")) $("vShop").hidden = v !== "shop"; if ($("vMins")) $("vMins").hidden = v !== "mins"; $("vFood").hidden = v !== "food"; $("vGuide").hidden = v !== "guide";
+    $("tabs").hidden = !(v === "today" || v === "me" || v === "profile" || v === "checkin" || v === "shop" || v === "mins" || v === "food" || v === "guide" || (v === "welcome" && S.ageOk && S.answers));
     $("ageCard").hidden = !!S.ageOk; $("homeGo").hidden = !S.ageOk; document.body.classList.toggle("member", !!(S.ageOk && S.answers)); // SIMPLE LAYOUT
     $("homeCi").hidden = !(S.ageOk && S.answers); if (typeof waterPaint === "function") waterPaint(); if (v === "welcome" && S.answers) { renderHomeCi(); if (typeof hdPaint === "function") hdPaint(); } if (v === "welcome" || v === "today") progPaint();
     $("tabHome").setAttribute("aria-current", v === "welcome" ? "page" : "false");
@@ -6561,6 +6651,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (v === "me" || v === "profile") renderMe();
     if (v === "profile" && typeof lookRender === "function") lookRender();
     if (v === "shop" && typeof shopRenderPage === "function") shopRenderPage();
+    if (v === "mins" && typeof minsRender === "function") minsRender();
     if (v === "checkin" && typeof renderCi === "function") renderCi();
     document.querySelectorAll("[data-me-btn]").forEach(function (b) { b.setAttribute("aria-current", v === "profile" ? "page" : "false"); });
     if (v === "food") renderFood();
@@ -7182,11 +7273,18 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       var tk = todayKey(), p = S.profile || {}, g = dayGoal(), dn = Math.round((S.days[tk] && S.days[tk].mins) || 0);
       $("hdHi").textContent = p.nick ? "Hi " + p.nick + " 👋" : "Hi there 👋";
       $("hdDay").textContent = new Date().toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
-      $("hdTitle").textContent = dn >= g ? "Goal done! 🎉" : g + "-minute workout";
-      $("hdBar").style.width = Math.min(100, dn / g * 100) + "%";
-      $("hdMins").textContent = dn + " / " + g + " min today";
+      $("hdTitle").textContent = dn >= g ? "Goal done! 🎉" : "💪 " + g + "-minute workout";
+      var pct = Math.min(1, dn / g), ring = document.querySelector(".hd-ring"), st = streak();
+      $("hdArc").setAttribute("stroke-dashoffset", (326.7 * (1 - pct)).toFixed(1));
+      ring.classList.toggle("done", pct >= 1); ring.classList.toggle("lit", moved(tk));
+      $("hdMins").textContent = dn + "/" + g + " min";
       $("hdStart").textContent = dn >= g ? "▶ Do more" : dn > 0 ? "▶ Keep going" : "▶ Start";
-      $("hdStreak").textContent = streak();
+      $("hdStreak").textContent = st; $("hdBest").textContent = Math.max(S.best || 0, st);
+      var ms = [3, 7, 14, 30, 60, 100], nx = ms.filter(function (m) { return m > st; })[0] || st + 1;
+      $("hdBadge").textContent = st + "/" + nx; $("hdBadgeBar").style.width = Math.round(st / nx * 100) + "%";
+      var now = new Date(), wd = (now.getDay() + 6) % 7, wk = "", L = ["M", "T", "W", "T", "F", "S", "S"];
+      for (var d = 0; d < 7; d++) { var dk = key(addDays(now, d - wd)), on = d <= wd && moved(dk); wk += '<span class="hd-day' + (on ? ' on' : '') + (d === wd ? ' now' : '') + (d > wd ? ' later' : '') + '"><i>' + (on ? '🔥' : '') + '</i>' + L[d] + '</span>'; }
+      $("hdWeek").innerHTML = wk;
       var ri = rewardInfo(), sv = ciSaved(tk);
       $("hdCi").textContent = ri.x; $("hdCiL").textContent = sv ? "Checked in ✓" : "Check in";
       if (typeof wS === "function") { var w = wS(), ml = wMl(wCi()); $("hdWa").textContent = Math.round(ml / 250); $("hdWaG").textContent = "/" + Math.round(w.goal / 250); }
