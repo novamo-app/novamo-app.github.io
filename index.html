@@ -9619,8 +9619,18 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       var fr = {}; FR.friends.forEach(function (f) { fr[f.other] = 1; });
       SOC.reqIn = r[0].filter(function (x) { if (fr[x.from]) { db.del("requests", x.id).catch(function () {}); return false; } return true; });
       SOC.reqOut = {}; r[1].forEach(function (x) { if (fr[x.to]) db.del("requests", x.id).catch(function () {}); else SOC.reqOut[x.to] = 1; });
-      frPaint();
-    }, function () {});
+      frPaint(); socReqNotice();
+    }, function (e) { SOC.reqAt = 0; try { console.warn("friend requests", e && e.code); } catch (x) {} });
+  }
+  // Friend requests are easy to miss inside the folded Friends card (Cathy, 2026-12-09): show them at the top of Progress, a dot on the Progress tab and a toast once.
+  function socReqNotice() {
+    var box = $("socReqTop"), tab = $("tabMe"), n = SOC.reqIn.length;
+    if (tab) tab.classList.toggle("soc-dot", n > 0);
+    if (box) box.innerHTML = SOC.reqIn.map(function (r) { return '<div class="soc-req-top">' + avatarSvg(r.avatar, "av sm") + '<span class="fr-who"><b>' + frEsc(r.nick || "Someone") + '</b><small>wants to be your friend</small></span><button class="btn sm" type="button" data-soc="acc" data-rid="' + frEsc(r.id) + '">Accept</button><button class="btn ghost sm" type="button" data-soc="no" data-rid="' + frEsc(r.id) + '" aria-label="No thanks">✕</button></div>'; }).join("");
+    SOC.reqToasted = SOC.reqToasted || {};
+    var fresh = SOC.reqIn.filter(function (r) { return !SOC.reqToasted[r.id]; });
+    fresh.forEach(function (r) { SOC.reqToasted[r.id] = 1; });
+    if (fresh.length) later("🙋 " + (fresh[0].nick || "Someone") + " wants to be your friend! Open Progress to accept.");
   }
   function socSearch(raw) {
     var db = socDb(), me = frUid(), q = String(raw || "").trim().toLowerCase(); SOC.q = raw; SOC.res = null; SOC.msg = "";
@@ -9637,7 +9647,9 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var back = SOC.reqIn.filter(function (r) { return r.from === uid; })[0]; if (back) return socAccept(back.id);
     if (FR.friends.length >= FR_MAX) { toast("You have " + FR_MAX + " friends. Remove one to add someone new."); return; }
     var p = S.profile; SOC.reqOut[uid] = 1; frPaint();
-    db.set("requests", me + "_" + uid, { from: me, to: uid, nick: p.nick, handle: p.handle || "", avatar: frProfileData().avatar, at: Date.now() }).then(function () { toast("Request sent! They tap Accept to be friends."); }, function () { toast("Request sent!"); });
+    db.set("requests", me + "_" + uid, { from: me, to: uid, nick: p.nick, handle: p.handle || "", avatar: frProfileData().avatar, at: Date.now() }).then(function () { toast("Request sent! " + (x.nick || "They") + " sees it next time they open Novamo."); }, function (e) {
+      if (e && e.code === "permission-denied") { toast("Request already sent, or they can't get requests."); return; } // a second send to the same person is refused by the rules
+      delete SOC.reqOut[uid]; frPaint(); toast("Could not send it. Check your internet and try again."); });
   }
   function socAccept(rid) {
     var db = socDb(), me = frUid(), r = SOC.reqIn.filter(function (x) { return x.id === rid; })[0]; if (!db || !r || SOC.busy) return;
@@ -9689,7 +9701,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (SOC.qrWant && S.profile && S.profile.invite && S.profile.invite.exp > Date.now()) { SOC.qrWant = false; setTimeout(socQr, 0); }
     var seen = FR.state + ":" + FR.friends.length + ":" + frUid(); if (seen !== SOC.frSeen) { SOC.frSeen = seen; setTimeout(function () { lgRefresh(); socOnSave(); }, 0); }
     if (!socOn()) return;
-    socReqLoad(false);
+    socReqLoad(false); socReqNotice();
     var top = "";
     SOC.reqIn.forEach(function (r) { top += '<div class="fr-look soc-req">' + avatarSvg(r.avatar, "av sm") + '<span class="fr-who"><b>' + frEsc(r.nick || "Someone") + '</b><small>' + frEsc(r.handle || "") + '</small><small>wants to be friends</small></span><div class="qnav"><button class="btn" type="button" data-soc="acc" data-rid="' + frEsc(r.id) + '">Accept</button><button class="btn ghost" type="button" data-soc="no" data-rid="' + frEsc(r.id) + '">No thanks</button><button class="btn ghost" type="button" data-soc="blk" data-rid="' + frEsc(r.id) + '">Block</button></div></div>'; });
     var h = top + '<div class="soc-acts"><button class="soc-tile" type="button" data-soc="find" aria-expanded="' + SOC.find + '"><i>🔍</i><span>Find</span></button><button class="soc-tile" type="button" data-soc="scan"><i>📷</i><span>Scan code</span></button><button class="soc-tile" type="button" data-soc="qr"><i>🔳</i><span>My QR</span></button></div>';
@@ -9761,20 +9773,23 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       ".soc-ov[hidden]{display:none}.soc-box{width:min(380px,100%);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;animation:socIn 220ms cubic-bezier(0.23,1,0.32,1)}",
       ".soc-box p{margin:0}.soc-h{font-size:1.15rem}.soc-big{font-size:2.6rem}.qr{width:min(260px,70vw);height:auto;border-radius:12px;box-shadow:0 0 0 1px #E5E7EB}",
       ".scan-box{position:relative;width:min(300px,80vw);aspect-ratio:1;border-radius:18px;overflow:hidden;background:#0B1220}.scan-box video{width:100%;height:100%;object-fit:cover}.scan-box i{position:absolute;inset:18%;border:3px solid #B6FF00;border-radius:14px}",
+      ".soc-req-top{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#FFF4CC;box-shadow:inset 0 0 0 2px #FFC400}.soc-req-top .av{width:40px;height:40px;flex:none}.soc-req-top .fr-who{flex:1;min-width:0}.soc-req-top .btn{flex:none}",
+      "#tabMe.soc-dot{position:relative}#tabMe.soc-dot::after{content:'';position:absolute;top:6px;right:calc(50% - 18px);width:10px;height:10px;border-radius:50%;background:#FF3D9A;box-shadow:0 0 0 2px #fff}",
       "@keyframes socIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}",
       "@media (prefers-reduced-motion:reduce){.soc-box{animation:none}.lg-tabs button,.soc-tile,.fd-h5{transition:none}}"
     ].join("\n");
     document.head.appendChild(st);
     var ds = $("dstats"); if (!ds || $("lgCard")) return;
     ds.insertAdjacentHTML("afterend", '<div class="card stack lg-card" id="lgCard"><div class="lg-head"><h3>🏆 This week</h3><div class="lg-meta"><span class="lg-medals" id="lgMedals" hidden></span><span id="lgEnds"></span></div></div>' +
-      '<div class="lg-tabs" id="lgTabs" role="tablist"><button type="button" role="tab" data-lgtab="league">League</button><button type="button" role="tab" data-lgtab="friends">Friends</button><button type="button" role="tab" data-lgtab="feed">🙌 News</button></div><div id="lgBody"></div></div>');
+      '<div id="socReqTop" class="stack" style="gap:8px"></div><div class="lg-tabs" id="lgTabs" role="tablist"><button type="button" role="tab" data-lgtab="league">League</button><button type="button" role="tab" data-lgtab="friends">Friends</button><button type="button" role="tab" data-lgtab="feed">🙌 News</button></div><div id="lgBody"></div></div>');
     $("lgCard").addEventListener("click", socClick);
     if ($("frBody")) { $("frBody").addEventListener("click", socClick); $("frBody").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "socQ") socSearch(e.target.value); }); }
     var ia = document.querySelector("#invAsk .pr-acts");
     if (ia) { ia.insertAdjacentHTML("beforeend", '<button class="btn ghost" type="button" id="invQr">Show my QR</button>'); $("invQr").addEventListener("click", function () { S.invAsk = todayKey(); save(); $("invAsk").hidden = true; show("me"); setTimeout(function () { var c = $("frCard"); foldOpen(c); socQr(); }, 120); }); }
     // Repaint when Progress opens, and keep the league in step with the friends list.
     document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#tabMe,[data-view=me]")) setTimeout(function () { lgRefresh(); if (SOC.tab === "feed") feedLoad(false); }, 50); }, true);
-    setInterval(function () { if ($("vMe") && !$("vMe").hidden) lgPaint(); }, 60e3);
+    setInterval(function () { if ($("vMe") && !$("vMe").hidden) lgPaint(); if (socOn() && !document.hidden) socReqLoad(true); }, 60e3);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && socOn()) socReqLoad(true); });
     if (/frtest/.test(location.hash) && window.__frTest) { window.__frTest.soc = SOC; window.__frTest.qr = QR; window.__frTest.weekXp = weekXp; window.__frTest.lgWeek = lgWeek; window.__frTest.lgRefresh = lgRefresh; window.__frTest.feedLoad = feedLoad; window.__frTest.reqLoad = socReqLoad; window.__frTest.onSave = socOnSave; }
     lgRefresh(); frPaint();
   })();
