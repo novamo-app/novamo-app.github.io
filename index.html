@@ -808,7 +808,7 @@ nav.tabs button[aria-current="page"] { background: var(--li); color: var(--text)
 @media (max-width: 460px) { .ready-list li { grid-template-columns: 1fr; gap: 2px; } }
 @media (min-width: 900px) { .duo { grid-template-columns: 1fr 1fr; } .me-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } #vMe > .card.wide { max-width: none; } }
 
-/* ---------- Night 4: daily check-in + Glow Score + 30-day reward ---------- */
+/* ---------- Night 4: daily check-in + Novamo Score + 30-day reward ---------- */
 .ci { display: flex; flex-direction: column; gap: 16px; border-color: rgba(150,220,0,.7); box-shadow: var(--gl); background: linear-gradient(160deg, rgba(182,255,0,.12), #fff 45%); }
 .ci-top { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
 .ci-score { width: 104px; height: 104px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; border: 2px solid var(--cy); box-shadow: var(--gc), inset 0 0 22px rgba(182,255,0,.35); }
@@ -1023,7 +1023,7 @@ nav.tabs button[aria-current="page"] { background: var(--li); color: var(--text)
 @media (prefers-reduced-motion: reduce) { .rp-card { animation: none; } }
 .rp-card h3 { margin: 0; font-size: 1.25rem; }
 .rp-screen { position: relative; border-radius: 16px; overflow: hidden; background: #0B1220; aspect-ratio: 4 / 3; }
-.rp-screen canvas { width: 100%; height: 100%; display: block; }
+.rp-screen canvas { width: 100%; height: 100%; display: block; object-fit: contain; }
 .rp-tag { position: absolute; left: 12px; top: 12px; border-radius: 12px; padding: 4px 12px; font-weight: 800; font-size: .85rem; background: var(--li); color: var(--text); }
 .rp-tag.fix { background: #FF8A00; color: #fff; }
 .rp-tip { margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 700; }
@@ -1089,6 +1089,14 @@ body.touring header.top { z-index: 902; }
 .overlay.cam-on { justify-content: flex-start; gap: 10px; }
 .overlay.cam-on .fc { width: 100%; max-width: 560px; aspect-ratio: auto; height: 56vh; min-height: 300px; }
 .overlay.cam-on #tFig { display: none; }
+/* 2026-12-09 (Yvonne): with the camera on, the figure shows the move first, then the camera counts. In rests the figure comes back. */
+.fc-demo { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; background: #fff; text-align: center; }
+.fc-demo .fig { width: min(70%, 300px); height: auto; aspect-ratio: 1; max-height: 70%; }
+.fc-demo b { font-size: 1.1rem; color: var(--text); }
+.fc-demo small { font-size: .9rem; color: var(--muted); font-weight: 700; }
+.fc-demo .fc-demo-bar { width: min(60%, 240px); height: 6px; border-radius: 3px; background: #E3EAF2; overflow: hidden; }
+.fc-demo .fc-demo-bar i { display: block; height: 100%; background: var(--li); transform-origin: left; animation: fcDemoBar linear forwards; }
+@keyframes fcDemoBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 /* FIGURE v3 part 2: Side / Front view switch */
 .fv { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: #fff; border: 1px solid var(--edge); box-shadow: 0 2px 8px rgba(11,18,32,.08); }
 .fv button { border: 0; background: transparent; border-radius: 999px; padding: 4px 10px; font-size: .72rem; font-weight: 700; color: var(--muted, #4B5870); min-height: 28px; }
@@ -1175,6 +1183,9 @@ body.touring header.top { z-index: 902; }
 .cb { display: flex; flex-direction: column; gap: 12px; }
 .cb-step { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
 .cb-step h3 { font-size: 1.15rem; }
+.cb-at { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: 700; }
+.cb-at b { font-size: 1.05rem; }
+.cb-at .linkish { font-weight: 600; }
 .cb-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--future); font-weight: 800; font-size: .8rem; border: 2px solid var(--cy); box-shadow: var(--gc); background: #fff; flex: none; }
 .cb-opts { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cb-focus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1279,7 +1290,7 @@ body.touring header.top { z-index: 902; }
 .gate-or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .85rem; }
 .gate-or::before, .gate-or::after { content: ""; flex: 1; height: 1px; background: #CBD5E1; }
 #gateMail, #gatePass { resize: none; min-height: 44px; }
-/* Glow Guide (Night 8b, 2026-11-28) */
+/* Novamo Guide (Night 8b, 2026-11-28) */
 .gg-ask .q-own-row { display: flex; gap: 8px; }
 .gg-ask input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(0,213,255,.45); background: #fff; color: var(--text, #0B1220); }
 .gg-band, .gg-topics { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -1824,6 +1835,32 @@ body.member .hd-foot #homeMore, .hd-foot .linkish { min-height: 44px; padding: 1
 .hd-tile.t-fd { border-color: #FFC0DC; } .hd-tile.t-fd .ic { background: #FFE9F3; }
 .hd-tile.t-fd b { font-size: 1.2rem; }
 .hd-tile[aria-expanded="true"] { box-shadow: 0 0 0 2px #00D5FF; }
+.hd-boxes { margin-top: 12px; padding: 16px; display: grid; gap: 12px; }
+.hb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hb-head > b { font-family: var(--display); font-size: 1.1rem; }
+.hb-goal { min-height: 40px; padding: 6px 12px; border-radius: 99px; border: 2px solid #CFEF7A; background: #F3FFD6; font: inherit; font-weight: 800; font-size: .9rem; color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; }
+.hb-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; touch-action: pan-x pan-y; padding: 4px 2px 6px; scrollbar-width: none; }
+.hb-row::-webkit-scrollbar { display: none; }
+.hb-box { flex: none; scroll-snap-align: start; width: 76px; padding: 10px 4px 8px; border-radius: 16px; border: 2px solid #FFD2B0; border-bottom-width: 4px; background: #FFF8F1; display: flex; flex-direction: column; align-items: center; gap: 2px; font: inherit; color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.hb-box:active { transform: scale(0.97); }
+.hb-ico { font-size: 1.7rem; line-height: 1.1; }
+.hb-box b { font-family: var(--display); font-size: 1.15rem; line-height: 1; }
+.hb-box small { font-size: .68rem; font-weight: 800; color: var(--muted); }
+.hb-box em { font-style: normal; font-size: .72rem; font-weight: 800; margin-top: 2px; }
+.hb-box.ready { border-color: #9BD800; background: #F3FFD6; box-shadow: 0 0 0 3px rgba(182,255,0,.35); }
+.hb-box.ready .hb-ico { animation: hbWiggle 1.6s cubic-bezier(0.77, 0, 0.175, 1) 3; }
+.hb-box.open { border-color: #CFE3EE; background: #F7FAFC; }
+.hb-box.goal { outline: 3px solid #00D5FF; outline-offset: 2px; }
+@keyframes hbWiggle { 0%, 60%, 100% { transform: rotate(0); } 15% { transform: rotate(-10deg) scale(1.08); } 30% { transform: rotate(9deg) scale(1.08); } 45% { transform: rotate(-5deg); } }
+.hb-pick { display: grid; gap: 10px; }
+.hb-pick .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hb-pick .chips button { min-height: 44px; min-width: 52px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--edge); background: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.hb-pick .chips button[aria-pressed="true"] { border-color: #9BD800; background: #F3FFD6; }
+.hb-own { display: flex; align-items: center; gap: 8px; font-weight: 800; flex-wrap: wrap; }
+.hb-own input { width: 96px; font-size: 16px; padding: 10px; border-radius: 12px; border: 2px solid var(--edge); font-family: inherit; }
+button.hd-chip { border: 0; font-family: inherit; cursor: pointer; touch-action: manipulation; }
+@media (min-width: 900px) { .hd-boxes { margin-top: 20px; padding: 20px 24px; } .hb-box { width: auto; flex: 1 1 0; min-width: 96px; } .hb-ico { font-size: 2.1rem; } }
+@media (prefers-reduced-motion: reduce) { .hb-box.ready .hb-ico { animation: none; } }
 .hd-slot { display: grid; gap: 12px; margin-top: 12px; }
 .hd-slot:empty { display: none; }
 body.member .hd-slot #homeWater { display: none; margin: 0; }
@@ -1932,7 +1969,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
               <span class="hr-mid"><span class="hr-fl" aria-hidden="true">🔥</span><b id="hdStreak">0</b><small>days</small></span>
             </button>
             <div class="hd-tt">
-              <div class="hd-chips"><span class="hd-chip" title="Today's minutes">⏱ <b id="hdMins">0/15</b></span><span class="hd-chip hd-badge" title="Next streak badge">🏅 <i class="hd-mini"><i id="hdBadgeBar"></i></i> <b id="hdBadge">0/3</b></span></div>
+              <div class="hd-chips"><span class="hd-chip" title="Today's minutes">⏱ <b id="hdMins">0/15</b></span><button class="hd-chip hd-badge" type="button" data-hd="goal" title="My streak goal">🎯 <i class="hd-mini"><i id="hdBadgeBar"></i></i> <b id="hdBadge">0/7</b></button></div>
             </div>
           </div>
           <div class="hd-week" id="hdWeek" aria-label="This week"></div>
@@ -1946,6 +1983,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
           <button class="card hd-tile t-fd" type="button" data-hd="food"><span class="ic" aria-hidden="true">🥗</span><b id="hdFd">Food</b><small>Menu Hacks</small></button>
         </div>
       </div>
+      <div class="card hd-boxes" id="hdBoxes"></div>
       <div class="hd-slot" id="hdSlot"></div>
     </div>
     <div class="home-hero">
@@ -1985,7 +2023,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
             <div class="eyebrow">Today's check-in</div>
             <h3 id="hciTitle">Check in for today</h3>
             <div class="rbar" aria-hidden="true"><span id="hciBar"></span></div>
-            <small class="note" id="hciSub">Day 0 of 30: Glow 30 badge at 30!</small>
+            <small class="note" id="hciSub">Day 0 of 30: Novamo 30 badge at 30!</small>
             <button class="btn" id="hciGo">Do my check-in</button>
           </div>
         </div>
@@ -2012,12 +2050,12 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Gym, park or bedroom</span>
     </div>
 
-    <div class="sec-head"><div class="eyebrow">What you get</div><h2>Four ways to glow</h2></div>
+    <div class="sec-head"><div class="eyebrow">What you get</div><h2>Four ways to move</h2></div>
     <div class="pillars p4">
       <button class="pillar p-move" data-go="today"><span class="pi">01</span><h3>Workouts</h3><p>5 to 15 minute workouts for the gym, the park or your bedroom. A timer tells you every move, and the library shows you how.</p><span class="go">Open workouts &rarr;</span></button>
       <button class="pillar p-food" data-go="food"><span class="pi">02</span><h3>Menu Hacks</h3><p>Keep the food you love, just smarter. 20 swaps, protein foods and 14 easy recipes. No calorie counting.</p><span class="go">Open Menu Hacks &rarr;</span></button>
-      <button class="pillar p-glow" data-go="me"><span class="pi">03</span><h3>My Progress</h3><p>A daily Day score, a 30-day check-in reward, badges, and a glow map of every day you moved.</p><span class="go">Open my progress &rarr;</span></button>
-      <button class="pillar p-guide" data-go="guide"><span class="pi">04</span><h3>Glow Guide</h3><p>Ask about sleep, food, growing, periods or stress. Short answers checked on trusted health sites, with the source.</p><span id="ggHomeNew" hidden></span><span class="go">Ask a question &rarr;</span></button>
+      <button class="pillar p-glow" data-go="me"><span class="pi">03</span><h3>My Progress</h3><p>A daily Day score, a 30-day check-in reward, badges, and a Novamo map of every day you moved.</p><span class="go">Open my progress &rarr;</span></button>
+      <button class="pillar p-guide" data-go="guide"><span class="pi">04</span><h3>Novamo Guide</h3><p>Ask about sleep, food, growing, periods or stress. Short answers checked on trusted health sites, with the source.</p><span id="ggHomeNew" hidden></span><span class="go">Ask a question &rarr;</span></button>
     </div>
 
     <div class="calc card">
@@ -2076,7 +2114,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       </form>
     </div>
 
-    <div class="card reviews">
+    <div class="card reviews" hidden><!-- hidden until real tester reviews exist (Yvonne 2026-12-09) -->
       <div class="eyebrow">Reviews</div>
       <h2>Real reviews are coming.</h2>
       <p class="note" style="margin:0">Our first testers are trying Novamo right now. We only show real reviews from real teens. No fake people, ever.</p>
@@ -2084,7 +2122,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
 
     <div class="sec-head"><div class="eyebrow">Questions</div><h2>FAQ</h2></div>
     <div class="faq">
-      <details><summary>Is Novamo free?</summary><p>Yes. Novamo is 100% free. No ads, no payments, and we never sell your data. Check in 30 days in a row to earn the Glow 30 badge.</p></details>
+      <details><summary>Is Novamo free?</summary><p>Yes. Novamo is 100% free. No ads, no payments, and we never sell your data. Check in 30 days in a row to earn the Novamo 30 badge.</p></details>
       <details><summary>What is the Day score?</summary><p>A score out of 100 for your day. You get points for moving, water, sleep, a smart food pick, and keeping sweet treats to about one a day. 70 or more is a great day. It never counts calories.</p></details>
       <details><summary>Do I need a gym?</summary><p>No. Every plan works in a gym, a park or your bedroom. You pick.</p></details>
       <details><summary>Is this a weight loss app?</summary><p>It is a feel-strong, feel-good app. We track strength, energy, streaks and confidence, not calories.</p></details>
@@ -2148,9 +2186,9 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
           <p class="ci-saved" id="ciSaved" hidden></p>
         </div>
         <div class="reward">
-          <b id="rwTitle">Day 0 of 30: Glow 30 badge at 30!</b>
+          <b id="rwTitle">Day 0 of 30: Novamo 30 badge at 30!</b>
           <div class="rbar" role="progressbar" aria-label="30-day check-in reward" aria-valuemin="0" aria-valuemax="30" id="rwBox"><span id="rwBar"></span></div>
-          <small id="rwSub">Save a check-in every day. Day 30 = the Glow 30 badge.</small>
+          <small id="rwSub">Save a check-in every day. Day 30 = the Novamo 30 badge.</small>
         </div>
       </div>
     </div>
@@ -2170,9 +2208,8 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       <h3 class="lib-title">📚 Add from the library</h3>
       <div id="wCustom" class="stack">
         <div class="card cb">
-          <div class="cb-step"><span class="cb-n">1</span><h3>📍 Where are you?</h3></div>
-          <div class="cb-opts" id="cbPlace" role="group" aria-label="Where are you"></div>
-          <div class="cb-step"><span class="cb-n">2</span><h3>🎯 What do you want to train?</h3></div>
+          <div class="cb-at" id="cbAt"></div>
+          <div class="cb-step"><h3>🎯 What do you want to train?</h3></div>
           <div class="cb-opts cb-focus" id="cbFocus" role="group" aria-label="What do you want to train"></div>
         </div>
         <div class="lib-tabs seg" id="libMode" hidden role="group" aria-label="Plan or make your own">
@@ -2180,7 +2217,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
           <button data-lm="own" aria-pressed="false">🧩 Make my own</button>
         </div>
         <div class="card cb-prev" id="cbOwn" hidden>
-          <div class="cb-step" style="margin-top:0"><span class="cb-n">3</span><h3>⏱️ How long?</h3></div>
+          <div class="cb-step" style="margin-top:0"><h3>⏱️ How long?</h3></div>
           <div class="cb-opts cb-time" id="cbMins" role="group" aria-label="How long"></div>
           <div id="cbPrev" class="stack" style="gap:14px"></div>
         </div>
@@ -2329,11 +2366,11 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   </section>
 
   <!-- Me -->
-  <!-- Glow Guide (Night 8b, 2026-11-28) -->
+  <!-- Novamo Guide (Night 8b, 2026-11-28) -->
   <section id="vGuide" class="stack" hidden>
     <div class="today-head">
-      <div class="eyebrow">Glow Guide · Trusted answers</div>
-      <h1>Ask the <span class="hl">Glow Guide</span></h1>
+      <div class="eyebrow">Novamo Guide · Trusted answers</div>
+      <h1>Ask the <span class="hl">Novamo Guide</span></h1>
       <p>Ask about moving, food, sleep or feelings. ✅ Checked with NHS, WHO, CDC and KidsHealth.</p>
     </div>
     <div class="card stack gg-ask">
@@ -2347,7 +2384,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     <div id="ggList" class="stack"></div>
     <div class="card stack" id="ggMine" hidden></div>
     <div class="card stack gg-path" data-fold-me>
-      <div class="eyebrow">How the Glow Guide grows, step by step</div>
+      <div class="eyebrow">How the Novamo Guide grows, step by step</div>
       <ol>
         <li><b>Now:</b> a library of answers we checked on trusted health sites. Each one shows its source.</li>
         <li><b>Your questions:</b> ask something new and we research it. The answer shows up in "My questions".</li>
@@ -2360,13 +2397,13 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       <textarea id="ggFounderTxt" readonly aria-label="Saved questions"></textarea>
       <button class="btn ghost" id="ggFounderCopy" type="button">Copy all</button>
     </div>
-    <p class="note">The Glow Guide gives general health info for teens, not medical advice. For pain, an injury, or anything that worries you, talk to a parent, school nurse or doctor.</p>
+    <p class="note">The Novamo Guide gives general health info for teens, not medical advice. For pain, an injury, or anything that worries you, talk to a parent, school nurse or doctor.</p>
   </section>
 
   <section id="vMe" class="stack" hidden>
     <h1 style="font-size:2rem">My Progress</h1>
     <div class="dstats" id="dstats">
-      <button class="dst" type="button" data-st="pts"><i>✨</i><span><b id="sPts">0</b><small>Glow Score</small></span></button>
+      <button class="dst" type="button" data-st="pts"><i>✨</i><span><b id="sPts">0</b><small>Novamo Score</small></span></button>
       <button class="dst" type="button" data-shop><i>⚡</i><span><b id="meBolt">0</b><small>Bolts</small></span></button>
       <button class="dst" type="button" data-st="streak"><i>🔥</i><span><b id="sStreak">0</b><small>Day streak</small></span></button>
       <button class="dst" type="button" data-st="best"><i>🏆</i><span><b id="sBest">0</b><small>Best streak</small></span></button>
@@ -2399,7 +2436,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
               <small class="note sl-wk" id="slWk">Add your bed and wake times in the check-in to see your sleep here.</small>
             </div>
             <div class="reward">
-              <b id="rwTitle2">Day 0 of 30: Glow 30 badge at 30!</b>
+              <b id="rwTitle2">Day 0 of 30: Novamo 30 badge at 30!</b>
               <div class="rbar" aria-hidden="true"><span id="rwBar2"></span></div>
               <small id="rwSub2">Best check-in streak: 0 days</small>
             </div>
@@ -2437,7 +2474,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       <p class="note" style="margin:0">🎯 WHO aim: 60 min a day · 💪 3 strong days a week<br>⚽ PE, walks and dance all count.</p>
     </div>
     <div class="card stack wide">
-      <div class="eyebrow">Glow map</div>
+      <div class="eyebrow">Novamo map</div>
       <h3 id="heatTitle">Your last 16 weeks</h3>
       <div class="heat-row">
         <div class="heat-days" aria-hidden="true"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div>
@@ -2464,7 +2501,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
         <div class="av-grid look-old" id="avPick"></div>
         <span class="note look-old"><b>Your color</b></span>
         <div class="col-row look-old" id="colPick"></div>
-        <span class="note"><b>How do you describe yourself?</b> (optional, only changes the Glow Guide, friends never see it)</span>
+        <span class="note"><b>How do you describe yourself?</b> (optional, only changes the Novamo Guide, friends never see it)</span>
         <div class="gen-row" id="genPick" role="group" aria-label="How do you describe yourself"></div>
         <div class="qnav"><button class="btn" id="profSave" type="button">Save profile</button><button class="btn ghost" id="profCancel" type="button">Cancel</button></div>
       </div>
@@ -2595,6 +2632,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     <div class="fc-end" id="fcEnd" aria-live="polite" hidden></div>
     <div class="fc-warn" id="fcWarn" hidden></div>
     <div class="fc-msg" id="fcMsg">Starting the camera...</div>
+    <div class="fc-demo" id="fcDemo" hidden></div>
     <div class="fc-panel" id="fcPanel" hidden></div>
   </div>
   <div class="phase" id="tPhase">Get ready</div>
@@ -2615,6 +2653,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     <button class="btn ghost" id="tCam" aria-pressed="false" hidden>Camera coach</button>
     <button class="btn ghost" id="tSound" aria-pressed="true">Voice on</button>
     <button class="btn ghost" id="tPause">Pause</button>
+    <button class="btn ghost" id="tSwap" hidden>Swap</button>
     <button class="btn ghost" id="tSkip">Skip</button>
     <button class="btn ghost" id="tQuit">Quit</button>
   </div>
@@ -2671,7 +2710,15 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   "use strict";
   var KEY = "glowup.v1";
   function load() { try { var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
-  function save() { S.updatedAt = Date.now(); try { if (typeof goalBoltCheck === "function") goalBoltCheck(); } catch (e) {} if (typeof boltPaint === "function") try { boltPaint(); } catch (e) {} try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} cloudPush(); gatePaint(); moveGoalPaint(); frOnSave(); if (typeof STATS !== "undefined" && STATS) statsPush(); }
+  function save() { S.updatedAt = Date.now(); try { if (typeof goalBoltCheck === "function") goalBoltCheck(); } catch (e) {} if (typeof boltPaint === "function") try { boltPaint(); } catch (e) {} saveLocal(); cloudPush(); gatePaint(); moveGoalPaint(); frOnSave(); if (typeof STATS !== "undefined" && STATS) statsPush(); }
+  // PROGRESS RELIABILITY (2026-12-09): if the phone's storage is full, drop big camera-only logs and try again, and say so once.
+  var SAVE_WARNED = false;
+  function saveLocal() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) {}
+    try { delete S.camLog; localStorage.removeItem("glowup.photo"); localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e2) {}
+    if (!SAVE_WARNED && typeof toast === "function") { SAVE_WARNED = true; try { toast("Your phone's storage is full, so progress may not save. Sign in to keep it safe in your account."); } catch (e3) {} }
+    return false;
+  }
   function moveGoalPaint() {
     var el = document.getElementById("mgNum"); if (!el || !S || !S.days) return;
     var d = new Date(), k = d.getFullYear() + "-" + (d.getMonth() < 9 ? "0" : "") + (d.getMonth() + 1) + "-" + (d.getDate() < 10 ? "0" : "") + d.getDate();
@@ -3347,7 +3394,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     "Bird dog": "birddog", "Wall angels": "wallangel", "Prone Y-T-W raises": "ytw", "Good mornings": "goodmorning", "Mountain climbers": "mclimb", "Side plank (knees down)": "sideplank", "Reverse crunch": "revcrunch", "Heel taps": "heeltap", "Chair dips": "dips", "Incline push-ups": "inclinepush", "Arm circles": "armcircle", "Shadow boxing": "boxing", "High knees": "highknees", "Butt kicks": "buttkick", "Beginner burpee": "burpee", "Calf raises": "calf", "Step jacks": "stepjack", "Reverse lunges": "revlunge", "Skater steps": "skater", "Star jumps": "starjump", "Child's pose": "childpose", "Cobra stretch": "cobra", "Cross-body shoulder stretch": "crossarm", "Standing quad stretch": "quad", "Chest opener stretch": "chest",
     // 2026-11-28: fun moves
     "Frog jumps": "frogjump", "Spider jump": "spiderjump", "Crab walk": "crabwalk", "Hero landing": "herolanding",
-    // 2026-11-28 (Glow Guide run): martial arts, swimming and yoga moves
+    // 2026-11-28 (Novamo Guide run): martial arts, swimming and yoga moves
     "Front kicks": "frontkick", "Side kicks": "sidekick", "Knee strikes": "kneestrike", "Breaststroke arms": "breaststroke", "Chair pose": "chairpose", "Downward dog": "downdog", "Inchworm": "inchworm", "Swim strokes": "swim", "Warrior 2": "warrior2", "Tree pose": "tree",
     // 2026-11-28 night 3:37: jump, dance and leg moves
     "Pretend jump rope": "jumprope", "Sumo squats": "sumo", "Grapevine": "grapevine",
@@ -3380,12 +3427,12 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   };
   var BLOCK_NAMES = {
     strength: ["Strong start", "Power up", "Hold it steady"],
-    energy: ["Wake up", "Turn it up", "Cool glow"],
-    confidence: ["Stand tall", "Feel it", "Glow mode"],
+    energy: ["Wake up", "Turn it up", "Cool down"],
+    confidence: ["Stand tall", "Feel it", "Power pose"],
     flex: ["Loosen up", "Flow", "Stretch it out"],
     focus: ["Brain wake-up", "Sharp mind", "Focus flow"],
     sleep: ["Wind down", "Slow and steady", "Sleepy stretch"],
-    stress: ["Breathe out", "Shake it off", "Calm glow"],
+    stress: ["Breathe out", "Shake it off", "Calm reset"],
     sport: ["Quick feet", "Game power", "Balance boss"]
   };
   var GOAL_TAG = { strength: "s", energy: "e", confidence: "c", flex: "f", focus: "es", sleep: "f", stress: "fc", sport: "es" }; // Quiz v3: new goals map onto the move tags
@@ -3478,7 +3525,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (+a.mins >= 15) Object.keys(ANYWHERE).forEach(function (nm) { if (!pool.some(function (m) { return m[0] === nm; })) { var am = findMove(nm); if (am && BODY[nm] !== "") pool.push(am); } }); // more variety for long plans
     (SF.pick || []).forEach(function (nm) { if (favNames.indexOf(nm) < 0 && findMove(nm) && !(band === "young" && AGE_NO_YOUNG[nm]) && !(SF.no && SF.no(nm))) favNames.push(nm); });
     favNames.forEach(function (nm) { if (!pool.some(function (m) { return m[0] === nm; })) { var fmv = findMove(nm); if (fmv) pool.push(fmv); } });
-    var spNo = function (nm) { return (SF.no && SF.no(nm)) || (place === "park" && spot !== "park" && /hang|inverted row|scapular|pull-up/i.test(nm)); }; // no playground bar away from the park
+    var spNo = function (nm) { return (SF.no && SF.no(nm)) || (place === "park" && spot !== "park" && /hang|inverted row|scapular|pull-up|^Bench /i.test(nm)); }; // no playground bar or park bench away from the park
     var pNo = pool.filter(function (m) { return !spNo(m[0]); }); if (pNo.length >= 8) pool = pNo; favNames = favNames.filter(function (nm) { return pool.some(function (m) { return m[0] === nm; }); });
     function hit(m) { if (SF.pick) return SF.pick.indexOf(m[0]) >= 0; return favNames.indexOf(m[0]) >= 0 || goals.some(function (g) { return goalHit(m, g); }); } // a place with its own moves: those lead every block
     var fav = pool.filter(hit);
@@ -3542,7 +3589,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   // 2026-12-09 Yvonne: "Where are you today?" uses all 13 quiz places. Your quiz places first, the rest under "Somewhere else".
   // Each place changes the plan: pick = moves that fit there (boosted), no = moves to leave out there.
-  function spFloor(n) { return /plank|bridge|superman|crunch|cat and cow|child|cobra|dead bug|bird dog|mountain|leg raises|hollow|flutter|heel taps|donkey|butterfly|seated|downward|down dog|inchworm|bear crawl|crab|mat stretch|y-t-w|tabletop|side leg raises|lying|reverse crunch|floor press|figure-4|swim strokes|seal jacks|^knee hug$/i.test(n) || (/push-ups/i.test(n) && !/^(Wall|Incline|Bench) push-ups$/.test(n)); }
+  function spFloor(n) { return /plank|bridge|superman|crunch|cat and cow|child|cobra|dead bug|bird dog|mountain|leg raises|hollow|flutter|heel taps|donkey|butterfly|seated|downward|down dog|inchworm|bear crawl|crab|mat stretch|y-t-w|tabletop|side leg raises|lying|reverse crunch|floor press|figure-4|swim strokes|seal jacks|burpee|hip flexor|^knee hug$/i.test(n) || (/push-ups/i.test(n) && !/^(Wall|Incline|Bench) push-ups$/.test(n)); }
   function spJump(n) { return /jump|jacks|hops|burpee|skips|hero landing|fast feet|sprints|high knees|butt kicks|skater|spider|star jumps|frog/i.test(n); }
   var SPOT_FIT = {
     home: { l: "Home", e: "🛏️", tip: "Small space, no gear. Every move here fits next to your bed." },
@@ -3553,7 +3600,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     gym: { l: "Gym", e: "🏋️", tip: "" },
     school: { l: "School", e: "🏫", tip: "School: standing moves only, fine in school clothes. No lying on the floor.", no: spFloor, pick: ["Jumping jacks", "Squat jumps", "Side lunges", "Side shuffles", "Wall push-ups", "Wall sit", "Calf raises", "Toe touch stretch", "Power pose + breathe"] },
     court: { l: "Court", e: "🏀", tip: "Court or field: sprints, quick feet and jumps, like real sports training.", no: spFloor, pick: ["Short sprints", "Side shuffles", "Fast feet", "Skater steps", "High knees", "Squat jumps", "Butt kicks", "Skips", "Ski hops"] },
-    stairs: { l: "Stairs", e: "🪜", tip: "Stairs: use the bottom step for step-ups and calf raises. Hold the rail and go slow on the way down.", no: spFloor, pick: ["Step-ups on a box", "Bench step-ups", "Calf raises", "Squat to calf raise", "Incline push-ups", "Split squats", "Wall sit"] },
+    stairs: { l: "Stairs", e: "🪜", tip: "Stairs: use the bottom step for step-ups and calf raises. Hold the rail and go slow on the way down. No jumping on stairs.", no: function (n) { return spFloor(n) || spJump(n); }, pick: ["Step-ups on a box", "Calf raises", "Squat to calf raise", "Incline push-ups", "Split squats", "Wall sit"] },
     pool: { l: "Pool", e: "🏊", tip: "Pool: warm up on land first, then swim. Wet floors are slippery, so no jumping or floor moves. Never swim without an adult or lifeguard nearby.", no: function (n) { return spFloor(n) || spJump(n); }, pick: ["Arm circles", "Leg swings", "Breaststroke arms", "March in place", "Standing hip circles", "Cross-body shoulder stretch", "Standing quad stretch", "Step touch"] },
     beach: { l: "Beach", e: "🏖️", tip: "Beach: soft sand makes jumps gentler but harder work. Wear sunscreen and drink water.", pick: ["Squat jumps", "Star jumps", "Frog jumps", "Bear crawl", "Walking lunges", "Short sprints", "Jumping jacks"] },
     street: { l: "Street", e: "🛣️", tip: "Street: walk or run with the timer. Bright paths, tell a parent, look up when you cross.", no: spFloor, pick: ["Fast walk", "Walking lunges", "High knees", "Butt kicks", "Skips", "Short sprints"], wk: "run" },
@@ -3618,7 +3665,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     }
     $("week").innerHTML = h;
   }
-  var FEELS = ["Tired", "Okay", "Good", "Strong", "Glowing"];
+  var FEELS = ["Tired", "Okay", "Good", "Strong", "Amazing"];
   function renderFeel() {
     var tk = todayKey(), day = S.days[tk];
     $("feelCard").hidden = !moved(tk);
@@ -3711,7 +3758,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     try {
       var en = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/i.test(v.lang); }).sort(function (a, b) { return voiceScore(b) - voiceScore(a); });
       var vc = vcMode();
-      sel.innerHTML = '<option value="__coach"' + (vc ? " selected" : "") + '>Glow Coach (recorded voice)</option>' + en.map(function (v) { return '<option value="' + v.name.replace(/"/g, "&quot;") + '"' + (!vc && VOICE && VOICE.name === v.name ? " selected" : "") + '>Phone voice: ' + v.name.replace(/</g, "") + '</option>'; }).join("");
+      sel.innerHTML = '<option value="__coach"' + (vc ? " selected" : "") + '>Novamo Coach (recorded voice)</option>' + en.map(function (v) { return '<option value="' + v.name.replace(/"/g, "&quot;") + '"' + (!vc && VOICE && VOICE.name === v.name ? " selected" : "") + '>Phone voice: ' + v.name.replace(/</g, "") + '</option>'; }).join("");
       sel.parentNode.hidden = false;
     } catch (e) {}
   }
@@ -3950,7 +3997,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     "Amazing work! You showed up and you finished. That's what real strength looks like.",
     "Mission complete! Every time you move, you get a little stronger. Be proud of yourself.",
     "You crushed it! Lots of people only think about working out. You actually did it.",
-    "Well done! Your body says thank you. Keep that glow going."
+    "Well done! Your body says thank you. Keep it going."
   ];
   function hush() { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
   function soundBtn() { var b = $("tSound"); b.setAttribute("aria-pressed", coachOn()); b.textContent = coachOn() ? "Voice on" : "Voice off"; }
@@ -3998,13 +4045,16 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var b = blk || plan[i], gear = gearFor(b.moves.map(function (m) { return m.name; }));
     var wc = (b.noWarm || libId === "__lazy" || libId === "__camtry" || b.moves.some(function (m) { return m.role === "warm"; })) ? null : warmCool(b.moves);
     var all = wc ? wc.warm.concat(b.moves, wc.cool) : b.moves;
-    var first = all[0], steps = [{ ph: "Get ready", name: first.name, tip: gear ? gear.text : first.tip, secs: gear ? 12 : 5, rest: true, fig: first.fig }];
+    var first = all[0], steps = [{ ph: "Get ready", name: first.name, tip: gear ? gear.text : first.tip, secs: gear ? 12 : 8, rest: true, fig: first.fig }];
+    // 2026-12-09 (Yvonne: some moves are too short): one-sided moves get enough time for BOTH sides, and short rests are a bit longer
+    // so there is time to watch the next move's figure.
+    var two = function (m) { return SIDES[m.name] === "leg" || SIDES[m.name] === "side"; };
     var mainN = b.moves.filter(function (m) { return m.role !== "warm" && m.role !== "cool"; }).length, mainI = 0;
     all.forEach(function (m, j) {
       var isW = m.role === "warm", isC = m.role === "cool";
       if (!isW && !isC) mainI++;
-      steps.push({ ph: isW ? "Warm-up" : isC ? "Cool-down stretch" : "Move " + mainI + " of " + mainN, name: m.name, tip: sideTip(m.name, m.tip), secs: isW ? 20 : isC ? 30 : b.work, fig: m.fig, extra: isW || isC });
-      if (j < all.length - 1) { var nx2 = all[j + 1]; steps.push({ ph: "Rest", name: "Breathe", tip: "Next: " + nx2.name + (KNEE_MAT[nx2.name] ? ". Put your mat or towel under your knees." : ""), secs: (isW || isC || nx2.role === "cool" || nx2.role === "warm") ? 5 : b.rest, rest: true, fig: nx2.fig }); }
+      steps.push({ ph: isW ? "Warm-up" : isC ? "Cool-down stretch" : "Move " + mainI + " of " + mainN, name: m.name, tip: sideTip(m.name, m.tip), secs: isW ? (two(m) ? 30 : 20) : isC ? (two(m) ? 40 : 30) : two(m) ? Math.max(b.work, 40) : b.work, fig: m.fig, extra: isW || isC });
+      if (j < all.length - 1) { var nx2 = all[j + 1]; steps.push({ ph: "Rest", name: "Breathe", tip: "Next: " + nx2.name + (KNEE_MAT[nx2.name] ? ". Put your mat or towel under your knees." : ""), secs: (isW || isC || nx2.role === "cool" || nx2.role === "warm") ? 8 : b.rest, rest: true, fig: nx2.fig }); }
     });
     T = { i: i, lib: libId || null, steps: steps, s: 0, left: steps[0].secs, paused: false, real: 0, moveDone: 0, movePlan: steps.reduce(function (t, x) { return t + (x.rest || x.extra ? 0 : x.secs); }, 0) };
     $("timer").hidden = false; $("tPause").textContent = "Pause"; soundBtn(); audioWake();
@@ -4032,7 +4082,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var nxt = T.steps[T.s + 1]; $("tNext").textContent = nxt ? (nxt.rest ? "" : "Up next: " + nxt.name) : "Last one!";
     $("tArc").setAttribute("stroke", st.rest ? "#3DF5FF" : "#D4FF3A");
     $("tArc").setAttribute("stroke-dashoffset", (540.35 * (1 - T.left / st.secs)).toFixed(1));
-    fcPaint(st);
+    fcPaint(st); tSwapPaint();
   }
   // SWITCH SIDES (2026-12-01 night run 4:37, Yvonne): one-sided moves switch at the halfway point of the move time.
   // "side" / "leg" = do one side, switch halfway (banner + voice + beep, the figure mirrors). "dir" = same arms, switch direction (no mirror).
@@ -4109,6 +4159,23 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   function stopTimer() { if (!T) return; clearTimeout(T.swT); if ($("tSwitch")) $("tSwitch").hidden = true; fcEndMove(); fcStop(); hush(); $("timer").classList.remove("cd"); clearInterval(T.iv); try { T.lock && T.lock.release(); } catch (e) {} T = null; $("timer").hidden = true; rpOpen(); }
   $("tPause").addEventListener("click", function () { if (!T) return; T.paused = !T.paused; this.textContent = T.paused ? "Resume" : "Pause"; if (T.paused) { say("No rush. Take your time.", true); } else say("Welcome back. Let's keep going.", true); });
+  // SWAP IN THE WORKOUT (2026-12-09, Yvonne): no machine or weights for this move (gym)? Swap it for a similar one instead of skipping.
+  // In a rest it swaps the NEXT move. Moves you can do with no gear come first. Tap again for another choice.
+  function tSwapIdx() { var st = T && T.steps[T.s]; if (!st) return -1; var i = st.rest ? T.s + 1 : T.s, t = T.steps[i]; return t && !t.rest ? i : -1; }
+  function tSwapPaint() { var b = $("tSwap"); if (b) b.hidden = !T || tSwapIdx() < 0; }
+  $("tSwap").addEventListener("click", function () {
+    if (!T) return; var ti = tSwapIdx(); if (ti < 0) return;
+    var list = T.steps.filter(function (x) { return !x.rest; }).map(function (x) { return { name: x.name }; }), cur = T.steps[ti];
+    var idx = list.findIndex(function (x) { return x.name === cur.name; }), bw = {}; MOVES.bedroom.forEach(function (m) { bw[m[0]] = 1; });
+    var opts = idx < 0 ? [] : swapOptions(list, idx, placeFor(S.answers || {}));
+    opts.sort(function (a, b) { return (bw[b] ? 1 : 0) - (bw[a] ? 1 : 0); });
+    if (!opts.length) { toast("No swap for this one. Tap Skip instead."); return; }
+    T.swapN = (T.swapN || 0) + 1; var nm = opts[(T.swapN - 1) % opts.length], mo = moveObj(nm, ageBand(S.answers || {})), old = cur.name;
+    cur.name = mo.name; cur.tip = sideTip(mo.name, mo.tip); cur.fig = mo.fig;
+    var pv = T.steps[ti - 1]; if (pv && pv.rest) { pv.fig = mo.fig; if (pv.ph === "Get ready") pv.name = mo.name; else pv.tip = "Next: " + mo.name; }
+    if (ti === T.s && FC.m && FC.m.s === T.s) { FC.m = null; FC.said = {}; }
+    FC.demoKey = ""; paint(); toast("Swapped " + old + " for " + mo.name + "."); say("Okay! " + spokenName(mo.name) + " instead.", true);
+  });
   $("tSkip").addEventListener("click", function () { if (T) { clearTimeout(T.swT); $("tSwitch").hidden = true; next(); } });
   $("tQuit").addEventListener("click", stopTimer);
   $("tView").addEventListener("click", function (e) { var b = e.target.closest("[data-fv]"); if (!b) return; setFigView(b.getAttribute("data-fv"), +b.getAttribute("data-v")); paint(); });
@@ -4319,6 +4386,17 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   FIGS.breathe = { a: { h: [50, 16], p: ["50,24 50,56", "42,90 50,56 58,90", "36,52 42,40 50,30 58,40 64,52"] }, b: { h: [50, 14], p: ["50,22 50,56", "42,90 50,56 58,90", "30,10 38,22 50,28 62,22 70,10"] } };
   FIGS.breathe = {"poses":[{"h":[50,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 42.3,44.7 41.0,56.7","50.0,28.0 55.0,32.0 57.7,44.7 59.0,56.7"]},{"h":[50,19.9],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 41.8,44.6 40.1,56.4","50.0,28.0 55.0,32.0 58.2,44.6 59.9,56.4"]},{"h":[50,19.8],"p":["50.0,27.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.8 45.0,31.8 40.4,44.0 37.4,55.6","50.0,27.8 55.0,31.8 59.6,44.0 62.6,55.6"]},{"h":[50,19.6],"p":["50.0,27.6 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.6 45.0,31.6 38.5,42.9 33.7,53.9","50.0,27.6 55.0,31.6 61.5,42.9 66.3,53.9"]},{"h":[50,19.3],"p":["50.0,27.4 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.4 45.0,31.4 36.5,41.2 29.6,51.0","50.0,27.4 55.0,31.4 63.5,41.2 70.4,51.0"]},{"h":[50,19.0],"p":["50.0,27.2 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.2 45.0,31.2 34.7,39.2 26.1,47.5","50.0,27.2 55.0,31.2 65.3,39.2 73.9,47.5"]},{"h":[50,18.8],"p":["50.0,27.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.0 45.0,31.0 33.6,37.2 23.7,44.0","50.0,27.0 55.0,31.0 66.4,37.2 76.3,44.0"]},{"h":[50,18.7],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 33.0,35.8 22.4,41.4","50.0,26.8 55.0,30.8 67.0,35.8 77.6,41.4"]},{"h":[50,18.6],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 32.8,35.2 22.0,40.5","50.0,26.8 55.0,30.8 67.2,35.2 78.0,40.5"]},{"h":[50,18.7],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 33.0,35.8 22.4,41.4","50.0,26.8 55.0,30.8 67.0,35.8 77.6,41.4"]},{"h":[50,18.8],"p":["50.0,27.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.0 45.0,31.0 33.6,37.2 23.7,44.0","50.0,27.0 55.0,31.0 66.4,37.2 76.3,44.0"]},{"h":[50,19.0],"p":["50.0,27.2 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.2 45.0,31.2 34.7,39.2 26.1,47.5","50.0,27.2 55.0,31.2 65.3,39.2 73.9,47.5"]},{"h":[50,19.3],"p":["50.0,27.4 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.4 45.0,31.4 36.5,41.2 29.6,51.0","50.0,27.4 55.0,31.4 63.5,41.2 70.4,51.0"]},{"h":[50,19.6],"p":["50.0,27.6 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.6 45.0,31.6 38.5,42.9 33.7,53.9","50.0,27.6 55.0,31.6 61.5,42.9 66.3,53.9"]},{"h":[50,19.8],"p":["50.0,27.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.8 45.0,31.8 40.4,44.0 37.4,55.6","50.0,27.8 55.0,31.8 59.6,44.0 62.6,55.6"]},{"h":[50,19.9],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 41.8,44.6 40.1,56.4","50.0,28.0 55.0,32.0 58.2,44.6 59.9,56.4"]}],"smooth":true,"cycle":4.5};
   FIGS.rower = { prop: "<line class=\"ground\" x1=\"8\" y1=\"86\" x2=\"92\" y2=\"86\"/><line class=\"ground\" x1=\"86\" y1=\"70\" x2=\"86\" y2=\"90\"/>", poses: [{"h": [65.8, 46.9], "p": ["52.0,78.0 62.6,54.2", "52.0,78.0 68.7,67.0 82.0,82.0", "62.6,54.2 73.6,59.7 84.6,64.2"]}, {"h": [45.8, 46.9], "p": ["32.0,78.0 42.6,54.2", "32.0,78.0 52.0,79.1 82.0,82.0", "42.6,54.2 53.6,59.7 64.6,64.2"]}, {"h": [21.5, 45.7], "p": ["32.0,78.0 24.0,53.3", "32.0,78.0 52.0,79.1 82.0,82.0", "24.0,53.3 16.0,65.3 30.0,65.3"]}, {"h": [45.8, 46.9], "p": ["32.0,78.0 42.6,54.2", "32.0,78.0 52.0,79.1 82.0,82.0", "42.6,54.2 53.6,59.7 64.6,64.2"]}], times: "0;0.3;0.55;0.78;1" };
+  // 2026-12-09 (Yvonne: chest opener + cross-body stretch looked wrong): redrawn figures that match their steps. Built from key poses
+  // [pose, hold frames, blend frames to the next]; pose = [head, torso, leg1, leg2, arm1, arm2]. These replace the older drawings above.
+  (function () {
+    function L(a, b, t) { return typeof a === "number" ? a + (b - a) * t : a.map(function (x, i) { return L(x, b[i], t); }); }
+    function P(x) { return { h: [+x[0][0].toFixed(1), +x[0][1].toFixed(1)], p: x.slice(1).map(function (l) { return l.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "); }) }; }
+    function seq(k) { var o = []; k.forEach(function (e, i) { var Q = k[(i + 1) % k.length][0], j, t; for (j = 0; j < e[1]; j++) o.push(e[0]); for (j = 1; j <= e[2]; j++) { t = j / (e[2] + 1); o.push(L(e[0], Q, t * t * (3 - 2 * t))); } }); return o.map(P); }
+    FIGS.chest = Object.assign({"smooth":true,"cycle":5.6,"styles":{"2":"opacity:.4","4":"opacity:.4"}}, { poses: seq([[[[50.3,20],[[50,28],[50.2,41],[50,54]],[[50,54],[51,72],[52,90]],[[50,54],[49,72],[48,90]],[[48.6,31.2],[44.4,43.4],[41.8,54.8]],[[56.5,30.6],[57,42.6],[42.4,54.6]]],3,4],[[[45.6,21.4],[[47.6,29.2],[54.6,40.6],[51,54]],[[51,54],[51.5,72],[52,90]],[[51,54],[49.5,72],[48,90]],[[46,32.4],[37.8,41.8],[29.8,48.2]],[[54.6,30.8],[56.5,42.2],[31,47.6]]],6,4]]) });
+    FIGS.crossarm = Object.assign({"smooth":true,"cycle":10.0,"styles":{}}, { poses: seq([[[[50,20],[[50,28],[50,54]],[[50,54],[47,72],[45,90]],[[50,54],[53,72],[55,90]],[[50,28],[45,31],[46,44],[47,55.9]],[[50,28],[55,31],[56,44],[57,56]]],1,1],[[[50,20],[[50,28],[50,54]],[[50,54],[47,72],[45,90]],[[50,54],[53,72],[55,90]],[[50,28],[45,31],[51,42],[56,51]],[[50,28],[55,31],[58,43.5],[57.5,55]]],0,1],[[[50,20],[[50,28],[50,54]],[[50,54],[47,72],[45,90]],[[50,54],[53,72],[55,90]],[[50,28],[45,31],[55.5,34.2],[65,32.6]],[[50,28],[55,31],[62.5,40.5],[51.5,36.3]]],9,3],[[[50,20],[[50,28],[50,54]],[[50,54],[47,72],[45,90]],[[50,54],[53,72],[55,90]],[[50,28],[45,31],[46,44],[47,55.9]],[[50,28],[55,31],[56,44],[57,56]]],1,1],[[[50,20],[[50,28],[50,54]],[[50,54],[47,72],[45,90]],[[50,54],[53,72],[55,90]],[[50,28],[45,31],[42,43.5],[42.5,55]],[[50,28],[55,31],[49,42],[44,51]]],0,1],[[[50,20],[[50,28],[50,54]],[[50,54],[47,72],[45,90]],[[50,54],[53,72],[55,90]],[[50,28],[45,31],[37.5,40.5],[48.5,36.3]],[[50,28],[55,31],[44.5,34.2],[35,32.6]]],9,3]]) });
+    FIGS.sidebend = Object.assign({"smooth":true,"cycle":9.0,"styles":{}}, { poses: seq([[[[50,20],[[50,28],[50,41],[50,54]],[[50,54],[47,71.7],[44.1,89.5]],[[50,54],[53,71.7],[55.9,89.5]],[[50,28],[45,31],[42.7,43.8],[40.7,55.6]],[[50,28],[55,31],[57.3,43.8],[59.3,55.6]]],2,2],[[[50,20],[[50,28],[50,41],[50,54]],[[50,54],[47,71.7],[44.1,89.5]],[[50,54],[53,71.7],[55.9,89.5]],[[50,28],[45,31],[44.5,18],[44.5,6]],[[50,28],[55,31],[57.3,43.8],[59.3,55.6]]],1,2],[[[59.5,21.9],[[56.5,29.3],[51.6,41.2],[50,54]],[[50,54],[47,71.7],[44.1,89.5]],[[50,54],[53,71.7],[55.9,89.5]],[[56.5,29.3],[51.9,27.4],[49.4,14.6],[60.4,8.9]],[[56.5,29.3],[61.1,31.2],[63.7,43.9],[64.7,55.9]]],7,3],[[[50,20],[[50,28],[50,41],[50,54]],[[50,54],[47,71.7],[44.1,89.5]],[[50,54],[53,71.7],[55.9,89.5]],[[50,28],[45,31],[42.7,43.8],[40.7,55.6]],[[50,28],[55,31],[57.3,43.8],[59.3,55.6]]],2,2],[[[50,20],[[50,28],[50,41],[50,54]],[[50,54],[47,71.7],[44.1,89.5]],[[50,54],[53,71.7],[55.9,89.5]],[[50,28],[45,31],[42.7,43.8],[40.7,55.6]],[[50,28],[55,31],[55.5,18],[55.5,6]]],1,2],[[[40.5,21.9],[[43.5,29.3],[48.4,41.2],[50,54]],[[50,54],[47,71.7],[44.1,89.5]],[[50,54],[53,71.7],[55.9,89.5]],[[43.5,29.3],[38.9,31.2],[36.3,43.9],[35.3,55.9]],[[43.5,29.3],[48.1,27.4],[50.6,14.6],[39.6,8.9]]],7,3]]) });
+    FIGS.kneehugst = Object.assign({"smooth":true,"cycle":10.0,"styles":{"2":"opacity:.4","4":"opacity:.4"}}, { poses: seq([[[[48,20],[[48,28],[48,54]],[[48,54],[48,72],[48,90]],[[48,54],[48,72],[48,90]],[[48,28],[48,31],[48.5,44],[50,55.9]],[[48,28],[48,31],[49.1,44],[50.6,55.9]]],2,3],[[[48.3,20],[[48.3,28],[48,54]],[[48,54],[56,37.9],[57,55.9]],[[48,54],[48,72],[48,90]],[[48.3,28],[48.3,31],[53.5,42.8],[58.8,45.8]],[[48.3,28],[49.3,30.8],[54.4,42.2],[58.4,44.2]]],7,3],[[[48,20],[[48,28],[48,54]],[[48,54],[48,72],[48,90]],[[48,54],[48,72],[48,90]],[[48,28],[48,31],[48.5,44],[50,55.9]],[[48,28],[48,31],[49.1,44],[50.6,55.9]]],2,3],[[[48.3,20],[[48.3,28],[48,54]],[[48,54],[48,72],[48,90]],[[48,54],[56,37.9],[57,55.9]],[[48.3,28],[48.3,31],[53.5,42.8],[58.8,45.8]],[[48.3,28],[49.3,30.8],[54.4,42.2],[58.4,44.2]]],7,3]]) });
+  })();
   function midFrame(a, b) {
     if (!a || !b || a.p.length !== b.p.length) return null;
     var out = [];
@@ -4387,8 +4465,20 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       });
       return { bend: sum / frames.length, horiz: horiz > 0 };
     });
+    // 2026-12-09 (Yvonne: plank feet looked wrong): straight body on the toes (plank, push-up). Tip the whole body a little around the
+    // shoulders so the heels lift off the floor, then the foot goes DOWN from the heel to the toes (before, a stick went up from the toes).
+    var onToes = side && mode !== "point" && info[0] && info[1] && info[0].horiz && info[1].horiz && Math.abs(info[0].bend) <= 1.2 && Math.abs(info[1].bend) <= 1.2;
     return frames.map(function (fr) {
       var p = fr.p.map(function (pl) { return pl.map(function (q) { return q.slice(); }); });
+      var tipped = false;
+      if (onToes && p[0] && p[0].length === 2 && p[1] && p[2] && p[1].length === 3 && p[2].length === 3 && Math.hypot(p[0][1][0] - p[1][0][0], p[0][1][1] - p[1][0][1]) < 1) {
+        var S = p[0][0], A = p[1][2], r = Math.hypot(A[0] - S[0], A[1] - S[1]), want = (A[1] - 4.6 - S[1]) / (r || 1);
+        if (A[1] > 85 && r > 20 && Math.abs(want) < 1) {
+          var a0 = Math.atan2(A[1] - S[1], A[0] - S[0]), a1 = A[0] < S[0] ? Math.PI - Math.asin(want) : Math.asin(want), da = a1 - a0, c = Math.cos(da), s = Math.sin(da);
+          var rot = function (q) { var x = q[0] - S[0], y = q[1] - S[1]; q[0] = S[0] + x * c - y * s; q[1] = S[1] + x * s + y * c; };
+          rot(p[0][1]); p[1].forEach(rot); p[2].forEach(rot); tipped = true;
+        }
+      }
       legs.forEach(function (i, k) {
         var I = info[k], q = p[i]; if (!I || !q || q.length < 3) return;
         if (q.length > 3) { var last = q[q.length - 1], prev = q[q.length - 2]; if (Math.hypot(last[0] - prev[0], last[1] - prev[1]) < 9) q.pop(); }
@@ -4406,6 +4496,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
           else pick = c1[0] >= 0 ? c1 : c2;                   // standing straight: forward
           dx = pick[0]; dy = pick[1];
         }
+        if (tipped) { var aw = ank[0] >= hip[0] ? 1 : -1; q.push([ank[0] - aw * 2.2, Math.min(ank[1] + 4.6, 90.5)]); return; } // heel up, toes on the floor
         if (side && I.horiz && Math.abs(I.bend) <= 1.2 && ank[1] > 85) {
           // plank / push-up on the toes: the leg end IS the toes, so draw the foot going up to the heel
           var away = ank[0] >= hip[0] ? 1 : -1; q.push([ank[0] + away * 2.2, ank[1] - 4.6]); return;
@@ -4500,7 +4591,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   // Each move: name, figure, 3 steps, safety tip.
   var LIB = [
-    { id: "bedroom", name: "Bedroom Glow", place: "Bedroom", gear: "No gear. Quiet.", desc: "Small space, no jumping, no noise. Great before school or before bed.", moves: [
+    { id: "bedroom", name: "Bedroom Boost", place: "Bedroom", gear: "No gear. Quiet.", desc: "Small space, no jumping, no noise. Great before school or before bed.", moves: [
       ["March in place", "march", ["Stand tall with soft knees.", "Lift one knee up, then the other.", "Swing your arms like you are walking."], "Go slow at first. Speed up when you feel warm."],
       ["Squats", "squat", ["Feet a bit wider than your hips.", "Sit back like there is a chair behind you.", "Push through your heels to stand up."], "Keep your chest up and knees over your toes."],
       ["Prisoner squats", "prisquat", ["Stand with your feet hip width apart.", "Put your hands behind your head, elbows out wide.", "Squat down with your chest up, then stand tall."], "Don't pull on your neck. Your hands just rest there."],
@@ -4577,7 +4668,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       ["Child's pose", "childpose", ["Kneel and sit back toward your heels.", "Reach your arms long in front.", "Slow breaths. Let your legs relax."], "Put a pillow under your hips if your knees feel tight."]
     ] },
     // Night 11 (2026-11-27): focus plans with the new moves
-    { id: "core", name: "Core Glow", place: "Core", gear: "Floor + a mat or towel.", desc: "A strong middle helps every sport. Slow and steady wins here.", moves: [
+    { id: "core", name: "Core Power", place: "Core", gear: "Floor + a mat or towel.", desc: "A strong middle helps every sport. Slow and steady wins here.", moves: [
       ["Mountain climbers", "mclimb", ["Start in a high plank, hands under your shoulders.", "Bring one knee toward your chest.", "Switch legs. Go slow first, then faster."], "Keep your hips low and your hands steady. Slow is fine."],
       ["Side plank (knees down)", "sideplank", ["Lie on your side, elbow under your shoulder, knees bent.", "Lift your hips so your body makes a straight line.", "Hold and breathe. Switch sides halfway."], "Keep your elbow right under your shoulder. Lower down if it hurts."],
       ["Reverse crunch", "revcrunch", ["Lie on your back, arms by your sides.", "Lift your knees up so they bend like a table.", "Curl your knees in toward your chest, then lower slowly."], "Use your tummy, not a swing. Keep your head down and relaxed."],
@@ -4696,6 +4787,50 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       LIB.push(p);
     });
   })();
+  // ONE PLACE PICKER (2026-12-09, Yvonne: the Library uses the place from "Where are you today?", and every place has real workouts).
+  // Ready plans for each of the 13 places. Same move names as the rest of the app; some steps are rewritten for the place.
+  (function () {
+    var M = {}; LIB.forEach(function (p) { p.moves.forEach(function (m) { if (!M[m[0]]) M[m[0]] = m; }); });
+    M["Short sprints"] = ["Short sprints", "run", ["Pick a flat, clear path about 10 big steps long.", "Run fast to the end, light on your feet.", "Walk back slowly to catch your breath, then go again."], "Warm up first. Only run where there are no cars, bikes or people in the way."];
+    M["Skips"] = ["Skips", "run", ["Step and hop on one foot, then step and hop on the other.", "Swing your arms and lift your knees.", "Stay light and bouncy, like a happy kid."], "Grass or a flat path is best. Slow down if you feel wobbly."];
+    M["Tall walk"] = ["Tall walk", "walk", ["Stand tall, shoulders back, eyes up.", "Walk at an easy pace with long, calm steps.", "Breathe slowly through your nose."], "This is your easy part. Let your heart slow down."];
+    M["Treadmill walk"] = ["Treadmill walk", "treadmill", ["Stand on the side rails, clip on the safety key, start slow.", "Step on and walk at an easy pace. Look ahead, not down.", "Hold the rail only if you need it."], "Start slow. Never jump off a moving belt: press stop and wait."];
+    function W(n, steps, safe) { var b = M[n]; return b ? [n, b[1], steps, safe || b[3]] : null; }
+    var ST = { noWarm: 1, work: 30, rest: 5 }, MIN = { noWarm: 1, work: 60, rest: 10 };
+    [["living", "Living Room Flow", "Living room", "A little open floor. No gear.", "More room than a bedroom, so bigger moves fit. Push the coffee table back first.", ["Walking lunges", "Side lunges", "Bear crawl", "Inchworm", "Skater steps", "Dance break", "Plank shoulder taps", "Glute bridge", "Child's pose"]],
+     ["hotel", "Quiet Hotel Room", "Hotel", "No gear. Tiny space. No jumping.", "Quiet moves for a hotel or a trip. No jumping, so nobody below you hears a thing.", ["Squats", "Wall sit", "Reverse lunges", "Wall push-ups", "Glute bridge", "Plank hold", "Bird dog", "Standing knee hug", "Calf raises"]],
+     ["garden", "Garden Play", "Garden", "Grass and some space.", "Fresh air and soft grass. Crawl, hop and jump like it is playtime.", ["Skips", "Bear crawl", "Crab walk", "Star jumps", "Frog jumps", "Walking lunges", "Skater steps", "Squats", "Leg swings"]],
+     ["school", "School Break", "School", "No gear. School clothes are fine.", "Standing moves only, no lying on the floor. Do it at break or in PE.", ["Jumping jacks", "Side lunges", "Wall push-ups", "Wall sit", "Standing cross crunch", "Squat to calf raise", "Calf raises", "Toe touch stretch", "Power pose + breathe"]],
+     ["schoolstretch", "Standing Stretch Break", "Stretch break", "No gear. No floor.", "Stiff from sitting? Stretch standing up, anywhere. Hold each one and breathe.", ["Arm circles", "Standing side bend", "Cross-body shoulder stretch", "Chest opener stretch", "Wall angels", "Standing quad stretch", "Standing hip circles", "Toe touch stretch"], ST],
+     ["court", "Court Drills", "Court", "A court, track or field.", "Sprints, quick feet and jumps, like real sports practice.", ["Butt kicks", "Short sprints", "Side shuffles", "Fast feet", "Skater steps", "High knees", "Squat jumps", "Ski hops", "Standing quad stretch"]],
+     ["stairs", "Stair Power", "Stairs", "A safe staircase with a rail.", "Use the bottom step for strong legs. Hold the rail and go slow.", [
+       W("Step-ups on a box", ["Stand facing the stairs. Hold the rail.", "Put your whole foot on the bottom step and step up tall.", "Step down slowly. Switch legs every time."], "Use only the bottom step. Never jump on stairs."),
+       W("Calf raises", ["Stand with the balls of your feet on the bottom step, heels hanging off.", "Hold the rail. Rise up onto your toes.", "Lower your heels slowly below the step."], "Small moves are fine. Keep holding the rail."),
+       W("Incline push-ups", ["Put your hands on the 2nd or 3rd step, shoulder width.", "Walk your feet back so your body is straight.", "Lower your chest to the step, then push away."], "A higher step makes it easier."),
+       W("Split squats", ["Stand a big step away from the stairs, facing away.", "Put the top of your back foot on the bottom step.", "Bend your front knee and lower down, then stand up. Switch legs halfway."], "Hold the rail or a wall. Front knee over your ankle."),
+       "Wall sit", "Squat to calf raise", "Standing quad stretch"]],
+     ["stairs2", "Stair Cardio", "Stair cardio", "A safe staircase with a rail.", "Get your heart going on the stairs. Up is the hard part, down is the rest.", [
+       W("Fast walk", ["Hold the rail and walk up one flight at a steady pace.", "Put your whole foot on every step.", "Walk back down slowly. That is your rest."], "Never run on stairs. Always walk down slowly."),
+       W("Fast feet", ["Stand facing the bottom step.", "Tap one toe on the step, then the other, quickly.", "Stay light, like you are dancing."], "Only the bottom step. Slow down if you trip."),
+       W("Step-ups on a box", ["Hold the rail. Step up onto the bottom step with your right foot.", "Bring your left foot up, then step down right, then left.", "Keep a steady beat."], "Look at the step. Go slower if you wobble."),
+       "High knees", "Calf raises", "Side shuffles", "Standing quad stretch"]],
+     ["poolwarm", "Pool Warm-up", "Pool warm-up", "On dry land, before you swim.", "Wake up your arms, hips and legs before you swim. Do it on a dry spot, not the wet edge.", ["Arm circles", "Breaststroke arms", "Swim strokes", "Leg swings", "Standing hip circles", "March in place", "Cross-body shoulder stretch", "Step touch"]],
+     ["poolstrong", "Swimmer Strength", "Swimmer", "On dry land. No floor, no jumping.", "Standing moves that make swimmers stronger. Great before or after the pool.", ["Squats", "Wall push-ups", "Overhead punches", "Side arm raises", "Standing cross crunch", "Calf raises", "Squat to calf raise", "Breaststroke arms"]],
+     ["poolcool", "After-swim Stretch", "After swim", "A dry spot and a wall.", "Stretch your shoulders, chest and legs after you swim. Hold each one and breathe.", ["Cross-body shoulder stretch", "Chest opener stretch", "Wall lat stretch", "Standing side bend", "Standing quad stretch", "Wall calf stretch"], ST],
+     ["beach", "Beach Sand Blast", "Beach", "Sand and some space.", "Sand makes every move harder, and jumps softer. Wear sunscreen and drink water.", ["Jumping jacks", "Short sprints", "Squat jumps", "Bear crawl", "Walking lunges", "Frog jumps", "Crab walk", "Star jumps", "Plank hold"]],
+     ["street", "Walk + Run Mix", "Street", "Good shoes and a safe path.", "Walk, jog and a few fun drills. Bright paths only, and tell a parent where you are.", ["Tall walk", "Fast walk", "High knees", "Butt kicks", "Skips", "Walking lunges", "Short sprints", "Calf raises", "Standing quad stretch"]],
+     ["runstretch", "Runner's Stretch", "Run stretch", "No gear. A wall or a tree.", "Stretch before and after you walk or run. Hold each one and breathe.", ["Leg swings", "Standing hip circles", "Standing quad stretch", "Hamstring stretch", "Wall calf stretch", "Standing side bend"], ST],
+     ["treadmill", "Treadmill + Moves", "Treadmill", "A treadmill and a little floor next to it.", "Walk on the treadmill, then step off for strong moves.", ["Treadmill walk", "Bodyweight squats", "Reverse lunges", "Wall push-ups", "Calf raises", "Plank hold", "Standing quad stretch", "Hamstring stretch"]],
+     ["treadwalk", "Treadmill Walk Mix", "Treadmill walk", "A treadmill. 1 minute each.", "Easy, brisk, easy. Then stretch your legs off the belt.", ["Treadmill walk",
+       W("Fast walk", ["On the treadmill, turn the speed up a little.", "Walk fast, swing your arms, stand tall.", "You should still be able to talk."], "Hold the rail if you feel wobbly. Never run if it feels too fast."),
+       W("Tall walk", ["Turn the speed back down.", "Walk tall and easy. Breathe slowly.", "Get ready to step off."], "Press stop and wait for the belt to stop before you step off."),
+       "Calf raises", "Standing quad stretch", "Hamstring stretch", "Wall calf stretch"], MIN]
+    ].forEach(function (d) {
+      var mv = d[5].map(function (n) { return typeof n === "string" ? M[n] : n; }).filter(Boolean); if (mv.length < 4) return;
+      var p = { id: d[0], name: d[1], place: d[2], gear: d[3], desc: d[4], moves: mv }; if (d[6]) { p.noWarm = d[6].noWarm; p.work = d[6].work; p.rest = d[6].rest; }
+      LIB.push(p);
+    });
+  })();
   // Credited link cards. They open YouTube (the official site) in a new tab. We never download or re-upload videos.
   var YT = {
     bedroom: [["20 Min Full Body Workout, Beginner Version", "Pamela Reif", "No equipment, no talking, just follow along. Great music, clean moves.", "Pamela Reif 20 MIN FULL BODY WORKOUT Beginner Version No Equipment"],
@@ -4754,20 +4889,26 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     "Bird dog": "ba", "Wall angels": "bs", "Prone Y-T-W raises": "b", "Good mornings": "bg", "Mountain climbers": "ac", "Side plank (knees down)": "a", "Reverse crunch": "a", "Heel taps": "a", "Chair dips": "r", "Incline push-ups": "r", "Arm circles": "r", "Shadow boxing": "rc", "High knees": "cg", "Butt kicks": "c", "Beginner burpee": "cga", "Calf raises": "g", "Step jacks": "c", "Reverse lunges": "g", "Skater steps": "cg", "Star jumps": "c", "Child's pose": "s", "Cobra stretch": "s", "Cross-body shoulder stretch": "s", "Standing quad stretch": "s", "Chest opener stretch": "s"
   };
   var CB_PLACES = [["bedroom", "🛏️ Bedroom", "No gear"], ["park", "🌳 Park", "Bench + grass"], ["gym", "🏋️ Gym", "Machines + weights"]];
-  var CB_FOCUS = [["full", "🌟 Full body", "", ""], ["g", "🦵 Legs + glutes", "", "g"], ["a", "🔥 Abs + core", "", "a"],
+  var CB_FOCUS = [["full", "🌟 All workouts", "", ""], ["g", "🦵 Legs + glutes", "", "g"], ["a", "🔥 Abs + core", "", "a"],
     ["r", "💪 Arms + chest", "", "r"], ["b", "🧍 Back + posture", "", "b"], ["c", "❤️ Cardio", "", "c"], ["s", "🧘 Stretch", "", "s"]];
   // Library merge (2026-12-07, Yvonne): every ready plan has places + focus, so the Library filters by "Where are you" + "What to train".
-  var LIB_TAG = { bedroom: ["bedroom", "full"], park: ["park", "full"], gym: ["gym", "full"], gyma: ["gym", "full gb"], gymb: ["gym", "full gb"], afterstretch: ["gym", "s"],
-    core: ["bedroom park gym", "a"], posture: ["bedroom park gym", "b"], arms: ["bedroom park", "r"], cardio: ["bedroom park gym", "c"], styles: ["bedroom park gym", "full c"],
-    fun: ["bedroom park", "full c"], groove: ["bedroom park gym", "c"], classic: ["bedroom park gym", "full"],
-    legs: ["bedroom park", "g"], gymlegs: ["gym", "g"], gymupper: ["gym", "r b"], abs: ["bedroom park gym", "a"], sweat: ["bedroom park", "c full"],
-    backstrong: ["bedroom park gym", "b"], wakeup: ["bedroom", "full s"], bedtime: ["bedroom", "s"], parkstretch: ["park", "s"] };
+  // ONE PLACE PICKER (2026-12-09): each ready plan lists the places from "Where are you today?" it fits (first = its own place), then its focus.
+  var LIB_TAG = { bedroom: ["home living travel", "full"], park: ["park", "full"], gym: ["gym", "full"], gyma: ["gym", "full gb"], gymb: ["gym", "full gb"], afterstretch: ["gym", "s"],
+    core: ["home living garden park gym travel beach", "a"], posture: ["home living garden park gym travel", "b"], arms: ["home living travel", "r"], cardio: ["home living garden park gym beach court", "c"], styles: ["home living garden park gym beach", "full c"],
+    fun: ["garden living park beach", "full c"], groove: ["home living garden park gym beach school court", "c"], classic: ["home living garden park gym school court stairs beach street treadmill", "full"],
+    legs: ["home living garden park gym travel", "g"], gymlegs: ["gym", "g"], gymupper: ["gym", "r b"], abs: ["home living garden park gym travel beach", "a"], sweat: ["home living garden park gym beach", "c full"],
+    backstrong: ["home living garden park gym travel", "b"], wakeup: ["home living travel garden", "full s"], bedtime: ["home living travel", "s"], parkstretch: ["park garden", "s"],
+    living: ["living garden", "full g"], hotel: ["travel home living", "full g"], garden: ["garden park beach", "full c"], school: ["school home living", "full g"], schoolstretch: ["school travel home living street", "s"],
+    court: ["court park beach garden", "c g"], stairs: ["stairs", "full g"], stairs2: ["stairs", "c g"], poolwarm: ["pool beach", "s r"], poolstrong: ["pool school travel home", "full r"], poolcool: ["pool beach", "s"],
+    beach: ["beach garden park", "full c"], street: ["street park court beach", "c"], runstretch: ["street treadmill park court", "s"], treadmill: ["treadmill gym", "full c"], treadwalk: ["treadmill gym", "c"] };
+  function libSpot() { return spotFor(S.answers || {}); }
+  function libAt(q, sp) { var t = LIB_TAG[q.id]; return !q.hidden && !!t && t[0].split(" ").indexOf(sp) >= 0; }
+  function libSorted(sp) { return LIB.filter(function (q) { return libAt(q, sp); }).sort(function (a, b) { return (LIB_TAG[a.id][0].split(" ")[0] === sp ? 0 : 1) - (LIB_TAG[b.id][0].split(" ")[0] === sp ? 0 : 1); }); }
+  function libFocusOk(q, f) { return f === "full" || LIB_TAG[q.id][1].indexOf(f) >= 0; }
   var libMode = "plans";
-  function libFits(q, c) { var t = LIB_TAG[q.id]; if (!t) return c.focus === "full"; return t[0].indexOf(c.place) >= 0 && (c.focus === "full" ? t[1].indexOf("full") >= 0 : t[1].indexOf(c.focus) >= 0); }
-  function libList() { var c = cbData(); var l = LIB.filter(function (q) { return !q.hidden && libFits(q, c); });
-    if (!l.length) l = LIB.filter(function (q) { var t = LIB_TAG[q.id]; return !q.hidden && t && t[0].indexOf(c.place) >= 0 && t[1].indexOf("full") >= 0; }); return l; }
+  function libList() { var c = cbData(), all = libSorted(libSpot()), l = all.filter(function (q) { return libFocusOk(q, c.focus); }); return l.length ? l : all; } // never empty
   var CB_MINS = [5, 10, 15, 20];
-  function cbData() { S.custom = S.custom || {}; var c = S.custom; if (!c.place || !MOVES[c.place]) c.place = placeFor(S.answers); if (!c.focus) c.focus = "full"; if (!c.mins) c.mins = 10; return c; }
+  function cbData() { S.custom = S.custom || {}; var c = S.custom; c.place = placeFor(S.answers); if (!c.focus) c.focus = "full"; if (!c.mins) c.mins = 10; return c; }
   function cbPool(place, focus) {
     var pool = MOVES[place].slice();
     function add(m) { if (m && !pool.some(function (x) { return x[0] === m[0]; })) pool.push(m); }
@@ -4813,10 +4954,13 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function cbOpt(group, val, title, sub, on) { return '<button class="cb-opt" data-' + group + '="' + val + '" aria-pressed="' + on + '"><b>' + title + '</b><small>' + sub + '</small></button>'; }
   function renderCustom() {
     var c = cbData();
-    $("cbPlace").innerHTML = CB_PLACES.map(function (o) { return cbOpt("cbp", o[0], o[1], o[2], c.place === o[0]); }).join("");
-    $("cbFocus").innerHTML = CB_FOCUS.map(function (o) { return cbOpt("cbf", o[0], o[1], o[2], c.focus === o[0]); }).join("");
+    var sp = libSpot(), sf = SPOT_FIT[sp] || SPOT_FIT.home, here = libSorted(sp);
+    var fo = CB_FOCUS.filter(function (o) { return o[0] === "full" || here.some(function (q) { return libFocusOk(q, o[0]); }); }); // only what this place has
+    if (!fo.some(function (o) { return o[0] === c.focus; })) c.focus = "full";
+    $("cbAt").innerHTML = '<span>📍 Workouts for</span><b>' + sf.e + ' ' + sf.l + '</b><button class="linkish" type="button" data-cb-where>Change place</button>';
+    $("cbFocus").innerHTML = fo.map(function (o) { return cbOpt("cbf", o[0], o[1], o[2], c.focus === o[0]); }).join("");
     $("cbMins").innerHTML = CB_MINS.map(function (m) { return cbOpt("cbm", m, m + " min", "", c.mins === m); }).join("");
-    var blk = cbBuild(), fName = CB_FOCUS.filter(function (o) { return o[0] === c.focus; })[0][1], pName = CB_PLACES.filter(function (o) { return o[0] === c.place; })[0][1];
+    var blk = cbBuild(), fName = CB_FOCUS.filter(function (o) { return o[0] === c.focus; })[0][1], pName = sf.e + " " + sf.l;
     var few = c.focus !== "full" && cbPool(c.place, c.focus).main.length < 4;
     $("cbPrev").innerHTML = '<div class="cb-prev-top"><div><div class="eyebrow">Your workout</div><h2>' + fName + ' · ' + pName + '</h2>' +
       '<p class="note" style="margin:4px 0 0">' + blk.moves.length + ' moves · ' + c.mins + ' min · ' + blk.work + 's on / ' + blk.rest + 's rest' + (few ? '<br>➕ Bonus moves fill in for nearby muscles.' : '') + '</p></div>' +
@@ -4826,7 +4970,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   $("wCustom").addEventListener("click", function (e) {
     var b, c = cbData();
-    if ((b = e.target.closest("[data-cbp]"))) { c.place = b.getAttribute("data-cbp"); save(); renderCustom(); renderLib(); return; }
+    if (e.target.closest("[data-cb-where]")) { var wb = $("whereBox"); wb.classList.add("all"); renderWhere(); window.scrollTo({ top: Math.max(0, wb.getBoundingClientRect().top + window.pageYOffset - 110), behavior: "smooth" }); return; }
     if ((b = e.target.closest("[data-cbf]"))) { c.focus = b.getAttribute("data-cbf"); save(); renderCustom(); renderLib(); return; }
     if ((b = e.target.closest("[data-lm]"))) { libMode = b.getAttribute("data-lm"); renderLib(); return; }
     if ((b = e.target.closest("[data-cbm]"))) { c.mins = +b.getAttribute("data-cbm"); save(); renderCustom(); return; }
@@ -4859,6 +5003,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       return '<article class="mcard"><div class="mfig"><span class="num">0' + (i + 1) + '</span>' + figSvg(m[1]) + fvHtml(m[1]) + '</div><div class="mbody"><h3>' + m[0] + '</h3>' + musHtml(m[0]) + '<ol>' +
         m[2].map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ol><div class="safe"><b>Careful:</b> ' + m[3] + '</div></div></article>';
     }).join("");
+    var ytL = $("ytList"), ytOn = !!(YT[p.id] || []).length; ytL.hidden = !ytOn; ytL.previousElementSibling.hidden = !ytOn; ytL.previousElementSibling.previousElementSibling.hidden = !ytOn;
     $("ytList").innerHTML = (YT[p.id] || []).map(function (v) {
       return '<a class="ytcard" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(v[3]) + '" target="_blank" rel="noopener noreferrer">' +
         '<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>' +
@@ -4934,7 +5079,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     { id: "gym21", name: "21-Day Gym Starter", days: 21, color: "yellow", fig: "gobletsq", type: "Strength", goal: "Learn your gym moves with good form", desc: "Gym days 3 times a week with rest + stretch days in between. Light weights, form first. Ages 13 to 14 get body-weight versions.",
       test: { q: "Plank test: how many seconds can you hold a plank with a straight back?", unit: "seconds", max: 600 } },
     { id: "sleep7", name: "7-Day Sleep Reset", days: 7, color: "violet", fig: "childpose", type: "Sleep", goal: "Sleep 8 hours 5 nights in a row", desc: "A calm 5-minute evening stretch, then Sleep Mode at bedtime and a check-in in the morning." },
-    { id: "glow30", name: "30-Day Glow Streak", days: 30, color: "orange", fig: "dance", type: "Habit", goal: "A 30-day streak", desc: "One tiny 5 to 10 minute session every day. Small and easy, so you never skip. Easy stretch days every week." }
+    { id: "glow30", name: "30-Day Novamo Streak", days: 30, color: "orange", fig: "dance", type: "Habit", goal: "A 30-day streak", desc: "One tiny 5 to 10 minute session every day. Small and easy, so you never skip. Easy stretch days every week." }
   ];
   function progById(id) { for (var i = 0; i < PROGS.length; i++) if (PROGS[i].id === id) return PROGS[i]; return null; }
   function progRestDay(n) { return { t: "Rest + stretch", rest: 1, ms: PR_REST, work: 45, rest_s: 10, noWarm: 1 }; }
@@ -4952,7 +5097,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     }
     else if (P.id === "pull56") s = pullDay(n);
     else if (P.id === "sleep7") s = { t: "Evening stretch", ms: PR_SLEEP, work: 45, rest_s: 10, noWarm: 1, sleep: 1 };
-    else { var day = (n - 1) % 7; s = day === 6 ? { t: "Easy stretch day", rest: 1, ms: PR_REST.slice(0, 4), work: 40, rest_s: 10, noWarm: 1 } : { t: "Tiny glow " + (["A", "B", "C", "D", "E", "F"][day]), ms: PR_GLOW[day], work: 30 + Math.min(wk, 3) * 5, rest_s: 15, noWarm: 1 }; }
+    else { var day = (n - 1) % 7; s = day === 6 ? { t: "Easy stretch day", rest: 1, ms: PR_REST.slice(0, 4), work: 40, rest_s: 10, noWarm: 1 } : { t: "Tiny start " + (["A", "B", "C", "D", "E", "F"][day]), ms: PR_GLOW[day], work: 30 + Math.min(wk, 3) * 5, rest_s: 15, noWarm: 1 }; }
     return s;
   }
   function progBlock(s) {
@@ -5300,9 +5445,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (misEasy()) { var e = misEasy(), k = misEasyKey(e); o.push("easy:" + k); if (e.r !== "injured") { o.push("easy:" + (k === "calm" ? "yoga" : "calm")); if (e.r !== "period" || true) o.push("walk"); } return o; }
     var st = progState(); if (st && !st.finished) o.push("prog");
     plan.forEach(function (b) { o.push("card:" + b.id); });
-    var home = placeFor(S.answers), pl = (S.answers && S.answers.places) || [home], gym = pl.indexOf("gym") >= 0 || home === "gym";
-    var ORDER = [home, "core", "cardio", "arms", "posture", "classic", "fun", "groove", "styles", "bedroom", "park", "gym", "gyma", "gymb", "afterstretch"];
-    LIB.filter(function (q) { return !q.hidden && (gym || !/^(gym|gyma|gymb|gymlegs|gymupper|afterstretch)$/.test(q.id)); }).sort(function (a, b) { var x = ORDER.indexOf(a.id), y = ORDER.indexOf(b.id); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }).forEach(function (q) { o.push("lib:" + q.id); });
+    libSorted(libSpot()).forEach(function (q) { o.push("lib:" + q.id); }); // ONE PLACE PICKER: only workouts for where you are today
     o.push("walk");
     return o;
   }
@@ -5318,13 +5461,13 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     $("mgSub").textContent = done >= goal ? (e ? "Easy day done! It still counts for your streak. 💚" : "Plan complete! " + goal + " minutes today. Your body says thank you. 💪") : done + planned >= goal ? "Your plan is full. Now do the workouts!" : "Add workouts until the bar is full. PE, sports and walks count too.";
     goalPaint();
     var ezb = $("easyDayGo"); if (ezb) ezb.textContent = e ? "🌙 Easy day is on ✓" : "🌙 Make today an Easy day";
-    var h = '<div class="mis-pts"><b>✨ ' + fmtPts(ptsToday()) + ' XP</b> today <span>Glow Score ' + fmtPts(ptsTotal()) + ' XP</span><button class="bolt-chip" type="button" data-shop aria-label="Bolts and shop">⚡ ' + fmtPts(boltsHave()) + '</button></div>';
+    var h = '<div class="mis-pts"><b>✨ ' + fmtPts(ptsToday()) + ' XP</b> today <span>Novamo Score ' + fmtPts(ptsTotal()) + ' XP</span><button class="bolt-chip" type="button" data-shop aria-label="Bolts and shop">⚡ ' + fmtPts(boltsHave()) + '</button></div>';
     var gbD = d && d.goalB; h += '<div class="goal-bolt' + (gbD ? ' got' : '') + '">' + (gbD ? '⚡ +' + gbD + ' bolts earned for your goal today!' : '🎯 Hit your ' + goal + ' min goal: +' + goalBoltN(goal) + ' ⚡') + '</div>';
     if (e) h += '<div class="mis-easy">🌙 Easy day: ' + esc(EASY_R.filter(function (r) { return r[0] === e.r; })[0][1]) + (e.r === "injured" ? '. <b>Rest the hurt part.</b> Tell a parent, and see a doctor if it still hurts.' : '. Gentle moves only. It still counts for your streak.') + ' <button class="linkish" type="button" data-mis="normal">Back to a normal day</button></div>';
     if (list.length) h += '<ul class="mis-list">' + list.map(function (k) { var x = misInfo(k); return '<li class="' + (x.done ? "done" : "") + '"><i class="mini-fig">' + figSvg(x.fig, 1.8, true) + '</i><button class="mis-open" type="button" data-mis-peek="' + k + '" aria-expanded="' + (MIS.peek === k) + '"><b>' + esc(x.t) + '</b><small>' + x.mins + ' min <span class="stars" aria-label="' + x.st + ' of 3 stars">' + starTxt(x.st) + '</span> ' + x.pts + ' XP</small>' + misTagsHtml(k) + '<small class="mis-see">' + (MIS.peek === k ? "Hide moves &#9652;" : "See moves &#9662;") + '</small></button>' + (x.done ? '<em>✓ Done</em>' : '<button class="btn cyan sm" type="button" data-mis-go="' + k + '">Start</button><button class="mis-x" type="button" data-mis-rm="' + k + '" aria-label="Remove ' + esc(x.t) + '">✕</button>') + (MIS.peek === k ? misPeekHtml(k, x.done) : '') + '</li>'; }).join("") + '</ul>';
     else h += '<p class="note" style="margin:0">' + (e ? "Pick one gentle workout below." : "Your plan is empty. Tap Fill it for me, or add workouts yourself.") + '</p>';
     h += '<div class="pr-acts"><button class="btn" type="button" data-mis="fill">Fill it for me</button><button class="btn ghost" type="button" data-mis="add">' + (MIS.pick ? "Close library" : "+ Add a workout") + '</button>' + '</div>';
-    h += '<details class="mis-how"><summary>How do XP and bolts work?</summary><p>Every workout has stars. Harder workouts give more XP. Every 5 minutes: ★ = 25 XP, ★★ = 50, ★★★ = 100. With the camera on, you also get +1 XP for each good rep and +5 for every 5 good reps in a row. A saved check-in gives XP too. All your XP together is your Glow Score.</p><p>Every 25 XP gives you 1 ⚡ bolt, and streaks give bonus bolts. Spend bolts in the shop on Streak Savers, app colours and figure outfits.</p></details>';
+    h += '<details class="mis-how"><summary>How do XP and bolts work?</summary><p>Every workout has stars. Harder workouts give more XP. Every 5 minutes: ★ = 25 XP, ★★ = 50, ★★★ = 100. With the camera on, you also get +1 XP for each good rep and +5 for every 5 good reps in a row. A saved check-in gives XP too. All your XP together is your Novamo Score.</p><p>Every 25 XP gives you 1 ⚡ bolt, and streaks give bonus bolts. Spend bolts in the shop on Streak Savers, app colours and figure outfits.</p></details>';
     if (MIS.pick && e) h += misPickHtml(list);
     if (MIS.open === "easy") h += '<div class="mis-why"><b>What kind of day is it?</b><div class="pr-pick">' + EASY_R.map(function (r) { return '<button type="button" data-mis-r="' + r[0] + '">' + r[1] + '</button>'; }).join("") + '</div><small>Only saved on this device, just for today. Never shared.</small></div>';
     if (MIS.open === "part") h += '<div class="mis-why"><b>What hurts?</b><div class="pr-pick">' + EASY_PART.map(function (r) { return '<button type="button" data-mis-p="' + r[0] + '">' + r[1] + '</button>'; }).join("") + '</div><small>We never train the hurt part. Tell a parent, and see a doctor if it hurts.</small></div>';
@@ -5434,7 +5577,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   // Camera bonus: +1 per good rep, +5 for every 5 good reps in a row. Saved per day in S.days[day].pts (synced with the days).
   // The check-in score is now called "Day score", so only one thing is called Glow.
   var PT_PER5 = { 1: 25, 2: 50, 3: 100 };
-  var LIB_STARS = { legs: 2, gymlegs: 3, gymupper: 3, abs: 2, sweat: 3, backstrong: 1, wakeup: 1, bedtime: 1, parkstretch: 1, bedroom: 1, park: 2, gym: 2, gyma: 3, gymb: 3, afterstretch: 1, sore: 1, core: 2, posture: 1, arms: 2, cardio: 3, styles: 2, fun: 2, groove: 2, classic: 2 };
+  var LIB_STARS = { legs: 2, gymlegs: 3, gymupper: 3, abs: 2, sweat: 3, backstrong: 1, wakeup: 1, bedtime: 1, parkstretch: 1, bedroom: 1, park: 2, gym: 2, gyma: 3, gymb: 3, afterstretch: 1, sore: 1, core: 2, posture: 1, arms: 2, cardio: 3, styles: 2, fun: 2, groove: 2, classic: 2, living: 2, hotel: 2, garden: 2, school: 2, schoolstretch: 1, court: 3, stairs: 2, stairs2: 3, poolwarm: 1, poolstrong: 2, poolcool: 1, beach: 3, street: 2, runstretch: 1, treadmill: 2, treadwalk: 2 };
   var PROG_STARS = { kick7: 1, stretch14: 1, push14: 2, gym21: 3, sleep7: 1, glow30: 1 };
   var LOG_STARS = { sport: 2, pe: 2, walk: 1, dance: 2, play: 1 };
   var WK_STARS = { walk: 1, run: 2, hike: 2, treadmill: 2 };
@@ -5499,7 +5642,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     c.insertBefore(b, c.firstChild); c.classList.add("folded");
     b.addEventListener("click", function () { var shut = c.classList.toggle("folded"); b.setAttribute("aria-expanded", String(!shut)); });
   }
-  var FOLD_ICO = { "Settings": "⚙️", "Day score": "📊", "Camera form check": "📷", "My plan": "🗒️", "Glow map": "🗓️", "Badges": "🏅", "My profile": "🙂", "Friend streaks": "🔥", "Coming soon": "✨", "Your account": "🔐", "Phone, iPad + laptop": "📱", "Start over": "↺" };
+  var FOLD_ICO = { "Settings": "⚙️", "Day score": "📊", "Camera form check": "📷", "My plan": "🗒️", "Novamo map": "🗓️", "Badges": "🏅", "My profile": "🙂", "Friend streaks": "🔥", "Coming soon": "✨", "Your account": "🔐", "Phone, iPad + laptop": "📱", "Start over": "↺" };
   function foldInit() {
     try {
       foldMake($("wkCard"), "🚶 Walk, run or hike", "Counts your minutes");
@@ -5519,12 +5662,12 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     else if (t.id === "wlJump") document.body.classList.add("home-open");
   }, true);
   // ---------- XP + BOLTS + SHOP (2026-12-07 day chat, Duolingo-style) ----------
-  // XP = the old Glow Points (S.days[*].pts) + check-in XP (a saved check-in gives its Day score / 4). Shown as "Glow Score" in XP.
+  // XP = the old Glow Points (S.days[*].pts) + check-in XP (a saved check-in gives its Day score / 4). Shown as "Novamo Score" in XP.
   // Bolts ⚡ are earned, never bought: 1 bolt per 25 XP + streak milestone bonuses. They are worked out from the days, so they sync by themselves.
   // Spending is saved in S.bolts = { spent: n, own: { id: 1 }, theme: id, outfit: id }. mergeS keeps the larger spent + every owned item.
   var BOLT_XP = 25;
   var AV_ANIMAL_IDS_EARLY = ["cat", "fox", "panda", "tiger", "bunny", "dog", "bear", "frog"];
-  var BOLT_MILES = [[3, 5], [7, 15], [14, 30], [30, 60], [60, 100]];
+  var BOLT_MILES = [[3, 5], [7, 15], [14, 30], [30, 60], [60, 100], [100, 150], [365, 300]]; // 2026-12-09 Yvonne: streak goals with a reward box each (100 + 365 added)
   var SHOP = [
     { id: "saver", type: "saver", name: "Streak Saver", ico: "🧊", cost: 60, desc: "Saves your streak on a day you miss. You can hold 2." },
     { id: "th-lime", type: "theme", name: "Lime (classic)", cost: 0, v: null },
@@ -5644,7 +5787,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var t = e.target.closest && e.target.closest("[data-st]"); if (!t) return;
     var k = t.getAttribute("data-st");
     function openCard(sel) { var el = document.querySelector(sel); var c = el && el.closest(".card"); if (!c) return; if (typeof foldOpen === "function") foldOpen(c); window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.pageYOffset - 90), behavior: "smooth" }); }
-    if (k === "pts") toast("✨ +" + fmtPts(ptsToday()) + " today. Every workout, walk and check-in grows your Glow Score.");
+    if (k === "pts") toast("✨ +" + fmtPts(ptsToday()) + " today. Every workout, walk and check-in grows your Novamo Score.");
     else if (k === "streak") { var tb = document.getElementById("tabToday"); if (tb) tb.click(); var sg = document.getElementById("segToday"); if (sg) sg.click(); setTimeout(function () { var c = document.querySelector(".streak-big"); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.pageYOffset - 90), behavior: "smooth" }); }, 60); }
     else if (k === "best") openCard("#badges");
     else if (k === "days") openCard("#heat");
@@ -5841,7 +5984,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function setPaint() {
     var v = $("setVoice"), m = $("setMat"); if (!v || !m) return;
     var on = coachOn(), rec = S.voiceMode !== "phone";
-    v.innerHTML = '<button type="button" class="set-b" data-set="v-rec" aria-pressed="' + (on && rec) + '">🎙️ Glow Coach</button><button type="button" class="set-b" data-set="v-phone" aria-pressed="' + (on && !rec) + '">📱 Phone voice</button><button type="button" class="set-b" data-set="v-off" aria-pressed="' + !on + '">🔇 Off</button>';
+    v.innerHTML = '<button type="button" class="set-b" data-set="v-rec" aria-pressed="' + (on && rec) + '">🎙️ Novamo Coach</button><button type="button" class="set-b" data-set="v-phone" aria-pressed="' + (on && !rec) + '">📱 Phone voice</button><button type="button" class="set-b" data-set="v-off" aria-pressed="' + !on + '">🔇 Off</button>';
     m.innerHTML = '<button type="button" class="set-b" data-nomat="0" aria-pressed="' + !S.noMat + '">🧘 I have a mat</button><button type="button" class="set-b" data-nomat="1" aria-pressed="' + !!S.noMat + '">🧍 Standing only</button>';
     goalPaint();
   }
@@ -5859,7 +6002,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function feelWeek() {
     var el = document.getElementById("feelWk"); if (!el) return;
     var n = 0, good = 0;
-    for (var i = 0; i < 7; i++) { var d = S.days[key(addDays(new Date(), -i))]; if (d && d.feel) { n++; if (/^(Good|Strong|Glowing)$/.test(d.feel)) good++; } }
+    for (var i = 0; i < 7; i++) { var d = S.days[key(addDays(new Date(), -i))]; if (d && d.feel) { n++; if (/^(Good|Strong|Amazing|Glowing)$/.test(d.feel)) good++; } }
     el.innerHTML = n ? '<b>After ' + good + ' of ' + n + ' workouts this week you felt good, strong or glowing.</b> ' + (good * 2 >= n ? 'Moving is making you feel better. Keep going! 💚' : 'Some days feel harder, and that is normal. Easy days count too. 💚') : 'After a workout, tap how you feel. Here you will see how moving makes you feel each week.';
   }
 
@@ -5878,7 +6021,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   $("resetBtn").addEventListener("click", function () { $("resetConfirm").hidden = false; this.hidden = true; });
   $("resetNo").addEventListener("click", function () { $("resetConfirm").hidden = true; $("resetBtn").hidden = false; });
   $("resetYes").addEventListener("click", function () {
-    S = { answers: null, days: {}, likes: {}, best: 0, ageOk: S.ageOk, birth: S.birth, hacks: { saved: {}, tried: {} }, lib: { done: {}, last: "" }, freezes: 1, frozen: {}, seenBadges: {}, lazy: 0, checkins: {}, reward: { best: 0, months: 0, last: "" } }; save(); libSel = null;
+    S = { answers: null, days: {}, likes: {}, best: 0, ageOk: S.ageOk, birth: S.birth, hacks: { saved: {}, tried: {} }, lib: { done: {}, last: "" }, freezes: 1, frozen: {}, seenBadges: {}, lazy: 0, checkins: {}, reward: { best: 0, months: 0, last: "" }, resetAt: Date.now() }; save(); libSel = null;
     $("resetConfirm").hidden = true; $("resetBtn").hidden = false; draft = {}; qi = 0; show("quiz");
   });
 
@@ -5900,12 +6043,26 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   function stateKey(x) { var c = Object.assign({}, x); delete c.updatedAt; return JSON.stringify(c); }
   function dayScore(d) { return d ? ((d.cards || []).length * 100 + (d.mins || 0)) : -1; }
+  // PROGRESS RELIABILITY (2026-12-09): a day done on two devices keeps both sides' workouts, so the streak and badges never drop.
+  // Minutes and XP take the bigger side (we can't tell which part both devices already shared, so we never double count).
+  function mergeDay(x, y) {
+    if (!x) return y; if (!y) return x;
+    var base = JSON.parse(JSON.stringify(dayScore(y) > dayScore(x) ? y : x)), o = base === x ? y : x;
+    base.cards = base.cards || []; (o.cards || []).forEach(function (c) { if (base.cards.indexOf(c) < 0) base.cards.push(c); });
+    if (o.other && o.other.length) { base.other = base.other || []; var seen = {}; base.other.forEach(function (e) { seen[JSON.stringify(e)] = 1; }); o.other.forEach(function (e) { if (!seen[JSON.stringify(e)]) base.other.push(e); }); }
+    ["mins", "pts", "camPts", "steps", "km", "upB"].forEach(function (f) { if (typeof o[f] === "number" && !(base[f] >= o[f])) base[f] = o[f]; });
+    Object.keys(o).forEach(function (f) { if (base[f] == null) base[f] = o[f]; });
+    return base;
+  }
   function mergeS(a, b) {
+    // "Start over" wins over anything saved before it, so a reset is not undone by the account copy.
+    if ((a.resetAt || 0) > (b.updatedAt || 0)) return keepLocalOnly(JSON.parse(JSON.stringify(a)), a, a);
+    if ((b.resetAt || 0) > (a.updatedAt || 0)) return keepLocalOnly(JSON.parse(JSON.stringify(b)), a, b);
     var newer = (b.updatedAt || 0) > (a.updatedAt || 0) ? b : a, older = newer === a ? b : a;
     var m = JSON.parse(JSON.stringify(newer));
     m.days = m.days || {};
-    Object.keys(older.days || {}).forEach(function (k) { if (dayScore(older.days[k]) > dayScore(m.days[k])) m.days[k] = older.days[k]; });
-    ["checkins", "frozen", "seenBadges"].forEach(function (f) { m[f] = m[f] || {}; Object.keys(older[f] || {}).forEach(function (k) { if (!(k in m[f])) m[f][k] = older[f][k]; }); });
+    Object.keys(older.days || {}).forEach(function (k) { m.days[k] = mergeDay(m.days[k], older.days[k]); });
+    ["checkins", "frozen", "seenBadges", "boxOpen"].forEach(function (f) { m[f] = m[f] || {}; Object.keys(older[f] || {}).forEach(function (k) { if (!(k in m[f])) m[f][k] = older[f][k]; }); });
     if (older.lib && older.lib.done) { m.lib = m.lib || { done: {} }; m.lib.done = m.lib.done || {}; Object.keys(older.lib.done).forEach(function (k) { if (!(k in m.lib.done)) m.lib.done[k] = older.lib.done[k]; }); }
     if (older.prog && m.prog && older.prog.id === m.prog.id) { m.prog.done = m.prog.done || {}; Object.keys(older.prog.done || {}).forEach(function (k) { if (!(k in m.prog.done)) m.prog.done[k] = older.prog.done[k]; }); if (older.prog.log) { m.prog.log = m.prog.log || {}; Object.keys(older.prog.log).forEach(function (k) { if (!(k in m.prog.log)) m.prog.log[k] = older.prog.log[k]; }); } if (older.prog.test && !m.prog.test) m.prog.test = older.prog.test; } // PROGRAMS (+ log 2026-12-08)
     if (older.progDone) { m.progDone = m.progDone || []; older.progDone.forEach(function (x) { if (m.progDone.indexOf(x) < 0) m.progDone.push(x); }); }
@@ -5920,18 +6077,59 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   function acctSync(t) { var el = $("acctSync"); if (el) el.textContent = t; }
   function cloudRef() { return FB.db.collection("users").doc(FB.user.uid); }
+  // PROGRESS RELIABILITY (2026-12-09): every cloud save reads the account copy first and merges, so a phone and a laptop
+  // never wipe each other's workouts. Failed saves retry (5 s, 30 s, 2 min, and when the internet comes back).
+  // Leaving the app saves right away instead of waiting 2.5 s. Coming back after a minute quietly picks up the other device's work.
+  var SYNC = { busy: false, again: false, tries: 0, retry: 0, last: 0 };
+  function appBusy() { try { return !$("timer").hidden || (typeof WK !== "undefined" && WK.run) || (typeof FC !== "undefined" && FC.on); } catch (e) { return false; } }
+  function cloudApply(merged) { // bring the other device's work into this one without a reload
+    if (appBusy()) return false;
+    S = merged; saveLocal();
+    try { moveGoalPaint(); } catch (e) {}
+    try { if (!$("vMe").hidden) renderMe(); } catch (e) {}
+    try { renderStreak(); } catch (e) {}
+    try { if (typeof boltPaint === "function") boltPaint(); } catch (e) {}
+    return true;
+  }
   function cloudPush(now) {
     if (!FB || !FB.ready || !FB.user || !FB.pulled) return;
     clearTimeout(FB.timer);
-    FB.timer = setTimeout(function () {
-      acctSync("Saving...");
-      cloudRef().set({ data: JSON.stringify(cloudSafe(S)), updated: window.firebase.firestore.FieldValue.serverTimestamp(), v: 1 }).then(function () { acctSync("Saved to your account. All good!"); }, function () { acctSync("Could not save right now. We will try again next time."); });
-    }, now ? 0 : 2500);
+    FB.timer = setTimeout(cloudWrite, now ? 0 : 2500);
   }
+  function cloudWrite() {
+    if (!FB || !FB.ready || !FB.user || !FB.pulled) return;
+    if (SYNC.busy) { SYNC.again = true; return; }
+    SYNC.busy = true; SYNC.again = false; acctSync("Saving...");
+    var ref = cloudRef(), mine = S, out = null;
+    FB.db.runTransaction(function (t) {
+      return t.get(ref).then(function (doc) {
+        var cloud = null; try { cloud = doc.exists ? JSON.parse(doc.data().data) : null; } catch (e) {}
+        out = cloud ? mergeS(mine, cloud) : mine;
+        t.set(ref, { data: JSON.stringify(cloudSafe(out)), updated: window.firebase.firestore.FieldValue.serverTimestamp(), v: 1 });
+      });
+    }).then(function () {
+      SYNC.busy = false; SYNC.tries = 0; SYNC.last = Date.now(); clearTimeout(SYNC.retry);
+      if (out && out !== mine && S === mine && stateKey(out) !== stateKey(S)) cloudApply(out);
+      acctSync("Saved to your account. All good!");
+      if (SYNC.again) cloudPush(true);
+    }, function () {
+      SYNC.busy = false; SYNC.tries++;
+      var wait = [5000, 30000, 120000][Math.min(SYNC.tries - 1, 2)];
+      acctSync("Not saved to your account yet. Saved on this device, will try again.");
+      clearTimeout(SYNC.retry); SYNC.retry = setTimeout(function () { cloudPush(true); }, wait);
+    });
+  }
+  function cloudFlush() { if (FB && FB.timer && FB.ready && FB.user && FB.pulled) { clearTimeout(FB.timer); FB.timer = 0; cloudWrite(); } }
+  window.addEventListener("pagehide", function () { saveLocal(); cloudFlush(); });
+  window.addEventListener("online", function () { if (SYNC.tries) cloudPush(true); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { saveLocal(); cloudFlush(); return; }
+    if (FB && FB.ready && FB.user && FB.pulled && Date.now() - SYNC.last > 60000 && !appBusy()) cloudPush(true); // picks up the other device's work
+  });
   function cloudPull() {
     acctSync("Syncing...");
     cloudRef().get().then(function (doc) {
-      FB.pulled = true;
+      FB.pulled = true; SYNC.last = Date.now();
       var cloud = null; try { cloud = doc.exists ? JSON.parse(doc.data().data) : null; } catch (e) {}
       if (!cloud) { cloudPush(true); return; }
       var merged = mergeS(S, cloud);
@@ -6999,7 +7197,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   var BADGES = [
     ["first", "First mission", "Finish your first workout", function (x) { return x.days >= 1; }],
     ["s3", "3-day streak", "Move 3 days in a row", function (x) { return x.best >= 3; }],
-    ["s7", "Week of glow", "Move 7 days in a row", function (x) { return x.best >= 7; }],
+    ["s7", "Novamo week", "Move 7 days in a row", function (x) { return x.best >= 7; }],
     ["s30", "Unstoppable", "Move 30 days in a row", function (x) { return x.best >= 30; }],
     ["m100", "100 minutes", "Move 100 minutes in total", function (x) { return x.mins >= 100; }],
     ["m500", "500 minutes", "Move 500 minutes in total", function (x) { return x.mins >= 500; }],
@@ -7049,11 +7247,11 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     }
     $("heat").innerHTML = h;
     $("heat").setAttribute("aria-label", active + " active days in the last 16 weeks");
-    $("heatTitle").textContent = active ? active + " active days in 16 weeks" : "Your glow map fills up as you move";
+    $("heatTitle").textContent = active ? active + " active days in 16 weeks" : "Your Novamo map fills up as you move";
   }
 
 
-  // ---------- Night 4: daily check-in + Glow Score + 30-day reward ----------
+  // ---------- Night 4: daily check-in + Novamo Score + 30-day reward ----------
   // Points: moved 30, water up to 15 (6+ cups), sleep 8+ hrs 20 (7-8 hrs 10, from bed/wake times since CHECK-IN v2), smart food 20, sweet treats (field "sugar") 0-1 = 15 / 2 = 5 / 3+ = 0. Mood is tracked, no points.
   var CUP = '<svg viewBox="0 0 22 26" aria-hidden="true"><rect x="5" y="11" width="12" height="11" rx="1"/><path d="M3 4h16l-2 19H5z"/></svg>';
   var MOODS = [["great", "Great"], ["okay", "Okay"], ["tired", "Tired"]];
@@ -7104,7 +7302,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   function rewardInfo() {
     var r = rewardStreak(), x = r === 0 ? 0 : (r % 30 === 0 ? 30 : r % 30);
-    return { r: r, x: x, title: x === 30 ? "Day 30! You earned the Glow 30 badge!" : "Day " + x + " of 30: Glow 30 badge at 30!" };
+    return { r: r, x: x, title: x === 30 ? "Day 30! You earned the Novamo 30 badge!" : "Day " + x + " of 30: Novamo 30 badge at 30!" };
   }
   function ciEdit(fn) {
     var tk = todayKey(); S.checkins[tk] = S.checkins[tk] || { water: 0, sleep: null, sugar: null, food: null, mood: "", saved: false, score: 0 };
@@ -7146,7 +7344,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     $("ciSaved").hidden = !c.saved; $("ciSaved").textContent = "Saved for today. Come back tomorrow!";
     var ri = rewardInfo();
     $("rwTitle").textContent = ri.title; $("rwBar").style.width = (ri.x / 30 * 100) + "%"; $("rwBox").setAttribute("aria-valuenow", ri.x);
-    $("rwSub").textContent = ci(tk).saved ? "Today counts! See you tomorrow." : (ri.r > 0 ? "Save today's check-in to keep your count going." : "Save a check-in every day. Day 30 = the Glow 30 badge.");
+    $("rwSub").textContent = ci(tk).saved ? "Today counts! See you tomorrow." : (ri.r > 0 ? "Save today's check-in to keep your count going." : "Save a check-in every day. Day 30 = the Novamo 30 badge.");
   }
   $("ciRows").addEventListener("click", function (e) {
     var b;
@@ -7251,7 +7449,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (ri.r > S.reward.best) S.reward.best = ri.r;
     if (first && ri.r > 0 && ri.r % 30 === 0 && S.reward.last !== tk) {
       S.reward.months++; S.reward.last = tk; save(); renderCi(); confetti(320);
-      toast("30 days of check-ins! You earned the Glow 30 badge."); return;
+      toast("30 days of check-ins! You earned the Novamo 30 badge."); return;
     }
     save();
     if (first) { confetti(sc >= 70 ? 200 : 120); toast("Day score " + sc + "! Day " + ri.x + " of 30."); }
@@ -7280,16 +7478,50 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       $("hdMins").textContent = dn + "/" + g + " min";
       $("hdStart").textContent = dn >= g ? "▶ Do more" : dn > 0 ? "▶ Keep going" : "▶ Start";
       $("hdStreak").textContent = st; $("hdBest").textContent = Math.max(S.best || 0, st);
-      var ms = [3, 7, 14, 30, 60, 100], nx = ms.filter(function (m) { return m > st; })[0] || st + 1;
+      var nx = hbGoal();
       $("hdBadge").textContent = st + "/" + nx; $("hdBadgeBar").style.width = Math.round(st / nx * 100) + "%";
       var now = new Date(), wd = (now.getDay() + 6) % 7, wk = "", L = ["M", "T", "W", "T", "F", "S", "S"];
       for (var d = 0; d < 7; d++) { var dk = key(addDays(now, d - wd)), on = d <= wd && moved(dk); wk += '<span class="hd-day' + (on ? ' on' : '') + (d === wd ? ' now' : '') + (d > wd ? ' later' : '') + '"><i>' + (on ? '🔥' : '') + '</i>' + L[d] + '</span>'; }
       $("hdWeek").innerHTML = wk;
+      hbPaint();
       var ri = rewardInfo(), sv = ciSaved(tk);
       $("hdCi").textContent = ri.x; $("hdCiL").textContent = sv ? "Checked in ✓" : "Check in";
       if (typeof wS === "function") { var w = wS(), ml = wMl(wCi()); $("hdWa").textContent = Math.round(ml / 250); $("hdWaG").textContent = "/" + Math.round(w.goal / 250); }
     } catch (e) {}
   }
+  // STREAK GOAL + REWARD BOXES (2026-12-09 Yvonne): pick a streak goal (7, 14, 30... or your own number); every goal is a box you open once you get there.
+  var HB_PICK = false;
+  function hbBest() { return Math.max(S.best || 0, streak()); }
+  function hbList() { var l = BOLT_MILES.map(function (m) { return { d: m[0], b: m[1] }; }), g = S.streakGoal; if (g && !l.some(function (x) { return x.d === g; })) { l.push({ d: g, b: 0, own: 1 }); l.sort(function (a, b) { return a.d - b.d; }); } return l; }
+  function hbGoal() { var g = S.streakGoal, st = streak(), b = Math.max(st, S.best || 0); if (g && g > st) return g; var n = [7, 14, 30, 60, 100, 365].filter(function (m) { return m > b; })[0]; return n || b + 1; }
+  function hbPaint() {
+    var box = $("hdBoxes"); if (!box) return;
+    var best = hbBest(), st = streak(), goal = hbGoal(), op = S.boxOpen || {};
+    var h = '<div class="hb-head"><b>🎁 Streak boxes</b><button class="hb-goal" type="button" data-hb="pick" aria-expanded="' + HB_PICK + '">🎯 ' + goal + ' days ✏️</button></div><div class="hb-row">';
+    h += hbList().map(function (x) {
+      var got = best >= x.d, open = !!op[x.d], cls = got ? (open ? "open" : "ready") : "lock";
+      var foot = open ? (x.b ? '✓ ⚡' + x.b : '✓ 🏆') : got ? 'Open!' : (x.b ? '⚡' + x.b : '🏆');
+      return '<button class="hb-box ' + cls + (x.d === goal ? ' goal' : '') + '" type="button" data-hbox="' + x.d + '" aria-label="' + x.d + ' day box"><span class="hb-ico" aria-hidden="true">' + (open ? (x.b ? '📦' : '🏆') : '🎁') + '</span><b>' + x.d + '</b><small>' + (got ? 'days' : Math.min(st, x.d) + '/' + x.d) + '</small><em>' + foot + '</em></button>';
+    }).join("") + '</div>';
+    if (HB_PICK) h += '<div class="hb-pick"><div class="chips" role="group" aria-label="Streak goal">' + [7, 14, 30, 60, 100, 365].map(function (n) { return '<button type="button" data-hbset="' + n + '" aria-pressed="' + (goal === n) + '">' + n + '</button>'; }).join("") + '</div><label class="hb-own">✏️ <input type="number" inputmode="numeric" min="2" max="365" id="hbOwn" placeholder="My own" aria-label="My own goal in days"> days <button class="btn sm" type="button" data-hb="own">Set</button></label></div>';
+    box.innerHTML = h;
+  }
+  function hbSet(n) { n = Math.round(+n); if (!(n >= 2 && n <= 365)) { toast("Pick 2 to 365 days."); return; } if (n <= streak()) { toast("You're already past " + n + " days 🔥 Pick a bigger goal!"); return; } S.streakGoal = n; HB_PICK = false; save(); hdPaint(); var gb = document.querySelector("#hdBoxes .hb-box.goal"); if (gb) gb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); toast("🎯 New goal: " + n + " days. You got this!"); }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-hb],[data-hbox],[data-hbset]"); if (!t || !t.closest("#homeDash")) return;
+    if (t.hasAttribute("data-hbset")) return hbSet(t.getAttribute("data-hbset"));
+    var k = t.getAttribute("data-hb");
+    if (k === "pick") { HB_PICK = !HB_PICK; return hbPaint(); }
+    if (k === "own") { var i = $("hbOwn"); return hbSet(i && i.value); }
+    var d = +t.getAttribute("data-hbox"), x = hbList().filter(function (y) { return y.d === d; })[0]; if (!x) return;
+    var best = hbBest(); S.boxOpen = S.boxOpen || {};
+    if (best < d) return toast("🔥 " + (d - Math.min(streak(), d)) + " more day" + (d - streak() === 1 ? "" : "s") + " in a row to open this box" + (x.b ? " (⚡" + x.b + ")" : "") + ".");
+    if (S.boxOpen[d]) return toast(x.b ? "Opened! It gave you " + x.b + " ⚡" : "Opened! Your own " + d + "-day goal 🏆");
+    S.boxOpen[d] = todayKey(); if (S.streakGoal && S.streakGoal <= streak()) S.streakGoal = 0; save();
+    try { confetti(x.b >= 60 ? 320 : 180); } catch (er) {}
+    toast(x.b ? "📦 " + d + "-day box: +" + x.b + " ⚡!" : "🏆 You hit your " + d + "-day goal!");
+    hdPaint();
+  });
   $("hdStart").addEventListener("click", function () { show("today"); });
   $("hdFb").addEventListener("click", function () { document.body.classList.add("home-open"); var m = $("homeMore"); m.setAttribute("aria-expanded", "true"); m.textContent = "Show less ▴"; var w = $("waitlist"); if (w) setTimeout(function () { w.scrollIntoView({ behavior: "smooth", block: "center" }); }, 30); });
   document.addEventListener("click", function (e) {
@@ -7298,6 +7530,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (k === "streak") show("me");
     else if (k === "ci") openCheckin();
     else if (k === "food") show("food");
+    else if (k === "goal") { var bx = $("hdBoxes"); if (bx) bx.scrollIntoView({ behavior: "smooth", block: "center" }); }
     else if (k === "water") { var o = document.body.classList.toggle("hd-wopen"); t.setAttribute("aria-expanded", String(o)); if (o) { var wb = $("homeWater"); if (wb) setTimeout(function () { wb.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 30); } }
   });
   var CI_BACK = "welcome";
@@ -7335,7 +7568,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     $("slWk").textContent = sl.length ? "Sleep this week: " + hrsTxt(avg) + " a night on average (" + sl.length + (sl.length === 1 ? " night" : " nights") + "). Teens need 8 to 10." : "Add your bed and wake times in the check-in to see your sleep here.";
     var ri = rewardInfo();
     $("rwTitle2").textContent = ri.title; $("rwBar2").style.width = (ri.x / 30 * 100) + "%";
-    $("rwSub2").textContent = "Best check-in streak: " + Math.max(S.reward.best, ri.r) + (Math.max(S.reward.best, ri.r) === 1 ? " day" : " days") + (S.reward.months ? ". Glow 30 badges: " + S.reward.months : "");
+    $("rwSub2").textContent = "Best check-in streak: " + Math.max(S.reward.best, ri.r) + (Math.max(S.reward.best, ri.r) === 1 ? " day" : " days") + (S.reward.months ? ". Novamo 30 badges: " + S.reward.months : "");
   }
   $("gsGo").addEventListener("click", openCheckin);
 
@@ -7391,12 +7624,14 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   // Small frames (240x180) are kept ONLY in this page's memory. Never saved to storage, never uploaded. Deleted when Done is tapped.
   var RP = { buf: [], clips: [], grabT: 0, i: 0, iv: 0, imgs: null };
   function fcGrab() {
-    var now = Date.now(), v = $("fcVid"), cv = $("fcCan"); if (!FC.on || !FC.m || !T || T.paused || now - RP.grabT < 110 || !v || v.readyState < 2) return;
+    var now = Date.now(), v = $("fcVid"), cv = $("fcCan"); if (!FC.on || !FC.m || !T || T.paused || now - RP.grabT < 80 || !v || v.readyState < 2) return;
     RP.grabT = now;
-    var c = document.createElement("canvas"); c.width = 240; c.height = 180; var x = c.getContext("2d");
-    x.setTransform(-1, 0, 0, 1, 240, 0); try { x.drawImage(v, 0, 0, 240, 180); if (cv && cv.width) x.drawImage(cv, 0, 0, 240, 180); } catch (e) { return; }
+    // 2026-12-09 (Yvonne: the replay picture was low quality): bigger, sharper frames in the video's own shape (no stretching), brightened in a dim room
+    var vw = v.videoWidth || 4, vh = v.videoHeight || 3, sc = 480 / Math.max(vw, vh), W = Math.round(vw * sc), H = Math.round(vh * sc);
+    var c = document.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d");
+    x.setTransform(-1, 0, 0, 1, W, 0); try { x.drawImage(fcBright(v), 0, 0, W, H); if (cv && cv.width) x.drawImage(cv, 0, 0, W, H); } catch (e) { return; }
     var fr = { t: now, b: null }; RP.buf.push(fr); while (RP.buf.length && now - RP.buf[0].t > 2600) RP.buf.shift();
-    if (c.toBlob) c.toBlob(function (b) { fr.b = b; }, "image/jpeg", 0.6);
+    if (c.toBlob) c.toBlob(function (b) { fr.b = b; }, "image/jpeg", 0.82);
   }
   function fcClip(m, good, tip) {
     var frames = RP.buf.slice(); if (frames.length < 6) return;
@@ -7424,12 +7659,12 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     [].forEach.call($("rpDots").children, function (d, j) { d.classList.toggle("on", j === RP.i); });
     $("rpPrev").hidden = $("rpNext").hidden = n < 2; $("rpCount").textContent = (RP.i + 1) + " of " + n;
     clearInterval(RP.iv);
-    RP.iv = setInterval(function () { var im = imgs[Math.min(f, imgs.length - 1)]; if (im.complete && im.naturalWidth) x.drawImage(im, 0, 0, 240, 180); f = f >= imgs.length + 4 ? 0 : f + 1; }, 110); // small pause at the end, then loop
+    RP.iv = setInterval(function () { var im = imgs[Math.min(f, imgs.length - 1)]; if (im.complete && im.naturalWidth) { if (x.canvas.width !== im.naturalWidth || x.canvas.height !== im.naturalHeight) { x.canvas.width = im.naturalWidth; x.canvas.height = im.naturalHeight; } x.drawImage(im, 0, 0); } f = f >= imgs.length + 5 ? 0 : f + 1; }, 80); // small pause at the end, then loop
   }
   function rpClose() {
     clearInterval(RP.iv); (RP.imgs || []).forEach(function (l) { l.forEach(function (im) { URL.revokeObjectURL(im.src); }); });
     RP.imgs = null; RP.clips = []; RP.buf = []; $("rpOv").hidden = true;
-    var x = $("rpCan").getContext("2d"); x.clearRect(0, 0, 240, 180);
+    var x = $("rpCan").getContext("2d"); x.clearRect(0, 0, x.canvas.width, x.canvas.height);
   }
   function fcData() { S.form = S.form || { total: 0, best: {}, sessions: 0 }; S.form.best = S.form.best || {}; return S.form; }
   function fcMsg(t, kind) { var el = $("fcMsg"); if (!el) return; if (el.textContent !== t) el.textContent = t; el.className = "fc-msg" + (kind ? " " + kind : ""); }
@@ -7451,8 +7686,31 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     // Ask BEFORE the workout (2026-11-26, Yvonne): if this workout has a camera move, offer the camera first (unless they said don't ask).
     if (!FC.on && S.camAsk !== "never" && T && T.lib !== "__lazy" && T.steps.some(function (x) { return !x.rest && CAM_MOVES[x.name]; })) setTimeout(function () { if (T && !FC.on) fcAsk(); }, 250);
   }
+  // Figure layer over the camera: rests = next move's figure, moves the camera can't judge = the figure the whole time,
+  // camera moves = the figure for about 4 seconds first (the move gets 4 extra seconds), then the camera counts.
+  var FC_DEMO_MS = 4000;
+  function fcDemo(key, fig, title, sub, ms) {
+    var el = $("fcDemo"); if (!el) return;
+    if (!key) { el.hidden = true; FC.demoKey = ""; return; }
+    if (FC.demoKey === key) return; FC.demoKey = key;
+    el.innerHTML = figSvg(fig, 1.6) + "<b>" + esc(title) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + (ms ? '<div class="fc-demo-bar"><i style="animation-duration:' + ms + 'ms"></i></div>' : "");
+    el.hidden = false;
+  }
+  function fcDemoPaint(st) {
+    if (!FC.on || !T || !st) { fcDemo(""); return; }
+    var now = Date.now(), nx = T.steps[T.s + 1];
+    if (st.rest) { if (nx && !nx.rest && nx.fig) fcDemo("r" + T.s + nx.name, nx.fig, "Next up: " + nx.name, "Breathe. Watch the move.", 0); else fcDemo(""); return; }
+    if (!CAM_MOVES[st.name]) { if (st.fig) fcDemo("f" + T.s + st.name, st.fig, st.name, "Follow the figure. The timer counts it.", 0); else fcDemo(""); return; }
+    if (FC.demoStep !== T.s + st.name) {
+      FC.demoStep = T.s + st.name; FC.demoUntil = now + FC_DEMO_MS; T.fcDemo = true;
+      if (!st.demoX) { st.demoX = true; st.secs += 4; T.left += 4; }
+      clearTimeout(FC.demoT); FC.demoT = setTimeout(function () { if (T) fcDemoPaint(T.steps[T.s]); }, FC_DEMO_MS + 50);
+    }
+    if (now < FC.demoUntil) fcDemo("d" + T.s + st.name, st.fig, "Watch first: " + st.name, "Then copy it. The camera counts.", FC.demoUntil - now);
+    else fcDemo("");
+  }
   function fcPaint(st) {
-    fcBtn(); fcBeatShow(st); fcTapShow(); if (!FC.on) return;
+    fcBtn(); fcBeatShow(st); fcTapShow(); fcDemoPaint(st); if (!FC.on) return;
     if (st.rest) { fcMsg(T.steps[T.s + 1] ? "Rest time. Next up: " + T.steps[T.s + 1].name : "Rest time."); }
     else if (!CAM_MOVES[st.name]) { FC.guide = false; fcMsg(FC_TIMER_ONLY[st.name] ? "This one is timer-only. Just move, the timer counts it!" : "The camera can't judge " + st.name.toLowerCase() + " yet. Follow the figure, the timer counts it!"); }
     else if (!FC.m || FC.m.s !== T.s) { var R = FC_RULES[CAM_MOVES[st.name]]; fcMsg(R && R.move ? "Keep moving for " + st.name.toLowerCase() + "! Any way you face is fine." : R && R.view === "front" ? "Face the camera for " + st.name.toLowerCase() + "." : "Turn side-on to the camera for " + st.name.toLowerCase() + "."); }
@@ -7471,7 +7729,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     try { if (FC.stream) FC.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
     FC.stream = null; var v = $("fcVid"); if (v) v.srcObject = null;
     $("fc").hidden = true; $("fcPanel").hidden = true; $("timer").classList.remove("cam-on");
-    FC.dark = false; FC.darkSaid = false; FC.guide = false; FC.last = []; if ($("fcTap")) $("fcTap").hidden = true; if ($("fcWarn")) $("fcWarn").hidden = true;
+    FC.dark = false; FC.darkSaid = false; FC.guide = false; FC.last = []; fcDemo(""); clearTimeout(FC.demoT); FC.demoUntil = 0; FC.demoStep = ""; if ($("fcTap")) $("fcTap").hidden = true; if ($("fcWarn")) $("fcWarn").hidden = true;
     fcCoachReset(true);
     if (FC.askPaused && T) { T.paused = false; $("tPause").textContent = "Pause"; } FC.askPaused = false;
     fcBtn();
@@ -7572,6 +7830,17 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       else fcFail("The camera did not start on this page.", "retry");
     });
   }
+  // 2026-12-09 (Yvonne: moves missed in a dim room): when the room is dim, the coach looks at a brightened copy of the picture
+  // (on the device only, never saved or sent). "lighter" adds the picture onto itself, which works on every browser, iPhone too.
+  function fcBright(v) {
+    var l = FC.lum || 128; if (l >= 95 || !v.videoWidth) return v;
+    var c = FC.bc || (FC.bc = document.createElement("canvas")), s = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight)), w = Math.round(v.videoWidth * s), h = Math.round(v.videoHeight * s);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    var x = c.getContext("2d"), g = Math.min(3, 115 / Math.max(l, 20));
+    x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; x.drawImage(v, 0, 0, w, h);
+    x.globalCompositeOperation = "lighter"; while (g > 1.01) { x.globalAlpha = Math.min(1, g - 1); x.drawImage(v, 0, 0, w, h); g -= 1; }
+    x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; return c;
+  }
   function fcLoop() {
     if (!FC.on) return;
     FC.raf = requestAnimationFrame(fcLoop);
@@ -7580,7 +7849,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (FC.busy || !FC.pose || v.readyState < 2 || now - FC.lastSend < 70) return;
     FC.busy = true; FC.lastSend = now;
     if (v.videoWidth && v.videoHeight) FC.ar = v.videoWidth / v.videoHeight;
-    Promise.resolve(FC.pose.send({ image: v })).then(function () {
+    Promise.resolve(FC.pose.send({ image: fcBright(v) })).then(function () {
       FC.busy = false; var dt = Date.now() - now; FC.infN++;
       if (FC.infN > 5) FC.inf = FC.inf ? FC.inf * 0.9 + dt * 0.1 : dt;
       // Too slow for the full model (fewer than about 7 checks a second): switch to the light model and remember it on this device.
@@ -7589,12 +7858,16 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   // Smooth the landmarks over the last 5 frames (spec). Detection v2 (2026-11-29): newer frames count more, low-confidence points
   // (visibility < 0.5) are ignored, and a point that drops out keeps its last good place (with low visibility, so scoring pauses).
+  // 2026-12-09 (Yvonne: high knees and butt kicks were missed): fast moves (rule.fast) smooth over 2 frames instead of 5, so a quick
+  // knee or heel is not averaged away, and they also use points the model is less sure of (a heel behind the leg, a dim room).
+  function fcFast() { var st = T && T.steps[T.s], k = st && !st.rest && CAM_MOVES[st.name], R = k && FC_RULES[k]; return !!(R && R.fast); }
   function fcSmooth(lm) {
-    FC.hist.push(lm); if (FC.hist.length > 5) FC.hist.shift();
+    var fast = fcFast(), cut = fast ? 0.1 : 0.5;
+    FC.hist.push(lm); while (FC.hist.length > (fast ? 2 : 5)) FC.hist.shift();
     var n = FC.hist.length; FC.last = FC.last || [];
     return lm.map(function (_, i) {
       var x = 0, y = 0, w = 0, vs = 0;
-      FC.hist.forEach(function (h, j) { var p = h[i], v = p.visibility == null ? 1 : p.visibility; vs += v; if (v < 0.5) return; var wt = v * (j + 1); x += p.x * wt; y += p.y * wt; w += wt; });
+      FC.hist.forEach(function (h, j) { var p = h[i], v = p.visibility == null ? 1 : p.visibility; vs += v; if (v < cut) return; var wt = v * (j + 1); x += p.x * wt; y += p.y * wt; w += wt; });
       var vis = vs / n, L = FC.last[i];
       if (!w) return L ? { x: L.x, y: L.y, v: Math.min(vis, 0.45) } : { x: lm[i].x, y: lm[i].y, v: vis };
       var o = { x: x / w, y: y / w, v: vis }; FC.last[i] = o; return o;
@@ -7613,6 +7886,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (!T || !FC.on) return;
     var st = T.steps[T.s], kind = st && !st.rest && CAM_MOVES[st.name];
     if (!kind || T.paused) { if (T.paused && kind) fcMsg("Paused. Tap Resume when you're ready."); return; }
+    if (Date.now() < (FC.demoUntil || 0)) return; // watching the figure first
     if (kind !== "squat") { fcScore2(P, kind, st); return; } // Night 8d moves
     if (!FC.m || FC.m.s !== T.s) FC.m = { s: T.s, name: st.name, pts: 0, reps: 0, phase: "up", minKnee: 180, maxLean: 0, kn: [], legBad: false, chestBad: false, idleSaid: false, seen: false, ease: fcTune("squat").ease || 0 };
     var m = FC.m, now = Date.now();
@@ -7778,33 +8052,35 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
         return null;
       },
       live: function (m, d) { return d.flat > 50 ? ["Get into a high plank first.", ""] : null; } },
-    highknee: { type: "count", view: "front", keys: ["sh", "hip", "kn"], word: ["knee lift", "knee lifts"],
+    highknee: { type: "count", fast: true, view: "front", keys: ["sh", "hip", "kn"], word: ["knee lift", "knee lifts"],
       ready: "Face the camera and lift those knees!",
       good: ["Knees up, yes!", "Great height!", "Fast and strong!", "Keep it going!", "You've got rhythm!"],
       pink: [23, 24, 25, 26],
       read: function (P, S, m) {
         m.L = m.L || [0, 0];
         var r = FC_SIDES.map(function (X, i) {
-          if (P[X.kn].v < 0.5 || P[X.hip].v < 0.5) return null;
+          if (P[X.kn].v < 0.25 || P[X.hip].v < 0.25) return null;
           m.L[i] = Math.max(m.L[i] * 0.999, fcDist(P[X.hip], P[X.kn])); // standing thigh length
           return m.L[i] ? (P[X.kn].y - P[X.hip].y) / m.L[i] : null;
         });
         return { v: 100 * Math.min(r[0] == null ? 1 : r[0], r[1] == null ? 1 : r[1]), r: r };
       },
       step: function (m, d) {
-        for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.65, 0.85, true); if (b != null) return { count: true, ok: b <= 0.3, fix: "Knees up higher!" }; }
+        for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.7, 0.85, true); if (b != null) return { count: true, ok: b <= 0.45, fix: "Knees up higher!" }; }
         return null;
       } },
-    plank: { type: "hold", view: "side", keys: ["sh", "hip", "an"], word: ["point", "points"], // pink: shoulder, hip and knee dots + the bones between them
+    // 2026-12-09 (Yvonne: plank was always "wrong" on her phone): the body line is now shoulder-hip-KNEE, not ankle. Feet are often
+    // cut off or badly seen when the phone is on the floor, and knees-down planks bend at the knee. Good = 158+ (camera angles wobble).
+    plank: { type: "hold", view: "side", keys: ["sh", "hip", "kn"], word: ["point", "points"], // pink: shoulder, hip and knee dots + the bones between them
       ready: "Get into your plank, side-on to the camera.", getIn: "Get into your plank when you're ready.", okMsg: "Strong plank! Keep breathing.",
       good: ["Rock solid!", "Strong core!", "Perfect plank!", "Steady as a table!", "You're so strong!"],
       read: function (P, S) {
-        var sh = P[S.sh], hip = P[S.hip], an = P[S.an], dx = an.x - sh.x;
-        var lineY = Math.abs(dx) > 0.01 ? sh.y + (an.y - sh.y) * (hip.x - sh.x) / dx : hip.y;
-        return { v: fcAngle(sh, hip, an), flat: fcFromFlat(sh, an), high: hip.y < lineY };
+        var sh = P[S.sh], hip = P[S.hip], kn = P[S.kn], dx = kn.x - sh.x;
+        var lineY = Math.abs(dx) > 0.01 ? sh.y + (kn.y - sh.y) * (hip.x - sh.x) / dx : hip.y;
+        return { v: fcAngle(sh, hip, kn), flat: fcFromFlat(sh, kn), high: hip.y < lineY };
       },
       inPos: function (d) { return d.flat < 35; },
-      check: function (d) { return d.v >= 165 ? null : d.high ? ["Lower your hips a little.", [11, 12, 23, 24, 25, 26]] : ["Lift your hips, squeeze your tummy.", [11, 12, 23, 24, 25, 26]]; } },
+      check: function (d) { return d.v >= 158 ? null : d.high ? ["Lower your hips a little.", [11, 12, 23, 24, 25, 26]] : ["Lift your hips, squeeze your tummy.", [11, 12, 23, 24, 25, 26]]; } },
     sideplank: { type: "hold", view: "front", keys: ["sh", "hip", "kn"], word: ["point", "points"],
       ready: "Face the camera, then lift your hips.", getIn: "Lie on your side, facing the camera, then lift your hips.", okMsg: "Great side plank! Keep breathing.",
       good: ["Hips up, so strong!", "Great side plank!", "Steady!", "Strong sides!", "Holding like a pro!"],
@@ -7877,19 +8153,19 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.8, 0.92, true); if (b != null) return { count: true, ok: b <= 0.6, fix: "Lift your knees a little higher!" }; }
       return null;
     } });
-  FC_RULES.buttkick = { type: "count", view: "front", keys: ["hip", "kn", "an"], word: ["kick", "kicks"],
+  FC_RULES.buttkick = { type: "count", fast: true, seeKeys: ["hip", "kn"], view: "front", keys: ["hip", "kn", "an"], word: ["kick", "kicks"],
     ready: "Face the camera and kick your heels back!", good: ["Heels up!", "Quick feet!", "Great kicks!", "Keep it going!", "Bouncy!"], pink: [25, 26, 27, 28],
     read: function (P, S, m) {
       m.LL = m.LL || [0, 0];
       var r = FC_SIDES.map(function (X, i) {
-        if (P[X.an].v < 0.5 || P[X.hip].v < 0.5) return null;
+        if (P[X.an].v < 0.08 || P[X.hip].v < 0.25) return null; // from the front the heel hides behind the leg during a kick: use the model's best guess
         m.LL[i] = Math.max(m.LL[i] * 0.999, P[X.an].y - P[X.hip].y); // standing leg length (straight down)
         return m.LL[i] > 0.05 ? (P[X.an].y - P[X.hip].y) / m.LL[i] : null;
       });
       return { v: 100 * Math.min(r[0] == null ? 1 : r[0], r[1] == null ? 1 : r[1]), r: r };
     },
     step: function (m, d) {
-      for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.75, 0.9, true); if (b != null) return { count: true, ok: b <= 0.55, fix: "Kick your heels up higher!" }; }
+      for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.8, 0.92, true); if (b != null) return { count: true, ok: b <= 0.6, fix: "Kick your heels up higher!" }; }
       return null;
     } };
   FC_RULES.sidelunge = { type: "rep", view: "front", keys: ["hip", "kn", "an"], word: ["side lunge", "side lunges"],
@@ -8525,7 +8801,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     return "Step back so your whole body fits in the box.";
   }
   function fcLight(l) { // l = average brightness of the video, 0 to 255
-    var was = !!FC.dark; FC.dark = was ? l < 58 : l < 42;
+    FC.lum = l; var was = !!FC.dark; FC.dark = was ? l < 58 : l < 42;
     var w = $("fcWarn"); if (w) { w.hidden = !FC.dark; w.textContent = "💡 It's a bit dark. Turn on a light or face a window."; }
     if (FC.dark && !was && !FC.darkSaid) { FC.darkSaid = true; fcCoach("It's a bit dark in here. Turn on a light or face a window, so I can see you better.", true); }
   }
@@ -8555,8 +8831,8 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function fcScore2(P, kind, st) {
     var R = FC_RULES[kind], now = Date.now();
     if (!FC.m || FC.m.s !== T.s) FC.m = { s: T.s, name: st.name, kind: kind, pts: 0, reps: 0, phase: R.start || "up", hist: [], streak: 0, legs: [], goodMs: 0, posMs: 0, badIds: [], seen: false, idleSaid: false, ease: fcTune(kind).ease || 0 };
-    var m = FC.m, sd = P ? fcSide(P, R.keys) : { v: 0 };
-    if (!P || sd.v < (m.vis ? 0.45 : 0.6)) { if (fcLost(m, now)) return; m.hist = []; m.lastT = 0; fcAway(m, P); return; }
+    var m = FC.m, sd = P ? fcSide(P, R.seeKeys || R.keys) : { v: 0 };
+    if (!P || sd.v < (R.fast ? (m.vis ? 0.22 : 0.3) : (m.vis ? 0.45 : 0.6))) { if (fcLost(m, now)) return; m.hist = []; m.lastT = 0; fcAway(m, P); return; }
     m.lostT = 0;
     m.vis = true; FC.guide = false;
     if (fcViewCheck(m, R.view, P, now)) return;
@@ -8810,7 +9086,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     })();
   }
 
-  // ---------- Glow Guide (Night 8b, 2026-11-28) ----------
+  // ---------- Novamo Guide (Night 8b, 2026-11-28) ----------
   // Trusted answer library. Every answer: short, kind, no diagnoses, no calorie or diet numbers.
   // Entry: [id, topic, question, extra search words, answer, source key, age bands ("" = all, "y" 13-14, "m" 15-16, "o" 17+), red-flag line (optional)]
   var GG_SRC = {
@@ -9036,7 +9312,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     ["f21", "food", "Is rice healthy?", "rice white brown nasi", "Rice gives you energy. Brown rice has more fiber, but white rice is fine too. Fill about a quarter of your plate with rice, a quarter with protein and half with veggies and fruit.", "MOH_PYR"],
     ["f22", "food", "What is a good breakfast before school?", "breakfast ideas school morning", "Try oats with fruit, eggs with toast, yogurt with fruit and nuts, or roti with dhal. Some protein helps you stay full until break time.", "KH_FOOD"],
     ["f23", "food", "How can I eat more vegetables?", "vegetables veggies greens hate", "Add them to things you already like: noodles, fried rice, wraps, omelettes, pizza. Try them raw with a dip. Your taste changes over time, so keep trying different ones.", "NHS_EAT"],
-    ["f24", "food", "Are instant noodles okay?", "instant noodles maggi ramen", "No food is \"bad,\" but instant noodles are salty and low in protein. Glow them up: add an egg and some veggies, and use half the flavor packet. See Cook it on the Food tab.", "NHS_EAT"],
+    ["f24", "food", "Are instant noodles okay?", "instant noodles maggi ramen", "No food is \"bad,\" but instant noodles are salty and low in protein. Level them up: add an egg and some veggies, and use half the flavor packet. See Cook it on the Food tab.", "NHS_EAT"],
     ["f25", "food", "What should I eat when I'm hungry after school?", "after school snack hungry", "Fruit with yogurt, a sandwich, nuts, cheese and crackers, or leftover rice with an egg. Some protein plus a carb keeps you full until dinner.", "KH_FOOD"],
     ["f26", "food", "What are healthy fats?", "fats oil fat healthy nuts avocado", "Healthy fats come from nuts, seeds, avocado, fish and plant oils. Your body and brain need some fat. Fried foods and pastries are \"sometimes\" foods.", "NHS_EAT"],
     ["f27", "food", "How much sugar is too much?", "sugar sweets candy too much dessert", "Sweet treats are fine sometimes. The best tip: choose water over sugary drinks, and enjoy sweets after a meal instead of all day long. You don't need to count anything.", "NHS_SUGAR"],
@@ -9391,7 +9667,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     return { nick: t };
   }
   function frHandle(nick) {
-    var slug = String(nick).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "").slice(0, 12) || "glow";
+    var slug = String(nick).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "").slice(0, 12) || "novamo";
     return "@" + slug + String(10000 + Math.floor(Math.random() * 90000));
   }
   var FAV_TXT = {}; Q.forEach(function (q) { if (q.id === "fav") q.opts.forEach(function (o) { FAV_TXT[o[0]] = o[1] + " " + o[2]; }); });
@@ -9562,7 +9838,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     S.profile = p; S.onbDone = 1; delete S.nickQ;
     if (FB && FB.user) { S.news = !!($("onbNews") && $("onbNews").checked); S.newsAsked = 1; }
     save(); onbClose(); profRender(); FR.pushed = ""; frPushProfile(); frPaint(); if (typeof statsPush === "function") statsPush(true);
-    toast("Hi " + p.nick + "! Let's glow 💚");
+    toast("Hi " + p.nick + "! Let's move 💚");
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-onb],[data-onbav],[data-onbcol],[data-copyh],[data-inv]"); if (!b) return;
@@ -9917,7 +10193,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function lgWeek() { return "w" + new Date(lgMonMs()).toISOString().slice(0, 10); }
   function lgEndsIn() { var ms = lgMonMs() - 8 * 3600e3 + 7 * 864e5 - Date.now(), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 3600e3); return d > 0 ? d + "d " + h + "h" : h > 0 ? h + "h" : Math.max(1, Math.floor(ms / 6e4)) + "m"; }
   function weekXp() { var m = mondayOf(new Date()), t = 0; for (var i = 0; i < 7; i++) { var k = key(addDays(m, i)), d = S.days[k]; t += Math.min((d && d.pts) || 0, LG_DAYCAP) + ciXp(k); } return Math.round(t); }
-  function lgEntry() { var p = S.profile || {}; return { nick: p.nick || "Glow friend", av: myAv(), xp: weekXp(), at: Date.now() }; }
+  function lgEntry() { var p = S.profile || {}; return { nick: p.nick || "Novamo friend", av: myAv(), xp: weekXp(), at: Date.now() }; }
   function socMedals() { var m = S.medals || {}; return (m.g ? "🥇" + m.g + " " : "") + (m.s ? "🥈" + m.s + " " : "") + (m.b ? "🥉" + m.b : ""); }
   // ---- database helpers (real Firestore, or the fake one in tests) ----
   var SOC_FS = {
@@ -9982,7 +10258,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   function lgRowHtml(x, i, me) {
     var medal = i < 3 && x.xp > 0 ? ["🥇", "🥈", "🥉"][i] : String(i + 1);
-    return '<li class="lg-row' + (x.uid === me ? " me" : "") + '"><span class="lg-rk">' + medal + '</span>' + avatarSvg(x.av, "av sm") + '<b class="lg-nk">' + frEsc(x.nick || "Glow friend") + '</b><span class="lg-xp">' + (x.xp || 0) + ' XP</span></li>';
+    return '<li class="lg-row' + (x.uid === me ? " me" : "") + '"><span class="lg-rk">' + medal + '</span>' + avatarSvg(x.av, "av sm") + '<b class="lg-nk">' + frEsc(x.nick || "Novamo friend") + '</b><span class="lg-xp">' + (x.xp || 0) + ' XP</span></li>';
   }
   function lgPaint() {
     var el = $("lgBody"); if (!el) return;
@@ -10299,7 +10575,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       else window.prompt("Copy this link:", url);
     });
   }
-  // Glow Guide questions go to the same form (no stars, page tag "Glow Guide question <id>") so the day chat can answer them in answers.json.
+  // Novamo Guide questions go to the same form (no stars, page tag "Glow Guide question <id>", old tag kept so the feedback watcher still finds them) so the day chat can answer them in answers.json.
   function fbGuideQ(id, txt) { try { fbPost({ fix: "[Glow Guide question " + id + "] " + txt }).catch(function () {}); } catch (e) {} }
   fbInit();
 })();
