@@ -1023,7 +1023,7 @@ nav.tabs button[aria-current="page"] { background: var(--li); color: var(--text)
 @media (prefers-reduced-motion: reduce) { .rp-card { animation: none; } }
 .rp-card h3 { margin: 0; font-size: 1.25rem; }
 .rp-screen { position: relative; border-radius: 16px; overflow: hidden; background: #0B1220; aspect-ratio: 4 / 3; }
-.rp-screen canvas { width: 100%; height: 100%; display: block; }
+.rp-screen canvas { width: 100%; height: 100%; display: block; object-fit: contain; }
 .rp-tag { position: absolute; left: 12px; top: 12px; border-radius: 12px; padding: 4px 12px; font-weight: 800; font-size: .85rem; background: var(--li); color: var(--text); }
 .rp-tag.fix { background: #FF8A00; color: #fff; }
 .rp-tip { margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 700; }
@@ -7561,12 +7561,14 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   // Small frames (240x180) are kept ONLY in this page's memory. Never saved to storage, never uploaded. Deleted when Done is tapped.
   var RP = { buf: [], clips: [], grabT: 0, i: 0, iv: 0, imgs: null };
   function fcGrab() {
-    var now = Date.now(), v = $("fcVid"), cv = $("fcCan"); if (!FC.on || !FC.m || !T || T.paused || now - RP.grabT < 110 || !v || v.readyState < 2) return;
+    var now = Date.now(), v = $("fcVid"), cv = $("fcCan"); if (!FC.on || !FC.m || !T || T.paused || now - RP.grabT < 80 || !v || v.readyState < 2) return;
     RP.grabT = now;
-    var c = document.createElement("canvas"); c.width = 240; c.height = 180; var x = c.getContext("2d");
-    x.setTransform(-1, 0, 0, 1, 240, 0); try { x.drawImage(v, 0, 0, 240, 180); if (cv && cv.width) x.drawImage(cv, 0, 0, 240, 180); } catch (e) { return; }
+    // 2026-12-09 (Yvonne: the replay picture was low quality): bigger, sharper frames in the video's own shape (no stretching), brightened in a dim room
+    var vw = v.videoWidth || 4, vh = v.videoHeight || 3, sc = 480 / Math.max(vw, vh), W = Math.round(vw * sc), H = Math.round(vh * sc);
+    var c = document.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d");
+    x.setTransform(-1, 0, 0, 1, W, 0); try { x.drawImage(fcBright(v), 0, 0, W, H); if (cv && cv.width) x.drawImage(cv, 0, 0, W, H); } catch (e) { return; }
     var fr = { t: now, b: null }; RP.buf.push(fr); while (RP.buf.length && now - RP.buf[0].t > 2600) RP.buf.shift();
-    if (c.toBlob) c.toBlob(function (b) { fr.b = b; }, "image/jpeg", 0.6);
+    if (c.toBlob) c.toBlob(function (b) { fr.b = b; }, "image/jpeg", 0.82);
   }
   function fcClip(m, good, tip) {
     var frames = RP.buf.slice(); if (frames.length < 6) return;
@@ -7594,12 +7596,12 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     [].forEach.call($("rpDots").children, function (d, j) { d.classList.toggle("on", j === RP.i); });
     $("rpPrev").hidden = $("rpNext").hidden = n < 2; $("rpCount").textContent = (RP.i + 1) + " of " + n;
     clearInterval(RP.iv);
-    RP.iv = setInterval(function () { var im = imgs[Math.min(f, imgs.length - 1)]; if (im.complete && im.naturalWidth) x.drawImage(im, 0, 0, 240, 180); f = f >= imgs.length + 4 ? 0 : f + 1; }, 110); // small pause at the end, then loop
+    RP.iv = setInterval(function () { var im = imgs[Math.min(f, imgs.length - 1)]; if (im.complete && im.naturalWidth) { if (x.canvas.width !== im.naturalWidth || x.canvas.height !== im.naturalHeight) { x.canvas.width = im.naturalWidth; x.canvas.height = im.naturalHeight; } x.drawImage(im, 0, 0); } f = f >= imgs.length + 5 ? 0 : f + 1; }, 80); // small pause at the end, then loop
   }
   function rpClose() {
     clearInterval(RP.iv); (RP.imgs || []).forEach(function (l) { l.forEach(function (im) { URL.revokeObjectURL(im.src); }); });
     RP.imgs = null; RP.clips = []; RP.buf = []; $("rpOv").hidden = true;
-    var x = $("rpCan").getContext("2d"); x.clearRect(0, 0, 240, 180);
+    var x = $("rpCan").getContext("2d"); x.clearRect(0, 0, x.canvas.width, x.canvas.height);
   }
   function fcData() { S.form = S.form || { total: 0, best: {}, sessions: 0 }; S.form.best = S.form.best || {}; return S.form; }
   function fcMsg(t, kind) { var el = $("fcMsg"); if (!el) return; if (el.textContent !== t) el.textContent = t; el.className = "fc-msg" + (kind ? " " + kind : ""); }
@@ -7765,6 +7767,17 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       else fcFail("The camera did not start on this page.", "retry");
     });
   }
+  // 2026-12-09 (Yvonne: moves missed in a dim room): when the room is dim, the coach looks at a brightened copy of the picture
+  // (on the device only, never saved or sent). "lighter" adds the picture onto itself, which works on every browser, iPhone too.
+  function fcBright(v) {
+    var l = FC.lum || 128; if (l >= 95 || !v.videoWidth) return v;
+    var c = FC.bc || (FC.bc = document.createElement("canvas")), s = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight)), w = Math.round(v.videoWidth * s), h = Math.round(v.videoHeight * s);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    var x = c.getContext("2d"), g = Math.min(3, 115 / Math.max(l, 20));
+    x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; x.drawImage(v, 0, 0, w, h);
+    x.globalCompositeOperation = "lighter"; while (g > 1.01) { x.globalAlpha = Math.min(1, g - 1); x.drawImage(v, 0, 0, w, h); g -= 1; }
+    x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; return c;
+  }
   function fcLoop() {
     if (!FC.on) return;
     FC.raf = requestAnimationFrame(fcLoop);
@@ -7773,7 +7786,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (FC.busy || !FC.pose || v.readyState < 2 || now - FC.lastSend < 70) return;
     FC.busy = true; FC.lastSend = now;
     if (v.videoWidth && v.videoHeight) FC.ar = v.videoWidth / v.videoHeight;
-    Promise.resolve(FC.pose.send({ image: v })).then(function () {
+    Promise.resolve(FC.pose.send({ image: fcBright(v) })).then(function () {
       FC.busy = false; var dt = Date.now() - now; FC.infN++;
       if (FC.infN > 5) FC.inf = FC.inf ? FC.inf * 0.9 + dt * 0.1 : dt;
       // Too slow for the full model (fewer than about 7 checks a second): switch to the light model and remember it on this device.
@@ -7782,12 +7795,16 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   // Smooth the landmarks over the last 5 frames (spec). Detection v2 (2026-11-29): newer frames count more, low-confidence points
   // (visibility < 0.5) are ignored, and a point that drops out keeps its last good place (with low visibility, so scoring pauses).
+  // 2026-12-09 (Yvonne: high knees and butt kicks were missed): fast moves (rule.fast) smooth over 2 frames instead of 5, so a quick
+  // knee or heel is not averaged away, and they also use points the model is less sure of (a heel behind the leg, a dim room).
+  function fcFast() { var st = T && T.steps[T.s], k = st && !st.rest && CAM_MOVES[st.name], R = k && FC_RULES[k]; return !!(R && R.fast); }
   function fcSmooth(lm) {
-    FC.hist.push(lm); if (FC.hist.length > 5) FC.hist.shift();
+    var fast = fcFast(), cut = fast ? 0.1 : 0.5;
+    FC.hist.push(lm); while (FC.hist.length > (fast ? 2 : 5)) FC.hist.shift();
     var n = FC.hist.length; FC.last = FC.last || [];
     return lm.map(function (_, i) {
       var x = 0, y = 0, w = 0, vs = 0;
-      FC.hist.forEach(function (h, j) { var p = h[i], v = p.visibility == null ? 1 : p.visibility; vs += v; if (v < 0.5) return; var wt = v * (j + 1); x += p.x * wt; y += p.y * wt; w += wt; });
+      FC.hist.forEach(function (h, j) { var p = h[i], v = p.visibility == null ? 1 : p.visibility; vs += v; if (v < cut) return; var wt = v * (j + 1); x += p.x * wt; y += p.y * wt; w += wt; });
       var vis = vs / n, L = FC.last[i];
       if (!w) return L ? { x: L.x, y: L.y, v: Math.min(vis, 0.45) } : { x: lm[i].x, y: lm[i].y, v: vis };
       var o = { x: x / w, y: y / w, v: vis }; FC.last[i] = o; return o;
@@ -7972,21 +7989,21 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
         return null;
       },
       live: function (m, d) { return d.flat > 50 ? ["Get into a high plank first.", ""] : null; } },
-    highknee: { type: "count", view: "front", keys: ["sh", "hip", "kn"], word: ["knee lift", "knee lifts"],
+    highknee: { type: "count", fast: true, view: "front", keys: ["sh", "hip", "kn"], word: ["knee lift", "knee lifts"],
       ready: "Face the camera and lift those knees!",
       good: ["Knees up, yes!", "Great height!", "Fast and strong!", "Keep it going!", "You've got rhythm!"],
       pink: [23, 24, 25, 26],
       read: function (P, S, m) {
         m.L = m.L || [0, 0];
         var r = FC_SIDES.map(function (X, i) {
-          if (P[X.kn].v < 0.5 || P[X.hip].v < 0.5) return null;
+          if (P[X.kn].v < 0.25 || P[X.hip].v < 0.25) return null;
           m.L[i] = Math.max(m.L[i] * 0.999, fcDist(P[X.hip], P[X.kn])); // standing thigh length
           return m.L[i] ? (P[X.kn].y - P[X.hip].y) / m.L[i] : null;
         });
         return { v: 100 * Math.min(r[0] == null ? 1 : r[0], r[1] == null ? 1 : r[1]), r: r };
       },
       step: function (m, d) {
-        for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.65, 0.85, true); if (b != null) return { count: true, ok: b <= 0.3, fix: "Knees up higher!" }; }
+        for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.7, 0.85, true); if (b != null) return { count: true, ok: b <= 0.45, fix: "Knees up higher!" }; }
         return null;
       } },
     // 2026-12-09 (Yvonne: plank was always "wrong" on her phone): the body line is now shoulder-hip-KNEE, not ankle. Feet are often
@@ -8073,19 +8090,19 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.8, 0.92, true); if (b != null) return { count: true, ok: b <= 0.6, fix: "Lift your knees a little higher!" }; }
       return null;
     } });
-  FC_RULES.buttkick = { type: "count", view: "front", keys: ["hip", "kn", "an"], word: ["kick", "kicks"],
+  FC_RULES.buttkick = { type: "count", fast: true, seeKeys: ["hip", "kn"], view: "front", keys: ["hip", "kn", "an"], word: ["kick", "kicks"],
     ready: "Face the camera and kick your heels back!", good: ["Heels up!", "Quick feet!", "Great kicks!", "Keep it going!", "Bouncy!"], pink: [25, 26, 27, 28],
     read: function (P, S, m) {
       m.LL = m.LL || [0, 0];
       var r = FC_SIDES.map(function (X, i) {
-        if (P[X.an].v < 0.5 || P[X.hip].v < 0.5) return null;
+        if (P[X.an].v < 0.08 || P[X.hip].v < 0.25) return null; // from the front the heel hides behind the leg during a kick: use the model's best guess
         m.LL[i] = Math.max(m.LL[i] * 0.999, P[X.an].y - P[X.hip].y); // standing leg length (straight down)
         return m.LL[i] > 0.05 ? (P[X.an].y - P[X.hip].y) / m.LL[i] : null;
       });
       return { v: 100 * Math.min(r[0] == null ? 1 : r[0], r[1] == null ? 1 : r[1]), r: r };
     },
     step: function (m, d) {
-      for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.75, 0.9, true); if (b != null) return { count: true, ok: b <= 0.55, fix: "Kick your heels up higher!" }; }
+      for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.8, 0.92, true); if (b != null) return { count: true, ok: b <= 0.6, fix: "Kick your heels up higher!" }; }
       return null;
     } };
   FC_RULES.sidelunge = { type: "rep", view: "front", keys: ["hip", "kn", "an"], word: ["side lunge", "side lunges"],
@@ -8721,7 +8738,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     return "Step back so your whole body fits in the box.";
   }
   function fcLight(l) { // l = average brightness of the video, 0 to 255
-    var was = !!FC.dark; FC.dark = was ? l < 58 : l < 42;
+    FC.lum = l; var was = !!FC.dark; FC.dark = was ? l < 58 : l < 42;
     var w = $("fcWarn"); if (w) { w.hidden = !FC.dark; w.textContent = "💡 It's a bit dark. Turn on a light or face a window."; }
     if (FC.dark && !was && !FC.darkSaid) { FC.darkSaid = true; fcCoach("It's a bit dark in here. Turn on a light or face a window, so I can see you better.", true); }
   }
@@ -8751,8 +8768,8 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function fcScore2(P, kind, st) {
     var R = FC_RULES[kind], now = Date.now();
     if (!FC.m || FC.m.s !== T.s) FC.m = { s: T.s, name: st.name, kind: kind, pts: 0, reps: 0, phase: R.start || "up", hist: [], streak: 0, legs: [], goodMs: 0, posMs: 0, badIds: [], seen: false, idleSaid: false, ease: fcTune(kind).ease || 0 };
-    var m = FC.m, sd = P ? fcSide(P, R.keys) : { v: 0 };
-    if (!P || sd.v < (m.vis ? 0.45 : 0.6)) { if (fcLost(m, now)) return; m.hist = []; m.lastT = 0; fcAway(m, P); return; }
+    var m = FC.m, sd = P ? fcSide(P, R.seeKeys || R.keys) : { v: 0 };
+    if (!P || sd.v < (R.fast ? (m.vis ? 0.22 : 0.3) : (m.vis ? 0.45 : 0.6))) { if (fcLost(m, now)) return; m.hist = []; m.lastT = 0; fcAway(m, P); return; }
     m.lostT = 0;
     m.vis = true; FC.guide = false;
     if (fcViewCheck(m, R.view, P, now)) return;
