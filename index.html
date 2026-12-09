@@ -1046,6 +1046,20 @@ nav.tabs button[aria-current="page"] { background: var(--li); color: var(--text)
 html.gated body { overflow: hidden; }
 .move-modal { position: fixed; inset: 0; background: rgba(11,18,32,.45); display: flex; align-items: center; justify-content: center; z-index: 80; padding: 16px; }
 .move-card { max-width: 440px; width: 100%; background: #fff; }
+.pw-wrap { position: relative; }
+.pw-wrap .move-ta { padding-right: 52px; }
+.pw-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; background: transparent; font-size: 1.15rem; border-radius: 10px; cursor: pointer; }
+.pw-eye[aria-pressed="true"] { background: var(--li, #F2FFD6); }
+#gate .move-ta { font-size: 16px; } /* 16px = no auto-zoom on iPhone/iPad */
+.tour-dim { position: fixed; inset: 0; background: rgba(11,18,32,.5); z-index: 900; }
+body.touring nav.tabs { z-index: 902; }
+.tour-hi { outline: 3px solid #B6FF00 !important; outline-offset: 3px; border-radius: 14px; box-shadow: 0 0 0 8px rgba(182,255,0,.35) !important; }
+.tour-card { position: fixed; left: 50%; transform: translateX(-50%); width: min(92vw, 400px); z-index: 903; background: #fff; border-radius: 22px; padding: 20px; box-shadow: 0 20px 50px -12px rgba(0,30,60,.45); display: flex; flex-direction: column; gap: 10px; }
+.tour-card .tour-ic { font-size: 2rem; line-height: 1; }
+.tour-card h3 { margin: 0; font-size: 1.2rem; }
+.tour-card p { margin: 0; color: var(--muted, #4B5563); font-weight: 600; }
+.tour-dots { display: flex; gap: 6px; } .tour-dots i { width: 8px; height: 8px; border-radius: 50%; background: #D6DEE8; } .tour-dots i.on { background: #0B1220; }
+.tour-acts { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .move-ta { width: 100%; box-sizing: border-box; border: 2px solid #B6FF00; border-radius: 12px; padding: 10px; font: inherit; font-size: .85rem; resize: vertical; word-break: break-all; }
 .fc-how { background: #F3FFE0; border: 2px solid #B6FF00; border-radius: 16px; padding: 10px 14px; font-size: .9rem; }
 .fc-how ol { margin: 6px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
@@ -1745,7 +1759,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 
   <!-- Home (website landing) + age check -->
   <section id="vWelcome" class="stack home" hidden>
-    <div class="promo">100% free <i></i> Teens 13+ <i></i> No calorie counting <i></i> Works on laptop and phone</div>
+    <div class="promo">100% free <i></i> Teens 13+ <i></i> No calorie counting <i></i> Works on phone, iPad and laptop</div>
     <div class="home-hero">
       <div class="stack hh-txt">
         <div class="eyebrow">Novamo · Made for teens 13+</div>
@@ -2281,7 +2295,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       <div class="eyebrow">Your account</div>
       <div id="acctOut" class="stack">
         <h3>Save your progress everywhere</h3>
-        <p class="note" style="margin:0">Sign in with Google or your email and your streak, badges and plan follow you to your phone and laptop. We only save your Novamo progress. Never your weight, height or photos.</p>
+        <p class="note" style="margin:0">Sign in with Google or your email and your streak, badges and plan follow you to your phone, iPad and laptop. We only save your Novamo progress. Never your weight, height or photos.</p>
         <button class="btn" id="acctIn" type="button">Sign in with Google</button>
         <button class="btn ghost" id="acctMail" type="button">Sign in with email</button>
       </div>
@@ -2303,9 +2317,9 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       <a class="note" href="https://novamo-app.github.io/privacy.html" target="_blank" rel="noopener" id="acctPriv">Privacy: what we save and how to delete it</a>
     </div>
     <div class="card stack" id="moveCard" hidden><!-- 2026-12-07 Yvonne: removed, people sign in instead (kept hidden so old magic-link code still works) -->
-      <div class="eyebrow">Phone + laptop</div>
+      <div class="eyebrow">Phone, iPad + laptop</div>
       <h3>Use Novamo on your other device</h3>
-      <p class="note" style="margin:0">Your progress is saved on this device. Send yourself a magic link to copy it to your phone or laptop.</p>
+      <p class="note" style="margin:0">Your progress is saved on this device. Send yourself a magic link to copy it to your phone, iPad or laptop.</p>
       <div class="qnav"><button class="btn" id="moveSend" type="button">Send to my other device</button><button class="btn ghost" id="moveCopy" type="button">Copy link</button></div>
       <textarea id="moveOut" class="move-ta" rows="3" readonly hidden aria-label="Your magic link"></textarea>
       <button class="linkish" id="movePasteBtn" type="button">Got a magic link? Paste it here</button>
@@ -2326,7 +2340,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 </main>
 
 <nav class="tabs" id="tabs" hidden>
-  <div class="side-logo">GLOW<span>UP</span></div>
+  <div class="side-logo">NOVA<span>MO</span></div>
   <div class="in">
     <button id="tabHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span>Home</span></button>
     <button id="tabToday" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Workouts</span></button>
@@ -2397,12 +2411,12 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
 <div class="move-modal gate" id="gate" hidden><div class="card stack move-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
   <div class="eyebrow">Your plan is ready</div>
   <h3 id="gateTitle">Sign in to save your plan</h3>
-  <p class="note" style="margin:0">Your account keeps your plan, streak and badges safe, and they follow you to your phone and laptop. We only save your Novamo progress. Never your weight, height or photos.</p>
+  <p class="note" style="margin:0">Your account keeps your plan, streak and badges safe, and they follow you to your phone, iPad and laptop. We only save your Novamo progress. Never your weight, height or photos.</p>
   <button class="btn" id="gateIn" type="button">Sign in with Google</button>
   <div class="gate-or"><span>or use your email</span></div>
   <div class="stack" id="gateMailBox" style="gap:8px">
     <input class="move-ta" id="gateMail" type="email" autocomplete="email" placeholder="Your email" aria-label="Your email">
-    <input class="move-ta" id="gatePass" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" aria-label="Password">
+    <div class="pw-wrap"><input class="move-ta" id="gatePass" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" aria-label="Password"><button class="pw-eye" type="button" data-pw-eye="gatePass" aria-label="Show password" aria-pressed="false">👁️</button></div>
     <div class="qnav"><button class="btn ghost" id="gateMailIn" type="button">Sign in</button><button class="btn ghost" id="gateMailNew" type="button">Create account</button></div>
     <button class="linkish" id="gateForgot" type="button">Forgot password?</button>
   </div>
@@ -2750,14 +2764,14 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       (a.age ? '<div class="q-built">' + esc(builtFor(a)) + '</div>' : '') +
       '<div class="note">Built from your answers. You can change them anytime.</div>' +
       '<ul class="ready-list">' + rows.map(function (r) { return '<li><span>' + r[0] + '</span><div>' + esc(r[1]) + '</div></li>'; }).join("") + '</ul>' + readySaveHtml();
-    $("qNext").disabled = false; $("qNext").textContent = "Start my first workout"; $("qBack").textContent = "Change answers";
+    $("qNext").disabled = false; $("qNext").textContent = "Let's go"; $("qBack").textContent = "Change answers";
     renderPreview();
   }
   // Save your plan (2026-11-27): sign-in invite on the Ready screen (only on our website, where accounts work)
   function readySaveHtml() {
     if (!CLOUD_OK) return "";
     if (FB && FB.user) return '<div class="save-plan on">✅ Saved to your account (' + esc(FB.user.displayName || FB.user.email || "you") + ')</div>';
-    return '<div class="save-plan"><b>💾 Save your plan to your account</b><span>Sign in so your plan, streak and badges follow you to your phone and laptop.</span><button class="btn" id="readyIn" type="button">Sign in with Google</button></div>';
+    return '<div class="save-plan"><b>💾 Save your plan to your account</b><span>Sign in so your plan, streak and badges follow you to your phone, iPad and laptop.</span><button class="btn" id="readyIn" type="button">Sign in with Google</button></div>';
   }
   function optHtml(q, o) {
     var on = q.id === "fav" ? favsOf(draft).indexOf(o[0]) >= 0 : q.id === "struggle" ? strugglesOf(draft).indexOf(o[0]) >= 0 : q.id === "goals" ? (draft.goals || []).indexOf(o[0]) >= 0 : q.id === "place" ? spotsOf(draft).indexOf(o[0]) >= 0 : draft[q.id] === o[0];
@@ -2827,7 +2841,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   });
   $("qCard").addEventListener("keydown", function (e) { if (e.target.id === "qCustom" && e.key === "Enter") { e.preventDefault(); readGoal(); } });
   $("qNext").addEventListener("click", function () {
-    if (ready) { show("today"); if (plan.length) startTimer(0); return; }
+    if (ready) { S.tourPending = 1; save(); show("welcome"); tourMaybe(); return; } // 2026-12-09 Yvonne: no workout straight away, show a short app tour first
     var q = Q[qi];
     if (q.id === "goals" && (draft.custom || "").trim() && draft.customRead !== draft.custom.trim()) {
       readGoal().then(function () { if (answered(Q[qi])) { qi++; renderQuiz(); } }); return;
@@ -3237,7 +3251,8 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function buildPlan() {
     var a = S.answers, place = placeFor(a), pool = MOVES[place], goals = aGoals(a), band = ageBand(a);
     if (!goals.length) goals = ["energy"];
-    var t = TIMING[a.level], r = rng(dayNum() + 7 + hashStr(goals.join(",") + "|" + favsOf(a).join(",") + "|" + a.level + "|" + place));
+    var spot = spotFor(a), SF = SPOT_FIT[spot] || {}; // 2026-12-09 Where are you today (13 places)
+    var t = TIMING[a.level], r = rng(dayNum() + 7 + hashStr(goals.join(",") + "|" + favsOf(a).join(",") + "|" + a.level + "|" + place + (spot !== place && spot !== "home" ? "|" + spot : "")));
     // Quiz v2: ages 13-14 = bodyweight only (no dumbbells); 15-16 = very light weights with good form
     if (band === "young") pool = pool.filter(function (m) { return !AGE_NO_YOUNG[m[0]]; });
     // Favorite way to move = a gentle nudge (2026-11-26, Yvonne: not forced into every mission). Fav moves that fit the place join the
@@ -3245,8 +3260,11 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var favNames = favsOf(a).reduce(function (acc, f) { return acc.concat((FAV_MOVES[f] || []).filter(function (nm) { return acc.indexOf(nm) < 0; })); }, []).filter(function (nm) { return okAt(nm, place) && !(band === "young" && AGE_NO_YOUNG[nm]); });
     pool = pool.slice();
     if (+a.mins >= 15) Object.keys(ANYWHERE).forEach(function (nm) { if (!pool.some(function (m) { return m[0] === nm; })) { var am = findMove(nm); if (am && BODY[nm] !== "") pool.push(am); } }); // more variety for long plans
+    (SF.pick || []).forEach(function (nm) { if (favNames.indexOf(nm) < 0 && findMove(nm) && !(band === "young" && AGE_NO_YOUNG[nm]) && !(SF.no && SF.no(nm))) favNames.push(nm); });
     favNames.forEach(function (nm) { if (!pool.some(function (m) { return m[0] === nm; })) { var fmv = findMove(nm); if (fmv) pool.push(fmv); } });
-    function hit(m) { return favNames.indexOf(m[0]) >= 0 || goals.some(function (g) { return goalHit(m, g); }); }
+    var spNo = function (nm) { return (SF.no && SF.no(nm)) || (place === "park" && spot !== "park" && /hang|inverted row|scapular|pull-up/i.test(nm)); }; // no playground bar away from the park
+    var pNo = pool.filter(function (m) { return !spNo(m[0]); }); if (pNo.length >= 8) pool = pNo; favNames = favNames.filter(function (nm) { return pool.some(function (m) { return m[0] === nm; }); });
+    function hit(m) { if (SF.pick) return SF.pick.indexOf(m[0]) >= 0; return favNames.indexOf(m[0]) >= 0 || goals.some(function (g) { return goalHit(m, g); }); } // a place with its own moves: those lead every block
     var fav = pool.filter(hit);
     var rest = pool.filter(function (m) { return !hit(m); });
     function shuffle(arr) { arr = arr.slice(); for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var x = arr[i]; arr[i] = arr[j]; arr[j] = x; } return arr; }
@@ -3306,12 +3324,41 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (tp && MOVES[tp.p] && (!ps.length || ps.indexOf(tp.p) >= 0)) return tp.p; // several places: remember the last one they picked
     return ps[0] || "bedroom";
   }
+  // 2026-12-09 Yvonne: "Where are you today?" uses all 13 quiz places. Your quiz places first, the rest under "Somewhere else".
+  // Each place changes the plan: pick = moves that fit there (boosted), no = moves to leave out there.
+  function spFloor(n) { return /plank|bridge|superman|crunch|cat and cow|child|cobra|dead bug|bird dog|mountain|leg raises|hollow|flutter|heel taps|donkey|butterfly|seated|downward|down dog|inchworm|bear crawl|crab|mat stretch|y-t-w|tabletop|side leg raises|lying|reverse crunch|floor press|figure-4|swim strokes|seal jacks|^knee hug$/i.test(n) || (/push-ups/i.test(n) && !/^(Wall|Incline|Bench) push-ups$/.test(n)); }
+  function spJump(n) { return /jump|jacks|hops|burpee|skips|hero landing|fast feet|sprints|high knees|butt kicks|skater|spider|star jumps|frog/i.test(n); }
+  var SPOT_FIT = {
+    home: { l: "Home", e: "🛏️", tip: "Small space, no gear. Every move here fits next to your bed." },
+    living: { l: "Living room", e: "🛋️", tip: "More space! Bigger moves like lunges and bear crawls fit here.", pick: ["Bear crawl", "Walking lunges", "Side lunges", "Inchworm", "Skater steps", "Dance break"] },
+    travel: { l: "Hotel", e: "🧳", tip: "Hotel or travel: quiet moves for a tiny space. No jumping, people may be sleeping below you.", no: spJump, pick: ["Wall sit", "Glute bridge", "Plank hold", "Squats", "Reverse lunges", "Wall push-ups", "Bird dog", "Standing knee hug", "Calf raises"] },
+    garden: { l: "Garden", e: "🌿", tip: "Fresh air! Grass is soft for crawls and jumps.", pick: ["Bear crawl", "Crab walk", "Star jumps", "Frog jumps", "Skips", "Walking lunges"] },
+    park: { l: "Park", e: "🌳", tip: "" },
+    gym: { l: "Gym", e: "🏋️", tip: "" },
+    school: { l: "School", e: "🏫", tip: "School: standing moves only, fine in school clothes. No lying on the floor.", no: spFloor, pick: ["Jumping jacks", "Squat jumps", "Side lunges", "Side shuffles", "Wall push-ups", "Wall sit", "Calf raises", "Toe touch stretch", "Power pose + breathe"] },
+    court: { l: "Court", e: "🏀", tip: "Court or field: sprints, quick feet and jumps, like real sports training.", no: spFloor, pick: ["Short sprints", "Side shuffles", "Fast feet", "Skater steps", "High knees", "Squat jumps", "Butt kicks", "Skips", "Ski hops"] },
+    stairs: { l: "Stairs", e: "🪜", tip: "Stairs: use the bottom step for step-ups and calf raises. Hold the rail and go slow on the way down.", no: spFloor, pick: ["Step-ups on a box", "Bench step-ups", "Calf raises", "Squat to calf raise", "Incline push-ups", "Split squats", "Wall sit"] },
+    pool: { l: "Pool", e: "🏊", tip: "Pool: warm up on land first, then swim. Wet floors are slippery, so no jumping or floor moves. Never swim without an adult or lifeguard nearby.", no: function (n) { return spFloor(n) || spJump(n); }, pick: ["Arm circles", "Leg swings", "Breaststroke arms", "March in place", "Standing hip circles", "Cross-body shoulder stretch", "Standing quad stretch", "Step touch"] },
+    beach: { l: "Beach", e: "🏖️", tip: "Beach: soft sand makes jumps gentler but harder work. Wear sunscreen and drink water.", pick: ["Squat jumps", "Star jumps", "Frog jumps", "Bear crawl", "Walking lunges", "Short sprints", "Jumping jacks"] },
+    street: { l: "Street", e: "🛣️", tip: "Street: walk or run with the timer. Bright paths, tell a parent, look up when you cross.", no: spFloor, pick: ["Fast walk", "Walking lunges", "High knees", "Butt kicks", "Skips", "Short sprints"], wk: "run" },
+    treadmill: { l: "Treadmill", e: "🏃", tip: "Treadmill: use the treadmill timer, then add these moves.", pick: ["Treadmill walk", "Fast walk", "Bodyweight squats", "Calf raises"], wk: "treadmill" }
+  };
+  var SPOT_ORDER = ["home", "living", "garden", "park", "gym", "school", "court", "stairs", "pool", "beach", "street", "treadmill", "travel"];
+  function spotFor(a) {
+    var tp = S.todayPlace, base = placeFor(a);
+    if (tp && tp.d === todayKey() && tp.s && SPOT_BASE[tp.s] === base) return tp.s;
+    var mine = spotsOf(a).filter(function (x) { return SPOT_BASE[x] === base; });
+    if (tp && tp.s && SPOT_BASE[tp.s] === base && mine.indexOf(tp.s) >= 0) return tp.s;
+    return mine[0] || (base === "bedroom" ? "home" : base);
+  }
   function renderWhere() {
-    var a = S.answers || {}, cur = placeFor(a), mix = a.place === "mix", mine = placesOf(a);
-    $("whereBox").innerHTML = '<span class="where-q">' + (mix ? "Where are you today?" : "Somewhere else today?") + '</span>' +
-      PLACES.filter(function (p) { return !mix || mine.indexOf(p[0]) >= 0 || cur === p[0]; }).map(function (p) { return '<button class="where-b" data-where="' + p[0] + '" aria-pressed="' + (cur === p[0]) + '">' + p[1] + '</button>'; }).join("") +
-      (mix && mine.length < 3 ? '<button class="where-b where-other" data-where-more="1">Somewhere else</button>' : '') +
-      (mix ? '' : (cur !== a.place ? '<small class="where-n">Just for today. Your plan is ' + LABEL[a.place] + '.</small>' : ''));
+    var a = S.answers || {}, cur = spotFor(a), mine = spotsOf(a), box = $("whereBox"), open = box.classList.contains("all");
+    var show = SPOT_ORDER.filter(function (x) { return open || mine.indexOf(x) >= 0 || x === cur; });
+    var sf = SPOT_FIT[cur] || {};
+    box.innerHTML = '<span class="where-q">Where are you today?</span>' +
+      show.map(function (x) { return '<button class="where-b" data-where="' + x + '" aria-pressed="' + (cur === x) + '">' + SPOT_FIT[x].e + ' ' + SPOT_FIT[x].l + '</button>'; }).join("") +
+      (show.length < SPOT_ORDER.length ? '<button class="where-b where-other" data-where-more="1">Somewhere else</button>' : '') +
+      (sf.tip ? '<small class="where-n">' + sf.tip + (sf.wk ? ' <button class="linkish" type="button" data-where-wk="' + sf.wk + '">' + (sf.wk === "treadmill" ? "Start the treadmill timer" : "Start a walk or run") + '</button>' : '') + '</small>' : '');
   }
   function renderToday() {
     plan = buildPlan();
@@ -3369,10 +3416,13 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   });
 
   $("whereBox").addEventListener("click", function (e) {
-    if (e.target.closest("[data-where-more]")) { $("whereBox").classList.add("all"); $("whereBox").innerHTML = '<span class="where-q">Where are you today?</span>' + PLACES.map(function (p) { return '<button class="where-b" data-where="' + p[0] + '" aria-pressed="' + (placeFor(S.answers) === p[0]) + '">' + p[1] + '</button>'; }).join(""); return; }
+    if (e.target.closest("[data-where-more]")) { $("whereBox").classList.add("all"); renderWhere(); return; }
+    var w = e.target.closest("[data-where-wk]");
+    if (w) { var k = $("wkPick") && $("wkPick").querySelector('[data-wk="' + w.getAttribute("data-where-wk") + '"]'); if (k) k.click(); var c = $("wkCard"); if (c) c.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     var b = e.target.closest("[data-where]"); if (!b) return;
-    S.todayPlace = { d: todayKey(), p: b.getAttribute("data-where") }; save();
-    renderToday(); toast("Today's plan is ready for the " + (S.todayPlace.p === "bedroom" ? "home" : S.todayPlace.p) + "!");
+    var sp = b.getAttribute("data-where"), base = SPOT_BASE[sp] || "bedroom";
+    S.todayPlace = { d: todayKey(), p: base, s: sp }; save(); $("whereBox").classList.remove("all");
+    renderToday(); toast("Today's plan is ready for the " + (SPOT_FIT[sp] ? SPOT_FIT[sp].l.toLowerCase() : "day") + "!");
   });
   $("feed").addEventListener("click", function (e) {
     var sw = e.target.closest("[data-swap]");
@@ -5233,7 +5283,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     c.insertBefore(b, c.firstChild); c.classList.add("folded");
     b.addEventListener("click", function () { var shut = c.classList.toggle("folded"); b.setAttribute("aria-expanded", String(!shut)); });
   }
-  var FOLD_ICO = { "Settings": "⚙️", "Day score": "📊", "Camera form check": "📷", "My plan": "🗒️", "Glow map": "🗓️", "Badges": "🏅", "My profile": "🙂", "Friend streaks": "🔥", "Coming soon": "✨", "Your account": "🔐", "Phone + laptop": "📱", "Start over": "↺" };
+  var FOLD_ICO = { "Settings": "⚙️", "Day score": "📊", "Camera form check": "📷", "My plan": "🗒️", "Glow map": "🗓️", "Badges": "🏅", "My profile": "🙂", "Friend streaks": "🔥", "Coming soon": "✨", "Your account": "🔐", "Phone, iPad + laptop": "📱", "Start over": "↺" };
   function foldInit() {
     try {
       foldMake($("ciCard"), "💧 Daily check-in", "20 seconds");
@@ -5801,6 +5851,56 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
         if (create && cred && cred.user && cred.user.sendEmailVerification) cred.user.sendEmailVerification().catch(function () {});
       }, function (e) { gateMsg(MAIL_ERR[e && e.code] || "That did not work. Try again."); });
   }
+  // 2026-12-09 Yvonne: an eye button to see/check your password
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-pw-eye]"); if (!b) return; var i = $(b.getAttribute("data-pw-eye")); if (!i) return; var show = i.type === "password"; i.type = show ? "text" : "password"; b.setAttribute("aria-pressed", String(show)); b.setAttribute("aria-label", show ? "Hide password" : "Show password"); b.textContent = show ? "🙈" : "👁️"; i.focus(); });
+  // ---------- APP TOUR (2026-12-09, Yvonne): after the quiz, a short skippable tour of the tabs, then Home with the Start button ----------
+  var TOUR = [
+    { ic: "👋", h: "Welcome to Novamo!", p: "Quick tour? 5 taps, about 20 seconds." },
+    { t: "tabHome", ic: "🏠", h: "Home", p: "Your streak, water and check-in. Tap Start when you're ready to move." },
+    { t: "tabToday", ic: "⚡", h: "Workouts", p: "Today's plan. Tap \"Where are you today?\" and it fits where you are." },
+    { t: "tabFood", ic: "🥗", h: "Food", p: "Easy food swaps and recipes. No calorie counting." },
+    { t: "tabGuide", ic: "💬", h: "Guide", p: "Ask anything about your body, food, sleep or feelings." },
+    { t: "tabMe", ic: "📈", h: "Progress", p: "Your streak, badges, friends and Settings." }
+  ], tourI = -1;
+  function tourBlocked() { return !!document.querySelector(".move-modal:not([hidden])") || document.documentElement.classList.contains("gated") || ($("tabs") && $("tabs").hidden); }
+  function tourMaybe() {
+    if (!S.tourPending || S.tourDone || tourI >= 0) return;
+    if (tourBlocked()) { setTimeout(tourMaybe, 1200); return; }
+    tourI = 0; tourPaint();
+  }
+  function tourEnd(skip) {
+    tourI = -1; S.tourDone = todayKey(); delete S.tourPending; save();
+    document.body.classList.remove("touring");
+    document.querySelectorAll(".tour-hi").forEach(function (x) { x.classList.remove("tour-hi"); });
+    ["tourDim", "tourCard"].forEach(function (id) { var x = $(id); if (x) x.remove(); });
+    show("welcome"); toast(skip ? "No problem! Tap Start whenever you're ready 💪" : "You're all set! Tap Start whenever you're ready 💪");
+  }
+  function tourPaint() {
+    var st = TOUR[tourI]; if (!st) { tourEnd(false); return; }
+    document.body.classList.add("touring");
+    if (!$("tourDim")) { var d = document.createElement("div"); d.id = "tourDim"; d.className = "tour-dim"; document.body.appendChild(d); }
+    var c = $("tourCard"); if (!c) { c = document.createElement("div"); c.id = "tourCard"; c.className = "tour-card"; c.setAttribute("role", "dialog"); c.setAttribute("aria-modal", "true"); c.setAttribute("aria-label", "App tour"); document.body.appendChild(c); }
+    document.querySelectorAll(".tour-hi").forEach(function (x) { x.classList.remove("tour-hi"); });
+    var tg = st.t && $(st.t), last = tourI === TOUR.length - 1;
+    if (tg) tg.classList.add("tour-hi");
+    c.innerHTML = '<div class="tour-ic">' + st.ic + '</div><h3>' + st.h + '</h3><p>' + st.p + '</p>' +
+      '<div class="tour-acts"><div class="tour-dots">' + TOUR.map(function (_, k) { return '<i class="' + (k === tourI ? "on" : "") + '"></i>'; }).join("") + '</div>' +
+      '<div class="qnav" style="margin:0"><button class="linkish" type="button" data-tour="skip">Skip</button><button class="btn" type="button" data-tour="next">' + (tourI === 0 ? "Show me" : last ? "Done" : "Next") + '</button></div></div>';
+    var r = tg ? tg.getBoundingClientRect() : null, H = window.innerHeight;
+    c.style.top = c.style.bottom = c.style.left = c.style.transform = "";
+    if (!r) { c.style.top = "50%"; c.style.transform = "translate(-50%,-50%)"; }
+    else if (r.top > H / 2) c.style.bottom = (H - r.top + 18) + "px"; // tab bar at the bottom (phone)
+    else if (r.right < window.innerWidth / 3) { c.style.left = (r.right + 24) + "px"; c.style.top = Math.max(16, r.top - 20) + "px"; c.style.transform = "none"; } // side bar (tablet)
+    else c.style.top = (r.bottom + 18) + "px"; // top bar (laptop)
+    var nb = c.querySelector('[data-tour="next"]'); if (nb) nb.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tour]"); if (!b || tourI < 0) return;
+    if (b.getAttribute("data-tour") === "skip") { tourEnd(true); return; }
+    tourI++; if (tourI >= TOUR.length) tourEnd(false); else tourPaint();
+  });
+  window.addEventListener("resize", function () { if (tourI >= 0) tourPaint(); });
+  setTimeout(tourMaybe, 800);
   $("gateMailIn").addEventListener("click", function () { mailDo(false); });
   $("gateMailNew").addEventListener("click", function () { mailDo(true); });
   $("gateForgot").addEventListener("click", function () {
@@ -6798,9 +6898,9 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     '<div class="sl-breathe" id="slBreathe" aria-hidden="true"><span></span><small>Breathe in slowly... and out</small></div>' +
     '<details class="sl-tips" id="slTips"><summary>Make your phone sleep too</summary>' +
     '<p>Novamo is a website, so it can\'t lock your apps or ring an alarm when your phone is locked. Your phone can:</p>' +
-    '<ul><li><b>iPhone:</b> Settings &gt; Focus &gt; Sleep. Turn it on and set your bedtime. Set your wake-up alarm in the Clock app.</li>' +
+    '<ul><li><b>iPhone or iPad:</b> Settings &gt; Focus &gt; Sleep. Turn it on and set your bedtime. Set your wake-up alarm in the Clock app.</li>' +
     '<li><b>Android:</b> Settings &gt; Digital Wellbeing &gt; Bedtime mode. Set your alarm in the Clock app.</li>' +
-    '<li><b>Any phone:</b> turn on Do Not Disturb, and charge it away from your bed if you can.</li></ul></details>' +
+    '<li><b>Any phone or tablet:</b> turn on Do Not Disturb, and charge it away from your bed if you can.</li></ul></details>' +
     '<button class="btn sl-wake" id="slWake" type="button">☀️ I\'m awake</button>' +
     '<button class="sl-cancel" id="slCancel" type="button">Not sleeping yet? Cancel</button></div></div>');
   var SL = { iv: 0 };
@@ -7053,7 +7153,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (T && !T.paused) { T.paused = true; FC.askPaused = true; $("tPause").textContent = "Resume"; }
     fcShowPanel('<div class="eyebrow">Camera form check (beta)</div><h3>Use the camera coach?</h3>' +
       '<ul><li>It checks your form, counts reps and gives you points on ' + Object.keys(CAM_MOVES).length + ' moves: squats, push-ups, jacks, lunges, planks, yoga holds and stretches. For dance, kicks and swim moves it counts the seconds you keep moving.</li><li>The video stays on your device. Nothing is saved or sent. A short replay of your best reps and reps to fix stays in your phone\'s memory and is deleted when you close it.</li><li>Tell a parent or guardian you are using the camera.</li></ul>' +
-      '<div class="fc-setup">' + FC_PIC + '<small>Put your phone or laptop 2 to 3 big steps away, so your whole body fits in the box. The coach tells you when to turn side-on or face it. A bright room helps.</small></div>' +
+      '<div class="fc-setup">' + FC_PIC + '<small>Put your phone, iPad or laptop 2 to 3 big steps away, so your whole body fits in the box. The coach tells you when to turn side-on or face it. A bright room helps.</small></div>' +
       '<div class="row2"><button class="btn" id="fcYes">Turn on camera</button><button class="btn ghost" id="fcNo">Not now</button></div><button class="linkish" id="fcNever" style="margin-top:8px">Don\'t ask me before workouts</button>');
   }
   function fcHowTo() {
