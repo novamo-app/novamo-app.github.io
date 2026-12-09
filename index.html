@@ -808,7 +808,7 @@ nav.tabs button[aria-current="page"] { background: var(--li); color: var(--text)
 @media (max-width: 460px) { .ready-list li { grid-template-columns: 1fr; gap: 2px; } }
 @media (min-width: 900px) { .duo { grid-template-columns: 1fr 1fr; } .me-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } #vMe > .card.wide { max-width: none; } }
 
-/* ---------- Night 4: daily check-in + Glow Score + 30-day reward ---------- */
+/* ---------- Night 4: daily check-in + Novamo Score + 30-day reward ---------- */
 .ci { display: flex; flex-direction: column; gap: 16px; border-color: rgba(150,220,0,.7); box-shadow: var(--gl); background: linear-gradient(160deg, rgba(182,255,0,.12), #fff 45%); }
 .ci-top { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
 .ci-score { width: 104px; height: 104px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; border: 2px solid var(--cy); box-shadow: var(--gc), inset 0 0 22px rgba(182,255,0,.35); }
@@ -2050,11 +2050,11 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Gym, park or bedroom</span>
     </div>
 
-    <div class="sec-head"><div class="eyebrow">What you get</div><h2>Four ways to glow</h2></div>
+    <div class="sec-head"><div class="eyebrow">What you get</div><h2>Four ways to move</h2></div>
     <div class="pillars p4">
       <button class="pillar p-move" data-go="today"><span class="pi">01</span><h3>Workouts</h3><p>5 to 15 minute workouts for the gym, the park or your bedroom. A timer tells you every move, and the library shows you how.</p><span class="go">Open workouts &rarr;</span></button>
       <button class="pillar p-food" data-go="food"><span class="pi">02</span><h3>Menu Hacks</h3><p>Keep the food you love, just smarter. 20 swaps, protein foods and 14 easy recipes. No calorie counting.</p><span class="go">Open Menu Hacks &rarr;</span></button>
-      <button class="pillar p-glow" data-go="me"><span class="pi">03</span><h3>My Progress</h3><p>A daily Day score, a 30-day check-in reward, badges, and a glow map of every day you moved.</p><span class="go">Open my progress &rarr;</span></button>
+      <button class="pillar p-glow" data-go="me"><span class="pi">03</span><h3>My Progress</h3><p>A daily Day score, a 30-day check-in reward, badges, and a Novamo map of every day you moved.</p><span class="go">Open my progress &rarr;</span></button>
       <button class="pillar p-guide" data-go="guide"><span class="pi">04</span><h3>Novamo Guide</h3><p>Ask about sleep, food, growing, periods or stress. Short answers checked on trusted health sites, with the source.</p><span id="ggHomeNew" hidden></span><span class="go">Ask a question &rarr;</span></button>
     </div>
 
@@ -2114,7 +2114,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       </form>
     </div>
 
-    <div class="card reviews">
+    <div class="card reviews" hidden><!-- hidden until real tester reviews exist (Yvonne 2026-12-09) -->
       <div class="eyebrow">Reviews</div>
       <h2>Real reviews are coming.</h2>
       <p class="note" style="margin:0">Our first testers are trying Novamo right now. We only show real reviews from real teens. No fake people, ever.</p>
@@ -2403,7 +2403,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   <section id="vMe" class="stack" hidden>
     <h1 style="font-size:2rem">My Progress</h1>
     <div class="dstats" id="dstats">
-      <button class="dst" type="button" data-st="pts"><i>✨</i><span><b id="sPts">0</b><small>Glow Score</small></span></button>
+      <button class="dst" type="button" data-st="pts"><i>✨</i><span><b id="sPts">0</b><small>Novamo Score</small></span></button>
       <button class="dst" type="button" data-shop><i>⚡</i><span><b id="meBolt">0</b><small>Bolts</small></span></button>
       <button class="dst" type="button" data-st="streak"><i>🔥</i><span><b id="sStreak">0</b><small>Day streak</small></span></button>
       <button class="dst" type="button" data-st="best"><i>🏆</i><span><b id="sBest">0</b><small>Best streak</small></span></button>
@@ -2474,7 +2474,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       <p class="note" style="margin:0">🎯 WHO aim: 60 min a day · 💪 3 strong days a week<br>⚽ PE, walks and dance all count.</p>
     </div>
     <div class="card stack wide">
-      <div class="eyebrow">Glow map</div>
+      <div class="eyebrow">Novamo map</div>
       <h3 id="heatTitle">Your last 16 weeks</h3>
       <div class="heat-row">
         <div class="heat-days" aria-hidden="true"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div>
@@ -3427,12 +3427,12 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   };
   var BLOCK_NAMES = {
     strength: ["Strong start", "Power up", "Hold it steady"],
-    energy: ["Wake up", "Turn it up", "Cool glow"],
-    confidence: ["Stand tall", "Feel it", "Glow mode"],
+    energy: ["Wake up", "Turn it up", "Cool down"],
+    confidence: ["Stand tall", "Feel it", "Power pose"],
     flex: ["Loosen up", "Flow", "Stretch it out"],
     focus: ["Brain wake-up", "Sharp mind", "Focus flow"],
     sleep: ["Wind down", "Slow and steady", "Sleepy stretch"],
-    stress: ["Breathe out", "Shake it off", "Calm glow"],
+    stress: ["Breathe out", "Shake it off", "Calm reset"],
     sport: ["Quick feet", "Game power", "Balance boss"]
   };
   var GOAL_TAG = { strength: "s", energy: "e", confidence: "c", flex: "f", focus: "es", sleep: "f", stress: "fc", sport: "es" }; // Quiz v3: new goals map onto the move tags
@@ -3665,7 +3665,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     }
     $("week").innerHTML = h;
   }
-  var FEELS = ["Tired", "Okay", "Good", "Strong", "Glowing"];
+  var FEELS = ["Tired", "Okay", "Good", "Strong", "Amazing"];
   function renderFeel() {
     var tk = todayKey(), day = S.days[tk];
     $("feelCard").hidden = !moved(tk);
@@ -3758,7 +3758,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     try {
       var en = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/i.test(v.lang); }).sort(function (a, b) { return voiceScore(b) - voiceScore(a); });
       var vc = vcMode();
-      sel.innerHTML = '<option value="__coach"' + (vc ? " selected" : "") + '>Glow Coach (recorded voice)</option>' + en.map(function (v) { return '<option value="' + v.name.replace(/"/g, "&quot;") + '"' + (!vc && VOICE && VOICE.name === v.name ? " selected" : "") + '>Phone voice: ' + v.name.replace(/</g, "") + '</option>'; }).join("");
+      sel.innerHTML = '<option value="__coach"' + (vc ? " selected" : "") + '>Novamo Coach (recorded voice)</option>' + en.map(function (v) { return '<option value="' + v.name.replace(/"/g, "&quot;") + '"' + (!vc && VOICE && VOICE.name === v.name ? " selected" : "") + '>Phone voice: ' + v.name.replace(/</g, "") + '</option>'; }).join("");
       sel.parentNode.hidden = false;
     } catch (e) {}
   }
@@ -3997,7 +3997,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     "Amazing work! You showed up and you finished. That's what real strength looks like.",
     "Mission complete! Every time you move, you get a little stronger. Be proud of yourself.",
     "You crushed it! Lots of people only think about working out. You actually did it.",
-    "Well done! Your body says thank you. Keep that glow going."
+    "Well done! Your body says thank you. Keep it going."
   ];
   function hush() { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
   function soundBtn() { var b = $("tSound"); b.setAttribute("aria-pressed", coachOn()); b.textContent = coachOn() ? "Voice on" : "Voice off"; }
@@ -4591,7 +4591,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   // Each move: name, figure, 3 steps, safety tip.
   var LIB = [
-    { id: "bedroom", name: "Bedroom Glow", place: "Bedroom", gear: "No gear. Quiet.", desc: "Small space, no jumping, no noise. Great before school or before bed.", moves: [
+    { id: "bedroom", name: "Bedroom Boost", place: "Bedroom", gear: "No gear. Quiet.", desc: "Small space, no jumping, no noise. Great before school or before bed.", moves: [
       ["March in place", "march", ["Stand tall with soft knees.", "Lift one knee up, then the other.", "Swing your arms like you are walking."], "Go slow at first. Speed up when you feel warm."],
       ["Squats", "squat", ["Feet a bit wider than your hips.", "Sit back like there is a chair behind you.", "Push through your heels to stand up."], "Keep your chest up and knees over your toes."],
       ["Prisoner squats", "prisquat", ["Stand with your feet hip width apart.", "Put your hands behind your head, elbows out wide.", "Squat down with your chest up, then stand tall."], "Don't pull on your neck. Your hands just rest there."],
@@ -4668,7 +4668,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       ["Child's pose", "childpose", ["Kneel and sit back toward your heels.", "Reach your arms long in front.", "Slow breaths. Let your legs relax."], "Put a pillow under your hips if your knees feel tight."]
     ] },
     // Night 11 (2026-11-27): focus plans with the new moves
-    { id: "core", name: "Core Glow", place: "Core", gear: "Floor + a mat or towel.", desc: "A strong middle helps every sport. Slow and steady wins here.", moves: [
+    { id: "core", name: "Core Power", place: "Core", gear: "Floor + a mat or towel.", desc: "A strong middle helps every sport. Slow and steady wins here.", moves: [
       ["Mountain climbers", "mclimb", ["Start in a high plank, hands under your shoulders.", "Bring one knee toward your chest.", "Switch legs. Go slow first, then faster."], "Keep your hips low and your hands steady. Slow is fine."],
       ["Side plank (knees down)", "sideplank", ["Lie on your side, elbow under your shoulder, knees bent.", "Lift your hips so your body makes a straight line.", "Hold and breathe. Switch sides halfway."], "Keep your elbow right under your shoulder. Lower down if it hurts."],
       ["Reverse crunch", "revcrunch", ["Lie on your back, arms by your sides.", "Lift your knees up so they bend like a table.", "Curl your knees in toward your chest, then lower slowly."], "Use your tummy, not a swing. Keep your head down and relaxed."],
@@ -5079,7 +5079,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     { id: "gym21", name: "21-Day Gym Starter", days: 21, color: "yellow", fig: "gobletsq", type: "Strength", goal: "Learn your gym moves with good form", desc: "Gym days 3 times a week with rest + stretch days in between. Light weights, form first. Ages 13 to 14 get body-weight versions.",
       test: { q: "Plank test: how many seconds can you hold a plank with a straight back?", unit: "seconds", max: 600 } },
     { id: "sleep7", name: "7-Day Sleep Reset", days: 7, color: "violet", fig: "childpose", type: "Sleep", goal: "Sleep 8 hours 5 nights in a row", desc: "A calm 5-minute evening stretch, then Sleep Mode at bedtime and a check-in in the morning." },
-    { id: "glow30", name: "30-Day Glow Streak", days: 30, color: "orange", fig: "dance", type: "Habit", goal: "A 30-day streak", desc: "One tiny 5 to 10 minute session every day. Small and easy, so you never skip. Easy stretch days every week." }
+    { id: "glow30", name: "30-Day Novamo Streak", days: 30, color: "orange", fig: "dance", type: "Habit", goal: "A 30-day streak", desc: "One tiny 5 to 10 minute session every day. Small and easy, so you never skip. Easy stretch days every week." }
   ];
   function progById(id) { for (var i = 0; i < PROGS.length; i++) if (PROGS[i].id === id) return PROGS[i]; return null; }
   function progRestDay(n) { return { t: "Rest + stretch", rest: 1, ms: PR_REST, work: 45, rest_s: 10, noWarm: 1 }; }
@@ -5097,7 +5097,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     }
     else if (P.id === "pull56") s = pullDay(n);
     else if (P.id === "sleep7") s = { t: "Evening stretch", ms: PR_SLEEP, work: 45, rest_s: 10, noWarm: 1, sleep: 1 };
-    else { var day = (n - 1) % 7; s = day === 6 ? { t: "Easy stretch day", rest: 1, ms: PR_REST.slice(0, 4), work: 40, rest_s: 10, noWarm: 1 } : { t: "Tiny glow " + (["A", "B", "C", "D", "E", "F"][day]), ms: PR_GLOW[day], work: 30 + Math.min(wk, 3) * 5, rest_s: 15, noWarm: 1 }; }
+    else { var day = (n - 1) % 7; s = day === 6 ? { t: "Easy stretch day", rest: 1, ms: PR_REST.slice(0, 4), work: 40, rest_s: 10, noWarm: 1 } : { t: "Tiny start " + (["A", "B", "C", "D", "E", "F"][day]), ms: PR_GLOW[day], work: 30 + Math.min(wk, 3) * 5, rest_s: 15, noWarm: 1 }; }
     return s;
   }
   function progBlock(s) {
@@ -5461,13 +5461,13 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     $("mgSub").textContent = done >= goal ? (e ? "Easy day done! It still counts for your streak. 💚" : "Plan complete! " + goal + " minutes today. Your body says thank you. 💪") : done + planned >= goal ? "Your plan is full. Now do the workouts!" : "Add workouts until the bar is full. PE, sports and walks count too.";
     goalPaint();
     var ezb = $("easyDayGo"); if (ezb) ezb.textContent = e ? "🌙 Easy day is on ✓" : "🌙 Make today an Easy day";
-    var h = '<div class="mis-pts"><b>✨ ' + fmtPts(ptsToday()) + ' XP</b> today <span>Glow Score ' + fmtPts(ptsTotal()) + ' XP</span><button class="bolt-chip" type="button" data-shop aria-label="Bolts and shop">⚡ ' + fmtPts(boltsHave()) + '</button></div>';
+    var h = '<div class="mis-pts"><b>✨ ' + fmtPts(ptsToday()) + ' XP</b> today <span>Novamo Score ' + fmtPts(ptsTotal()) + ' XP</span><button class="bolt-chip" type="button" data-shop aria-label="Bolts and shop">⚡ ' + fmtPts(boltsHave()) + '</button></div>';
     var gbD = d && d.goalB; h += '<div class="goal-bolt' + (gbD ? ' got' : '') + '">' + (gbD ? '⚡ +' + gbD + ' bolts earned for your goal today!' : '🎯 Hit your ' + goal + ' min goal: +' + goalBoltN(goal) + ' ⚡') + '</div>';
     if (e) h += '<div class="mis-easy">🌙 Easy day: ' + esc(EASY_R.filter(function (r) { return r[0] === e.r; })[0][1]) + (e.r === "injured" ? '. <b>Rest the hurt part.</b> Tell a parent, and see a doctor if it still hurts.' : '. Gentle moves only. It still counts for your streak.') + ' <button class="linkish" type="button" data-mis="normal">Back to a normal day</button></div>';
     if (list.length) h += '<ul class="mis-list">' + list.map(function (k) { var x = misInfo(k); return '<li class="' + (x.done ? "done" : "") + '"><i class="mini-fig">' + figSvg(x.fig, 1.8, true) + '</i><button class="mis-open" type="button" data-mis-peek="' + k + '" aria-expanded="' + (MIS.peek === k) + '"><b>' + esc(x.t) + '</b><small>' + x.mins + ' min <span class="stars" aria-label="' + x.st + ' of 3 stars">' + starTxt(x.st) + '</span> ' + x.pts + ' XP</small>' + misTagsHtml(k) + '<small class="mis-see">' + (MIS.peek === k ? "Hide moves &#9652;" : "See moves &#9662;") + '</small></button>' + (x.done ? '<em>✓ Done</em>' : '<button class="btn cyan sm" type="button" data-mis-go="' + k + '">Start</button><button class="mis-x" type="button" data-mis-rm="' + k + '" aria-label="Remove ' + esc(x.t) + '">✕</button>') + (MIS.peek === k ? misPeekHtml(k, x.done) : '') + '</li>'; }).join("") + '</ul>';
     else h += '<p class="note" style="margin:0">' + (e ? "Pick one gentle workout below." : "Your plan is empty. Tap Fill it for me, or add workouts yourself.") + '</p>';
     h += '<div class="pr-acts"><button class="btn" type="button" data-mis="fill">Fill it for me</button><button class="btn ghost" type="button" data-mis="add">' + (MIS.pick ? "Close library" : "+ Add a workout") + '</button>' + '</div>';
-    h += '<details class="mis-how"><summary>How do XP and bolts work?</summary><p>Every workout has stars. Harder workouts give more XP. Every 5 minutes: ★ = 25 XP, ★★ = 50, ★★★ = 100. With the camera on, you also get +1 XP for each good rep and +5 for every 5 good reps in a row. A saved check-in gives XP too. All your XP together is your Glow Score.</p><p>Every 25 XP gives you 1 ⚡ bolt, and streaks give bonus bolts. Spend bolts in the shop on Streak Savers, app colours and figure outfits.</p></details>';
+    h += '<details class="mis-how"><summary>How do XP and bolts work?</summary><p>Every workout has stars. Harder workouts give more XP. Every 5 minutes: ★ = 25 XP, ★★ = 50, ★★★ = 100. With the camera on, you also get +1 XP for each good rep and +5 for every 5 good reps in a row. A saved check-in gives XP too. All your XP together is your Novamo Score.</p><p>Every 25 XP gives you 1 ⚡ bolt, and streaks give bonus bolts. Spend bolts in the shop on Streak Savers, app colours and figure outfits.</p></details>';
     if (MIS.pick && e) h += misPickHtml(list);
     if (MIS.open === "easy") h += '<div class="mis-why"><b>What kind of day is it?</b><div class="pr-pick">' + EASY_R.map(function (r) { return '<button type="button" data-mis-r="' + r[0] + '">' + r[1] + '</button>'; }).join("") + '</div><small>Only saved on this device, just for today. Never shared.</small></div>';
     if (MIS.open === "part") h += '<div class="mis-why"><b>What hurts?</b><div class="pr-pick">' + EASY_PART.map(function (r) { return '<button type="button" data-mis-p="' + r[0] + '">' + r[1] + '</button>'; }).join("") + '</div><small>We never train the hurt part. Tell a parent, and see a doctor if it hurts.</small></div>';
@@ -5642,7 +5642,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     c.insertBefore(b, c.firstChild); c.classList.add("folded");
     b.addEventListener("click", function () { var shut = c.classList.toggle("folded"); b.setAttribute("aria-expanded", String(!shut)); });
   }
-  var FOLD_ICO = { "Settings": "⚙️", "Day score": "📊", "Camera form check": "📷", "My plan": "🗒️", "Glow map": "🗓️", "Badges": "🏅", "My profile": "🙂", "Friend streaks": "🔥", "Coming soon": "✨", "Your account": "🔐", "Phone, iPad + laptop": "📱", "Start over": "↺" };
+  var FOLD_ICO = { "Settings": "⚙️", "Day score": "📊", "Camera form check": "📷", "My plan": "🗒️", "Novamo map": "🗓️", "Badges": "🏅", "My profile": "🙂", "Friend streaks": "🔥", "Coming soon": "✨", "Your account": "🔐", "Phone, iPad + laptop": "📱", "Start over": "↺" };
   function foldInit() {
     try {
       foldMake($("wkCard"), "🚶 Walk, run or hike", "Counts your minutes");
@@ -5662,7 +5662,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     else if (t.id === "wlJump") document.body.classList.add("home-open");
   }, true);
   // ---------- XP + BOLTS + SHOP (2026-12-07 day chat, Duolingo-style) ----------
-  // XP = the old Glow Points (S.days[*].pts) + check-in XP (a saved check-in gives its Day score / 4). Shown as "Glow Score" in XP.
+  // XP = the old Glow Points (S.days[*].pts) + check-in XP (a saved check-in gives its Day score / 4). Shown as "Novamo Score" in XP.
   // Bolts ⚡ are earned, never bought: 1 bolt per 25 XP + streak milestone bonuses. They are worked out from the days, so they sync by themselves.
   // Spending is saved in S.bolts = { spent: n, own: { id: 1 }, theme: id, outfit: id }. mergeS keeps the larger spent + every owned item.
   var BOLT_XP = 25;
@@ -5787,7 +5787,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var t = e.target.closest && e.target.closest("[data-st]"); if (!t) return;
     var k = t.getAttribute("data-st");
     function openCard(sel) { var el = document.querySelector(sel); var c = el && el.closest(".card"); if (!c) return; if (typeof foldOpen === "function") foldOpen(c); window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.pageYOffset - 90), behavior: "smooth" }); }
-    if (k === "pts") toast("✨ +" + fmtPts(ptsToday()) + " today. Every workout, walk and check-in grows your Glow Score.");
+    if (k === "pts") toast("✨ +" + fmtPts(ptsToday()) + " today. Every workout, walk and check-in grows your Novamo Score.");
     else if (k === "streak") { var tb = document.getElementById("tabToday"); if (tb) tb.click(); var sg = document.getElementById("segToday"); if (sg) sg.click(); setTimeout(function () { var c = document.querySelector(".streak-big"); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.pageYOffset - 90), behavior: "smooth" }); }, 60); }
     else if (k === "best") openCard("#badges");
     else if (k === "days") openCard("#heat");
@@ -5984,7 +5984,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function setPaint() {
     var v = $("setVoice"), m = $("setMat"); if (!v || !m) return;
     var on = coachOn(), rec = S.voiceMode !== "phone";
-    v.innerHTML = '<button type="button" class="set-b" data-set="v-rec" aria-pressed="' + (on && rec) + '">🎙️ Glow Coach</button><button type="button" class="set-b" data-set="v-phone" aria-pressed="' + (on && !rec) + '">📱 Phone voice</button><button type="button" class="set-b" data-set="v-off" aria-pressed="' + !on + '">🔇 Off</button>';
+    v.innerHTML = '<button type="button" class="set-b" data-set="v-rec" aria-pressed="' + (on && rec) + '">🎙️ Novamo Coach</button><button type="button" class="set-b" data-set="v-phone" aria-pressed="' + (on && !rec) + '">📱 Phone voice</button><button type="button" class="set-b" data-set="v-off" aria-pressed="' + !on + '">🔇 Off</button>';
     m.innerHTML = '<button type="button" class="set-b" data-nomat="0" aria-pressed="' + !S.noMat + '">🧘 I have a mat</button><button type="button" class="set-b" data-nomat="1" aria-pressed="' + !!S.noMat + '">🧍 Standing only</button>';
     goalPaint();
   }
@@ -6002,7 +6002,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function feelWeek() {
     var el = document.getElementById("feelWk"); if (!el) return;
     var n = 0, good = 0;
-    for (var i = 0; i < 7; i++) { var d = S.days[key(addDays(new Date(), -i))]; if (d && d.feel) { n++; if (/^(Good|Strong|Glowing)$/.test(d.feel)) good++; } }
+    for (var i = 0; i < 7; i++) { var d = S.days[key(addDays(new Date(), -i))]; if (d && d.feel) { n++; if (/^(Good|Strong|Amazing|Glowing)$/.test(d.feel)) good++; } }
     el.innerHTML = n ? '<b>After ' + good + ' of ' + n + ' workouts this week you felt good, strong or glowing.</b> ' + (good * 2 >= n ? 'Moving is making you feel better. Keep going! 💚' : 'Some days feel harder, and that is normal. Easy days count too. 💚') : 'After a workout, tap how you feel. Here you will see how moving makes you feel each week.';
   }
 
@@ -7197,7 +7197,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   var BADGES = [
     ["first", "First mission", "Finish your first workout", function (x) { return x.days >= 1; }],
     ["s3", "3-day streak", "Move 3 days in a row", function (x) { return x.best >= 3; }],
-    ["s7", "Week of glow", "Move 7 days in a row", function (x) { return x.best >= 7; }],
+    ["s7", "Novamo week", "Move 7 days in a row", function (x) { return x.best >= 7; }],
     ["s30", "Unstoppable", "Move 30 days in a row", function (x) { return x.best >= 30; }],
     ["m100", "100 minutes", "Move 100 minutes in total", function (x) { return x.mins >= 100; }],
     ["m500", "500 minutes", "Move 500 minutes in total", function (x) { return x.mins >= 500; }],
@@ -7247,11 +7247,11 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     }
     $("heat").innerHTML = h;
     $("heat").setAttribute("aria-label", active + " active days in the last 16 weeks");
-    $("heatTitle").textContent = active ? active + " active days in 16 weeks" : "Your glow map fills up as you move";
+    $("heatTitle").textContent = active ? active + " active days in 16 weeks" : "Your Novamo map fills up as you move";
   }
 
 
-  // ---------- Night 4: daily check-in + Glow Score + 30-day reward ----------
+  // ---------- Night 4: daily check-in + Novamo Score + 30-day reward ----------
   // Points: moved 30, water up to 15 (6+ cups), sleep 8+ hrs 20 (7-8 hrs 10, from bed/wake times since CHECK-IN v2), smart food 20, sweet treats (field "sugar") 0-1 = 15 / 2 = 5 / 3+ = 0. Mood is tracked, no points.
   var CUP = '<svg viewBox="0 0 22 26" aria-hidden="true"><rect x="5" y="11" width="12" height="11" rx="1"/><path d="M3 4h16l-2 19H5z"/></svg>';
   var MOODS = [["great", "Great"], ["okay", "Okay"], ["tired", "Tired"]];
@@ -9312,7 +9312,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     ["f21", "food", "Is rice healthy?", "rice white brown nasi", "Rice gives you energy. Brown rice has more fiber, but white rice is fine too. Fill about a quarter of your plate with rice, a quarter with protein and half with veggies and fruit.", "MOH_PYR"],
     ["f22", "food", "What is a good breakfast before school?", "breakfast ideas school morning", "Try oats with fruit, eggs with toast, yogurt with fruit and nuts, or roti with dhal. Some protein helps you stay full until break time.", "KH_FOOD"],
     ["f23", "food", "How can I eat more vegetables?", "vegetables veggies greens hate", "Add them to things you already like: noodles, fried rice, wraps, omelettes, pizza. Try them raw with a dip. Your taste changes over time, so keep trying different ones.", "NHS_EAT"],
-    ["f24", "food", "Are instant noodles okay?", "instant noodles maggi ramen", "No food is \"bad,\" but instant noodles are salty and low in protein. Glow them up: add an egg and some veggies, and use half the flavor packet. See Cook it on the Food tab.", "NHS_EAT"],
+    ["f24", "food", "Are instant noodles okay?", "instant noodles maggi ramen", "No food is \"bad,\" but instant noodles are salty and low in protein. Level them up: add an egg and some veggies, and use half the flavor packet. See Cook it on the Food tab.", "NHS_EAT"],
     ["f25", "food", "What should I eat when I'm hungry after school?", "after school snack hungry", "Fruit with yogurt, a sandwich, nuts, cheese and crackers, or leftover rice with an egg. Some protein plus a carb keeps you full until dinner.", "KH_FOOD"],
     ["f26", "food", "What are healthy fats?", "fats oil fat healthy nuts avocado", "Healthy fats come from nuts, seeds, avocado, fish and plant oils. Your body and brain need some fat. Fried foods and pastries are \"sometimes\" foods.", "NHS_EAT"],
     ["f27", "food", "How much sugar is too much?", "sugar sweets candy too much dessert", "Sweet treats are fine sometimes. The best tip: choose water over sugary drinks, and enjoy sweets after a meal instead of all day long. You don't need to count anything.", "NHS_SUGAR"],
@@ -9667,7 +9667,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     return { nick: t };
   }
   function frHandle(nick) {
-    var slug = String(nick).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "").slice(0, 12) || "glow";
+    var slug = String(nick).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "").slice(0, 12) || "novamo";
     return "@" + slug + String(10000 + Math.floor(Math.random() * 90000));
   }
   var FAV_TXT = {}; Q.forEach(function (q) { if (q.id === "fav") q.opts.forEach(function (o) { FAV_TXT[o[0]] = o[1] + " " + o[2]; }); });
@@ -9838,7 +9838,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     S.profile = p; S.onbDone = 1; delete S.nickQ;
     if (FB && FB.user) { S.news = !!($("onbNews") && $("onbNews").checked); S.newsAsked = 1; }
     save(); onbClose(); profRender(); FR.pushed = ""; frPushProfile(); frPaint(); if (typeof statsPush === "function") statsPush(true);
-    toast("Hi " + p.nick + "! Let's glow 💚");
+    toast("Hi " + p.nick + "! Let's move 💚");
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-onb],[data-onbav],[data-onbcol],[data-copyh],[data-inv]"); if (!b) return;
@@ -10193,7 +10193,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function lgWeek() { return "w" + new Date(lgMonMs()).toISOString().slice(0, 10); }
   function lgEndsIn() { var ms = lgMonMs() - 8 * 3600e3 + 7 * 864e5 - Date.now(), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 3600e3); return d > 0 ? d + "d " + h + "h" : h > 0 ? h + "h" : Math.max(1, Math.floor(ms / 6e4)) + "m"; }
   function weekXp() { var m = mondayOf(new Date()), t = 0; for (var i = 0; i < 7; i++) { var k = key(addDays(m, i)), d = S.days[k]; t += Math.min((d && d.pts) || 0, LG_DAYCAP) + ciXp(k); } return Math.round(t); }
-  function lgEntry() { var p = S.profile || {}; return { nick: p.nick || "Glow friend", av: myAv(), xp: weekXp(), at: Date.now() }; }
+  function lgEntry() { var p = S.profile || {}; return { nick: p.nick || "Novamo friend", av: myAv(), xp: weekXp(), at: Date.now() }; }
   function socMedals() { var m = S.medals || {}; return (m.g ? "🥇" + m.g + " " : "") + (m.s ? "🥈" + m.s + " " : "") + (m.b ? "🥉" + m.b : ""); }
   // ---- database helpers (real Firestore, or the fake one in tests) ----
   var SOC_FS = {
@@ -10258,7 +10258,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   function lgRowHtml(x, i, me) {
     var medal = i < 3 && x.xp > 0 ? ["🥇", "🥈", "🥉"][i] : String(i + 1);
-    return '<li class="lg-row' + (x.uid === me ? " me" : "") + '"><span class="lg-rk">' + medal + '</span>' + avatarSvg(x.av, "av sm") + '<b class="lg-nk">' + frEsc(x.nick || "Glow friend") + '</b><span class="lg-xp">' + (x.xp || 0) + ' XP</span></li>';
+    return '<li class="lg-row' + (x.uid === me ? " me" : "") + '"><span class="lg-rk">' + medal + '</span>' + avatarSvg(x.av, "av sm") + '<b class="lg-nk">' + frEsc(x.nick || "Novamo friend") + '</b><span class="lg-xp">' + (x.xp || 0) + ' XP</span></li>';
   }
   function lgPaint() {
     var el = $("lgBody"); if (!el) return;
