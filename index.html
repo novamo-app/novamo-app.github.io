@@ -1089,6 +1089,14 @@ body.touring header.top { z-index: 902; }
 .overlay.cam-on { justify-content: flex-start; gap: 10px; }
 .overlay.cam-on .fc { width: 100%; max-width: 560px; aspect-ratio: auto; height: 56vh; min-height: 300px; }
 .overlay.cam-on #tFig { display: none; }
+/* 2026-12-09 (Yvonne): with the camera on, the figure shows the move first, then the camera counts. In rests the figure comes back. */
+.fc-demo { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; background: #fff; text-align: center; }
+.fc-demo .fig { width: min(70%, 300px); height: auto; aspect-ratio: 1; max-height: 70%; }
+.fc-demo b { font-size: 1.1rem; color: var(--text); }
+.fc-demo small { font-size: .9rem; color: var(--muted); font-weight: 700; }
+.fc-demo .fc-demo-bar { width: min(60%, 240px); height: 6px; border-radius: 3px; background: #E3EAF2; overflow: hidden; }
+.fc-demo .fc-demo-bar i { display: block; height: 100%; background: var(--li); transform-origin: left; animation: fcDemoBar linear forwards; }
+@keyframes fcDemoBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 /* FIGURE v3 part 2: Side / Front view switch */
 .fv { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: #fff; border: 1px solid var(--edge); box-shadow: 0 2px 8px rgba(11,18,32,.08); }
 .fv button { border: 0; background: transparent; border-radius: 999px; padding: 4px 10px; font-size: .72rem; font-weight: 700; color: var(--muted, #4B5870); min-height: 28px; }
@@ -2597,6 +2605,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     <div class="fc-end" id="fcEnd" aria-live="polite" hidden></div>
     <div class="fc-warn" id="fcWarn" hidden></div>
     <div class="fc-msg" id="fcMsg">Starting the camera...</div>
+    <div class="fc-demo" id="fcDemo" hidden></div>
     <div class="fc-panel" id="fcPanel" hidden></div>
   </div>
   <div class="phase" id="tPhase">Get ready</div>
@@ -2617,6 +2626,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     <button class="btn ghost" id="tCam" aria-pressed="false" hidden>Camera coach</button>
     <button class="btn ghost" id="tSound" aria-pressed="true">Voice on</button>
     <button class="btn ghost" id="tPause">Pause</button>
+    <button class="btn ghost" id="tSwap" hidden>Swap</button>
     <button class="btn ghost" id="tSkip">Skip</button>
     <button class="btn ghost" id="tQuit">Quit</button>
   </div>
@@ -4000,13 +4010,16 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var b = blk || plan[i], gear = gearFor(b.moves.map(function (m) { return m.name; }));
     var wc = (b.noWarm || libId === "__lazy" || libId === "__camtry" || b.moves.some(function (m) { return m.role === "warm"; })) ? null : warmCool(b.moves);
     var all = wc ? wc.warm.concat(b.moves, wc.cool) : b.moves;
-    var first = all[0], steps = [{ ph: "Get ready", name: first.name, tip: gear ? gear.text : first.tip, secs: gear ? 12 : 5, rest: true, fig: first.fig }];
+    var first = all[0], steps = [{ ph: "Get ready", name: first.name, tip: gear ? gear.text : first.tip, secs: gear ? 12 : 8, rest: true, fig: first.fig }];
+    // 2026-12-09 (Yvonne: some moves are too short): one-sided moves get enough time for BOTH sides, and short rests are a bit longer
+    // so there is time to watch the next move's figure.
+    var two = function (m) { return SIDES[m.name] === "leg" || SIDES[m.name] === "side"; };
     var mainN = b.moves.filter(function (m) { return m.role !== "warm" && m.role !== "cool"; }).length, mainI = 0;
     all.forEach(function (m, j) {
       var isW = m.role === "warm", isC = m.role === "cool";
       if (!isW && !isC) mainI++;
-      steps.push({ ph: isW ? "Warm-up" : isC ? "Cool-down stretch" : "Move " + mainI + " of " + mainN, name: m.name, tip: sideTip(m.name, m.tip), secs: isW ? 20 : isC ? 30 : b.work, fig: m.fig, extra: isW || isC });
-      if (j < all.length - 1) { var nx2 = all[j + 1]; steps.push({ ph: "Rest", name: "Breathe", tip: "Next: " + nx2.name + (KNEE_MAT[nx2.name] ? ". Put your mat or towel under your knees." : ""), secs: (isW || isC || nx2.role === "cool" || nx2.role === "warm") ? 5 : b.rest, rest: true, fig: nx2.fig }); }
+      steps.push({ ph: isW ? "Warm-up" : isC ? "Cool-down stretch" : "Move " + mainI + " of " + mainN, name: m.name, tip: sideTip(m.name, m.tip), secs: isW ? (two(m) ? 30 : 20) : isC ? (two(m) ? 40 : 30) : two(m) ? Math.max(b.work, 40) : b.work, fig: m.fig, extra: isW || isC });
+      if (j < all.length - 1) { var nx2 = all[j + 1]; steps.push({ ph: "Rest", name: "Breathe", tip: "Next: " + nx2.name + (KNEE_MAT[nx2.name] ? ". Put your mat or towel under your knees." : ""), secs: (isW || isC || nx2.role === "cool" || nx2.role === "warm") ? 8 : b.rest, rest: true, fig: nx2.fig }); }
     });
     T = { i: i, lib: libId || null, steps: steps, s: 0, left: steps[0].secs, paused: false, real: 0, moveDone: 0, movePlan: steps.reduce(function (t, x) { return t + (x.rest || x.extra ? 0 : x.secs); }, 0) };
     $("timer").hidden = false; $("tPause").textContent = "Pause"; soundBtn(); audioWake();
@@ -4034,7 +4047,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var nxt = T.steps[T.s + 1]; $("tNext").textContent = nxt ? (nxt.rest ? "" : "Up next: " + nxt.name) : "Last one!";
     $("tArc").setAttribute("stroke", st.rest ? "#3DF5FF" : "#D4FF3A");
     $("tArc").setAttribute("stroke-dashoffset", (540.35 * (1 - T.left / st.secs)).toFixed(1));
-    fcPaint(st);
+    fcPaint(st); tSwapPaint();
   }
   // SWITCH SIDES (2026-12-01 night run 4:37, Yvonne): one-sided moves switch at the halfway point of the move time.
   // "side" / "leg" = do one side, switch halfway (banner + voice + beep, the figure mirrors). "dir" = same arms, switch direction (no mirror).
@@ -4111,6 +4124,23 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   function stopTimer() { if (!T) return; clearTimeout(T.swT); if ($("tSwitch")) $("tSwitch").hidden = true; fcEndMove(); fcStop(); hush(); $("timer").classList.remove("cd"); clearInterval(T.iv); try { T.lock && T.lock.release(); } catch (e) {} T = null; $("timer").hidden = true; rpOpen(); }
   $("tPause").addEventListener("click", function () { if (!T) return; T.paused = !T.paused; this.textContent = T.paused ? "Resume" : "Pause"; if (T.paused) { say("No rush. Take your time.", true); } else say("Welcome back. Let's keep going.", true); });
+  // SWAP IN THE WORKOUT (2026-12-09, Yvonne): no machine or weights for this move (gym)? Swap it for a similar one instead of skipping.
+  // In a rest it swaps the NEXT move. Moves you can do with no gear come first. Tap again for another choice.
+  function tSwapIdx() { var st = T && T.steps[T.s]; if (!st) return -1; var i = st.rest ? T.s + 1 : T.s, t = T.steps[i]; return t && !t.rest ? i : -1; }
+  function tSwapPaint() { var b = $("tSwap"); if (b) b.hidden = !T || tSwapIdx() < 0; }
+  $("tSwap").addEventListener("click", function () {
+    if (!T) return; var ti = tSwapIdx(); if (ti < 0) return;
+    var list = T.steps.filter(function (x) { return !x.rest; }).map(function (x) { return { name: x.name }; }), cur = T.steps[ti];
+    var idx = list.findIndex(function (x) { return x.name === cur.name; }), bw = {}; MOVES.bedroom.forEach(function (m) { bw[m[0]] = 1; });
+    var opts = idx < 0 ? [] : swapOptions(list, idx, placeFor(S.answers || {}));
+    opts.sort(function (a, b) { return (bw[b] ? 1 : 0) - (bw[a] ? 1 : 0); });
+    if (!opts.length) { toast("No swap for this one. Tap Skip instead."); return; }
+    T.swapN = (T.swapN || 0) + 1; var nm = opts[(T.swapN - 1) % opts.length], mo = moveObj(nm, ageBand(S.answers || {})), old = cur.name;
+    cur.name = mo.name; cur.tip = sideTip(mo.name, mo.tip); cur.fig = mo.fig;
+    var pv = T.steps[ti - 1]; if (pv && pv.rest) { pv.fig = mo.fig; if (pv.ph === "Get ready") pv.name = mo.name; else pv.tip = "Next: " + mo.name; }
+    if (ti === T.s && FC.m && FC.m.s === T.s) { FC.m = null; FC.said = {}; }
+    FC.demoKey = ""; paint(); toast("Swapped " + old + " for " + mo.name + "."); say("Okay! " + spokenName(mo.name) + " instead.", true);
+  });
   $("tSkip").addEventListener("click", function () { if (T) { clearTimeout(T.swT); $("tSwitch").hidden = true; next(); } });
   $("tQuit").addEventListener("click", stopTimer);
   $("tView").addEventListener("click", function (e) { var b = e.target.closest("[data-fv]"); if (!b) return; setFigView(b.getAttribute("data-fv"), +b.getAttribute("data-v")); paint(); });
@@ -4389,8 +4419,20 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       });
       return { bend: sum / frames.length, horiz: horiz > 0 };
     });
+    // 2026-12-09 (Yvonne: plank feet looked wrong): straight body on the toes (plank, push-up). Tip the whole body a little around the
+    // shoulders so the heels lift off the floor, then the foot goes DOWN from the heel to the toes (before, a stick went up from the toes).
+    var onToes = side && mode !== "point" && info[0] && info[1] && info[0].horiz && info[1].horiz && Math.abs(info[0].bend) <= 1.2 && Math.abs(info[1].bend) <= 1.2;
     return frames.map(function (fr) {
       var p = fr.p.map(function (pl) { return pl.map(function (q) { return q.slice(); }); });
+      var tipped = false;
+      if (onToes && p[0] && p[0].length === 2 && p[1] && p[2] && p[1].length === 3 && p[2].length === 3 && Math.hypot(p[0][1][0] - p[1][0][0], p[0][1][1] - p[1][0][1]) < 1) {
+        var S = p[0][0], A = p[1][2], r = Math.hypot(A[0] - S[0], A[1] - S[1]), want = (A[1] - 4.6 - S[1]) / (r || 1);
+        if (A[1] > 85 && r > 20 && Math.abs(want) < 1) {
+          var a0 = Math.atan2(A[1] - S[1], A[0] - S[0]), a1 = A[0] < S[0] ? Math.PI - Math.asin(want) : Math.asin(want), da = a1 - a0, c = Math.cos(da), s = Math.sin(da);
+          var rot = function (q) { var x = q[0] - S[0], y = q[1] - S[1]; q[0] = S[0] + x * c - y * s; q[1] = S[1] + x * s + y * c; };
+          rot(p[0][1]); p[1].forEach(rot); p[2].forEach(rot); tipped = true;
+        }
+      }
       legs.forEach(function (i, k) {
         var I = info[k], q = p[i]; if (!I || !q || q.length < 3) return;
         if (q.length > 3) { var last = q[q.length - 1], prev = q[q.length - 2]; if (Math.hypot(last[0] - prev[0], last[1] - prev[1]) < 9) q.pop(); }
@@ -4408,6 +4450,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
           else pick = c1[0] >= 0 ? c1 : c2;                   // standing straight: forward
           dx = pick[0]; dy = pick[1];
         }
+        if (tipped) { var aw = ank[0] >= hip[0] ? 1 : -1; q.push([ank[0] - aw * 2.2, Math.min(ank[1] + 4.6, 90.5)]); return; } // heel up, toes on the floor
         if (side && I.horiz && Math.abs(I.bend) <= 1.2 && ank[1] > 85) {
           // plank / push-up on the toes: the leg end IS the toes, so draw the foot going up to the heel
           var away = ank[0] >= hip[0] ? 1 : -1; q.push([ank[0] + away * 2.2, ank[1] - 4.6]); return;
@@ -7505,8 +7548,31 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     // Ask BEFORE the workout (2026-11-26, Yvonne): if this workout has a camera move, offer the camera first (unless they said don't ask).
     if (!FC.on && S.camAsk !== "never" && T && T.lib !== "__lazy" && T.steps.some(function (x) { return !x.rest && CAM_MOVES[x.name]; })) setTimeout(function () { if (T && !FC.on) fcAsk(); }, 250);
   }
+  // Figure layer over the camera: rests = next move's figure, moves the camera can't judge = the figure the whole time,
+  // camera moves = the figure for about 4 seconds first (the move gets 4 extra seconds), then the camera counts.
+  var FC_DEMO_MS = 4000;
+  function fcDemo(key, fig, title, sub, ms) {
+    var el = $("fcDemo"); if (!el) return;
+    if (!key) { el.hidden = true; FC.demoKey = ""; return; }
+    if (FC.demoKey === key) return; FC.demoKey = key;
+    el.innerHTML = figSvg(fig, 1.6) + "<b>" + esc(title) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + (ms ? '<div class="fc-demo-bar"><i style="animation-duration:' + ms + 'ms"></i></div>' : "");
+    el.hidden = false;
+  }
+  function fcDemoPaint(st) {
+    if (!FC.on || !T || !st) { fcDemo(""); return; }
+    var now = Date.now(), nx = T.steps[T.s + 1];
+    if (st.rest) { if (nx && !nx.rest && nx.fig) fcDemo("r" + T.s + nx.name, nx.fig, "Next up: " + nx.name, "Breathe. Watch the move.", 0); else fcDemo(""); return; }
+    if (!CAM_MOVES[st.name]) { if (st.fig) fcDemo("f" + T.s + st.name, st.fig, st.name, "Follow the figure. The timer counts it.", 0); else fcDemo(""); return; }
+    if (FC.demoStep !== T.s + st.name) {
+      FC.demoStep = T.s + st.name; FC.demoUntil = now + FC_DEMO_MS; T.fcDemo = true;
+      if (!st.demoX) { st.demoX = true; st.secs += 4; T.left += 4; }
+      clearTimeout(FC.demoT); FC.demoT = setTimeout(function () { if (T) fcDemoPaint(T.steps[T.s]); }, FC_DEMO_MS + 50);
+    }
+    if (now < FC.demoUntil) fcDemo("d" + T.s + st.name, st.fig, "Watch first: " + st.name, "Then copy it. The camera counts.", FC.demoUntil - now);
+    else fcDemo("");
+  }
   function fcPaint(st) {
-    fcBtn(); fcBeatShow(st); fcTapShow(); if (!FC.on) return;
+    fcBtn(); fcBeatShow(st); fcTapShow(); fcDemoPaint(st); if (!FC.on) return;
     if (st.rest) { fcMsg(T.steps[T.s + 1] ? "Rest time. Next up: " + T.steps[T.s + 1].name : "Rest time."); }
     else if (!CAM_MOVES[st.name]) { FC.guide = false; fcMsg(FC_TIMER_ONLY[st.name] ? "This one is timer-only. Just move, the timer counts it!" : "The camera can't judge " + st.name.toLowerCase() + " yet. Follow the figure, the timer counts it!"); }
     else if (!FC.m || FC.m.s !== T.s) { var R = FC_RULES[CAM_MOVES[st.name]]; fcMsg(R && R.move ? "Keep moving for " + st.name.toLowerCase() + "! Any way you face is fine." : R && R.view === "front" ? "Face the camera for " + st.name.toLowerCase() + "." : "Turn side-on to the camera for " + st.name.toLowerCase() + "."); }
@@ -7525,7 +7591,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     try { if (FC.stream) FC.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
     FC.stream = null; var v = $("fcVid"); if (v) v.srcObject = null;
     $("fc").hidden = true; $("fcPanel").hidden = true; $("timer").classList.remove("cam-on");
-    FC.dark = false; FC.darkSaid = false; FC.guide = false; FC.last = []; if ($("fcTap")) $("fcTap").hidden = true; if ($("fcWarn")) $("fcWarn").hidden = true;
+    FC.dark = false; FC.darkSaid = false; FC.guide = false; FC.last = []; fcDemo(""); clearTimeout(FC.demoT); FC.demoUntil = 0; FC.demoStep = ""; if ($("fcTap")) $("fcTap").hidden = true; if ($("fcWarn")) $("fcWarn").hidden = true;
     fcCoachReset(true);
     if (FC.askPaused && T) { T.paused = false; $("tPause").textContent = "Pause"; } FC.askPaused = false;
     fcBtn();
@@ -7667,6 +7733,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (!T || !FC.on) return;
     var st = T.steps[T.s], kind = st && !st.rest && CAM_MOVES[st.name];
     if (!kind || T.paused) { if (T.paused && kind) fcMsg("Paused. Tap Resume when you're ready."); return; }
+    if (Date.now() < (FC.demoUntil || 0)) return; // watching the figure first
     if (kind !== "squat") { fcScore2(P, kind, st); return; } // Night 8d moves
     if (!FC.m || FC.m.s !== T.s) FC.m = { s: T.s, name: st.name, pts: 0, reps: 0, phase: "up", minKnee: 180, maxLean: 0, kn: [], legBad: false, chestBad: false, idleSaid: false, seen: false, ease: fcTune("squat").ease || 0 };
     var m = FC.m, now = Date.now();
