@@ -1067,7 +1067,7 @@ body.member .me-btn { display: inline-flex; }
 nav.tabs .me-btn, header.top .me-btn { width: 42px !important; height: 42px !important; min-width: 42px; padding: 0 !important; border-radius: 50% !important; border: 2px solid #9AD800 !important; background: #fff !important; margin-left: 8px; }
 nav.tabs .me-btn svg { width: 100% !important; height: 100% !important; }
 .me-btn:focus-visible { outline: 3px solid #00B8E6; outline-offset: 2px; }
-#vProfile { max-width: 720px; margin-inline: auto; }
+#vProfile, #vCheckin { max-width: 720px; margin-inline: auto; }
 .pp-head { display: flex; align-items: center; gap: 12px; }
 .pp-head h2 { margin: 0; }
 .pp-back { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--edge, #CFE3EE); background: #fff; font-size: 1.3rem; font-weight: 800; cursor: pointer; flex: none; }
@@ -2350,6 +2350,12 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   </section>
 
   <!-- 2026-12-09 Yvonne: the profile button (top right) opens its own page: profile, account, settings. Not inside Progress. -->
+  <!-- 2026-12-09: the daily check-in has its own page (was folded inside Workouts) -->
+  <section id="vCheckin" class="stack" hidden>
+    <div class="pp-head"><button class="pp-back" id="ciBack" type="button" aria-label="Back">←</button><h2>Today's check-in</h2></div>
+    <div class="stack" id="ciPage"></div>
+  </section>
+
   <section id="vProfile" class="stack" hidden>
     <div class="pp-head"><button class="pp-back" id="ppBack" type="button" aria-label="Back">←</button><h2>My profile</h2></div>
     <div class="pp-cards stack" id="ppCards"></div>
@@ -5305,7 +5311,6 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   var FOLD_ICO = { "Settings": "⚙️", "Day score": "📊", "Camera form check": "📷", "My plan": "🗒️", "Glow map": "🗓️", "Badges": "🏅", "My profile": "🙂", "Friend streaks": "🔥", "Coming soon": "✨", "Your account": "🔐", "Phone, iPad + laptop": "📱", "Start over": "↺" };
   function foldInit() {
     try {
-      foldMake($("ciCard"), "💧 Daily check-in", "20 seconds");
       foldMake($("wkCard"), "🚶 Walk, run or hike", "Counts your minutes");
       var lg = document.querySelector("#wToday .logc"); foldMake(lg, "🏸 Moved some other way?", "PE, sports, dance");
       Array.prototype.forEach.call(document.querySelectorAll("#vMe > .card"), function (c) {
@@ -5318,7 +5323,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   setTimeout(foldInit, 0);
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("#hciGo,#gsGo,#homeMore,#wlJump"); if (!t) return;
-    if (t.id === "hciGo" || t.id === "gsGo") setTimeout(function () { var c = $("ciCard"); foldOpen(c); if (c) c.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60);
+    if (t.id === "hciGo" || t.id === "gsGo") { /* own page now (2026-12-09), see openCheckin */ }
     else if (t.id === "homeMore") { var o = document.body.classList.toggle("home-open"); t.setAttribute("aria-expanded", String(o)); t.textContent = o ? "Show less ▴" : "More about Novamo ▾"; }
     else if (t.id === "wlJump") document.body.classList.add("home-open");
   }, true);
@@ -6367,8 +6372,8 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (!S.ageOk) v = "welcome"; else if (!S.answers && v !== "quiz" && v !== "welcome") v = "quiz";
     if ($("goToday")) $("goToday").textContent = S.answers ? "Start today's plan" : "Finish my quiz";
     $("vWelcome").hidden = v !== "welcome"; $("vQuiz").hidden = v !== "quiz";
-    $("vToday").hidden = v !== "today"; $("vMe").hidden = v !== "me"; if ($("vProfile")) $("vProfile").hidden = v !== "profile"; $("vFood").hidden = v !== "food"; $("vGuide").hidden = v !== "guide";
-    $("tabs").hidden = !(v === "today" || v === "me" || v === "profile" || v === "food" || v === "guide" || (v === "welcome" && S.ageOk && S.answers));
+    $("vToday").hidden = v !== "today"; $("vMe").hidden = v !== "me"; if ($("vProfile")) $("vProfile").hidden = v !== "profile"; if ($("vCheckin")) $("vCheckin").hidden = v !== "checkin"; $("vFood").hidden = v !== "food"; $("vGuide").hidden = v !== "guide";
+    $("tabs").hidden = !(v === "today" || v === "me" || v === "profile" || v === "checkin" || v === "food" || v === "guide" || (v === "welcome" && S.ageOk && S.answers));
     $("ageCard").hidden = !!S.ageOk; $("homeGo").hidden = !S.ageOk; document.body.classList.toggle("member", !!(S.ageOk && S.answers)); // SIMPLE LAYOUT
     $("homeCi").hidden = !(S.ageOk && S.answers); if (typeof waterPaint === "function") waterPaint(); if (v === "welcome" && S.answers) renderHomeCi(); if (v === "welcome" || v === "today") progPaint();
     $("tabHome").setAttribute("aria-current", v === "welcome" ? "page" : "false");
@@ -6380,6 +6385,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (v === "quiz") renderQuiz();
     if (v === "today") { renderToday(); renderWorkouts(); renderLog(); }
     if (v === "me" || v === "profile") renderMe();
+    if (v === "checkin" && typeof renderCi === "function") renderCi();
     document.querySelectorAll("[data-me-btn]").forEach(function (b) { b.setAttribute("aria-current", v === "profile" ? "page" : "false"); });
     if (v === "food") renderFood();
     if (v === "guide") { renderGuide(); var ggn = 0; (S.myQuestions || []).forEach(function (q) { if (q.ans && !q.seen) { q.seen = true; ggn++; } }); if (ggn) { save(); ggBadge(); } }
@@ -6992,10 +6998,13 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     $("hciSub").textContent = ri.title;
     $("hciGo").textContent = sv ? "Update my check-in" : "Do my check-in";
   }
+  var CI_BACK = "welcome";
+  (function ciMove() { var c = $("ciCard"), box = $("ciPage"); if (c && box) { c.classList.remove("folded"); box.appendChild(c); } })();
   function openCheckin() {
-    wTab = "today"; show("today");
-    setTimeout(function () { var el = $("ciCard"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    var cv = ["welcome", "today", "me", "food", "guide"].filter(function (v) { var el = $({ welcome: "vWelcome", today: "vToday", me: "vMe", food: "vFood", guide: "vGuide" }[v]); return el && !el.hidden; })[0];
+    if (cv) CI_BACK = cv; show("checkin");
   }
+  document.addEventListener("click", function (e) { if (e.target.closest("#ciBack")) show(CI_BACK || "welcome"); });
   $("hciGo").addEventListener("click", openCheckin);
   function renderGlow() {
     var tk = todayKey(), sc = ciScore(tk), now = new Date(), cols = "", lbl = "", desc = [];
