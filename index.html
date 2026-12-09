@@ -10677,7 +10677,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     return { lo: lo * h * h, hi: hi * h * h, bmiLo: lo, bmiHi: hi, soft: (coTeen() ? coBmiAtZ(sx, a, -1) : 19.5) * h * h };
   }
   function coDays(n) { var out = [], d = new Date(); for (var i = n - 1; i >= 0; i--) out.push(key(addDays(d, -i))); return out; }
-  function coVal(k, f) { var e = CB.log[k]; return e && e[f] != null && e[f] !== "" && !isNaN(+e[f]) ? +e[f] : null; }
+  function coVal(k, f) { var e = CB.log[k]; if (!(e && e[f] != null && e[f] !== "" && !isNaN(+e[f]))) return null; var x = +e[f]; if (f === "w" && e.when) x -= CO_WHEN_KG[+e.when] || 0; return x; }
   // 7-day average ending on day k (only days with a number count).
   function coAvg(k, f) {
     var d = new Date(k + "T12:00:00"), s = 0, n = 0;
@@ -10819,6 +10819,8 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     h += '<div class="co-in"><label>Goal weight <small>kg, optional</small><input id="coTgt" type="number" inputmode="decimal" step="0.1" value="' + (g.target || "") + '" placeholder="54.0"></label>' +
       '<label>Goal fat % <small>optional</small><input id="coFatT" type="number" inputmode="decimal" step="0.1" value="' + (g.fatT || "") + '" placeholder="22"></label>' +
       '<label>How long?<select id="coWeeks">' + CO_TIME.map(function (t) { return '<option value="' + t[0] + '"' + ((+g.weeks || 12) === t[0] ? " selected" : "") + '>' + t[1] + '</option>'; }).join("") + '</select></label></div><div class="co-tip" id="coReal" hidden></div>';
+    var wg = CB.weigh || { mode: "fixed", time: "07:00" };
+    h += '<h3 style="margin-top:8px">When do you weigh?</h3><div class="co-row" id="coWeigh"><button type="button" class="co-pick" data-wm="fixed" aria-pressed="' + (wg.mode !== "flex") + '"><span class="ic">⏰</span><b>Same time every day</b><small>Best! Morning, before food</small></button><button type="button" class="co-pick" data-wm="flex" aria-pressed="' + (wg.mode === "flex") + '"><span class="ic">🕐</span><b>Whenever I can</b><small>I\'ll ask when you last ate</small></button></div><div class="co-in"><label id="coWtL"' + (wg.mode === "flex" ? ' hidden' : '') + '>Time<input id="coWt" type="time" value="' + (wg.time || "07:00") + '"></label></div>';
     h += '<h3 style="margin-top:8px">Your shape</h3><p class="co-sub">Tap a part: once = 💪 grow it, twice = 🪶 keep it lean (burn fat there, no big muscle), again = normal.</p><div class="co-row" id="coParts">' +
       CO_PARTS.map(function (p) { var st = (g.parts || {})[p[0]] || ""; return '<button type="button" class="co-chip" data-pt="' + p[0] + '" data-st="' + st + '">' + p[1] + ' ' + p[2] + '<i>' + (st === "grow" ? "💪 grow" : st === "lean" ? "🪶 lean" : "") + '</i></button>'; }).join("") + '</div>';
     h += '<button class="btn" type="button" id="coSaveGoal">Make my plan ✨</button>' + (CB.goal ? '<button class="btn ghost" type="button" id="coCancel">Cancel</button>' : '') + '</div>';
@@ -10870,7 +10872,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function coLogHtml() {
     var e = CB.log[todayKey()] || {}, v = function (f) { return e[f] != null ? e[f] : ""; };
     var inp = function (f, lbl, unit, ph, st) { return '<label>' + lbl + ' <small>' + unit + '</small><input data-lf="' + f + '" type="number" inputmode="decimal" step="' + (st || "0.1") + '" value="' + v(f) + '" placeholder="' + ph + '"></label>'; };
-    return '<div class="card stack co-card" id="coLog"><h3>📏 Today\'s numbers</h3><p class="co-sub">From your smart scale, same time each day (morning, after the bathroom, before breakfast) is best.</p>' +
+    return '<div class="card stack co-card" id="coLog"><h3>📏 Today\'s numbers</h3><p class="co-sub">' + coWeighHint() + '</p>' + ((CB.weigh && CB.weigh.mode === "flex") ? '<div class="co-row" id="coWhen">' + CO_WHEN.map(function (x) { return '<button type="button" class="co-chip" data-wh="' + x[0] + '" data-st="' + (String(e.when || 0) === x[0] ? "grow" : "") + '">' + x[1] + ' ' + x[2] + '</button>'; }).join("") + '</div>' : '') +
       '<div class="co-in">' + inp("w", "⚖️ Weight", "kg", "56.0") + inp("f", "🧈 Fat", "%", "25.0") + inp("m", "💪 Muscle", "%", "40.0") + inp("waist", "📏 Waist", "cm", "68") + '</div>' +
       '<details class="co-more"><summary>More from my scale ▸</summary><div class="co-in">' + inp("vf", "Visceral fat", "level", "3", "1") + inp("water", "Body water", "%", "52") + inp("bone", "Bone mass", "kg", "2.2") + inp("sub", "Under-skin fat", "%", "20") + inp("prot", "Protein", "%", "17") + inp("bmr", "BMR", "kcal", "1300", "1") + inp("skm", "Skeletal muscle", "kg", "22") + inp("age", "Body age", "", "15", "1") + '</div></details>' +
       '<button class="btn" type="button" id="coLogSave">' + (CB.log[todayKey()] ? "Update today ✓" : "Save today ✓") + '</button><p class="co-lock">🔒 Your body numbers stay on this device. Never shared, never synced.</p></div>';
@@ -10885,8 +10887,10 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var grow = coParts("grow"), lean = coParts("lean"), nm = function (k) { var p = CO_PARTS.filter(function (x) { return x[0] === k; })[0]; return p[1] + " " + p[2]; };
     if (grow.length || lean.length) h += '<p class="co-sub" style="margin:0">' + (grow.length ? '💪 Grow: ' + grow.map(nm).join(", ") : '') + (grow.length && lean.length ? ' · ' : '') + (lean.length ? '🪶 Keep lean: ' + lean.map(nm).join(", ") : '') + '</p>';
     if (pm && pm.msg) h += '<p class="co-sub" style="margin:0">' + pm.msg + '</p>';
+    h += coTrack(pm);
     h += '<div class="co-row"><button class="btn ghost" type="button" id="coEditGoal">✏️ Change goal</button></div></div>';
     h += coGoalCheck();
+    h += coTodoHtml();
     // 2. Today's workout
     var td = coToday(), T0 = CO_DAYT[td], fo = coFocus(), foName = nm(fo);
     var wk = CO_SHAPE[g.type], dn = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], di = (new Date().getDay() + 6) % 7;
@@ -10920,7 +10924,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var fu = coFuel(), sw = coPick(CO_SWAPS, 3, +todayKey().replace(/-/g, "") % 233280), tips = CO_FOODTIP[g.type], tip = tips[new Date().getDate() % tips.length];
     h += '<div class="card stack co-card"><h3>🍱 Food today</h3><div class="co-plate"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#15132B" stroke-width="3"/><path d="M50 50 L50 6 A44 44 0 0 1 50 94 Z" fill="#C9F27A"/><path d="M50 50 L50 94 A44 44 0 0 1 6 50 Z" fill="#FFD2A8"/><path d="M50 50 L6 50 A44 44 0 0 1 50 6 Z" fill="#FFE9A8"/></svg><div><b>🥦 ½ veg + fruit</b><br><b>🍗 ¼ protein</b><br><b>🍚 ¼ rice, noodles, bread</b></div></div>';
     if (fu) h += '<div class="co-stats"><div class="co-stat"><small>⚡ Fuel</small><b>~' + fu.kcal + '</b> kcal</div><div class="co-stat"><small>🍗 Protein</small><b>~' + fu.prot + '</b> g</div></div><p class="co-sub" style="margin:0">A guide, not a rule. No need to count every bite. Hungry after training? Eat 🙂</p>';
-    h += '<p style="margin:0;font-weight:700">💡 ' + tip + '</p><div class="eyebrow">Today\'s swaps</div>' + sw.map(function (x) { return '<div class="co-swap"><span>' + x[0] + '</span><span>' + x[1] + '</span><span>➜</span><span>' + x[2] + '</span><b>' + x[3] + '</b></div>'; }).join("") + '</div>';
+    h += '<p style="margin:0;font-weight:700">💡 ' + tip + '</p>' + coMenuHtml() + '<div class="eyebrow">Today\'s swaps</div>' + sw.map(function (x) { return '<div class="co-swap"><span>' + x[0] + '</span><span>' + x[1] + '</span><span>➜</span><span>' + x[2] + '</span><b>' + x[3] + '</b></div>'; }).join("") + '</div>';
     // 8. Weekly report
     var sun = new Date().getDay() === 0;
     h += '<div class="card stack co-card"><h3>📊 ' + (sun ? "Sunday report" : "This week so far") + '</h3>' + coReport() + '</div>';
@@ -10936,20 +10940,29 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       var el = $("coReal"); if (!el) return;
       var w0 = +$("coW0").value, t = +$("coTgt").value, wk = +$("coWeeks").value || 12, fT = +$("coFatT").value, hh = +$("coH").value, msg = [];
       var lbl = function (n) { var m = Math.max(1, Math.round(n / 4.35)); return m >= 12 ? "about " + r1(m / 12) + " year" + (m >= 18 ? "s" : "") : "about " + m + " month" + (m > 1 ? "s" : ""); };
-      if (t && w0 && hh) { var keep = CB.h; CB.h = hh; var rg = coRange(); CB.h = keep; if (rg && t < rg.lo) msg.push("🌱 " + t + " kg is under the healthy range for your height (from about " + r1(rg.lo) + " kg). A <b>strong & toned</b> goal gets you the look you want 💪"); }
+      if (t && w0 && hh) { var keep = CB.h; CB.h = hh; var rg = coRange(); CB.h = keep; if (rg && t < rg.lo) msg.push("🌱 " + t + " kg is under the healthy range for your height (from about " + r1(rg.lo) + " kg). That goal isn\'t good for your body, so let\'s change it. A <b>strong & toned</b> goal gets you the look you want 💪<div class=\"co-row\" style=\"margin-top:8px\"><button class=\"btn\" type=\"button\" data-fix=\"toned\">💪 Make it strong & toned</button></div>"); }
       if (t && w0 && t < w0 && !msg.length) {
         var d = w0 - t, rate = d / wk, safe = Math.ceil(d / 0.5), best = Math.ceil(d / 0.35);
-        msg.push(rate > 0.5 ? "⏳ <b>A bit fast.</b> " + r1(d) + " kg in " + lbl(wk) + " = " + r1(rate) + " kg/week. Fastest safe pace is " + safe + " weeks, best is about " + best + " weeks (" + lbl(best) + "). Slow = it stays off 💚"
+        msg.push(rate > 0.5 ? "⏳ <b>A bit fast.</b> " + r1(d) + " kg in " + lbl(wk) + " = " + r1(rate) + " kg/week. Fastest safe pace is " + safe + " weeks, best is about " + best + " weeks (" + lbl(best) + "). Faster than that = muscle loss + bounce back, not good for you. Slow = it stays off 💚<div class=\"co-row\" style=\"margin-top:8px\"><button class=\"btn\" type=\"button\" data-fix=\"" + best + "\">✅ Use the healthy time</button></div>"
           : "✅ <b>Realistic!</b> " + r1(d) + " kg = about " + r1(rate) + " kg a week. " + (rate < 0.25 ? "Nice and easy pace." : "Great pace."));
       }
       if (t && w0 && t > w0) { var dg = t - w0, rg2 = dg / wk; msg.push(rg2 > 0.35 ? "⏳ <b>A bit fast.</b> Healthy gain is about 0.2–0.35 kg a week, so about " + Math.ceil(dg / 0.3) + " weeks (" + lbl(Math.ceil(dg / 0.3)) + ")." : "✅ <b>Realistic!</b> About " + r1(rg2) + " kg a week."); }
       var f0 = coNow("f");
-      if (fT && f0 && fT < f0) { var per = (f0 - fT) / (wk / 4.35), need = Math.ceil((f0 - fT) / 0.75 * 4.35); msg.push(per > 1 ? "⏳ Fat % " + r1(f0) + " → " + fT + " needs about " + need + " weeks (" + lbl(need) + "). Most people drop 0.5–1% a month." : "✅ Fat % " + r1(f0) + " → " + fT + ": realistic (about " + r1(per) + "% a month)."); }
+      if (fT && f0 && fT < f0) { var per = (f0 - fT) / (wk / 4.35), need = Math.ceil((f0 - fT) / 0.75 * 4.35); msg.push(per > 1 ? "⏳ Fat % " + r1(f0) + " → " + fT + " needs about " + need + " weeks (" + lbl(need) + "). Most people drop 0.5–1% a month.<div class=\"co-row\" style=\"margin-top:8px\"><button class=\"btn ghost\" type=\"button\" data-fix=\"" + need + "\">✅ Use " + lbl(need).replace("about ", "") + "</button></div>" : "✅ Fat % " + r1(f0) + " → " + fT + ": realistic (about " + r1(per) + "% a month)."); }
       if (!t && !fT && w0) msg.push("💡 No goal number? Fine! Your coach tracks fat %, muscle % and waist and cheers every win.");
       el.innerHTML = msg.join("<br><br>"); el.hidden = !msg.length;
     }
     ["coW0", "coTgt", "coWeeks", "coFatT", "coH"].forEach(function (id) { if ($(id)) { $(id).addEventListener("input", coRealPaint); $(id).addEventListener("change", coRealPaint); } });
     coRealPaint();
+    var wMode = (CB.weigh && CB.weigh.mode) || "fixed";
+    pg.querySelectorAll("[data-wm]").forEach(function (b) { b.addEventListener("click", function () { wMode = b.getAttribute("data-wm"); pg.querySelectorAll("[data-wm]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); $("coWtL").hidden = wMode === "flex"; }); });
+    pg.querySelectorAll("[data-ty]").forEach(function (b) { b.addEventListener("click", coRealPaint); });
+    $("coReal").addEventListener("click", function (ev) {
+      var fx = ev.target.closest("[data-fix]"); if (!fx) return; var v = fx.getAttribute("data-fix");
+      if (v === "toned") { draftT = "muscle"; $("coTgt").value = ""; pg.querySelectorAll("[data-ty]").forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-ty") === "muscle"); }); toast("Strong & toned it is 💪"); }
+      else { var opt = CO_TIME.filter(function (x) { return x[0] >= +v; })[0] || CO_TIME[CO_TIME.length - 1]; $("coWeeks").value = String(opt[0]); toast("Changed to " + opt[1] + " ✓"); }
+      coRealPaint();
+    });
     if ($("coCancel")) $("coCancel").addEventListener("click", function () { coEdit = false; coRender(); });
     $("coSaveGoal").addEventListener("click", function () {
       var hh = +$("coH").value, w0 = +$("coW0").value;
@@ -10958,7 +10971,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       if (!(w0 >= 25 && w0 <= 200)) { toast("Add your weight now in kg"); $("coW0").focus(); return; }
       if ($("coAgeIn")) { var ag = +$("coAgeIn").value; if (!(ag >= 10 && ag <= 99)) { toast("Add your age"); return; } CB.age = ag; }
       if ($("coSex")) CB.sex = $("coSex").value;
-      CB.h = hh;
+      CB.h = hh; CB.weigh = { mode: wMode, time: ($("coWt") && $("coWt").value) || "07:00" };
       var tk = todayKey(); CB.log[tk] = CB.log[tk] || {}; if (CB.log[tk].w == null) CB.log[tk].w = w0;
       var old = CB.goal || {};
       CB.goal = { type: draftT, target: +$("coTgt").value || null, fatT: +$("coFatT").value || null, weeks: +$("coWeeks").value || 12, parts: parts, start: old.type === draftT && old.start ? old.start : tk };
@@ -10968,6 +10981,9 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function coWireMain() {
     var pg = $("coPage");
     $("coEditGoal").addEventListener("click", function () { coEdit = true; coRender(); window.scrollTo(0, 0); });
+    pg.querySelectorAll("[data-wh]").forEach(function (b) { b.addEventListener("click", function () { pg.querySelectorAll("[data-wh]").forEach(function (x) { x.setAttribute("data-st", x === b ? "grow" : ""); }); }); });
+    pg.querySelectorAll("[data-td]").forEach(function (b) { b.addEventListener("click", function () { var tk = todayKey(), k = b.getAttribute("data-td"); CB.todo = CB.todo || {}; Object.keys(CB.todo).forEach(function (d) { if (d < key(addDays(new Date(), -30))) delete CB.todo[d]; }); var t = CB.todo[tk] = CB.todo[tk] || {}; t[k] = b.getAttribute("aria-pressed") === "true" ? 0 : 1; coSave(); var y = window.scrollY; coRender(); window.scrollTo(0, y); }); });
+    if ($("coMenuNew")) $("coMenuNew").addEventListener("click", function () { coMenuShift++; var y = window.scrollY; coRender(); window.scrollTo(0, y); });
     if ($("coToned")) $("coToned").addEventListener("click", function () { CB.goal.type = "muscle"; CB.goal.target = null; coSave(); coRender(); toast("Strong & toned it is 💪"); });
     pg.querySelectorAll("[data-co-start]").forEach(function (b) { b.addEventListener("click", function () { coStart(b.getAttribute("data-co-start")); }); });
     pg.querySelectorAll("[data-ct]").forEach(function (b) { b.addEventListener("click", function () { coTab = b.getAttribute("data-ct"); var y = window.scrollY; coRender(); window.scrollTo(0, y); }); });
@@ -10977,10 +10993,85 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       if (!any) { toast("Add at least one number"); return; }
       if (e.w != null && (e.w < 25 || e.w > 250)) { toast("Check your weight (kg)"); return; }
       if ((e.f != null && e.f > 70) || (e.m != null && e.m > 90)) { toast("Check your % numbers"); return; }
+      var wh = pg.querySelector("[data-wh][data-st=grow]"); if (wh && +wh.getAttribute("data-wh")) e.when = +wh.getAttribute("data-wh");
       var first = !CB.log[tk]; CB.log[tk] = e; coSave();
       var y = window.scrollY; coRender(); window.scrollTo(0, y); if (typeof coHome === "function") coHome();
       toast(first ? "Saved! Every day you log makes your line smarter 📈" : "Updated ✓");
     });
+  }
+  // ---------- COACH v1.1 (2026-12-09, Yvonne): daily menu, weigh-in time, daily to-do, on-track check ----------
+  // Daily menu: real foods (meat, veg, carbs, fruit), hand-size portions, changes every day. Malaysia-friendly.
+  var CO_FOOD = {
+    prot: ["🍗 Grilled chicken", "🐟 Fish (salmon, mackerel, ikan bakar)", "🥚 2 eggs", "🫘 Tofu or tempeh", "🦐 Prawns", "🥩 Lean beef", "🍗 Chicken soup with meat", "🐟 Steamed fish"],
+    veg: ["🥦 Broccoli", "🥬 Kailan or bok choy", "🥒 Cucumber", "🥕 Carrot", "🍅 Tomato", "🫑 Capsicum", "🥗 Salad leaves", "🍄 Mushrooms", "🫛 Long beans", "🥬 Spinach"],
+    carb: ["🍚 Rice", "🍠 Sweet potato", "🍞 Wholemeal bread", "🍜 Noodles", "🥔 Potato", "🍚 Brown rice"],
+    bf: ["🥣 Oats + milk + banana", "🍞 Wholemeal toast + 2 eggs", "🥛 Greek yogurt + fruit + oats", "🥪 Egg sandwich + milk", "🍠 Sweet potato + egg + soy milk"],
+    fruit: ["🍎 Apple", "🍌 Banana", "🍊 Orange", "🍉 Watermelon", "🫐 Berries", "🥭 Mango", "🍐 Pear", "🍇 Grapes", "🥝 Kiwi"],
+    snack: ["🥜 Handful of nuts", "🥛 Yogurt", "🧀 Cheese + crackers", "🫘 Edamame", "🥛 Glass of milk"]
+  };
+  var coMenuShift = 0;
+  function coMenu() {
+    var g = CB.goal ? CB.goal.type : "muscle", sd = (+todayKey().replace(/-/g, "") + coMenuShift * 7919) % 233280, P = function (k, n, o) { return coPick(CO_FOOD[k], n, sd + o); };
+    var pr = P("prot", 2, 1), vg = P("veg", 4, 2), cb = P("carb", 2, 3), fr = P("fruit", 2, 4), sn = P("snack", 2, 5);
+    var carb = g === "fat" ? "½ fist " : "1 fist ";
+    var m = [
+      ["🌅", "Breakfast", P("bf", 1, 6)[0]],
+      ["☀️", "Lunch", pr[0] + " (1 palm) + " + vg[0] + " + " + vg[1] + " (2 fists) + " + cb[0] + " (" + carb.trim() + ")"],
+      ["🍎", "Snack", fr[0] + " + " + sn[0]],
+      ["🌙", "Dinner", pr[1] + " (1 palm) + " + vg[2] + " + " + vg[3] + " (2 fists) + " + cb[1] + " (" + carb.trim() + ")"]
+    ];
+    if (g === "gain") m.push(["➕", "Extra snack", "🥛 Milk + 🍞 peanut butter toast + " + fr[1]]);
+    else if (g === "muscle") m.splice(3, 0, ["💪", "After workout", "🥛 Milk or yogurt + " + fr[1]]);
+    return m;
+  }
+  function coMenuHtml() {
+    return '<div class="eyebrow">Today\'s menu</div>' + coMenu().map(function (x) { return '<div class="co-swap"><span>' + x[0] + '</span><span style="flex:1"><b style="display:block">' + x[1] + '</b>' + x[2] + '</span></div>'; }).join("") +
+      '<p class="co-sub" style="margin:0">✋ palm = meat/fish size · ✊ fist = rice size · Don\'t like something? Swap for any food from the same group.</p><button class="btn ghost" type="button" id="coMenuNew">🔀 Another menu idea</button>';
+  }
+  // Weigh-in: "same time every day" (best) or "whenever I can" + when you last ate.
+  var CO_WHEN = [["0", "🌅", "Empty stomach"], ["1", "🍽️", "Ate 1-3 h ago"], ["2", "🍔", "Just ate"]];
+  var CO_WHEN_KG = [0, 0.4, 0.9]; // rough food + drink still in the tummy
+  function coWeighHint() {
+    var wg = CB.weigh || { mode: "fixed", time: "07:00" };
+    return wg.mode === "flex" ? "🕐 Any time is OK. Tell me when you last ate, and I take off the food that isn't digested yet (about 0.4-0.9 kg, a rough guess)."
+      : "⏰ Weigh at <b>" + (wg.time || "07:00") + "</b> every day: after the bathroom, before food and drinks. Same time = the most honest numbers.";
+  }
+  // Daily to-do: the coach tells you exactly what to do today.
+  function coTodoList() {
+    var g = CB.goal ? CB.goal.type : "fat", td = coToday(), T0 = CO_DAYT[td] || ["🔥", "Workout"], tk = todayKey(), day = S.days[tk] || {};
+    var did = (day.cards || []).some(function (c) { return /^custom-coach-/.test(c); }) || (td !== "rest" && td !== "easy" && moved(tk));
+    var wg = CB.weigh || { mode: "fixed", time: "07:00" };
+    var L = [
+      ["weigh", "⚖️", "Weigh in" + (wg.mode === "fixed" ? " at " + (wg.time || "07:00") : ""), !!CB.log[tk]],
+      ["move", T0[0], td === "rest" ? "Rest: stretch 5 min" : td === "easy" ? "Walk 20 min" : T0[1] === "Body-part day" ? CO_PARTS.filter(function (x) { return x[0] === coFocus(); })[0][2] + " workout" : T0[1], did],
+      ["prot", "🍗", "Protein at 3 meals (palm size)"],
+      ["veg", "🥦", "Veg at lunch + dinner (2 fists)"],
+      ["water", "💧", "6-8 glasses of water"],
+      ["sleep", "😴", "Sleep 8-10 h (teens grow + build muscle in sleep)"]
+    ];
+    if (g === "fat") L.push(["treat", "🍫", "Max 1 treat, after a meal"]);
+    if (g === "gain") L.push(["snack", "➕", "Eat the extra snack"]);
+    if (g === "muscle") L.push(["post", "🥛", "Milk or yogurt after training"]);
+    return L;
+  }
+  function coTodoHtml() {
+    var tk = todayKey(), done = (CB.todo && CB.todo[tk]) || {}, L = coTodoList(), n = 0;
+    var rows = L.map(function (x) { var on = x[3] != null && x.length > 3 ? (x[3] || !!done[x[0]]) : !!done[x[0]]; if (on) n++; return '<button type="button" class="co-swap co-todo" data-td="' + x[0] + '" aria-pressed="' + on + '" style="width:100%;text-align:left;font:inherit;cursor:pointer;' + (on ? 'background:#EFFFD0' : '') + '"><span>' + (on ? "✅" : "⬜") + '</span><span>' + x[1] + '</span><b style="font-weight:' + (on ? 500 : 700) + ';' + (on ? 'text-decoration:line-through;color:var(--muted)' : '') + '">' + x[2] + '</b></button>'; }).join("");
+    var msg = n === L.length ? "All done today! That's how goals happen 🔥" : n >= L.length - 2 ? "Almost there 💪" : "One tick at a time.";
+    return '<div class="card stack co-card"><div class="eyebrow">Your coach says · today</div><h3>📋 To-do ' + n + '/' + L.length + '</h3>' + rows + '<p class="co-sub" style="margin:0;font-weight:700">' + msg + '</p></div>';
+  }
+  // On track? Compare your 7-day line with the plan. Honest, kind, with a fix.
+  function coTrack(pm) {
+    if (!pm || !CB.goal) return "";
+    var wk = coWeekNo(), w = coNow("w"), logged = coDays(7).filter(function (k) { return coVal(k, "w") != null || coVal(k, "f") != null; }).length;
+    var why = '<p class="co-sub" style="margin:0">💚 Why this works: slow, steady changes + daily habits are what make results stay. Tick your to-do 5 days a week and the line moves.</p>';
+    if (wk < 1 || logged < 3) return '<p style="margin:0;font-weight:700">🌱 Week ' + (wk + 1) + ': log your numbers ' + (logged < 3 ? '(' + logged + '/3 days so far) ' : '') + 'and I\'ll tell you if you\'re on track.</p>' + why;
+    var exp = pm.at(wk), ok = true, ahead = false;
+    if (pm.t && exp.w != null && w != null) { var dir = pm.pace >= 0 ? 1 : -1, diff = (w - exp.w) * dir; ok = diff <= 0.4; ahead = diff < -0.2; }
+    var f = coNow("f"); if (exp.f != null && f != null && !pm.t) { ok = f <= exp.f + 0.5; ahead = f < exp.f - 0.3; }
+    if (ahead) return '<p style="margin:0;font-weight:700">🚀 Ahead of plan! Keep the same pace, no need to push harder.</p>' + why;
+    if (ok) return '<p style="margin:0;font-weight:700">🟢 On track. Your line is right where it should be.</p>' + why;
+    return '<p style="margin:0;font-weight:700">🟡 A little behind. Totally normal. This week: hit every 🔥 sweat day and the 🍗 protein + 🥦 veg ticks. Still stuck in 2 weeks? Make the goal time a bit longer.</p>' + why;
   }
   // Home card: the coach is the first thing members see.
   function coHome() {
