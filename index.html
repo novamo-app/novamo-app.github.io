@@ -7849,16 +7849,18 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
         for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.65, 0.85, true); if (b != null) return { count: true, ok: b <= 0.3, fix: "Knees up higher!" }; }
         return null;
       } },
-    plank: { type: "hold", view: "side", keys: ["sh", "hip", "an"], word: ["point", "points"], // pink: shoulder, hip and knee dots + the bones between them
+    // 2026-12-09 (Yvonne: plank was always "wrong" on her phone): the body line is now shoulder-hip-KNEE, not ankle. Feet are often
+    // cut off or badly seen when the phone is on the floor, and knees-down planks bend at the knee. Good = 158+ (camera angles wobble).
+    plank: { type: "hold", view: "side", keys: ["sh", "hip", "kn"], word: ["point", "points"], // pink: shoulder, hip and knee dots + the bones between them
       ready: "Get into your plank, side-on to the camera.", getIn: "Get into your plank when you're ready.", okMsg: "Strong plank! Keep breathing.",
       good: ["Rock solid!", "Strong core!", "Perfect plank!", "Steady as a table!", "You're so strong!"],
       read: function (P, S) {
-        var sh = P[S.sh], hip = P[S.hip], an = P[S.an], dx = an.x - sh.x;
-        var lineY = Math.abs(dx) > 0.01 ? sh.y + (an.y - sh.y) * (hip.x - sh.x) / dx : hip.y;
-        return { v: fcAngle(sh, hip, an), flat: fcFromFlat(sh, an), high: hip.y < lineY };
+        var sh = P[S.sh], hip = P[S.hip], kn = P[S.kn], dx = kn.x - sh.x;
+        var lineY = Math.abs(dx) > 0.01 ? sh.y + (kn.y - sh.y) * (hip.x - sh.x) / dx : hip.y;
+        return { v: fcAngle(sh, hip, kn), flat: fcFromFlat(sh, kn), high: hip.y < lineY };
       },
       inPos: function (d) { return d.flat < 35; },
-      check: function (d) { return d.v >= 165 ? null : d.high ? ["Lower your hips a little.", [11, 12, 23, 24, 25, 26]] : ["Lift your hips, squeeze your tummy.", [11, 12, 23, 24, 25, 26]]; } },
+      check: function (d) { return d.v >= 158 ? null : d.high ? ["Lower your hips a little.", [11, 12, 23, 24, 25, 26]] : ["Lift your hips, squeeze your tummy.", [11, 12, 23, 24, 25, 26]]; } },
     sideplank: { type: "hold", view: "front", keys: ["sh", "hip", "kn"], word: ["point", "points"],
       ready: "Face the camera, then lift your hips.", getIn: "Lie on your side, facing the camera, then lift your hips.", okMsg: "Great side plank! Keep breathing.",
       good: ["Hips up, so strong!", "Great side plank!", "Steady!", "Strong sides!", "Holding like a pro!"],
