@@ -5332,6 +5332,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   // Bolts ⚡ are earned, never bought: 1 bolt per 25 XP + streak milestone bonuses. They are worked out from the days, so they sync by themselves.
   // Spending is saved in S.bolts = { spent: n, own: { id: 1 }, theme: id, outfit: id }. mergeS keeps the larger spent + every owned item.
   var BOLT_XP = 25;
+  var AV_ANIMAL_IDS_EARLY = ["cat", "fox", "panda", "tiger", "bunny", "dog", "bear", "frog"];
   var BOLT_MILES = [[3, 5], [7, 15], [14, 30], [30, 60], [60, 100]];
   var SHOP = [
     { id: "saver", type: "saver", name: "Streak Saver", ico: "🧊", cost: 60, desc: "Saves your streak on a day you miss. You can hold 2." },
@@ -5346,19 +5347,28 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     { id: "of-purple", type: "outfit", name: "Purple", cost: 100, v: { b: "#7B3FE4", h: "#F5B8FF" } },
     { id: "of-orange", type: "outfit", name: "Orange", cost: 100, v: { b: "#F06A1D", h: "#FFE27A" } },
     { id: "of-green", type: "outfit", name: "Forest", cost: 100, v: { b: "#1E8A4C", h: "#B6FF00" } },
-    // Profile pictures (2026-12-07, Yvonne): the coach is free; other poses and animals cost bolts. Accessories show on your profile picture.
+    // Profile pictures (2026-12-07, Yvonne): the coach is free; other poses cost bolts. 2026-12-09 Yvonne: animals removed, 12 more coach poses. Accessories show on your profile picture.
     { id: "av-coach", type: "av", av: "coach", name: "Coach", cost: 0 },
     { id: "av-coach-star", type: "av", av: "coach-star", name: "Coach: star jump", cost: 60 },
     { id: "av-coach-lunge", type: "av", av: "coach-lunge", name: "Coach: lunge", cost: 60 },
     { id: "av-coach-squat", type: "av", av: "coach-squat", name: "Coach: squat", cost: 60 },
-    { id: "av-cat", type: "av", av: "cat", name: "Cat", cost: 80 }, { id: "av-fox", type: "av", av: "fox", name: "Fox", cost: 80 },
-    { id: "av-panda", type: "av", av: "panda", name: "Panda", cost: 80 }, { id: "av-tiger", type: "av", av: "tiger", name: "Tiger", cost: 80 },
-    { id: "av-bunny", type: "av", av: "bunny", name: "Bunny", cost: 80 }, { id: "av-dog", type: "av", av: "dog", name: "Dog", cost: 80 },
-    { id: "av-bear", type: "av", av: "bear", name: "Bear", cost: 80 }, { id: "av-frog", type: "av", av: "frog", name: "Frog", cost: 80 },
+    { id: "av-coach-tree", type: "av", av: "coach-tree", name: "Coach: tree pose", cost: 60 },
+    { id: "av-coach-warrior", type: "av", av: "coach-warrior", name: "Coach: warrior", cost: 60 },
+    { id: "av-coach-plank", type: "av", av: "coach-plank", name: "Coach: plank", cost: 60 },
+    { id: "av-coach-pushup", type: "av", av: "coach-pushup", name: "Coach: push-up", cost: 60 },
+    { id: "av-coach-knees", type: "av", av: "coach-knees", name: "Coach: high knees", cost: 60 },
+    { id: "av-coach-kick", type: "av", av: "coach-kick", name: "Coach: front kick", cost: 60 },
+    { id: "av-coach-boxing", type: "av", av: "coach-boxing", name: "Coach: boxing", cost: 60 },
+    { id: "av-coach-dance", type: "av", av: "coach-dance", name: "Coach: dance", cost: 60 },
+    { id: "av-coach-power", type: "av", av: "coach-power", name: "Coach: power pose", cost: 60 },
+    { id: "av-coach-dog", type: "av", av: "coach-dog", name: "Coach: down dog", cost: 60 },
+    { id: "av-coach-pullup", type: "av", av: "coach-pullup", name: "Coach: pull-up", cost: 100 },
+    { id: "av-coach-hero", type: "av", av: "coach-hero", name: "Coach: hero landing", cost: 100 },
     { id: "acc-cap", type: "acc", name: "🧢 Cap", cost: 80 }, { id: "acc-shades", type: "acc", name: "🕶️ Sunglasses", cost: 80 },
     { id: "acc-phones", type: "acc", name: "🎧 Headphones", cost: 80 }, { id: "acc-sneakers", type: "acc", name: "👟 Sneakers", cost: 80 },
     { id: "acc-crown", type: "acc", name: "👑 Crown", cost: 150 }
   ];
+  setTimeout(function animalsOut() { try { var p = S.profile, a = p && p.avatar; if (a && a.base && AV_ANIMAL_IDS_EARLY.indexOf(a.base) >= 0) { a.base = "coach"; S.animalsOut = 1; save(); try { profRender(); FR.pushed = ""; frPushProfile(); } catch (e2) {} } } catch (e) {} }, 0);
   function myAv() { var p = S.profile || {}, a = p.avatar || {}; return { base: a.base || "coach", color: a.color || "lime", acc: accWorn() }; }
   function accWorn() { var w = boltS().wear || {}; return Object.keys(w).filter(function (k) { return w[k] && boltS().own[k]; }); }
   function avOwns(base) { var p = S.profile || {}; return base === "coach" || !!boltS().own["av-" + base] || !!(p.avatar && p.avatar.base === base); }
@@ -5368,7 +5378,9 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function ciXpAll() { return Object.keys(S.checkins || {}).reduce(function (t, k) { return t + ciXp(k); }, 0); }
   function boltMiles() { var best = Math.max(S.best || 0, typeof streak === "function" ? streak() : 0); return BOLT_MILES.reduce(function (t, m) { return t + (best >= m[0] ? m[1] : 0); }, 0); }
   function boltsEarned() { return Math.floor(ptsTotal() / BOLT_XP) + boltMiles() + goalBoltsAll(); }
-  function boltsHave() { return Math.max(0, boltsEarned() - boltS().spent); }
+  var AV_ANIMAL_IDS = ["cat", "fox", "panda", "tiger", "bunny", "dog", "bear", "frog"];
+  function animalRefund() { var o = boltS().own; return AV_ANIMAL_IDS.reduce(function (t, a) { return t + (o["av-" + a] ? 80 : 0); }, 0); } // 2026-12-09: animals left the shop, their bolts come back
+  function boltsHave() { return Math.max(0, boltsEarned() - boltS().spent + animalRefund()); }
   function shopItem(id) { for (var i = 0; i < SHOP.length; i++) if (SHOP[i].id === id) return SHOP[i]; return null; }
   function shopOwns(it) { return !it.cost || !!boltS().own[it.id] || (it.type === "av" && avOwns(it.av)); }
   function shopApply() {
@@ -8966,16 +8978,17 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   // Friends live in Firestore only (needs the rules in the roadmap): profiles/{uid}, invites/{code}, pairs/{uidA_uidB} (sorted), blocks/{me_other}.
   // Signed-in users only, max 5 friends, each friend accepts by typing the code, a shared flame per friend, NO CHAT.
   var AV_ANIMALS = [["cat", "Cat"], ["fox", "Fox"], ["panda", "Panda"], ["tiger", "Tiger"], ["bunny", "Bunny"], ["dog", "Dog"], ["bear", "Bear"], ["frog", "Frog"]];
-  var AV_COLORS = [["lime", "#B6FF00"], ["cyan", "#00D5FF"], ["pink", "#FF3D9A"], ["yellow", "#FFC400"], ["orange", "#FF8A3D"], ["purple", "#A97BFF"], ["brown", "#C08A5B"], ["grey", "#A3B0C2"]];
+  var AV_COLORS = [["lime", "#B6FF00"], ["cyan", "#00D5FF"], ["pink", "#FF3D9A"], ["yellow", "#FFC400"], ["orange", "#FF8A3D"], ["purple", "#A97BFF"], ["brown", "#C08A5B"], ["grey", "#A3B0C2"], ["mint", "#3DDC97"], ["sky", "#7FD8FF"], ["blue", "#4D7CFF"], ["navy", "#1E3A8A"], ["lavender", "#C9B6FF"], ["rose", "#FF9AD5"], ["red", "#FF4D4D"], ["peach", "#FFB38A"], ["gold", "#FFD23F"], ["teal", "#14B8A6"], ["coral", "#FF7A6B"], ["charcoal", "#374151"]]; // 2026-12-09 Cathy: more colours
   var FR_MAX = 20, FR_DAY = 864e5;
   var FR = { state: "off", friends: [], db: null, fake: null, uidLoaded: null, code: "", look: null, msg: "", open: "", confirm: "", busy: false, dayDone: "", pushed: "", nudged: {}, toasted: false };
   function avColor(c) { for (var i = 0; i < AV_COLORS.length; i++) if (AV_COLORS[i][0] === c) return AV_COLORS[i][1]; return AV_COLORS[0][1]; }
-  var AV_COACH = [["coach", "Coach"], ["coach-star", "Star jump"], ["coach-lunge", "Lunge"], ["coach-squat", "Squat"]];
+  var AV_COACH = [["coach", "Coach"], ["coach-star", "Star jump"], ["coach-lunge", "Lunge"], ["coach-squat", "Squat"], ["coach-tree", "Tree pose"], ["coach-warrior", "Warrior"], ["coach-plank", "Plank"], ["coach-pushup", "Push-up"], ["coach-knees", "High knees"], ["coach-kick", "Front kick"], ["coach-boxing", "Boxing"], ["coach-dance", "Dance"], ["coach-power", "Power pose"], ["coach-dog", "Down dog"], ["coach-pullup", "Pull-up"], ["coach-hero", "Hero landing"]];
+  var AV_POSE = {"coach-tree": ["tree", null], "coach-warrior": ["warrior2", null], "coach-plank": ["plank", null], "coach-pushup": ["pushup", "low"], "coach-knees": ["highknees", "up"], "coach-kick": ["frontkick", "up"], "coach-boxing": ["uppercut", "up"], "coach-dance": ["dance", "up"], "coach-power": ["power", null], "coach-dog": ["downdog", null], "coach-pullup": ["pullup", "up"], "coach-hero": ["herolanding", "low"]};
   // Pick the most striking still pose of a move: "up" = arms highest, "low" = head lowest, else the first pose.
   function avPick(k, mode) { var f = typeof FIGS !== "undefined" && FIGS[k]; if (!f) return null; var L = f.poses || [f.a, f.b].filter(Boolean); if (!mode) return L[0];
     function minY(q) { return Math.min.apply(null, q.p.join(" ").split(" ").map(function (z) { return +z.split(",")[1]; })); }
     return L.reduce(function (best, q) { return (mode === "up" ? minY(q) < minY(best) : q.h[1] > best.h[1]) ? q : best; }, L[0]); }
-  function avFrame(b) { return b === "coach-star" ? avPick("jack", "up") : b === "coach-lunge" ? avPick("lunge", "low") : b === "coach-squat" ? avPick("squat", "low") : avPick("jack"); }
+  function avFrame(b) { if (AV_POSE[b]) { var pz = avPick(AV_POSE[b][0], AV_POSE[b][1]); if (pz) return pz; } return b === "coach-star" ? avPick("jack", "up") : b === "coach-lunge" ? avPick("lunge", "low") : b === "coach-squat" ? avPick("squat", "low") : avPick("jack"); }
   function avBox(f) { var x0 = f.h[0] - 9, x1 = f.h[0] + 9, y0 = f.h[1] - 16, y1 = f.h[1] + 9; f.p.forEach(function (pt) { pt.split(" ").forEach(function (q) { var a = q.split(",").map(Number); x0 = Math.min(x0, a[0] - 5); x1 = Math.max(x1, a[0] + 5); y0 = Math.min(y0, a[1] - 5); y1 = Math.max(y1, a[1] + 5); }); });
     var w = x1 - x0, h = y1 - y0, sz = Math.max(w, h); return (x0 - (sz - w) / 2).toFixed(1) + " " + (y0 - (sz - h) / 2).toFixed(1) + " " + sz.toFixed(1) + " " + sz.toFixed(1); }
   function avAcc(list, f) {
@@ -9077,7 +9090,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function profPickers() {
     var d = profDraft;
     $("profAv").innerHTML = avatarSvg({ base: d.base, color: d.color, acc: accWorn() });
-    $("avPick").innerHTML = AV_COACH.concat(AV_ANIMALS).map(function (a) { var ok = avOwns(a[0]), it = shopItem("av-" + a[0]); return '<button type="button" class="avb' + (ok ? '' : ' locked') + '" data-av="' + a[0] + '" aria-pressed="' + (d.base === a[0]) + '" aria-label="' + a[1] + (ok ? '' : ', locked') + '">' + avatarSvg({ base: a[0], color: d.color }) + "<span>" + (ok ? a[1] : "🔒 ⚡" + (it ? it.cost : "")) + "</span></button>"; }).join("");
+    $("avPick").innerHTML = AV_COACH.map(function (a) { var ok = avOwns(a[0]), it = shopItem("av-" + a[0]); return '<button type="button" class="avb' + (ok ? '' : ' locked') + '" data-av="' + a[0] + '" aria-pressed="' + (d.base === a[0]) + '" aria-label="' + a[1] + (ok ? '' : ', locked') + '">' + avatarSvg({ base: a[0], color: d.color }) + "<span>" + (ok ? a[1] : "🔒 ⚡" + (it ? it.cost : "")) + "</span></button>"; }).join("");
     $("genPick").innerHTML = GEN_OPTS.map(function (g) { return '<button type="button" class="genb" data-gen="' + g[0] + '" aria-pressed="' + (d.gender === g[0]) + '">' + g[1] + '</button>'; }).join("");
     $("colPick").innerHTML = AV_COLORS.map(function (c) { return '<button type="button" class="colb" data-col="' + c[0] + '" aria-pressed="' + (d.color === c[0]) + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("");
   }
@@ -9137,7 +9150,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var b = $("onbBody"), av = { base: ONB.base, color: ONB.color }, h = '<div class="onb-dots"><i class="' + (ONB.step >= 1 ? "on" : "") + '"></i><i class="' + (ONB.step >= 2 ? "on" : "") + '"></i><i class="' + (ONB.step >= 3 ? "on" : "") + '"></i></div>';
     if (ONB.step === 1) h += '<h2>Pick a nickname</h2><p class="note">Friends see this. No real name needed.</p><input class="prof-in" id="onbNick" maxlength="16" autocomplete="off" value="' + frEsc(ONB.nick) + '" placeholder="Like: SunnyRunner" aria-label="Nickname">' +
       (ONB.err ? '<p class="onb-err">' + frEsc(ONB.err) + '</p>' : '') + '<div class="pr-acts"><button class="btn cyan" type="button" data-onb="next">Next</button></div><button class="linkish" type="button" data-onb="skip">Skip for now</button>';
-    else if (ONB.step === 2) h += '<div class="onb-av">' + avatarSvg(av) + '</div><h2>Pick your color</h2><p class="note">Earn ⚡ to unlock animals, poses and caps in the shop.</p><div class="col-row">' + AV_COLORS.map(function (c) { return '<button type="button" class="colb" data-onbcol="' + c[0] + '" aria-pressed="' + (ONB.color === c[0]) + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("") +
+    else if (ONB.step === 2) h += '<div class="onb-av">' + avatarSvg(av) + '</div><h2>Pick your color</h2><p class="note">Earn ⚡ to unlock new poses and caps in the shop.</p><div class="col-row">' + AV_COLORS.map(function (c) { return '<button type="button" class="colb" data-onbcol="' + c[0] + '" aria-pressed="' + (ONB.color === c[0]) + '" aria-label="' + c[0] + '" style="background:' + c[1] + '"></button>'; }).join("") +
       '</div><div class="pr-acts">' + (S.nickQ ? '' : '<button class="btn ghost" type="button" data-onb="back">Back</button>') + '<button class="btn cyan" type="button" data-onb="next">Next</button></div><button class="linkish" type="button" data-onb="skip">Skip for now</button>';
     else h += '<div class="onb-av big">' + avatarSvg(av) + '</div><h2>Welcome to Novamo, ' + frEsc(ONB.nick) + '! 🎉</h2><p class="note">Your first mission is ready. Small steps every day, and your streak grows.</p>' +
       (FB && FB.user ? '<label class="news-opt"><input type="checkbox" id="onbNews"> <span>Email me Novamo news and workout tips (you can stop anytime)</span></label>' : '') +
