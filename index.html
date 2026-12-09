@@ -9078,6 +9078,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   try { localStorage.removeItem("glowup.photo"); } catch (e) {}
   function phPaint() {}
   function profOpen() {
+    if ($("vProfile") && $("vProfile").hidden) { var cv = ["welcome", "today", "me", "food", "guide"].filter(function (v) { var el = $({ welcome: "vWelcome", today: "vToday", me: "vMe", food: "vFood", guide: "vGuide" }[v]); return el && !el.hidden; })[0]; if (cv) PP_BACK = cv; show("profile"); } // 2026-12-09: the editor lives on the Profile page now
     var p = S.profile || {};
     profDraft = { base: (p.avatar && p.avatar.base) || "coach", color: (p.avatar && p.avatar.color) || "lime" };
     $("profNickIn").value = p.nick || ""; $("profErr").hidden = true;
