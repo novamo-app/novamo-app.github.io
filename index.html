@@ -1824,6 +1824,32 @@ body.member .hd-foot #homeMore, .hd-foot .linkish { min-height: 44px; padding: 1
 .hd-tile.t-fd { border-color: #FFC0DC; } .hd-tile.t-fd .ic { background: #FFE9F3; }
 .hd-tile.t-fd b { font-size: 1.2rem; }
 .hd-tile[aria-expanded="true"] { box-shadow: 0 0 0 2px #00D5FF; }
+.hd-boxes { margin-top: 12px; padding: 16px; display: grid; gap: 12px; }
+.hb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hb-head > b { font-family: var(--display); font-size: 1.1rem; }
+.hb-goal { min-height: 40px; padding: 6px 12px; border-radius: 99px; border: 2px solid #CFEF7A; background: #F3FFD6; font: inherit; font-weight: 800; font-size: .9rem; color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; }
+.hb-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; touch-action: pan-x pan-y; padding: 4px 2px 6px; scrollbar-width: none; }
+.hb-row::-webkit-scrollbar { display: none; }
+.hb-box { flex: none; scroll-snap-align: start; width: 76px; padding: 10px 4px 8px; border-radius: 16px; border: 2px solid #FFD2B0; border-bottom-width: 4px; background: #FFF8F1; display: flex; flex-direction: column; align-items: center; gap: 2px; font: inherit; color: var(--text); cursor: pointer; touch-action: manipulation; user-select: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.hb-box:active { transform: scale(0.97); }
+.hb-ico { font-size: 1.7rem; line-height: 1.1; }
+.hb-box b { font-family: var(--display); font-size: 1.15rem; line-height: 1; }
+.hb-box small { font-size: .68rem; font-weight: 800; color: var(--muted); }
+.hb-box em { font-style: normal; font-size: .72rem; font-weight: 800; margin-top: 2px; }
+.hb-box.ready { border-color: #9BD800; background: #F3FFD6; box-shadow: 0 0 0 3px rgba(182,255,0,.35); }
+.hb-box.ready .hb-ico { animation: hbWiggle 1.6s cubic-bezier(0.77, 0, 0.175, 1) 3; }
+.hb-box.open { border-color: #CFE3EE; background: #F7FAFC; }
+.hb-box.goal { outline: 3px solid #00D5FF; outline-offset: 2px; }
+@keyframes hbWiggle { 0%, 60%, 100% { transform: rotate(0); } 15% { transform: rotate(-10deg) scale(1.08); } 30% { transform: rotate(9deg) scale(1.08); } 45% { transform: rotate(-5deg); } }
+.hb-pick { display: grid; gap: 10px; }
+.hb-pick .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hb-pick .chips button { min-height: 44px; min-width: 52px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--edge); background: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.hb-pick .chips button[aria-pressed="true"] { border-color: #9BD800; background: #F3FFD6; }
+.hb-own { display: flex; align-items: center; gap: 8px; font-weight: 800; flex-wrap: wrap; }
+.hb-own input { width: 96px; font-size: 16px; padding: 10px; border-radius: 12px; border: 2px solid var(--edge); font-family: inherit; }
+button.hd-chip { border: 0; font-family: inherit; cursor: pointer; touch-action: manipulation; }
+@media (min-width: 900px) { .hd-boxes { margin-top: 20px; padding: 20px 24px; } .hb-box { width: auto; flex: 1 1 0; min-width: 96px; } .hb-ico { font-size: 2.1rem; } }
+@media (prefers-reduced-motion: reduce) { .hb-box.ready .hb-ico { animation: none; } }
 .hd-slot { display: grid; gap: 12px; margin-top: 12px; }
 .hd-slot:empty { display: none; }
 body.member .hd-slot #homeWater { display: none; margin: 0; }
@@ -1932,7 +1958,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
               <span class="hr-mid"><span class="hr-fl" aria-hidden="true">🔥</span><b id="hdStreak">0</b><small>days</small></span>
             </button>
             <div class="hd-tt">
-              <div class="hd-chips"><span class="hd-chip" title="Today's minutes">⏱ <b id="hdMins">0/15</b></span><span class="hd-chip hd-badge" title="Next streak badge">🏅 <i class="hd-mini"><i id="hdBadgeBar"></i></i> <b id="hdBadge">0/3</b></span></div>
+              <div class="hd-chips"><span class="hd-chip" title="Today's minutes">⏱ <b id="hdMins">0/15</b></span><button class="hd-chip hd-badge" type="button" data-hd="goal" title="My streak goal">🎯 <i class="hd-mini"><i id="hdBadgeBar"></i></i> <b id="hdBadge">0/7</b></button></div>
             </div>
           </div>
           <div class="hd-week" id="hdWeek" aria-label="This week"></div>
@@ -1946,6 +1972,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
           <button class="card hd-tile t-fd" type="button" data-hd="food"><span class="ic" aria-hidden="true">🥗</span><b id="hdFd">Food</b><small>Menu Hacks</small></button>
         </div>
       </div>
+      <div class="card hd-boxes" id="hdBoxes"></div>
       <div class="hd-slot" id="hdSlot"></div>
     </div>
     <div class="home-hero">
@@ -5524,7 +5551,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   // Spending is saved in S.bolts = { spent: n, own: { id: 1 }, theme: id, outfit: id }. mergeS keeps the larger spent + every owned item.
   var BOLT_XP = 25;
   var AV_ANIMAL_IDS_EARLY = ["cat", "fox", "panda", "tiger", "bunny", "dog", "bear", "frog"];
-  var BOLT_MILES = [[3, 5], [7, 15], [14, 30], [30, 60], [60, 100]];
+  var BOLT_MILES = [[3, 5], [7, 15], [14, 30], [30, 60], [60, 100], [100, 150], [365, 300]]; // 2026-12-09 Yvonne: streak goals with a reward box each (100 + 365 added)
   var SHOP = [
     { id: "saver", type: "saver", name: "Streak Saver", ico: "🧊", cost: 60, desc: "Saves your streak on a day you miss. You can hold 2." },
     { id: "th-lime", type: "theme", name: "Lime (classic)", cost: 0, v: null },
@@ -5905,7 +5932,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var m = JSON.parse(JSON.stringify(newer));
     m.days = m.days || {};
     Object.keys(older.days || {}).forEach(function (k) { if (dayScore(older.days[k]) > dayScore(m.days[k])) m.days[k] = older.days[k]; });
-    ["checkins", "frozen", "seenBadges"].forEach(function (f) { m[f] = m[f] || {}; Object.keys(older[f] || {}).forEach(function (k) { if (!(k in m[f])) m[f][k] = older[f][k]; }); });
+    ["checkins", "frozen", "seenBadges", "boxOpen"].forEach(function (f) { m[f] = m[f] || {}; Object.keys(older[f] || {}).forEach(function (k) { if (!(k in m[f])) m[f][k] = older[f][k]; }); });
     if (older.lib && older.lib.done) { m.lib = m.lib || { done: {} }; m.lib.done = m.lib.done || {}; Object.keys(older.lib.done).forEach(function (k) { if (!(k in m.lib.done)) m.lib.done[k] = older.lib.done[k]; }); }
     if (older.prog && m.prog && older.prog.id === m.prog.id) { m.prog.done = m.prog.done || {}; Object.keys(older.prog.done || {}).forEach(function (k) { if (!(k in m.prog.done)) m.prog.done[k] = older.prog.done[k]; }); if (older.prog.log) { m.prog.log = m.prog.log || {}; Object.keys(older.prog.log).forEach(function (k) { if (!(k in m.prog.log)) m.prog.log[k] = older.prog.log[k]; }); } if (older.prog.test && !m.prog.test) m.prog.test = older.prog.test; } // PROGRAMS (+ log 2026-12-08)
     if (older.progDone) { m.progDone = m.progDone || []; older.progDone.forEach(function (x) { if (m.progDone.indexOf(x) < 0) m.progDone.push(x); }); }
@@ -7280,16 +7307,50 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       $("hdMins").textContent = dn + "/" + g + " min";
       $("hdStart").textContent = dn >= g ? "▶ Do more" : dn > 0 ? "▶ Keep going" : "▶ Start";
       $("hdStreak").textContent = st; $("hdBest").textContent = Math.max(S.best || 0, st);
-      var ms = [3, 7, 14, 30, 60, 100], nx = ms.filter(function (m) { return m > st; })[0] || st + 1;
+      var nx = hbGoal();
       $("hdBadge").textContent = st + "/" + nx; $("hdBadgeBar").style.width = Math.round(st / nx * 100) + "%";
       var now = new Date(), wd = (now.getDay() + 6) % 7, wk = "", L = ["M", "T", "W", "T", "F", "S", "S"];
       for (var d = 0; d < 7; d++) { var dk = key(addDays(now, d - wd)), on = d <= wd && moved(dk); wk += '<span class="hd-day' + (on ? ' on' : '') + (d === wd ? ' now' : '') + (d > wd ? ' later' : '') + '"><i>' + (on ? '🔥' : '') + '</i>' + L[d] + '</span>'; }
       $("hdWeek").innerHTML = wk;
+      hbPaint();
       var ri = rewardInfo(), sv = ciSaved(tk);
       $("hdCi").textContent = ri.x; $("hdCiL").textContent = sv ? "Checked in ✓" : "Check in";
       if (typeof wS === "function") { var w = wS(), ml = wMl(wCi()); $("hdWa").textContent = Math.round(ml / 250); $("hdWaG").textContent = "/" + Math.round(w.goal / 250); }
     } catch (e) {}
   }
+  // STREAK GOAL + REWARD BOXES (2026-12-09 Yvonne): pick a streak goal (7, 14, 30... or your own number); every goal is a box you open once you get there.
+  var HB_PICK = false;
+  function hbBest() { return Math.max(S.best || 0, streak()); }
+  function hbList() { var l = BOLT_MILES.map(function (m) { return { d: m[0], b: m[1] }; }), g = S.streakGoal; if (g && !l.some(function (x) { return x.d === g; })) { l.push({ d: g, b: 0, own: 1 }); l.sort(function (a, b) { return a.d - b.d; }); } return l; }
+  function hbGoal() { var g = S.streakGoal, st = streak(), b = Math.max(st, S.best || 0); if (g && g > st) return g; var n = [7, 14, 30, 60, 100, 365].filter(function (m) { return m > b; })[0]; return n || b + 1; }
+  function hbPaint() {
+    var box = $("hdBoxes"); if (!box) return;
+    var best = hbBest(), st = streak(), goal = hbGoal(), op = S.boxOpen || {};
+    var h = '<div class="hb-head"><b>🎁 Streak boxes</b><button class="hb-goal" type="button" data-hb="pick" aria-expanded="' + HB_PICK + '">🎯 ' + goal + ' days ✏️</button></div><div class="hb-row">';
+    h += hbList().map(function (x) {
+      var got = best >= x.d, open = !!op[x.d], cls = got ? (open ? "open" : "ready") : "lock";
+      var foot = open ? (x.b ? '✓ ⚡' + x.b : '✓ 🏆') : got ? 'Open!' : (x.b ? '⚡' + x.b : '🏆');
+      return '<button class="hb-box ' + cls + (x.d === goal ? ' goal' : '') + '" type="button" data-hbox="' + x.d + '" aria-label="' + x.d + ' day box"><span class="hb-ico" aria-hidden="true">' + (open ? (x.b ? '📦' : '🏆') : '🎁') + '</span><b>' + x.d + '</b><small>' + (got ? 'days' : Math.min(st, x.d) + '/' + x.d) + '</small><em>' + foot + '</em></button>';
+    }).join("") + '</div>';
+    if (HB_PICK) h += '<div class="hb-pick"><div class="chips" role="group" aria-label="Streak goal">' + [7, 14, 30, 60, 100, 365].map(function (n) { return '<button type="button" data-hbset="' + n + '" aria-pressed="' + (goal === n) + '">' + n + '</button>'; }).join("") + '</div><label class="hb-own">✏️ <input type="number" inputmode="numeric" min="2" max="365" id="hbOwn" placeholder="My own" aria-label="My own goal in days"> days <button class="btn sm" type="button" data-hb="own">Set</button></label></div>';
+    box.innerHTML = h;
+  }
+  function hbSet(n) { n = Math.round(+n); if (!(n >= 2 && n <= 365)) { toast("Pick 2 to 365 days."); return; } if (n <= streak()) { toast("You're already past " + n + " days 🔥 Pick a bigger goal!"); return; } S.streakGoal = n; HB_PICK = false; save(); hdPaint(); var gb = document.querySelector("#hdBoxes .hb-box.goal"); if (gb) gb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); toast("🎯 New goal: " + n + " days. You got this!"); }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-hb],[data-hbox],[data-hbset]"); if (!t || !t.closest("#homeDash")) return;
+    if (t.hasAttribute("data-hbset")) return hbSet(t.getAttribute("data-hbset"));
+    var k = t.getAttribute("data-hb");
+    if (k === "pick") { HB_PICK = !HB_PICK; return hbPaint(); }
+    if (k === "own") { var i = $("hbOwn"); return hbSet(i && i.value); }
+    var d = +t.getAttribute("data-hbox"), x = hbList().filter(function (y) { return y.d === d; })[0]; if (!x) return;
+    var best = hbBest(); S.boxOpen = S.boxOpen || {};
+    if (best < d) return toast("🔥 " + (d - Math.min(streak(), d)) + " more day" + (d - streak() === 1 ? "" : "s") + " in a row to open this box" + (x.b ? " (⚡" + x.b + ")" : "") + ".");
+    if (S.boxOpen[d]) return toast(x.b ? "Opened! It gave you " + x.b + " ⚡" : "Opened! Your own " + d + "-day goal 🏆");
+    S.boxOpen[d] = todayKey(); if (S.streakGoal && S.streakGoal <= streak()) S.streakGoal = 0; save();
+    try { confetti(x.b >= 60 ? 320 : 180); } catch (er) {}
+    toast(x.b ? "📦 " + d + "-day box: +" + x.b + " ⚡!" : "🏆 You hit your " + d + "-day goal!");
+    hdPaint();
+  });
   $("hdStart").addEventListener("click", function () { show("today"); });
   $("hdFb").addEventListener("click", function () { document.body.classList.add("home-open"); var m = $("homeMore"); m.setAttribute("aria-expanded", "true"); m.textContent = "Show less ▴"; var w = $("waitlist"); if (w) setTimeout(function () { w.scrollIntoView({ behavior: "smooth", block: "center" }); }, 30); });
   document.addEventListener("click", function (e) {
@@ -7298,6 +7359,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (k === "streak") show("me");
     else if (k === "ci") openCheckin();
     else if (k === "food") show("food");
+    else if (k === "goal") { var bx = $("hdBoxes"); if (bx) bx.scrollIntoView({ behavior: "smooth", block: "center" }); }
     else if (k === "water") { var o = document.body.classList.toggle("hd-wopen"); t.setAttribute("aria-expanded", String(o)); if (o) { var wb = $("homeWater"); if (wb) setTimeout(function () { wb.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 30); } }
   });
   var CI_BACK = "welcome";
