@@ -1,4 +1,4 @@
-# Novamo (formerly Glow Up)
+# Novamo
 
 Fitness and healthy food for teens (13+). Founder: Yvonne Chen.
 

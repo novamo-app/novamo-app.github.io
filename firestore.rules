@@ -1,5 +1,5 @@
 rules_version = '2';
-// Glow Up Firestore rules v3 (2026-12-07): v2 + find friends (users_public, requests), friend news (feed), weekly leagues.
+// Novamo Firestore rules v3 (2026-12-07): v2 + find friends (users_public, requests), friend news (feed), weekly leagues.
 // Paste in Firebase console > Firestore Database > Rules > Publish. Replace PASTE_YVONNE_UID with your uid first (same as in v2).
 service cloud.firestore {
   match /databases/{database}/documents {
