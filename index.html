@@ -1768,7 +1768,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
             <ul class="kid-list"><li>🏃 Play tag or ball games outside</li><li>💃 Dance to your favorite song</li><li>🚲 Ride a bike with your family</li><li>🥕 Help cook a healthy snack with a grown-up</li></ul>
             <p class="note" style="margin:0" id="kidWhen"></p>
           </div>
-          <button class="linkish" id="acctHome" type="button" hidden>Have an account? Sign in with Google</button>
+          <button class="linkish" id="acctHome" type="button" hidden>Have an account? Sign in</button>
           <button class="linkish" id="moveHome" type="button" hidden>Already use Novamo on another device? Bring your progress</button>
         </div>
         <div id="homeGo" class="hh-btns" hidden>
@@ -2281,8 +2281,9 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       <div class="eyebrow">Your account</div>
       <div id="acctOut" class="stack">
         <h3>Save your progress everywhere</h3>
-        <p class="note" style="margin:0">Sign in with Google and your streak, badges and plan follow you to your phone and laptop. We only save your Novamo progress. Never your weight, height or photos.</p>
+        <p class="note" style="margin:0">Sign in with Google or your email and your streak, badges and plan follow you to your phone and laptop. We only save your Novamo progress. Never your weight, height or photos.</p>
         <button class="btn" id="acctIn" type="button">Sign in with Google</button>
+        <button class="btn ghost" id="acctMail" type="button">Sign in with email</button>
       </div>
       <div id="acctOn" class="stack" hidden>
         <h3 id="acctWho">Signed in</h3>
@@ -5634,7 +5635,11 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     fbLoad().then(go, function () { toast("Could not load sign-in. Check your internet."); });
   }
   $("acctIn").addEventListener("click", acctSignIn);
-  $("acctHome").addEventListener("click", acctSignIn);
+  // 2026-12-09: email users (not Google) need the email form too. These open the sign-in box with both options.
+  var GATE_FORCE = false;
+  function gateOpen() { GATE_FORCE = true; var h = $("gate").querySelector(".eyebrow"); if (h) h.textContent = "Welcome back"; $("gateTitle").textContent = "Sign in to get your progress"; gatePaint(); setTimeout(function () { var m = $("gateMail"); if (m) m.focus(); }, 50); }
+  $("acctHome").addEventListener("click", gateOpen);
+  $("acctMail").addEventListener("click", gateOpen);
   $("acctOff").addEventListener("click", function () { if (FB.auth) FB.auth.signOut().then(function () { toast("Signed out. Your progress stays on this device."); }); });
   $("acctDel").addEventListener("click", function () { $("acctDelConfirm").hidden = false; });
   $("acctDelNo").addEventListener("click", function () { $("acctDelConfirm").hidden = true; });
@@ -5774,7 +5779,8 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   function gatePaint() {
     var g = document.getElementById("gate"); if (!g || !FB) return;
     var skipped = S.skipAcct && daysSince(S.skipAcct) < 7;
-    var need = !!(GATE_ON && CLOUD_OK && S.answers && !FB.user && (FB.known || FB.failed) && !skipped);
+    var need = !!(CLOUD_OK && !FB.user && (GATE_FORCE || (GATE_ON && S.answers && (FB.known || FB.failed) && !skipped)));
+    if (FB.user) GATE_FORCE = false;
     g.hidden = !need;
     document.documentElement.classList.toggle("gated", need);
     $("gateErr").hidden = !FB.failed;
@@ -5801,7 +5807,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var e = $("gateMail").value.trim(); if (!/^\S+@\S+\.\S+$/.test(e)) { gateMsg("Type your email first, then tap Forgot password."); return; }
     fbLoad().then(function () { return FB.auth.sendPasswordResetEmail(e); }).then(function () { gateMsg("Check your email for a link to make a new password."); }, function (er) { gateMsg(MAIL_ERR[er && er.code] || "Could not send the email. Try again."); });
   });
-  $("gateSkip").addEventListener("click", function () { S.skipAcct = todayKey(); save(); toast("No problem! You can sign in anytime on Progress."); });
+  $("gateSkip").addEventListener("click", function () { var f = GATE_FORCE; GATE_FORCE = false; if (f && !S.answers) { gatePaint(); return; } S.skipAcct = todayKey(); save(); gatePaint(); toast("No problem! You can sign in anytime on Progress."); });
   $("gateRedo").addEventListener("click", function () { $("redoQuiz") && $("redoQuiz").click(); });
   if (CLOUD_OK) fbLoad().catch(function () { FB.failed = true; gatePaint(); });
 
