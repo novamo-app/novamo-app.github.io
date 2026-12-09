@@ -1175,6 +1175,9 @@ body.touring header.top { z-index: 902; }
 .cb { display: flex; flex-direction: column; gap: 12px; }
 .cb-step { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
 .cb-step h3 { font-size: 1.15rem; }
+.cb-at { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: 700; }
+.cb-at b { font-size: 1.05rem; }
+.cb-at .linkish { font-weight: 600; }
 .cb-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--future); font-weight: 800; font-size: .8rem; border: 2px solid var(--cy); box-shadow: var(--gc); background: #fff; flex: none; }
 .cb-opts { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cb-focus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2170,9 +2173,8 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       <h3 class="lib-title">📚 Add from the library</h3>
       <div id="wCustom" class="stack">
         <div class="card cb">
-          <div class="cb-step"><span class="cb-n">1</span><h3>📍 Where are you?</h3></div>
-          <div class="cb-opts" id="cbPlace" role="group" aria-label="Where are you"></div>
-          <div class="cb-step"><span class="cb-n">2</span><h3>🎯 What do you want to train?</h3></div>
+          <div class="cb-at" id="cbAt"></div>
+          <div class="cb-step"><h3>🎯 What do you want to train?</h3></div>
           <div class="cb-opts cb-focus" id="cbFocus" role="group" aria-label="What do you want to train"></div>
         </div>
         <div class="lib-tabs seg" id="libMode" hidden role="group" aria-label="Plan or make your own">
@@ -2180,7 +2182,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
           <button data-lm="own" aria-pressed="false">🧩 Make my own</button>
         </div>
         <div class="card cb-prev" id="cbOwn" hidden>
-          <div class="cb-step" style="margin-top:0"><span class="cb-n">3</span><h3>⏱️ How long?</h3></div>
+          <div class="cb-step" style="margin-top:0"><h3>⏱️ How long?</h3></div>
           <div class="cb-opts cb-time" id="cbMins" role="group" aria-label="How long"></div>
           <div id="cbPrev" class="stack" style="gap:14px"></div>
         </div>
@@ -3478,7 +3480,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (+a.mins >= 15) Object.keys(ANYWHERE).forEach(function (nm) { if (!pool.some(function (m) { return m[0] === nm; })) { var am = findMove(nm); if (am && BODY[nm] !== "") pool.push(am); } }); // more variety for long plans
     (SF.pick || []).forEach(function (nm) { if (favNames.indexOf(nm) < 0 && findMove(nm) && !(band === "young" && AGE_NO_YOUNG[nm]) && !(SF.no && SF.no(nm))) favNames.push(nm); });
     favNames.forEach(function (nm) { if (!pool.some(function (m) { return m[0] === nm; })) { var fmv = findMove(nm); if (fmv) pool.push(fmv); } });
-    var spNo = function (nm) { return (SF.no && SF.no(nm)) || (place === "park" && spot !== "park" && /hang|inverted row|scapular|pull-up/i.test(nm)); }; // no playground bar away from the park
+    var spNo = function (nm) { return (SF.no && SF.no(nm)) || (place === "park" && spot !== "park" && /hang|inverted row|scapular|pull-up|^Bench /i.test(nm)); }; // no playground bar or park bench away from the park
     var pNo = pool.filter(function (m) { return !spNo(m[0]); }); if (pNo.length >= 8) pool = pNo; favNames = favNames.filter(function (nm) { return pool.some(function (m) { return m[0] === nm; }); });
     function hit(m) { if (SF.pick) return SF.pick.indexOf(m[0]) >= 0; return favNames.indexOf(m[0]) >= 0 || goals.some(function (g) { return goalHit(m, g); }); } // a place with its own moves: those lead every block
     var fav = pool.filter(hit);
@@ -3542,7 +3544,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   // 2026-12-09 Yvonne: "Where are you today?" uses all 13 quiz places. Your quiz places first, the rest under "Somewhere else".
   // Each place changes the plan: pick = moves that fit there (boosted), no = moves to leave out there.
-  function spFloor(n) { return /plank|bridge|superman|crunch|cat and cow|child|cobra|dead bug|bird dog|mountain|leg raises|hollow|flutter|heel taps|donkey|butterfly|seated|downward|down dog|inchworm|bear crawl|crab|mat stretch|y-t-w|tabletop|side leg raises|lying|reverse crunch|floor press|figure-4|swim strokes|seal jacks|^knee hug$/i.test(n) || (/push-ups/i.test(n) && !/^(Wall|Incline|Bench) push-ups$/.test(n)); }
+  function spFloor(n) { return /plank|bridge|superman|crunch|cat and cow|child|cobra|dead bug|bird dog|mountain|leg raises|hollow|flutter|heel taps|donkey|butterfly|seated|downward|down dog|inchworm|bear crawl|crab|mat stretch|y-t-w|tabletop|side leg raises|lying|reverse crunch|floor press|figure-4|swim strokes|seal jacks|burpee|hip flexor|^knee hug$/i.test(n) || (/push-ups/i.test(n) && !/^(Wall|Incline|Bench) push-ups$/.test(n)); }
   function spJump(n) { return /jump|jacks|hops|burpee|skips|hero landing|fast feet|sprints|high knees|butt kicks|skater|spider|star jumps|frog/i.test(n); }
   var SPOT_FIT = {
     home: { l: "Home", e: "🛏️", tip: "Small space, no gear. Every move here fits next to your bed." },
@@ -3553,7 +3555,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     gym: { l: "Gym", e: "🏋️", tip: "" },
     school: { l: "School", e: "🏫", tip: "School: standing moves only, fine in school clothes. No lying on the floor.", no: spFloor, pick: ["Jumping jacks", "Squat jumps", "Side lunges", "Side shuffles", "Wall push-ups", "Wall sit", "Calf raises", "Toe touch stretch", "Power pose + breathe"] },
     court: { l: "Court", e: "🏀", tip: "Court or field: sprints, quick feet and jumps, like real sports training.", no: spFloor, pick: ["Short sprints", "Side shuffles", "Fast feet", "Skater steps", "High knees", "Squat jumps", "Butt kicks", "Skips", "Ski hops"] },
-    stairs: { l: "Stairs", e: "🪜", tip: "Stairs: use the bottom step for step-ups and calf raises. Hold the rail and go slow on the way down.", no: spFloor, pick: ["Step-ups on a box", "Bench step-ups", "Calf raises", "Squat to calf raise", "Incline push-ups", "Split squats", "Wall sit"] },
+    stairs: { l: "Stairs", e: "🪜", tip: "Stairs: use the bottom step for step-ups and calf raises. Hold the rail and go slow on the way down. No jumping on stairs.", no: function (n) { return spFloor(n) || spJump(n); }, pick: ["Step-ups on a box", "Calf raises", "Squat to calf raise", "Incline push-ups", "Split squats", "Wall sit"] },
     pool: { l: "Pool", e: "🏊", tip: "Pool: warm up on land first, then swim. Wet floors are slippery, so no jumping or floor moves. Never swim without an adult or lifeguard nearby.", no: function (n) { return spFloor(n) || spJump(n); }, pick: ["Arm circles", "Leg swings", "Breaststroke arms", "March in place", "Standing hip circles", "Cross-body shoulder stretch", "Standing quad stretch", "Step touch"] },
     beach: { l: "Beach", e: "🏖️", tip: "Beach: soft sand makes jumps gentler but harder work. Wear sunscreen and drink water.", pick: ["Squat jumps", "Star jumps", "Frog jumps", "Bear crawl", "Walking lunges", "Short sprints", "Jumping jacks"] },
     street: { l: "Street", e: "🛣️", tip: "Street: walk or run with the timer. Bright paths, tell a parent, look up when you cross.", no: spFloor, pick: ["Fast walk", "Walking lunges", "High knees", "Butt kicks", "Skips", "Short sprints"], wk: "run" },
@@ -4696,6 +4698,50 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       LIB.push(p);
     });
   })();
+  // ONE PLACE PICKER (2026-12-09, Yvonne: the Library uses the place from "Where are you today?", and every place has real workouts).
+  // Ready plans for each of the 13 places. Same move names as the rest of the app; some steps are rewritten for the place.
+  (function () {
+    var M = {}; LIB.forEach(function (p) { p.moves.forEach(function (m) { if (!M[m[0]]) M[m[0]] = m; }); });
+    M["Short sprints"] = ["Short sprints", "run", ["Pick a flat, clear path about 10 big steps long.", "Run fast to the end, light on your feet.", "Walk back slowly to catch your breath, then go again."], "Warm up first. Only run where there are no cars, bikes or people in the way."];
+    M["Skips"] = ["Skips", "run", ["Step and hop on one foot, then step and hop on the other.", "Swing your arms and lift your knees.", "Stay light and bouncy, like a happy kid."], "Grass or a flat path is best. Slow down if you feel wobbly."];
+    M["Tall walk"] = ["Tall walk", "walk", ["Stand tall, shoulders back, eyes up.", "Walk at an easy pace with long, calm steps.", "Breathe slowly through your nose."], "This is your easy part. Let your heart slow down."];
+    M["Treadmill walk"] = ["Treadmill walk", "treadmill", ["Stand on the side rails, clip on the safety key, start slow.", "Step on and walk at an easy pace. Look ahead, not down.", "Hold the rail only if you need it."], "Start slow. Never jump off a moving belt: press stop and wait."];
+    function W(n, steps, safe) { var b = M[n]; return b ? [n, b[1], steps, safe || b[3]] : null; }
+    var ST = { noWarm: 1, work: 30, rest: 5 }, MIN = { noWarm: 1, work: 60, rest: 10 };
+    [["living", "Living Room Flow", "Living room", "A little open floor. No gear.", "More room than a bedroom, so bigger moves fit. Push the coffee table back first.", ["Walking lunges", "Side lunges", "Bear crawl", "Inchworm", "Skater steps", "Dance break", "Plank shoulder taps", "Glute bridge", "Child's pose"]],
+     ["hotel", "Quiet Hotel Room", "Hotel", "No gear. Tiny space. No jumping.", "Quiet moves for a hotel or a trip. No jumping, so nobody below you hears a thing.", ["Squats", "Wall sit", "Reverse lunges", "Wall push-ups", "Glute bridge", "Plank hold", "Bird dog", "Standing knee hug", "Calf raises"]],
+     ["garden", "Garden Play", "Garden", "Grass and some space.", "Fresh air and soft grass. Crawl, hop and jump like it is playtime.", ["Skips", "Bear crawl", "Crab walk", "Star jumps", "Frog jumps", "Walking lunges", "Skater steps", "Squats", "Leg swings"]],
+     ["school", "School Break", "School", "No gear. School clothes are fine.", "Standing moves only, no lying on the floor. Do it at break or in PE.", ["Jumping jacks", "Side lunges", "Wall push-ups", "Wall sit", "Standing cross crunch", "Squat to calf raise", "Calf raises", "Toe touch stretch", "Power pose + breathe"]],
+     ["schoolstretch", "Standing Stretch Break", "Stretch break", "No gear. No floor.", "Stiff from sitting? Stretch standing up, anywhere. Hold each one and breathe.", ["Arm circles", "Standing side bend", "Cross-body shoulder stretch", "Chest opener stretch", "Wall angels", "Standing quad stretch", "Standing hip circles", "Toe touch stretch"], ST],
+     ["court", "Court Drills", "Court", "A court, track or field.", "Sprints, quick feet and jumps, like real sports practice.", ["Butt kicks", "Short sprints", "Side shuffles", "Fast feet", "Skater steps", "High knees", "Squat jumps", "Ski hops", "Standing quad stretch"]],
+     ["stairs", "Stair Power", "Stairs", "A safe staircase with a rail.", "Use the bottom step for strong legs. Hold the rail and go slow.", [
+       W("Step-ups on a box", ["Stand facing the stairs. Hold the rail.", "Put your whole foot on the bottom step and step up tall.", "Step down slowly. Switch legs every time."], "Use only the bottom step. Never jump on stairs."),
+       W("Calf raises", ["Stand with the balls of your feet on the bottom step, heels hanging off.", "Hold the rail. Rise up onto your toes.", "Lower your heels slowly below the step."], "Small moves are fine. Keep holding the rail."),
+       W("Incline push-ups", ["Put your hands on the 2nd or 3rd step, shoulder width.", "Walk your feet back so your body is straight.", "Lower your chest to the step, then push away."], "A higher step makes it easier."),
+       W("Split squats", ["Stand a big step away from the stairs, facing away.", "Put the top of your back foot on the bottom step.", "Bend your front knee and lower down, then stand up. Switch legs halfway."], "Hold the rail or a wall. Front knee over your ankle."),
+       "Wall sit", "Squat to calf raise", "Standing quad stretch"]],
+     ["stairs2", "Stair Cardio", "Stair cardio", "A safe staircase with a rail.", "Get your heart going on the stairs. Up is the hard part, down is the rest.", [
+       W("Fast walk", ["Hold the rail and walk up one flight at a steady pace.", "Put your whole foot on every step.", "Walk back down slowly. That is your rest."], "Never run on stairs. Always walk down slowly."),
+       W("Fast feet", ["Stand facing the bottom step.", "Tap one toe on the step, then the other, quickly.", "Stay light, like you are dancing."], "Only the bottom step. Slow down if you trip."),
+       W("Step-ups on a box", ["Hold the rail. Step up onto the bottom step with your right foot.", "Bring your left foot up, then step down right, then left.", "Keep a steady beat."], "Look at the step. Go slower if you wobble."),
+       "High knees", "Calf raises", "Side shuffles", "Standing quad stretch"]],
+     ["poolwarm", "Pool Warm-up", "Pool warm-up", "On dry land, before you swim.", "Wake up your arms, hips and legs before you swim. Do it on a dry spot, not the wet edge.", ["Arm circles", "Breaststroke arms", "Swim strokes", "Leg swings", "Standing hip circles", "March in place", "Cross-body shoulder stretch", "Step touch"]],
+     ["poolstrong", "Swimmer Strength", "Swimmer", "On dry land. No floor, no jumping.", "Standing moves that make swimmers stronger. Great before or after the pool.", ["Squats", "Wall push-ups", "Overhead punches", "Side arm raises", "Standing cross crunch", "Calf raises", "Squat to calf raise", "Breaststroke arms"]],
+     ["poolcool", "After-swim Stretch", "After swim", "A dry spot and a wall.", "Stretch your shoulders, chest and legs after you swim. Hold each one and breathe.", ["Cross-body shoulder stretch", "Chest opener stretch", "Wall lat stretch", "Standing side bend", "Standing quad stretch", "Wall calf stretch"], ST],
+     ["beach", "Beach Sand Blast", "Beach", "Sand and some space.", "Sand makes every move harder, and jumps softer. Wear sunscreen and drink water.", ["Jumping jacks", "Short sprints", "Squat jumps", "Bear crawl", "Walking lunges", "Frog jumps", "Crab walk", "Star jumps", "Plank hold"]],
+     ["street", "Walk + Run Mix", "Street", "Good shoes and a safe path.", "Walk, jog and a few fun drills. Bright paths only, and tell a parent where you are.", ["Tall walk", "Fast walk", "High knees", "Butt kicks", "Skips", "Walking lunges", "Short sprints", "Calf raises", "Standing quad stretch"]],
+     ["runstretch", "Runner's Stretch", "Run stretch", "No gear. A wall or a tree.", "Stretch before and after you walk or run. Hold each one and breathe.", ["Leg swings", "Standing hip circles", "Standing quad stretch", "Hamstring stretch", "Wall calf stretch", "Standing side bend"], ST],
+     ["treadmill", "Treadmill + Moves", "Treadmill", "A treadmill and a little floor next to it.", "Walk on the treadmill, then step off for strong moves.", ["Treadmill walk", "Bodyweight squats", "Reverse lunges", "Wall push-ups", "Calf raises", "Plank hold", "Standing quad stretch", "Hamstring stretch"]],
+     ["treadwalk", "Treadmill Walk Mix", "Treadmill walk", "A treadmill. 1 minute each.", "Easy, brisk, easy. Then stretch your legs off the belt.", ["Treadmill walk",
+       W("Fast walk", ["On the treadmill, turn the speed up a little.", "Walk fast, swing your arms, stand tall.", "You should still be able to talk."], "Hold the rail if you feel wobbly. Never run if it feels too fast."),
+       W("Tall walk", ["Turn the speed back down.", "Walk tall and easy. Breathe slowly.", "Get ready to step off."], "Press stop and wait for the belt to stop before you step off."),
+       "Calf raises", "Standing quad stretch", "Hamstring stretch", "Wall calf stretch"], MIN]
+    ].forEach(function (d) {
+      var mv = d[5].map(function (n) { return typeof n === "string" ? M[n] : n; }).filter(Boolean); if (mv.length < 4) return;
+      var p = { id: d[0], name: d[1], place: d[2], gear: d[3], desc: d[4], moves: mv }; if (d[6]) { p.noWarm = d[6].noWarm; p.work = d[6].work; p.rest = d[6].rest; }
+      LIB.push(p);
+    });
+  })();
   // Credited link cards. They open YouTube (the official site) in a new tab. We never download or re-upload videos.
   var YT = {
     bedroom: [["20 Min Full Body Workout, Beginner Version", "Pamela Reif", "No equipment, no talking, just follow along. Great music, clean moves.", "Pamela Reif 20 MIN FULL BODY WORKOUT Beginner Version No Equipment"],
@@ -4754,20 +4800,26 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     "Bird dog": "ba", "Wall angels": "bs", "Prone Y-T-W raises": "b", "Good mornings": "bg", "Mountain climbers": "ac", "Side plank (knees down)": "a", "Reverse crunch": "a", "Heel taps": "a", "Chair dips": "r", "Incline push-ups": "r", "Arm circles": "r", "Shadow boxing": "rc", "High knees": "cg", "Butt kicks": "c", "Beginner burpee": "cga", "Calf raises": "g", "Step jacks": "c", "Reverse lunges": "g", "Skater steps": "cg", "Star jumps": "c", "Child's pose": "s", "Cobra stretch": "s", "Cross-body shoulder stretch": "s", "Standing quad stretch": "s", "Chest opener stretch": "s"
   };
   var CB_PLACES = [["bedroom", "🛏️ Bedroom", "No gear"], ["park", "🌳 Park", "Bench + grass"], ["gym", "🏋️ Gym", "Machines + weights"]];
-  var CB_FOCUS = [["full", "🌟 Full body", "", ""], ["g", "🦵 Legs + glutes", "", "g"], ["a", "🔥 Abs + core", "", "a"],
+  var CB_FOCUS = [["full", "🌟 All workouts", "", ""], ["g", "🦵 Legs + glutes", "", "g"], ["a", "🔥 Abs + core", "", "a"],
     ["r", "💪 Arms + chest", "", "r"], ["b", "🧍 Back + posture", "", "b"], ["c", "❤️ Cardio", "", "c"], ["s", "🧘 Stretch", "", "s"]];
   // Library merge (2026-12-07, Yvonne): every ready plan has places + focus, so the Library filters by "Where are you" + "What to train".
-  var LIB_TAG = { bedroom: ["bedroom", "full"], park: ["park", "full"], gym: ["gym", "full"], gyma: ["gym", "full gb"], gymb: ["gym", "full gb"], afterstretch: ["gym", "s"],
-    core: ["bedroom park gym", "a"], posture: ["bedroom park gym", "b"], arms: ["bedroom park", "r"], cardio: ["bedroom park gym", "c"], styles: ["bedroom park gym", "full c"],
-    fun: ["bedroom park", "full c"], groove: ["bedroom park gym", "c"], classic: ["bedroom park gym", "full"],
-    legs: ["bedroom park", "g"], gymlegs: ["gym", "g"], gymupper: ["gym", "r b"], abs: ["bedroom park gym", "a"], sweat: ["bedroom park", "c full"],
-    backstrong: ["bedroom park gym", "b"], wakeup: ["bedroom", "full s"], bedtime: ["bedroom", "s"], parkstretch: ["park", "s"] };
+  // ONE PLACE PICKER (2026-12-09): each ready plan lists the places from "Where are you today?" it fits (first = its own place), then its focus.
+  var LIB_TAG = { bedroom: ["home living travel", "full"], park: ["park", "full"], gym: ["gym", "full"], gyma: ["gym", "full gb"], gymb: ["gym", "full gb"], afterstretch: ["gym", "s"],
+    core: ["home living garden park gym travel beach", "a"], posture: ["home living garden park gym travel", "b"], arms: ["home living travel", "r"], cardio: ["home living garden park gym beach court", "c"], styles: ["home living garden park gym beach", "full c"],
+    fun: ["garden living park beach", "full c"], groove: ["home living garden park gym beach school court", "c"], classic: ["home living garden park gym school court stairs beach street treadmill", "full"],
+    legs: ["home living garden park gym travel", "g"], gymlegs: ["gym", "g"], gymupper: ["gym", "r b"], abs: ["home living garden park gym travel beach", "a"], sweat: ["home living garden park gym beach", "c full"],
+    backstrong: ["home living garden park gym travel", "b"], wakeup: ["home living travel garden", "full s"], bedtime: ["home living travel", "s"], parkstretch: ["park garden", "s"],
+    living: ["living garden", "full g"], hotel: ["travel home living", "full g"], garden: ["garden park beach", "full c"], school: ["school home living", "full g"], schoolstretch: ["school travel home living street", "s"],
+    court: ["court park beach garden", "c g"], stairs: ["stairs", "full g"], stairs2: ["stairs", "c g"], poolwarm: ["pool beach", "s r"], poolstrong: ["pool school travel home", "full r"], poolcool: ["pool beach", "s"],
+    beach: ["beach garden park", "full c"], street: ["street park court beach", "c"], runstretch: ["street treadmill park court", "s"], treadmill: ["treadmill gym", "full c"], treadwalk: ["treadmill gym", "c"] };
+  function libSpot() { return spotFor(S.answers || {}); }
+  function libAt(q, sp) { var t = LIB_TAG[q.id]; return !q.hidden && !!t && t[0].split(" ").indexOf(sp) >= 0; }
+  function libSorted(sp) { return LIB.filter(function (q) { return libAt(q, sp); }).sort(function (a, b) { return (LIB_TAG[a.id][0].split(" ")[0] === sp ? 0 : 1) - (LIB_TAG[b.id][0].split(" ")[0] === sp ? 0 : 1); }); }
+  function libFocusOk(q, f) { return f === "full" || LIB_TAG[q.id][1].indexOf(f) >= 0; }
   var libMode = "plans";
-  function libFits(q, c) { var t = LIB_TAG[q.id]; if (!t) return c.focus === "full"; return t[0].indexOf(c.place) >= 0 && (c.focus === "full" ? t[1].indexOf("full") >= 0 : t[1].indexOf(c.focus) >= 0); }
-  function libList() { var c = cbData(); var l = LIB.filter(function (q) { return !q.hidden && libFits(q, c); });
-    if (!l.length) l = LIB.filter(function (q) { var t = LIB_TAG[q.id]; return !q.hidden && t && t[0].indexOf(c.place) >= 0 && t[1].indexOf("full") >= 0; }); return l; }
+  function libList() { var c = cbData(), all = libSorted(libSpot()), l = all.filter(function (q) { return libFocusOk(q, c.focus); }); return l.length ? l : all; } // never empty
   var CB_MINS = [5, 10, 15, 20];
-  function cbData() { S.custom = S.custom || {}; var c = S.custom; if (!c.place || !MOVES[c.place]) c.place = placeFor(S.answers); if (!c.focus) c.focus = "full"; if (!c.mins) c.mins = 10; return c; }
+  function cbData() { S.custom = S.custom || {}; var c = S.custom; c.place = placeFor(S.answers); if (!c.focus) c.focus = "full"; if (!c.mins) c.mins = 10; return c; }
   function cbPool(place, focus) {
     var pool = MOVES[place].slice();
     function add(m) { if (m && !pool.some(function (x) { return x[0] === m[0]; })) pool.push(m); }
@@ -4813,10 +4865,13 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function cbOpt(group, val, title, sub, on) { return '<button class="cb-opt" data-' + group + '="' + val + '" aria-pressed="' + on + '"><b>' + title + '</b><small>' + sub + '</small></button>'; }
   function renderCustom() {
     var c = cbData();
-    $("cbPlace").innerHTML = CB_PLACES.map(function (o) { return cbOpt("cbp", o[0], o[1], o[2], c.place === o[0]); }).join("");
-    $("cbFocus").innerHTML = CB_FOCUS.map(function (o) { return cbOpt("cbf", o[0], o[1], o[2], c.focus === o[0]); }).join("");
+    var sp = libSpot(), sf = SPOT_FIT[sp] || SPOT_FIT.home, here = libSorted(sp);
+    var fo = CB_FOCUS.filter(function (o) { return o[0] === "full" || here.some(function (q) { return libFocusOk(q, o[0]); }); }); // only what this place has
+    if (!fo.some(function (o) { return o[0] === c.focus; })) c.focus = "full";
+    $("cbAt").innerHTML = '<span>📍 Workouts for</span><b>' + sf.e + ' ' + sf.l + '</b><button class="linkish" type="button" data-cb-where>Change place</button>';
+    $("cbFocus").innerHTML = fo.map(function (o) { return cbOpt("cbf", o[0], o[1], o[2], c.focus === o[0]); }).join("");
     $("cbMins").innerHTML = CB_MINS.map(function (m) { return cbOpt("cbm", m, m + " min", "", c.mins === m); }).join("");
-    var blk = cbBuild(), fName = CB_FOCUS.filter(function (o) { return o[0] === c.focus; })[0][1], pName = CB_PLACES.filter(function (o) { return o[0] === c.place; })[0][1];
+    var blk = cbBuild(), fName = CB_FOCUS.filter(function (o) { return o[0] === c.focus; })[0][1], pName = sf.e + " " + sf.l;
     var few = c.focus !== "full" && cbPool(c.place, c.focus).main.length < 4;
     $("cbPrev").innerHTML = '<div class="cb-prev-top"><div><div class="eyebrow">Your workout</div><h2>' + fName + ' · ' + pName + '</h2>' +
       '<p class="note" style="margin:4px 0 0">' + blk.moves.length + ' moves · ' + c.mins + ' min · ' + blk.work + 's on / ' + blk.rest + 's rest' + (few ? '<br>➕ Bonus moves fill in for nearby muscles.' : '') + '</p></div>' +
@@ -4826,7 +4881,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   $("wCustom").addEventListener("click", function (e) {
     var b, c = cbData();
-    if ((b = e.target.closest("[data-cbp]"))) { c.place = b.getAttribute("data-cbp"); save(); renderCustom(); renderLib(); return; }
+    if (e.target.closest("[data-cb-where]")) { var wb = $("whereBox"); wb.classList.add("all"); renderWhere(); window.scrollTo({ top: Math.max(0, wb.getBoundingClientRect().top + window.pageYOffset - 110), behavior: "smooth" }); return; }
     if ((b = e.target.closest("[data-cbf]"))) { c.focus = b.getAttribute("data-cbf"); save(); renderCustom(); renderLib(); return; }
     if ((b = e.target.closest("[data-lm]"))) { libMode = b.getAttribute("data-lm"); renderLib(); return; }
     if ((b = e.target.closest("[data-cbm]"))) { c.mins = +b.getAttribute("data-cbm"); save(); renderCustom(); return; }
@@ -4859,6 +4914,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       return '<article class="mcard"><div class="mfig"><span class="num">0' + (i + 1) + '</span>' + figSvg(m[1]) + fvHtml(m[1]) + '</div><div class="mbody"><h3>' + m[0] + '</h3>' + musHtml(m[0]) + '<ol>' +
         m[2].map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ol><div class="safe"><b>Careful:</b> ' + m[3] + '</div></div></article>';
     }).join("");
+    var ytL = $("ytList"), ytOn = !!(YT[p.id] || []).length; ytL.hidden = !ytOn; ytL.previousElementSibling.hidden = !ytOn; ytL.previousElementSibling.previousElementSibling.hidden = !ytOn;
     $("ytList").innerHTML = (YT[p.id] || []).map(function (v) {
       return '<a class="ytcard" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(v[3]) + '" target="_blank" rel="noopener noreferrer">' +
         '<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>' +
@@ -5300,9 +5356,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (misEasy()) { var e = misEasy(), k = misEasyKey(e); o.push("easy:" + k); if (e.r !== "injured") { o.push("easy:" + (k === "calm" ? "yoga" : "calm")); if (e.r !== "period" || true) o.push("walk"); } return o; }
     var st = progState(); if (st && !st.finished) o.push("prog");
     plan.forEach(function (b) { o.push("card:" + b.id); });
-    var home = placeFor(S.answers), pl = (S.answers && S.answers.places) || [home], gym = pl.indexOf("gym") >= 0 || home === "gym";
-    var ORDER = [home, "core", "cardio", "arms", "posture", "classic", "fun", "groove", "styles", "bedroom", "park", "gym", "gyma", "gymb", "afterstretch"];
-    LIB.filter(function (q) { return !q.hidden && (gym || !/^(gym|gyma|gymb|gymlegs|gymupper|afterstretch)$/.test(q.id)); }).sort(function (a, b) { var x = ORDER.indexOf(a.id), y = ORDER.indexOf(b.id); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }).forEach(function (q) { o.push("lib:" + q.id); });
+    libSorted(libSpot()).forEach(function (q) { o.push("lib:" + q.id); }); // ONE PLACE PICKER: only workouts for where you are today
     o.push("walk");
     return o;
   }
@@ -5434,7 +5488,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   // Camera bonus: +1 per good rep, +5 for every 5 good reps in a row. Saved per day in S.days[day].pts (synced with the days).
   // The check-in score is now called "Day score", so only one thing is called Glow.
   var PT_PER5 = { 1: 25, 2: 50, 3: 100 };
-  var LIB_STARS = { legs: 2, gymlegs: 3, gymupper: 3, abs: 2, sweat: 3, backstrong: 1, wakeup: 1, bedtime: 1, parkstretch: 1, bedroom: 1, park: 2, gym: 2, gyma: 3, gymb: 3, afterstretch: 1, sore: 1, core: 2, posture: 1, arms: 2, cardio: 3, styles: 2, fun: 2, groove: 2, classic: 2 };
+  var LIB_STARS = { legs: 2, gymlegs: 3, gymupper: 3, abs: 2, sweat: 3, backstrong: 1, wakeup: 1, bedtime: 1, parkstretch: 1, bedroom: 1, park: 2, gym: 2, gyma: 3, gymb: 3, afterstretch: 1, sore: 1, core: 2, posture: 1, arms: 2, cardio: 3, styles: 2, fun: 2, groove: 2, classic: 2, living: 2, hotel: 2, garden: 2, school: 2, schoolstretch: 1, court: 3, stairs: 2, stairs2: 3, poolwarm: 1, poolstrong: 2, poolcool: 1, beach: 3, street: 2, runstretch: 1, treadmill: 2, treadwalk: 2 };
   var PROG_STARS = { kick7: 1, stretch14: 1, push14: 2, gym21: 3, sleep7: 1, glow30: 1 };
   var LOG_STARS = { sport: 2, pe: 2, walk: 1, dance: 2, play: 1 };
   var WK_STARS = { walk: 1, run: 2, hike: 2, treadmill: 2 };
