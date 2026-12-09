@@ -1067,6 +1067,11 @@ body.member .me-btn { display: inline-flex; }
 nav.tabs .me-btn, header.top .me-btn { width: 42px !important; height: 42px !important; min-width: 42px; padding: 0 !important; border-radius: 50% !important; border: 2px solid #9AD800 !important; background: #fff !important; margin-left: 8px; }
 nav.tabs .me-btn svg { width: 100% !important; height: 100% !important; }
 .me-btn:focus-visible { outline: 3px solid #00B8E6; outline-offset: 2px; }
+#vProfile { max-width: 720px; margin-inline: auto; }
+.pp-head { display: flex; align-items: center; gap: 12px; }
+.pp-head h2 { margin: 0; }
+.pp-back { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--edge, #CFE3EE); background: #fff; font-size: 1.3rem; font-weight: 800; cursor: pointer; flex: none; }
+body.touring header.top { z-index: 902; }
 .move-ta { width: 100%; box-sizing: border-box; border: 2px solid #B6FF00; border-radius: 12px; padding: 10px; font: inherit; font-size: .85rem; resize: vertical; word-break: break-all; }
 .fc-how { background: #F3FFE0; border: 2px solid #B6FF00; border-radius: 16px; padding: 10px 14px; font-size: .9rem; }
 .fc-how ol { margin: 6px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
@@ -2344,6 +2349,12 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     </div>
   </section>
 
+  <!-- 2026-12-09 Yvonne: the profile button (top right) opens its own page: profile, account, settings. Not inside Progress. -->
+  <section id="vProfile" class="stack" hidden>
+    <div class="pp-head"><button class="pp-back" id="ppBack" type="button" aria-label="Back">←</button><h2>My profile</h2></div>
+    <div class="pp-cards stack" id="ppCards"></div>
+  </section>
+
   <footer class="legal">Novamo is for teens 13+. This app is not medical advice. Talk to a parent and a doctor before starting a new workout, and stop if anything hurts.</footer>
 </main>
 
@@ -2759,7 +2770,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
       ["Your goal", goalsLabel(a) + (a.customNote && a.custom ? ". " + a.customNote : "")],
       ["Where", LABEL[a.place] + (a.place === "gym" ? (ageBand(a) === "young" ? ". Bodyweight moves and easy machines." : ". Light weights and easy machines.") : a.place === "mix" ? ". Tap where you are each day and your plan fits it." : ". No gear needed.")].map(function (x, k) { return k === 1 && a.place === "mix" ? placesLabel(a) + ". Tap where you are each day and your plan fits it." : x; }),
       ["Each day", p.length + (p.length === 1 ? " mission" : " missions") + " of 5 minutes, plus a quick warm-up and cool-down. " + t[0] + " sec on, " + t[1] + " sec rest."],
-      ["Daily goal", "From your quiz answer. Change it in Progress, Settings: 10 to 60 minutes. Workouts, PE, sports and walks all count. The WHO aim is 60."],
+      ["Daily goal", "From your quiz answer. Change it in your profile (top right), Settings: 10 to 60 minutes. Workouts, PE, sports and walks all count. The WHO aim is 60."],
       ["This week", "Up to " + (a.mins * 7) + " minutes if you go every day. Missing a day is okay."],
       ["First move", p[0].moves[0].name + ". " + p[0].moves[0].tip],
       ["Safety net", "You start with 1 Streak Saver. It protects your streak if you miss a day."]
@@ -5863,12 +5874,13 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-pw-eye]"); if (!b) return; var i = $(b.getAttribute("data-pw-eye")); if (!i) return; var show = i.type === "password"; i.type = show ? "text" : "password"; b.setAttribute("aria-pressed", String(show)); b.setAttribute("aria-label", show ? "Hide password" : "Show password"); b.textContent = show ? "🙈" : "👁️"; i.focus(); });
   // ---------- APP TOUR (2026-12-09, Yvonne): after the quiz, a short skippable tour of the tabs, then Home with the Start button ----------
   var TOUR = [
-    { ic: "👋", h: "Welcome to Novamo!", p: "Quick tour? 5 taps, about 20 seconds." },
+    { ic: "👋", h: "Welcome to Novamo!", p: "Quick tour? 6 taps, about 20 seconds." },
     { t: "tabHome", ic: "🏠", h: "Home", p: "Your streak, water and check-in. Tap Start when you're ready to move." },
     { t: "tabToday", ic: "⚡", h: "Workouts", p: "Today's plan. Tap \"Where are you today?\" and it fits where you are." },
     { t: "tabFood", ic: "🥗", h: "Food", p: "Easy food swaps and recipes. No calorie counting." },
     { t: "tabGuide", ic: "💬", h: "Guide", p: "Ask anything about your body, food, sleep or feelings." },
-    { t: "tabMe", ic: "📈", h: "Progress", p: "Your streak, badges, friends and Settings." }
+    { t: "tabMe", ic: "📈", h: "Progress", p: "Your streak, badges, friends and rankings." },
+    { q: "[data-me-btn]", ic: "🙂", h: "Your profile", p: "Tap your picture at the top right for your profile, account and Settings." }
   ], tourI = -1;
   function tourBlocked() { return !!document.querySelector(".move-modal:not([hidden])") || document.documentElement.classList.contains("gated") || ($("tabs") && $("tabs").hidden); }
   function tourMaybe() {
@@ -5889,7 +5901,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (!$("tourDim")) { var d = document.createElement("div"); d.id = "tourDim"; d.className = "tour-dim"; document.body.appendChild(d); }
     var c = $("tourCard"); if (!c) { c = document.createElement("div"); c.id = "tourCard"; c.className = "tour-card"; c.setAttribute("role", "dialog"); c.setAttribute("aria-modal", "true"); c.setAttribute("aria-label", "App tour"); document.body.appendChild(c); }
     document.querySelectorAll(".tour-hi").forEach(function (x) { x.classList.remove("tour-hi"); });
-    var tg = st.t && $(st.t), last = tourI === TOUR.length - 1;
+    var tg = st.t ? $(st.t) : st.q ? Array.prototype.filter.call(document.querySelectorAll(st.q), function (x) { return x.getBoundingClientRect().width > 0; })[0] : null, last = tourI === TOUR.length - 1;
     if (tg) tg.classList.add("tour-hi");
     c.innerHTML = '<div class="tour-ic">' + st.ic + '</div><h3>' + st.h + '</h3><p>' + st.p + '</p>' +
       '<div class="tour-acts"><div class="tour-dots">' + TOUR.map(function (_, k) { return '<i class="' + (k === tourI ? "on" : "") + '"></i>'; }).join("") + '</div>' +
@@ -5915,7 +5927,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     var e = $("gateMail").value.trim(); if (!/^\S+@\S+\.\S+$/.test(e)) { gateMsg("Type your email first, then tap Forgot password."); return; }
     fbLoad().then(function () { return FB.auth.sendPasswordResetEmail(e); }).then(function () { gateMsg("Check your email for a link to make a new password."); }, function (er) { gateMsg(MAIL_ERR[er && er.code] || "Could not send the email. Try again."); });
   });
-  $("gateSkip").addEventListener("click", function () { var f = GATE_FORCE; GATE_FORCE = false; if (f && !S.answers) { gatePaint(); return; } S.skipAcct = todayKey(); save(); gatePaint(); toast("No problem! You can sign in anytime on Progress."); });
+  $("gateSkip").addEventListener("click", function () { var f = GATE_FORCE; GATE_FORCE = false; if (f && !S.answers) { gatePaint(); return; } S.skipAcct = todayKey(); save(); gatePaint(); toast("No problem! You can sign in anytime: tap your picture at the top right."); });
   $("gateRedo").addEventListener("click", function () { $("redoQuiz") && $("redoQuiz").click(); });
   if (CLOUD_OK) fbLoad().catch(function () { FB.failed = true; gatePaint(); });
 
@@ -6355,8 +6367,8 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (!S.ageOk) v = "welcome"; else if (!S.answers && v !== "quiz" && v !== "welcome") v = "quiz";
     if ($("goToday")) $("goToday").textContent = S.answers ? "Start today's plan" : "Finish my quiz";
     $("vWelcome").hidden = v !== "welcome"; $("vQuiz").hidden = v !== "quiz";
-    $("vToday").hidden = v !== "today"; $("vMe").hidden = v !== "me"; $("vFood").hidden = v !== "food"; $("vGuide").hidden = v !== "guide";
-    $("tabs").hidden = !(v === "today" || v === "me" || v === "food" || v === "guide" || (v === "welcome" && S.ageOk && S.answers));
+    $("vToday").hidden = v !== "today"; $("vMe").hidden = v !== "me"; if ($("vProfile")) $("vProfile").hidden = v !== "profile"; $("vFood").hidden = v !== "food"; $("vGuide").hidden = v !== "guide";
+    $("tabs").hidden = !(v === "today" || v === "me" || v === "profile" || v === "food" || v === "guide" || (v === "welcome" && S.ageOk && S.answers));
     $("ageCard").hidden = !!S.ageOk; $("homeGo").hidden = !S.ageOk; document.body.classList.toggle("member", !!(S.ageOk && S.answers)); // SIMPLE LAYOUT
     $("homeCi").hidden = !(S.ageOk && S.answers); if (typeof waterPaint === "function") waterPaint(); if (v === "welcome" && S.answers) renderHomeCi(); if (v === "welcome" || v === "today") progPaint();
     $("tabHome").setAttribute("aria-current", v === "welcome" ? "page" : "false");
@@ -6367,7 +6379,8 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     $("tabGuide").setAttribute("aria-current", v === "guide" ? "page" : "false");
     if (v === "quiz") renderQuiz();
     if (v === "today") { renderToday(); renderWorkouts(); renderLog(); }
-    if (v === "me") renderMe();
+    if (v === "me" || v === "profile") renderMe();
+    document.querySelectorAll("[data-me-btn]").forEach(function (b) { b.setAttribute("aria-current", v === "profile" ? "page" : "false"); });
     if (v === "food") renderFood();
     if (v === "guide") { renderGuide(); var ggn = 0; (S.myQuestions || []).forEach(function (q) { if (q.ans && !q.seen) { q.seen = true; ggn++; } }); if (ggn) { save(); ggBadge(); } }
     $("topStreakNum").textContent = streak(); $("navStreak").textContent = streak(); $("homeStreak").textContent = streak();
@@ -9025,7 +9038,19 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
   // ---- my profile card ----
   var profDraft = null;
   function meBtnPaint() { var h = ""; try { h = avatarSvg(myAv()); } catch (e) { h = "👤"; } document.querySelectorAll("[data-me-btn]").forEach(function (b) { b.innerHTML = h; }); }
-  document.addEventListener("click", function (e) { if (!e.target.closest("[data-me-btn]")) return; show("me"); setTimeout(function () { var c = $("profCard"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); });
+  var PP_BACK = "welcome";
+  (function ppMove() { // move profile, account, settings, my plan, start over from Progress into the Profile page (before the Progress folds are made)
+    var box = $("ppCards"); if (!box) return;
+    var want = ["profCard", "acctCard", "setCard"].map(function (id) { return $(id); });
+    Array.prototype.forEach.call(document.querySelectorAll("#vMe > .card"), function (c) { var e = c.querySelector(".eyebrow"), t = e ? e.textContent.trim() : ""; if (t === "My plan" || t === "Start over") want.push(c); });
+    want.forEach(function (c) { if (c) box.appendChild(c); });
+  })();
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#ppBack")) { show(PP_BACK || "welcome"); return; }
+    if (!e.target.closest("[data-me-btn]")) return;
+    var cur = ["welcome", "today", "me", "food", "guide"].filter(function (v) { var el = $({ welcome: "vWelcome", today: "vToday", me: "vMe", food: "vFood", guide: "vGuide" }[v]); return el && !el.hidden; })[0];
+    if (cur) PP_BACK = cur; show("profile");
+  });
   setTimeout(meBtnPaint, 0);
   function profRender() {
     meBtnPaint();
@@ -9127,7 +9152,7 @@ body.member .hh-txt h1 { font-size: clamp(2rem, 8vw, 3.4rem); }
     if (b.hasAttribute("data-onbav")) { ONB.base = b.getAttribute("data-onbav"); onbPaint(); return; }
     if (b.hasAttribute("data-onbcol")) { ONB.color = b.getAttribute("data-onbcol"); onbPaint(); return; }
     var a = b.getAttribute("data-onb");
-    if (a === "skip") { S.onbDone = 1; delete S.nickQ; save(); onbClose(); toast("No problem! Make your profile any time on Progress."); }
+    if (a === "skip") { S.onbDone = 1; delete S.nickQ; save(); onbClose(); toast("No problem! Make your profile any time: tap your picture at the top right."); }
     else if (a === "back") { ONB.step = 1; onbPaint(); }
     else if (a === "done") onbFinish();
     else if (a === "next") {
