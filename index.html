@@ -1631,6 +1631,8 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
 .mis-pick button small { color: var(--muted); font-weight: 600; } .mis-pick button[disabled] { opacity: .45; }
 .mis-why { display: grid; gap: 6px; padding: 12px; border-radius: 14px; background: var(--soft); } .mis-why small { color: var(--muted); }
 .mis-easy { padding: 10px 12px; border-radius: 14px; background: #EFE9FF; font-size: .95rem; }
+.mis-gg { display: grid; gap: 8px; } .mis-gg .gg-d { margin: 0; }
+.set-hint { display: block; width: 100%; font-size: 12px; color: var(--muted); margin-top: 2px; }
 .mis-pts { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 15px; margin: -2px 0 10px; }
 .mis-pts span { color: var(--muted, #667); font-size: 13px; }
 .stars { color: #f5a400; letter-spacing: 1px; white-space: nowrap; }
@@ -1648,6 +1650,25 @@ html.onb-lock, html.onb-lock body { overflow: hidden; }
 .lq-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
 .lq-chips button { border: 1px solid var(--edge); background: #fff; border-radius: 99px; padding: 6px 12px; font: inherit; font-weight: 700; color: var(--ink, #111); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 160ms var(--ease-out); }
 .lq-sum { font-size: 14px; color: var(--muted); margin: 0; }
+/* LIBRARY v2 part 2 (2026-12-11): place tabs + make my own */
+.lp-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.lp-tabs button { border: 1px solid var(--edge); background: #fff; border-radius: 99px; padding: 8px 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 160ms var(--ease-out); }
+.lp-tabs button[aria-pressed="true"] { background: #B6FF00; border-color: #8CC800; }
+.lp-tabs button:active { transform: scale(0.97); }
+.lp-note { margin: 0; font-size: 14px; color: var(--muted); }
+.lq-own { justify-self: start; width: auto; }
+#cbOwn > .lq-back { justify-self: start; align-self: flex-start; width: auto; margin-bottom: 8px; }
+@media (prefers-reduced-motion: reduce) { .lp-tabs button { transition: none; } .lp-tabs button:active { transform: none; } }
+/* LIBRARY v2 part 1: browse by type (2026-12-11) */
+.lq-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.lq-tile { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; padding: 12px; border: 1px solid var(--edge); border-radius: 16px; background: #fff; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 160ms var(--ease-out); }
+.lq-tile span { grid-row: span 2; font-size: 1.5rem; } .lq-tile b { font-size: 15px; } .lq-tile small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.lq-tile:active, .lq-back:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .lq-tile:hover { border-color: #00C2EC; } }
+.lq-crumb { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+.lq-crumb .linkish { font-size: 14px; }
+.lq-back { border: 1px solid var(--edge); background: #fff; border-radius: 99px; padding: 8px 14px; font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 160ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .lq-tile, .lq-back { transition: none; } .lq-tile:active, .lq-back:active { transform: none; } }
 .lq-res li { align-items: center; } .lq-res .lq-txt { flex: 1; display: grid; gap: 2px; min-width: 0; }
 .lq-res .lq-btns { display: flex; gap: 6px; flex: none; }
 .lq-res i.lq-far { font-style: normal; font-size: 12px; color: #8A5A00; }
@@ -2279,6 +2300,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
           <button data-lm="own" aria-pressed="false">🧩 Make my own</button>
         </div>
         <div class="card cb-prev" id="cbOwn" hidden>
+          <button class="lq-back" type="button" data-cb-back>‹ Back to ready workouts</button>
           <div class="cb-step" style="margin-top:0"><h3>⏱️ How long?</h3></div>
           <div class="cb-opts cb-time" id="cbMins" role="group" aria-label="How long"></div>
           <div id="cbPrev" class="stack" style="gap:14px"></div>
@@ -2518,10 +2540,11 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     </div>
     <div class="card stack set-card" id="setCard">
       <div class="eyebrow">Settings</div>
-      <h3>Goal, voice, mat</h3>
+      <h3>Goal, voice, mat, level</h3>
       <div class="set-row"><b>🎯 Daily move goal</b><div class="goal-pick" id="goalPick" role="group" aria-label="My daily goal"></div></div>
       <div class="set-row"><b>🔊 Coach voice</b><div class="set-opts" id="setVoice" role="group" aria-label="Coach voice"></div></div>
       <div class="set-row"><b>🧘 Floor moves</b><div class="set-opts" id="setMat" role="group" aria-label="Floor moves"></div></div>
+      <div class="set-row"><b>💪 My level</b><div class="set-opts" id="setLvl" role="group" aria-label="My level"></div></div>
       <div class="set-row"><b>📝 My quiz answers</b><div class="set-opts"><button type="button" class="set-b" data-set="quiz">Change my answers</button></div></div>
     </div>
     <div class="card stack">
@@ -3319,6 +3342,12 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       ["Skier swings", "c", "Swing your arms up, then hinge back and swing them past your hips, like a skier."],
       ["Arm scissors", "r", "Arms straight out wide, then cross them in front of your chest. Switch which arm is on top."],
       ["Prone swimmers", "b", "Lie on your tummy. Lift the opposite arm and leg a little and switch, like swimming."],
+      ["Lateral raises", "r", "Arms straight, lift them out to the sides up to shoulder height. Lower slowly."],
+      ["Plank up-downs", "r", "From a forearm plank, push up one hand at a time to a high plank, then go back down."],
+      ["Standing kickbacks", "g", "Hands on hips. Push one leg straight back and squeeze your glute. Switch legs halfway."],
+      ["Lunge jumps", "e", "Low lunge, jump up, switch legs in the air and land softly in a lunge."],
+      ["Curtsy lunges", "g", "Step one leg back and across behind the other, like a curtsy. Bend both knees, then stand. Switch legs halfway."],
+      ["Tuck jumps", "e", "Small squat, jump up and pull both knees to your chest. Land softly."],
       ["Child's pose", "f", "Kneel, sit back on your heels, reach your arms forward."],
       ["Cobra stretch", "f", "Lie on your tummy, gently lift your chest."],
       ["Cross-body shoulder stretch", "f", "Pull one arm across your chest. Switch sides."],
@@ -3393,6 +3422,12 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       ["Skier swings", "c", "Swing your arms up, then hinge back and swing them past your hips, like a skier."],
       ["Arm scissors", "r", "Arms straight out wide, then cross them in front of your chest. Switch which arm is on top."],
       ["Prone swimmers", "b", "Lie on your tummy. Lift the opposite arm and leg a little and switch, like swimming."],
+      ["Lateral raises", "r", "Arms straight, lift them out to the sides up to shoulder height. Lower slowly."],
+      ["Plank up-downs", "r", "From a forearm plank, push up one hand at a time to a high plank, then go back down."],
+      ["Standing kickbacks", "g", "Hands on hips. Push one leg straight back and squeeze your glute. Switch legs halfway."],
+      ["Lunge jumps", "e", "Low lunge, jump up, switch legs in the air and land softly in a lunge."],
+      ["Curtsy lunges", "g", "Step one leg back and across behind the other, like a curtsy. Bend both knees, then stand. Switch legs halfway."],
+      ["Tuck jumps", "e", "Small squat, jump up and pull both knees to your chest. Land softly."],
       ["Skater steps", "e", "Hop side to side like a speed skater."],
       ["Star jumps", "ec", "Crouch, then jump into a big star."],
       ["Cross-body shoulder stretch", "f", "Pull one arm across your chest. Switch sides."],
@@ -3477,6 +3512,12 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       ["Skier swings", "c", "Swing your arms up, then hinge back and swing them past your hips, like a skier."],
       ["Arm scissors", "r", "Arms straight out wide, then cross them in front of your chest. Switch which arm is on top."],
       ["Prone swimmers", "b", "Lie on your tummy. Lift the opposite arm and leg a little and switch, like swimming."],
+      ["Lateral raises", "r", "Arms straight, lift them out to the sides up to shoulder height. Lower slowly."],
+      ["Plank up-downs", "r", "From a forearm plank, push up one hand at a time to a high plank, then go back down."],
+      ["Standing kickbacks", "g", "Hands on hips. Push one leg straight back and squeeze your glute. Switch legs halfway."],
+      ["Lunge jumps", "e", "Low lunge, jump up, switch legs in the air and land softly in a lunge."],
+      ["Curtsy lunges", "g", "Step one leg back and across behind the other, like a curtsy. Bend both knees, then stand. Switch legs halfway."],
+      ["Tuck jumps", "e", "Small squat, jump up and pull both knees to your chest. Land softly."],
       ["Child's pose", "f", "Kneel, sit back on your heels, reach your arms forward."],
       ["Cobra stretch", "f", "Lie on your tummy, gently lift your chest."],
       ["Cross-body shoulder stretch", "f", "Pull one arm across your chest. Switch sides."],
@@ -3574,7 +3615,10 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     "Single-leg deadlift": "sldl", "Split squats": "splitsq",
     "Pulse squats": "pulsesq", "Wood chops": "woodchop",
     "Standing side crunch": "sidecrunch", "Skier swings": "skier",
-    "Arm scissors": "armsciss", "Prone swimmers": "swimmers"
+    "Arm scissors": "armsciss", "Prone swimmers": "swimmers",
+    "Lateral raises": "latraise", "Plank up-downs": "updown",
+    "Standing kickbacks": "kickback", "Lunge jumps": "lungejump",
+    "Curtsy lunges": "curtsy", "Tuck jumps": "tuckjump"
   };
   var BLOCK_NAMES = {
     strength: ["Strong start", "Power up", "Hold it steady"],
@@ -3595,7 +3639,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function dayNum() { var d = new Date(); return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
   // Plan fixes (2026-11-26, Yvonne): answers change the plan, favorite way to move shows up, swap any move, no-mat mode.
   function findMove(name) { var all = MOVES.bedroom.concat(MOVES.park, MOVES.gym); for (var i = 0; i < all.length; i++) if (all[i][0] === name) return all[i]; return null; }
-  var ANYWHERE = { "Arm scissors": 1, "Standing side crunch": 1, "Skier swings": 1, "Pulse squats": 1, "Wood chops": 1, "Single-leg deadlift": 1, "Split squats": 1, "Prisoner squats": 1, "Uppercuts": 1, "Glute bridge march": 1, "Pike push-ups": 1, "Plank to down dog": 1, "Squat to calf raise": 1, "Standing knee hug": 1, "Lying leg raises": 1, "Bicycle crunch": 1, "Hollow hold": 1, "Donkey kicks": 1, "Reverse tabletop": 1, "Butterfly stretch": 1, "Standing hip circles": 1, "Push-ups": 1, "Seated forward fold": 1, "Figure-4 glute stretch": 1, "Wall lat stretch": 1, "Wall calf stretch": 1, "Knee hug": 1, "Side arm raises": 1, "Toy soldiers": 1, "Plank shoulder taps": 1, "Standing cross crunch": 1, "Single-leg balance": 1, "Side leg raises": 1, "Overhead punches": 1, "Seal jacks": 1, "Fast feet": 1, "Triangle pose": 1, "Flutter kicks": 1, "Step touch": 1, "Ski hops": 1, "Standing side bend": 1, "Knee strikes": 1, "Breaststroke arms": 1, "Chair pose": 1, "Side kicks": 1, "Downward dog": 1, "Inchworm": 1, "Pretend jump rope": 1, "Sumo squats": 1, "Grapevine": 1, "Front kicks": 1, "Swim strokes": 1, "Warrior 2": 1, "Tree pose": 1, "Frog jumps": 1, "Spider jump": 1, "Crab walk": 1, "Hero landing": 1, "Squats": 1, "Glute bridge": 1, "Plank hold": 1, "Jumping jacks": 1, "Knee push-ups": 1, "Superman": 1, "Side lunges": 1, "Dead bug": 1, "Bear crawl": 1, "Cat and cow": 1, "Toe touch stretch": 1, "Hip flexor stretch": 1, "Mat stretch": 1, "Wall push-ups": 1, "March in place": 1, "Squat jumps": 1, "Side shuffles": 1, "Dance break": 1, "Power pose + breathe": 1,
+  var ANYWHERE = { "Curtsy lunges": 1, "Tuck jumps": 1, "Standing kickbacks": 1, "Lunge jumps": 1, "Standing kickbacks": 1, "Lunge jumps": 1, "Lateral raises": 1, "Arm scissors": 1, "Standing side crunch": 1, "Skier swings": 1, "Pulse squats": 1, "Wood chops": 1, "Single-leg deadlift": 1, "Split squats": 1, "Prisoner squats": 1, "Uppercuts": 1, "Glute bridge march": 1, "Pike push-ups": 1, "Plank to down dog": 1, "Squat to calf raise": 1, "Standing knee hug": 1, "Lying leg raises": 1, "Bicycle crunch": 1, "Hollow hold": 1, "Donkey kicks": 1, "Reverse tabletop": 1, "Butterfly stretch": 1, "Standing hip circles": 1, "Push-ups": 1, "Seated forward fold": 1, "Figure-4 glute stretch": 1, "Wall lat stretch": 1, "Wall calf stretch": 1, "Knee hug": 1, "Side arm raises": 1, "Toy soldiers": 1, "Plank shoulder taps": 1, "Standing cross crunch": 1, "Single-leg balance": 1, "Side leg raises": 1, "Overhead punches": 1, "Seal jacks": 1, "Fast feet": 1, "Triangle pose": 1, "Flutter kicks": 1, "Step touch": 1, "Ski hops": 1, "Standing side bend": 1, "Knee strikes": 1, "Breaststroke arms": 1, "Chair pose": 1, "Side kicks": 1, "Downward dog": 1, "Inchworm": 1, "Pretend jump rope": 1, "Sumo squats": 1, "Grapevine": 1, "Front kicks": 1, "Swim strokes": 1, "Warrior 2": 1, "Tree pose": 1, "Frog jumps": 1, "Spider jump": 1, "Crab walk": 1, "Hero landing": 1, "Squats": 1, "Glute bridge": 1, "Plank hold": 1, "Jumping jacks": 1, "Knee push-ups": 1, "Superman": 1, "Side lunges": 1, "Dead bug": 1, "Bear crawl": 1, "Cat and cow": 1, "Toe touch stretch": 1, "Hip flexor stretch": 1, "Mat stretch": 1, "Wall push-ups": 1, "March in place": 1, "Squat jumps": 1, "Side shuffles": 1, "Dance break": 1, "Power pose + breathe": 1,
     "Bird dog": 1, "Prone Y-T-W raises": 1, "Good mornings": 1, "Mountain climbers": 1, "Side plank (knees down)": 1, "Reverse crunch": 1, "Heel taps": 1, "Arm circles": 1, "Shadow boxing": 1, "High knees": 1, "Butt kicks": 1, "Beginner burpee": 1, "Calf raises": 1, "Step jacks": 1, "Reverse lunges": 1, "Skater steps": 1, "Star jumps": 1, "Child's pose": 1, "Cobra stretch": 1, "Cross-body shoulder stretch": 1, "Standing quad stretch": 1, "Chest opener stretch": 1 };
   function okAt(name, place) { return ANYWHERE[name] || MOVES[place].some(function (m) { return m[0] === name; }); }
   var FAV_MOVES = { dance: ["Dance break", "Side shuffles", "Star jumps", "Step jacks", "Skater steps"], running: ["Short sprints", "Skips", "Fast walk", "March in place", "High knees", "Butt kicks"], sports: ["Side shuffles", "Squat jumps", "Skips", "Short sprints", "Shadow boxing", "High knees", "Skater steps"],
@@ -3633,10 +3677,13 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   FAV_MOVES.home.push("Pulse squats", "Wood chops"); FAV_MOVES.dance.push("Pulse squats"); FAV_MOVES.sports.push("Wood chops"); FAV_MOVES.gymfav.push("Wood chops"); // 2026-12-10 night run 2:37
   FAV_MOVES.home.push("Standing side crunch", "Skier swings"); FAV_MOVES.dance.push("Standing side crunch"); FAV_MOVES.running.push("Skier swings"); FAV_MOVES.sports.push("Skier swings"); // 2026-12-10 night run 3:37
   FAV_MOVES.home.push("Arm scissors", "Prone swimmers"); FAV_MOVES.dance.push("Arm scissors"); FAV_MOVES.yoga.push("Prone swimmers"); FAV_MOVES.sports.push("Arm scissors"); // 2026-12-10 night run 4:37
+  FAV_MOVES.home.push("Lateral raises", "Plank up-downs"); FAV_MOVES.gymfav.push("Plank up-downs", "Lateral raises"); FAV_MOVES.sports.push("Plank up-downs"); FAV_MOVES.yoga.push("Lateral raises"); // 2026-12-11 night run 2:37
+  FAV_MOVES.home.push("Standing kickbacks"); FAV_MOVES.dance.push("Standing kickbacks"); FAV_MOVES.sports.push("Lunge jumps"); FAV_MOVES.running.push("Lunge jumps"); // 2026-12-11 night run 3:37
+  FAV_MOVES.home.push("Curtsy lunges"); FAV_MOVES.dance.push("Curtsy lunges"); FAV_MOVES.sports.push("Tuck jumps"); // 2026-12-11 night run 4:37
   FAV_MOVES.sports.push("Fast feet"); FAV_MOVES.running.push("Fast feet"); FAV_MOVES.martial.push("Fast feet"); FAV_MOVES.yoga.push("Triangle pose"); FAV_MOVES.home.push("Triangle pose", "Flutter kicks"); FAV_MOVES.swimming.push("Flutter kicks"); // 2026-11-29 night run 3
   FAV_MOVES.martial.push("Front kicks"); FAV_MOVES.sports.push("Front kicks", "Tree pose"); FAV_MOVES.swimming.push("Swim strokes"); FAV_MOVES.yoga.push("Warrior 2", "Tree pose"); FAV_MOVES.home.push("Warrior 2");
   FAV_MOVES.dance.push("Grapevine", "Pretend jump rope"); FAV_MOVES.running.push("Pretend jump rope"); FAV_MOVES.sports.push("Pretend jump rope"); FAV_MOVES.martial.push("Pretend jump rope", "Sumo squats"); FAV_MOVES.home.push("Sumo squats", "Grapevine"); FAV_MOVES.gymfav.push("Sumo squats"); FAV_MOVES.cycling.push("Sumo squats");
-  var NO_MAT_ALT = { "Prone swimmers": ["Wall angels", "Good mornings", "Arm circles"], "Glute bridge march": ["Squats", "Standing knee hug", "Wall sit"], "Pike push-ups": ["Wall push-ups", "Arm circles", "Overhead punches"], "Plank to down dog": ["Wall push-ups", "Toe touch stretch", "March in place"], "Lying leg raises": ["Standing cross crunch", "Toy soldiers", "High knees"], "Bicycle crunch": ["Standing cross crunch", "Knee strikes", "Standing side bend"], "Hollow hold": ["Standing cross crunch", "Standing side bend", "Wall sit"], "Donkey kicks": ["Side leg raises", "Reverse lunges", "Good mornings"], "Reverse tabletop": ["Good mornings", "Wall sit", "Chest opener stretch"], "Butterfly stretch": ["Side lunges", "Standing quad stretch", "Toe touch stretch"], "Push-ups": ["Wall push-ups", "Incline push-ups", "Bench push-ups"], "Seated forward fold": ["Toe touch stretch", "Hamstring stretch", "Standing quad stretch"], "Dumbbell floor press": ["Dumbbell shoulder press", "Bench push-ups", "Wall push-ups"], "Plank shoulder taps": ["Wall push-ups", "Standing cross crunch", "Overhead punches"], "Flutter kicks": ["High knees", "Knee strikes", "March in place"], "Downward dog": ["Toe touch stretch", "Hamstring stretch", "Wall angels"], "Inchworm": ["Toe touch stretch", "Wall push-ups", "March in place"], "Knee push-ups": ["Wall push-ups", "Jumping jacks"], "Hip flexor stretch": ["Leg swings", "Toe touch stretch", "Side lunges"], "Cat and cow": ["Toe touch stretch", "Side lunges", "Leg swings"],
+  var NO_MAT_ALT = { "Plank up-downs": ["Wall push-ups", "Standing cross crunch", "Arm circles"], "Prone swimmers": ["Wall angels", "Good mornings", "Arm circles"], "Glute bridge march": ["Squats", "Standing knee hug", "Wall sit"], "Pike push-ups": ["Wall push-ups", "Arm circles", "Overhead punches"], "Plank to down dog": ["Wall push-ups", "Toe touch stretch", "March in place"], "Lying leg raises": ["Standing cross crunch", "Toy soldiers", "High knees"], "Bicycle crunch": ["Standing cross crunch", "Knee strikes", "Standing side bend"], "Hollow hold": ["Standing cross crunch", "Standing side bend", "Wall sit"], "Donkey kicks": ["Side leg raises", "Reverse lunges", "Good mornings"], "Reverse tabletop": ["Good mornings", "Wall sit", "Chest opener stretch"], "Butterfly stretch": ["Side lunges", "Standing quad stretch", "Toe touch stretch"], "Push-ups": ["Wall push-ups", "Incline push-ups", "Bench push-ups"], "Seated forward fold": ["Toe touch stretch", "Hamstring stretch", "Standing quad stretch"], "Dumbbell floor press": ["Dumbbell shoulder press", "Bench push-ups", "Wall push-ups"], "Plank shoulder taps": ["Wall push-ups", "Standing cross crunch", "Overhead punches"], "Flutter kicks": ["High knees", "Knee strikes", "March in place"], "Downward dog": ["Toe touch stretch", "Hamstring stretch", "Wall angels"], "Inchworm": ["Toe touch stretch", "Wall push-ups", "March in place"], "Knee push-ups": ["Wall push-ups", "Jumping jacks"], "Hip flexor stretch": ["Leg swings", "Toe touch stretch", "Side lunges"], "Cat and cow": ["Toe touch stretch", "Side lunges", "Leg swings"],
     "Glute bridge": ["Squats", "Side lunges", "Wall sit"], "Plank hold": ["Wall push-ups", "March in place", "Wall sit"], "Superman": ["Power pose + breathe", "March in place", "Jumping jacks"],
     "Dead bug": ["March in place", "Jumping jacks", "Side shuffles"], "Mat stretch": ["Toe touch stretch", "Leg swings", "Side lunges"], "Bear crawl": ["March in place", "Jumping jacks", "Squat jumps"],
     "Bird dog": ["Wall angels", "Good mornings", "March in place"], "Prone Y-T-W raises": ["Wall angels", "Good mornings", "Arm circles"], "Side plank (knees down)": ["Mountain climbers", "Wall sit", "High knees"],
@@ -3645,7 +3692,24 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function hashStr(x) { var h = 7; for (var i = 0; i < x.length; i++) h = (h * 31 + x.charCodeAt(i)) % 1000003; return h; }
   function moveObj(name, band) { var m = findMove(name) || [name, "", ""]; return { name: m[0], tip: (band && AGE_TIP[m[0]] && AGE_TIP[m[0]][band]) || m[2], fig: MOVE_FIG[m[0]] || "jack" }; }
   // No mat or towel: swap floor moves for standing ones (S.noMat). Also used by Build my own and the library.
+  // LEVEL LADDERS (2026-12-11 night run 4:37): Beginner gets the easier version of a move, Strong the harder one. Never linked to gender.
+  var LVL_OPTS = [["new", "🌱 Beginner", "Easier moves, 30 s on and 30 s rest."], ["some", "🚶 Medium", "Normal moves, 40 s on and 20 s rest."], ["lots", "🔥 Strong", "Harder moves, 45 s on and 15 s rest."]];
+  var LVL_LADDERS = [["Wall push-ups", "Incline push-ups", "Knee push-ups", "Push-ups"], ["Glute bridge", "Glute bridge march"]];
+  function lvlSwap(moves, band) {
+    var lv = (S.answers && S.answers.level) || "some", step = lv === "new" ? -1 : lv === "lots" ? 1 : 0; if (!step) return moves;
+    var out = moves.slice();
+    out.forEach(function (m, i) {
+      LVL_LADDERS.forEach(function (l) {
+        var at = l.indexOf(m.name), to = l[at + step]; if (at < 0 || !to || !MOVE_FIG[to]) return;
+        if (out.some(function (x) { return x.name === to; })) return;
+        if (band === "young" && typeof AGE_NO_YOUNG !== "undefined" && AGE_NO_YOUNG[to]) return;
+        out[i] = moveObj(to, band);
+      });
+    });
+    return out;
+  }
   function applyNoMat(moves, band) {
+    moves = lvlSwap(moves, band);
     if (!S.noMat) return moves;
     var out = moves.slice();
     out.forEach(function (m, i) {
@@ -4131,6 +4195,12 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     "Skier swings": "Skier swings. Stand tall and swing your arms up in front. Then push your hips back, bend your knees a little and swing your arms back past your hips. Swing up again.",
     "Arm scissors": "Arm scissors. Stand tall and hold your arms straight out to the sides. Swing them in to cross in front of your chest, then open wide again. Switch which arm is on top.",
     "Prone swimmers": "Prone swimmers. Lie on your tummy with your arms long in front. Lift one arm and the other leg a little, then switch. Keep it quick and smooth, like swimming.",
+    "Lateral raises": "Lateral raises. Stand tall with your arms at your sides. Keep them straight and lift them out to the sides, up to shoulder height. Lower them slowly.",
+    "Plank up-downs": "Plank up-downs. Start in a forearm plank. Push up onto one hand, then the other, into a high plank. Lower back down one arm at a time. Keep your hips still.",
+    "Standing kickbacks": "Standing kickbacks. Hands on your hips, stand tall. Push one leg straight back and squeeze your glute, then bring it back. Switch legs halfway.",
+    "Lunge jumps": "Lunge jumps. Start in a low lunge. Jump up, switch your legs in the air, and land softly in a lunge with the other leg in front.",
+    "Curtsy lunges": "Curtsy lunges. Step one leg back and across behind the other, like a curtsy. Bend both knees, then push back up. Switch legs halfway.",
+    "Tuck jumps": "Tuck jumps. Do a small squat, then jump up and pull both knees to your chest. Land softly with bent knees.",
     "Wall lat stretch": "Wall lat stretch. Hands on the wall, walk your feet back. Push your hips back and let your chest sink between your arms. Breathe into your back.",
     "Flutter kicks": "Flutter kicks. Lie on your back and press your low back down. Lift your legs a little and kick small and fast, like swimming.",
     "Standing side bend": "Standing side bend. Reach one arm up and over, and bend to the side like a rainbow. Breathe. Then the other side.",
@@ -4185,7 +4255,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function wcLine(moves) { var wc = warmCool(moves), p = wc.parts.slice(0, 2).map(function (x) { return PART_NAME[x]; }).join(" and ") || "whole body"; return '<div class="wc-note"><b>Warm-up</b> for your ' + p + ': ' + wc.warm.map(function (m) { return m.name; }).join(", ") + ' &middot; <b>Cool-down</b>: ' + wc.cool.map(function (m) { return m.name; }).join(", ") + '</div>'; }
   // Gear (2026-11-26, Yvonne): tell people BEFORE they start when a move needs a yoga mat or towel, so knees don't hurt.
   var KNEE_MAT = { "Donkey kicks": 1, "Knee push-ups": 1, "Hip flexor stretch": 1, "Cat and cow": 1, "Bird dog": 1, "Side plank (knees down)": 1, "Child's pose": 1, "Hero landing": 1 };
-  var LIE_MAT = { "Prone swimmers": 1, "Glute bridge march": 1, "Pike push-ups": 1, "Plank to down dog": 1, "Lying leg raises": 1, "Bicycle crunch": 1, "Hollow hold": 1, "Reverse tabletop": 1, "Butterfly stretch": 1, "Push-ups": 1, "Seated forward fold": 1, "Dumbbell floor press": 1, "Knee hug": 1, "Plank shoulder taps": 1, "Flutter kicks": 1, "Downward dog": 1, "Inchworm": 1, "Glute bridge": 1, "Plank hold": 1, "Superman": 1, "Dead bug": 1, "Mat stretch": 1, "Bear crawl": 1, "Prone Y-T-W raises": 1, "Reverse crunch": 1, "Heel taps": 1, "Cobra stretch": 1, "Crab walk": 1 };
+  var LIE_MAT = { "Plank up-downs": 1, "Prone swimmers": 1, "Glute bridge march": 1, "Pike push-ups": 1, "Plank to down dog": 1, "Lying leg raises": 1, "Bicycle crunch": 1, "Hollow hold": 1, "Reverse tabletop": 1, "Butterfly stretch": 1, "Push-ups": 1, "Seated forward fold": 1, "Dumbbell floor press": 1, "Knee hug": 1, "Plank shoulder taps": 1, "Flutter kicks": 1, "Downward dog": 1, "Inchworm": 1, "Glute bridge": 1, "Plank hold": 1, "Superman": 1, "Dead bug": 1, "Mat stretch": 1, "Bear crawl": 1, "Prone Y-T-W raises": 1, "Reverse crunch": 1, "Heel taps": 1, "Cobra stretch": 1, "Crab walk": 1 };
   function gearFor(names) {
     var k = names.filter(function (n, i) { return KNEE_MAT[n] && names.indexOf(n) === i; }), l = names.filter(function (n, i) { return LIE_MAT[n] && names.indexOf(n) === i; });
     if (!k.length && !l.length) return null;
@@ -4195,6 +4265,13 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (S.noMat) return '<div class="gear-note nomat"><span class="gear-ico" aria-hidden="true">🧍</span><span><b>No-mat mode:</b> floor moves are swapped for standing ones. <button class="linkish" data-nomat="0">Got a mat? Use floor moves</button></span></div>';
     var g = gearFor(names); return g ? '<div class="gear-note"><span class="gear-ico" aria-hidden="true">🧘</span><span><b>Before you start:</b> ' + g.text + ' <button class="linkish" data-nomat="1">No mat or towel? Use standing moves instead</button></span></div>' : "";
   }
+  document.addEventListener("click", function (e) {
+    var lb = e.target.closest && e.target.closest("[data-lvl]"); if (!lb) return;
+    S.answers = S.answers || {}; S.answers.level = lb.getAttribute("data-lvl"); save();
+    toast(S.answers.level === "new" ? "Beginner: easier moves and more rest. 🌱" : S.answers.level === "lots" ? "Strong: harder moves and less rest. 🔥" : "Medium: the normal moves. 🚶");
+    if (typeof setPaint === "function") setPaint();
+    if (!$("vToday").hidden) { renderToday(); if (typeof misPaint === "function") misPaint(); }
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-nomat]"); if (!b) return;
     S.noMat = b.getAttribute("data-nomat") === "1"; save();
@@ -4247,7 +4324,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   // SWITCH SIDES (2026-12-01 night run 4:37, Yvonne): one-sided moves switch at the halfway point of the move time.
   // "side" / "leg" = do one side, switch halfway (banner + voice + beep, the figure mirrors). "dir" = same arms, switch direction (no mirror).
   // Moves that swap legs EVERY rep (lunges, bird dog, dead bug, kicks, knee strikes, skaters...) need no halfway switch. Every new one-sided move needs a SIDES entry.
-  var SIDES = { "Wood chops": "side", "Single-leg deadlift": "leg", "Split squats": "leg", "Wall calf stretch": "leg", "Leg swings": "leg", "Hamstring stretch": "leg", "Light dumbbell rows": "side", "Hip flexor stretch": "side", "Side plank (knees down)": "side",
+  var SIDES = { "Curtsy lunges": "leg", "Standing kickbacks": "leg", "Wood chops": "side", "Single-leg deadlift": "leg", "Split squats": "leg", "Wall calf stretch": "leg", "Leg swings": "leg", "Hamstring stretch": "leg", "Light dumbbell rows": "side", "Hip flexor stretch": "side", "Side plank (knees down)": "side",
     "Cross-body shoulder stretch": "side", "Standing quad stretch": "leg", "Warrior 2": "side", "Tree pose": "leg", "Triangle pose": "side", "Standing side bend": "side",
     "Single-leg balance": "leg", "Side leg raises": "leg", "Arm circles": "dir", "Figure-4 glute stretch": "leg", "Standing hip circles": "leg", "Donkey kicks": "leg" };
   function sideTip(name, tip) { var k = SIDES[name]; if (!k || /switch|halfway|other side|other leg/i.test(tip || "")) return tip; return (tip || "") + (k === "dir" ? " Switch direction halfway." : k === "leg" ? " Switch legs halfway." : " Switch sides halfway."); }
@@ -4551,6 +4628,15 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   // 2026-12-10 night run 4:37: Arm scissors (front) + Prone swimmers (side, lying), passed the FIGURE AUDIT.
   FIGS.armsciss = {"poses":[{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 45.5,72.2 41.0,90.0 37.0,90.0","50.0,54.0 54.5,72.2 59.0,90.0 63.0,90.0","50.0,28.0 45.0,31.0 32.0,31.0 20.0,31.0","50.0,28.0 55.0,31.0 68.0,31.0 80.0,31.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 45.5,72.2 41.0,90.0 37.0,90.0","50.0,54.0 54.5,72.2 59.0,90.0 63.0,90.0","50.0,28.0 45.0,31.0 49.0,38.0 61.0,39.0","50.0,28.0 55.0,31.0 51.0,36.0 39.0,37.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 45.5,72.2 41.0,90.0 37.0,90.0","50.0,54.0 54.5,72.2 59.0,90.0 63.0,90.0","50.0,28.0 45.0,31.0 32.0,31.0 20.0,31.0","50.0,28.0 55.0,31.0 68.0,31.0 80.0,31.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 45.5,72.2 41.0,90.0 37.0,90.0","50.0,54.0 54.5,72.2 59.0,90.0 63.0,90.0","50.0,28.0 45.0,31.0 49.0,36.0 61.0,37.0","50.0,28.0 55.0,31.0 51.0,38.0 39.0,39.0"]}],"smooth":true,"cycle":1.8};
   FIGS.swimmers = {"poses":[{"h":[75.9,83.8],"p":["68.0,86.0 42.0,87.0","42.0,87.0 24.0,87.0 6.0,87.0","42.0,87.0 24.3,83.6 6.7,80.1","65.0,86.2 77.5,82.6 89.0,79.3","65.0,86.2 78.0,86.2 90.0,86.2"]},{"h":[75.9,83.8],"p":["68.0,86.0 42.0,87.0","42.0,87.0 24.0,87.0 6.0,87.0","42.0,87.0 24.0,87.0 6.0,87.0","65.0,86.2 78.0,86.2 90.0,86.2","65.0,86.2 78.0,86.2 90.0,86.2"]},{"h":[75.9,83.8],"p":["68.0,86.0 42.0,87.0","42.0,87.0 24.3,83.6 6.7,80.1","42.0,87.0 24.0,87.0 6.0,87.0","65.0,86.2 78.0,86.2 90.0,86.2","65.0,86.2 77.5,82.6 89.0,79.3"]},{"h":[75.9,83.8],"p":["68.0,86.0 42.0,87.0","42.0,87.0 24.0,87.0 6.0,87.0","42.0,87.0 24.0,87.0 6.0,87.0","65.0,86.2 78.0,86.2 90.0,86.2","65.0,86.2 78.0,86.2 90.0,86.2"]}],"smooth":true,"cycle":1.6,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
+  // 2026-12-11 night run 2:37: Lateral raises (front) + Plank up-downs (side), passed the FIGURE AUDIT.
+  FIGS.latraise = {"poses":[{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 45.5,72.2 41.0,90.0 37.0,90.0","50.0,54.0 54.5,72.2 59.0,90.0 63.0,90.0","50.0,28.0 45.0,31.0 42.7,43.8 40.7,55.6","50.0,28.0 55.0,31.0 57.3,43.8 59.3,55.6"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 45.5,72.2 41.0,90.0 37.0,90.0","50.0,54.0 54.5,72.2 59.0,90.0 63.0,90.0","50.0,28.0 45.0,31.0 42.7,43.8 40.7,55.6","50.0,28.0 55.0,31.0 57.3,43.8 59.3,55.6"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 45.5,72.2 41.0,90.0 37.0,90.0","50.0,54.0 54.5,72.2 59.0,90.0 63.0,90.0","50.0,28.0 45.0,31.0 35.0,39.4 25.8,47.1","50.0,28.0 55.0,31.0 65.0,39.4 74.2,47.1"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 45.5,72.2 41.0,90.0 37.0,90.0","50.0,54.0 54.5,72.2 59.0,90.0 63.0,90.0","50.0,28.0 45.0,31.0 32.0,31.5 20.0,31.9","50.0,28.0 55.0,31.0 68.0,31.5 80.0,31.9"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 45.5,72.2 41.0,90.0 37.0,90.0","50.0,54.0 54.5,72.2 59.0,90.0 63.0,90.0","50.0,28.0 45.0,31.0 32.0,31.5 20.0,31.9","50.0,28.0 55.0,31.0 68.0,31.5 80.0,31.9"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 45.5,72.2 41.0,90.0 37.0,90.0","50.0,54.0 54.5,72.2 59.0,90.0 63.0,90.0","50.0,28.0 45.0,31.0 35.0,39.4 25.8,47.1","50.0,28.0 55.0,31.0 65.0,39.4 74.2,47.1"]}],"smooth":true,"cycle":3.2};
+  FIGS.updown = {"poses":[{"h":[78.3,74.6],"p":["70.5,76.3 45.1,82.1","45.1,82.1 27.6,86.0 10.0,90.0","45.1,82.1 27.6,86.0 10.0,90.0","70.5,76.3 67.5,77.0 67.5,90.0 79.5,90.0","70.5,76.3 67.5,77.0 67.5,90.0 79.5,90.0"]},{"h":[76.2,67.3],"p":["68.7,69.9 44.1,78.3","44.1,78.3 27.0,84.2 10.0,90.0","44.1,78.3 27.0,84.2 10.0,90.0","68.7,69.9 65.8,70.9 58.3,81.5 66.8,90.0","68.7,69.9 65.8,70.9 64.5,83.8 74.8,90.0"]},{"h":[73.4,60.3],"p":["66.2,63.7 42.6,74.7","42.6,74.7 26.3,82.4 10.0,90.0","42.6,74.7 26.3,82.4 10.0,90.0","66.2,63.7 63.4,65.0 63.4,78.0 63.4,90.0","66.2,63.7 63.4,65.0 63.4,78.0 63.4,90.0"]},{"h":[73.4,60.3],"p":["66.2,63.7 42.6,74.7","42.6,74.7 26.3,82.4 10.0,90.0","42.6,74.7 26.3,82.4 10.0,90.0","66.2,63.7 63.4,65.0 63.4,78.0 63.4,90.0","66.2,63.7 63.4,65.0 63.4,78.0 63.4,90.0"]},{"h":[76.2,67.3],"p":["68.7,69.9 44.1,78.3","44.1,78.3 27.0,84.2 10.0,90.0","44.1,78.3 27.0,84.2 10.0,90.0","68.7,69.9 65.8,70.9 64.5,83.8 74.8,90.0","68.7,69.9 65.8,70.9 58.3,81.5 66.8,90.0"]},{"h":[78.3,74.6],"p":["70.5,76.3 45.1,82.1","45.1,82.1 27.6,86.0 10.0,90.0","45.1,82.1 27.6,86.0 10.0,90.0","70.5,76.3 67.5,77.0 67.5,90.0 79.5,90.0","70.5,76.3 67.5,77.0 67.5,90.0 79.5,90.0"]}],"smooth":true,"cycle":3.4,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
+  // 2026-12-11 night run 3:37: Standing kickbacks + Lunge jumps (side views), passed the FIGURE AUDIT.
+  FIGS.kickback = {"poses":[{"h":[48.0,20.6],"p":["48.0,28.6 48.0,54.6","48.0,54.6 40.4,70.9 32.8,87.2 36.3,89.2","48.0,54.6 48.4,72.6 48.8,90.0 52.8,90.0","48.0,28.6 48.0,31.6 54.7,42.8 49.5,53.6","48.0,28.6 48.0,31.6 55.3,42.8 50.1,53.6"]},{"h":[51.6,20.8],"p":["50.7,28.7 48.0,54.6","48.0,54.6 38.1,69.6 28.1,84.6 31.6,86.6","48.0,54.6 48.4,72.6 48.8,90.0 52.8,90.0","50.7,28.7 50.4,31.7 56.0,43.5 49.5,53.6","50.7,28.7 50.4,31.7 56.6,43.5 50.1,53.6"]},{"h":[55.1,21.3],"p":["53.4,29.2 48.0,54.6","48.0,54.6 36.0,68.0 23.9,81.4 27.4,83.4","48.0,54.6 48.4,72.6 48.8,90.0 52.8,90.0","53.4,29.2 52.8,32.1 57.1,44.3 49.5,53.6","53.4,29.2 52.8,32.1 57.7,44.3 50.1,53.6"]},{"h":[55.1,21.3],"p":["53.4,29.2 48.0,54.6","48.0,54.6 36.0,68.0 23.9,81.4 27.4,83.4","48.0,54.6 48.4,72.6 48.8,90.0 52.8,90.0","53.4,29.2 52.8,32.1 57.1,44.3 49.5,53.6","53.4,29.2 52.8,32.1 57.7,44.3 50.1,53.6"]},{"h":[51.6,20.8],"p":["50.7,28.7 48.0,54.6","48.0,54.6 38.1,69.6 28.1,84.6 31.6,86.6","48.0,54.6 48.4,72.6 48.8,90.0 52.8,90.0","50.7,28.7 50.4,31.7 56.0,43.5 49.5,53.6","50.7,28.7 50.4,31.7 56.6,43.5 50.1,53.6"]},{"h":[48.0,20.6],"p":["48.0,28.6 48.0,54.6","48.0,54.6 40.4,70.9 32.8,87.2 36.3,89.2","48.0,54.6 48.4,72.6 48.8,90.0 52.8,90.0","48.0,28.6 48.0,31.6 54.7,42.8 49.5,53.6","48.0,28.6 48.0,31.6 55.3,42.8 50.1,53.6"]}],"smooth":true,"cycle":3.0,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
+  FIGS.lungejump = {"poses":[{"h":[48.0,32.0],"p":["47.5,40.0 46.0,66.0","46.0,66.0 62.9,72.1 61.0,90.0 65.0,90.0","46.0,66.0 48.4,83.8 31.0,88.6 35.0,88.6","47.5,40.0 47.5,43.0 42.5,55.0 50.5,64.0","47.5,40.0 47.5,43.0 52.5,55.0 60.5,64.0"]},{"h":[48.0,18.0],"p":["47.5,26.0 46.0,52.0","46.0,52.0 54.8,67.7 52.0,85.5 55.5,87.5","46.0,52.0 49.4,69.7 40.0,85.0 43.5,87.0","47.5,26.0 47.5,29.0 42.5,41.0 50.5,50.0","47.5,26.0 47.5,29.0 52.5,41.0 60.5,50.0"]},{"h":[48.0,32.0],"p":["47.5,40.0 46.0,66.0","46.0,66.0 48.4,83.8 31.0,88.6 35.0,88.6","46.0,66.0 62.9,72.1 61.0,90.0 65.0,90.0","47.5,40.0 47.5,43.0 52.5,55.0 60.5,64.0","47.5,40.0 47.5,43.0 42.5,55.0 50.5,64.0"]},{"h":[48.0,32.0],"p":["47.5,40.0 46.0,66.0","46.0,66.0 48.4,83.8 31.0,88.6 35.0,88.6","46.0,66.0 62.9,72.1 61.0,90.0 65.0,90.0","47.5,40.0 47.5,43.0 52.5,55.0 60.5,64.0","47.5,40.0 47.5,43.0 42.5,55.0 50.5,64.0"]},{"h":[48.0,18.0],"p":["47.5,26.0 46.0,52.0","46.0,52.0 49.4,69.7 40.0,85.0 43.5,87.0","46.0,52.0 54.8,67.7 52.0,85.5 55.5,87.5","47.5,26.0 47.5,29.0 52.5,41.0 60.5,50.0","47.5,26.0 47.5,29.0 42.5,41.0 50.5,50.0"]},{"h":[48.0,32.0],"p":["47.5,40.0 46.0,66.0","46.0,66.0 62.9,72.1 61.0,90.0 65.0,90.0","46.0,66.0 48.4,83.8 31.0,88.6 35.0,88.6","47.5,40.0 47.5,43.0 42.5,55.0 50.5,64.0","47.5,40.0 47.5,43.0 52.5,55.0 60.5,64.0"]}],"smooth":true,"cycle":2.2,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
+  // 2026-12-11 night run 4:37: Curtsy lunges (front view) + Tuck jumps (side view), passed the FIGURE AUDIT.
+  FIGS.curtsy = {"poses":[{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 45.6,72.0 44.0,90.0 40.0,90.0","50.0,54.0 54.4,72.0 56.0,90.0 60.0,90.0","50.0,28.0 45.0,31.0 36.5,40.0 48.6,37.5","50.0,28.0 55.0,31.0 63.5,40.0 51.4,37.5"]},{"h":[49.2,24.5],"p":["49.2,32.5 49.2,58.5","49.2,58.5 45.8,73.8 44.0,90.0 40.0,90.0","49.2,58.5 48.0,75.5 45.8,82.8 46.0,83.8","49.2,32.5 44.2,35.5 35.8,44.5 47.9,42.0","49.2,32.5 54.2,35.5 62.8,44.5 50.6,42.0"]},{"h":[48.5,29.0],"p":["48.5,37.0 48.5,63.0","48.5,63.0 46.0,75.5 44.0,90.0 40.0,90.0","48.5,63.0 41.5,79.0 35.5,85.5 32.0,87.5","48.5,37.0 43.5,40.0 35.0,49.0 47.1,46.5","48.5,37.0 53.5,40.0 62.0,49.0 49.9,46.5"]},{"h":[48.5,29.0],"p":["48.5,37.0 48.5,63.0","48.5,63.0 46.0,75.5 44.0,90.0 40.0,90.0","48.5,63.0 41.5,79.0 35.5,85.5 32.0,87.5","48.5,37.0 43.5,40.0 35.0,49.0 47.1,46.5","48.5,37.0 53.5,40.0 62.0,49.0 49.9,46.5"]},{"h":[49.2,24.5],"p":["49.2,32.5 49.2,58.5","49.2,58.5 45.8,73.8 44.0,90.0 40.0,90.0","49.2,58.5 48.0,75.5 45.8,82.8 46.0,83.8","49.2,32.5 44.2,35.5 35.8,44.5 47.9,42.0","49.2,32.5 54.2,35.5 62.8,44.5 50.6,42.0"]},{"h":[50.0,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 45.6,72.0 44.0,90.0 40.0,90.0","50.0,54.0 54.4,72.0 56.0,90.0 60.0,90.0","50.0,28.0 45.0,31.0 36.5,40.0 48.6,37.5","50.0,28.0 55.0,31.0 63.5,40.0 51.4,37.5"]}],"smooth":true,"cycle":3.0};
+  FIGS.tuckjump = {"poses":[{"h":[49.2,20.0],"p":["48.9,28.0 48.0,54.0","48.0,54.0 48.1,72.0 47.0,90.0 51.0,90.0","47.4,54.0 47.5,72.0 46.4,90.0 50.4,90.0","48.9,28.0 48.8,30.0 47.3,42.9 51.8,54.0","48.9,28.0 48.8,30.0 46.7,42.9 51.2,54.0"]},{"h":[56.2,30.0],"p":["54.3,37.8 48.0,63.0","48.0,63.0 59.4,76.9 47.0,90.0 51.0,90.0","47.4,63.0 58.8,76.9 46.4,90.0 50.4,90.0","54.3,37.8 53.8,39.7 49.8,52.1 59.8,58.7","54.3,37.8 53.8,39.7 49.2,52.1 59.2,58.7"]},{"h":[56.2,7.0],"p":["54.3,14.8 48.0,40.0","48.0,40.0 65.4,44.7 50.0,54.0 53.5,56.0","47.4,40.0 64.8,44.7 49.4,54.0 52.9,56.0","54.3,14.8 53.8,16.7 58.8,28.7 64.4,39.3","54.3,14.8 53.8,16.7 58.2,28.7 63.8,39.3"]},{"h":[56.2,30.0],"p":["54.3,37.8 48.0,63.0","48.0,63.0 59.4,76.9 47.0,90.0 51.0,90.0","47.4,63.0 58.8,76.9 46.4,90.0 50.4,90.0","54.3,37.8 53.8,39.7 49.8,52.1 59.8,58.7","54.3,37.8 53.8,39.7 49.2,52.1 59.2,58.7"]},{"h":[49.2,20.0],"p":["48.9,28.0 48.0,54.0","48.0,54.0 48.1,72.0 47.0,90.0 51.0,90.0","47.4,54.0 47.5,72.0 46.4,90.0 50.4,90.0","48.9,28.0 48.8,30.0 47.3,42.9 51.8,54.0","48.9,28.0 48.8,30.0 46.7,42.9 51.2,54.0"]}],"smooth":true,"cycle":1.8,"styles":{"2":"opacity:.4","4":"opacity:.4"}};
   // Rest figure: stands tall and breathes slowly, arms float up and down.
   FIGS.breathe = { a: { h: [50, 16], p: ["50,24 50,56", "42,90 50,56 58,90", "36,52 42,40 50,30 58,40 64,52"] }, b: { h: [50, 14], p: ["50,22 50,56", "42,90 50,56 58,90", "30,10 38,22 50,28 62,22 70,10"] } };
   FIGS.breathe = {"poses":[{"h":[50,20.0],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 42.3,44.7 41.0,56.7","50.0,28.0 55.0,32.0 57.7,44.7 59.0,56.7"]},{"h":[50,19.9],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 41.8,44.6 40.1,56.4","50.0,28.0 55.0,32.0 58.2,44.6 59.9,56.4"]},{"h":[50,19.8],"p":["50.0,27.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.8 45.0,31.8 40.4,44.0 37.4,55.6","50.0,27.8 55.0,31.8 59.6,44.0 62.6,55.6"]},{"h":[50,19.6],"p":["50.0,27.6 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.6 45.0,31.6 38.5,42.9 33.7,53.9","50.0,27.6 55.0,31.6 61.5,42.9 66.3,53.9"]},{"h":[50,19.3],"p":["50.0,27.4 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.4 45.0,31.4 36.5,41.2 29.6,51.0","50.0,27.4 55.0,31.4 63.5,41.2 70.4,51.0"]},{"h":[50,19.0],"p":["50.0,27.2 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.2 45.0,31.2 34.7,39.2 26.1,47.5","50.0,27.2 55.0,31.2 65.3,39.2 73.9,47.5"]},{"h":[50,18.8],"p":["50.0,27.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.0 45.0,31.0 33.6,37.2 23.7,44.0","50.0,27.0 55.0,31.0 66.4,37.2 76.3,44.0"]},{"h":[50,18.7],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 33.0,35.8 22.4,41.4","50.0,26.8 55.0,30.8 67.0,35.8 77.6,41.4"]},{"h":[50,18.6],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 32.8,35.2 22.0,40.5","50.0,26.8 55.0,30.8 67.2,35.2 78.0,40.5"]},{"h":[50,18.7],"p":["50.0,26.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,26.8 45.0,30.8 33.0,35.8 22.4,41.4","50.0,26.8 55.0,30.8 67.0,35.8 77.6,41.4"]},{"h":[50,18.8],"p":["50.0,27.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.0 45.0,31.0 33.6,37.2 23.7,44.0","50.0,27.0 55.0,31.0 66.4,37.2 76.3,44.0"]},{"h":[50,19.0],"p":["50.0,27.2 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.2 45.0,31.2 34.7,39.2 26.1,47.5","50.0,27.2 55.0,31.2 65.3,39.2 73.9,47.5"]},{"h":[50,19.3],"p":["50.0,27.4 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.4 45.0,31.4 36.5,41.2 29.6,51.0","50.0,27.4 55.0,31.4 63.5,41.2 70.4,51.0"]},{"h":[50,19.6],"p":["50.0,27.6 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.6 45.0,31.6 38.5,42.9 33.7,53.9","50.0,27.6 55.0,31.6 61.5,42.9 66.3,53.9"]},{"h":[50,19.8],"p":["50.0,27.8 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,27.8 45.0,31.8 40.4,44.0 37.4,55.6","50.0,27.8 55.0,31.8 59.6,44.0 62.6,55.6"]},{"h":[50,19.9],"p":["50.0,28.0 50.0,54.0","50.0,54.0 47.0,72.0 45.0,90.0","50.0,54.0 53.0,72.0 55.0,90.0","50.0,28.0 45.0,32.0 41.8,44.6 40.1,56.4","50.0,28.0 55.0,32.0 58.2,44.6 59.9,56.4"]}],"smooth":true,"cycle":4.5};
@@ -4843,7 +4929,13 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       ["Standing side crunch", "sidecrunch", ["Stand tall with your hands behind your head, elbows wide.", "Bend to one side and lift that knee out to meet your elbow.", "Stand tall again, then do the other side."], "Hands rest lightly on your head. Never pull on your neck."],
       ["Skier swings", "skier", ["Stand tall and swing your arms up in front of you.", "Push your hips back, bend your knees a little and swing your arms back past your hips.", "Swing up again and stand tall. Keep a steady rhythm."], "Keep your back flat and your chest up. Go slower if you feel dizzy."],
       ["Arm scissors", "armsciss", ["Stand tall and hold your arms straight out to the sides at shoulder height.", "Swing them in and cross them in front of your chest.", "Open wide again. Switch which arm is on top each time."], "Keep your shoulders down and relaxed, not up by your ears."],
-      ["Prone swimmers", "swimmers", ["Lie on your tummy with your arms long in front of you.", "Lift one arm and the other leg a little off the floor.", "Switch sides quickly, like you are swimming. Breathe."], "Only lift a little. Look at the floor so your neck stays long."]
+      ["Prone swimmers", "swimmers", ["Lie on your tummy with your arms long in front of you.", "Lift one arm and the other leg a little off the floor.", "Switch sides quickly, like you are swimming. Breathe."], "Only lift a little. Look at the floor so your neck stays long."],
+      ["Lateral raises", "latraise", ["Stand tall with your arms at your sides.", "Keep your arms straight and lift them out to the sides, up to shoulder height.", "Lower them slowly. Slow is harder than fast."], "Stop at shoulder height. Keep your shoulders down, away from your ears."],
+      ["Plank up-downs", "updown", ["Start in a forearm plank, elbows under your shoulders.", "Push up onto one hand, then the other, into a high plank.", "Lower back down one arm at a time. Switch which arm goes first."], "Keep your hips still and your back flat. Drop your knees to the floor to make it easier."],
+      ["Standing kickbacks", "kickback", ["Stand tall with your hands on your hips.", "Push one leg straight back and squeeze your glute.", "Bring it back slowly. Switch legs halfway."], "Hold a wall or chair if you wobble. Don't arch your lower back."],
+      ["Lunge jumps", "lungejump", ["Start in a low lunge, one foot in front.", "Jump up and switch your legs in the air.", "Land softly in a lunge with the other foot in front."], "Land quietly with bent knees. Do step-back lunges instead if your knees hurt."],
+      ["Curtsy lunges", "curtsy", ["Stand tall with your hands together at your chest.", "Step one leg back and across behind the other. Bend both knees.", "Push through your front heel to stand. Switch legs halfway."], "Keep your front knee over your toes. Hold a chair if you wobble."],
+      ["Tuck jumps", "tuckjump", ["Stand with feet hip-width apart. Bend into a small squat.", "Jump up and pull both knees toward your chest.", "Land softly on the balls of your feet with bent knees."], "Land quietly. Do squat jumps or star jumps instead if your knees hurt."]
     ] },
     // Night 11 (2026-11-27): focus plans with the new moves
     { id: "core", name: "Core Power", place: "Core", gear: "Floor + a mat or towel.", desc: "A strong middle helps every sport. Slow and steady wins here.", moves: [
@@ -4950,11 +5042,11 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   (function () {
     var M = {}; LIB.forEach(function (p) { p.moves.forEach(function (m) { if (!M[m[0]]) M[m[0]] = m; }); });
     var ST = { noWarm: 1, work: 30, rest: 5 };
-    [["legs", "Leg Day", "Legs", "No gear. A wall.", "Squats, lunges and bridges for strong legs and glutes.", ["Squats", "Glute bridge", "Reverse lunges", "Side leg raises", "Sumo squats", "Pulse squats", "Donkey kicks", "Wall sit", "Calf raises", "Standing quad stretch"]],
+    [["legs", "Leg Day", "Legs", "No gear. A wall.", "Squats, lunges and bridges for strong legs and glutes.", ["Squats", "Glute bridge", "Reverse lunges", "Side leg raises", "Sumo squats", "Pulse squats", "Standing kickbacks", "Curtsy lunges", "Donkey kicks", "Wall sit", "Calf raises", "Standing quad stretch"]],
      ["gymlegs", "Gym Legs", "Gym legs", "Gym: light dumbbells, a box, a bike.", "Light weights, slow and strong. Learn the move first, then add weight.", ["Bike warm up", "Goblet squat", "Romanian deadlift", "Step-ups on a box", "Reverse lunges", "Glute bridge", "Calf raises", "Standing quad stretch", "Hamstring stretch"]],
      ["gymupper", "Gym Upper Body", "Gym upper", "Gym: light dumbbells, cable row and lat pulldown.", "Arms, chest and back with light weights. Form before weight.", ["Arm circles", "Dumbbell floor press", "Seated cable row", "Dumbbell shoulder press", "Lat pulldown", "Light dumbbell rows", "Incline push-ups", "Chest opener stretch", "Cross-body shoulder stretch"]],
-     ["abs", "Abs Blast", "Abs", "A mat or a towel.", "Lots of core moves, one after another. Slow and controlled.", ["Dead bug", "Reverse crunch", "Heel taps", "Bird dog", "Flutter kicks", "Side plank (knees down)", "Hollow hold", "Plank hold", "Standing cross crunch", "Wood chops"]],
-     ["sweat", "Quick Sweat", "Sweat", "Open space. Indoors or out.", "Short, fast cardio. Go at your own pace and breathe.", ["Jumping jacks", "High knees", "Skater steps", "Butt kicks", "Mountain climbers", "Fast feet", "Skier swings", "Squat jumps", "Star jumps", "Beginner burpee"]],
+     ["abs", "Abs Blast", "Abs", "A mat or a towel.", "Lots of core moves, one after another. Slow and controlled.", ["Dead bug", "Reverse crunch", "Heel taps", "Bird dog", "Flutter kicks", "Side plank (knees down)", "Hollow hold", "Plank hold", "Plank up-downs", "Standing cross crunch", "Wood chops"]],
+     ["sweat", "Quick Sweat", "Sweat", "Open space. Indoors or out.", "Short, fast cardio. Go at your own pace and breathe.", ["Jumping jacks", "High knees", "Skater steps", "Butt kicks", "Mountain climbers", "Fast feet", "Skier swings", "Squat jumps", "Lunge jumps", "Tuck jumps", "Star jumps", "Beginner burpee"]],
      ["backstrong", "Strong Back", "Back", "A mat and a wall.", "Stand taller and feel less stiff after sitting.", ["Wall angels", "Bird dog", "Prone Y-T-W raises", "Prone swimmers", "Good mornings", "Reverse tabletop", "Cat and cow", "Cobra stretch"]],
      ["wakeup", "Morning Wake-up", "Wake-up", "No gear. Quiet.", "Easy moves to wake your body up. Great before school.", ["March in place", "Arm circles", "Standing hip circles", "Cat and cow", "Standing side bend", "Toe touch stretch", "Power pose + breathe"]],
      ["bedtime", "Bedtime Stretch", "Bedtime", "A mat or your bed.", "Slow stretches to calm down before sleep.", ["Cat and cow", "Child's pose", "Cobra stretch", "Butterfly stretch", "Figure-4 glute stretch", "Seated forward fold", "Knee hug"], ST],
@@ -4976,7 +5068,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     function W(n, steps, safe) { var b = M[n]; return b ? [n, b[1], steps, safe || b[3]] : null; }
     var ST = { noWarm: 1, work: 30, rest: 5 }, MIN = { noWarm: 1, work: 60, rest: 10 };
     [["living", "Living Room Flow", "Living room", "A little open floor. No gear.", "More room than a bedroom, so bigger moves fit. Push the coffee table back first.", ["Walking lunges", "Side lunges", "Bear crawl", "Inchworm", "Skater steps", "Dance break", "Plank shoulder taps", "Glute bridge", "Child's pose"]],
-     ["hotel", "Quiet Hotel Room", "Hotel", "No gear. Tiny space. No jumping.", "Quiet moves for a hotel or a trip. No jumping, so nobody below you hears a thing.", ["Squats", "Wall sit", "Reverse lunges", "Wall push-ups", "Glute bridge", "Plank hold", "Bird dog", "Standing knee hug", "Calf raises"]],
+     ["hotel", "Quiet Hotel Room", "Hotel", "No gear. Tiny space. No jumping.", "Quiet moves for a hotel or a trip. No jumping, so nobody below you hears a thing.", ["Squats", "Wall sit", "Reverse lunges", "Wall push-ups", "Glute bridge", "Plank hold", "Bird dog", "Standing knee hug", "Lateral raises", "Calf raises"]],
      ["garden", "Garden Play", "Garden", "Grass and some space.", "Fresh air and soft grass. Crawl, hop and jump like it is playtime.", ["Skips", "Bear crawl", "Crab walk", "Star jumps", "Frog jumps", "Walking lunges", "Skater steps", "Squats", "Leg swings"]],
      ["school", "School Break", "School", "No gear. School clothes are fine.", "Standing moves only, no lying on the floor. Do it at break or in PE.", ["Jumping jacks", "Side lunges", "Wall push-ups", "Wall sit", "Arm scissors", "Standing cross crunch", "Standing side crunch", "Squat to calf raise", "Calf raises", "Toe touch stretch", "Power pose + breathe"]],
      ["schoolstretch", "Standing Stretch Break", "Stretch break", "No gear. No floor.", "Stiff from sitting? Stretch standing up, anywhere. Hold each one and breathe.", ["Arm circles", "Standing side bend", "Cross-body shoulder stretch", "Chest opener stretch", "Wall angels", "Standing quad stretch", "Standing hip circles", "Toe touch stretch"], ST],
@@ -5063,7 +5155,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     "Short sprints": "c", "Bear crawl": "ar", "Tall walk": "cb", "Leg swings": "s", "Hamstring stretch": "s", "Squat jumps": "gc",
     "Side shuffles": "cg", "Bike warm up": "c", "Treadmill walk": "c", "Bodyweight squats": "g", "Light dumbbell rows": "br",
     "Wall push-ups": "r", "Step-ups on a box": "g", "Dead bug": "a", "Mirror check-in": "", "Mat stretch": "s", "Hip flexor stretch": "s",
-    "Rowing machine": "cb", "Front kicks": "gc", "Side kicks": "gc", "Knee strikes": "ca", "Fast feet": "cg", "Overhead punches": "rc", "Seal jacks": "cr", "Single-leg balance": "ga", "Side leg raises": "g", "Plank shoulder taps": "ar", "Side arm raises": "r", "Toy soldiers": "cgs", "Wall calf stretch": "gs", "Knee hug": "bs", "Goblet squat": "g", "Romanian deadlift": "gb", "Dumbbell shoulder press": "r", "Wall lat stretch": "bs", "Dumbbell floor press": "r", "Lat pulldown": "rb", "Seated cable row": "rb", "Leg press": "g", "Figure-4 glute stretch": "gs", "Bar hang": "rb", "Push-ups": "ra", "Seated forward fold": "s", "Butterfly stretch": "gs", "Standing hip circles": "g", "Donkey kicks": "g", "Reverse tabletop": "gb", "Scapular pulls": "rb", "Inverted row": "rba", "Hollow hold": "a", "Flexed-arm hang": "rb", "Negative pull-up": "rb", "Pull-up": "rba", "Lying leg raises": "a", "Bicycle crunch": "ac", "Squat to calf raise": "g", "Standing knee hug": "s", "Hanging knee raises": "ar", "Plank to down dog": "asr", "Glute bridge march": "ga", "Pike push-ups": "r", "Prisoner squats": "g", "Uppercuts": "rca", "Single-leg deadlift": "gba", "Split squats": "g", "Pulse squats": "g", "Wood chops": "ac", "Standing side crunch": "a", "Skier swings": "cg", "Arm scissors": "r", "Prone swimmers": "b", "Standing cross crunch": "ac", "Triangle pose": "s", "Flutter kicks": "a", "Step touch": "c", "Ski hops": "cg", "Standing side bend": "s", "Breaststroke arms": "rb", "Chair pose": "ga", "Downward dog": "sbr", "Inchworm": "asr", "Swim strokes": "rbc", "Warrior 2": "gs", "Tree pose": "ga", "Frog jumps": "gc", "Spider jump": "cg", "Crab walk": "ra", "Hero landing": "g", "Pretend jump rope": "cg", "Sumo squats": "g", "Grapevine": "c",
+    "Rowing machine": "cb", "Front kicks": "gc", "Side kicks": "gc", "Knee strikes": "ca", "Fast feet": "cg", "Overhead punches": "rc", "Seal jacks": "cr", "Single-leg balance": "ga", "Side leg raises": "g", "Plank shoulder taps": "ar", "Side arm raises": "r", "Toy soldiers": "cgs", "Wall calf stretch": "gs", "Knee hug": "bs", "Goblet squat": "g", "Romanian deadlift": "gb", "Dumbbell shoulder press": "r", "Wall lat stretch": "bs", "Dumbbell floor press": "r", "Lat pulldown": "rb", "Seated cable row": "rb", "Leg press": "g", "Figure-4 glute stretch": "gs", "Bar hang": "rb", "Push-ups": "ra", "Seated forward fold": "s", "Butterfly stretch": "gs", "Standing hip circles": "g", "Donkey kicks": "g", "Reverse tabletop": "gb", "Scapular pulls": "rb", "Inverted row": "rba", "Hollow hold": "a", "Flexed-arm hang": "rb", "Negative pull-up": "rb", "Pull-up": "rba", "Lying leg raises": "a", "Bicycle crunch": "ac", "Squat to calf raise": "g", "Standing knee hug": "s", "Hanging knee raises": "ar", "Plank to down dog": "asr", "Glute bridge march": "ga", "Pike push-ups": "r", "Prisoner squats": "g", "Uppercuts": "rca", "Single-leg deadlift": "gba", "Split squats": "g", "Pulse squats": "g", "Wood chops": "ac", "Standing side crunch": "a", "Skier swings": "cg", "Arm scissors": "r", "Prone swimmers": "b", "Lateral raises": "r", "Plank up-downs": "ra", "Standing kickbacks": "g", "Lunge jumps": "gc", "Curtsy lunges": "g", "Tuck jumps": "gc", "Standing cross crunch": "ac", "Triangle pose": "s", "Flutter kicks": "a", "Step touch": "c", "Ski hops": "cg", "Standing side bend": "s", "Breaststroke arms": "rb", "Chair pose": "ga", "Downward dog": "sbr", "Inchworm": "asr", "Swim strokes": "rbc", "Warrior 2": "gs", "Tree pose": "ga", "Frog jumps": "gc", "Spider jump": "cg", "Crab walk": "ra", "Hero landing": "g", "Pretend jump rope": "cg", "Sumo squats": "g", "Grapevine": "c",
     "Bird dog": "ba", "Wall angels": "bs", "Prone Y-T-W raises": "b", "Good mornings": "bg", "Mountain climbers": "ac", "Side plank (knees down)": "a", "Reverse crunch": "a", "Heel taps": "a", "Chair dips": "r", "Incline push-ups": "r", "Arm circles": "r", "Shadow boxing": "rc", "High knees": "cg", "Butt kicks": "c", "Beginner burpee": "cga", "Calf raises": "g", "Step jacks": "c", "Reverse lunges": "g", "Skater steps": "cg", "Star jumps": "c", "Child's pose": "s", "Cobra stretch": "s", "Cross-body shoulder stretch": "s", "Standing quad stretch": "s", "Chest opener stretch": "s"
   };
   var CB_PLACES = [["bedroom", "🛏️ Bedroom", "No gear"], ["park", "🌳 Park", "Bench + grass"], ["gym", "🏋️ Gym", "Machines + weights"]];
@@ -5092,7 +5184,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     function add(m) { if (m && !pool.some(function (x) { return x[0] === m[0]; })) pool.push(m); }
     function find(name) { var all = MOVES.bedroom.concat(MOVES.park, MOVES.gym); for (var i = 0; i < all.length; i++) if (all[i][0] === name) return all[i]; return null; }
     // No-gear moves work anywhere, so share them between places.
-    var NOGEAR = ["Arm scissors", "Prone swimmers", "Standing side crunch", "Skier swings", "Pulse squats", "Wood chops", "Single-leg deadlift", "Split squats", "Prisoner squats", "Uppercuts", "Glute bridge march", "Pike push-ups", "Plank to down dog", "Squat to calf raise", "Standing knee hug", "Lying leg raises", "Bicycle crunch", "Hollow hold", "Donkey kicks", "Reverse tabletop", "Butterfly stretch", "Standing hip circles", "Push-ups", "Seated forward fold", "Figure-4 glute stretch", "Wall lat stretch", "Wall calf stretch", "Knee hug", "Side arm raises", "Toy soldiers", "Plank shoulder taps", "Standing cross crunch", "Single-leg balance", "Side leg raises", "Overhead punches", "Seal jacks", "Fast feet", "Triangle pose", "Flutter kicks", "Step touch", "Ski hops", "Standing side bend", "Knee strikes", "Breaststroke arms", "Chair pose", "Squats", "Glute bridge", "Plank hold", "Jumping jacks", "Knee push-ups", "Superman", "Side lunges", "Dead bug", "Bear crawl", "Cat and cow", "Toe touch stretch", "Hip flexor stretch", "Mat stretch", "Wall push-ups", "March in place", "Squat jumps", "Side shuffles", "Walking lunges"].concat(["Side kicks", "Downward dog", "Inchworm", "Pretend jump rope", "Sumo squats", "Grapevine", "Front kicks", "Swim strokes", "Warrior 2", "Tree pose", "Bird dog", "Prone Y-T-W raises", "Good mornings", "Mountain climbers", "Side plank (knees down)", "Reverse crunch", "Heel taps", "Arm circles", "Shadow boxing", "High knees", "Butt kicks", "Beginner burpee", "Calf raises", "Step jacks", "Reverse lunges", "Skater steps", "Star jumps", "Child's pose", "Cobra stretch", "Cross-body shoulder stretch", "Standing quad stretch", "Chest opener stretch", "Frog jumps", "Spider jump", "Crab walk", "Hero landing"]);
+    var NOGEAR = ["Curtsy lunges", "Tuck jumps", "Standing kickbacks", "Lunge jumps", "Standing kickbacks", "Lunge jumps", "Lateral raises", "Plank up-downs", "Arm scissors", "Prone swimmers", "Standing side crunch", "Skier swings", "Pulse squats", "Wood chops", "Single-leg deadlift", "Split squats", "Prisoner squats", "Uppercuts", "Glute bridge march", "Pike push-ups", "Plank to down dog", "Squat to calf raise", "Standing knee hug", "Lying leg raises", "Bicycle crunch", "Hollow hold", "Donkey kicks", "Reverse tabletop", "Butterfly stretch", "Standing hip circles", "Push-ups", "Seated forward fold", "Figure-4 glute stretch", "Wall lat stretch", "Wall calf stretch", "Knee hug", "Side arm raises", "Toy soldiers", "Plank shoulder taps", "Standing cross crunch", "Single-leg balance", "Side leg raises", "Overhead punches", "Seal jacks", "Fast feet", "Triangle pose", "Flutter kicks", "Step touch", "Ski hops", "Standing side bend", "Knee strikes", "Breaststroke arms", "Chair pose", "Squats", "Glute bridge", "Plank hold", "Jumping jacks", "Knee push-ups", "Superman", "Side lunges", "Dead bug", "Bear crawl", "Cat and cow", "Toe touch stretch", "Hip flexor stretch", "Mat stretch", "Wall push-ups", "March in place", "Squat jumps", "Side shuffles", "Walking lunges"].concat(["Side kicks", "Downward dog", "Inchworm", "Pretend jump rope", "Sumo squats", "Grapevine", "Front kicks", "Swim strokes", "Warrior 2", "Tree pose", "Bird dog", "Prone Y-T-W raises", "Good mornings", "Mountain climbers", "Side plank (knees down)", "Reverse crunch", "Heel taps", "Arm circles", "Shadow boxing", "High knees", "Butt kicks", "Beginner burpee", "Calf raises", "Step jacks", "Reverse lunges", "Skater steps", "Star jumps", "Child's pose", "Cobra stretch", "Cross-body shoulder stretch", "Standing quad stretch", "Chest opener stretch", "Frog jumps", "Spider jump", "Crab walk", "Hero landing"]);
     if (place === "gym") MOVES.bedroom.forEach(add);
     NOGEAR.forEach(function (n) { add(find(n)); });
     pool = pool.filter(function (m) { return BODY[m[0]] !== ""; });
@@ -5167,13 +5259,14 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var fit = libList();
     if (!gymNext && !(LQ && LQ.see === libSel) && !fit.some(function (q) { return q.id === libSel; }) && fit.length) libSel = fit[0].id;
     $("libMode").querySelectorAll("[data-lm]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lm") === libMode); });
-    libMode = "plans"; $("cbOwn").hidden = true; $("libPlans").hidden = false;
-    var p = libPlan(libSel), t = libTiming(p), n = S.lib.done[p.id] || 0;
+    $("cbOwn").hidden = libMode !== "own"; $("libPlans").hidden = libMode === "own";
+    if (!LP) LP = { id: "", tab: "" }; if (LP.id !== libSel) { LP.id = libSel; LP.tab = placeFor(S.answers); }
+    var p0 = libPlan(libSel), lpv = lpMoves(p0, LP.tab), p = lpv.n ? Object.assign({}, p0, { moves: lpv.moves }) : p0, t = libTiming(p), n = S.lib.done[p.id] || 0;
     if (fit.every(function (q) { return q.id !== p.id; })) fit = fit.concat([p]);
     $("planPick").innerHTML = fit.map(function (q, i) {
       return '<button class="plan-pick" data-plan="' + q.id + '" aria-pressed="' + (q.id === p.id) + '"><span class="pi">' + (i < 9 ? "0" : "") + (i + 1) + '</span><b>' + q.place + '</b><small>' + q.moves.length + ' moves, ' + libMins(q) + ' min</small><small class="long">' + q.gear + '</small></button>';
     }).join("");
-    $("libHead").innerHTML = (gymNext && p.id === "afterstretch" ? '<div class="gym-next" role="status"><b>Great lifting! 💪 Now stretch for ' + libMins(p) + ' min.</b><span>Your muscles just worked hard. Stretching after helps you feel less stiff tomorrow.</span></div>' : '') + '<div class="stack" style="gap:8px"><div class="eyebrow">' + (p.work ? "Stretch plan" : p.safe ? "Gym plan" : "Starter plan") + '</div><h2>' + p.name + '</h2><p>' + p.desc + '</p>' + (p.safe ? '<div class="gym-safe"><b>Gym safety</b> ' + p.safe + '</div>' : '') +
+    $("libHead").innerHTML = (gymNext && p.id === "afterstretch" ? '<div class="gym-next" role="status"><b>Great lifting! 💪 Now stretch for ' + libMins(p) + ' min.</b><span>Your muscles just worked hard. Stretching after helps you feel less stiff tomorrow.</span></div>' : '') + '<div class="stack" style="gap:8px"><div class="eyebrow">' + (p.work ? "Stretch plan" : p.safe ? "Gym plan" : "Starter plan") + '</div><h2>' + p.name + '</h2><p>' + p.desc + '</p>' + lpTabsHtml(lpv) + (p.safe ? '<div class="gym-safe"><b>Gym safety</b> ' + p.safe + '</div>' : '') +
       '<div class="lib-meta"><span class="tag">' + p.moves.length + ' moves</span><span class="tag">' + t.work + ' sec on, ' + t.rest + ' sec rest</span><span class="tag">About ' + libMins(p) + ' min</span><span class="tag"><span class="stars">' + starTxt(starsOf("lib:" + p.id)) + '</span> ' + ptsFor(libMins(p), starsOf("lib:" + p.id)) + ' pts</span>' + (n ? '<span class="tag">Done ' + n + (n === 1 ? ' time' : ' times') + '</span>' : '') + '</div></div>' +
       (p.noWarm ? '' : wcLine(p.moves.map(function (m) { return { name: m[0] }; }))) + gearHtml(p.moves.map(function (m) { return m[0]; })) + '<div class="lib-acts">' + (typeof misList === "function" && misList().indexOf("lib:" + p.id) >= 0 ? '<button class="btn ghost" type="button" disabled>✓ In your plan</button>' : '<button class="btn" type="button" data-mis-add="lib:' + p.id + '">＋ Add to my plan</button>') + '<button class="btn cyan" id="libStart">Start now</button></div><p class="note" style="margin:0">Counts when you finish it with the timer. Trained without your phone? Log it on Today\'s plan under "Moved some other way".</p>';
     $("libCount").textContent = "Learn each move";
@@ -5213,8 +5306,13 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   $("wLib").addEventListener("click", function (e) {
     var pk = e.target.closest("[data-plan]");
     if (pk) { libSel = pk.getAttribute("data-plan"); if (typeof LQ === "object" && LQ) LQ.see = ""; S.lib.last = libSel; save(); renderLib(); return; }
+    var lpb = e.target.closest("[data-lp]");
+    if (lpb) { LP.tab = lpb.getAttribute("data-lp"); renderLib(); return; }
+    if (e.target.closest("[data-cb-back]")) { libMode = "plans"; renderLib(); return; }
+    var lad = e.target.closest("[data-mis-add]");
+    if (lad && lad.getAttribute("data-mis-add") === "lib:" + libSel) lpSwapsSave(libSel); // the place version goes into today's plan as swaps
     if (e.target.closest("#libStart")) {
-      var p = libPlan(libSel), t = libTiming(p); if (gymNext) { gymNext = false; renderLib(); }
+      var p = lpPlan(libSel), t = libTiming(p); if (gymNext) { gymNext = false; renderLib(); }
       startTimer(-1, { work: t.work, rest: t.rest, noWarm: !!p.noWarm, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }), ageBand(S.answers || {})) }, p.id);
       return;
     }
@@ -5593,7 +5691,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   // ---------- WORKOUT SEARCH (2026-12-10 night run 2:37, roadmap d0; Yvonne: "I search arms ... I search 5 minutes") ----------
   // Search box at the top of "+ Add a workout". Words = body parts (BODY tags, LIB_TAG focus, MUS muscles), minutes ("5", "5 min", +-1), move or plan names.
   // Several words must all match. Today's place first; plans made for other places show "Best at ...". Memory only: nothing new is saved.
-  var LQ = { q: "" };
+  var LQ = { q: "", ty: "", pt: "" }; function lqTop() { if (window.lqTop && window.lqTop !== lqTop) window.lqTop(); }
   var LQ_PART = { arm: "r", arms: "r", bicep: "r", biceps: "r", tricep: "r", triceps: "r", chest: "r", pecs: "r", shoulder: "r", shoulders: "r", upper: "r",
     leg: "g", legs: "g", glute: "g", glutes: "g", butt: "g", booty: "g", bum: "g", thigh: "g", thighs: "g", quads: "g", lower: "g",
     ab: "a", abs: "a", core: "a", belly: "a", tummy: "a", stomach: "a", sixpack: "a", waist: "a",
@@ -5658,37 +5756,114 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   var LQ_HINTS = ["arms", "legs", "abs", "back", "cardio", "stretch", "5 min", "10 min"];
   function lqChips(lead) { return '<div class="lq-chips">' + lead + LQ_HINTS.map(function (w) { return '<button type="button" data-lq-try="' + w + '">' + w + '</button>'; }).join("") + '</div>'; }
+  function lqItem(o, inPlan) {
+      var x = o.x, sf = o.far && SPOT_FIT[o.far], has = inPlan.indexOf(o.k) >= 0;
+      return '<li class="' + (x.done ? "done" : "") + '"><i class="mini-fig">' + figSvg(x.fig, 1.8, true) + '</i><span class="lq-txt"><b>' + esc(x.t) + '</b><small>' + x.mins + ' min <span class="stars" aria-label="' + x.st + ' of 3 stars">' + starTxt(x.st) + '</span> ' + x.pts + ' XP</small>' + (sf ? '<i class="lq-far">📍 Best at: ' + sf.e + ' ' + sf.l + '</i>' : '') + misTagsHtml(o.k) + '</span><span class="lq-btns">' +
+        (o.k.indexOf("lib:") === 0 ? '<button class="btn ghost sm" type="button" data-lq-see="' + o.k.slice(4) + '">See moves</button>' : '') +
+        (x.done ? '<em class="lq-in">✓ Done</em>' : has ? '<em class="lq-in">✓ In plan</em>' : '<button class="btn cyan sm" type="button" data-lq-add="' + o.k + '">+ Add</button>') + '</span></li>';
+  }
+  // LIBRARY v2 part 1 (2026-12-11 night run 2:37): BROWSE BY TYPE. Type tiles -> body part chips -> workouts (today's place first). Memory only (LQ.ty, LQ.pt).
+  var LQ_TYPES = [["strength", "💪", "Strength"], ["sweat", "🔥", "HIIT + sweat"], ["dance", "💃", "Dance"], ["stretch", "🧘", "Yoga + stretch"], ["posture", "🧍", "Posture + back"], ["sport", "🏀", "Sports skills"], ["outdoor", "🌳", "Outdoor"]];
+  var LQ_TYPE_OF = { bedroom: "strength", park: "strength", gym: "strength", gyma: "strength", gymb: "strength", arms: "strength", legs: "strength", gymlegs: "strength", gymupper: "strength", core: "strength", abs: "strength", classic: "strength", living: "strength", hotel: "strength", school: "strength", stairs: "strength", poolstrong: "strength",
+    sweat: "sweat", cardio: "sweat", fun: "sweat", stairs2: "sweat", beach: "sweat", garden: "sweat", groove: "dance", styles: "dance",
+    afterstretch: "stretch", wakeup: "stretch", bedtime: "stretch", parkstretch: "stretch", schoolstretch: "stretch", poolcool: "stretch", runstretch: "stretch", poolwarm: "stretch",
+    posture: "posture", backstrong: "posture", court: "sport", street: "outdoor", treadmill: "outdoor", treadwalk: "outdoor" };
+  var LQ_PARTS = [["", "All"], ["full", "Full body"], ["g", "Legs + glutes"], ["a", "Abs + core"], ["r", "Arms + chest"], ["b", "Back"], ["c", "Cardio"]];
+  function lqTypeOf(k) {
+    if (k === "walk") return "outdoor"; if (k.indexOf("lib:") !== 0) return "";
+    var id = k.slice(4), t = LQ_TYPE_OF[id]; if (t) return t;
+    var f = (LIB_TAG[id] || ["", ""])[1]; return f === "s" ? "stretch" : f.indexOf("c") === 0 ? "sweat" : f === "b" ? "posture" : "strength"; // new plans still land somewhere
+  }
+  function lqTypeList(ty) {
+    var out = [];
+    lqKeys().forEach(function (o) { if (lqTypeOf(o.k) !== ty) return; var x = misInfo(o.k); if (x) out.push({ k: o.k, far: o.far, x: x }); });
+    return out.sort(function (a, b) { return (a.far ? 1 : 0) - (b.far ? 1 : 0) || a.x.mins - b.x.mins; });
+  }
+  function lqPartOk(k, c) { if (!c) return true; var p = lqParts(k); return c === "full" ? p.f.indexOf("full") >= 0 : p.f.indexOf(c) >= 0 || p.p.indexOf(c) >= 0; }
+  // LIBRARY v2 part 2 (2026-12-11 night run 3:37): every ready workout has HOME / PARK / GYM versions. Same goal: a move that doesn't fit the place
+  // is swapped for one that does and works the same body part (swapOptions + a move that has how-to steps somewhere in LIB, the movebank too). Memory only (LP).
+  var LP = LP || { id: "", tab: "" }, LP_STEPS = null;
+  var LP_TABS = [["bedroom", "🛏️", "Home"], ["park", "🌳", "Park"], ["gym", "🏋️", "Gym"]];
+  function lpSteps(name) { if (!LP_STEPS) { LP_STEPS = {}; LIB.forEach(function (q) { q.moves.forEach(function (m) { if (!LP_STEPS[m[0]] && m[2] && m[2].length) LP_STEPS[m[0]] = m; }); }); } return LP_STEPS[name] || null; }
+  function lpMoves(p, place) {
+    var out = [], sw = {}, n = 0;
+    if (!MOVES[place]) return { moves: p.moves, n: 0, sw: sw, place: place };
+    p.moves.forEach(function (m, i) {
+      if (okAt(m[0], place)) { out.push(m); return; }
+      var block = out.map(function (x) { return { name: x[0] }; }).concat(p.moves.slice(i).map(function (x) { return { name: x[0] }; }));
+      var native = function (nm) { return MOVES[place].some(function (x) { return x[0] === nm; }) ? 0 : 1; }; // moves made for this place first (gym machines at the gym)
+      var pick = swapOptions(block, out.length, place).filter(function (nm) { return lpSteps(nm) && !out.some(function (x) { return x[0] === nm; }); }).map(function (nm, j) { return [nm, j]; }).sort(function (a, b) { return native(a[0]) - native(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; })[0];
+      if (pick) { out.push(lpSteps(pick)); sw[i] = pick; n++; } else out.push(m);
+    });
+    return { moves: out, n: n, sw: sw, place: place };
+  }
+  function lpPlan(id) { var p = libPlan(id), v = lpMoves(p, LP.id === id && LP.tab ? LP.tab : placeFor(S.answers)); return v.n ? Object.assign({}, p, { moves: v.moves }) : p; }
+  function lpSwapsSave(id) {
+    var v = lpMoves(libPlan(id), LP.id === id && LP.tab ? LP.tab : placeFor(S.answers)), tk = todayKey(), k = "lib:" + id;
+    if (!S.misSw || S.misSw.d !== tk) S.misSw = { d: tk };
+    if (v.n) S.misSw[k] = Object.assign({}, v.sw); else delete S.misSw[k];
+  }
+  function lpTabsHtml(v) {
+    var pl = LP_TABS.filter(function (x) { return x[0] === v.place; })[0] || LP_TABS[0];
+    return '<div class="lp-tabs" role="group" aria-label="Where will you do it?">' + LP_TABS.map(function (x) { return '<button type="button" data-lp="' + x[0] + '" aria-pressed="' + (x[0] === v.place) + '">' + x[1] + ' ' + x[2] + '</button>'; }).join("") + '</div>' +
+      '<p class="lp-note">' + (v.n ? '🔁 ' + v.n + (v.n === 1 ? ' move swapped' : ' moves swapped') + ' so it fits the ' + pl[2].toLowerCase() + '. Same goal.' : '✓ Works at the ' + pl[2].toLowerCase() + ' as it is.') + '</p>';
+  }
+  // "Make my own" from Browse: opens the custom builder with the same body part (or the type's focus) for where you are today.
+  var LQ_OWN_FOCUS = { strength: "full", sweat: "c", dance: "c", stretch: "s", posture: "b", sport: "c", outdoor: "c" };
+  function lqOwn() {
+    var c = cbData(); c.focus = LQ.pt || LQ_OWN_FOCUS[LQ.ty] || "full"; save();
+    LQ.ty = LQ.pt = ""; var inp = $("lqIn"); if (inp) inp.value = LQ.q = "";
+    libMode = "own"; renderCustom(); renderLib();
+    setTimeout(function () { var o = $("cbOwn"); if (o && !o.hidden) window.scrollTo({ top: Math.max(0, o.getBoundingClientRect().top + window.pageYOffset - 100), behavior: "smooth" }); }, 30);
+  }
+  function lqTilesHtml() {
+    return '<div class="lq-tiles" role="group" aria-label="Browse by type">' + LQ_TYPES.map(function (t) {
+      var n = lqTypeList(t[0]).length; if (!n) return "";
+      return '<button class="lq-tile" type="button" data-lq-ty="' + t[0] + '"><span aria-hidden="true">' + t[1] + '</span><b>' + t[2] + '</b><small>' + n + (n === 1 ? ' workout' : ' workouts') + '</small></button>';
+    }).join("") + '</div>';
+  }
+  function lqBrowseHtml() {
+    var t = LQ_TYPES.filter(function (x) { return x[0] === LQ.ty; })[0]; if (!t) { LQ.ty = ""; return lqTilesHtml(); }
+    var all = lqTypeList(LQ.ty), pt = LQ_PARTS.filter(function (p) { return p[0] === LQ.pt; })[0] || LQ_PARTS[0], inPlan = misList();
+    var chips = LQ_PARTS.filter(function (p) { return !p[0] || all.some(function (o) { return lqPartOk(o.k, p[0]); }); });
+    var list = all.filter(function (o) { return lqPartOk(o.k, pt[0]); }), fm = function (o) { return pt[0] && lqParts(o.k).f.indexOf(pt[0]) >= 0 ? 0 : 1; }; list.sort(function (a, b) { return (a.far ? 1 : 0) - (b.far ? 1 : 0) || fm(a) - fm(b) || a.x.mins - b.x.mins; }); var here = list.filter(function (o) { return !o.far; }).length;
+    var h = '<nav class="lq-crumb" aria-label="You are here"><button class="lq-back" type="button" data-lq-back>‹ Back</button><span><button class="linkish" type="button" data-lq-home>All types</button> › ' + (pt[0] ? '<button class="linkish" type="button" data-lq-pt="">' + t[2] + '</button> › <b>' + pt[1] + '</b>' : '<b>' + t[2] + '</b>') + '</span></nav>';
+    if (chips.length > 2) h += '<div class="mis-filt lq-parts" role="group" aria-label="Body part">' + chips.map(function (p) { return '<button type="button" data-lq-pt="' + p[0] + '" aria-pressed="' + (pt[0] === p[0]) + '">' + p[1] + '</button>'; }).join("") + '</div>';
+    h += '<p class="lq-sum" role="status">' + list.length + (list.length === 1 ? ' workout' : ' workouts') + (here < list.length ? ' (' + here + ' for where you are today)' : '') + '</p>';
+    return h + '<ul class="mis-list lq-res">' + list.map(function (o) { return lqItem(o, inPlan); }).join("") + '</ul><button class="btn ghost lq-own" type="button" data-lq-own>🧩 Make my own ' + (pt[0] ? pt[1].toLowerCase() : t[2].toLowerCase()) + ' workout</button>';
+  }
   function lqPaint() {
     if (!LQ) return; var out = $("lqOut"), inp = $("lqIn"); if (!out || !inp) return;
-    var q = LQ.q.trim(), on = !!q, hideIds = ["wCustom", "libPlans", "progWrap"];
+    var q = LQ.q.trim(), on = !!q || !!LQ.ty, hideIds = ["wCustom", "libPlans", "progWrap"];
     $("lqX").hidden = !LQ.q;
     hideIds.forEach(function (id) { var el = $(id); if (el) el.style.display = on ? "none" : ""; });
-    if (!on) { out.innerHTML = lqChips("<span>Try:</span>"); return; }
+    if (!q) { out.innerHTML = LQ.ty ? lqBrowseHtml() : lqTilesHtml() + lqChips("<span>Or try:</span>"); return; }
     var r = lqFind(q), list = r.res, inPlan = misList(), MAX = 20, near = false;
     if (!list.length && r.P.min && (r.P.parts.length || r.P.words.length)) { list = lqFind(q, true).res.slice(0, 5); near = list.length > 0; }
     if (!list.length) { out.innerHTML = '<p class="lq-sum"><b>No workouts match "' + esc(q) + '".</b> Try one body part or a time.</p>' + lqChips(""); return; }
     var here = list.filter(function (o) { return !o.far; }).length;
     var h = near ? '<p class="lq-sum" role="status"><b>No ' + r.P.min + '-min match.</b> These are the closest in time:</p><ul class="mis-list lq-res">' : '<p class="lq-sum" role="status">' + list.length + (list.length === 1 ? ' workout' : ' workouts') + (here < list.length ? ' (' + here + ' for where you are today)' : '') + '</p><ul class="mis-list lq-res">';
     if (near) list.sort(function (a, b) { return b.sc - a.sc || (a.far ? 1 : 0) - (b.far ? 1 : 0); });
-    h += list.slice(0, MAX).map(function (o) {
-      var x = o.x, sf = o.far && SPOT_FIT[o.far], has = inPlan.indexOf(o.k) >= 0;
-      return '<li class="' + (x.done ? "done" : "") + '"><i class="mini-fig">' + figSvg(x.fig, 1.8, true) + '</i><span class="lq-txt"><b>' + esc(x.t) + '</b><small>' + x.mins + ' min <span class="stars" aria-label="' + x.st + ' of 3 stars">' + starTxt(x.st) + '</span> ' + x.pts + ' XP</small>' + (sf ? '<i class="lq-far">📍 Best at: ' + sf.e + ' ' + sf.l + '</i>' : '') + misTagsHtml(o.k) + '</span><span class="lq-btns">' +
-        (o.k.indexOf("lib:") === 0 ? '<button class="btn ghost sm" type="button" data-lq-see="' + o.k.slice(4) + '">See moves</button>' : '') +
-        (x.done ? '<em class="lq-in">✓ Done</em>' : has ? '<em class="lq-in">✓ In plan</em>' : '<button class="btn cyan sm" type="button" data-lq-add="' + o.k + '">+ Add</button>') + '</span></li>';
-    }).join("") + '</ul>';
+    h += list.slice(0, MAX).map(function (o) { return lqItem(o, inPlan); }).join("") + '</ul>';
     if (list.length > MAX) h += '<p class="lq-sum">Showing the top ' + MAX + '. Add more words to find fewer.</p>';
     out.innerHTML = h;
   }
   (function () {
     var inp = $("lqIn"), box = $("lqBox"); if (!inp || !box) return;
+    window.lqTop = function () { var r = box.getBoundingClientRect(); if (r.top < 90) window.scrollTo({ top: Math.max(0, r.top + window.pageYOffset - 100), behavior: "smooth" }); };
     inp.addEventListener("input", function () { LQ.q = inp.value; lqPaint(); });
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") inp.blur(); if (e.key === "Escape" && inp.value) { e.preventDefault(); e.stopPropagation(); inp.value = LQ.q = ""; lqPaint(); } });
     box.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-lq-try],[data-lq-add],[data-lq-see],#lqX"); if (!b) return;
+      var b = e.target.closest("[data-lq-try],[data-lq-add],[data-lq-see],[data-lq-ty],[data-lq-pt],[data-lq-back],[data-lq-home],[data-lq-own],#lqX"); if (!b) return;
+      if (b.hasAttribute("data-lq-ty")) { LQ.ty = b.getAttribute("data-lq-ty"); LQ.pt = ""; lqPaint(); lqTop(); return; }
+      if (b.hasAttribute("data-lq-pt")) { LQ.pt = b.getAttribute("data-lq-pt"); lqPaint(); return; }
+      if (b.hasAttribute("data-lq-back")) { if (LQ.pt) LQ.pt = ""; else LQ.ty = ""; lqPaint(); lqTop(); return; }
+      if (b.hasAttribute("data-lq-own")) { lqOwn(); return; }
+      if (b.hasAttribute("data-lq-home")) { LQ.ty = LQ.pt = ""; lqPaint(); lqTop(); return; }
       if (b.id === "lqX") { inp.value = LQ.q = ""; lqPaint(); inp.focus(); return; }
       if (b.hasAttribute("data-lq-try")) { inp.value = LQ.q = b.getAttribute("data-lq-try"); lqPaint(); return; }
       if (b.hasAttribute("data-lq-add")) { var k = b.getAttribute("data-lq-add"), l = misList().slice(); if (l.indexOf(k) < 0) { l.push(k); misSet(l); } toast("Added " + ((misInfo(k) || {}).t || "workout") + " to your plan."); misPaint(); lqPaint(); return; }
-      if (b.hasAttribute("data-lq-see")) { libSel = LQ.see = b.getAttribute("data-lq-see"); S.lib.last = libSel; save(); inp.value = LQ.q = ""; renderLib(); var hd = $("libHead"); if (hd) window.scrollTo({ top: Math.max(0, hd.getBoundingClientRect().top + window.pageYOffset - 110), behavior: "smooth" }); }
+      if (b.hasAttribute("data-lq-see")) { LQ.ty = LQ.pt = ""; libSel = LQ.see = b.getAttribute("data-lq-see"); S.lib.last = libSel; save(); inp.value = LQ.q = ""; renderLib(); var hd = $("libHead"); if (hd) window.scrollTo({ top: Math.max(0, hd.getBoundingClientRect().top + window.pageYOffset - 110), behavior: "smooth" }); }
     });
   })();
 
@@ -5745,6 +5920,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var h = '<div class="mis-pts"><b>✨ ' + fmtPts(ptsToday()) + ' XP</b> today <span>Novamo Score ' + fmtPts(ptsTotal()) + ' XP</span><button class="bolt-chip" type="button" data-shop aria-label="Bolts and shop">⚡ ' + fmtPts(boltsHave()) + '</button></div>';
     var gbD = d && d.goalB; h += '<div class="goal-bolt' + (gbD ? ' got' : '') + '">' + (gbD ? '⚡ +' + gbD + ' bolts earned for your goal today!' : '🎯 Hit your ' + goal + ' min goal: +' + goalBoltN(goal) + ' ⚡') + '</div>';
     if (e) h += '<div class="mis-easy">🌙 Easy day: ' + esc(EASY_R.filter(function (r) { return r[0] === e.r; })[0][1]) + (e.r === "injured" ? '. <b>Rest the hurt part.</b> Tell a parent, and see a doctor if it still hurts.' : '. Gentle moves only. It still counts for your streak.') + ' <button class="linkish" type="button" data-mis="normal">Back to a normal day</button></div>';
+    if (e && e.r === "period" && typeof ggCard === "function") h += '<div class="mis-gg"><b>🌸 Tips from the Novamo Guide</b>' + ["p5", "p2"].map(function (id) { var g = GG.filter(function (x) { return x[0] === id; })[0]; return g ? ggCard(g, false) : ""; }).join("") + '</div>'; // PERIOD DAY tips (2026-12-11)
     if (list.length) h += '<ul class="mis-list">' + list.map(function (k) { var x = misInfo(k); return '<li class="' + (x.done ? "done" : "") + '"><i class="mini-fig">' + figSvg(x.fig, 1.8, true) + '</i><button class="mis-open" type="button" data-mis-peek="' + k + '" aria-expanded="' + (MIS.peek === k) + '"><b>' + esc(x.t) + '</b><small>' + x.mins + ' min <span class="stars" aria-label="' + x.st + ' of 3 stars">' + starTxt(x.st) + '</span> ' + x.pts + ' XP</small>' + misTagsHtml(k) + '<small class="mis-see">' + (MIS.peek === k ? "Hide moves &#9652;" : "See moves &#9662;") + '</small></button>' + (x.done ? '<em>✓ Done</em>' : '<button class="btn cyan sm" type="button" data-mis-go="' + k + '">Start</button><button class="mis-x" type="button" data-mis-rm="' + k + '" aria-label="Remove ' + esc(x.t) + '">✕</button>') + (MIS.peek === k ? misPeekHtml(k, x.done) : '') + '</li>'; }).join("") + '</ul>';
     else h += '<p class="note" style="margin:0">' + (e ? "Pick one gentle workout below." : "Your plan is empty. Tap Fill it for me, or add workouts yourself.") + '</p>';
     h += '<div class="pr-acts"><button class="btn" type="button" data-mis="fill">Fill it for me</button><button class="btn ghost" type="button" data-mis="add">' + (MIS.pick ? "Close library" : "+ Add a workout") + '</button>' + '</div>';
@@ -5900,7 +6076,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     "Wall lat stretch": "lats, delts", "Dumbbell floor press": "pecs, triceps, delts", "Lat pulldown": "lats, biceps, back", "Seated cable row": "back, lats, biceps", "Leg press": "quads, glutes, hams",
     "Figure-4 glute stretch": "glutes, lower back", "Bar hang": "forearms, lats, delts", "Push-ups": "pecs, triceps, delts, upper abs", "Seated forward fold": "hams, lower back", "Butterfly stretch": "glutes, quads",
     "Standing hip circles": "glutes, lower back", "Donkey kicks": "glutes, hams", "Reverse tabletop": "glutes, hams, delts, triceps", "Scapular pulls": "lats, traps, forearms", "Inverted row": "back, lats, biceps",
-    "Hollow hold": "upper abs, lower abs", "Flexed-arm hang": "biceps, lats, forearms", "Negative pull-up": "lats, biceps, forearms", "Pull-up": "lats, biceps, forearms, back", "Lying leg raises": "lower abs, upper abs", "Squat to calf raise": "quads, glutes, calves", "Hanging knee raises": "lower abs, upper abs, forearms", "Glute bridge march": "glutes, hams, lower abs", "Prisoner squats": "quads, glutes, back", "Single-leg deadlift": "glutes, hams, lower back", "Split squats": "quads, glutes, hams", "Pulse squats": "quads, glutes", "Wood chops": "obliques, upper abs, delts, quads", "Standing side crunch": "obliques, lower abs, hips", "Skier swings": "glutes, hams, delts, heart", "Arm scissors": "delts, pecs, back", "Prone swimmers": "lower back, back, glutes, delts", "Uppercuts": "delts, biceps, abs, heart", "Pike push-ups": "delts, triceps, upper abs", "Plank to down dog": "delts, upper abs, hams, calves", "Standing knee hug": "glutes, hams, lower back", "Bicycle crunch": "obliques, upper abs, lower abs", "Standing cross crunch": "obliques, lower abs, heart",
+    "Hollow hold": "upper abs, lower abs", "Flexed-arm hang": "biceps, lats, forearms", "Negative pull-up": "lats, biceps, forearms", "Pull-up": "lats, biceps, forearms, back", "Lying leg raises": "lower abs, upper abs", "Squat to calf raise": "quads, glutes, calves", "Hanging knee raises": "lower abs, upper abs, forearms", "Glute bridge march": "glutes, hams, lower abs", "Prisoner squats": "quads, glutes, back", "Single-leg deadlift": "glutes, hams, lower back", "Split squats": "quads, glutes, hams", "Pulse squats": "quads, glutes", "Wood chops": "obliques, upper abs, delts, quads", "Standing side crunch": "obliques, lower abs, hips", "Skier swings": "glutes, hams, delts, heart", "Arm scissors": "delts, pecs, back", "Lateral raises": "delts, traps", "Plank up-downs": "triceps, pecs, delts, upper abs", "Standing kickbacks": "glutes, hams", "Lunge jumps": "quads, glutes, calves, heart", "Curtsy lunges": "glutes, quads, inner thighs", "Tuck jumps": "quads, glutes, calves, abs, heart", "Prone swimmers": "lower back, back, glutes, delts", "Uppercuts": "delts, biceps, abs, heart", "Pike push-ups": "delts, triceps, upper abs", "Plank to down dog": "delts, upper abs, hams, calves", "Standing knee hug": "glutes, hams, lower back", "Bicycle crunch": "obliques, upper abs, lower abs", "Standing cross crunch": "obliques, lower abs, heart",
     "Triangle pose": "obliques, hams", "Flutter kicks": "lower abs", "Step touch": "calves, quads, heart", "Ski hops": "calves, quads, heart", "Standing side bend": "obliques, lats",
     "Breaststroke arms": "delts, back, traps", "Chair pose": "quads, glutes", "Downward dog": "hams, calves, delts", "Inchworm": "hams, upper abs, delts", "Swim strokes": "delts, lats, heart",
     "Warrior 2": "quads, glutes", "Tree pose": "calves, glutes, lower abs", "Frog jumps": "quads, glutes, calves, heart", "Spider jump": "quads, glutes, heart", "Crab walk": "triceps, delts, glutes",
@@ -6266,6 +6442,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var v = $("setVoice"), m = $("setMat"); if (!v || !m) return;
     var on = coachOn(), rec = S.voiceMode !== "phone";
     v.innerHTML = '<button type="button" class="set-b" data-set="v-rec" aria-pressed="' + (on && rec) + '">🎙️ Novamo Coach</button><button type="button" class="set-b" data-set="v-phone" aria-pressed="' + (on && !rec) + '">📱 Phone voice</button><button type="button" class="set-b" data-set="v-off" aria-pressed="' + !on + '">🔇 Off</button>';
+    var lv = $("setLvl"), cur = (S.answers && S.answers.level) || "some"; if (lv) lv.innerHTML = LVL_OPTS.map(function (o) { return '<button type="button" class="set-b" data-lvl="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + '</button>'; }).join("") + '<small class="set-hint">' + (LVL_OPTS.filter(function (o) { return o[0] === cur; })[0] || LVL_OPTS[1])[2] + '</small>';
     m.innerHTML = '<button type="button" class="set-b" data-nomat="0" aria-pressed="' + !S.noMat + '">🧘 I have a mat</button><button type="button" class="set-b" data-nomat="1" aria-pressed="' + !!S.noMat + '">🧍 Standing only</button>';
     goalPaint();
   }
