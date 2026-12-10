@@ -1581,6 +1581,13 @@ html.adm-lock, html.adm-lock body { overflow: hidden; }
 .adm-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .adm-head h1 { margin: 0; }
 .adm-kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
 .adm-kpi { background: #fff; border: 1px solid var(--edge); border-radius: 16px; padding: 12px 14px; display: grid; } .adm-kpi b { font-size: 1.8rem; line-height: 1.1; } .adm-kpi small { color: var(--muted); font-weight: 600; }
+.adm-mod { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.adm-rep { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--edge); border-radius: 12px; background: #fff; }
+.adm-rep p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; } .adm-rep small { color: var(--muted); }
+.adm-rep .pr-acts, .adm-pause .pr-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.adm-list { display: grid; gap: 8px; max-height: 520px; overflow: auto; }
+.adm-pause input { width: 100%; font-size: 16px; }
+@media (max-width: 760px) { .adm-mod { grid-template-columns: 1fr; } }
 .adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .adm-grid .card h3 { margin: 4px 0 8px; }
 .adm-cols { display: flex; align-items: flex-end; gap: 6px; height: 170px; padding-top: 18px; }
 .adm-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; min-width: 0; }
@@ -1865,6 +1872,14 @@ body.member .hd-foot #homeMore, .hd-foot .linkish { min-height: 44px; padding: 1
 .hd-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .hd-tile { padding: 14px; display: grid; align-content: center; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; border-bottom-width: 4px; min-height: 76px; font: inherit; color: var(--text); touch-action: manipulation; user-select: none; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
 .hd-tile:active { transform: scale(0.97); }
+/* SLEEP ON HOME (2026-12-10) */
+.hd-sl { width: 100%; margin-top: 12px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 14px; text-align: left; font: inherit; color: inherit; cursor: pointer; border-color: #C9E6F7; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 160ms var(--ease-out); }
+.hd-sl:active { transform: scale(0.97); }
+.hd-sl .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; background: #EAF6FD; }
+.hd-sl .tx { display: grid; gap: 2px; min-width: 0; } .hd-sl .tx b { font-size: 1.05rem; } .hd-sl .tx small { font-size: .8rem; font-weight: 700; color: var(--muted); }
+.hd-sl .bars { display: flex; align-items: flex-end; gap: 4px; height: 40px; }
+.hd-sl .bars i { width: 8px; border-radius: 3px; background: #9FD8F5; } .hd-sl .bars i.ok { background: #B6FF00; } .hd-sl .bars i.no { height: 6px !important; background: var(--edge); }
+@media (prefers-reduced-motion: reduce) { .hd-sl { transition: none; } .hd-sl:active { transform: none; } }
 .hd-tile .ic { grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; }
 .hd-tile b { font-family: var(--display); font-size: 1.5rem; line-height: 1.1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hd-tile b em { font-style: normal; font-size: .9rem; color: var(--muted); }
@@ -2024,6 +2039,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
         </div>
       </div>
       <div class="card hd-boxes" id="hdBoxes"></div>
+      <button class="card hd-sl" id="hdSleep" type="button" aria-label="Your sleep week"></button>
       <div class="hd-slot" id="hdSlot"></div>
     </div>
     <div class="home-hero">
@@ -6448,7 +6464,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   // ---------- PRIVACY CLEANUP + ADMIN STATS + NEWS OPT-IN (2026-12-06 night run 4:37, BUILD ORDER v7 item 1b) ----------
   // Novamo is 100% free (no payment code). The cloud copy users/{uid} never holds S.gender or period-day flags (they stay on this device).
   // stats/{uid} holds numbers only (+ email ONLY when S.news is ticked) for the hidden team page #admin.
-  var ADMIN_UID = "PASTE_YVONNE_UID"; // Yvonne: Firebase > Authentication > Users > copy your User UID and paste it here (and in the Firestore rules)
+  var ADMIN_UID = "mu5M7BDnrWSDoPuhz1UOwnlm7pO2"; // Yvonne: Firebase > Authentication > Users > copy your User UID and paste it here (and in the Firestore rules)
   function cloudSafe(x) {
     var c = JSON.parse(JSON.stringify(x || {}));
     delete c.gender; delete c.camLog; delete c.camTune; delete c.camLite; Object.keys(c).forEach(function (k) { if (/^period/i.test(k)) delete c[k]; });
@@ -6546,8 +6562,43 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (uid !== ADMIN_UID) return msg('<h3>This page is for the Novamo team.</h3>' + (ADMIN_UID === "PASTE_YVONNE_UID" ? '<p class="note">Setting it up? Your user id is <code>' + esc(uid) + '</code>. Paste it into ADMIN_UID and the Firestore rules.</p>' : ''));
     if (ADM.err) return msg(ADM.err);
     if (!ADM.rows) { msg('<p class="note">Loading the numbers...</p>'); admFetch().then(function (r) { ADM.rows = r || []; admRender(); }, function (e) { ADM.err = (e && e.code === "permission-denied") ? '<h3>Paste the new Firestore rules to turn this on.</h3><p class="note">Firebase > Firestore > Rules. The rules are in the build notes.</p>' : '<h3>Could not load the numbers.</h3><p class="note">Check your internet and open this page again.</p>'; admRender(); }); return; }
-    box.innerHTML = admHtml(ADM.rows);
+    box.innerHTML = admHtml(ADM.rows) + '<div class="adm-mod" id="admMod"><div class="card"><p class="note">Loading reports...</p></div></div>';
+    admModLoad();
   }
+  // ---------- Team page: reports + pause (2026-12-09, Yvonne chose "Numbers + reports + pause") ----------
+  var ADMM = { reps: null, paused: null, msg: "" };
+  function admModLoad() {
+    if (ADM.src) { ADMM.reps = ADMM.reps || []; ADMM.paused = ADMM.paused || []; return admModPaint(); }
+    var db = FB.db, get = function (q) { return q.get().then(function (r) { var a = []; r.forEach(function (d) { var x = d.data(); x.id = d.id; a.push(x); }); return a; }); };
+    Promise.all([get(db.collection("reports").orderBy("at", "desc").limit(50)), get(db.collection("paused").limit(200))]).then(function (r) { ADMM.reps = r[0]; ADMM.paused = r[1]; ADMM.msg = ""; admModPaint(); },
+      function (e) { var el = $("admMod"); if (el) el.innerHTML = '<div class="card"><h3>Reports + pause need the new Firestore rules.</h3><p class="note">' + (e && e.code === "permission-denied" ? "Publish the rules from the build notes, then reload." : "Could not load. Check your internet.") + '</p></div>'; });
+  }
+  function admWhen(t) { try { return new Date(t).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
+  function admModPaint() {
+    var el = $("admMod"); if (!el) return;
+    var pz = {}; (ADMM.paused || []).forEach(function (p) { pz[p.id] = 1; });
+    var reps = (ADMM.reps || []).map(function (r) { var on = pz[r.about]; return '<div class="adm-rep"><small>' + esc(admWhen(r.at)) + ' · about <b>' + esc(r.handle || "someone") + '</b>' + (on ? ' · ⏸️ paused' : '') + '</small><p>' + esc(r.txt || "") + '</p><div class="pr-acts">' +
+      (r.about ? '<button class="btn sm ' + (on ? 'ghost' : 'pink') + '" type="button" data-adm="' + (on ? 'unpause' : 'pause') + '" data-uid="' + esc(r.about) + '" data-h="' + esc(r.handle || "") + '">' + (on ? 'Unpause' : '⏸️ Pause ' + esc(r.handle || "them")) + '</button>' : '') +
+      '<button class="btn ghost sm" type="button" data-adm="done" data-rid="' + esc(r.id) + '">✓ Done</button></div></div>'; }).join("");
+    var pl = (ADMM.paused || []).map(function (p) { return '<div class="adm-rep"><small>' + esc(admWhen(p.at)) + '</small><b>' + esc(p.handle || "(no handle)") + '</b><div class="pr-acts"><button class="btn ghost sm" type="button" data-adm="unpause" data-uid="' + esc(p.id) + '">Unpause</button></div></div>'; }).join("");
+    el.innerHTML = '<div class="card stack"><div class="eyebrow">Reports</div><h3>' + (ADMM.reps || []).length + ' open report' + ((ADMM.reps || []).length === 1 ? '' : 's') + '</h3>' +
+      '<p class="note" style="margin:0">From the Report button on a friend. Pause stops them being found and adding friends. Their friends stay, and nothing is deleted.</p><div class="adm-list">' + (reps || '<p class="note">No reports. 🎉</p>') + '</div></div>' +
+      '<div class="card stack adm-pause"><div class="eyebrow">Pause</div><h3>Pause someone by @handle</h3><input class="prof-in" id="admPH" placeholder="@handle" autocomplete="off"><div class="pr-acts"><button class="btn pink sm" type="button" data-adm="find">⏸️ Pause</button></div>' + (ADMM.msg ? '<p class="note" style="margin:0">' + esc(ADMM.msg) + '</p>' : '') +
+      '<h3 style="margin-top:8px">Paused now (' + (ADMM.paused || []).length + ')</h3><div class="adm-list">' + (pl || '<p class="note">Nobody is paused.</p>') + '</div></div>';
+  }
+  function admPause(uid, handle) {
+    var db = FB.db; return db.collection("paused").doc(uid).set({ at: Date.now(), handle: String(handle || "").slice(0, 40) }).then(function () { return db.collection("users_public").doc(uid).delete().catch(function () {}); })
+      .then(function () { ADMM.msg = "Paused " + (handle || "") + "."; toast("⏸️ Paused " + (handle || "")); admModLoad(); }, function () { toast("Could not pause. Are the new rules published?"); });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-adm]"); if (!b || !FB || !FB.db || admUid() !== ADMIN_UID) return;
+    var k = b.getAttribute("data-adm"), db = FB.db;
+    if (k === "pause") admPause(b.getAttribute("data-uid"), b.getAttribute("data-h"));
+    else if (k === "unpause") db.collection("paused").doc(b.getAttribute("data-uid")).delete().then(function () { toast("Unpaused."); ADMM.msg = ""; admModLoad(); }, function () { toast("Could not unpause."); });
+    else if (k === "done") db.collection("reports").doc(b.getAttribute("data-rid")).delete().then(function () { admModLoad(); }, function () { toast("Could not update."); });
+    else if (k === "find") { var h = String(($("admPH") || {}).value || "").trim().toLowerCase(); if (h && h[0] !== "@") h = "@" + h; if (h.length < 3) { ADMM.msg = "Type their @handle."; return admModPaint(); }
+      db.collection("users_public").where("handleLower", "==", h).limit(1).get().then(function (q) { var d = null; q.forEach(function (x) { d = x; }); if (!d) { ADMM.msg = "Nobody found with " + h + ". If they turned off \"Let people find me\", use Pause on their report."; return admModPaint(); } admPause(d.id, d.data().handle || h); }, function () { ADMM.msg = "Could not search."; admModPaint(); }); }
+  });
   function admOpen() {
     var on = location.hash === "#admin", ov = $("adminOv"); if (!ov) return;
     ov.hidden = !on; document.documentElement.classList.toggle("adm-lock", on);
@@ -7750,6 +7801,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       var ri = rewardInfo(), sv = ciSaved(tk);
       $("hdCi").textContent = ri.x; $("hdCiL").textContent = sv ? "Checked in ✓" : "Check in";
       if (typeof wS === "function") { var w = wS(), ml = wMl(wCi()); $("hdWa").textContent = Math.round(ml / 250); $("hdWaG").textContent = "/" + Math.round(w.goal / 250); }
+      hdSleepPaint();
     } catch (e) {}
   }
   // STREAK GOAL + REWARD BOXES (2026-12-09 Yvonne): pick a streak goal (7, 14, 30... or your own number); every goal is a box you open once you get there.
@@ -7834,6 +7886,20 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     $("rwSub2").textContent = "Best check-in streak: " + Math.max(S.reward.best, ri.r) + (Math.max(S.reward.best, ri.r) === 1 ? " day" : " days") + (S.reward.months ? ". Novamo 30 badges: " + S.reward.months : "");
     slwPaint();
   }
+  // SLEEP ON HOME (2026-12-10, Yvonne): small card on the members' Home with last night, the 7-night average and mini bars. Tap = Progress sleep card (opens the editor when last night is missing).
+  function hdSleepPaint() {
+    var el = $("hdSleep"); if (!el || !S || !S.checkins) return;
+    var now = new Date(), hs = [], bars = "";
+    for (var i = 6; i >= 0; i--) { var c = S.checkins[key(addDays(now, -i))], h = c && typeof c.sleepH === "number" && c.sleepH > 0 && c.sleepH <= 16 ? c.sleepH : null; if (h !== null) hs.push(h);
+      bars += '<i class="' + (h === null ? 'no' : h >= 8 && h <= 10.5 ? 'ok' : '') + '" style="height:' + (h === null ? 6 : Math.max(5, Math.min(11, h) / 11 * 40)) + 'px"></i>'; }
+    var tc = S.checkins[todayKey()], last = tc && typeof tc.sleepH === "number" && tc.sleepH > 0 ? tc.sleepH : null, avg = hs.length ? hs.reduce(function (a, b) { return a + b; }, 0) / hs.length : 0;
+    el.innerHTML = '<span class="ic" aria-hidden="true">😴</span><span class="tx"><b>' + (last !== null ? 'Last night: ' + hrsTxt(last) : '＋ Add last night\'s sleep') + '</b><small>' + (hs.length ? 'Week average ' + hrsTxt(avg) + ' (goal 8 to 10 h)' : 'Teens need 8 to 10 h a night') + '</small></span><span class="bars" aria-hidden="true">' + bars + '</span>';
+    el.setAttribute("aria-label", "Your sleep week" + (hs.length ? ", average " + hrsTxt(avg) : "") + (last === null ? ". Add last night's sleep" : ""));
+  }
+  $("hdSleep").addEventListener("click", function () {
+    var tc = S.checkins[todayKey()]; if (!(tc && typeof tc.sleepH === "number" && tc.sleepH > 0)) SLW.ed = todayKey();
+    show("me"); setTimeout(function () { slwPaint(); var c = $("slwCard"); if (c) window.scrollTo({ top: Math.max(0, c.getBoundingClientRect().top + window.pageYOffset - 100), behavior: "smooth" }); }, 60);
+  });
   // ---------- SLEEP WEEK CARD (2026-12-10 night run 4:37, roadmap d0c; Yvonne: "a sleep thingy", calm + simple) ----------
   // Last 7 nights from the check-ins (bed, wake, sleepH; Sleep Mode fills them). A night is saved on the day you woke up.
   // Bars with the 8 to 10 h band, average, how steady bedtime + wake time are, one kind tip. Tap a night to add or fix its times. No new storage keys.
@@ -7885,7 +7951,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (hh > 16 || hh < 1) { toast("That looks off. Check the times again."); return; }
     var tk = SLW.ed; S.checkins[tk] = S.checkins[tk] || { water: 0, sleep: null, sugar: null, food: null, mood: "", saved: false, score: 0 };
     var c = S.checkins[tk]; c.bed = bed; c.wake = wake; c.sleepH = hh; c.sleep = hh >= 8 && hh <= 13; c.score = ciScore(tk);
-    SLW.ed = ""; save(); if (tk === todayKey() && typeof renderCi === "function") renderCi(); renderGlow(); toast("Saved: " + hrsTxt(hh) + " of sleep.");
+    SLW.ed = ""; save(); if (tk === todayKey() && typeof renderCi === "function") renderCi(); renderGlow(); hdSleepPaint(); toast("Saved: " + hrsTxt(hh) + " of sleep.");
   });
   $("gsGo").addEventListener("click", openCheckin);
 
@@ -10374,6 +10440,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       var txt = ($("repTxt").value || "").trim(), blk = $("repBlock").checked; if (!txt) { $("repErr").hidden = false; return; }
       var body = "[Report friend " + h + "] What happened: " + txt + "\n[page: report" + (CLOUD_OK ? ", site" : ", claude.ai") + "]";
       $("repSend").disabled = true;
+      try { var rdb = FB && FB.db, rme = frUid(); if (rdb && rme) rdb.collection("reports").add({ by: rme, about: String(f.other || ""), handle: String(h || "").slice(0, 40), txt: txt.slice(0, 800), at: Date.now() }).catch(function () {}); } catch (e) {} // 2026-12-09: for the team page
       fbPost({ fix: body }).then(function () { socClose(); toast("Thanks. Your report was sent."); if (blk) frRemove(pid, true); }, function () {
         window.open(FB_FORM + "viewform?usp=pp_url&" + FB_E.fix + "=" + encodeURIComponent(body), "_blank", "noopener"); socClose(); toast("Opened the form. Tap Submit there."); if (blk) frRemove(pid, true); });
     });
@@ -10690,8 +10757,16 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     db.set("feed", uid, { h5: h }, true).then(function () { toast("High-five sent 🙌"); }, function () { x.d.h5[me] = list.filter(function (q) { return q !== id; }); lgPaint(); toast("Could not send it right now."); });
   }
   // ---- find friends: search, requests ----
+  // PAUSE (2026-12-09, Yvonne's team page): a paused account can't be found and can't add friends. Friends they already have stay.
+  function socPauseChk() {
+    if (SOC.pauseChk || !FB || !FB.db || !frUid()) return Promise.resolve(!!SOC.paused);
+    SOC.pauseChk = 1; return FB.db.collection("paused").doc(frUid()).get().then(function (d) { SOC.paused = d.exists; if (SOC.paused) { try { socDb().del("users_public", frUid()).catch(function () {}); } catch (e) {} } return SOC.paused; }, function () { SOC.pauseChk = 0; return false; });
+  }
+  function socPausedMsg() { toast("Adding friends is paused on your account. If you think this is a mistake, send us feedback."); }
   function socPub() {
     var db = socDb(), me = frUid(); if (!socOn()) return;
+    if (!SOC.pauseChk) { socPauseChk().then(function (p) { if (!p) socPub(); }); return; }
+    if (SOC.paused) return;
     var p = S.profile;
     if (S.findMe === false) { if (SOC.pub !== "off") { SOC.pub = "off"; db.del("users_public", me).catch(function () { SOC.pub = ""; }); } return; }
     var d = { nick: p.nick, nickLower: String(p.nick).toLowerCase(), handle: p.handle || "", handleLower: String(p.handle || "").toLowerCase(), avatar: frProfileData().avatar, streak: streak(), updated: Date.now() };
@@ -10720,6 +10795,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   function socSearch(raw) {
     var db = socDb(), me = frUid(), q = String(raw || "").trim().toLowerCase(); SOC.q = raw; SOC.res = null; SOC.msg = "";
+    if (SOC.paused) { SOC.msg = "Adding friends is paused on your account."; return frPaint(); }
     if (q.replace(/^@/, "").length < 3) { SOC.msg = "Type 3 or more letters."; return frPaint(); }
     if (!db) return;
     SOC.busy = true; frPaint();
@@ -10730,6 +10806,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   function socAdd(uid) {
     var db = socDb(), me = frUid(), x = (SOC.res || []).filter(function (r) { return r.id === uid; })[0]; if (!db || !x) return;
+    if (SOC.paused) return socPausedMsg();
     var back = SOC.reqIn.filter(function (r) { return r.from === uid; })[0]; if (back) return socAccept(back.id);
     if (FR.friends.length >= FR_MAX) { toast("You have " + FR_MAX + " friends. Remove one to add someone new."); return; }
     var p = S.profile; SOC.reqOut[uid] = 1; frPaint();
