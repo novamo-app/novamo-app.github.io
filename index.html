@@ -1581,6 +1581,11 @@ html.adm-lock, html.adm-lock body { overflow: hidden; }
 .adm-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .adm-head h1 { margin: 0; }
 .adm-kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
 .adm-kpi { background: #fff; border: 1px solid var(--edge); border-radius: 16px; padding: 12px 14px; display: grid; } .adm-kpi b { font-size: 1.8rem; line-height: 1.1; } .adm-kpi small { color: var(--muted); font-weight: 600; }
+.adm-kbtn { font: inherit; cursor: pointer; text-align: inherit; border: 2px solid #9AD800 !important; }
+.adm-users { margin-bottom: 14px; } .adm-uh { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .adm-uh input { flex: 1; min-width: 200px; font-size: 16px; }
+.adm-ut { overflow: auto; max-height: 560px; border: 1px solid var(--edge); border-radius: 12px; }
+.adm-ut table { width: 100%; border-collapse: collapse; font-size: .88rem; } .adm-ut th, .adm-ut td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #EEF2F8; white-space: nowrap; }
+.adm-ut th { position: sticky; top: 0; background: #F5FAFF; font-weight: 800; }
 .adm-mod { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
 .adm-rep { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--edge); border-radius: 12px; background: #fff; }
 .adm-rep p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; } .adm-rep small { color: var(--muted); }
@@ -6463,7 +6468,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   });
   // ---------- PRIVACY CLEANUP + ADMIN STATS + NEWS OPT-IN (2026-12-06 night run 4:37, BUILD ORDER v7 item 1b) ----------
   // Novamo is 100% free (no payment code). The cloud copy users/{uid} never holds S.gender or period-day flags (they stay on this device).
-  // stats/{uid} holds numbers only (+ email ONLY when S.news is ticked) for the hidden team page #admin.
+  // stats/{uid} holds numbers + email + nickname/@handle (2026-12-10, Yvonne) for the hidden team page #admin. Never gender, age, period days or photos.
   var ADMIN_UID = "mu5M7BDnrWSDoPuhz1UOwnlm7pO2"; // Yvonne: Firebase > Authentication > Users > copy your User UID and paste it here (and in the Firestore rules)
   function cloudSafe(x) {
     var c = JSON.parse(JSON.stringify(x || {}));
@@ -6494,7 +6499,8 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var o = { joined: statsDate(u.metadata && u.metadata.creationTime), last: last, streak: streak(), best: Math.max(S.best || 0, streak()), daysActive: keys.length,
       plans: Object.assign({}, (S.lib && S.lib.done) || {}), programs: { started: started, done: (S.progDone || []).slice() }, moveTypes: types, news: !!S.news, v: 1 };
     if (S.answers && S.answers.level) o.level = S.answers.level;
-    if (S.news && u.email) o.email = u.email;
+    if (u.email) o.email = u.email; // 2026-12-10 Yvonne: the team page lists every user's email (private to her; see privacy page). News emails still need the opt-in box.
+    if (S.profile && S.profile.nick) { o.nick = String(S.profile.nick).slice(0, 16); o.handle = String(S.profile.handle || "").slice(0, 20); }
     return o;
   }
   function statsRef() { return FB.db.collection("stats").doc(FB.user.uid); }
@@ -6545,7 +6551,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var pName = function (id) { var P = progById(id); return P ? P.name : id; }, lName = function (id) { for (var j = 0; j < LIB.length; j++) if (LIB[j].id === id) return LIB[j].name; return id; };
     var news = rows.filter(function (r) { return r.news && r.email; });
     var kpi = function (n, l) { return '<div class="adm-kpi"><b>' + n + '</b><small>' + l + '</small></div>'; };
-    return '<div class="adm-kpis">' + kpi(rows.length, "Total users") + kpi(days.reduce(function (t, x) { return t + x[1]; }, 0), "New this week") + kpi(act(tk), "Active today") + kpi(act(k7), "Active last 7 days") + kpi(act(k30), "Active last 30 days") + kpi(news.length, "News opt-ins") + '</div>' +
+    return '<div class="adm-kpis">' + '<button type="button" class="adm-kpi adm-kbtn" data-adm="users"><b>' + rows.length + '</b><small>Total users · tap to see 👀</small></button>' + kpi(days.reduce(function (t, x) { return t + x[1]; }, 0), "New this week") + kpi(act(tk), "Active today") + kpi(act(k7), "Active last 7 days") + kpi(act(k30), "Active last 30 days") + kpi(news.length, "News opt-ins") + '</div>' +
       '<div class="adm-grid"><div class="card"><div class="eyebrow">Growth</div><h3>New users per week</h3>' + admCols(weeks) + '</div><div class="card"><div class="eyebrow">This week</div><h3>New users per day</h3>' + admCols(days) + '</div>' +
       '<div class="card"><div class="eyebrow">Streaks</div><h3>Users by current streak</h3>' + admBars(B) + '<p class="adm-goal"><b>' + s30 + '</b> of 1,000 teens with a 30-day streak (best ever)</p><i class="adm-goalbar"><b style="width:' + Math.min(100, s30 / 10) + '%"></b></i></div>' +
       '<div class="card"><div class="eyebrow">Programs</div><h3>Started</h3>' + admBars(admTop(pS, pName)) + '<h3>Finished</h3>' + admBars(admTop(pD, pName)) + '</div>' +
@@ -6562,7 +6568,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (uid !== ADMIN_UID) return msg('<h3>This page is for the Novamo team.</h3>' + (ADMIN_UID === "PASTE_YVONNE_UID" ? '<p class="note">Setting it up? Your user id is <code>' + esc(uid) + '</code>. Paste it into ADMIN_UID and the Firestore rules.</p>' : ''));
     if (ADM.err) return msg(ADM.err);
     if (!ADM.rows) { msg('<p class="note">Loading the numbers...</p>'); admFetch().then(function (r) { ADM.rows = r || []; admRender(); }, function (e) { ADM.err = (e && e.code === "permission-denied") ? '<h3>Paste the new Firestore rules to turn this on.</h3><p class="note">Firebase > Firestore > Rules. The rules are in the build notes.</p>' : '<h3>Could not load the numbers.</h3><p class="note">Check your internet and open this page again.</p>'; admRender(); }); return; }
-    box.innerHTML = admHtml(ADM.rows) + '<div class="adm-mod" id="admMod"><div class="card"><p class="note">Loading reports...</p></div></div>';
+    box.innerHTML = admHtml(ADM.rows).replace('<div class="adm-grid">', '<div id="admUsers"></div><div class="adm-grid">') + '<div class="adm-mod" id="admMod"><div class="card"><p class="note">Loading reports...</p></div></div>';
     admModLoad();
   }
   // ---------- Team page: reports + pause (2026-12-09, Yvonne chose "Numbers + reports + pause") ----------
@@ -6573,6 +6579,18 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     Promise.all([get(db.collection("reports").orderBy("at", "desc").limit(50)), get(db.collection("paused").limit(200))]).then(function (r) { ADMM.reps = r[0]; ADMM.paused = r[1]; ADMM.msg = ""; admModPaint(); },
       function (e) { var el = $("admMod"); if (el) el.innerHTML = '<div class="card"><h3>Reports + pause need the new Firestore rules.</h3><p class="note">' + (e && e.code === "permission-denied" ? "Publish the rules from the build notes, then reload." : "Could not load. Check your internet.") + '</p></div>'; });
   }
+  var ADMU = { open: false, q: "" };
+  function admUsersPaint() {
+    var el = $("admUsers"); if (!el) return;
+    if (!ADMU.open) { el.innerHTML = ""; return; }
+    var q = ADMU.q.trim().toLowerCase(), rows = (ADM.rows || []).slice().sort(function (a, b) { return String(b.joined || "").localeCompare(String(a.joined || "")); })
+      .filter(function (r) { return !q || [r.nick, r.handle, r.email].join(" ").toLowerCase().indexOf(q) >= 0; });
+    el.innerHTML = '<div class="card stack adm-users"><div class="adm-uh"><div><div class="eyebrow">Users</div><h3 style="margin:0">' + rows.length + ' of ' + (ADM.rows || []).length + '</h3></div><input class="prof-in" id="admUQ" placeholder="Search nickname, @handle or email" value="' + esc(ADMU.q) + '" autocomplete="off"><button class="btn ghost sm" type="button" data-adm="users">Close</button></div>' +
+      '<div class="adm-ut"><table><thead><tr><th>Nickname</th><th>@handle</th><th>Email</th><th>Joined</th><th>Last active</th><th>🔥 Streak</th><th>Best</th></tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr><td>' + esc(r.nick || "–") + '</td><td>' + esc(r.handle || "–") + '</td><td>' + esc(r.email || "(not updated yet)") + '</td><td>' + esc(r.joined || "") + '</td><td>' + esc(r.last || "") + '</td><td>' + (r.streak || 0) + '</td><td>' + (r.best || 0) + '</td></tr>'; }).join("") +
+      '</tbody></table></div><p class="note" style="margin:0">Private: only you see this. Never share these emails. People who joined before today show their email after they next open the app.</p></div>';
+  }
+  document.addEventListener("input", function (e) { if (e.target && e.target.id === "admUQ") { ADMU.q = e.target.value; var pos = e.target.selectionStart; admUsersPaint(); var i = $("admUQ"); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch (x) {} } } });
   function admWhen(t) { try { return new Date(t).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
   function admModPaint() {
     var el = $("admMod"); if (!el) return;
@@ -6591,8 +6609,9 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       .then(function () { ADMM.msg = "Paused " + (handle || "") + "."; toast("⏸️ Paused " + (handle || "")); admModLoad(); }, function () { toast("Could not pause. Are the new rules published?"); });
   }
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("[data-adm]"); if (!b || !FB || !FB.db || admUid() !== ADMIN_UID) return;
+    var b = e.target.closest && e.target.closest("[data-adm]"); if (!b || (!ADM.src && (!FB || !FB.db)) || admUid() !== ADMIN_UID) return;
     var k = b.getAttribute("data-adm"), db = FB.db;
+    if (k === "users") { ADMU.open = !ADMU.open; admUsersPaint(); if (ADMU.open) { var u = $("admUsers"); if (u) u.scrollIntoView({ block: "start", behavior: "smooth" }); } return; }
     if (k === "pause") admPause(b.getAttribute("data-uid"), b.getAttribute("data-h"));
     else if (k === "unpause") db.collection("paused").doc(b.getAttribute("data-uid")).delete().then(function () { toast("Unpaused."); ADMM.msg = ""; admModLoad(); }, function () { toast("Could not unpause."); });
     else if (k === "done") db.collection("reports").doc(b.getAttribute("data-rid")).delete().then(function () { admModLoad(); }, function () { toast("Could not update."); });
