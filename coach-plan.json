@@ -1,0 +1,34 @@
+{
+  "updated": "2026-12-14",
+  "doc": "https://claude.ai/artifact/TXsFGfWyiUJwDRq4Vg44d8",
+  "parts": [
+    { "name": "Part 1: One coach", "steps": [
+      { "n": 1, "title": "Coach note on Home every morning (yesterday, today's one focus, one tip, by name)", "status": "next" },
+      { "n": 2, "title": "Ready check: sleep, soreness and mood pick a hard, normal or easy day", "status": "later" },
+      { "n": 3, "title": "One red-flag check everywhere (pain, food worries, low mood) opens the right help card", "status": "later" },
+      { "n": 4, "title": "Code cleanup: shorter code, app stays the same", "status": "building" },
+      { "n": 5, "title": "This \"What's coming\" plan on your team page", "status": "done" }
+    ]},
+    { "name": "Part 2: Knows you", "steps": [
+      { "n": 6, "title": "Get-to-know-you v2: your why, weekly schedule, past injuries, likes, starter fitness test", "status": "later" },
+      { "n": 7, "title": "Goals for every area: sleep, food habit, mood, skill, school balance", "status": "later" },
+      { "n": 8, "title": "Auto week plan that balances body parts, cardio, strength and rest", "status": "later" }
+    ]},
+    { "name": "Part 3: Mind and life", "steps": [
+      { "n": 9, "title": "Calm corner (breathing, worry dump, 5-4-3-2-1) + mood pattern on Progress", "status": "later" },
+      { "n": 10, "title": "Mindset: my why card, wins list, kind self-talk, \"I don't feel like it\" 2-minute start", "status": "later" },
+      { "n": 11, "title": "Life balance: routine builder, exam week mode, screen time goal", "status": "later" },
+      { "n": 12, "title": "Event mode: holidays, festivals, sports day, sick days", "status": "later" }
+    ]},
+    { "name": "Part 4: Adapts and reports", "steps": [
+      { "n": 13, "title": "Whole-coach weekly report + monthly look back and look forward", "status": "later" },
+      { "n": 14, "title": "Coach adjusts the plan by itself (sleep, mood, soreness, missed days, plateaus)", "status": "later" },
+      { "n": 15, "title": "Food skills one at a time, canteen and eating-out picks, workout snacks", "status": "later" },
+      { "n": 16, "title": "Wind-down coach at bedtime", "status": "later" },
+      { "n": 17, "title": "Kind comeback plan after missed days; install as an app for phone notifications", "status": "later" },
+      { "n": 18, "title": "Ask the coach from any page, answers use your own data", "status": "later" },
+      { "n": 19, "title": "Parent corner (share your weekly report only if you choose) + workout buddy", "status": "later" },
+      { "n": 20, "title": "Wins from every area on the results screen and Progress", "status": "later" }
+    ]}
+  ]
+}

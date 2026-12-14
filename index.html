@@ -1600,6 +1600,7 @@ html.adm-lock, html.adm-lock body { overflow: hidden; }
 .adm-col em { font-style: normal; font-size: .75rem; font-weight: 700; } .adm-col span { font-size: .68rem; color: var(--muted); white-space: nowrap; }
 .adm-hbars { display: grid; gap: 6px; } .adm-hb { display: grid; grid-template-columns: minmax(90px, 38%) 1fr 34px; gap: 8px; align-items: center; font-size: .9rem; }
 .adm-hb span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .adm-hb i { height: 12px; background: var(--soft); border-radius: 6px; display: block; } .adm-hb i b { display: block; height: 100%; background: #00C2EC; border-radius: 6px; } .adm-hb em { font-style: normal; font-weight: 700; text-align: right; }
+.adm-plan { margin-bottom: 14px; } .adm-pl { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; } .adm-pli { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--edge); border-radius: 12px; background: #fff; } .adm-pli > b { width: 24px; height: 24px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: .8rem; } .adm-pli.is-done span { color: var(--muted); text-decoration: line-through; } .adm-ph { margin: 10px 0 0; font-size: .95rem; } .adm-pst { font-size: .75rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--soft); color: var(--muted); white-space: nowrap; } .adm-pst-done { background: #E8FFB0; color: #3F6600; } .adm-pst-building, .adm-pst-next { background: #D4FF3A; color: #1B2600; }
 .adm-goal { margin: 12px 0 6px; } .adm-goalbar { display: block; height: 12px; border-radius: 6px; background: var(--soft); } .adm-goalbar b { display: block; height: 100%; background: #8FD400; border-radius: 6px; min-width: 2px; }
 .adm-msg { text-align: center; padding: 40px 20px; } .adm-msg code { word-break: break-all; }
 @media (max-width: 760px) { .adm-kpis { grid-template-columns: repeat(2, 1fr); } .adm-grid { grid-template-columns: 1fr; } .adm-cols { gap: 3px; } .adm-col span { font-size: .6rem; } }
@@ -6745,9 +6746,28 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (uid !== ADMIN_UID) return msg('<h3>This page is for the Novamo team.</h3>' + (ADMIN_UID === "PASTE_YVONNE_UID" ? '<p class="note">Setting it up? Your user id is <code>' + esc(uid) + '</code>. Paste it into ADMIN_UID and the Firestore rules.</p>' : ''));
     if (ADM.err) return msg(ADM.err);
     if (!ADM.rows) { msg('<p class="note">Loading the numbers...</p>'); admFetch().then(function (r) { ADM.rows = r || []; admRender(); }, function (e) { ADM.err = (e && e.code === "permission-denied") ? '<h3>Paste the new Firestore rules to turn this on.</h3><p class="note">Firebase > Firestore > Rules. The rules are in the build notes.</p>' : '<h3>Could not load the numbers.</h3><p class="note">Check your internet and open this page again.</p>'; admRender(); }); return; }
-    box.innerHTML = admHtml(ADM.rows).replace('<div class="adm-grid">', '<div id="admUsers"></div><div class="adm-grid">') + '<div class="adm-mod" id="admMod"><div class="card"><p class="note">Loading reports...</p></div></div>';
-    admModLoad();
+    box.innerHTML = '<div id="admPlan"></div>' + admHtml(ADM.rows).replace('<div class="adm-grid">', '<div id="admUsers"></div><div class="adm-grid">') + '<div class="adm-mod" id="admMod"><div class="card"><p class="note">Loading reports...</p></div></div>';
+    admModLoad(); admPlanLoad();
   }
+  // ---------- Team page: "What's coming" coach plan, Yvonne only (2026-12-14). Steps live in coach-plan.json ----------
+  var ADMP = { plan: null, open: false };
+  function admPlanLoad() {
+    if (ADMP.plan) return admPlanPaint();
+    fetch("coach-plan.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (p) { ADMP.plan = p; admPlanPaint(); }, function () { var el = $("admPlan"); if (el) el.innerHTML = ""; });
+  }
+  function admPlanPaint() {
+    var el = $("admPlan"), p = ADMP.plan; if (!el || !p || !p.parts) return;
+    var all = [].concat.apply([], p.parts.map(function (x) { return x.steps || []; })), done = all.filter(function (s) { return s.status === "done"; }).length;
+    var now = all.filter(function (s) { return s.status === "building" || s.status === "next"; });
+    var pill = function (st) { return '<span class="adm-pst adm-pst-' + esc(st) + '">' + ({ done: "Done ✓", building: "Building", next: "Next" }[st] || "Later") + '</span>'; };
+    var row = function (s) { return '<li class="adm-pli' + (s.status === "done" ? " is-done" : "") + '"><b>' + esc(String(s.n)) + '</b><span>' + esc(s.title) + '</span>' + pill(s.status) + '</li>'; };
+    el.innerHTML = '<div class="card stack adm-plan"><div class="eyebrow">Only you see this · updated ' + esc(p.updated || "") + '</div><h3 style="margin:0">What\'s coming: Novamo, your full coach</h3>' +
+      '<p class="adm-goal"><b>' + done + '</b> of ' + all.length + ' steps done</p><i class="adm-goalbar"><b style="width:' + (all.length ? Math.round(done * 100 / all.length) : 0) + '%"></b></i>' +
+      (now.length ? '<ul class="adm-pl">' + now.map(row).join("") + '</ul>' : '') +
+      (ADMP.open ? p.parts.map(function (x) { return '<h4 class="adm-ph">' + esc(x.name) + '</h4><ul class="adm-pl">' + (x.steps || []).map(row).join("") + '</ul>'; }).join("") : '') +
+      '<div class="pr-acts"><button class="btn ghost sm" type="button" id="admPlanAll">' + (ADMP.open ? "Show less" : "See all " + all.length + " steps") + '</button>' + (p.doc ? '<a class="btn ghost sm" href="' + esc(p.doc) + '" target="_blank" rel="noopener">Open the plan doc</a>' : '') + '</div></div>';
+  }
+  document.addEventListener("click", function (e) { if (e.target && e.target.id === "admPlanAll") { ADMP.open = !ADMP.open; admPlanPaint(); } });
   // ---------- Team page: reports + pause (2026-12-09, Yvonne chose "Numbers + reports + pause") ----------
   var ADMM = { reps: null, paused: null, msg: "" };
   function admModLoad() {
