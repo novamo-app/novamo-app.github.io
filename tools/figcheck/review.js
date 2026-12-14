@@ -1,0 +1,78 @@
+// Review page: every move whose figure changed, BEFORE and AFTER side by side (live animations), with what was wrong.
+// Usage: node review.js before-figs.json after-figs.json before-report.json after-report.json out.html
+const fs = require('fs');
+const [BF, AF, BR, AR, OUT] = process.argv.slice(2);
+const b = JSON.parse(fs.readFileSync(BF, 'utf8')), a = JSON.parse(fs.readFileSync(AF, 'utf8'));
+const br = JSON.parse(fs.readFileSync(BR, 'utf8')), ar = JSON.parse(fs.readFileSync(AR, 'utf8'));
+// What a person saw on the contact sheets (the checker's own words are added below each).
+const WAS = {
+  chest: 'Hands reached forward, but the steps say hands together behind your back. One forearm also stretched.',
+  calf: 'The feet hooked backwards and the whole foot floated, so you never saw the heels lift.',
+  squatcalf: 'The squat was fine, but the "rise onto your toes" part didn\'t show at all.',
+  kneehugst: 'The knee barely lifted (the thigh shrank) and the hands didn\'t hold the leg.',
+  fold: 'At the bottom the body folded flat onto the legs, with the head down by the shins. It looked broken.',
+  frogjump: 'The squat was squashed flat onto the legs and the hands never touched the floor.',
+  rower: 'No arms at all, and at the end the body fell back almost flat.',
+  invrow: 'The hands reached up into the air instead of holding the bar.',
+  row: 'Hard to read: the support arm went down to the floor past the bench, the arm with the dumbbell was half length.',
+  burpee: 'Stepping back in, the legs folded into a strange shape and the chest squashed onto the knee.',
+  balance: 'Steps say lift the knee to hip height, but it only lifted a little.',
+  scappull: 'At the bottom the feet stood on the floor, but you are hanging with your knees bent.',
+  negpull: 'At the bottom the feet stood on the floor while the hands held the bar.',
+  pullup: 'At the bottom the feet stood on the floor while the hands held the bar.'
+};
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const changed = Object.keys(a.figs).filter(k => b.figs[k] && JSON.stringify(b.figs[k].frames) !== JSON.stringify(a.figs[k].frames));
+const movesOf = k => a.moves.filter(m => m.fig === k);
+const issuesOf = (r, k) => { const m = r.moves.find(x => x.fig === k); return m ? m.issues.filter(i => i.sev !== 'low' && !i.accepted) : []; };
+const cards = changed.map(k => {
+  const ms = movesOf(k), m = ms[0];
+  const before = issuesOf(br, k), after = issuesOf(ar, k);
+  return `<section class="card" id="${k}">
+  <h2>${esc(ms.map(x => x.name).join(' · '))}</h2>
+  <p class="steps">${esc((m.steps || []).join(' / '))}</p>
+  <div class="pair">
+    <figure><figcaption>Before</figcaption>${b.figs[k].svg}</figure>
+    <figure class="after"><figcaption>After</figcaption>${a.figs[k].svg}</figure>
+  </div>
+  <p class="was"><b>What was wrong:</b> ${esc(WAS[k] || '')}</p>
+  ${before.length ? `<p class="auto">Checker said: ${esc(before.map(i => i.msg).join('; '))}</p>` : ''}
+  <p class="now">${after.length ? 'Checker still says: ' + esc(after.map(i => i.msg).join('; ')) : '✓ Passes every check now'}</p>
+  <label class="ok"><input type="checkbox" data-k="${k}"> Looks right to me</label>
+</section>`;
+}).join('\n');
+const acc = ar.moves.filter(m => m.issues.some(i => i.accepted));
+const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Move figures: before and after</title>
+<style>
+:root{--text:#1d2433;--li:#fff;--muted:#5b6475;--line:#e3e7ef;--accent:#00a6d6}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);background:#f6f8fb}
+header{padding:28px 20px 8px;max-width:1100px;margin:auto}h1{font-size:26px;margin:0 0 6px}header p{margin:4px 0;color:var(--muted)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}.stat b{display:block;font-size:22px}
+main{max-width:1100px;margin:auto;padding:8px 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.card h2{font-size:18px;margin:0 0 4px}
+.steps{color:var(--muted);font-size:13px;margin:0 0 10px}.pair{display:flex;gap:10px}figure{margin:0;flex:1;text-align:center;background:#fafbfd;border-radius:12px;padding:6px}
+figure.after{background:#eefaf3}figcaption{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.fig{width:100%;height:auto;max-width:150px;overflow:visible}
+.fig .ground{stroke:rgba(0,110,153,.35);stroke-width:2}.fig .prop{fill:rgba(0,213,255,.18);stroke:rgba(0,110,153,.5);stroke-width:2}
+.fig g polyline{fill:none;stroke:var(--text);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.fig g circle{fill:var(--li);stroke:var(--text);stroke-width:3}.fig g polyline.far{stroke:#A3B3C9}
+.fig g circle.dot{fill:var(--text);stroke:none}.fig g circle.dot.far{fill:#A3B3C9}
+.was{font-size:14px;margin:10px 0 4px}.auto{font-size:12px;color:var(--muted);margin:0 0 4px}.now{font-size:13px;color:#14804a;margin:0 0 8px}
+.ok{display:flex;gap:8px;align-items:center;font-size:14px;padding:8px 10px;border-radius:10px;background:#f2f5f9;cursor:pointer}
+.ok input{width:18px;height:18px}.card.done{border-color:#7ad1a0}
+footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--muted);font-size:14px}footer li{margin:4px 0}
+</style></head><body>
+<header><h1>Move figures: before and after</h1>
+<p>The checker plays every move's figure frame by frame and tests it: limbs keep their length, knees bend the right way, feet stay on the floor, and the pose matches the move's own steps.</p>
+<div class="stats"><div class="stat"><b>${a.moves.length}</b>moves checked</div><div class="stat"><b>${changed.length}</b>figures fixed</div><div class="stat"><b>${ar.flagged}</b>still flagged</div></div>
+<p>Each card shows the old figure and the new one. Tick the ones that look right; tell me about any that still look off.</p></header>
+<main>${cards}</main>
+<footer><h3>Flags I checked and left as they are</h3><ul>${acc.map(m => [...new Set(m.issues.filter(i => i.accepted).map(i => i.accepted))].map(t => `<li><b>${esc(m.name)}</b>: ${esc(t)}</li>`).join('')).join('')}</ul>
+<p>Made ${new Date().toISOString().slice(0, 10)} by tools/figcheck. Reduced motion settings freeze the animations.</p></footer>
+<script>
+try{var S=JSON.parse(localStorage.getItem('figReview')||'{}')}catch(e){S={}}
+document.querySelectorAll('[data-k]').forEach(function(c){var k=c.dataset.k;c.checked=!!S[k];c.closest('.card').classList.toggle('done',c.checked);c.addEventListener('change',function(){S[k]=c.checked;try{localStorage.setItem('figReview',JSON.stringify(S))}catch(e){}c.closest('.card').classList.toggle('done',c.checked)})});
+</script></body></html>`;
+fs.writeFileSync(OUT, html);
+console.log('review page:', changed.length, 'changed figures ->', OUT, '(' + Math.round(html.length / 1024) + ' KB)');
