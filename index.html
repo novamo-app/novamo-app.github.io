@@ -239,16 +239,13 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 }
 html { background: radial-gradient(70% 45% at 100% 0%, rgba(255,61,154,.22), transparent 70%), radial-gradient(60% 45% at 0% 100%, rgba(61,245,255,.16), transparent 70%), var(--bg); background-attachment: fixed; min-height: 100%; }
 body { background: linear-gradient(rgba(61,245,255,.045) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, rgba(61,245,255,.045) 1px, transparent 1px) 0 0 / 44px 44px; background-attachment: fixed; color: var(--text); -webkit-font-smoothing: antialiased; }
-button { color: var(--text); }
 h1, h2, h3 { color: #fff; }
 h1, h2 { letter-spacing: -.02em; }
 h1 { text-transform: uppercase; }
 .eyebrow { color: var(--cyan); letter-spacing: .22em; font-size: .7rem; font-weight: 700; }
 .eyebrow::before { content: "// "; opacity: .6; }
-.note, .swipe-hint { color: var(--muted); }
 
 header.top { background: rgba(7,6,15,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(61,245,255,.28); box-shadow: 0 10px 30px -14px rgba(61,245,255,.35); }
-body::before { background: var(--bg); }
 .logo, .side-logo { font-family: var(--future); font-weight: 800; letter-spacing: .04em; color: #fff; font-size: 1.3rem; }
 .logo span, .side-logo span { background: transparent; color: var(--lime); border: 1.5px solid var(--lime); border-radius: 8px; padding: 0 7px; margin-left: 4px; box-shadow: var(--gl), inset 0 0 10px rgba(212,255,58,.25); text-shadow: 0 0 10px rgba(212,255,58,.9); }
 .streak-pill { background: rgba(255,61,154,.08); color: #fff; border: 1px solid var(--pink); box-shadow: var(--gp); font-family: var(--future); font-weight: 700; animation: pulse 2.6s ease-in-out infinite; }
@@ -270,7 +267,6 @@ body::before { background: var(--bg); }
 .progress i { border: 0; height: 6px; background: rgba(255,255,255,.1); }
 .progress i.on { background: var(--pink); box-shadow: var(--gp); }
 .opt { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.13); box-shadow: none; border-radius: 16px; color: #fff; }
-.opt small { color: var(--muted); }
 .opt[aria-pressed="true"] { background: rgba(61,245,255,.12); border-color: var(--cyan); transform: none; box-shadow: var(--gc), inset 0 0 14px rgba(61,245,255,.2); }
 .tag { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.15); color: #fff; font-weight: 600; }
 
@@ -293,7 +289,6 @@ body::before { background: var(--bg); }
 .like[aria-pressed="true"] { border-color: var(--pink); box-shadow: var(--gp); }
 .like[aria-pressed="true"] svg { fill: var(--pink); stroke: var(--pink); }
 .moves li b { color: #fff; }
-.moves li em, .wcard .note { color: var(--muted); }
 .moves li span { border: 1px solid rgba(61,245,255,.4); background: transparent; color: var(--cyan); border-radius: 6px; font-family: var(--future); font-size: .72rem; padding: 2px 7px; }
 .wcard.done .cover::after { border: 0; background: var(--lime); color: #07060F; transform: none; border-radius: 8px; font-family: var(--future); font-size: .75rem; letter-spacing: .14em; box-shadow: var(--gl); }
 .dots i { border: 0; background: rgba(255,255,255,.2); }
@@ -302,18 +297,15 @@ body::before { background: var(--bg); }
 .streak-big { border: 1px solid rgba(255,61,154,.55); box-shadow: 0 0 40px -8px rgba(255,61,154,.45), var(--pop); background: radial-gradient(70% 120% at 0% 0%, rgba(255,61,154,.25), transparent 60%), rgba(20,18,42,.8); }
 .streak-big .num, .stat b { font-family: var(--future); font-weight: 800; }
 .streak-big .num { color: var(--lime); text-shadow: var(--gl); }
-.week div { color: var(--muted); }
 .week i { border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); }
 .week i.on { background: var(--pink); border-color: var(--pink); box-shadow: var(--gp); }
 .week i.today { outline: 2px solid var(--cyan); }
 .feel button { background: transparent; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; color: #fff; font-weight: 600; }
 .feel button[aria-pressed="true"] { background: var(--lime); color: #07060F; border-color: var(--lime); box-shadow: var(--gl); }
 .stat { background: var(--panel); border: var(--line); border-radius: 18px; }
-.stat small { color: var(--muted); }
 .stat:nth-child(6n+1) b { color: var(--lime); text-shadow: var(--gl); } .stat:nth-child(6n+2) b { color: var(--pink); text-shadow: var(--gp); }
 .stat:nth-child(6n+3) b { color: var(--cyan); text-shadow: var(--gc); } .stat:nth-child(6n+4) b { color: var(--yellow); text-shadow: var(--gy); }
 .stat:nth-child(6n+5) b { color: var(--cyan); text-shadow: var(--gc); } .stat:nth-child(6n+6) b { color: var(--pink); text-shadow: var(--gp); }
-footer.legal { border-top: 1px solid var(--edge); color: var(--muted); }
 
 nav.tabs { background: rgba(7,6,15,.82); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: 1px solid rgba(61,245,255,.3); box-shadow: 0 -10px 30px -14px rgba(61,245,255,.35); }
 nav.tabs button { border: 0; background: transparent; color: var(--muted); border-radius: 12px; font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: .82rem; }
@@ -765,7 +757,6 @@ nav.tabs button[aria-current="page"] { background: var(--li); color: var(--text)
   .yt { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 1200px) { .mgrid { grid-template-columns: repeat(3, 1fr); } .mcard { grid-template-columns: 1fr; } .mfig { border-right: 0; border-bottom: 1px solid var(--edge); padding: 16px; } .fig { width: 120px; height: 120px; } }
-@media (prefers-reduced-motion: reduce) { .fig .fa { animation: none; opacity: 1; } .fig .fb { animation: none; opacity: 0; } }
 
 /* ---------- Upgrade (2026-11-24): Streak Savers, Lazy Mode, log any activity, weekly goal, glow map, badges, plan preview ---------- */
 .duo { display: grid; gap: 16px; }
@@ -2918,6 +2909,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       saverMsg = gap.length === 1 ? "You missed a day. A Streak Saver kept your streak safe!" : "You missed 2 days. 2 Streak Savers kept your streak safe!";
     }
   }
+  function ciEnsure(tk) { S.checkins[tk] = S.checkins[tk] || { water: 0, sleep: null, sugar: null, food: null, mood: "", saved: false, score: 0 }; return S.checkins[tk]; }
   function ensureDay() { var tk = todayKey(); S.days[tk] = S.days[tk] || { cards: [], mins: 0, feel: "" }; S.days[tk].other = S.days[tk].other || []; return S.days[tk]; }
 
   // ---------- quiz v2 (Night 7, 2026-11-26): 8 screens, age, up to 2 goals, typed goal (AI + keyword fallback), live preview ----------
@@ -7777,7 +7769,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     return { r: r, x: x, title: x === 30 ? "Day 30! You earned the Novamo 30 badge!" : "Day " + x + " of 30: Novamo 30 badge at 30!" };
   }
   function ciEdit(fn) {
-    var tk = todayKey(); S.checkins[tk] = S.checkins[tk] || { water: 0, sleep: null, sugar: null, food: null, mood: "", saved: false, score: 0 };
+    var tk = todayKey(); ciEnsure(tk);
     fn(S.checkins[tk]); S.checkins[tk].score = ciScore(tk); save(); renderCi();
   }
   function yn(field, val, cls) {
@@ -7827,7 +7819,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if ((b = e.target.closest("[data-ci]"))) { var f = b.getAttribute("data-ci"), v = b.getAttribute("data-v") === "y"; ciEdit(function (c) { c[f] = c[f] === v ? null : v; }); }
   });
   function ciTime() {
-    var tk = todayKey(); S.checkins[tk] = S.checkins[tk] || { water: 0, sleep: null, sugar: null, food: null, mood: "", saved: false, score: 0 };
+    var tk = todayKey(); ciEnsure(tk);
     var c = S.checkins[tk], b = $("ciBed"), w = $("ciWake");
     c.bed = b ? b.value : ""; c.wake = w ? w.value : "";
     var h = sleepHrs(c.bed, c.wake);
@@ -7898,7 +7890,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     delete S.sleepOn;
     if (!on || ms < 20 * 60000) { save(); slShow(false); renderCi(); toast("That was quick! Nothing logged. Tap \"Going to sleep\" at bedtime."); return; }
     if (ms > 16 * 3600000) { save(); slShow(false); renderCi(); toast("Sleep Mode was on too long, so nothing was logged. Add your times in the check-in."); return; }
-    var tk = todayKey(); S.checkins[tk] = S.checkins[tk] || { water: 0, sleep: null, sugar: null, food: null, mood: "", saved: false, score: 0 };
+    var tk = todayKey(); ciEnsure(tk);
     var c = S.checkins[tk]; c.bed = slHM(new Date(on)); c.wake = slHM(now);
     var h = sleepHrs(c.bed, c.wake); c.sleepH = h; c.sleep = h >= 8 && h <= 13; c.score = ciScore(tk);
     save(); renderCi(); SL.morning = true; slPaint(true, h);
@@ -8107,7 +8099,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     var bed = $("slwBed").value, wake = $("slwWake").value, hh = sleepHrs(bed, wake);
     if (hh === null) { toast("Add both times first."); return; }
     if (hh > 16 || hh < 1) { toast("That looks off. Check the times again."); return; }
-    var tk = SLW.ed; S.checkins[tk] = S.checkins[tk] || { water: 0, sleep: null, sugar: null, food: null, mood: "", saved: false, score: 0 };
+    var tk = SLW.ed; ciEnsure(tk);
     var c = S.checkins[tk]; c.bed = bed; c.wake = wake; c.sleepH = hh; c.sleep = hh >= 8 && hh <= 13; c.score = ciScore(tk);
     SLW.ed = ""; save(); if (tk === todayKey() && typeof renderCi === "function") renderCi(); renderGlow(); hdSleepPaint(); toast("Saved: " + hrsTxt(hh) + " of sleep.");
   });
