@@ -11,7 +11,7 @@ binding = "LIMITS"
 id = "PASTE_KV_ID"
 
 [vars]
-MODEL = "@cf/google/gemma-4-26b-a4b-it"   # free Workers AI model. Later: PROVIDER = "anthropic", MODEL = "claude-haiku-5-5"
+MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct"   # free Workers AI model. Later: PROVIDER = "anthropic", MODEL = "claude-haiku-5-5"
 PROVIDER = "workers-ai"
 DAILY_PER_USER = "25"                      # chats per teen per day
 DAILY_TOTAL = "250"                        # chats per day for everyone (keeps it inside the free 10,000 units)
