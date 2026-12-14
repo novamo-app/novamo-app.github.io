@@ -2721,6 +2721,8 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       .co-plate svg { width: 96px; height: 96px; flex: none; }
       details.co-more summary { cursor: pointer; font-weight: 800; padding: 6px 0; }
       .co-home { display: flex; gap: 12px; align-items: center; cursor: pointer; text-align: left; width: 100%; font: inherit; }
+      .cn { display: grid; gap: 10px; margin-bottom: 12px; } .cn-h { display: flex; gap: 10px; align-items: center; } .cn-h b { font-size: 1.1rem; } .cn-av { width: 40px; height: 40px; border-radius: 50%; background: #D4FF3A; display: grid; place-items: center; font-size: 1.3rem; flex: none; }
+      .cn-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .cn-l li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; line-height: 1.4; } .cn-l .cn-f { background: var(--soft); border-radius: 12px; padding: 8px 10px; margin: 0 -10px; } .cn-l .cn-f b { display: block; }
       .co-home .ic { font-size: 2rem; }
       .co-home b { display: block; font-size: 1.05rem; }
       .co-home small { color: var(--muted); }
@@ -8018,6 +8020,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       $("hdCi").textContent = ri.x; $("hdCiL").textContent = sv ? "Checked in ✓" : "Check in";
       if (typeof wS === "function") { var w = wS(), ml = wMl(wCi()); $("hdWa").textContent = Math.round(ml / 250); $("hdWaG").textContent = "/" + Math.round(w.goal / 250); }
       hdSleepPaint();
+      if (window.__coNote) window.__coNote();
     } catch (e) {}
   }
   // STREAK GOAL + REWARD BOXES (2026-12-09 Yvonne): pick a streak goal (7, 14, 30... or your own number); every goal is a box you open once you get there.
@@ -11682,14 +11685,57 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   // Home card: the coach is the first thing members see.
   function coHome() {
+    try { coNote(); } catch (e) {}
     var hd = $("homeDash"); if (!hd) return;
     var c = $("coHomeCard");
-    if (!c) { c = document.createElement("button"); c.type = "button"; c.id = "coHomeCard"; c.className = "card co-home"; c.addEventListener("click", function () { show("coach"); }); var hi = hd.querySelector(".hd-hi"); if (hi && hi.nextSibling) hd.insertBefore(c, hi.nextSibling); else hd.insertBefore(c, hd.firstChild); }
+    if (!c) { c = document.createElement("button"); c.type = "button"; c.id = "coHomeCard"; c.className = "card co-home"; c.addEventListener("click", function () { show("coach"); }); var hi = $("coNote") || hd.querySelector(".hd-hi"); if (hi && hi.nextSibling) hd.insertBefore(c, hi.nextSibling); else hd.insertBefore(c, hd.firstChild); }
     if (!CB.goal && CB.hint) { c.innerHTML = '<span class="ic">' + CO_GOALS[CB.hint].ic + '</span><span><b>Set up your ' + CO_GOALS[CB.hint].t + ' plan</b><small>30 seconds. Your coach makes your workouts, menu and daily to-do.</small></span><span aria-hidden="true">›</span>'; return; }
     if (!CB.goal) { c.innerHTML = '<span class="ic">🧭</span><span><b>Set your body goal</b><small>Lose fat, build muscle or gain healthy weight. Your coach makes the plan.</small></span><span aria-hidden="true">›</span>'; return; }
     var td = coToday(), T0 = CO_DAYT[td], logged = !!CB.log[todayKey()], G = CO_GOALS[CB.goal.type];
     c.innerHTML = '<span class="ic">' + G.ic + '</span><span style="flex:1"><b>My coach · ' + G.t + '</b><small>Today: ' + T0[0] + ' ' + (td === "focus" ? CO_PARTS.filter(function (x) { return x[0] === coFocus(); })[0][2] + " day" : T0[1]) + (logged ? ' · ✅ numbers logged' : ' · 📏 log today\'s numbers') + (new Date().getDay() === 0 ? ' · 📊 Sunday report ready' : '') + '</small></span><span aria-hidden="true">›</span>';
   }
+  // COACH NOTE (2026-12-14, full-coach plan step 1): every morning the coach says what you did yesterday, today's ONE focus and one tip, by name.
+  var CN_TIPS = [
+    ["💧", "Drink a glass of water before every meal. Easy win."], ["😴", "Same wake-up time every day, weekends too. It makes waking up easier."],
+    ["📵", "Phone out of reach 30 minutes before bed. You fall asleep faster."], ["🍳", "Protein at breakfast (eggs, milk, tofu) keeps you full till lunch."],
+    ["🧠", "Not in the mood? Promise yourself 2 minutes. Starting is the hardest part."], ["🍎", "Hungry after school? Fruit + a handful of nuts beats chips."],
+    ["🫁", "Stressed? Breathe in for 4, hold 4, out for 6. Do it 4 times."], ["🦵", "Sore muscles mean you worked. Easy moves and a walk help them heal."],
+    ["🌞", "Go outside in the morning light for 5 minutes. It helps you sleep tonight."], ["🥤", "Swap one sweet drink for water or plain milk today."],
+    ["🏆", "Write down one thing you did well today. Small wins add up."], ["🍚", "Make half your plate veggies and fruit, a quarter protein, a quarter rice or noodles."],
+    ["📚", "Long study session? Stand up and stretch every 30 minutes."], ["💪", "Getting stronger is slow and steady. Doing a bit more each week is how it works."],
+    ["🤝", "Workouts with a friend are more fun. Ask one to join you this week."], ["☕", "No coffee, energy drinks or bubble tea after 3 PM. They keep you awake."],
+    ["🪞", "Talk to yourself like you'd talk to your best friend."], ["🧘", "Rest days are part of the plan. Muscles grow while you rest."],
+    ["🥪", "Eat something small 1 to 2 hours before a workout, like a banana or toast."], ["🎯", "One goal at a time. Pick the one that would make the biggest difference."],
+    ["🛌", "Teens need 8 to 10 hours of sleep. Count back from your wake-up time."], ["🙌", "Missed a day? No problem. Never miss two in a row."]];
+  function coNote() {
+    var hd = $("homeDash"); if (!hd || !S || !S.answers) return;
+    var el = $("coNote");
+    if (!el) { el = document.createElement("div"); el.id = "coNote"; el.className = "card cn"; var hi = hd.querySelector(".hd-hi"); hd.insertBefore(el, hi ? hi.nextSibling : hd.firstChild); }
+    var now = new Date(), tk = todayKey(), yk = key(addDays(now, -1)), c = S.checkins[tk] || {}, yc = S.checkins[yk] || {};
+    var g = dayGoal(), dn = Math.round((S.days[tk] && S.days[tk].mins) || 0), ym = Math.round((S.days[yk] && S.days[yk].mins) || 0), st = streak();
+    var ever = Object.keys(S.days || {}).some(function (k) { return moved(k); });
+    var sh = typeof c.sleepH === "number" ? c.sleepH : null, mood = c.mood || "";
+    var nick = (S.profile && S.profile.nick) ? S.profile.nick : "";
+    // 1. Yesterday
+    var y = !ever ? "Welcome" + (nick ? ", " + esc(nick) : "") + "! I'm your coach. Every morning I'll tell you the one thing that matters most today."
+      : moved(yk) ? "Yesterday you moved " + ym + " min" + (st > 1 ? " and your streak is " + st + " days 🔥" : "") + ". Nice work."
+      : moved(tk) ? "You're already moving today. Love it."
+      : "Yesterday was a rest day. That's OK, today is a fresh start.";
+    // 2. Today's ONE focus (first match wins)
+    var f;
+    if (sh != null && sh < 7) f = "Easy day: you slept " + hrsTxt(sh) + ". Do a gentle stretch and aim for bed 30 minutes earlier tonight.";
+    else if (mood === "tired") f = "Low-energy day: 5 easy minutes still counts and keeps your streak.";
+    else if (dn >= g) f = "Goal done! 🎉 Now drink your water and get to bed on time.";
+    else if (ever && st === 0) f = "Comeback day: just 5 minutes restarts your streak.";
+    else if (CB.goal && typeof coToday === "function") { var td = coToday(), T0 = CO_DAYT[td]; f = "Your " + CO_GOALS[CB.goal.type].t + " plan says: " + T0[0] + " " + (td === "focus" ? CO_PARTS.filter(function (x) { return x[0] === coFocus(); })[0][2] + " day" : T0[1]) + "."; }
+    else f = "Do your " + g + "-minute workout. Start the first move and the rest gets easier.";
+    if (now.getDay() === 0 && dn < g) f += " It's Sunday: check your week on Progress.";
+    // 3. One tip, a new one each day
+    var doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000), tip = CN_TIPS[doy % CN_TIPS.length];
+    el.innerHTML = '<div class="cn-h"><span class="cn-av" aria-hidden="true">🧭</span><div><div class="eyebrow">' + (now.getHours() < 12 ? "This morning" : now.getHours() < 18 ? "Today" : "This evening") + '</div><b>A note from your coach</b></div></div>' +
+      '<ul class="cn-l"><li><span aria-hidden="true">👀</span><span>' + y + '</span></li><li class="cn-f"><span aria-hidden="true">🎯</span><span><b>Today\'s focus</b> ' + f + '</span></li><li><span aria-hidden="true">' + tip[0] + '</span><span>' + tip[1] + '</span></li></ul>';
+  }
+  window.__coNote = coNote;
   if ($("coBack")) $("coBack").addEventListener("click", function () { show("welcome"); });
   try { coHome(); } catch (e) {}
 })();
