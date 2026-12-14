@@ -1600,6 +1600,7 @@ html.adm-lock, html.adm-lock body { overflow: hidden; }
 .adm-col em { font-style: normal; font-size: .75rem; font-weight: 700; } .adm-col span { font-size: .68rem; color: var(--muted); white-space: nowrap; }
 .adm-hbars { display: grid; gap: 6px; } .adm-hb { display: grid; grid-template-columns: minmax(90px, 38%) 1fr 34px; gap: 8px; align-items: center; font-size: .9rem; }
 .adm-hb span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .adm-hb i { height: 12px; background: var(--soft); border-radius: 6px; display: block; } .adm-hb i b { display: block; height: 100%; background: #00C2EC; border-radius: 6px; } .adm-hb em { font-style: normal; font-weight: 700; text-align: right; }
+.adm-plan { margin-bottom: 14px; } .adm-pl { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; } .adm-pli { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--edge); border-radius: 12px; background: #fff; } .adm-pli > b { width: 24px; height: 24px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: .8rem; } .adm-pli.is-done span { color: var(--muted); text-decoration: line-through; } .adm-ph { margin: 10px 0 0; font-size: .95rem; } .adm-pst { font-size: .75rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--soft); color: var(--muted); white-space: nowrap; } .adm-pst-done { background: #E8FFB0; color: #3F6600; } .adm-pst-building, .adm-pst-next { background: #D4FF3A; color: #1B2600; }
 .adm-goal { margin: 12px 0 6px; } .adm-goalbar { display: block; height: 12px; border-radius: 6px; background: var(--soft); } .adm-goalbar b { display: block; height: 100%; background: #8FD400; border-radius: 6px; min-width: 2px; }
 .adm-msg { text-align: center; padding: 40px 20px; } .adm-msg code { word-break: break-all; }
 @media (max-width: 760px) { .adm-kpis { grid-template-columns: repeat(2, 1fr); } .adm-grid { grid-template-columns: 1fr; } .adm-cols { gap: 3px; } .adm-col span { font-size: .6rem; } }
@@ -2720,6 +2721,10 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       .co-plate svg { width: 96px; height: 96px; flex: none; }
       details.co-more summary { cursor: pointer; font-weight: 800; padding: 6px 0; }
       .co-home { display: flex; gap: 12px; align-items: center; cursor: pointer; text-align: left; width: 100%; font: inherit; }
+      .cn { display: grid; gap: 10px; margin-bottom: 12px; }
+      .care-ov { position: fixed; inset: 0; z-index: 9999; background: rgba(21,19,43,.45); display: grid; place-items: center; padding: 16px; } .care-ov[hidden] { display: none; } .care-box { background: #fff; border-radius: 20px; padding: 14px; max-width: 440px; width: 100%; display: grid; gap: 10px; max-height: 90vh; overflow: auto; } .care-box .card { margin: 0; box-shadow: none; }
+      .cn-rd { display: grid; gap: 6px; } .cn-rd small { color: var(--muted); font-weight: 700; } .cn-ch { display: flex; flex-wrap: wrap; gap: 6px; } .cn-ch button { font: inherit; font-size: .9rem; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--edge); background: #fff; cursor: pointer; } .cn-ch button[aria-pressed="true"] { background: #D4FF3A; border-color: #9BC400; font-weight: 700; } .cn-go { margin-top: 6px; } .cn-h { display: flex; gap: 10px; align-items: center; } .cn-h b { font-size: 1.1rem; } .cn-av { width: 40px; height: 40px; border-radius: 50%; background: #D4FF3A; display: grid; place-items: center; font-size: 1.3rem; flex: none; }
+      .cn-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .cn-l li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; line-height: 1.4; } .cn-l .cn-f { background: var(--soft); border-radius: 12px; padding: 8px 10px; margin: 0 -10px; } .cn-l .cn-f b { display: block; }
       .co-home .ic { font-size: 2rem; }
       .co-home b { display: block; font-size: 1.05rem; }
       .co-home small { color: var(--muted); }
@@ -3105,6 +3110,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   function readGoal() {
     var txt = (draft.custom || "").trim().slice(0, 120);
     if (!txt || reading) return Promise.resolve();
+    try { var ck = careKind(txt); if (ck && draft.careSeen !== txt) { draft.careSeen = txt; careShow(ck); } } catch (e) {}
     reading = true; draft.customNote = "Reading your goal..."; draft.customRead = ""; renderQuiz();
     var timeout = new Promise(function (res) { setTimeout(function () { res(null); }, 25000); });
     return Promise.race([getSample().then(function (s) {
@@ -6745,9 +6751,28 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     if (uid !== ADMIN_UID) return msg('<h3>This page is for the Novamo team.</h3>' + (ADMIN_UID === "PASTE_YVONNE_UID" ? '<p class="note">Setting it up? Your user id is <code>' + esc(uid) + '</code>. Paste it into ADMIN_UID and the Firestore rules.</p>' : ''));
     if (ADM.err) return msg(ADM.err);
     if (!ADM.rows) { msg('<p class="note">Loading the numbers...</p>'); admFetch().then(function (r) { ADM.rows = r || []; admRender(); }, function (e) { ADM.err = (e && e.code === "permission-denied") ? '<h3>Paste the new Firestore rules to turn this on.</h3><p class="note">Firebase > Firestore > Rules. The rules are in the build notes.</p>' : '<h3>Could not load the numbers.</h3><p class="note">Check your internet and open this page again.</p>'; admRender(); }); return; }
-    box.innerHTML = admHtml(ADM.rows).replace('<div class="adm-grid">', '<div id="admUsers"></div><div class="adm-grid">') + '<div class="adm-mod" id="admMod"><div class="card"><p class="note">Loading reports...</p></div></div>';
-    admModLoad();
+    box.innerHTML = '<div id="admPlan"></div>' + admHtml(ADM.rows).replace('<div class="adm-grid">', '<div id="admUsers"></div><div class="adm-grid">') + '<div class="adm-mod" id="admMod"><div class="card"><p class="note">Loading reports...</p></div></div>';
+    admModLoad(); admPlanLoad();
   }
+  // ---------- Team page: "What's coming" coach plan, Yvonne only (2026-12-14). Steps live in coach-plan.json ----------
+  var ADMP = { plan: null, open: false };
+  function admPlanLoad() {
+    if (ADMP.plan) return admPlanPaint();
+    fetch("coach-plan.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (p) { ADMP.plan = p; admPlanPaint(); }, function () { var el = $("admPlan"); if (el) el.innerHTML = ""; });
+  }
+  function admPlanPaint() {
+    var el = $("admPlan"), p = ADMP.plan; if (!el || !p || !p.parts) return;
+    var all = [].concat.apply([], p.parts.map(function (x) { return x.steps || []; })), done = all.filter(function (s) { return s.status === "done"; }).length;
+    var now = all.filter(function (s) { return s.status === "building" || s.status === "next"; });
+    var pill = function (st) { return '<span class="adm-pst adm-pst-' + esc(st) + '">' + ({ done: "Done ✓", building: "Building", next: "Next" }[st] || "Later") + '</span>'; };
+    var row = function (s) { return '<li class="adm-pli' + (s.status === "done" ? " is-done" : "") + '"><b>' + esc(String(s.n)) + '</b><span>' + esc(s.title) + '</span>' + pill(s.status) + '</li>'; };
+    el.innerHTML = '<div class="card stack adm-plan"><div class="eyebrow">Only you see this · updated ' + esc(p.updated || "") + '</div><h3 style="margin:0">What\'s coming: Novamo, your full coach</h3>' +
+      '<p class="adm-goal"><b>' + done + '</b> of ' + all.length + ' steps done</p><i class="adm-goalbar"><b style="width:' + (all.length ? Math.round(done * 100 / all.length) : 0) + '%"></b></i>' +
+      (now.length ? '<ul class="adm-pl">' + now.map(row).join("") + '</ul>' : '') +
+      (ADMP.open ? p.parts.map(function (x) { return '<h4 class="adm-ph">' + esc(x.name) + '</h4><ul class="adm-pl">' + (x.steps || []).map(row).join("") + '</ul>'; }).join("") : '') +
+      '<div class="pr-acts"><button class="btn ghost sm" type="button" id="admPlanAll">' + (ADMP.open ? "Show less" : "See all " + all.length + " steps") + '</button>' + (p.doc ? '<a class="btn ghost sm" href="' + esc(p.doc) + '" target="_blank" rel="noopener">Open the plan doc</a>' : '') + '</div></div>';
+  }
+  document.addEventListener("click", function (e) { if (e.target && e.target.id === "admPlanAll") { ADMP.open = !ADMP.open; admPlanPaint(); } });
   // ---------- Team page: reports + pause (2026-12-09, Yvonne chose "Numbers + reports + pause") ----------
   var ADMM = { reps: null, paused: null, msg: "" };
   function admModLoad() {
@@ -7998,6 +8023,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       $("hdCi").textContent = ri.x; $("hdCiL").textContent = sv ? "Checked in ✓" : "Check in";
       if (typeof wS === "function") { var w = wS(), ml = wMl(wCi()); $("hdWa").textContent = Math.round(ml / 250); $("hdWaG").textContent = "/" + Math.round(w.goal / 250); }
       hdSleepPaint();
+      if (window.__coNote) window.__coNote();
     } catch (e) {}
   }
   // STREAK GOAL + REWARD BOXES (2026-12-09 Yvonne): pick a streak goal (7, 14, 30... or your own number); every goal is a box you open once you get there.
@@ -10034,13 +10060,29 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   var GG_HELP = '<div class="card gg-urgent" role="alert"><h3>Please get help now 💛</h3><p>Tell a trusted adult right away: a parent, teacher or school nurse. If you are in danger or feel very unwell, call your local emergency number (999 in Malaysia, 911 in the US, 112 in many countries).</p>' +
     '<p>If you are thinking about hurting yourself, you can talk to someone right now. Malaysia: Talian HEAL 15555 or Befrienders 03-7627 2929. USA: call or text 988. Other countries: <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></p></div>';
   var GG_CARE_HTML = '<div class="card gg-care"><h3>You matter 💛</h3><p>Worries about food or your body are really hard, and you do not have to handle them alone. Please talk to a parent, school counselor or doctor you trust. They want to help.</p><a class="gg-src" href="' + GG_SRC.KH_ED[1] + '" target="_blank" rel="noopener">Read more: ' + GG_SRC.KH_ED[0] + ' &#8599;</a></div>';
+  // RED-FLAG CHECK (2026-12-14, full-coach plan step 3): ONE check used everywhere (Guide, typed goal, ready check, mood pattern).
+  // Everyday things the coach handles itself; these signs open the right help card (parent / doctor / helpline).
+  var CARE_PAIN = ["sharp pain", "really hurts", "hurts a lot", "hurts so much", "swollen", "swelling", "sprain", "sprained", "twisted my", "broke my", "broken bone", "can't walk", "cant walk", "can't move my", "cant move my", "pain won't go", "pain wont go", "still hurts", "injured", "injury", "pulled a muscle", "popped", "numb", "tingling"];
+  var CARE_LOW = ["always sad", "sad all the time", "sad every day", "feel empty", "hopeless", "no one cares", "nobody cares", "hate myself", "crying every day", "cry every day", "can't stop crying", "cant stop crying", "feel worthless", "i'm worthless", "im worthless", "want to disappear", "nothing matters"];
+  function careKind(txt) { return ggHas(txt, GG_URGENT) ? "urgent" : ggHas(txt, GG_CARE) ? "food" : ggHas(txt, CARE_LOW) ? "low" : ggHas(txt, CARE_PAIN) ? "pain" : ""; }
+  var CARE_PAIN_HTML = '<div class="card gg-care"><h3>Let\'s protect that 💛</h3><p>Stop any move that hurts. Rest the sore part, and a cold pack for 15 minutes can help. Tell a parent. If it is swollen, you can\'t put weight on it, or it still hurts after 2 to 3 days, see a doctor or physio.</p><p>You can still keep your streak: an Easy day gives you gentle moves that skip the hurt part.</p></div>';
+  var CARE_LOW_HTML = '<div class="card gg-care"><h3>You matter 💛</h3><p>Feeling low for a long time is not your fault, and you don\'t have to carry it alone. Please talk to someone you trust today: a parent, teacher or school counselor.</p><p>You can also talk to someone right now. Malaysia: Talian HEAL 15555 or Befrienders 03-7627 2929. USA: call or text 988. Other countries: <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></p></div>';
+  function careHtml(k) { return k === "urgent" ? GG_HELP : k === "food" ? GG_CARE_HTML : k === "low" ? CARE_LOW_HTML : k === "pain" ? CARE_PAIN_HTML : ""; }
+  function careShow(k, extra) {
+    if (!careHtml(k)) return;
+    var o = $("careSheet");
+    if (!o) { o = document.createElement("div"); o.id = "careSheet"; o.className = "care-ov"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); document.body.appendChild(o);
+      o.addEventListener("click", function (e) { if (e.target === o || e.target.closest("[data-care-x]")) o.hidden = true; var ez = e.target.closest("[data-care-ez]"); if (ez) { o.hidden = true; show("today"); try { ezSet({ r: "injured", part: ez.getAttribute("data-care-ez") }); } catch (er) {} } }); }
+    o.innerHTML = '<div class="care-box">' + careHtml(k) + (extra || "") + '<button class="btn ghost" type="button" data-care-x>OK</button></div>'; o.hidden = false;
+  }
+  window.__care = { kind: careKind, show: careShow };
   function ggAsk(txt) {
     txt = String(txt || "").trim().slice(0, 160);
     if (txt.length < 3) { toast("Type a question first"); return; }
-    var band = ggF.band, urgent = ggHas(txt, GG_URGENT), care = !urgent && ggHas(txt, GG_CARE);
+    var band = ggF.band, ck = careKind(txt), urgent = ck === "urgent", care = !urgent && !!ck;
     var hits = ggSearch(txt, band), good = hits.length && (hits[0].s >= 4 || (hits[0].cov >= 0.5 && hits[0].s >= 3));
     ggF.last = txt; ggF.lastHits = hits;
-    var h = urgent ? GG_HELP : care ? GG_CARE_HTML : "";
+    var h = careHtml(ck);
     if (good) {
       h += '<div class="eyebrow">Closest answers</div>' + hits.filter(function (x, i) { return i === 0 || x.s >= Math.max(2.5, hits[0].s * 0.6); }).map(function (x) { return ggCard(x.e, true); }).join("");
       if (!urgent) h += '<div class="card gg-miss"><span>Not quite what you asked?</span><button class="btn ghost" id="ggSend" type="button">Send my question to our researchers</button></div>';
@@ -11662,14 +11704,89 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   }
   // Home card: the coach is the first thing members see.
   function coHome() {
+    try { coNote(); } catch (e) {}
     var hd = $("homeDash"); if (!hd) return;
     var c = $("coHomeCard");
-    if (!c) { c = document.createElement("button"); c.type = "button"; c.id = "coHomeCard"; c.className = "card co-home"; c.addEventListener("click", function () { show("coach"); }); var hi = hd.querySelector(".hd-hi"); if (hi && hi.nextSibling) hd.insertBefore(c, hi.nextSibling); else hd.insertBefore(c, hd.firstChild); }
+    if (!c) { c = document.createElement("button"); c.type = "button"; c.id = "coHomeCard"; c.className = "card co-home"; c.addEventListener("click", function () { show("coach"); }); var hi = $("coNote") || hd.querySelector(".hd-hi"); if (hi && hi.nextSibling) hd.insertBefore(c, hi.nextSibling); else hd.insertBefore(c, hd.firstChild); }
     if (!CB.goal && CB.hint) { c.innerHTML = '<span class="ic">' + CO_GOALS[CB.hint].ic + '</span><span><b>Set up your ' + CO_GOALS[CB.hint].t + ' plan</b><small>30 seconds. Your coach makes your workouts, menu and daily to-do.</small></span><span aria-hidden="true">›</span>'; return; }
     if (!CB.goal) { c.innerHTML = '<span class="ic">🧭</span><span><b>Set your body goal</b><small>Lose fat, build muscle or gain healthy weight. Your coach makes the plan.</small></span><span aria-hidden="true">›</span>'; return; }
     var td = coToday(), T0 = CO_DAYT[td], logged = !!CB.log[todayKey()], G = CO_GOALS[CB.goal.type];
     c.innerHTML = '<span class="ic">' + G.ic + '</span><span style="flex:1"><b>My coach · ' + G.t + '</b><small>Today: ' + T0[0] + ' ' + (td === "focus" ? CO_PARTS.filter(function (x) { return x[0] === coFocus(); })[0][2] + " day" : T0[1]) + (logged ? ' · ✅ numbers logged' : ' · 📏 log today\'s numbers') + (new Date().getDay() === 0 ? ' · 📊 Sunday report ready' : '') + '</small></span><span aria-hidden="true">›</span>';
   }
+  // COACH NOTE (2026-12-14, full-coach plan step 1): every morning the coach says what you did yesterday, today's ONE focus and one tip, by name.
+  var CN_TIPS = [
+    ["💧", "Drink a glass of water before every meal. Easy win."], ["😴", "Same wake-up time every day, weekends too. It makes waking up easier."],
+    ["📵", "Phone out of reach 30 minutes before bed. You fall asleep faster."], ["🍳", "Protein at breakfast (eggs, milk, tofu) keeps you full till lunch."],
+    ["🧠", "Not in the mood? Promise yourself 2 minutes. Starting is the hardest part."], ["🍎", "Hungry after school? Fruit + a handful of nuts beats chips."],
+    ["🫁", "Stressed? Breathe in for 4, hold 4, out for 6. Do it 4 times."], ["🦵", "Sore muscles mean you worked. Easy moves and a walk help them heal."],
+    ["🌞", "Go outside in the morning light for 5 minutes. It helps you sleep tonight."], ["🥤", "Swap one sweet drink for water or plain milk today."],
+    ["🏆", "Write down one thing you did well today. Small wins add up."], ["🍚", "Make half your plate veggies and fruit, a quarter protein, a quarter rice or noodles."],
+    ["📚", "Long study session? Stand up and stretch every 30 minutes."], ["💪", "Getting stronger is slow and steady. Doing a bit more each week is how it works."],
+    ["🤝", "Workouts with a friend are more fun. Ask one to join you this week."], ["☕", "No coffee, energy drinks or bubble tea after 3 PM. They keep you awake."],
+    ["🪞", "Talk to yourself like you'd talk to your best friend."], ["🧘", "Rest days are part of the plan. Muscles grow while you rest."],
+    ["🥪", "Eat something small 1 to 2 hours before a workout, like a banana or toast."], ["🎯", "One goal at a time. Pick the one that would make the biggest difference."],
+    ["🛌", "Teens need 8 to 10 hours of sleep. Count back from your wake-up time."], ["🙌", "Missed a day? No problem. Never miss two in a row."]];
+  // READY CHECK (2026-12-14, plan step 2): energy + body + last night's sleep pick a hard, normal or easy day.
+  var RD_E = [["great", "⚡ Great"], ["okay", "🙂 Okay"], ["tired", "😴 Tired"]], RD_B = [["fresh", "💪 Fresh"], ["bit", "🙂 A bit sore"], ["very", "😣 Very sore"], ["pain", "🩹 Pain"]];
+  function coReady(c) {
+    var sh = typeof c.sleepH === "number" ? c.sleepH : null;
+    if (!c.mood || !c.sore) return sh != null && sh < 7 ? { lv: "easy", why: "you slept " + hrsTxt(sh) } : null;
+    if (c.sore === "pain") return { lv: "pain" };
+    if (sh != null && sh < 7) return { lv: "easy", why: "you slept " + hrsTxt(sh) };
+    if (c.mood === "tired") return { lv: "easy", why: "you're tired" };
+    if (c.sore === "very") return { lv: "easy", why: "your muscles need to heal" };
+    if (c.mood === "great" && c.sore === "fresh" && (sh == null || sh >= 8)) return { lv: "hard" };
+    return { lv: "normal" };
+  }
+  function coNote() {
+    var hd = $("homeDash"); if (!hd || !S || !S.answers) return;
+    var el = $("coNote");
+    if (!el) {
+      el = document.createElement("div"); el.id = "coNote"; el.className = "card cn"; var hi = hd.querySelector(".hd-hi"); hd.insertBefore(el, hi ? hi.nextSibling : hd.firstChild);
+      el.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-rd-e],[data-rd-b],[data-cn-go]"); if (!b) return;
+        if (b.hasAttribute("data-cn-go")) { var g = b.getAttribute("data-cn-go"); show("today"); if (g === "easy") try { ezSet({ r: "tired" }); } catch (er) {} return; }
+        var ke = b.getAttribute("data-rd-e"), kb = b.getAttribute("data-rd-b");
+        ciEdit(function (c) { if (ke) c.mood = ke; if (kb) c.sore = kb; });
+        coNote();
+        if (kb === "pain") careShow("pain", '<b>Where does it hurt?</b><div class="cn-ch">' + EASY_PART.map(function (r) { return '<button type="button" data-care-ez="' + r[0] + '">' + r[1] + '</button>'; }).join("") + '</div>');
+      });
+    }
+    var now = new Date(), tk = todayKey(), yk = key(addDays(now, -1)), c = S.checkins[tk] || {};
+    var g = dayGoal(), dn = Math.round((S.days[tk] && S.days[tk].mins) || 0), ym = Math.round((S.days[yk] && S.days[yk].mins) || 0), st = streak();
+    var ever = Object.keys(S.days || {}).some(function (k) { return moved(k); });
+    var nick = (S.profile && S.profile.nick) ? S.profile.nick : "", rd = coReady(c), btn = "";
+    // 1. Yesterday
+    var y = !ever ? "Welcome" + (nick ? ", " + esc(nick) : "") + "! I'm your coach. Every morning I'll tell you the one thing that matters most today."
+      : moved(yk) ? "Yesterday you moved " + ym + " min" + (st > 1 ? " and your streak is " + st + " days 🔥" : "") + ". Nice work."
+      : moved(tk) ? "You're already moving today. Love it."
+      : "Yesterday was a rest day. That's OK, today is a fresh start.";
+    // Low-mood pattern (step 3): tired or low on 5 of the last 7 check-ins -> a gentle word + the help card on tap.
+    var lowN = 0; for (var i = 0; i < 7; i++) { var cc = S.checkins[key(addDays(now, -i))]; if (cc && cc.mood === "tired") lowN++; }
+    // 2. Today's ONE focus (first match wins)
+    var f;
+    if (dn >= g) f = "Goal done! 🎉 Now drink your water and get to bed on time.";
+    else if (rd && rd.lv === "pain") { f = "Rest the part that hurts. Gentle moves only today, and tell a parent. Your streak is safe on an Easy day."; btn = '<button class="btn cyan sm cn-go" type="button" data-cn-go="easy">🌙 Start my easy day</button>'; }
+    else if (rd && rd.lv === "easy") { f = "Easy day: " + rd.why + ". Gentle moves and a stretch. It still counts for your streak." + (typeof c.sleepH === "number" && c.sleepH < 7 ? " Aim for bed 30 minutes earlier tonight." : ""); btn = '<button class="btn cyan sm cn-go" type="button" data-cn-go="easy">🌙 Start my easy day</button>'; }
+    else if (rd && rd.lv === "hard") { f = "You're fully charged ⚡ Go for a harder day: do your " + g + "-minute workout and add a sweat finisher."; btn = '<button class="btn sm cn-go" type="button" data-cn-go="go">🔥 Let\'s go</button>'; }
+    else if (ever && st === 0) f = "Comeback day: just 5 minutes restarts your streak.";
+    else if (CB.goal && typeof coToday === "function") { var td = coToday(), T0 = CO_DAYT[td]; f = "Your " + CO_GOALS[CB.goal.type].t + " plan says: " + T0[0] + " " + (td === "focus" ? CO_PARTS.filter(function (x) { return x[0] === coFocus(); })[0][2] + " day" : T0[1]) + "."; }
+    else f = "Do your " + g + "-minute workout. Start the first move and the rest gets easier.";
+    if (now.getDay() === 0 && dn < g) f += " It's Sunday: check your week on Progress.";
+    if (!btn && dn < g) btn = '<button class="btn sm cn-go" type="button" data-cn-go="go">▶ Start</button>';
+    // 3. One tip, a new one each day
+    var doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000), tip = CN_TIPS[doy % CN_TIPS.length];
+    var chips = function (L, cur, at) { return '<div class="cn-ch" role="group">' + L.map(function (x) { return '<button type="button" ' + at + '="' + x[0] + '" aria-pressed="' + (cur === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div>'; };
+    var asked = c.mood && c.sore;
+    el.innerHTML = '<div class="cn-h"><span class="cn-av" aria-hidden="true">🧭</span><div><div class="eyebrow">' + (now.getHours() < 12 ? "This morning" : now.getHours() < 18 ? "Today" : "This evening") + '</div><b>A note from your coach</b></div></div>' +
+      '<ul class="cn-l"><li><span aria-hidden="true">👀</span><span>' + y + '</span></li>' +
+      (dn < g ? '<li><span aria-hidden="true">🔋</span><div class="cn-rd"><small>' + (asked ? "Your ready check" : "Quick ready check: how are you today?") + '</small>' + chips(RD_E, c.mood, "data-rd-e") + chips(RD_B, c.sore, "data-rd-b") + (typeof c.sleepH !== "number" ? '<small>Add last night\'s sleep in your check-in and I\'ll use it too.</small>' : '') + '</div></li>' : '') +
+      '<li class="cn-f"><span aria-hidden="true">🎯</span><span><b>Today\'s focus</b> ' + f + (btn ? '<br>' + btn : '') + '</span></li>' +
+      (lowN >= 5 ? '<li><span aria-hidden="true">💛</span><span>You\'ve felt tired a lot this week. Sleep and food help, and if you feel low most days, talking to someone you trust really helps. <button class="linkish" type="button" data-cn-low>Who can I talk to?</button></span></li>' : '') +
+      '<li><span aria-hidden="true">' + tip[0] + '</span><span>' + tip[1] + '</span></li></ul>';
+    var lb = el.querySelector("[data-cn-low]"); if (lb) lb.onclick = function () { careShow("low"); };
+  }
+  window.__coNote = coNote;
   if ($("coBack")) $("coBack").addEventListener("click", function () { show("welcome"); });
   try { coHome(); } catch (e) {}
 })();
