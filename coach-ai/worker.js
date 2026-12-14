@@ -32,6 +32,18 @@ function summaryText(s) {
   return lines.length ? lines.join("\n") : "No progress shared.";
 }
 
+// Workers AI models answer in different shapes; take the text from any of them.
+function pickText(out) {
+  if (!out) return "";
+  if (typeof out === "string") return out;
+  if (typeof out.response === "string") return out.response;
+  const c = out.choices && out.choices[0];
+  if (c) { const m = c.message || {}; if (typeof m.content === "string" && m.content) return m.content; if (typeof c.text === "string") return c.text; }
+  if (Array.isArray(out.output)) { for (const o of out.output) for (const p of (o.content || [])) if (p && typeof p.text === "string" && p.type !== "reasoning_text") return p.text; }
+  if (typeof out.output_text === "string") return out.output_text;
+  return "";
+}
+
 async function askModel(env, system, msgs) {
   if (env.PROVIDER === "anthropic" && env.ANTHROPIC_API_KEY) {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
@@ -43,8 +55,8 @@ async function askModel(env, system, msgs) {
     if (d.stop_reason === "refusal") return "Let's keep this one for a trusted adult or a doctor. Ask me anything else about workouts, food, sleep or feeling good!";
     return ((d.content || []).find((b) => b.type === "text") || {}).text || "";
   }
-  const out = await env.AI.run(env.MODEL || "@cf/google/gemma-4-26b-a4b-it", { messages: [{ role: "system", content: system }].concat(msgs), max_tokens: 600, temperature: 0.6 });
-  return (out && (out.response || (out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content))) || "";
+  const out = await env.AI.run(env.MODEL || "@cf/meta/llama-4-scout-17b-16e-instruct", { messages: [{ role: "system", content: system }].concat(msgs), max_tokens: 700, temperature: 0.6 });
+  return pickText(out);
 }
 
 export default {
@@ -64,6 +76,7 @@ export default {
     if (await overLimit(env, who)) return json({ reply: "That's all my chats for today! 🌙 Come back tomorrow. Your plan and the Novamo Guide still work.", limit: true }, 200, h);
     const system = COACH_GUIDE + "\n\n# This teen's progress (shared by them, today)\n" + summaryText(b.summary) + (has(q, FOOD) ? "\n\n# Note\nThis message mentions worries about food or body. Be warm, never give calorie cuts, and suggest talking to a parent, school counselor or doctor." : "");
     try {
+      if (b.debug === "shape") { const raw = await env.AI.run(env.MODEL || "@cf/meta/llama-4-scout-17b-16e-instruct", { messages: [{ role: "system", content: "Answer in one short sentence." }, msgs[msgs.length - 1]], max_tokens: 300 }); return json({ model: env.MODEL || "@cf/meta/llama-4-scout-17b-16e-instruct", raw: JSON.stringify(raw).slice(0, 1500) }, 200, h); }
       const reply = String(await askModel(env, system, msgs)).trim().slice(0, 3000);
       return json({ reply: reply || "Hmm, I lost my words. Try asking again?", care: has(q, FOOD) ? "food" : "" }, 200, h);
     } catch (e) {
