@@ -43,7 +43,7 @@ const cards = changed.map(k => {
 }).join('\n');
 const acc = ar.moves.filter(m => m.issues.some(i => i.accepted));
 const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Move figures: before and after</title>
+<title>Move figures: before and after</title>\n<meta name="claude:search" content="A review page for workout stick-figure animations. Each card shows a move's old figure and its redrawn figure side by side, animating, with what was wrong. Tick the ones that look right. Like a before and after gallery.">
 <style>
 :root{--text:#1d2433;--li:#fff;--muted:#5b6475;--line:#e3e7ef;--accent:#00a6d6}
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);background:#f6f8fb}
