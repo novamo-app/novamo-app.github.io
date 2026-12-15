@@ -2078,6 +2078,77 @@ body:not(.member) .age-card { scroll-margin-top: 90px; }
 #blEnd { text-align: left; color: var(--bl-ink); }
 #blEnd h2 { font: 900 clamp(36px, 7vw, 72px)/.95 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.03em; margin: 0 0 16px; }
 @media (prefers-reduced-motion: reduce) { .bl-word > span, .bl-cube { animation: none; } .bl-box, .bl-meter i, .bl-btn { transition: none; } }
+/* ---------- Move library on the guest welcome: how many moves + "let Novamo pick for you" ---------- */
+body.member #blLib { display: none !important; }
+#blLib { --bl-ink: #1C2024; --bl-ink2: #60646C; --bl-line: #DDDDE3; --bl-lime: #D4FF3A; color: var(--bl-ink); display: grid; gap: 12px; }
+.bll-bento { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bll-cell { border: 1px solid var(--bl-line); border-radius: 20px; background: #fff; padding: 16px; min-width: 0; position: relative; overflow: hidden; }
+.bll-big { grid-column: 1 / -1; background: var(--bl-ink); color: #fff; border-color: var(--bl-ink); padding: 20px 20px 18px;
+  background-image: linear-gradient(rgba(212,255,58,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(212,255,58,.08) 1px, transparent 1px); background-size: 22px 22px; }
+.bll-k { font: 600 12px/1.2 "Space Grotesk", var(--body, Inter), sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--bl-ink2); display: flex; align-items: center; gap: 8px; }
+.bll-big .bll-k { color: var(--bl-lime); }
+.bll-num { font: 900 clamp(84px, 24vw, 200px)/.8 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.05em; color: var(--bl-lime); margin: 14px 0 6px; font-variant-numeric: tabular-nums; text-shadow: 0 0 28px rgba(212,255,58,.35); }
+.bll-word { font: 900 clamp(28px, 7vw, 56px)/.95 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.03em; margin: 0; }
+.bll-big .bll-word { color: #fff; }
+.bll-word span { display: inline-block; }
+.bll-big p { margin: 10px 0 0; color: #C9CDD3; max-width: 30em; font-size: 15px; }
+.bll-cat b { font: 900 clamp(30px, 7vw, 44px)/1 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.03em; display: block; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.bll-cat span { font-size: 14px; color: var(--bl-ink2); }
+.bll-cat .bll-bar { height: 6px; border-radius: 9px; background: #F0F0F3; margin-top: 10px; overflow: hidden; }
+.bll-cat .bll-bar i { display: block; height: 100%; background: var(--bl-ink); width: 0; transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+.bll-cat.lime { background: var(--bl-lime); border-color: var(--bl-lime); }
+.bll-cat.lime span { color: var(--bl-ink); }
+.bll-cat.lime .bll-bar { background: rgba(28,32,36,.15); }
+.bll-strip { grid-column: 1 / -1; padding: 12px 0; }
+.bll-strip .bll-k { padding: 0 16px 8px; }
+.bll-row { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.bll-track { display: flex; gap: 8px; padding-right: 8px; flex: none; animation: bllSlide var(--t, 60s) linear infinite; }
+.bll-row.rev .bll-track { animation-direction: reverse; }
+.bll-row:hover .bll-track, .bll-row.paused .bll-track { animation-play-state: paused; }
+@keyframes bllSlide { to { transform: translateX(-100%); } }
+.bll-mini { flex: none; width: 104px; border-radius: 14px; background: #F7F8F2; display: grid; justify-items: center; padding: 6px 6px 8px; }
+.bll-mini .fig { width: 76px; height: 76px; }
+.bll-mini small { font-size: 12px; font-weight: 600; text-align: center; line-height: 1.15; min-height: 2.3em; display: flex; align-items: center; }
+.bll-all { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bll-btn2 { min-height: 44px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--bl-ink); background: #fff; color: var(--bl-ink); font: 700 15px var(--body, Inter), sans-serif; cursor: pointer; touch-action: manipulation; transition: transform .16s cubic-bezier(.2,.8,.2,1); }
+.bll-btn2:active { transform: scale(.97); }
+.bll-btn2:focus-visible, .bll-chip:focus-visible, .bll-tile:focus-visible { outline: 3px solid #12A594; outline-offset: 2px; }
+#bllFull[hidden] { display: none; }
+#bllFull { display: grid; gap: 10px; }
+.bll-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.bll-chip { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--bl-line); background: #fff; color: var(--bl-ink); font: 600 14px var(--body, Inter), sans-serif; cursor: pointer; touch-action: manipulation; }
+.bll-chip[aria-pressed="true"] { background: var(--bl-ink); color: var(--bl-lime); border-color: var(--bl-ink); }
+.bll-chip em { font-style: normal; opacity: .6; margin-left: 4px; }
+.bll-find { flex: 1 1 160px; min-height: 40px; border-radius: 999px; border: 1px solid var(--bl-line); padding: 0 14px; font: 16px var(--body, Inter), sans-serif; color: var(--bl-ink); background: #fff; min-width: 0; }
+.bll-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.bll-tile { border: 1px solid var(--bl-line); border-radius: 16px; background: #fff; padding: 10px; text-align: left; color: var(--bl-ink); font: inherit; cursor: pointer; display: grid; gap: 4px; align-content: start; touch-action: manipulation; content-visibility: auto; contain-intrinsic-size: 140px 170px; }
+.bll-tile .fig { width: 100%; height: auto; aspect-ratio: 1; max-height: 110px; background: #F7F8F2; border-radius: 10px; }
+.bll-tile b { font-size: 14px; line-height: 1.2; }
+.bll-tile small { font-size: 12px; color: var(--bl-ink2); line-height: 1.3; }
+.bll-tile .bll-tip { display: none; color: var(--bl-ink); }
+.bll-tile[aria-expanded="true"] { border-color: var(--bl-ink); box-shadow: 0 0 0 1px var(--bl-ink) inset; }
+.bll-tile[aria-expanded="true"] .bll-tip { display: block; }
+.bll-tg { font: 600 11px/1 "Space Grotesk", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--bl-ink2); }
+.bll-none { color: var(--bl-ink2); margin: 4px 0; }
+.bll-coach { border-radius: 24px; padding: 22px 20px; background: var(--bl-lime); color: var(--bl-ink); display: grid; gap: 14px; position: relative; overflow: hidden; }
+.bll-coach h2 { font: 900 clamp(32px, 7.5vw, 64px)/.92 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.035em; margin: 0; max-width: 13ch; color: var(--bl-ink); }
+.bll-coach > p { margin: 0; font-size: 17px; max-width: 30em; }
+.bll-steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: bll; }
+.bll-steps li { display: flex; gap: 12px; align-items: flex-start; background: rgba(255,255,255,.55); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
+.bll-steps li::before { counter-increment: bll; content: "0" counter(bll); font: 900 18px/1.1 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; }
+.bll-steps b { display: block; }
+.bll-coach .bl-btn { background: var(--bl-ink); color: var(--bl-lime); justify-self: start; }
+.bll-rise { opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .7s cubic-bezier(.2,.8,.2,1); }
+.bll-rise.on { opacity: 1; transform: none; }
+@media (min-width: 760px) {
+  .bll-bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bll-big { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; }
+  .bll-strip { grid-column: 1 / -1; }
+  .bll-coach { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-content: center; padding: 32px; column-gap: 32px; }
+  .bll-coach > h2, .bll-coach > p, .bll-coach > .bl-btn { grid-column: 1; }
+  .bll-coach .bll-steps { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .bll-track { animation: none; } .bll-row { overflow-x: auto; } .bll-rise { opacity: 1; transform: none; transition: none; } .bll-cat .bll-bar i, .bll-btn2 { transition: none; } }
 </style>
 
 <header class="top wrap">
@@ -2109,6 +2180,47 @@ body:not(.member) .age-card { scroll-margin-top: 90px; }
         <div class="bl-nums"><div><b>5 min</b><span>to start</span></div><div><b>RM0</b><span>always free</span></div><div><b>30</b><span>days to Novamo 30</span></div></div>
       </div>
     </div>
+    <section id="blLib" aria-labelledby="bllTitle">
+      <div class="bll-bento">
+        <div class="bll-cell bll-big bll-rise">
+          <div class="bll-k"><span class="bl-dot"></span>The Novamo move library</div>
+          <div class="bll-num" id="bllNum" aria-hidden="true">0</div>
+          <h2 class="bll-word" id="bllTitle"><span id="bllNumSr">All</span> moves, ready for you.</h2>
+          <p>Every move has its own moving figure, 3 easy steps and a safety tip. For your bedroom, the park or the gym.</p>
+        </div>
+        <div class="bll-cell bll-cat bll-rise lime" data-bll-cat="s"><div class="bll-k">Strength</div><b data-n="s">0</b><span>moves to get stronger</span><div class="bll-bar"><i data-w="s"></i></div></div>
+        <div class="bll-cell bll-cat bll-rise" data-bll-cat="e"><div class="bll-k">Cardio</div><b data-n="e">0</b><span>moves for energy</span><div class="bll-bar"><i data-w="e"></i></div></div>
+        <div class="bll-cell bll-cat bll-rise" data-bll-cat="f"><div class="bll-k">Stretch + calm</div><b data-n="f">0</b><span>moves to loosen up</span><div class="bll-bar"><i data-w="f"></i></div></div>
+        <div class="bll-cell bll-cat bll-rise"><div class="bll-k">Plans</div><b id="bllPlans">0</b><span>ready-made workouts</span><div class="bll-bar"><i data-w="p"></i></div></div>
+        <div class="bll-cell bll-strip bll-rise" aria-hidden="true">
+          <div class="bll-k">Some of the moves</div>
+          <div class="bll-row" id="bllRow1"></div>
+          <div class="bll-row rev" id="bllRow2" style="margin-top:8px"></div>
+        </div>
+      </div>
+      <div class="bll-all"><button class="bll-btn2" type="button" id="bllOpen" aria-expanded="false" aria-controls="bllFull">See all moves</button></div>
+      <div id="bllFull" hidden>
+        <div class="bll-tools" role="group" aria-label="Show moves">
+          <button class="bll-chip" type="button" data-bll-f="" aria-pressed="true">All</button>
+          <button class="bll-chip" type="button" data-bll-f="s" aria-pressed="false">Strength</button>
+          <button class="bll-chip" type="button" data-bll-f="e" aria-pressed="false">Cardio</button>
+          <button class="bll-chip" type="button" data-bll-f="f" aria-pressed="false">Stretch + calm</button>
+          <input class="bll-find" id="bllFind" type="search" placeholder="Find a move" aria-label="Find a move" autocomplete="off">
+        </div>
+        <div class="bll-grid" id="bllGrid"></div>
+        <p class="bll-none" id="bllNone" hidden>No move with that name. Try "squat" or "stretch".</p>
+      </div>
+      <div class="bll-coach bll-rise">
+        <h2>You don't have to pick.</h2>
+        <p>That's a lot of moves. Novamo is your coach: it picks today's workout for you, every day.</p>
+        <ol class="bll-steps">
+          <li><span><b>Tell us about you</b>Your goal, your level, where you work out and how many minutes you have.</span></li>
+          <li><span><b>Get today's plan</b>Novamo picks the right moves and the timer shows you each one.</span></li>
+          <li><span><b>Get better every week</b>It gets a little harder when you're ready, and gives you easy days when you need them.</span></li>
+        </ol>
+        <button class="bl-btn" type="button" id="bllGo">Let Novamo coach me</button>
+      </div>
+    </section>
     <div id="homeDash" class="hd" hidden>
       <div class="hd-hi"><h1 id="hdHi">Hi 👋</h1><span id="hdDay"></span></div>
       <div class="hd-grid">
@@ -11924,6 +12036,79 @@ body:not(.member) .age-card { scroll-margin-top: 90px; }
       '<li><span aria-hidden="true">' + tip[0] + '</span><span>' + tip[1] + '</span></li></ul>';
     var lb = el.querySelector("[data-cn-low]"); if (lb) lb.onclick = function () { careShow("low"); };
   }
+  // ---------- MOVE LIBRARY ON THE GUEST WELCOME (2026-12-15, Yvonne): how many moves we have, all of them, then "let Novamo pick for you" ----------
+  // Counts come from the real MOVES + LIB lists, so the number stays right when moves are added. Figures = the same figSvg as the Library.
+  (function () {
+    var box = $("blLib"); if (!box) return;
+    var STRETCH = /stretch|pose|fold|child|cobra|downward dog|cat and cow|butterfly|hip circles|breathe|arm circles|warrior|knee hug|tree/i, seen = {}, all = [];
+    function add(name, fig, tag, tip) {
+      if (!name || seen[name]) return; seen[name] = 1;
+      var mus = musOf(name), t = STRETCH.test(name) ? "f" : tag === "f" ? "f" : tag === "e" || / heart/.test(mus) || /heart/.test(mus) ? "e" : "s";
+      all.push({ n: name, fig: fig || MOVE_FIG[name] || "march", t: t, tip: tip || "", mus: mus });
+    }
+    Object.keys(MOVES).forEach(function (pl) { MOVES[pl].forEach(function (m) { add(m[0], MOVE_FIG[m[0]], m[1], m[2]); }); });
+    LIB.forEach(function (p) { p.moves.forEach(function (m) { add(m[0], m[1], "", m[2][1] || m[2][0]); }); });
+    all = all.filter(function (m) { return FIGS[m.fig]; });
+    var N = all.length, cnt = { s: 0, e: 0, f: 0 }, plans = LIB.filter(function (p) { return !p.hidden; }).length;
+    all.forEach(function (m) { cnt[m.t]++; });
+    var TG = { s: "Strength", e: "Cardio", f: "Stretch + calm" };
+    $("bllNumSr").textContent = N; $("bllOpen").textContent = "See all " + N + " moves";
+    box.querySelectorAll("[data-bll-f]").forEach(function (b) { var k = b.getAttribute("data-bll-f"); b.insertAdjacentHTML("beforeend", "<em>" + (k ? cnt[k] : N) + "</em>"); });
+    var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    // two sliding rows of moving figures (a mix of all 3 kinds)
+    var mix = all.slice().sort(function (a, b) { return (a.n.length * 7 + a.n.charCodeAt(0)) % 13 - (b.n.length * 7 + b.n.charCodeAt(0)) % 13; });
+    function row(id, list) {
+      var h = list.map(function (m) { return '<div class="bll-mini">' + figSvg(m.fig) + '<small>' + m.n + '</small></div>'; }).join("");
+      var el = $(id); el.innerHTML = '<div class="bll-track" style="--t:' + list.length * 3.2 + 's">' + h + '</div>' + (reduce ? '' : '<div class="bll-track" style="--t:' + list.length * 3.2 + 's">' + h + '</div>');
+    }
+    row("bllRow1", mix.filter(function (m, i) { return i % 2 === 0; }).slice(0, 14));
+    row("bllRow2", mix.filter(function (m, i) { return i % 2 === 1; }).slice(0, 14));
+    // the whole library: filter by kind + find by name; tap a move to see how to do it
+    var flt = "", built = false;
+    function grid() {
+      var q = ($("bllFind").value || "").trim().toLowerCase(), list = all.filter(function (m) { return (!flt || m.t === flt) && (!q || m.n.toLowerCase().indexOf(q) >= 0 || m.mus.indexOf(q) >= 0); });
+      $("bllGrid").innerHTML = list.map(function (m) {
+        return '<button type="button" class="bll-tile" aria-expanded="false">' + figSvg(m.fig) + '<span class="bll-tg">' + TG[m.t] + '</span><b>' + m.n + '</b>' + (m.mus ? '<small>Works: ' + m.mus.replace(/, heart|heart, |^heart$/g, "") + '</small>' : '') + (m.tip ? '<small class="bll-tip">' + m.tip + '</small>' : '') + '</button>';
+      }).join("");
+      $("bllNone").hidden = list.length > 0;
+    }
+    $("bllOpen").addEventListener("click", function () {
+      var f = $("bllFull"), open = f.hidden; f.hidden = !open; this.setAttribute("aria-expanded", open);
+      this.textContent = open ? "Hide the list" : "See all " + N + " moves";
+      if (open && !built) { built = true; grid(); }
+    });
+    box.addEventListener("click", function (e) {
+      var c = e.target.closest("[data-bll-f]");
+      if (c) { flt = c.getAttribute("data-bll-f"); box.querySelectorAll("[data-bll-f]").forEach(function (b) { b.setAttribute("aria-pressed", b === c); }); grid(); return; }
+      var t = e.target.closest(".bll-tile"); if (t) t.setAttribute("aria-expanded", t.getAttribute("aria-expanded") !== "true");
+    });
+    $("bllFind").addEventListener("input", grid);
+    $("bllGo").addEventListener("click", function () {
+      var a = $("ageCard"), m = $("bdM");
+      if (a) a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      if (m) setTimeout(function () { try { m.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 0 : 500);
+    });
+    // count up + bars fill when the bento comes into view
+    var done = false;
+    function count(el, to, ms) {
+      if (reduce) { el.textContent = to; return; }
+      var t0 = performance.now(); (function step(t) { var k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(step); })(t0);
+    }
+    function play() {
+      if (done) return; done = true;
+      count($("bllNum"), N, 1400); count($("bllPlans"), plans, 1000);
+      ["s", "e", "f"].forEach(function (k) { count(box.querySelector('[data-n="' + k + '"]'), cnt[k], 1100); box.querySelector('[data-w="' + k + '"]').style.width = Math.round(cnt[k] / N * 100) + "%"; });
+      box.querySelector('[data-w="p"]').style.width = "100%";
+    }
+    var rs = box.querySelectorAll(".bll-rise");
+    if ("IntersectionObserver" in window && !reduce) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("on"); if (x.target.classList.contains("bll-big")) play(); io.unobserve(x.target); } }); }, { threshold: .25 });
+      rs.forEach(function (r) { io.observe(r); });
+      // pause the sliding rows (and their figures) while they're off screen
+      var po = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle("paused", !x.isIntersecting); }); });
+      po.observe($("bllRow1")); po.observe($("bllRow2"));
+    } else { rs.forEach(function (r) { r.classList.add("on"); }); play(); }
+  })();
   window.__coNote = coNote;
   if ($("coBack")) $("coBack").addEventListener("click", function () { show("welcome"); });
   try { coHome(); } catch (e) {}
