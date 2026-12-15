@@ -9,7 +9,8 @@
 //   LL / LR     left/right leg [hip flex forward (+) / back (-), hip out to the side (+), knee bend (+)]
 //               LL is the leg on screen-left, LR on screen-right. Side angle is "away from the body".
 //   AL / AR     arms [shoulder flex forward (+, 90 = straight ahead, 180 = up), out to the side (+, 90 = T), elbow bend (+)]
-//               elbow bends the forearm forward/up toward the face
+//               elbow bends the forearm forward/up toward the face; a 4th number folds it in toward the body;
+//               a 5th swings the whole arm across the front of the body (+) or out to the side (-), like a hug
 //   cross       leg crosses: LL/LR side angle can be negative (leg crosses in front/behind the other)
 const B = { pelvis: 0, hipW: 4, torso: 26, neck: 8, shW: 5.5, thigh: 18, shin: 18, upper: 13, fore: 12 };
 const D = Math.PI / 180;
@@ -35,11 +36,12 @@ function pose3(P) {
   };
   const arm = (A, s) => {
     A = A || [0, 10, 10];
-    const sj = shoulder(s); let u = torsoRot(limbDir(A[0], A[1], s), P);
+    const sj = shoulder(s), hz = v => rotY(v, -s * (A[4] || 0));  // A[4] swings the arm across the body (+) or out (-), level
+    let u = torsoRot(hz(limbDir(A[0], A[1], s)), P);
     const el = add(sj, u, B.upper);
     // forearm: start along the upper arm, bend it by the elbow angle toward the front (turned by eb)
-    let f = limbDir(A[0] + A[2], A[1], s);
-    f = torsoRot(f, P);
+    let f = limbDir(A[0] + A[2], A[1] - (A[3] || 0), s); // A[3] folds the forearm in toward the body (hands on hips)
+    f = torsoRot(hz(f), P);
     return [neck, sj, el, add(el, f, B.fore)];
   };
   return { head, torso: [neck, root], legs: [leg(P.LL, -1), leg(P.LR, 1)], arms: [arm(P.AL, -1), arm(P.AR, 1)] };
@@ -62,8 +64,10 @@ function build3(fig) {
   });
   return out.map(P => {
     const S = pose3(Object.assign({}, P, { y: 0 }));
-    const low = Math.min(S.legs[0][2][1], S.legs[1][2][1]);   // lowest ankle height
-    const S2 = pose3(Object.assign({}, P, { y: -low + (P.y || 0) }));
+    let dy;
+    if (fig.handsY !== undefined) dy = (90 - fig.handsY) - Math.max(S.arms[0][3][1], S.arms[1][3][1]); // hanging: hands on the bar
+    else dy = -Math.min(S.legs[0][2][1], S.legs[1][2][1]);                                              // lowest ankle on the floor
+    const S2 = pose3(Object.assign({}, P, { y: dy + (P.y || 0) }));
     return project(S2, fig.yaw, fig.cx || 50, 90);
   });
 }

@@ -1,15 +1,71 @@
 {
-  "ytw": {
-    "stretch": "Side view of a T raise: the arms point at you, so they look shorter. The From above view shows them in full."
-  },
-  "crosscrunch": {
-    "stretch": "Front view: the lifted knee and the elbow come toward you, so the thigh and upper arm look shorter."
-  },
-  "quad": {
-    "knee": "Quad stretch: the heel is pulled to the bum, so the knee is folded tight on purpose.",
-    "foot": "Quad stretch: the hand holds the foot behind you, so it points back on purpose."
-  },
-  "run": {
-    "steps": "Skips share the running figure with Short sprints. The knees come up to about waist height, which reads fine."
-  }
+ "ytw": {
+  "stretch": "Side view of a T raise: the arms point at you, so they look shorter. The From above view shows them in full."
+ },
+ "crosscrunch": {
+  "stretch": "Front view: the lifted knee and the elbow come toward you, so the thigh and upper arm look shorter."
+ },
+ "quad": {
+  "knee": "Quad stretch: the heel is pulled to the bum, so the knee is folded tight on purpose.",
+  "foot": "Quad stretch: the hand holds the foot behind you, so it points back on purpose."
+ },
+ "run": {
+  "steps": "Skips share the running figure with Short sprints. The knees come up to about waist height, which reads fine."
+ },
+ "kneehugst": {
+  "stretch": "Yvonne 2026-12-15 looked at the original figure and said it is right (the redraw was wrong)"
+ },
+ "burpee": {
+  "fold": "Yvonne 2026-12-15 looked at the original figure and said it is right (the redraw was wrong)"
+ },
+ "chest": {
+  "stretch": "Yvonne 2026-12-15 looked at the original figure and said it is right (the redraw was wrong)",
+  "detached": "Yvonne 2026-12-15 looked at the original figure and said it is right (the redraw was wrong)"
+ },
+ "squatcalf": {
+  "float": "Yvonne 2026-12-15 looked at the original figure and said it is right (the redraw was wrong)",
+  "steps": "Yvonne 2026-12-15 looked at the original figure and said it is right (the redraw was wrong)"
+ },
+ "balance": {
+  "stretch": "Yvonne 2026-12-15 looked at the original figure and said it is right (the redraw was wrong)"
+ },
+ "scappull": {
+  "steps": "Yvonne 2026-12-15 looked at the original figure and said it is right (the redraw was wrong)"
+ },
+ "negpull": {
+  "steps": "Yvonne 2026-12-15 looked at the original figure and said it is right (the redraw was wrong)"
+ },
+ "pullup": {
+  "steps": "Yvonne 2026-12-15 looked at the original figure and said it is right (the redraw was wrong)"
+ },
+ "calf": {
+  "float": "Yvonne 2026-12-15 looked at the original figure and said it is right (the redraw was wrong)"
+ },
+ "row": {
+  "proportion": "Yvonne 2026-12-15 looked at the original figure and said it is right (the redraw was wrong)"
+ },
+ "frogjump": {
+  "fold": "Yvonne 2026-12-15 looked at the original figure and said it is right (the redraw was wrong)"
+ },
+ "fold": {
+  "fold": "Yvonne 2026-12-15 looked at the original figure and said it is right (the redraw was wrong)"
+ },
+ "rower": {
+  "shape": "the rowing machine figure draws the seat and handle as extra parts; checked by eye and it is right"
+ },
+ "dance": {
+  "bow": "free dance: bouncy, knees-out moves are part of dancing"
+ },
+ "breaststroke": {
+  "stretch": "seen from the side, the arms sweep out toward you, so they look shorter for a moment (real 3D, not stretching)"
+ },
+ "armsciss": {
+  "stub": "the arms pass straight in front of you for a moment as they swing in to cross; real, and too quick to notice"
+ },
+ "pulsesq": {
+  "bow": "checked by eye: a wide stance with the knees out over the toes is right here"
+ },
+ "punchup": {
+  "bow": "checked by eye: a wide stance with the knees out over the toes is right here"
+ }
 }

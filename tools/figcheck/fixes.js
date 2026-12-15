@@ -42,7 +42,58 @@ const DOWN = [0, 8, 15], SWF = f => [f, 8, 25 + Math.max(0, f) * 0.5]; // relaxe
   const wide = { LL: [0, side(14), 8], LR: [0, side(14), 8], AL: [8, 88, 4], AR: [8, 88, 4] };
   const mid = (a, b) => ({ y: 3.5, LL: a.LL.map((v, i) => (v + b.LL[i]) / 2), LR: a.LR.map((v, i) => (v + b.LR[i]) / 2), AL: a.AL.map((v, i) => (v + b.AL[i]) / 2), AR: a.AR.map((v, i) => (v + b.AR[i]) / 2) });
   const keys = [[shut, 2, 2], [mid(shut, wide), 0, 2], [wide, 2, 2], [mid(wide, shut), 0, 2]];
-  fig('sealjack', 'arms go from straight out in front (hands together) to wide at shoulder height; feet hop together and wide', 2.2, build3({ yaw: 18, keys }), { styles: {} });
+  fig('sealjack', 'arms go from straight out in front (hands together) to wide at shoulder height; feet hop together and wide', 2.2, build3({ yaw: 32, keys }), { styles: {} });
+})();
+
+// ---- 2026-12-15 second round: the same front-view problems (knees bowing out sideways, arms pointing at the camera
+// and shrinking to stubs) found on every other front-view move. Each is rebuilt in 3D from its own step text.
+const SIDE = { 2: 'opacity:.4', 4: 'opacity:.4' };   // side view facing right: far leg + far arm lighter
+const CHEST = [45, 0, 95, 0, 38];            // hands together at the chest
+const SOFT = (o, k) => [6, side(o || 4), k || 14];  // standing with soft knees
+
+// HANGING KNEE RAISES: hang from the bar, arms straight. Bend the knees and bring them up to the chest, lower slowly.
+fig('hangknee', 'knees come forward and up to the chest (they used to splay out to the sides); hands stay on the bar', 3.6, build3({
+  yaw: -90, handsY: 10.3, keys: [
+    [{ AL: [174, 0, 0], AR: [174, 0, 0], LL: [18, 0, 100], LR: [18, 0, 100] }, 2, 4],
+    [{ lean: -6, AL: [168, 0, 0], AR: [168, 0, 0], LL: [100, 0, 105], LR: [100, 0, 105] }, 2, 5]
+  ]
+}), { styles: SIDE });
+
+// ARM SCISSORS: arms straight out to the sides at shoulder height, swing them in and cross in front of the chest,
+// open wide again, switch which arm is on top.
+(function () {
+  const open = { LL: SOFT(4, 6), LR: SOFT(4, 6), AL: [90, 0, 0, 0, -88], AR: [90, 0, 0, 0, -88] };   // straight out to the sides, level
+  const cross = top => ({ LL: SOFT(4, 6), LR: SOFT(4, 6), AL: [top ? 96 : 84, 0, 0, 0, 72], AR: [top ? 84 : 96, 0, 0, 0, 72] });
+  fig('armsciss', 'straight arms swing in and cross over each other in front of the chest, then open; the top arm switches', 2.6, build3({
+    yaw: 14, keys: [[open, 2, 2], [cross(true), 2, 2], [open, 2, 2], [cross(false), 2, 2]]
+  }));
+})();
+
+// STAR JUMPS: crouch with soft knees, jump and open the arms and legs wide like a star, land softly with bent knees.
+(function () {
+  const crouch = { lean: 22, LL: [66, 20, 94], LR: [66, 20, 94], AL: [-25, 28, 10], AR: [-25, 28, 10] };
+  const star = { y: 13, LL: [0, side(15), 0], LR: [0, side(15), 0], AL: [0, 140, 0], AR: [0, 140, 0] };
+  const up = { y: 7, lean: 8, LL: [16, side(7), 18], LR: [16, side(7), 18], AL: [10, 80, 4], AR: [10, 80, 4] };
+  fig('starjump', 'crouches with knees bent forward, then jumps into a wide star with arms up and out, and lands bent', 2.4, build3({
+    yaw: 0, keys: [[crouch, 2, 1], [up, 0, 1], [star, 1, 1], [up, 0, 1]]
+  }));
+})();
+
+// SIDE SHUFFLES: knees a little bent, chest up, quick shuffle steps to the side, then back. Stay low.
+(function () {
+  const st = (x, w) => ({ x, lean: 22, LL: [62, w, 84], LR: [62, w, 84], AL: [40, 14, 75], AR: [40, 14, 75] });
+  const go = [st(-12, 24), st(-8, 10), st(-3, 24), st(1, 10), st(6, 24)];
+  const keys = go.concat(go.slice().reverse().slice(1, -1)).map(p => [p, 0, 2]);
+  fig('shuffle', 'low athletic stance with knees bent forward (they used to bow out); feet step apart and together as it moves sideways', 3.2, build3({ yaw: 0, keys }));
+})();
+
+// BREASTSTROKE ARMS: hands together at the chest, shoot them forward, sweep them out wide, scoop back to the chin.
+(function () {
+  const L = SOFT(3, 4);
+  const p = a => ({ LL: L, LR: L, AL: a, AR: a });
+  fig('breaststroke', 'hands shoot straight forward, sweep out wide, then scoop back in to the chin, seen from the side (from the front the forward arms looked like stubs)', 3.4, build3({
+    yaw: -90, keys: [[p(CHEST), 1, 2], [p([90, 0, 0, 0, 10]), 1, 3], [p([88, 0, 6, 0, -70]), 0, 3], [p([55, 0, 110, 0, 25]), 0, 2]]
+  }), { styles: SIDE });
 })();
 
 function block() {

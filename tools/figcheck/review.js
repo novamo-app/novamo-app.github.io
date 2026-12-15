@@ -8,7 +8,12 @@ const br = JSON.parse(fs.readFileSync(BR, 'utf8')), ar = JSON.parse(fs.readFileS
 const WAS = {
   grapevine: 'Arms barely moved and the knees bowed out like a squat. Now: arms swing one forward, one back and switch each step; the back foot crosses behind; the body travels sideways, then claps and goes back.',
   steptouch: 'Arms made bent wing shapes and the legs barely stepped. Now: a wide step out, the other foot taps in, hands clap on the tap, then the other way.',
-  sealjack: 'Knees bowed out and the arms in front looked like stubs (they pointed straight at you). Now: seen a little from the side, arms go from straight out in front to wide like a big hug, and the feet hop together and wide.'
+  sealjack: 'Knees bowed out and the arms in front looked like stubs (they pointed straight at you). Now: seen a little from the side, arms go from straight out in front to wide like a big hug, and the feet hop together and wide.',
+  hangknee: 'From the front the knees splayed out sideways instead of coming up. Now seen from the side: hang with straight arms, knees come forward and up to the chest, lower slowly.',
+  armsciss: 'When the arms crossed they pointed at you and turned into stubs. Now: straight arms swing in and cross over each other in front of the chest, and the top arm switches each time.',
+  starjump: 'The crouch had the knees bowing out like a cowboy. Now: a real crouch, a jump into a wide star (arms up and out), and a soft bent landing.',
+  shuffle: 'The knees bowed out sideways. Now: a low athletic stance, and the feet step apart and together as the body moves sideways and back.',
+  breaststroke: 'From the front, arms shooting forward looked like stubs. Now seen from the side: hands at the chest shoot straight forward, sweep out, and scoop back to the chin.',
 };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const changed = Object.keys(a.figs).filter(k => b.figs[k] && JSON.stringify(b.figs[k].frames) !== JSON.stringify(a.figs[k].frames));

@@ -102,7 +102,7 @@ function checkFig(k, f, moveTexts) {
     if (opp.length) add('low', 'knee', 'the two knees bend in opposite directions', opp);
   }
   // knee angle range (no leg folds tighter than a real knee)
-  [0, 1].forEach(j => { const bad = idx.filter(i => { const l = F[i].legs[j]; return ang(l.hip, l.knee, l.ankle) < 25; }); if (bad.length) add(F[bad[0]].hip[1] > 75 ? 'low' : 'med', 'knee', `knee ${j + 1} folds shut (under 25 degrees)`, bad); });
+  if (side) [0, 1].forEach(j => { const bad = idx.filter(i => { const l = F[i].legs[j]; return ang(l.hip, l.knee, l.ankle) < 25; }); if (bad.length) add(F[bad[0]].hip[1] > 75 ? 'low' : 'med', 'knee', `knee ${j + 1} folds shut (under 25 degrees)`, bad); });
   // feet: foot should point roughly away from the shin, not back up into the leg
   [0, 1].forEach(j => { const bad = idx.filter(i => { const l = F[i].legs[j]; if (l.pts.length < 4 || (l.toe[1] < l.ankle[1] && l.ankle[1] > 84)) return false; return ang(l.knee, l.ankle, l.toe) < 55; }); if (bad.length) add('low', 'foot', `foot ${j + 1} bends back into the shin`, bad); });
   // feet keep pointing the same way (side view, standing)
@@ -132,8 +132,8 @@ function checkFig(k, f, moveTexts) {
   if (!top) rule(/lie on your (tummy|stomach|front)|face down/, () => F.some(B => torsoTilt(B) < 30 && B.hip[1] > 75), 'steps say lie on your tummy, but the body is never lying down');
   rule(/lie on your side/, () => F.some(B => B.hip[1] > 70), 'steps say lie on your side, but the hips are never near the floor');
   rule(/^stand|\. stand tall|^stand tall/, () => torsoTilt(F[0]) > 60 && F[0].head[1] < 40, 'steps start standing, but the first frame is not standing up', 'med');
-  rule(/\bsquat\b|sit back|sit down like|chair is behind/, () => minKnee < 125, `steps say squat / sit back, but the knees never bend much (tightest ${minKnee.toFixed(0)} degrees)`);
-  const bent = (B, j) => side ? kneeA(B, j) < 150 : (B.legs[j].ankle[1] - B.legs[j].hip[1]) < 0.85 * (dist(B.legs[j].hip, B.legs[j].knee) + 18);
+  rule(/\bsquat\b|sit back|sit down like|chair is behind/, () => minKnee < 125 || (!side && Math.max(...F.map(B => B.hip[1])) > 61), `steps say squat / sit back, but the knees never bend much (tightest ${minKnee.toFixed(0)} degrees)`);
+  const bent = (B, j) => side ? kneeA(B, j) < 150 : (B.legs[j].ankle[1] - B.legs[j].hip[1]) < 0.86 * 36; // front view: a leg (36 long) that bends forward looks shorter
   rule(/knees? bent|bend your knees(?! if| as much| a little to)|bend both knees|bend the front knee|bend one knee|knees bend/, () => F.some(B => bent(B, 0) || bent(B, 1)), `steps say knees bent, but the knees stay almost straight (tightest ${minKnee.toFixed(0)} degrees)`);
   const onSupport = q => Math.abs(q[1] - FLOOR) < 6 || supportY.some(y => Math.abs(q[1] - y) < 6);
   if (!top) rule(/(?<!start on your )hands and knees|hand and knee on/, () => F.some(B => B.legs.some(l => onSupport(l.knee)) && B.arms.some(a => onSupport(a.hand))), 'steps say hands and knees, but knees and hands are not on the floor/bench together');
@@ -159,6 +159,22 @@ function checkFig(k, f, moveTexts) {
   if (P.length || F[0].extra.length) rule(/hold (it|the bar|the handle|a wall|a tree|the bench)|hands? on (a|the) (wall|bench|bar|edge|chair)|hand and knee on a bench|hands on the edge|lie under it and hold/, () => idx.filter(i => F[i].arms.some(a => hold(i, a.hand))).length >= n / 2, 'steps say the hands hold something, but the hands are not on it', 'high');
   // a body folded flat onto its own legs looks broken (except hugs, tucks and child's pose)
   if (side && !has(/hug|tuck|child|curl|knees? (in )?(to|toward) your chest|ankle on/)) { const tight = idx.filter(i => F[i].legs.every(l => ang(F[i].neck, F[i].hip, l.knee) < 32)); if (tight.length) add('med', 'fold', 'body is folded flat onto the legs (looks squashed)', tight); }
+  // 5b. front view: how a person sees it (Yvonne 2026-12-15: grapevine, seal jacks, step touch looked wrong)
+  if (!side && !top && !hanging) {
+    // a bent knee goes FORWARD. Seen from the front it looks shorter, it does not bow out sideways ("cowboy legs").
+    const kneesOut = has(/sumo|butterfly|spider|warrior|side lunge|lunge to the side|hip circle|side crunch|side kick|kick out to the side|knees out|frog|lift one (long )?leg out|leg out to the side|leg to the side/);
+    if (!kneesOut) [0, 1].forEach(j => {
+      const bow = F.map(B => { const l = B.legs[j], cxh = B.hip[0], t = (l.knee[1] - l.hip[1]) / ((l.ankle[1] - l.hip[1]) || 1), lx = l.hip[0] + (l.ankle[0] - l.hip[0]) * t; return (l.knee[0] - lx) * Math.sign((l.ankle[0] - cxh) || (l.knee[0] - cxh) || 1); });
+      const bad = idx.filter(i => bow[i] > 6);
+      if (bad.length) add(Math.max(...bad.map(i => bow[i])) > 8 ? 'high' : 'med', 'bow', `knee ${j + 1} bows out to the side (${Math.max(...bad.map(i => bow[i])).toFixed(1)} off the hip-foot line); from the front a bent knee comes forward`, bad);
+    });
+    // an arm pointing straight at you shrinks to a stub; then the move can't be read from the front
+    [0, 1].forEach(j => {
+      if (hidden(j + 3)) return;
+      const bad = idx.filter(i => { const a = F[i].arms[j]; return dist(a.sh, a.elbow) < 6 && dist(a.elbow, a.hand) < 6; });
+      if (bad.length > n * 0.15) add('med', 'stub', `arm ${j + 1} points at the viewer and shrinks to a stub`, bad);
+    });
+  }
   // 6. does it move?
   const mv = Math.max(...allPts(F[0]).map((q, qi) => Math.max(...F.map(B => { const r = allPts(B)[qi]; return r ? dist(q, r) : 0; }))));
   if (mv < 1.5 && f.nPoses > 1 && !has(/hold|breathe|balance/)) add('low', 'still', 'figure barely moves', []);
