@@ -6,20 +6,9 @@ const b = JSON.parse(fs.readFileSync(BF, 'utf8')), a = JSON.parse(fs.readFileSyn
 const br = JSON.parse(fs.readFileSync(BR, 'utf8')), ar = JSON.parse(fs.readFileSync(AR, 'utf8'));
 // What a person saw on the contact sheets (the checker's own words are added below each).
 const WAS = {
-  chest: 'Hands reached forward, but the steps say hands together behind your back. One forearm also stretched.',
-  calf: 'The feet hooked backwards and the whole foot floated, so you never saw the heels lift.',
-  squatcalf: 'The squat was fine, but the "rise onto your toes" part didn\'t show at all.',
-  kneehugst: 'The knee barely lifted (the thigh shrank) and the hands didn\'t hold the leg.',
-  fold: 'At the bottom the body folded flat onto the legs, with the head down by the shins. It looked broken.',
-  frogjump: 'The squat was squashed flat onto the legs and the hands never touched the floor.',
-  rower: 'No arms at all, and at the end the body fell back almost flat.',
-  invrow: 'The hands reached up into the air instead of holding the bar.',
-  row: 'Hard to read: the support arm went down to the floor past the bench, the arm with the dumbbell was half length.',
-  burpee: 'Stepping back in, the legs folded into a strange shape and the chest squashed onto the knee.',
-  balance: 'Steps say lift the knee to hip height, but it only lifted a little.',
-  scappull: 'At the bottom the feet stood on the floor, but you are hanging with your knees bent.',
-  negpull: 'At the bottom the feet stood on the floor while the hands held the bar.',
-  pullup: 'At the bottom the feet stood on the floor while the hands held the bar.'
+  grapevine: 'Arms barely moved and the knees bowed out like a squat. Now: arms swing one forward, one back and switch each step; the back foot crosses behind; the body travels sideways, then claps and goes back.',
+  steptouch: 'Arms made bent wing shapes and the legs barely stepped. Now: a wide step out, the other foot taps in, hands clap on the tap, then the other way.',
+  sealjack: 'Knees bowed out and the arms in front looked like stubs (they pointed straight at you). Now: seen a little from the side, arms go from straight out in front to wide like a big hug, and the feet hop together and wide.'
 };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const changed = Object.keys(a.figs).filter(k => b.figs[k] && JSON.stringify(b.figs[k].frames) !== JSON.stringify(a.figs[k].frames));
@@ -35,7 +24,7 @@ const cards = changed.map(k => {
     <figure><figcaption>Before</figcaption>${b.figs[k].svg}</figure>
     <figure class="after"><figcaption>After</figcaption>${a.figs[k].svg}</figure>
   </div>
-  <p class="was"><b>What was wrong:</b> ${esc(WAS[k] || '')}</p>
+  <p class="was"><b>What changed:</b> ${esc(WAS[k] || '')}</p>
   ${before.length ? `<p class="auto">Checker said: ${esc(before.map(i => i.msg).join('; '))}</p>` : ''}
   <p class="now">${after.length ? 'Checker still says: ' + esc(after.map(i => i.msg).join('; ')) : '✓ Passes every check now'}</p>
   <label class="ok"><input type="checkbox" data-k="${k}"> Looks right to me</label>
