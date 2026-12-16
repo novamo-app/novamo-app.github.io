@@ -12,7 +12,7 @@
 </head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&family=Archivo:wdth,wght@125,900&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: one phone-width column, swipeable feed of workout cards, sticky bottom tab bar. Single bright look on white by brand choice. */
 :root {
@@ -2083,6 +2083,140 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
 .wv-tm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .wv-tm .wv-t { font-size: 16px; max-width: 160px; }
 @media (prefers-reduced-motion: reduce) { .wv-glass i { transition: none; } .wv-glass.pop { animation: none; } }
+
+/* ---------- Bloom welcome (guests): wordmark + dots that become you ---------- */
+#blHero, #blPath { --bl-ink: #1C2024; --bl-ink2: #60646C; --bl-line: #DDDDE3; --bl-lime: #D4FF3A; }
+body.member #blHero, body.member #blPath, body.member #blEnd { display: none !important; }
+body:not(.member) #vWelcome > .promo, body:not(.member) .hh-txt > .eyebrow, body:not(.member) .hh-txt > h1, body:not(.member) .hh-txt > .lead, body:not(.member) .hh-art, body:not(.member) .bl-dup { display: none !important; }
+body:not(.member) .home-hero { min-height: 0; display: block; }
+body:not(.member) .age-card { scroll-margin-top: 90px; }
+.bl-ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+#blHero { color: var(--bl-ink); padding-top: 4px; }
+.bl-tag { font-size: 14px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.bl-dot { width: 8px; height: 8px; border-radius: 9px; background: var(--bl-lime); box-shadow: 0 0 0 3px rgba(212,255,58,.4); }
+.bl-word { margin: 14px 0 6px; font: 900 clamp(50px, 15vw, 190px)/.86 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.05em; display: flex; align-items: center; justify-content: center; color: var(--bl-ink); }
+.bl-word > span:not(.bl-cubes) { display: inline-block; animation: blRise .9s cubic-bezier(.2,.8,.2,1) both; }
+.bl-word > span:last-child { animation-delay: .12s; }
+.bl-cubes { width: clamp(60px, 17vw, 210px); aspect-ratio: 1; margin: 0 -.04em; }
+.bl-cubes svg { width: 100%; height: 100%; overflow: visible; }
+.bl-cube { animation: blDrop .9s cubic-bezier(.3,1.4,.5,1) both, blBob 4s ease-in-out infinite; animation-delay: calc(var(--i) * 70ms), calc(1s + var(--i) * 200ms); transform-box: fill-box; }
+@keyframes blDrop { from { opacity: 0; transform: translateY(-60px) rotate(-8deg); } }
+@keyframes blBob { 50% { transform: translateY(-4px); } }
+@keyframes blRise { from { opacity: 0; transform: translateY(40%); } }
+.bl-sub { display: grid; gap: 20px; align-items: end; margin-top: 16px; }
+.bl-sub p { font-size: clamp(17px, 2vw, 20px); margin: 0 0 14px; max-width: 28em; color: var(--bl-ink); }
+.bl-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--bl-ink); }
+.bl-nums div { padding: 10px 10px 0 0; }
+.bl-nums b { font: 900 clamp(22px, 4vw, 32px)/1.1 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; display: block; }
+.bl-nums span { font-size: 13px; color: var(--bl-ink2); }
+.bl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 14px; border: 0; background: var(--bl-lime); color: var(--bl-ink); font: 700 16px var(--body, Inter), sans-serif; cursor: pointer; transition: transform .16s cubic-bezier(.2,.8,.2,1); }
+.bl-btn:active { transform: scale(.97); }
+.bl-btn:focus-visible { outline: 3px solid #12A594; outline-offset: 2px; }
+@media (min-width: 760px) { .bl-sub { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+#blPath { position: relative; color: var(--bl-ink); margin-inline: calc(50% - 50vw); }
+.bl-sky { position: sticky; top: 0; height: 100svh; pointer-events: none; }
+.bl-sky canvas { width: 100%; height: 100%; display: block; }
+.bl-sky + .bl-chap { margin-top: -100svh; }
+.bl-chap { min-height: 100svh; display: flex; align-items: flex-end; padding: 0 max(16px, 5vw) 7svh; position: relative; pointer-events: none; }
+.bl-chap.bl-intro { align-items: center; }
+.bl-intro h2 { font: 900 clamp(32px, 7vw, 64px)/.95 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.03em; margin: 0 0 10px; max-width: 12ch; }
+.bl-intro p { font-size: 18px; margin: 0; max-width: 24em; }
+.bl-box { pointer-events: auto; background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--bl-line); border-radius: 20px; padding: 18px; width: min(440px, 100%); opacity: .25; transform: translateY(20px); transition: opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1); }
+.bl-box.on { opacity: 1; transform: none; }
+.bl-k { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--bl-ink2); }
+.bl-k i { width: 40px; height: 40px; border-radius: 12px; background: var(--bl-lime); color: var(--bl-ink); display: grid; place-items: center; }
+.bl-box h3 { font: 900 clamp(26px, 5vw, 34px)/1 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.03em; margin: 12px 0 6px; }
+.bl-box p { margin: 0; color: var(--bl-ink2); }
+.bl-meter { height: 6px; border-radius: 9px; background: #F0F0F3; margin-top: 14px; overflow: hidden; }
+.bl-meter i { display: block; height: 100%; background: var(--bl-ink); width: 0; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+#blEnd { text-align: left; color: var(--bl-ink); }
+#blEnd h2 { font: 900 clamp(36px, 7vw, 72px)/.95 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.03em; margin: 0 0 16px; }
+@media (prefers-reduced-motion: reduce) { .bl-word > span, .bl-cube { animation: none; } .bl-box, .bl-meter i, .bl-btn { transition: none; } }
+/* ---------- Move library on the guest welcome: how many moves + "let Novamo pick for you" ---------- */
+body.member #blLib { display: none !important; }
+#blLib { --bl-ink: #1C2024; --bl-ink2: #60646C; --bl-line: #DDDDE3; --bl-lime: #D4FF3A; color: var(--bl-ink); display: grid; gap: 12px; }
+.bll-bento { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bll-cell { border: 1px solid var(--bl-line); border-radius: 20px; background: #fff; padding: 16px; min-width: 0; position: relative; overflow: hidden; }
+.bll-big { grid-column: 1 / -1; background: var(--bl-ink); color: #fff; border-color: var(--bl-ink); padding: 20px 20px 18px;
+  background-image: linear-gradient(rgba(212,255,58,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(212,255,58,.08) 1px, transparent 1px); background-size: 22px 22px; }
+.bll-k { font: 600 12px/1.2 "Space Grotesk", var(--body, Inter), sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--bl-ink2); display: flex; align-items: center; gap: 8px; }
+.bll-big .bll-k { color: var(--bl-lime); }
+.bll-num { font: 900 clamp(84px, 24vw, 200px)/.8 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.05em; color: var(--bl-lime); margin: 14px 0 6px; font-variant-numeric: tabular-nums; text-shadow: 0 0 28px rgba(212,255,58,.35); }
+.bll-word { font: 900 clamp(28px, 7vw, 56px)/.95 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.03em; margin: 0; }
+.bll-big .bll-word { color: #fff; }
+.bll-word span { display: inline-block; }
+.bll-big p { margin: 10px 0 0; color: #C9CDD3; max-width: 30em; font-size: 15px; }
+.bll-cat b { font: 900 clamp(30px, 7vw, 44px)/1 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.03em; display: block; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.bll-cat span { font-size: 14px; color: var(--bl-ink2); }
+.bll-cat .bll-bar { height: 6px; border-radius: 9px; background: #F0F0F3; margin-top: 10px; overflow: hidden; }
+.bll-cat .bll-bar i { display: block; height: 100%; background: var(--bl-ink); width: 0; transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+.bll-cat.lime { background: var(--bl-lime); border-color: var(--bl-lime); }
+.bll-cat.lime span { color: var(--bl-ink); }
+.bll-cat.lime .bll-bar { background: rgba(28,32,36,.15); }
+.bll-strip { grid-column: 1 / -1; padding: 12px 0; }
+.bll-strip .bll-k { padding: 0 16px 8px; }
+.bll-row { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.bll-track { display: flex; gap: 8px; padding-right: 8px; flex: none; animation: bllSlide var(--t, 60s) linear infinite; }
+.bll-row.rev .bll-track { animation-direction: reverse; }
+.bll-row:hover .bll-track, .bll-row.paused .bll-track { animation-play-state: paused; }
+@keyframes bllSlide { to { transform: translateX(-100%); } }
+.bll-mini { flex: none; width: 104px; border-radius: 14px; background: #F7F8F2; display: grid; justify-items: center; padding: 6px 6px 8px; }
+.bll-mini .fig { width: 76px; height: 76px; }
+.bll-mini small { font-size: 12px; font-weight: 600; text-align: center; line-height: 1.15; min-height: 2.3em; display: flex; align-items: center; }
+.bll-all { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bll-btn2 { min-height: 44px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--bl-ink); background: #fff; color: var(--bl-ink); font: 700 15px var(--body, Inter), sans-serif; cursor: pointer; touch-action: manipulation; transition: transform .16s cubic-bezier(.2,.8,.2,1); }
+.bll-btn2:active { transform: scale(.97); }
+.bll-btn2:focus-visible, .bll-chip:focus-visible, .bll-tile:focus-visible { outline: 3px solid #12A594; outline-offset: 2px; }
+#bllFull[hidden] { display: none; }
+#bllFull { display: grid; gap: 10px; }
+.bll-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.bll-chip { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--bl-line); background: #fff; color: var(--bl-ink); font: 600 14px var(--body, Inter), sans-serif; cursor: pointer; touch-action: manipulation; }
+.bll-chip[aria-pressed="true"] { background: var(--bl-ink); color: var(--bl-lime); border-color: var(--bl-ink); }
+.bll-chip em { font-style: normal; opacity: .6; margin-left: 4px; }
+.bll-find { flex: 1 1 160px; min-height: 40px; border-radius: 999px; border: 1px solid var(--bl-line); padding: 0 14px; font: 16px var(--body, Inter), sans-serif; color: var(--bl-ink); background: #fff; min-width: 0; }
+.bll-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.bll-tile { border: 1px solid var(--bl-line); border-radius: 16px; background: #fff; padding: 10px; text-align: left; color: var(--bl-ink); font: inherit; cursor: pointer; display: grid; gap: 4px; align-content: start; touch-action: manipulation; content-visibility: auto; contain-intrinsic-size: 140px 170px; }
+.bll-tile .fig { width: 100%; height: auto; aspect-ratio: 1; max-height: 110px; background: #F7F8F2; border-radius: 10px; }
+.bll-tile b { font-size: 14px; line-height: 1.2; }
+.bll-tile small { font-size: 12px; color: var(--bl-ink2); line-height: 1.3; }
+.bll-tile .bll-tip { display: none; color: var(--bl-ink); }
+.bll-tile[aria-expanded="true"] { border-color: var(--bl-ink); box-shadow: 0 0 0 1px var(--bl-ink) inset; }
+.bll-tile[aria-expanded="true"] .bll-tip { display: block; }
+.bll-tg { font: 600 11px/1 "Space Grotesk", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--bl-ink2); }
+.bll-none { color: var(--bl-ink2); margin: 4px 0; }
+.bll-coach { border-radius: 24px; padding: 22px 20px; background: var(--bl-lime); color: var(--bl-ink); display: grid; gap: 14px; position: relative; overflow: hidden; }
+.bll-coach h2 { font: 900 clamp(32px, 7.5vw, 64px)/.92 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.035em; margin: 0; max-width: 13ch; color: var(--bl-ink); }
+.bll-coach > p { margin: 0; font-size: 17px; max-width: 30em; }
+.bll-steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: bll; }
+.bll-steps li { display: flex; gap: 12px; align-items: flex-start; background: rgba(255,255,255,.55); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
+.bll-steps li::before { counter-increment: bll; content: "0" counter(bll); font: 900 18px/1.1 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; }
+.bll-steps b { display: block; }
+.bll-coach .bl-btn { background: var(--bl-ink); color: var(--bl-lime); justify-self: start; }
+.bll-rise { opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .7s cubic-bezier(.2,.8,.2,1); }
+.bll-rise.on { opacity: 1; transform: none; }
+@media (min-width: 760px) {
+  .bll-bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bll-big { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; }
+  .bll-strip { grid-column: 1 / -1; }
+  .bll-coach { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-content: center; padding: 32px; column-gap: 32px; }
+  .bll-coach > h2, .bll-coach > p, .bll-coach > .bl-btn { grid-column: 1; }
+  .bll-coach .bll-steps { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+}
+.bll-trust { display: grid; gap: 10px; margin-top: 4px; }
+.bll-trust > h2 { font: 900 clamp(32px, 7.5vw, 64px)/.92 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.035em; margin: 18px 0 2px; color: var(--bl-ink); max-width: 14ch; }
+.bll-trust > p { margin: 0 0 6px; font-size: 17px; color: var(--bl-ink2); max-width: 32em; }
+.bll-tg2 { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.bll-pr { border: 1px solid var(--bl-line); border-radius: 20px; background: #fff; padding: 16px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; align-items: start; }
+.bll-pr i { grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; background: var(--bl-lime); color: var(--bl-ink); display: grid; place-items: center; }
+.bll-pr b { font: 800 18px/1.2 "Archivo", "Arial Black", sans-serif; font-stretch: 112%; letter-spacing: -.01em; }
+.bll-pr span { font-size: 14px; color: var(--bl-ink2); line-height: 1.4; }
+.bll-pr.ink { background: var(--bl-ink); border-color: var(--bl-ink); color: #fff; }
+.bll-pr.ink span { color: #C9CDD3; }
+.bll-pr.ink b { color: var(--bl-lime); }
+.bll-priv { color: var(--bl-ink); font-weight: 700; text-underline-offset: 3px; justify-self: start; min-height: 44px; display: inline-flex; align-items: center; }
+@media (min-width: 640px) { .bll-tg2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .bll-tg2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .bll-track { animation: none; } .bll-row { overflow-x: auto; } .bll-rise { opacity: 1; transform: none; transition: none; } .bll-cat .bll-bar i, .bll-btn2 { transition: none; } }
 </style>
 
 <header class="top wrap">
@@ -2097,6 +2231,81 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
   <!-- Home (website landing) + age check -->
   <section id="vWelcome" class="stack home" hidden>
     <div class="promo">100% free <i></i> Teens 13+ <i></i> No calorie counting <i></i> Works on phone, iPad and laptop</div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="bl-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
+      <symbol id="bl-cam" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="9" r="2"/><path d="M12 11v4l-2.5 3M12 15l2.5 3M9 13h6"/></symbol>
+      <symbol id="bl-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/></symbol>
+      <symbol id="bl-flame" viewBox="0 0 24 24"><path d="M12 21c-4 0-6.5-2.6-6.5-6 0-3.5 3-5.5 3.5-9 2 1.5 3 3 3 5 1-1 1.5-2 1.5-3.5 2.5 2 5 4.5 5 7.5 0 3.4-2.5 6-6.5 6z"/></symbol>
+      <symbol id="bl-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10 6 3h4l2 4 2-4h4l-2.5 7"/><path d="M12 12.5v4"/></symbol>
+      <symbol id="bl-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="bl-book" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></symbol>
+      <symbol id="bl-hand" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.5C19 15.6 12 20 12 20z"/><path d="M12 11v4M10 13h4"/></symbol>
+      <symbol id="bl-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></symbol>
+      <symbol id="bl-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+      <symbol id="bl-cube" viewBox="-20 -23 40 46"><path d="M0-22 19-11 0 0-19-11Z" fill="#EFFFB0"/><path d="M-19-11 0 0V22L-19 11Z" fill="#D4FF3A"/><path d="M19-11 0 0V22L19 11Z" fill="#A8D12A"/><path d="M0 0V22" stroke="#fff" stroke-opacity=".5"/></symbol>
+    </svg>
+    <div id="blHero">
+      <div class="bl-tag"><span class="bl-dot"></span>Free fitness for teens 13+</div>
+      <h1 class="bl-word" aria-label="Novamo"><span>NOV</span><span class="bl-cubes" aria-hidden="true"><svg viewBox="0 0 120 120" id="blCubes"></svg></span><span>MO</span></h1>
+      <div class="bl-sub">
+        <p>Tiny workouts, real food and a coach that cheers for you. Start below, then scroll to watch who you're becoming.</p>
+        <div class="bl-nums"><div><b>5 min</b><span>to start</span></div><div><b>RM0</b><span>always free</span></div><div><b>30</b><span>days to Novamo 30</span></div></div>
+      </div>
+    </div>
+    <section id="blLib" aria-labelledby="bllTitle">
+      <div class="bll-bento">
+        <div class="bll-cell bll-big bll-rise">
+          <div class="bll-k"><span class="bl-dot"></span>The Novamo move library</div>
+          <div class="bll-num" id="bllNum" aria-hidden="true">0</div>
+          <h2 class="bll-word" id="bllTitle"><span id="bllNumSr">All</span> moves, ready for you.</h2>
+          <p>Moving figures, easy steps and safety tips show you how to do each one. For your bedroom, the park or the gym.</p>
+        </div>
+        <div class="bll-cell bll-cat bll-rise lime" data-bll-cat="s"><div class="bll-k">Strength</div><b data-n="s">0</b><span>moves to get stronger</span><div class="bll-bar"><i data-w="s"></i></div></div>
+        <div class="bll-cell bll-cat bll-rise" data-bll-cat="e"><div class="bll-k">Cardio</div><b data-n="e">0</b><span>moves for energy</span><div class="bll-bar"><i data-w="e"></i></div></div>
+        <div class="bll-cell bll-cat bll-rise" data-bll-cat="f"><div class="bll-k">Stretch + calm</div><b data-n="f">0</b><span>moves to loosen up</span><div class="bll-bar"><i data-w="f"></i></div></div>
+        <div class="bll-cell bll-cat bll-rise"><div class="bll-k">Plans</div><b id="bllPlans">0</b><span>ready-made workouts</span><div class="bll-bar"><i data-w="p"></i></div></div>
+        <div class="bll-cell bll-strip bll-rise" aria-hidden="true">
+          <div class="bll-k">Some of the moves</div>
+          <div class="bll-row" id="bllRow1"></div>
+          <div class="bll-row rev" id="bllRow2" style="margin-top:8px"></div>
+        </div>
+      </div>
+      <div class="bll-all"><button class="bll-btn2" type="button" id="bllOpen" aria-expanded="false" aria-controls="bllFull">See all moves</button></div>
+      <div id="bllFull" hidden>
+        <div class="bll-tools" role="group" aria-label="Show moves">
+          <button class="bll-chip" type="button" data-bll-f="" aria-pressed="true">All</button>
+          <button class="bll-chip" type="button" data-bll-f="s" aria-pressed="false">Strength</button>
+          <button class="bll-chip" type="button" data-bll-f="e" aria-pressed="false">Cardio</button>
+          <button class="bll-chip" type="button" data-bll-f="f" aria-pressed="false">Stretch + calm</button>
+          <input class="bll-find" id="bllFind" type="search" placeholder="Find a move" aria-label="Find a move" autocomplete="off">
+        </div>
+        <div class="bll-grid" id="bllGrid"></div>
+        <p class="bll-none" id="bllNone" hidden>No move with that name. Try "squat" or "stretch".</p>
+      </div>
+      <div class="bll-coach bll-rise">
+        <h2>You don't have to pick.</h2>
+        <p>That's a lot of moves. Novamo is your coach: it picks today's workout for you, every day.</p>
+        <ol class="bll-steps">
+          <li><span><b>Tell us about you</b>Your goal, your level, where you work out and how many minutes you have.</span></li>
+          <li><span><b>Get today's plan</b>Novamo picks the right moves and the timer shows you each one.</span></li>
+          <li><span><b>Get better every week</b>It gets a little harder when you're ready, and gives you easy days when you need them.</span></li>
+        </ol>
+        <button class="bl-btn" type="button" id="bllGo">Let Novamo coach me</button>
+      </div>
+      <div class="bll-trust bll-rise" aria-labelledby="bllTrustT">
+        <h2 id="bllTrustT">Built to be trusted.</h2>
+        <p>Your body, your data, your time. Here is exactly what Novamo promises.</p>
+        <div class="bll-tg2">
+          <div class="bll-pr ink"><i><svg class="bl-ico"><use href="#bl-shield"/></svg></i><b id="bllSafeN">Safety first</b><span>Library moves come with a "Careful" tip, and easier versions are there when you need them.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-cam"/></svg></i><b>Camera stays on your phone</b><span>The camera coach checks your form on your device. Video is never saved or sent.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-leaf"/></svg></i><b>No crash diets</b><span>No calorie counting and no starving. Just real food and smart swaps.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-book"/></svg></i><b>Answers with sources</b><span>Health answers are checked on trusted health sites, and we show you the link.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-hand"/></svg></i><b>Knows when to get help</b><span>If something hurts, Novamo tells you to rest and talk to a parent or a doctor.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-lock"/></svg></i><b>Free. No ads. Never sold.</b><span>Made for teens 13+. We never sell your data or show you ads. Friends only see your nickname.</span></div>
+        </div>
+        <a class="bll-priv" href="https://novamo-app.github.io/privacy.html" target="_blank" rel="noopener">Read our privacy promise in plain words &#8599;</a>
+      </div>
+    </section>
     <div id="homeDash" class="hd" hidden>
       <div class="hd-hi"><h1 id="hdHi">Hi 👋</h1><span id="hdDay"></span></div>
       <div class="hd-grid">
@@ -2180,6 +2389,15 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       </div>
     </div>
 
+    <section id="blPath" aria-label="Who you become with Novamo">
+      <div class="bl-sky" aria-hidden="true"><canvas id="blCv"></canvas></div>
+      <div class="bl-chap bl-intro"><div><h2>Every day you move, more of you lights up.</h2><p>Each dot is one small win. Keep scrolling to collect them.</p></div></div>
+    </section>
+    <div id="blEnd">
+      <h2>That's you, day 30.</h2>
+      <button class="bl-btn" type="button" id="blGo">Start my 2-minute quiz</button>
+    </div>
+
     <div class="hd-foot" id="hdFoot"><button class="btn ghost" type="button" id="homeMore" aria-expanded="false">More about Novamo ▾</button><button class="linkish" type="button" id="hdFb">💬 Feedback</button></div>
 
     <div class="trust">
@@ -2189,8 +2407,8 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Gym, park or bedroom</span>
     </div>
 
-    <div class="sec-head"><div class="eyebrow">What you get</div><h2>Four ways to move</h2></div>
-    <div class="pillars p4">
+    <div class="sec-head bl-dup"><div class="eyebrow">What you get</div><h2>Four ways to move</h2></div>
+    <div class="pillars p4 bl-dup">
       <button class="pillar p-move" data-go="today"><span class="pi">01</span><h3>Workouts</h3><p>5 to 15 minute workouts for the gym, the park or your bedroom. A timer tells you every move, and the library shows you how.</p><span class="go">Open workouts &rarr;</span></button>
       <button class="pillar p-food" data-go="food"><span class="pi">02</span><h3>Menu Hacks</h3><p>Keep the food you love, just smarter. 20 swaps, protein foods and 14 easy recipes. No calorie counting.</p><span class="go">Open Menu Hacks &rarr;</span></button>
       <button class="pillar p-glow" data-go="me"><span class="pi">03</span><h3>My Progress</h3><p>A daily Day score, a 30-day check-in reward, badges, and a Novamo map of every day you moved.</p><span class="go">Open my progress &rarr;</span></button>
@@ -2221,13 +2439,13 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     </div>
     <p class="note" style="margin:0">Sources: UNICEF (2025), WHO Obesity and Overweight fact sheet (2025), WHO Physical Activity fact sheet.</p>
 
-    <div class="sec-head"><div class="eyebrow">How it works</div><h2>Start in 2 minutes</h2></div>
-    <div class="steps3">
+    <div class="sec-head bl-dup"><div class="eyebrow">How it works</div><h2>Start in 2 minutes</h2></div>
+    <div class="steps3 bl-dup">
       <div class="step"><span>1</span><h3>Take the quiz</h3><p>Pick your goal, your level, where you work out, your minutes and your favorite way to move.</p></div>
       <div class="step"><span>2</span><h3>Do one workout</h3><p>Hit Start and follow the timer to the end. That is one day.</p></div>
       <div class="step"><span>3</span><h3>Keep the streak</h3><p>Come back tomorrow. Watch your power core fill up.</p></div>
     </div>
-    <div><button class="btn" data-cta>I'm ready, let's go</button></div>
+    <div class="bl-dup"><button class="btn" data-cta>I'm ready, let's go</button></div>
 
     <div class="card wl fb" id="waitlist">
       <div class="stack" style="gap:8px">
@@ -12226,10 +12444,162 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       '<li><span aria-hidden="true">' + tip[0] + '</span><span>' + tip[1] + '</span></li></ul>';
     var lb = el.querySelector("[data-cn-low]"); if (lb) lb.onclick = function () { careShow("low"); };
   }
+  // ---------- MOVE LIBRARY ON THE GUEST WELCOME (2026-12-15, Yvonne): how many moves we have, all of them, then "let Novamo pick for you" ----------
+  // Counts come from the real MOVES + LIB lists, so the number stays right when moves are added. Figures = the same figSvg as the Library.
+  (function () {
+    var box = $("blLib"); if (!box) return;
+    var STRETCH = /stretch|pose|fold|child|cobra|downward dog|cat and cow|butterfly|hip circles|breathe|arm circles|warrior|knee hug|tree/i, seen = {}, all = [];
+    function add(name, fig, tag, tip) {
+      if (!name || seen[name]) return; seen[name] = 1;
+      var mus = musOf(name), t = STRETCH.test(name) ? "f" : tag === "f" ? "f" : tag === "e" || / heart/.test(mus) || /heart/.test(mus) ? "e" : "s";
+      all.push({ n: name, fig: fig || MOVE_FIG[name] || "march", t: t, tip: tip || "", mus: mus });
+    }
+    Object.keys(MOVES).forEach(function (pl) { MOVES[pl].forEach(function (m) { add(m[0], MOVE_FIG[m[0]], m[1], m[2]); }); });
+    LIB.forEach(function (p) { p.moves.forEach(function (m) { add(m[0], m[1], "", m[2][1] || m[2][0]); }); });
+    all = all.filter(function (m) { return FIGS[m.fig]; });
+    var N = all.length, cnt = { s: 0, e: 0, f: 0 }, plans = LIB.filter(function (p) { return !p.hidden; }).length;
+    all.forEach(function (m) { cnt[m.t]++; });
+    var TG = { s: "Strength", e: "Cardio", f: "Stretch + calm" };
+    var safeSeen = {}; LIB.forEach(function (p) { p.moves.forEach(function (m) { if (m[3]) safeSeen[m[0]] = 1; }); });
+    var safeN = Object.keys(safeSeen).length; if (safeN) $("bllSafeN").textContent = safeN + " safety tips";
+    $("bllNumSr").textContent = N; $("bllOpen").textContent = "See all " + N + " moves";
+    box.querySelectorAll("[data-bll-f]").forEach(function (b) { var k = b.getAttribute("data-bll-f"); b.insertAdjacentHTML("beforeend", "<em>" + (k ? cnt[k] : N) + "</em>"); });
+    var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    // two sliding rows of moving figures (a mix of all 3 kinds)
+    var mix = all.slice().sort(function (a, b) { return (a.n.length * 7 + a.n.charCodeAt(0)) % 13 - (b.n.length * 7 + b.n.charCodeAt(0)) % 13; });
+    function row(id, list) {
+      var h = list.map(function (m) { return '<div class="bll-mini">' + figSvg(m.fig) + '<small>' + m.n + '</small></div>'; }).join("");
+      var el = $(id); el.innerHTML = '<div class="bll-track" style="--t:' + list.length * 3.2 + 's">' + h + '</div>' + (reduce ? '' : '<div class="bll-track" style="--t:' + list.length * 3.2 + 's">' + h + '</div>');
+    }
+    row("bllRow1", mix.filter(function (m, i) { return i % 2 === 0; }).slice(0, 14));
+    row("bllRow2", mix.filter(function (m, i) { return i % 2 === 1; }).slice(0, 14));
+    // the whole library: filter by kind + find by name; tap a move to see how to do it
+    var flt = "", built = false;
+    function grid() {
+      var q = ($("bllFind").value || "").trim().toLowerCase(), list = all.filter(function (m) { return (!flt || m.t === flt) && (!q || m.n.toLowerCase().indexOf(q) >= 0 || m.mus.indexOf(q) >= 0); });
+      $("bllGrid").innerHTML = list.map(function (m) {
+        return '<button type="button" class="bll-tile" aria-expanded="false">' + figSvg(m.fig) + '<span class="bll-tg">' + TG[m.t] + '</span><b>' + m.n + '</b>' + (m.mus ? '<small>Works: ' + m.mus.replace(/, heart|heart, |^heart$/g, "") + '</small>' : '') + (m.tip ? '<small class="bll-tip">' + m.tip + '</small>' : '') + '</button>';
+      }).join("");
+      $("bllNone").hidden = list.length > 0;
+    }
+    $("bllOpen").addEventListener("click", function () {
+      var f = $("bllFull"), open = f.hidden; f.hidden = !open; this.setAttribute("aria-expanded", open);
+      this.textContent = open ? "Hide the list" : "See all " + N + " moves";
+      if (open && !built) { built = true; grid(); }
+    });
+    box.addEventListener("click", function (e) {
+      var c = e.target.closest("[data-bll-f]");
+      if (c) { flt = c.getAttribute("data-bll-f"); box.querySelectorAll("[data-bll-f]").forEach(function (b) { b.setAttribute("aria-pressed", b === c); }); grid(); return; }
+      var t = e.target.closest(".bll-tile"); if (t) t.setAttribute("aria-expanded", t.getAttribute("aria-expanded") !== "true");
+    });
+    $("bllFind").addEventListener("input", grid);
+    $("bllGo").addEventListener("click", function () {
+      var a = $("ageCard"), m = $("bdM");
+      if (a) a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      if (m) setTimeout(function () { try { m.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 0 : 500);
+    });
+    // count up + bars fill when the bento comes into view
+    var done = false;
+    function count(el, to, ms) {
+      if (reduce) { el.textContent = to; return; }
+      var t0 = performance.now(); (function step(t) { var k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(step); })(t0);
+    }
+    function play() {
+      if (done) return; done = true;
+      count($("bllNum"), N, 1400); count($("bllPlans"), plans, 1000);
+      ["s", "e", "f"].forEach(function (k) { count(box.querySelector('[data-n="' + k + '"]'), cnt[k], 1100); box.querySelector('[data-w="' + k + '"]').style.width = Math.round(cnt[k] / N * 100) + "%"; });
+      box.querySelector('[data-w="p"]').style.width = "100%";
+    }
+    var rs = box.querySelectorAll(".bll-rise");
+    if ("IntersectionObserver" in window && !reduce) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("on"); if (x.target.classList.contains("bll-big")) play(); io.unobserve(x.target); } }); }, { threshold: .25 });
+      rs.forEach(function (r) { io.observe(r); });
+      // pause the sliding rows (and their figures) while they're off screen
+      var po = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle("paused", !x.isIntersecting); }); });
+      po.observe($("bllRow1")); po.observe($("bllRow2"));
+    } else { rs.forEach(function (r) { r.classList.add("on"); }); play(); }
+  })();
   window.__coNote = coNote;
   if ($("coBack")) $("coBack").addEventListener("click", function () { show("welcome"); });
   try { coHome(); } catch (e) {}
 })();
 </script>
 
+<script>
+/* Bloom welcome: wordmark cubes + dots that gather into a person as you scroll (guests only) */
+(function () {
+  var path = document.getElementById("blPath"), cv = document.getElementById("blCv");
+  if (!path || !cv || !cv.getContext) return;
+  var chaps = [
+    ["bl-play", "Day 1", "Start tiny", "A 5-minute plan made for you every morning. Easy days still count."],
+    ["bl-cam", "Day 3", "Get coached", "Camera Coach counts reps and checks your form. The Novamo Coach voice keeps you going."],
+    ["bl-leaf", "Day 7", "Eat real food", "Menu Hacks and simple swaps. No calorie counting."],
+    ["bl-flame", "Day 14", "Keep the streak", "Streaks, Novamo Score and bolts grow as you move. Race friends in a weekly league."],
+    ["bl-medal", "Day 30", "Earn Novamo 30", "Thirty days of showing up for yourself, with a badge to prove it."],
+    ["bl-target", "Your goal", "Meet the new you", "Stronger, more energy, more confident. Your goal coach plans what's next."]
+  ];
+  path.insertAdjacentHTML("beforeend", chaps.map(function (c, i) {
+    return '<div class="bl-chap"><div class="bl-box"><div class="bl-k"><i><svg class="bl-ico"><use href="#' + c[0] + '"/></svg></i>' + c[1] + ' · ' + (i + 1) + ' of 6</div><h3>' + c[2] + '</h3><p>' + c[3] + '</p><div class="bl-meter"><i data-w="' + Math.round((i + 1) / 6 * 100) + '%"></i></div></div></div>';
+  }).join(""));
+  var cz = [[60,30],[40,42],[80,42],[60,54],[20,54],[100,54],[40,66],[80,66],[60,78]], cub = document.getElementById("blCubes");
+  if (cub) cub.innerHTML = cz.map(function (p, i) { return '<use class="bl-cube" style="--i:' + i + '" href="#bl-cube" x="' + (p[0] - 20) + '" y="' + (p[1] - 23) + '" width="40" height="46"/>'; }).join("");
+  var go = document.getElementById("blGo");
+  if (go) go.addEventListener("click", function () {
+    var a = document.getElementById("ageCard"), m = document.getElementById("bdM");
+    if (a) a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    if (m) setTimeout(function () { try { m.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 0 : 500);
+  });
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var cx = cv.getContext("2d"), cols = ["#D4FF3A", "#BDEE63", "#46A758", "#12A594", "#7CE2FE", "#FFC53D"];
+  var W = 0, H = 0, P = [], seed = 11, prog = 0, shown = 0, running = false, vis = false;
+  function rnd() { seed = seed * 16807 % 2147483647; return seed / 2147483647; }
+  function figure(w, h) {
+    var o = document.createElement("canvas"); o.width = w; o.height = h; var g = o.getContext("2d");
+    var s = Math.min(h * 0.5 / 406, w * 0.8 / 180), cy = h * 0.1 + 236 * s;
+    g.strokeStyle = g.fillStyle = "#000"; g.lineCap = "round"; g.save(); g.translate(w / 2, cy); g.scale(s, s);
+    g.beginPath(); g.arc(0, -150, 26, 0, 7); g.fill();
+    g.lineWidth = 34; g.beginPath(); g.moveTo(0, -110); g.lineTo(0, 10); g.stroke();
+    g.lineWidth = 20; g.beginPath(); g.moveTo(-10, -100); g.lineTo(-58, -150); g.lineTo(-80, -210); g.moveTo(10, -100); g.lineTo(58, -150); g.lineTo(80, -210); g.stroke();
+    g.lineWidth = 24; g.beginPath(); g.moveTo(-8, 5); g.lineTo(-38, 90); g.lineTo(-48, 170); g.moveTo(8, 5); g.lineTo(38, 90); g.lineTo(48, 170); g.stroke();
+    g.restore();
+    var d = g.getImageData(0, 0, w, h).data, pts = [], step = Math.max(4, Math.round(Math.min(w, h) / 130));
+    for (var y = 0; y < h; y += step) for (var x = 0; x < w; x += step) if (d[(y * w + x) * 4 + 3] > 128) pts.push([x + (rnd() - .5) * step, y + (rnd() - .5) * step]);
+    return pts;
+  }
+  function build() {
+    var dpr = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed = 11; var T = figure(Math.round(W), Math.round(H)); T.sort(function () { return rnd() - .5; });
+    P = T.map(function (t, i) { return { tx: t[0], ty: t[1], x: rnd() * W, y: rnd() * H, v: .2 + rnd() * .6, r: 1.6 + rnd() * 2.2, c: cols[i % 6], o: i / T.length, ph: rnd() * 6 }; });
+    for (var i = 0, n = Math.round(T.length * .35); i < n; i++) P.push({ tx: null, x: rnd() * W, y: rnd() * H, v: .2 + rnd() * .5, r: 1 + rnd() * 1.6, c: cols[i % 6], o: 2, ph: rnd() * 6 });
+  }
+  var boxes = function () { return path.querySelectorAll(".bl-box"); };
+  function read() {
+    var r = path.getBoundingClientRect(), span = r.height - innerHeight; prog = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+    var bs = boxes();
+    for (var i = 0; i < bs.length; i++) {
+      var t = bs[i].getBoundingClientRect().top, on = t < innerHeight * .85 && t > -innerHeight * .2;
+      bs[i].classList.toggle("on", on);
+      var m = bs[i].querySelector(".bl-meter i"); if (m) m.style.width = on ? m.getAttribute("data-w") : "0";
+    }
+  }
+  function draw(t) {
+    shown += (prog - shown) * (reduce ? 1 : .08); cx.clearRect(0, 0, W, H);
+    var lit = shown * 1.08;
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i], join = p.tx !== null && p.o < lit;
+      if (join) { var k = reduce ? 1 : .09; p.x += (p.tx - p.x) * k; p.y += (p.ty - p.y) * k; }
+      else if (!reduce) { p.y -= p.v; p.x += Math.sin(t / 1400 + p.ph) * .35; if (p.y < -6) { p.y = H + 6; p.x = rnd() * W; } }
+      cx.globalAlpha = join ? 1 : .45; cx.fillStyle = p.c;
+      cx.beginPath(); cx.arc(p.x, p.y, join ? p.r : p.r * .8, 0, 6.283); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    if (vis && !reduce) requestAnimationFrame(draw); else running = false;
+  }
+  function kick() { if (reduce) { draw(0); return; } if (!running && vis) { running = true; requestAnimationFrame(draw); } }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { if (!P.length) build(); read(); } kick(); }).observe(path);
+  addEventListener("scroll", function () { if (!vis) return; read(); if (reduce) draw(0); }, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(function () { build(); read(); if (reduce) draw(0); }).observe(cv);
+})();
+</script>
 </body></html>
