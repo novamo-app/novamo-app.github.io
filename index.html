@@ -1121,6 +1121,21 @@ body.touring header.top { z-index: 902; }
 .fc-demo .fc-demo-bar { width: min(60%, 240px); height: 6px; border-radius: 3px; background: #E3EAF2; overflow: hidden; }
 .fc-demo .fc-demo-bar i { display: block; height: 100%; background: var(--li); transform-origin: left; animation: fcDemoBar linear forwards; }
 @keyframes fcDemoBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* 2026-12-16 (Yvonne): during a move the figure shrinks into a small corner box, so you see yourself on camera and can still follow it.
+   It flips with "Switch sides". Tap it to make it bigger, tap again to make it small. */
+.fc-mini { position: absolute; left: 10px; bottom: 58px; z-index: 3; width: clamp(96px, 30%, 150px); aspect-ratio: 1; padding: 4px; border: 0; border-radius: 18px; background: rgba(255,255,255,.93); box-shadow: 0 0 0 2px rgba(0,213,255,.7), 0 8px 22px -8px rgba(11,18,32,.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; cursor: pointer; transition: width .25s ease; }
+.fc-mini[hidden] { display: none; }
+.fc-mini .fig { width: 100%; height: auto; aspect-ratio: 1; flex: 1 1 auto; min-height: 0; }
+.fc-mini small { font-size: .62rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); line-height: 1.1; }
+.fc-mini.big { width: min(62%, 300px); }
+.fc-mini.mirror .fig, .fc-demo.mirror .fig { transform: scaleX(-1); }
+@media (max-width: 899px) {
+  .fc.has-mini .fc-msg, .fc.has-mini .fc-tag { left: calc(10px + clamp(96px, 30%, 150px) + 8px); right: auto; transform: none; width: max-content; max-width: calc(100% - clamp(96px, 30%, 150px) - 28px); }
+  .fc.has-mini.mini-big .fc-msg, .fc.has-mini.mini-big .fc-tag { left: 50%; transform: translateX(-50%); max-width: calc(100% - 24px); }
+}
+/* Big screens already show the figure in its own column next to the camera (it flips there too), so no corner copy. */
+@media (min-width: 900px) { .overlay.cam-on .fc-mini { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fc-mini { transition: none; } }
 /* FIGURE v3 part 2: Side / Front view switch */
 .fv { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: #fff; border: 1px solid var(--edge); box-shadow: 0 2px 8px rgba(11,18,32,.08); }
 .fv button { border: 0; background: transparent; border-radius: 999px; padding: 4px 10px; font-size: .72rem; font-weight: 700; color: var(--muted, #4B5870); min-height: 28px; }
@@ -3070,6 +3085,7 @@ body.member #blLib { display: none !important; }
     <div class="fc-warn" id="fcWarn" hidden></div>
     <div class="fc-msg" id="fcMsg">Starting the camera...</div>
     <div class="fc-demo" id="fcDemo" hidden></div>
+    <button class="fc-mini" id="fcMini" type="button" aria-label="Move figure. Tap to make it bigger." hidden></button>
     <div class="fc-panel" id="fcPanel" hidden></div>
   </div>
   <div class="phase" id="tPhase">Get ready</div>
@@ -4178,12 +4194,13 @@ body.member #blLib { display: none !important; }
     plan = buildPlan();
     var d = new Date(), tk = todayKey(), doneIds = (S.days[tk] && S.days[tk].cards) || [];
     $("todayDate").textContent = d.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
-    $("todaySub").textContent = plan.length === 1 ? "One 5-minute card. You got this." : plan.length + " cards, 5 minutes each. Start with one.";
+    var cm = plan.map(function (b) { return runMins(b); }), cLo = Math.min.apply(null, cm), cHi = Math.max.apply(null, cm), cTxt = cLo === cHi ? cLo + " minutes" : cLo + " to " + cHi + " minutes";
+    $("todaySub").textContent = plan.length === 1 ? "One " + cTxt + " card. You got this." : plan.length + " cards, about " + cTxt + " each. Start with one.";
     $("todayTags").innerHTML = tagsHtml(); renderWhere();
     $("feed").innerHTML = plan.map(function (b, i) {
       var done = doneIds.indexOf(b.id) >= 0, lk = !!S.likes[tk + b.id];
       return '<article class="wcard' + (done ? " done" : "") + '" data-i="' + i + '">' +
-        '<div class="cover c' + (i % 4) + '"><div><div class="idx">Mission 0' + (i + 1) + ' / 0' + plan.length + '</div><h3>' + b.name + '</h3></div><div class="mins">5<small> min</small></div>' +
+        '<div class="cover c' + (i % 4) + '"><div><div class="idx">Mission 0' + (i + 1) + ' / 0' + plan.length + '</div><h3>' + b.name + '</h3></div><div class="mins">' + runMins(b) + '<small> min</small></div>' +
         '<button class="like" data-like="' + b.id + '" aria-pressed="' + lk + '" aria-label="Like this card"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></button></div>' +
         '<ul class="moves">' + b.moves.map(function (m, mi) { return '<li><i class="mini-fig">' + figSvg(m.fig) + '</i><b>' + m.name + '</b><span>' + b.work + 's</span><em>' + m.tip + '</em>' + (done ? '' : '<button class="swap" data-swap="' + i + ':' + mi + '" aria-label="Swap ' + m.name + ' for another move">&#8635; Swap</button>') + '</li>'; }).join("") + '</ul>' +
         '<div class="note" style="padding:0 18px">' + b.work + ' sec on, ' + b.rest + ' sec rest. One round.</div>' + wcLine(b.moves) + gearHtml(b.moves.map(function (m) { return m.name; })) +
@@ -4621,8 +4638,10 @@ body.member #blLib { display: none !important; }
     toast(S.noMat ? "No-mat mode on: standing moves only." : "Floor moves are back. Grab your mat!");
     if (!$("vToday").hidden) { renderToday(); if (wTab === "lib") { renderCustom(); renderLib(); } }
   });
-  function startTimer(i, blk, libId) {
-    var b = blk || plan[i], gear = gearFor(b.moves.map(function (m) { return m.name; }));
+  // 2026-12-16 (Yvonne: a library workout said 3 min but ran 5): the listed minutes now come from the SAME steps the timer runs
+  // (get ready, warm-up, moves, one-sided moves at least 40 s, rests, cool-down), so the list and the real run match.
+  function timerSteps(b, libId) {
+    var gear = gearFor(b.moves.map(function (m) { return m.name; }));
     var wc = (b.noWarm || libId === "__lazy" || libId === "__camtry" || b.moves.some(function (m) { return m.role === "warm"; })) ? null : warmCool(b.moves);
     var all = wc ? wc.warm.concat(b.moves, wc.cool) : b.moves;
     var first = all[0], steps = [{ ph: "Get ready", name: first.name, tip: gear ? gear.text : first.tip, secs: gear ? 12 : 8, rest: true, fig: first.fig }];
@@ -4636,6 +4655,12 @@ body.member #blLib { display: none !important; }
       steps.push({ ph: isW ? "Warm-up" : isC ? "Cool-down stretch" : "Move " + mainI + " of " + mainN, name: m.name, tip: sideTip(m.name, m.tip), secs: isW ? (two(m) ? 30 : 20) : isC ? (two(m) ? 40 : 30) : two(m) ? Math.max(b.work, 40) : b.work, fig: m.fig, extra: isW || isC });
       if (j < all.length - 1) { var nx2 = all[j + 1]; steps.push({ ph: "Rest", name: "Breathe", tip: "Next: " + nx2.name + (KNEE_MAT[nx2.name] ? ". Put your mat or towel under your knees." : ""), secs: (isW || isC || nx2.role === "cool" || nx2.role === "warm") ? 8 : b.rest, rest: true, fig: nx2.fig }); }
     });
+    return { steps: steps, gear: gear };
+  }
+  function runSecs(b, libId) { return b && b.moves && b.moves.length ? timerSteps(b, libId).steps.reduce(function (t, x) { return t + x.secs; }, 0) : 0; }
+  function runMins(b, libId) { return Math.max(1, Math.round(runSecs(b, libId) / 60)); }
+  function startTimer(i, blk, libId) {
+    var b = blk || plan[i], ts = timerSteps(b, libId), steps = ts.steps, gear = ts.gear;
     T = { i: i, lib: libId || null, steps: steps, s: 0, left: steps[0].secs, paused: false, real: 0, moveDone: 0, movePlan: steps.reduce(function (t, x) { return t + (x.rest || x.extra ? 0 : x.secs); }, 0) };
     $("timer").hidden = false; $("tPause").textContent = "Pause"; soundBtn(); audioWake();
     say((gear ? (gear.knee ? "Before we start, grab a yoga mat or a folded towel, so your knees don't hurt. " : "Before we start, grab a yoga mat or a towel for the floor moves. ") : "") + "Okay, let's get started! First up, " + spokenName(b.moves[0].name) + ". You've got this.", true);
@@ -5501,7 +5526,8 @@ body.member #blLib { display: none !important; }
   var wTab = "today", libSel = null;
   function libPlan(id) { for (var i = 0; i < LIB.length; i++) if (LIB[i].id === id) return LIB[i]; return LIB[0]; }
   function libTiming(p) { if (p && p.work) return { work: p.work, rest: p.rest || 5 }; var t = TIMING[(S.answers && S.answers.level) || "new"] || TIMING["new"]; return { work: t[0], rest: t[1] }; }
-  function libMins(p) { var t = libTiming(p); return Math.max(1, Math.round((p.moves.length * t.work + (p.moves.length - 1) * t.rest) / 60)); }
+  function libBlk(p) { var t = libTiming(p); return { work: t.work, rest: t.rest, noWarm: !!p.noWarm, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }), ageBand(S.answers || {})) }; }
+  function libMins(p) { return runMins(libBlk(p), p.id); } // same steps as the timer (warm-up, cool-down, both sides, rests)
   function renderWorkouts() {
     $("segToday").setAttribute("aria-pressed", wTab === "today");
     $("segLib").setAttribute("aria-pressed", wTab === "lib");
@@ -5563,12 +5589,24 @@ body.member #blLib { display: none !important; }
   // Build my own v2 (2026-11-26, Yvonne: no doubles): every move appears ONCE. Focus moves first, then related moves (marked "Bonus"),
   // warm-up and cool-down never repeat a main move. Only if the whole place pool is too small does a Round 2 repeat the same order.
   var CB_RELATED = { g: "gc", a: "ar", r: "ra", b: "bsa", c: "cg", s: "sb", full: "" };
+  // 2026-12-16: pick the number of moves so the REAL run (with warm-up, cool-down, both sides and rests) is as close as it gets to the minutes picked.
   function cbBuild() {
+    var c = cbData(), lv = (S.answers && S.answers.level) || "new", t = TIMING[lv] || TIMING["new"], per = Math.max(1, Math.round((t[0] + t[1]) / 60 * 10) / 10);
+    var n = Math.max(3, Math.round(c.mins / per)), best = null, bestD = 1e9, seen = {};
+    for (var k = 0; k < 12 && !seen[n]; k++) {
+      seen[n] = 1; var b = cbBuild0(n), d = runSecs(b, "__custom") - c.mins * 60;
+      if (Math.abs(d) < bestD) { best = b; bestD = Math.abs(d); }
+      if (Math.abs(d) <= 30) break;
+      var nn = Math.max(3, d > 0 ? n - 1 : n + 1); if (nn === n) break; n = nn;
+    }
+    return best;
+  }
+  function cbBuild0(nWant) {
     var c = cbData(), lv = (S.answers && S.answers.level) || "new", t = TIMING[lv] || TIMING["new"], P = cbPool(c.place, c.focus);
     var r = rng(dayNum() * 31 + c.mins + c.focus.charCodeAt(0) + c.place.length);
     function sh(arr) { arr = arr.slice(); for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var x = arr[i]; arr[i] = arr[j]; arr[j] = x; } return arr; }
     function tg(m) { return BODY[m[0]] || ""; }
-    var per = Math.max(1, Math.round((t[0] + t[1]) / 60 * 10) / 10), n = Math.max(3, Math.round(c.mins / per)), big = n >= 5 && c.focus !== "s";
+    var per = Math.max(1, Math.round((t[0] + t[1]) / 60 * 10) / 10), n = nWant || Math.max(3, Math.round(c.mins / per)), big = n >= 5 && c.focus !== "s";
     var used = {}, list = [];
     function take(m, role) { if (!m || used[m[0]]) return false; used[m[0]] = 1; list.push({ m: m, role: role }); return true; }
     var main = sh(P.main.length ? P.main : P.all);
@@ -5601,7 +5639,7 @@ body.member #blLib { display: none !important; }
     var blk = cbBuild(), fName = CB_FOCUS.filter(function (o) { return o[0] === c.focus; })[0][1], pName = sf.e + " " + sf.l;
     var few = c.focus !== "full" && cbPool(c.place, c.focus).main.length < 4;
     $("cbPrev").innerHTML = '<div class="cb-prev-top"><div><div class="eyebrow">Your workout</div><h2>' + fName + ' · ' + pName + '</h2>' +
-      '<p class="note" style="margin:4px 0 0">' + blk.moves.length + ' moves · ' + c.mins + ' min · ' + blk.work + 's on / ' + blk.rest + 's rest' + (few ? '<br>➕ Bonus moves fill in for nearby muscles.' : '') + '</p></div>' +
+      '<p class="note" style="margin:4px 0 0">' + blk.moves.length + ' moves · about ' + runMins(blk, "__custom") + ' min · ' + blk.work + 's on / ' + blk.rest + 's rest' + (few ? '<br>➕ Bonus moves fill in for nearby muscles.' : '') + '</p></div>' +
       '<button class="btn cyan" id="cbStart">Start this workout</button></div>' +
       '<ol class="cb-list">' + blk.moves.map(function (m, i) { return '<li><i class="mini-fig">' + figSvg(m.fig) + '</i><div><b>' + m.name + '</b><small>' + m.tip + '</small></div><span class="role-' + (m.role || "main") + '">' + ({ warm: "Warm up", cool: "Cool down", bonus: "Bonus", round2: "Round 2" }[m.role] || blk.work + "s") + '</span></li>'; }).join("") + '</ol>' +
       gearHtml(blk.moves.map(function (m) { return m.name; })) + '<p class="note" style="margin:0">Just for today. Your main plan stays.</p>';
@@ -5777,7 +5815,7 @@ body.member #blLib { display: none !important; }
     if (s.plan) { var p = libPlan(s.plan), t = libTiming(p); return { work: t.work, rest: t.rest, noWarm: !!p.noWarm, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }), ageBand(S.answers || {})) }; }
     return { work: s.work, rest: s.rest_s, noWarm: !!s.noWarm, moves: applyNoMat(s.ms.map(progMove), ageBand(S.answers || {})) };
   }
-  function progMins(s) { var b = progBlock(s); return Math.max(1, Math.round((b.moves.length * b.work + (b.moves.length - 1) * b.rest + (b.noWarm ? 0 : 100)) / 60)); }
+  function progMins(s) { return runMins(progBlock(s), "__prog"); }
   function progCount(pr) { return Object.keys((pr && pr.done) || {}).length; }
   function progState() {
     var pr = S.prog; if (!pr || !progById(pr.id)) return null;
@@ -6288,11 +6326,11 @@ body.member #blLib { display: none !important; }
   function misInfo(key) { var x = misInfo0(key); if (x) { var a = key.split(":"); x.st = starsOf(a[0] === "easy" ? "easy" : a[0] === "walk" ? "walk:walk" : key); x.pts = ptsFor(x.mins, x.st); } return x; }
   function misInfo0(key) {
     var d = misDay() || { cards: [], other: [] }, cards = d.cards || [], a = key.split(":"), i, p;
-    if (a[0] === "card") { for (i = 0; i < plan.length; i++) if (plan[i].id === a[1]) return { t: plan[i].name, mins: 5, fig: plan[i].moves[0].fig, done: cards.indexOf(a[1]) >= 0, i: i }; return null; }
-    if (a[0] === "lib") { p = null; for (i = 0; i < LIB.length; i++) if (LIB[i].id === a[1]) p = LIB[i]; return p ? { t: p.name, mins: libMins(p), fig: p.moves[0][1], done: cards.indexOf("lib-" + p.id) >= 0 } : null; }
+    if (a[0] === "card") { for (i = 0; i < plan.length; i++) if (plan[i].id === a[1]) return { t: plan[i].name, mins: runMins(plan[i]), fig: plan[i].moves[0].fig, done: cards.indexOf(a[1]) >= 0, i: i }; return null; }
+    if (a[0] === "lib") { p = null; for (i = 0; i < LIB.length; i++) if (LIB[i].id === a[1]) p = LIB[i]; return p ? { t: p.name, mins: runMins(misRun(key), p.id), fig: p.moves[0][1], done: cards.indexOf("lib-" + p.id) >= 0 } : null; }
     if (a[0] === "walk") { var wm = (d.other || []).filter(function (o) { return o.live; }).reduce(function (t, o) { return t + (o.m || 0); }, 0); return { t: misEasy() ? "Easy walk outside" : "Walk, run or hike outside", mins: misEasy() ? 10 : 20, fig: "walk", done: wm >= 10 }; }
     if (a[0] === "prog") { var st = progState(); if (!st || st.finished) return null; var s = progDay(st.P, st.next); return { t: st.P.name + ": Day " + (st.today ? st.done : st.next), mins: progMins(s), fig: st.P.fig, done: st.today }; }
-    if (a[0] === "easy") { var s2 = EASY_S[a[1]]; if (!s2) return null; var b = misBlock(a[1]); return { t: s2.t, mins: Math.max(2, Math.round((b.moves.length * b.work + (b.moves.length - 1) * b.rest) / 60)), fig: b.moves[0].fig, done: cards.indexOf("easy-" + a[1]) >= 0 }; }
+    if (a[0] === "easy") { var s2 = EASY_S[a[1]]; if (!s2) return null; return { t: s2.t, mins: runMins(misRun(key), "__easy"), fig: misBlock(a[1]).moves[0].fig, done: cards.indexOf("easy-" + a[1]) >= 0 }; }
     return null;
   }
   function misOptions() {
@@ -6401,7 +6439,7 @@ body.member #blLib { display: none !important; }
   }
   function easyDone() {
     var k = MIS.run; MIS.run = null; if (!k) return;
-    var tk = todayKey(), wasMoved = moved(tk), day = ensureDay(), b = misBlock(k), mins = Math.max(2, Math.round((b.moves.length * b.work + (b.moves.length - 1) * b.rest) / 60));
+    var tk = todayKey(), wasMoved = moved(tk), day = ensureDay(), mins = runMins(misRun("easy:" + k), "__easy");
     if (day.cards.indexOf("easy-" + k) < 0) day.cards.push("easy-" + k);
     day.mins += ptsAdd(day, realMins(mins), 1); save(); renderStreak(); renderFeel(); syncStreak(); confetti(160);
     toast(!wasMoved ? "Easy day done! Streak: " + streak() + "!" : "Gentle session done. Rest well 💚");
@@ -8908,25 +8946,35 @@ body.member #blLib { display: none !important; }
   // Figure layer over the camera: rests = next move's figure, moves the camera can't judge = the figure the whole time,
   // camera moves = the figure for about 4 seconds first (the move gets 4 extra seconds), then the camera counts.
   var FC_DEMO_MS = 4000;
-  function fcDemo(key, fig, title, sub, ms) {
+  function fcDemo(key, fig, title, sub, ms, mir) {
     var el = $("fcDemo"); if (!el) return;
     if (!key) { el.hidden = true; FC.demoKey = ""; return; }
+    if (mir) key += ":m"; el.classList.toggle("mirror", !!mir);
     if (FC.demoKey === key) return; FC.demoKey = key;
     el.innerHTML = figSvg(fig, 1.6) + "<b>" + esc(title) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + (ms ? '<div class="fc-demo-bar"><i style="animation-duration:' + ms + 'ms"></i></div>' : "");
     el.hidden = false;
   }
+  // Small corner figure (2026-12-16): shown during a move once the big "watch first" figure is gone. Mirrors after Switch sides.
+  function fcMini(st) {
+    var el = $("fcMini"); if (!el) return;
+    var box = $("fc");
+    if (!st || !st.fig || st.rest || !FC.on) { el.hidden = true; el.classList.remove("big"); el.removeAttribute("data-k"); if (box) box.classList.remove("has-mini", "mini-big"); return; }
+    var mir = !!(st.sw && SIDES[st.name] !== "dir"), k = T.s + ":" + st.fig + ":" + figView(st.fig);
+    if (el.getAttribute("data-k") !== k) { el.innerHTML = figSvg(st.fig, 1.6) + "<small>" + (CAM_MOVES[st.name] ? "Copy me" : "Follow me") + "</small>"; el.setAttribute("data-k", k); el.classList.remove("big"); }
+    el.classList.toggle("mirror", mir); el.hidden = false; if (box) { box.classList.add("has-mini"); box.classList.toggle("mini-big", el.classList.contains("big")); }
+  }
   function fcDemoPaint(st) {
-    if (!FC.on || !T || !st) { fcDemo(""); return; }
+    if (!FC.on || !T || !st) { fcDemo(""); fcMini(null); return; }
     var now = Date.now(), nx = T.steps[T.s + 1];
-    if (st.rest) { if (nx && !nx.rest && nx.fig) fcDemo("r" + T.s + nx.name, nx.fig, "Next up: " + nx.name, "Breathe. Watch the move.", 0); else fcDemo(""); return; }
-    if (!CAM_MOVES[st.name]) { if (st.fig) fcDemo("f" + T.s + st.name, st.fig, st.name, "Follow the figure. The timer counts it.", 0); else fcDemo(""); return; }
+    if (st.rest) { fcMini(null); if (nx && !nx.rest && nx.fig) fcDemo("r" + T.s + nx.name, nx.fig, "Next up: " + nx.name, "Breathe. Watch the move.", 0); else fcDemo(""); return; }
+    if (!CAM_MOVES[st.name]) { fcDemo(""); fcMini(st); return; } // the camera can't judge this one: you on camera, the figure in the corner
     if (FC.demoStep !== T.s + st.name) {
       FC.demoStep = T.s + st.name; FC.demoUntil = now + FC_DEMO_MS; T.fcDemo = true;
       if (!st.demoX) { st.demoX = true; st.secs += 4; T.left += 4; }
       clearTimeout(FC.demoT); FC.demoT = setTimeout(function () { if (T) fcDemoPaint(T.steps[T.s]); }, FC_DEMO_MS + 50);
     }
-    if (now < FC.demoUntil) fcDemo("d" + T.s + st.name, st.fig, "Watch first: " + st.name, "Then copy it. The camera counts.", FC.demoUntil - now);
-    else fcDemo("");
+    if (now < FC.demoUntil) { fcMini(null); fcDemo("d" + T.s + st.name, st.fig, "Watch first: " + st.name, "Then copy it. The camera counts.", FC.demoUntil - now, st.sw && SIDES[st.name] !== "dir"); }
+    else { fcDemo(""); fcMini(st); }
   }
   function fcPaint(st) {
     fcBtn(); fcBeatShow(st); fcTapShow(); fcDemoPaint(st); if (!FC.on) return;
@@ -8934,6 +8982,7 @@ body.member #blLib { display: none !important; }
     else if (!CAM_MOVES[st.name]) { FC.guide = false; fcMsg(FC_TIMER_ONLY[st.name] ? "This one is timer-only. Just move, the timer counts it!" : "The camera can't judge " + st.name.toLowerCase() + " yet. Follow the figure, the timer counts it!"); }
     else if (!FC.m || FC.m.s !== T.s) { var R = FC_RULES[CAM_MOVES[st.name]]; fcMsg(R && R.move ? "Keep moving for " + st.name.toLowerCase() + "! Any way you face is fine." : R && R.view === "front" ? "Face the camera for " + st.name.toLowerCase() + "." : "Turn side-on to the camera for " + st.name.toLowerCase() + "."); }
   }
+  if ($("fcMini")) $("fcMini").addEventListener("click", function () { var big = this.classList.toggle("big"); if ($("fc")) $("fc").classList.toggle("mini-big", big); this.setAttribute("aria-label", big ? "Move figure. Tap to make it small." : "Move figure. Tap to make it bigger."); });
   function fcEndMove() {
     var m = FC.m; if (m && T) resCam(m); FC.m = null; FC.said = {}; fcCoachReset(false); fcTuneBack(m);
     if (!m || !m.reps) return;
@@ -8948,7 +8997,7 @@ body.member #blLib { display: none !important; }
     try { if (FC.stream) FC.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
     FC.stream = null; var v = $("fcVid"); if (v) v.srcObject = null;
     $("fc").hidden = true; $("fcPanel").hidden = true; $("timer").classList.remove("cam-on");
-    FC.dark = false; FC.darkSaid = false; FC.guide = false; FC.last = []; fcDemo(""); clearTimeout(FC.demoT); FC.demoUntil = 0; FC.demoStep = ""; if ($("fcTap")) $("fcTap").hidden = true; if ($("fcWarn")) $("fcWarn").hidden = true;
+    FC.dark = false; FC.darkSaid = false; FC.guide = false; FC.last = []; fcDemo(""); fcMini(null); clearTimeout(FC.demoT); FC.demoUntil = 0; FC.demoStep = ""; if ($("fcTap")) $("fcTap").hidden = true; if ($("fcWarn")) $("fcWarn").hidden = true;
     fcCoachReset(true);
     if (FC.askPaused && T) { T.paused = false; $("tPause").textContent = "Pause"; } FC.askPaused = false;
     fcBtn();
@@ -9598,6 +9647,37 @@ body.member #blLib { display: none !important; }
    ["Hip flexor stretch", "hipflexor"], ["Good mornings", "goodmorning"], ["Wall angels", "wallangel"], ["Bird dog", "birddog"], ["Warrior 2", "warrior"], ["Tree pose", "tree"],
    ["Hero landing", "herolanding"], ["Chair dips", "dips"], ["Standing side bend", "sidebend"], ["Triangle pose", "triangle"]].forEach(function (x) { CAM_MOVES[x[0]] = x[1]; });
   CAM_MOVES["Single-leg balance"] = "balance"; CAM_MOVES["Side leg raises"] = "sideraise"; // 2026-12-01 night run 4:37
+  // 2026-12-16 (Yvonne: hip circles had no camera coach): face the camera. One rep = the knee lifts in front (like a march),
+  // swings OUT to the side, then comes down. From the front the camera sees both parts: the knee rising toward the hip, then moving
+  // sideways away from the body. Each leg counts on its own, so switching legs halfway needs nothing special.
+  FC_RULES.hipcircle = Object.assign({}, FC_RULES.highknee, { fast: false, minGap: 900, word: ["hip circle", "hip circles"], ready: "Face the camera, hands on your hips.",
+    good: ["Lovely circle!", "Smooth hips!", "Nice and open!", "Great balance!", "So controlled!"],
+    read: function (P, S, m) {
+      m.L = m.L || [0, 0];
+      var mid = fcMid(P[23], P[24]), r = [null, null], o = [0, 0];
+      FC_SIDES.forEach(function (X, i) {
+        if (P[X.kn].v < 0.3 || P[X.hip].v < 0.3) return;
+        m.L[i] = Math.max(m.L[i] * 0.999, fcDist(P[X.hip], P[X.kn])); if (!m.L[i]) return;
+        r[i] = (P[X.kn].y - P[X.hip].y) / m.L[i]; // 1 = standing, 0 = thigh level with the hip
+        var away = P[X.hip].x >= mid.x ? 1 : -1; o[i] = (P[X.kn].x - P[X.hip].x) * away * FC.ar / m.L[i]; // how far the knee opened out
+      });
+      return { v: 100 * Math.min(r[0] == null ? 1 : r[0], r[1] == null ? 1 : r[1]), r: r, o: o };
+    },
+    step: function (m, d) {
+      m.hc = m.hc || [{ up: false }, { up: false }];
+      for (var i = 0; i < 2; i++) {
+        if (d.r[i] == null) continue; var H = m.hc[i];
+        if (!H.up) { if (d.r[i] < 0.8) { H.up = true; H.lo = d.r[i]; H.out = d.o[i]; } continue; }
+        H.lo = Math.min(H.lo, d.r[i]); H.out = Math.max(H.out, d.o[i]);
+        if (d.r[i] > 0.92) { H.up = false; var hi = H.lo <= 0.6, open = H.out >= 0.4; return { count: true, ok: hi && open, fix: !hi ? "Lift your knee a little higher first." : "Open your knee out to the side." }; }
+      }
+      return null;
+    },
+    live: function (m, d) {
+      var H = m.hc && (m.hc[0].up ? m.hc[0] : m.hc[1].up ? m.hc[1] : null); if (!H) return null;
+      return H.out >= 0.4 ? ["Open, yes! Now lower it slowly.", "good"] : H.lo <= 0.6 ? ["Now open your knee out to the side.", ""] : null;
+    } });
+  CAM_MOVES["Standing hip circles"] = "hipcircle";
   CAM_MOVES["Plank shoulder taps"] = "plank"; CAM_MOVES["Standing cross crunch"] = "highknee"; // 2026-12-02 night run 2:37
   CAM_MOVES["Side arm raises"] = "latraise"; CAM_MOVES["Toy soldiers"] = "soldier"; // 2026-12-02 night run 4:37
   CAM_MOVES["Wall calf stretch"] = "calfwall"; CAM_MOVES["Knee hug"] = "kneehug"; // 2026-12-03 night run 2:37
@@ -9716,7 +9796,7 @@ body.member #blLib { display: none !important; }
     inPos: function (d) { return d.thigh > 60; },
     check: function (d) { return d.bounce ? ["Slow and steady. No bouncing.", FC_ARMS] : d.lean < 15 ? ["Lean forward from your hips, slowly.", FC_TRUNK] : null; } };
   CAM_MOVES["Seated forward fold"] = "seatfold"; // 2026-12-06 night run 2:37
-  // 2026-12-06 night run 4:37: Butterfly stretch (hold, front: sitting, knees wide, feet together). Hip circles has no camera rule (one camera can't see the circle well).
+  // 2026-12-06 night run 4:37: Butterfly stretch (hold, front: sitting, knees wide, feet together). (2026-12-16: Hip circles now has a camera rule, FC_RULES.hipcircle.)
   FC_RULES.butterfly = { type: "hold", view: "front", keys: ["hip", "kn"], word: ["point", "points"],
     ready: "Face the camera, sitting on the floor.", getIn: "Sit down, soles of your feet together.", okMsg: "Lovely butterfly. Breathe slowly.",
     good: ["Lovely!", "Breathe!", "Nice and calm!", "So good!", "Great!"],
@@ -10287,6 +10367,7 @@ body.member #blLib { display: none !important; }
     if (f.sessions) $("fcNote").textContent = "Points come from good form, not speed. 3 stars = every check good (like deep squat + chest up). Holds: 1 point for every 2 good seconds. Dance, kick and swim moves: 1 point for every 2 seconds you keep moving. The video stays on your device.";
   }
   // Test hook for the build robot (only when the page address ends with #fctest): feeds fake body points into the scorer.
+  if (/mintest/.test(location.hash)) window.__minTest = { start: function (b, id) { startTimer(-1, b, id); }, tick: function () { tick(); }, T: function () { return T; }, keys: function () { return lqKeys().map(function (o) { return o.k; }).concat(LIB.map(function (q) { return "lib:" + q.id; })).filter(function (k, i, a) { return a.indexOf(k) === i; }); }, info: misInfo, run: function (k) { var a = k.split(":"); if (a[0] === "card") { var x = misInfo0(k); return x ? runSecs(plan[x.i]) : 0; } var b = misMoves(k); return b ? runSecs(b, a[0] === "lib" ? a[1] : "__" + a[0]) : 0; }, lib: function () { return LIB.map(function (p) { return { id: p.id, mins: libMins(p) }; }); }, cb: function (f, m) { var c = cbData(); c.focus = f; c.mins = m; var b = cbBuild(); return [b.moves.length, Math.round(runSecs(b, "__custom") / 6) / 10]; }, cards: function () { if (!plan || !plan.length) plan = buildPlan(); return plan.map(function (b) { return [b.name, runMins(b), runSecs(b), b.moves.length, b.work, b.rest]; }); } };
   if (/fctest/.test(location.hash)) window.__fcTest = { on: function () { FC.on = true; FC.ar = 4 / 3; $("fc").hidden = false; $("timer").classList.add("cam-on"); fcBtn(); if (T) paint(); }, feed: function (P) { fcProcess(P); }, state: function () { return { m: FC.m, form: fcData(), msg: $("fcMsg").textContent }; }, step: function (name) { T.steps[T.s] = Object.assign({}, T.steps[T.s], { name: name, rest: false }); FC.m = null; FC.lastSay = 0; }, end: function () { fcEndMove(); }, ready: function (b) { FC.noReady = !b; }, light: function (l) { FC.lightT = Date.now(); fcLight(l); }, guide: function () { return !!FC.guide; }, view: function (P) { return fcViewOf(P); } };
 
   // ---------- toast + confetti ----------
