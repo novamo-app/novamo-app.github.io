@@ -90,6 +90,38 @@ const SOFT = (o, k) => [6, side(o || 4), k || 14];  // standing with soft knees
   }), { styles: SIDE });
 })();
 
+// ---- 2026-12-16: new moves from the night build, checked the same way.
+// HEEL DIGS: soft knees, tap one heel out in front with the toes up, arms open; step back, other heel. Side view: from the
+// front a heel tapped forward can't be seen (the leg just looks shorter), so it is drawn from the side, facing right.
+(function () {
+  const stand = { LL: [4, 0, 10], LR: [4, 0, 10], AL: [10, 0, 15], AR: [-10, 0, 15] };
+  const dig = (l) => Object.assign({}, stand, l ? { LL: [34, 0, 0], LR: [-6, 0, 16] } : { LR: [34, 0, 0], LL: [-6, 0, 16] }, { AL: [50, 0, 20], AR: [50, 0, 20] });
+  fig('heeldig', 'seen from the side: one heel taps out in front with the leg long, the arms swing open, then the other heel', 2.4, build3({
+    yaw: -90, keys: [[stand, 0, 2], [dig(true), 1, 2], [stand, 0, 2], [dig(false), 1, 2]]
+  }), { styles: SIDE });
+})();
+
+// ARM OPENERS: arms in front at chest height, open wide to the sides, bring them back in front. Straight front view;
+// "in front" is drawn as a hug shape (elbows out, hands meeting in front of the chest) because straight arms pointing
+// at you would shrink to stubs.
+(function () {
+  const L = SOFT(3, 4);
+  const hug = { LL: L, LR: L, AL: { u: [20, 60], f: [0, -100] }, AR: { u: [20, 60], f: [0, -100] } };
+  const open = { LL: L, LR: L, AL: { u: [0, 88], f: [0, 92] }, AR: { u: [0, 88], f: [0, 92] } };
+  fig('armopen', 'straight front view; hands meet in front of the chest, then the arms open wide at shoulder height and come back', 3.6, build3({
+    yaw: 0, keys: [[hug, 1, 4], [open, 2, 4]]
+  }), { styles: {} });
+})();
+
+// OVERHEAD REACHES: feet hip-width, reach one arm up high and rise a little onto the toes, lower, other arm.
+(function () {
+  const L = [0, 2, 3], stand = { LL: L, LR: L, AL: DOWN, AR: DOWN };
+  const reach = r => ({ y: 2, bend: r ? -4 : 4, LL: L, LR: L, AL: r ? DOWN : [172, -14, 0], AR: r ? [172, -14, 0] : DOWN });
+  fig('reachup', 'straight front view; one arm reaches high above the head while the body lifts a little, then the other arm', 3.2, build3({
+    yaw: 0, keys: [[stand, 1, 3], [reach(true), 1, 3], [stand, 1, 3], [reach(false), 1, 3]]
+  }), { styles: {} });
+})();
+
 function block() {
   let s = '  // FIGURE CHECK FIXES (2026-12-15, tools/figcheck): figures redrawn on a 3D skeleton (tools/figcheck/pose3d.js) so they\n' +
     '  // move the way a person really does. Regenerate with `node tools/figcheck/fixes.js`; don\'t edit by hand.\n  (function () {\n';
