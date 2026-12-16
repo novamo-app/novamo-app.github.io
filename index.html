@@ -1155,7 +1155,8 @@ body.touring header.top { z-index: 902; }
 .qcard h2 { font-size: 1.6rem; }
 .q-why { margin-top: 6px; font-size: .92rem; color: var(--muted); }
 .q-why b { color: var(--cyText); }
-.opts:empty { display: none; } .q-nick { display: grid; gap: 8px; margin-top: 12px; } .q-nick .prof-in { font-size: 18px; max-width: 360px; } .q-nick .q-skip { justify-self: start; }
+.opts:empty { display: none; } .opts.opts-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; } .opts-days .opt { min-height: 56px; padding: 8px 2px; justify-content: center; text-align: center; } .opts-days .opt .opt-ico, .opts-days .opt small { display: none; }
+.q-fit { display: grid; gap: 10px; margin-top: 12px; } .q-fit-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .q-fit-row span { display: grid; } .q-fit-row small { opacity: .7; } .q-fit-row .prof-in { width: 96px; font-size: 18px; text-align: center; } .q-nick { display: grid; gap: 8px; margin-top: 12px; } .q-nick .prof-in { font-size: 18px; max-width: 360px; } .q-nick .q-skip { justify-self: start; }
 .opt { position: relative; min-height: 0; padding: 14px 12px; gap: 3px; }
 .opt b { font-size: 1.05rem; }
 .opt small { font-size: .8rem; line-height: 1.3; }
@@ -2217,6 +2218,48 @@ body.member #blLib { display: none !important; }
 @media (min-width: 640px) { .bll-tg2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .bll-tg2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .bll-track { animation: none; } .bll-row { overflow-x: auto; } .bll-rise { opacity: 1; transform: none; transition: none; } .bll-cat .bll-bar i, .bll-btn2 { transition: none; } }
+/* Quiz v5 (2026-12-16, full coach step 6): same look as the Bloom welcome. Off-white, white cards, ink + lime, line icons, Archivo headings. */
+body #vQuiz { --qz-ink: #1C2024; --qz-ink2: #60646C; --qz-line: #DDDDE3; --qz-lime: #D4FF3A; color: var(--qz-ink); }
+body #vQuiz .card { background: #fff; border: 1px solid var(--qz-line); border-radius: 20px; box-shadow: 0 1px 2px rgba(28,32,36,.04); }
+body #vQuiz .qcard h2, body #vQuiz .qcard h2 .hl { font: 900 clamp(26px, 6vw, 40px)/1.02 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.035em; color: var(--qz-ink); background: none; text-shadow: none; }
+body #vQuiz .qcard h2 .hl { box-shadow: inset 0 -.32em 0 var(--qz-lime); }
+body #vQuiz .eyebrow { font: 600 13px/1.3 Inter, sans-serif; letter-spacing: 0; text-transform: none; color: var(--qz-ink2); }
+body #vQuiz .eyebrow::before { content: none; }
+body #vQuiz .q-why { color: var(--qz-ink2); font-size: 15px; }
+body #vQuiz .q-why b { color: var(--qz-ink); }
+body #vQuiz .progress { gap: 4px; }
+body #vQuiz .progress i { height: 4px; border: 0; border-radius: 9px; background: #E8E8EC; box-shadow: none; }
+body #vQuiz .progress i.on { background: var(--qz-ink); box-shadow: none; }
+body #vQuiz .opt { background: #fff; border: 1px solid var(--qz-line); border-radius: 16px; box-shadow: none; color: var(--qz-ink); transform: none; transition: border-color .15s, background .15s, transform .15s; }
+@media (hover: hover) { body #vQuiz .opt:hover { border-color: var(--qz-ink); } }
+body #vQuiz .opt:active { transform: scale(.98); }
+body #vQuiz .opt b { font: 700 16px/1.25 Inter, sans-serif; }
+body #vQuiz .opt small { color: var(--qz-ink2); }
+body #vQuiz .opt[aria-pressed="true"] { background: #FAFFE5; border-color: var(--qz-ink); box-shadow: inset 0 0 0 1px var(--qz-ink); transform: none; }
+body #vQuiz .opt[aria-pressed="true"]::after { background: var(--qz-ink); color: var(--qz-lime); }
+body #vQuiz .opt-ico { width: 40px; height: 40px; border-radius: 12px; background: #F3F4F1; border: 0; color: var(--qz-ink); }
+body #vQuiz .opt[aria-pressed="true"] .opt-ico { background: var(--qz-lime); border: 0; }
+body #vQuiz .q-svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body #vQuiz .opts-days .opt { min-height: 52px; }
+body #vQuiz .opts-days .opt b { font-size: 15px; }
+body #vQuiz .opts-days .opt[aria-pressed="true"] { background: var(--qz-lime); }
+body #vQuiz .opts-days .opt[aria-pressed="true"]::after { content: none; }
+body #vQuiz .q-pill { background: var(--qz-lime); color: var(--qz-ink); border: 0; box-shadow: none; }
+body #vQuiz .q-picked { color: var(--qz-ink2); }
+body #vQuiz .qnav .btn { min-height: 48px; border-radius: 14px; box-shadow: none; transform: none; font: 700 16px Inter, sans-serif; border: 1px solid var(--qz-line); background: #fff; color: var(--qz-ink); }
+body #vQuiz .qnav #qNext { background: var(--qz-ink); color: #fff; border-color: var(--qz-ink); }
+body #vQuiz .qnav #qNext:disabled { background: #E8E8EC; color: #8B8D98; border-color: #E8E8EC; }
+body #vQuiz .q-prev li { border-color: var(--qz-line); background: #fff; box-shadow: none; }
+body #vQuiz .q-prev li.on { background: #FAFFE5; }
+body #vQuiz .q-count b { font: 900 28px "Archivo", "Arial Black", sans-serif; font-stretch: 125%; color: var(--qz-ink); }
+body #vQuiz .q-fit-row { border: 1px solid var(--qz-line); border-radius: 16px; padding: 12px 14px; }
+body #vQuiz .q-fit-row b { font: 700 16px Inter, sans-serif; }
+body #vQuiz .q-fit-row small { color: var(--qz-ink2); font-size: 13px; }
+body #vQuiz .q-fit .prof-in { border: 1px solid var(--qz-line); border-radius: 12px; min-height: 48px; }
+body #vQuiz .ready-list li { border-color: var(--qz-line); }
+body #vQuiz .q-prev-list li span { color: var(--qz-ink2); letter-spacing: 0; text-transform: none; font: 600 13px Inter, sans-serif; }
+body #vQuiz .q-fit .btn.ghost, body #vQuiz .save-plan .btn { min-height: 48px; border-radius: 14px; border: 1px solid var(--qz-ink); background: #fff; color: var(--qz-ink); box-shadow: none; font: 700 15px Inter, sans-serif; }
+body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text-transform: none; font: 600 13px Inter, sans-serif; }
 </style>
 
 <header class="top wrap">
@@ -3273,11 +3316,32 @@ body.member #blLib { display: none !important; }
       ["motivation", "💤", "I start, then stop", "This means it is hard to keep going."],
       ["phone", "📱", "My phone distracts me", "This means you scroll instead of move."],
       ["sore", "😣", "I get sore or tired", "This means your body feels it the next day."]] },
+    // Full coach step 6 (2026-12-16): get to know you v2. Your why, your days, what to avoid, a starter fitness test.
+    { id: "why", q: "Why does this matter to you?", why: "On hard days your coach reminds you of it.", opts: [
+      ["proud", "🏆", "Feel proud of myself", "This means doing what I said I would."],
+      ["sport", "🏅", "Be better at my sport", "This means faster, stronger, more stamina."],
+      ["friends", "🤝", "Keep up with friends", "This means not getting tired first."],
+      ["health", "❤️", "Be healthy for life", "This means good habits that last."],
+      ["calm", "🌈", "Feel calmer", "This means less stress from school."],
+      ["strong", "💪", "Feel strong in my body", "This means being able to do more."]] },
+    { id: "days", q: "Which days can you work out?", why: "Pick all that fit. Your coach puts workouts on these days and easy days on the rest.", opts: [
+      ["0", "", "Mon", ""], ["1", "", "Tue", ""], ["2", "", "Wed", ""], ["3", "", "Thu", ""], ["4", "", "Fri", ""], ["5", "", "Sat", ""], ["6", "", "Sun", ""]] },
+    { id: "avoid", q: "Anything to go easy on?", why: "Pick all that fit. We swap those moves for safe ones. If something hurts right now, tell a parent or doctor before training.", opts: [
+      ["knees", "🦵", "My knees", "Hurt before, or feel sore."],
+      ["ankles", "🦶", "My ankles", "Hurt before, or feel weak."],
+      ["wrists", "✋", "My wrists", "Planks and push-ups hurt."],
+      ["back", "🔙", "My back", "Hurt before, or feels stiff."],
+      ["shoulders", "🤷", "My shoulders", "Hurt before, or feel tight."],
+      ["nojump", "🔇", "No jumping", "Quiet room, or I just don't like it."],
+      ["nofloor", "🧍", "No floor moves", "No mat, or I don't like the floor."],
+      ["norun", "🚫", "No running", "I don't like running moves."],
+      ["none", "✅", "Nothing", "All moves are fine."]] },
     { id: "time", q: "When is the best time for you?", why: "So we can tell you a good moment for your workout.", opts: [
       ["morning", "🌅", "Morning", "This means before school."],
       ["afternoon", "🎒", "After school", "This means right when you get home."],
       ["evening", "🌆", "Evening", "This means after dinner."],
-      ["any", "🔄", "It changes", "This means any free 5 minutes."]] }
+      ["any", "🔄", "It changes", "This means any free 5 minutes."]] },
+    { id: "fit", type: "fit", q: "Quick fitness test (2 minutes)", why: "Your starting point. Do it again in 4 weeks and see how much stronger you got. Stop if anything hurts.", opts: [] }
   ];
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function ageNum(a) { return +((a && a.age) || 0); }
@@ -3414,10 +3478,11 @@ body.member #blLib { display: none !important; }
 
   var qi = 0, draft = {}, ready = false;
   // Quiz v3 (2026-11-28): multi-select screens say so and count picks; optional screens have a skip link with a smart default.
-  var MULTI_Q = { goals: 1, place: 1, fav: 1, struggle: 1 };
-  var SKIP_Q = { fav: ["notsure", "Not sure? Skip this one"], time: ["any", "Not sure? Skip this one"] };
-  function pickedCount(q) { return q.id === "fav" ? favsOf(draft).length : q.id === "struggle" ? strugglesOf(draft).length : q.id === "goals" ? (draft.goals || []).length : q.id === "place" ? spotsOf(draft).length : 0; }
-  function answered(q) { if (q.type === "nick") return !!draft.nickSkip || !nickCheck(draft.nick).err; return q.id === "fav" ? favsOf(draft).length > 0 : q.id === "struggle" ? strugglesOf(draft).length > 0 : q.id === "goals" ? !!(draft.goals && draft.goals.length) : q.id === "place" ? !!(draft.places && draft.places.length) : !!draft[q.id]; }
+  var MULTI_Q = { goals: 1, place: 1, fav: 1, struggle: 1, days: 1, avoid: 1 };
+  var SKIP_Q = { fav: ["notsure", "Not sure? Skip this one"], time: ["any", "Not sure? Skip this one"], why: ["", "Skip this one"], days: ["all", "Any day works"], avoid: ["none", "Nothing, skip"], fit: ["", "Skip for now, do it later"] };
+  function listOf(a, id) { var v = a && a[id]; return Array.isArray(v) ? v : []; }
+  function pickedCount(q) { if (q.id === "days" || q.id === "avoid") return listOf(draft, q.id).length; return q.id === "fav" ? favsOf(draft).length : q.id === "struggle" ? strugglesOf(draft).length : q.id === "goals" ? (draft.goals || []).length : q.id === "place" ? spotsOf(draft).length : 0; }
+  function answered(q) { if (q.type === "nick") return !!draft.nickSkip || !nickCheck(draft.nick).err; if (q.id === "days" || q.id === "avoid") return listOf(draft, q.id).length > 0; if (q.id === "why") return draft.why != null; if (q.type === "fit") return !!draft.fitDone; return q.id === "fav" ? favsOf(draft).length > 0 : q.id === "struggle" ? strugglesOf(draft).length > 0 : q.id === "goals" ? !!(draft.goals && draft.goals.length) : q.id === "place" ? !!(draft.places && draft.places.length) : !!draft[q.id]; }
   // Multi-place (2026-11-26): draft.places = some of bedroom/park/gym. place = the one place, or "mix" when 2+.
   var ALLP = ["bedroom", "park", "gym"];
   var SPOT_BASE = { home: "bedroom", living: "bedroom", travel: "bedroom", pool: "park", garden: "park", park: "park", school: "park", court: "park", stairs: "park", beach: "park", street: "park", gym: "gym", treadmill: "gym" }; // 2026-12-09 night run 3:37
@@ -3435,6 +3500,10 @@ body.member #blLib { display: none !important; }
     rows.push(["You love", favsOf(a).length ? favsOf(a).map(function (f) { return LABEL[f]; }).join(" + ") + ". Log it and it counts too." : ""]);
     rows.push(["Your fix", strugglesOf(a).length ? strugglesOf(a).map(function (k) { return STRUGGLE_FIX[k]; }).filter(Boolean).join(" ") : ""]);
     rows.push(["Best time", a.time ? TIME_TIP[a.time] : ""]);
+    var dl = listOf(a, "days"), DN3 = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    rows.push(["Your days", dl.length ? (dl.length === 7 ? "Any day" : dl.map(function (d) { return DN3[+d]; }).join(", ")) : ""]);
+    var avl = listOf(a, "avoid");
+    rows.push(["Go easy on", avl.length ? (avl[0] === "none" ? "Nothing, all moves are fine" : avl.length + (avl.length === 1 ? " thing" : " things") + ", moves swapped for safe ones") : ""]);
     return rows;
   }
   function renderPreview() {
@@ -3468,6 +3537,11 @@ body.member #blLib { display: none !important; }
     if (favsOf(a).length) rows.splice(rows.length - 2, 0, ["You love", favsOf(a).map(function (f) { return LABEL[f]; }).join(" + ") + ". Log it on the Workouts page and it counts too."]);
     if (strugglesOf(a).length) rows.push(["Your fix", strugglesOf(a).map(function (k) { return STRUGGLE_FIX[k]; }).filter(Boolean).join(" ")]);
     if (a.time) rows.push(["Best time", TIME_TIP[a.time]]);
+    var DNS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    if (a.days && a.days.length && a.days.length < 7) rows.push(["Your days", a.days.map(function (d) { return DNS[+d]; }).join(", ") + ". Easy days and rest go on the other days."]);
+    if (a.avoid && a.avoid.length) rows.push(["Go easy on", a.avoid.map(function (k) { return { knees: "knees", ankles: "ankles", wrists: "wrists", back: "back", shoulders: "shoulders", nojump: "no jumping", nofloor: "no floor moves", norun: "no running" }[k]; }).join(", ") + ". Those moves get a safe swap."]);
+    var fl = S.fit && S.fit.length ? S.fit[S.fit.length - 1] : null;
+    if (fl && fl.d === todayKey()) rows.push(["Starting point", [fl.pu != null ? fl.pu + " push-ups" : "", fl.sq != null ? fl.sq + " squats" : "", fl.pl != null ? fl.pl + " s plank" : ""].filter(Boolean).join(", ") + ". Retest in 4 weeks."]);
     $("qCard").innerHTML = '<div class="eyebrow">Your plan is ready</div><h2>Your <span class="hl">' + esc(goalsLabel(a)) + '</span> plan</h2>' +
       (a.age ? '<div class="q-built">' + esc(builtFor(a)) + '</div>' : '') +
       '<div class="note">Built from your answers. You can change them anytime.</div>' +
@@ -3481,10 +3555,14 @@ body.member #blLib { display: none !important; }
     if (FB && FB.user) return '<div class="save-plan on">✅ Saved to your account (' + esc(FB.user.displayName || FB.user.email || "you") + ')</div>';
     return '<div class="save-plan"><b>💾 Save your plan to your account</b><span>Sign in so your plan, streak and badges follow you to your phone, iPad and laptop.</span><button class="btn" id="readyIn" type="button">Sign in with Google</button></div>';
   }
+  // Quiz icons (2026-12-16): Lucide line icons (ISC licence) instead of emojis.
+  var QI_P = {"user-round":"<circle cx=\"12\" cy=\"8\" r=\"5\"/> <path d=\"M20 21a8 8 0 0 0-16 0\"/>","circle-slash":"<circle cx=\"12\" cy=\"12\" r=\"10\"/> <line x1=\"9\" x2=\"15\" y1=\"15\" y2=\"9\"/>","flame":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>","biceps-flexed":"<path d=\"M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1\"/> <path d=\"M15 14a5 5 0 0 0-7.584 2\"/> <path d=\"M9.964 6.825C8.019 7.977 9.5 13 8 15\"/>","sprout":"<path d=\"M7 20h10\"/> <path d=\"M10 20c5.5-2.5.8-6.4 3-10\"/> <path d=\"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z\"/> <path d=\"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z\"/>","zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>","dumbbell":"<path d=\"M14.4 14.4 9.6 9.6\"/> <path d=\"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z\"/> <path d=\"m21.5 21.5-1.4-1.4\"/> <path d=\"M3.9 3.9 2.5 2.5\"/> <path d=\"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z\"/>","sparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/> <path d=\"M20 3v4\"/> <path d=\"M22 5h-4\"/> <path d=\"M4 17v2\"/> <path d=\"M5 18H3\"/>","person-standing":"<circle cx=\"12\" cy=\"5\" r=\"1\"/> <path d=\"m9 20 3-6 3 6\"/> <path d=\"m6 8 6 2 6-2\"/> <path d=\"M12 10v4\"/>","brain":"<path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\"/> <path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\"/> <path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\"/> <path d=\"M17.599 6.5a3 3 0 0 0 .399-1.375\"/> <path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\"/> <path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\"/> <path d=\"M19.938 10.5a4 4 0 0 1 .585.396\"/> <path d=\"M6 18a4 4 0 0 1-1.967-.516\"/> <path d=\"M19.967 17.484A4 4 0 0 1 18 18\"/>","moon":"<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>","rainbow":"<path d=\"M22 17a10 10 0 0 0-20 0\"/> <path d=\"M6 17a6 6 0 0 1 12 0\"/> <path d=\"M10 17a2 2 0 0 1 4 0\"/>","medal":"<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\"/> <path d=\"M11 12 5.12 2.2\"/> <path d=\"m13 12 5.88-9.8\"/> <path d=\"M8 7h8\"/> <circle cx=\"12\" cy=\"17\" r=\"5\"/> <path d=\"M12 18v-2h-.5\"/>","footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\"/> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\"/> <path d=\"M16 17h4\"/> <path d=\"M4 13h4\"/>","bed-double":"<path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8\"/> <path d=\"M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4\"/> <path d=\"M12 4v6\"/> <path d=\"M2 18h20\"/>","sofa":"<path d=\"M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3\"/> <path d=\"M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\"/> <path d=\"M4 18v2\"/> <path d=\"M20 18v2\"/> <path d=\"M12 4v9\"/>","leaf":"<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/> <path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>","trees":"<path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\"/> <path d=\"M7 16v6\"/> <path d=\"M13 19v3\"/> <path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\"/>","school":"<path d=\"M14 22v-4a2 2 0 1 0-4 0v4\"/> <path d=\"m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10\"/> <path d=\"M18 5v17\"/> <path d=\"m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6\"/> <path d=\"M6 5v17\"/> <circle cx=\"12\" cy=\"9\" r=\"2\"/>","trophy":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/> <path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/> <path d=\"M4 22h16\"/> <path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"/> <path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"/> <path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/>","trending-up":"<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\"/> <polyline points=\"16 7 22 7 22 13\"/>","waves":"<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/> <path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/> <path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/>","umbrella":"<path d=\"M22 12a10.06 10.06 1 0 0-20 0Z\"/> <path d=\"M12 12v8a2 2 0 0 0 4 0\"/> <path d=\"M12 2v1\"/>","route":"<circle cx=\"6\" cy=\"19\" r=\"3\"/> <path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/> <circle cx=\"18\" cy=\"5\" r=\"3\"/>","activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","luggage":"<path d=\"M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2\"/> <path d=\"M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14\"/> <path d=\"M10 20h4\"/> <circle cx=\"16\" cy=\"20\" r=\"2\"/> <circle cx=\"8\" cy=\"20\" r=\"2\"/>","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/> <circle cx=\"12\" cy=\"14\" r=\"8\"/>","music":"<path d=\"M9 18V5l12-2v13\"/> <circle cx=\"6\" cy=\"18\" r=\"3\"/> <circle cx=\"18\" cy=\"16\" r=\"3\"/>","wind":"<path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\"/> <path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\"/> <path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\"/>","flower-2":"<path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\"/> <circle cx=\"12\" cy=\"8\" r=\"2\"/> <path d=\"M12 10v12\"/> <path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z\"/> <path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z\"/>","bike":"<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"15\" cy=\"5\" r=\"1\"/> <path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>","swords":"<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\"/> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\"/> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\"/> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\"/> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\"/> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\"/> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\"/> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\"/>","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/> <path d=\"M12 17h.01\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/> <polyline points=\"12 6 12 12 16 14\"/>","repeat":"<path d=\"m17 2 4 4-4 4\"/> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/> <path d=\"m7 22-4-4 4-4\"/> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/> <path d=\"m2 2 20 20\"/>","battery-low":"<rect width=\"16\" height=\"10\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\"/> <line x1=\"22\" x2=\"22\" y1=\"11\" y2=\"13\"/> <line x1=\"6\" x2=\"6\" y1=\"11\" y2=\"13\"/>","smartphone":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/> <path d=\"M12 18h.01\"/>","bone":"<path d=\"M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z\"/>","handshake":"<path d=\"m11 17 2 2a1 1 0 1 0 3-3\"/> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\"/> <path d=\"m21 3 1 11h-2\"/> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\"/> <path d=\"M3 4h8\"/>","heart-pulse":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>","hand":"<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>","accessibility":"<circle cx=\"16\" cy=\"4\" r=\"1\"/> <path d=\"m18 19 1-7-6 1\"/> <path d=\"m5 8 3-3 5.5 3-2.36 3.5\"/> <path d=\"M4.24 14.5a5 5 0 0 0 6.88 6\"/> <path d=\"M13.76 17.5a5 5 0 0 0-6.88-6\"/>","volume-x":"<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/> <line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\"/> <line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\"/>","square-dashed":"<path d=\"M5 3a2 2 0 0 0-2 2\"/> <path d=\"M19 3a2 2 0 0 1 2 2\"/> <path d=\"M21 19a2 2 0 0 1-2 2\"/> <path d=\"M5 21a2 2 0 0 1-2-2\"/> <path d=\"M9 3h1\"/> <path d=\"M9 21h1\"/> <path d=\"M14 3h1\"/> <path d=\"M14 21h1\"/> <path d=\"M3 9v1\"/> <path d=\"M21 9v1\"/> <path d=\"M3 14v1\"/> <path d=\"M21 14v1\"/>","ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"m4.9 4.9 14.2 14.2\"/>","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"m9 12 2 2 4-4\"/>","sunrise":"<path d=\"M12 2v8\"/> <path d=\"m4.93 10.93 1.41 1.41\"/> <path d=\"M2 18h2\"/> <path d=\"M20 18h2\"/> <path d=\"m19.07 10.93-1.41 1.41\"/> <path d=\"M22 22H2\"/> <path d=\"m8 6 4-4 4 4\"/> <path d=\"M16 18a4 4 0 0 0-8 0\"/>","backpack":"<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/> <path d=\"M8 10h8\"/> <path d=\"M8 18h8\"/> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\"/> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\"/>","sunset":"<path d=\"M12 10V2\"/> <path d=\"m4.93 10.93 1.41 1.41\"/> <path d=\"M2 18h2\"/> <path d=\"M20 18h2\"/> <path d=\"m19.07 10.93-1.41 1.41\"/> <path d=\"M22 22H2\"/> <path d=\"m16 6-4 4-4-4\"/> <path d=\"M16 18a4 4 0 0 0-8 0\"/>","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/> <path d=\"M21 3v5h-5\"/> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/> <path d=\"M8 16H3v5\"/>"};
+  var QI = {"gender:girl":"user-round","gender:boy":"user-round","gender:skip":"circle-slash","body:fat":"flame","body:muscle":"biceps-flexed","body:gain":"sprout","body:active":"zap","goals:strength":"dumbbell","goals:energy":"zap","goals:confidence":"sparkles","goals:flex":"person-standing","goals:focus":"brain","goals:sleep":"moon","goals:stress":"rainbow","goals:sport":"medal","level:new":"sprout","level:some":"footprints","level:lots":"flame","place:home":"bed-double","place:living":"sofa","place:garden":"leaf","place:park":"trees","place:gym":"dumbbell","place:school":"school","place:court":"trophy","place:stairs":"trending-up","place:pool":"waves","place:beach":"umbrella","place:street":"route","place:treadmill":"activity","place:travel":"luggage","mins:10":"timer","mins:15":"timer","mins:20":"timer","mins:30":"timer","mins:45":"timer","mins:60":"timer","fav:dance":"music","fav:running":"wind","fav:gymfav":"dumbbell","fav:sports":"trophy","fav:yoga":"flower-2","fav:walking":"footprints","fav:cycling":"bike","fav:swimming":"waves","fav:martial":"swords","fav:home":"house","fav:notsure":"circle-help","struggle:time":"clock","struggle:bored":"repeat","struggle:lazy":"sofa","struggle:how":"circle-help","struggle:shy":"eye-off","struggle:motivation":"battery-low","struggle:phone":"smartphone","struggle:sore":"bone","why:proud":"trophy","why:sport":"medal","why:friends":"handshake","why:health":"heart-pulse","why:calm":"rainbow","why:strong":"biceps-flexed","avoid:knees":"bone","avoid:ankles":"footprints","avoid:wrists":"hand","avoid:back":"person-standing","avoid:shoulders":"accessibility","avoid:nojump":"volume-x","avoid:nofloor":"square-dashed","avoid:norun":"ban","avoid:none":"circle-check","time:morning":"sunrise","time:afternoon":"backpack","time:evening":"sunset","time:any":"refresh-cw"};
+  function qIco(q, v) { var n = QI[q + ":" + v]; return n ? '<svg viewBox="0 0 24 24" class="q-svg" aria-hidden="true">' + QI_P[n] + '</svg>' : ""; }
   function optHtml(q, o) {
-    var on = q.id === "fav" ? favsOf(draft).indexOf(o[0]) >= 0 : q.id === "struggle" ? strugglesOf(draft).indexOf(o[0]) >= 0 : q.id === "goals" ? (draft.goals || []).indexOf(o[0]) >= 0 : q.id === "place" ? spotsOf(draft).indexOf(o[0]) >= 0 : draft[q.id] === o[0];
+    var on = q.id === "days" || q.id === "avoid" ? listOf(draft, q.id).indexOf(o[0]) >= 0 : q.id === "fav" ? favsOf(draft).indexOf(o[0]) >= 0 : q.id === "struggle" ? strugglesOf(draft).indexOf(o[0]) >= 0 : q.id === "goals" ? (draft.goals || []).indexOf(o[0]) >= 0 : q.id === "place" ? spotsOf(draft).indexOf(o[0]) >= 0 : draft[q.id] === o[0];
     if (q.type === "age") return '<button class="opt age-opt" data-v="' + o[0] + '" aria-pressed="' + on + '"><b>' + o[1] + '</b></button>';
-    return '<button class="opt" data-v="' + o[0] + '" aria-pressed="' + on + '"><span class="opt-ico" aria-hidden="true">' + o[1] + '</span><b>' + o[2] + '</b><small>' + o[3] + '</small></button>';
+    return '<button class="opt" data-v="' + o[0] + '" aria-pressed="' + on + '"><span class="opt-ico" aria-hidden="true">' + (qIco(q.id, o[0]) || o[1]) + '</span><b>' + o[2] + '</b><small>' + o[3] + '</small></button>';
   }
   function renderQuiz() {
     ready = false;
@@ -3496,7 +3574,7 @@ body.member #blLib { display: none !important; }
     var h = '<div class="eyebrow">Question ' + (qi + 1) + ' of ' + Q.length + (qi >= Q.length - 2 ? ' · Almost done!' : '') + '</div><h2>' + q.q + '</h2>' +
       (q.why ? '<div class="q-why"><b>Why we ask:</b> ' + q.why + '</div>' : '') +
       (multi ? '<div class="q-multi"><span class="q-pill">Pick as many as you want</span><span class="q-picked" id="qPicked">' + (nPick ? nPick + ' picked' : 'None picked yet') + '</span></div>' : '') +
-      '<div class="opts' + (q.type === "age" ? " age-opts" : "") + (q.opts.length > 6 ? " opts-many" : "") + '">';
+      '<div class="opts' + (q.type === "age" ? " age-opts" : "") + (q.opts.length > 6 && q.id !== "days" ? " opts-many" : "") + (q.id === "days" ? " opts-days" : "") + '">';
     q.opts.forEach(function (o) { h += optHtml(q, o); });
     h += "</div>";
     if (q.type === "age" && draft.age) {
@@ -3511,6 +3589,11 @@ body.member #blLib { display: none !important; }
         '<div class="q-ai' + (draft.customNote ? " on" : "") + '" id="qAi" aria-live="polite"></div></div>';
     }
     if (q.type === "nick") { var nr = nickCheck(draft.nick); h += '<div class="q-nick"><p class="note">Friends see this. No real name needed.</p><input class="prof-in" id="qNick" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Like: SunnyRunner" value="' + esc(draft.nick || "") + '" aria-label="Nickname"><p class="onb-err" id="qNickErr"' + (nr.err && (draft.nick || "").trim().length >= 3 ? '>' + esc(nr.err) : ' hidden>') + '</p><button class="linkish q-skip" id="qNickSkip" type="button">Skip for now</button></div>'; }
+    if (q.type === "fit") {
+      var F = draft.fit || {};
+      h += '<div class="q-fit">' + FIT_T.map(function (t) { return '<label class="q-fit-row"><span><b>' + t[1] + '</b><small>' + t[2] + '</small></span><input class="prof-in" type="number" inputmode="numeric" min="0" max="' + t[3] + '" data-fit="' + t[0] + '" value="' + (F[t[0]] != null ? F[t[0]] : "") + '" placeholder="0" aria-label="' + t[1] + '"></label>'; }).join("") +
+        '<button class="btn ghost" type="button" id="qFitClock">Start a 30-second timer</button><p class="note" id="qFitT" aria-live="polite"></p></div>';
+    }
     if (SKIP_Q[q.id] && !answered(q)) h += '<button class="linkish q-skip" id="qSkip" type="button">' + SKIP_Q[q.id][1] + '</button>';
     $("qCard").innerHTML = h;
     if (q.type === "goals" && draft.customNote) $("qAi").textContent = draft.customNote;
@@ -3522,7 +3605,7 @@ body.member #blLib { display: none !important; }
   $("qCard").addEventListener("click", function (e) {
     if (e.target.closest("#qRead")) { readGoal(); return; }
     if (e.target.closest("#qNickSkip")) { draft.nickSkip = true; draft.nick = ""; renderQuiz(); $("qNext").click(); return; }
-    if (e.target.closest("#qSkip")) { var sq = Q[qi], sk = SKIP_Q[sq.id]; if (sq.id === "fav") { draft.favs = [sk[0]]; draft.fav = sk[0]; } else draft[sq.id] = sk[0]; renderQuiz(); $("qNext").click(); return; }
+    if (e.target.closest("#qSkip")) { var sq = Q[qi], sk = SKIP_Q[sq.id]; if (sq.id === "fav") { draft.favs = [sk[0]]; draft.fav = sk[0]; } else if (sq.id === "days") draft.days = ["0", "1", "2", "3", "4", "5", "6"]; else if (sq.id === "avoid") draft.avoid = ["none"]; else if (sq.id === "fit") { draft.fitDone = true; draft.fitSkip = true; } else draft[sq.id] = sk[0]; renderQuiz(); $("qNext").click(); return; }
     if (e.target.closest("#readyIn")) { acctSignIn(); return; }
     var b = e.target.closest(".opt"); if (!b || ready) return;
     var q = Q[qi], v = b.getAttribute("data-v");
@@ -3535,6 +3618,10 @@ body.member #blLib { display: none !important; }
       draft.spots = sp; var bases = sp.map(function (x) { return SPOT_BASE[x]; });
       var ps = ALLP.filter(function (x) { return bases.indexOf(x) >= 0; });
       draft.places = ps; draft.place = ps.length === 1 ? ps[0] : ps.length ? "mix" : "";
+    } else if (q.id === "days" || q.id === "avoid") {
+      var L = listOf(draft, q.id).slice(), at2 = L.indexOf(v);
+      if (at2 >= 0) L.splice(at2, 1); else if (v === "none") L = ["none"]; else { L = L.filter(function (x) { return x !== "none"; }); L.push(v); }
+      draft[q.id] = L;
     } else if (q.id === "fav" || q.id === "struggle") {
       var key = q.id === "fav" ? "favs" : "struggles", list = (q.id === "fav" ? favsOf(draft) : strugglesOf(draft)).slice(), li = list.indexOf(v);
       if (li >= 0) list.splice(li, 1); else list.push(v);
@@ -3542,7 +3629,19 @@ body.member #blLib { display: none !important; }
     } else draft[q.id] = v;
     renderQuiz();
   });
+  var FIT_T = [["pu", "Push-ups in 30 seconds", "Any kind counts: wall, knee or full.", 80], ["sq", "Squats in 30 seconds", "Hips back, chest up.", 80], ["pl", "Plank hold, in seconds", "Knees down is fine. Stop when your form breaks.", 600]];
+  var fitIv = 0;
+  $("qCard").addEventListener("click", function (e) {
+    if (!e.target.closest("#qFitClock")) return;
+    clearInterval(fitIv); var left = 30, el = $("qFitT"); el.textContent = "Go! 30"; try { cdStep(3); } catch (er) {}
+    fitIv = setInterval(function () { left--; if (!$("qFitT")) { clearInterval(fitIv); return; } el.textContent = left > 0 ? left + " seconds left" : "Time! Type how many you did."; if (left <= 0) { clearInterval(fitIv); try { cdStep("Go"); } catch (er) {} } }, 1000);
+  });
   $("qCard").addEventListener("input", function (e) {
+    if (e.target.hasAttribute && e.target.hasAttribute("data-fit")) {
+      var F = draft.fit = draft.fit || {}, k = e.target.getAttribute("data-fit"), v = e.target.value === "" ? null : Math.max(0, Math.min(+e.target.max || 600, Math.round(+e.target.value)));
+      if (v == null || isNaN(v)) delete F[k]; else F[k] = v;
+      draft.fitDone = Object.keys(F).length > 0; draft.fitSkip = false; $("qNext").disabled = !draft.fitDone; return;
+    }
     if (e.target.id !== "qCustom") return;
     draft.custom = e.target.value;
     $("qNext").disabled = !(answered(Q[qi]) || draft.custom.trim());
@@ -3559,7 +3658,9 @@ body.member #blLib { display: none !important; }
     var g = aGoals(draft), oldA = S.answers || {};
     S.answers = { goal: g[0], goals: g, level: draft.level, place: draft.place, places: (draft.places || []).slice(), spots: spotsOf(draft).slice(), mins: +draft.mins, fav: favsOf(draft)[0] || "", favs: favsOf(draft).slice(), struggles: strugglesOf(draft).slice(),
       age: S.birth ? String(birthAge()) : (draft.age || ""), custom: (draft.custom || "").trim().slice(0, 120), customNote: draft.custom && draft.customRead ? draft.customNote || "" : "",
-      customRead: draft.customRead || "", struggle: strugglesOf(draft)[0] || "", time: draft.time || "" };
+      customRead: draft.customRead || "", struggle: strugglesOf(draft)[0] || "", time: draft.time || "",
+      why: draft.why || "", days: listOf(draft, "days").length ? listOf(draft, "days").slice() : null, avoid: listOf(draft, "avoid").filter(function (x) { return x !== "none"; }) };
+    if (draft.fit && !draft.fitSkip && Object.keys(draft.fit).length) { S.fit = (S.fit || []).filter(function (f) { return f.d !== todayKey(); }); S.fit.push(Object.assign({ d: todayKey() }, draft.fit)); }
     S.answers.ageSetOn = oldA.age === S.answers.age && oldA.ageSetOn ? oldA.ageSetOn : todayKey(); // when they told us their age
     if (draft.body && typeof coQuizGoal === "function") try { coQuizGoal(draft.body); } catch (e) {} // body goal stays on the device (novamo.body), not in S
     if (draft.gender && !(S.gender === "other" && draft.gender === "skip")) S.gender = draft.gender;
@@ -4041,8 +4142,31 @@ body.member #blLib { display: none !important; }
     });
     return out;
   }
+  // Full coach step 6: moves the quiz said to go easy on get a safe swap that trains the same area.
+  var CARE_BAD = {
+    knees: function (n) { return spJump(n) || /lunge|squat|step-up|wall sit|pistol|skater|frog|burpee/i.test(n); },
+    ankles: function (n) { return spJump(n) || /sprint|run|calf|skater|fast feet|high knees|butt kicks/i.test(n); },
+    wrists: function (n) { return /push-up|plank|bear crawl|crab|burpee|mountain|down dog|downward|inchworm|tabletop|bird dog|dips/i.test(n); },
+    back: function (n) { return /superman|good morning|deadlift|toe touch|crunch|leg raises|hollow|flutter|burpee|swimmers/i.test(n); },
+    shoulders: function (n) { return /push-up|pike|handstand|overhead|press|bear crawl|up-down|y-t-w|dips|punch/i.test(n); },
+    nojump: spJump, nofloor: function (n) { return spFloor(n); },
+    norun: function (n) { return /run|sprint|fast walk|high knees|butt kicks|fast feet/i.test(n); }
+  };
+  var CARE_SAFE = { g: ["Glute bridge", "Side leg raises", "Standing knee hug", "Calf raises", "Good mornings"], r: ["Wall push-ups", "Arm circles", "Wall angels"], a: ["Dead bug", "Standing cross crunch", "Bird dog", "Plank hold"], b: ["Wall angels", "Bird dog", "Superman"], c: ["March in place", "Standing cross crunch", "Arm circles", "Dance break"], s: ["Hamstring stretch", "Leg swings", "Cat and cow"] };
+  function careBad(n, av) { return av.some(function (k) { return CARE_BAD[k] && CARE_BAD[k](n); }); }
+  function careSwap(moves, band) {
+    var av = (S.answers && S.answers.avoid) || []; if (!av.length) return moves;
+    var out = moves.slice();
+    out.forEach(function (m, i) {
+      if (!m || !careBad(m.name, av)) return;
+      var tag = (BODY[m.name] || "c").charAt(0) || "c", list = (CARE_SAFE[tag] || []).concat(CARE_SAFE.c, CARE_SAFE.s);
+      var pick = list.filter(function (nm) { return MOVE_FIG[nm] && !careBad(nm, av) && !out.some(function (x) { return x && x.name === nm; }); })[0] || list.filter(function (nm) { return MOVE_FIG[nm] && !careBad(nm, av); })[0];
+      if (pick) { var o = moveObj(pick, band); if (m.role) o.role = m.role; out[i] = o; }
+    });
+    return out;
+  }
   function applyNoMat(moves, band) {
-    moves = lvlSwap(moves, band);
+    moves = careSwap(lvlSwap(moves, band), band);
     if (!S.noMat) return moves;
     var out = moves.slice();
     out.forEach(function (m, i) {
@@ -11940,7 +12064,13 @@ body.member #blLib { display: none !important; }
     var g = CB.goal; if (!g || !CO_SHAPE[g.type]) return null;
     now = now || new Date();
     var di = (now.getDay() + 6) % 7, mon = addDays(now, -di), start = g.start || "";
-    var days = CO_SHAPE[g.type].map(function (k, i) { return { k: k, base: k, key: key(addDays(mon, i)), why: "" }; });
+    var shape = CO_SHAPE[g.type].slice(), av = S.answers && S.answers.days;
+    if (av && av.length && av.length < 7) { // step 6: workouts go on the days you picked
+      for (var a0 = 0; a0 < 7; a0++) if (CO_HARD[shape[a0]] && av.indexOf(String(a0)) < 0) {
+        for (var b0 = 0; b0 < 7; b0++) if (av.indexOf(String(b0)) >= 0 && !CO_HARD[shape[b0]]) { var t0 = shape[a0]; shape[a0] = shape[b0]; shape[b0] = t0; break; }
+      }
+    }
+    var days = shape.map(function (k, i) { return { k: k, base: k, key: key(addDays(mon, i)), why: "", off: !!(av && av.length && av.indexOf(String(i)) < 0) }; });
     var carry = [], notes = [];
     for (var i = 0; i < di; i++) {
       var d = days[i];
@@ -11956,7 +12086,7 @@ body.member #blLib { display: none !important; }
     carry.forEach(function (m) {
       for (var j = di + 1; j < 7; j++) {
         var d = days[j], prev = days[j - 1];
-        if (d.base === "easy" && d.k === "easy" && prev.k !== m.k && (j === 6 || days[j + 1].k !== m.k)) {
+        if (d.base === "easy" && d.k === "easy" && !d.off && prev.k !== m.k && (j === 6 || days[j + 1].k !== m.k)) {
           d.k = m.k; d.moved = DN[m.from];
           notes.push((m.today ? "Today's" : DN[m.from] + "'s") + " workout moved to " + DN[j] + ".");
           return;
@@ -12428,9 +12558,14 @@ body.member #blLib { display: none !important; }
     else if (rd && rd.lv === "easy") { f = "Easy day: " + rd.why + ". Gentle moves and a stretch. It still counts for your streak." + (typeof c.sleepH === "number" && c.sleepH < 7 ? " Aim for bed 30 minutes earlier tonight." : ""); btn = '<button class="btn cyan sm cn-go" type="button" data-cn-go="easy">🌙 Start my easy day</button>'; }
     else if (rd && rd.lv === "hard") { f = "You're fully charged ⚡ Go for a harder day: do your " + g + "-minute workout and add a sweat finisher."; btn = '<button class="btn sm cn-go" type="button" data-cn-go="go">🔥 Let\'s go</button>'; }
     else if (ever && st === 0) f = "Comeback day: just 5 minutes restarts your streak.";
+    else if (S.answers && S.answers.days && S.answers.days.length && S.answers.days.indexOf(String((now.getDay() + 6) % 7)) < 0 && !moved(tk)) f = "Today is a day off you picked. Rest, or do a 5-minute stretch to keep your streak.";
     else if (CB.goal && typeof coToday === "function") { var td = coToday(), T0 = CO_DAYT[td]; f = "Your " + CO_GOALS[CB.goal.type].t + " plan says: " + T0[0] + " " + (td === "focus" ? CO_PARTS.filter(function (x) { return x[0] === coFocus(); })[0][2] + " day" : T0[1]) + "."; }
     else f = "Do your " + g + "-minute workout. Start the first move and the rest gets easier.";
     if (now.getDay() === 0 && dn < g) f += " It's Sunday: check your week on Progress.";
+    var WHY_T = { proud: "feel proud of yourself", sport: "be better at your sport", friends: "keep up with your friends", health: "be healthy for life", calm: "feel calmer", strong: "feel strong in your body" };
+    if (S.answers && WHY_T[S.answers.why] && (rd && (rd.lv === "easy") || (ever && st === 0))) f += " Remember why you started: to " + WHY_T[S.answers.why] + ".";
+    var fl = S.fit && S.fit.length ? S.fit[S.fit.length - 1] : null;
+    if (fl && Date.now() - new Date(fl.d + "T12:00:00").getTime() >= 28 * 864e5) f += " It's been 4 weeks since your fitness test. Retake it with Change my answers and see how far you've come.";
     if (!btn && dn < g) btn = '<button class="btn sm cn-go" type="button" data-cn-go="go">▶ Start</button>';
     // 3. One tip, a new one each day
     var doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000), tip = CN_TIPS[doy % CN_TIPS.length];
