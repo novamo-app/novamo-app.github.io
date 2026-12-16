@@ -2781,6 +2781,8 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
       .co-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
       .co-week div { border: var(--line); border-radius: 10px; padding: 6px 2px; text-align: center; font-size: .72rem; background: #fff; }
       .co-week div.on { background: var(--lime); font-weight: 800; }
+      .co-week div.miss { opacity: .45; }
+      .co-week div.mvd { border-style: dashed; border-color: var(--ink, #0B1220); }
       .co-week div span { display: block; font-size: 1.15rem; }
       .co-swap { display: flex; align-items: center; gap: 8px; border: var(--line); border-radius: 14px; padding: 10px; background: #fff; }
       .co-swap b { flex: 1; }
@@ -11712,7 +11714,49 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     gain: ["focus", "rest", "focus", "core", "focus", "easy", "rest"]
   };
   var CO_DAYT = { sweat: ["🔥", "Sweat circuit"], focus: ["🏋️", "Body-part day"], core: ["🎯", "Core day"], easy: ["🚶", "Easy day: walk + stretch"], rest: ["😴", "Rest day"] };
-  function coToday() { var g = CB.goal; if (!g) return null; var d = (new Date().getDay() + 6) % 7; return CO_SHAPE[g.type][d]; }
+  // Full coach steps 8 + 14: the week plan balances cardio, strength, core and rest, then adapts by itself.
+  // Missed workout -> moves to the next easy day (never doubled up); tired/sore/short sleep today -> easy day, workout moves later;
+  // 3 weeks with the 7-day weight average flat -> a plateau: one extra round on workouts this week.
+  var CO_HARD = { sweat: 1, focus: 1, core: 1 };
+  function coWeek(now) {
+    var g = CB.goal; if (!g || !CO_SHAPE[g.type]) return null;
+    now = now || new Date();
+    var di = (now.getDay() + 6) % 7, mon = addDays(now, -di), start = g.start || "";
+    var days = CO_SHAPE[g.type].map(function (k, i) { return { k: k, base: k, key: key(addDays(mon, i)), why: "" }; });
+    var carry = [], notes = [];
+    for (var i = 0; i < di; i++) {
+      var d = days[i];
+      if (CO_HARD[d.k] && d.key >= start && !moved(d.key)) { d.missed = true; carry.push({ k: d.k, from: i }); }
+    }
+    var c = (S.checkins && S.checkins[days[di].key]) || {}, rd = typeof coReady === "function" ? coReady(c) : null;
+    if (rd && (rd.lv === "easy" || rd.lv === "pain") && CO_HARD[days[di].k]) {
+      carry.unshift({ k: days[di].k, from: di, today: true });
+      days[di].k = "easy"; days[di].why = rd.lv === "pain" ? "something hurts" : rd.why;
+      notes.push("Today is an easy day because " + days[di].why + ".");
+    }
+    var DN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    carry.forEach(function (m) {
+      for (var j = di + 1; j < 7; j++) {
+        var d = days[j], prev = days[j - 1];
+        if (d.base === "easy" && d.k === "easy" && prev.k !== m.k && (j === 6 || days[j + 1].k !== m.k)) {
+          d.k = m.k; d.moved = DN[m.from];
+          notes.push((m.today ? "Today's" : DN[m.from] + "'s") + " workout moved to " + DN[j] + ".");
+          return;
+        }
+      }
+      notes.push(m.today ? "No need to make today's workout up." : "Missed " + DN[m.from] + "? No catch-up needed. We don't double up.");
+    });
+    var pl = coPlateau(now);
+    if (pl) notes.push("Your weight has held for 3 weeks. That's normal. This week every workout gets one extra round.");
+    return { days: days, di: di, notes: notes, plateau: pl };
+  }
+  function coPlateau(now) {
+    var g = CB.goal; if (!g || g.type === "muscle" || !CB.log) return false;
+    var a = coAvg(key(now || new Date()), "w"), b = coAvg(key(addDays(now || new Date(), -21)), "w");
+    if (a == null || b == null || (g.start && key(addDays(now || new Date(), -21)) < g.start)) return false;
+    return Math.abs(a - b) < 0.2;
+  }
+  function coToday() { var w = coWeek(); return w ? w.days[w.di].k : null; }
   function coPick(list, n, seed) { var a = list.slice(), out = []; var x = seed; while (a.length && out.length < n) { x = (x * 9301 + 49297) % 233280; out.push(a.splice(x % a.length, 1)[0]); } return out; }
   function coBlock(kind) {
     var lean = coParts("lean"), noLeg = lean.indexOf("legs") >= 0, seed = +todayKey().replace(/-/g, "") % 233280;
@@ -11726,6 +11770,7 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     }
     names = names.filter(function (m) { return MOVE_FIG[m]; });
     rounds = Math.max(2, Math.min(4, Math.round(mins * 60 / (names.length * (work + rest)))));
+    if (coPlateau()) rounds = Math.min(5, rounds + 1);
     var one = names.map(function (m) { return { name: m, tip: coTip(m), fig: MOVE_FIG[m] || "jack" }; }), moves = [];
     for (var r = 0; r < rounds; r++) moves = moves.concat(one.map(function (m) { return { name: m.name, tip: m.tip, fig: m.fig }; }));
     try { moves = applyNoMat(moves, ageBand(S.answers || {})); } catch (e) {}
@@ -11884,12 +11929,13 @@ body.member.hd-wopen .hd-slot #homeWater:not([hidden]) { display: block; }
     h += coTodoHtml();
     // 2. Today's workout
     var td = coToday(), T0 = CO_DAYT[td], fo = coFocus(), foName = nm(fo);
-    var wk = CO_SHAPE[g.type], dn = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], di = (new Date().getDay() + 6) % 7;
+    var cw = coWeek(), wk = cw.days.map(function (d) { return d.k; }), dn = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], di = cw.di;
     h += '<div class="card stack co-card"><div class="eyebrow">Today · Week ' + (coWeekNo() + 1) + ' focus: ' + foName + '</div><h3>' + T0[0] + ' ' + (td === "focus" ? foName + " day" : T0[1]) + '</h3>';
     if (td !== "easy" && td !== "rest") { var b = coBlock(td); h += '<p class="co-sub" style="margin:0">' + b.names.join(" · ") + '<br>' + b.rounds + ' rounds · ' + b.work + 's on / ' + b.rest + 's rest' + (td === "sweat" ? ' · ' + coSweatLvl()[2] + ' · get sweaty 💦' : '') + '</p><button class="btn" type="button" data-co-start="' + td + '">▶ Start</button>' + (td === "sweat" ? '<button class="btn ghost" type="button" id="coTabata">⚡ 4-min Tabata finisher <small style="font-weight:500">(after the circuit: 20s all out, 10s rest × 8)</small></button><p class="co-sub" style="margin:0">Level goes up every 2 weeks: more work, less rest. You\'re getting fitter 💪</p>' : ''); }
     else if (td === "easy") h += '<p class="co-sub" style="margin:0">A 20-minute walk or a stretch. Recovery is part of the plan.</p><button class="btn ghost" type="button" data-co-start="easy">🚶 Go to my plan</button>';
     else h += '<p class="co-sub" style="margin:0">Muscles grow while you rest 😴 Want to move anyway? Do a short core workout.</p><button class="btn ghost" type="button" data-co-start="core">🎯 Core instead</button>';
-    h += '<div class="co-week">' + wk.map(function (k, i) { return '<div class="' + (i === di ? "on" : "") + '"><span>' + CO_DAYT[k][0] + '</span>' + dn[i] + '</div>'; }).join("") + '</div>';
+    h += '<div class="co-week">' + wk.map(function (k, i) { var d = cw.days[i], t = CO_DAYT[k][1] + (d.moved ? ", moved from " + d.moved : "") + (d.missed ? ", missed" : ""); return '<div class="' + (i === di ? "on" : "") + (d.missed ? " miss" : "") + (d.moved ? " mvd" : "") + '" title="' + t + '" aria-label="' + dn[i] + ': ' + t + '"><span>' + CO_DAYT[k][0] + '</span>' + dn[i] + '</div>'; }).join("") + '</div>';
+    if (cw.notes.length) h += '<p class="co-sub co-adapt" style="margin:0">' + cw.notes.map(esc).join(" ") + '</p>';
     var nextF = [1, 2, 3].map(function (n) { return nm(coFocus(coWeekNo() + n)); });
     h += '<p class="co-sub" style="margin:0">Next weeks: ' + nextF.join(" → ") + (lean.indexOf("legs") >= 0 ? ' · 🦵 legs: no heavy leg moves' : '') + '</p></div>';
     // 3. Today's numbers
