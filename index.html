@@ -2312,14 +2312,38 @@ body:not(.member) #vWelcome .why b { font-size: clamp(30px, 8vw, 52px); }
 .card.inv { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
 .card.inv h2 { margin: 4px 0 4px; }
 .card.inv p { margin: 0; }
+/* round 4 (2026-12-16): one-word logo with the bolt mark, guest top bar, kinetic hero, cartoon story scene */
+.logo, .side-logo { display: inline-flex; align-items: center; gap: 8px; }
+.logo-mark { width: 30px; height: 30px; flex: none; display: block; }
+.logo b, .side-logo b { font: inherit; letter-spacing: inherit; color: inherit; }
+.top-guest { display: none; gap: 8px; align-items: center; margin-left: auto; }
+.top-guest button { white-space: nowrap; min-height: 40px; padding: 0 14px; border-radius: 12px; font: 700 15px var(--body, Inter), sans-serif; cursor: pointer; touch-action: manipulation; }
+.tg-in { background: transparent; border: 1px solid #DDDDE3; color: #1C2024; }
+.tg-go { background: #D4FF3A; border: 0; color: #1C2024; }
+.top-guest button:focus-visible { outline: 3px solid #12A594; outline-offset: 2px; }
+body:not(.member):has(#vWelcome:not([hidden])) .top-guest { display: flex; }
+body:not(.member):has(#vWelcome:not([hidden])) header.top { background: rgba(246,247,241,.86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid #DDDDE3; box-shadow: none; }
+body:not(.member):has(#vWelcome:not([hidden])) header.top .logo { font: 900 22px/1 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.03em; color: #1C2024; }
+body:not(.member):has(#vWelcome:not([hidden])) header.top .bolt-pill, body:not(.member):has(#vWelcome:not([hidden])) header.top .streak-pill { display: none !important; }
+@media (max-width: 420px) { .top-guest button { padding: 0 10px; font-size: 14px; } body:not(.member):has(#vWelcome:not([hidden])) header.top .logo { font-size: 19px; } .logo-mark { width: 26px; height: 26px; } }
+@media (max-width: 340px) { .tg-in { display: none; } }
+.bl-head { font: 900 clamp(44px, 11vw, 120px)/.9 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.045em; margin: 16px 0 8px; color: var(--bl-ink); }
+.bl-rot { display: inline-block; background: var(--bl-lime); padding: 0 .12em; border-radius: .12em; }
+.bl-rot.in { animation: blRise .6s cubic-bezier(.2,.8,.2,1) both; }
+.bl-scene { position: relative; width: min(440px, 100%); }
+.bl-svg { width: 100%; height: auto; display: block; overflow: visible; max-height: 40svh; }
+.bl-scene .bl-badge { right: 4%; top: 0; }
+@media (min-width: 900px) { .bl-scene { width: 460px; } .bl-svg { max-height: 52svh; } }
+@media (prefers-reduced-motion: reduce) { .bl-rot.in { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .bll-track { animation: none; } .bll-row { overflow-x: auto; } .bll-rise { opacity: 1; transform: none; transition: none; } .bll-cat .bll-bar i, .bll-btn2 { transition: none; } }
 </style>
 
 <header class="top wrap">
-  <div class="logo">NOVA<span>MO</span></div>
+  <div class="logo"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="#D4FF3A"/><path d="M35 10 16 36h13l-3 18 20-27H33z" fill="#1C2024"/></svg><b>NOVAMO</b></div>
   <button class="bolt-pill" type="button" id="boltPill" data-shop aria-label="Bolts and shop">⚡<span id="boltNum">0</span></button>
   <div class="streak-pill" id="topStreak" aria-label="Streak"><i class="flame"></i><span id="topStreakNum">0</span></div>
   <button class="me-btn" type="button" data-me-btn aria-label="My profile and settings"></button>
+  <div class="top-guest"><button type="button" class="tg-in" data-bl-signin>Sign in</button><button type="button" class="tg-go" data-bl-start>Start free</button></div>
 </header>
 
 <main class="wrap">
@@ -2341,10 +2365,10 @@ body:not(.member) #vWelcome .why b { font-size: clamp(30px, 8vw, 52px); }
       <symbol id="bl-cube" viewBox="-20 -23 40 46"><path d="M0-22 19-11 0 0-19-11Z" fill="#EFFFB0"/><path d="M-19-11 0 0V22L-19 11Z" fill="#D4FF3A"/><path d="M19-11 0 0V22L19 11Z" fill="#A8D12A"/><path d="M0 0V22" stroke="#fff" stroke-opacity=".5"/></symbol>
     </svg>
     <div id="blHero">
-      <div class="bl-tag"><span class="bl-dot"></span>Free fitness for teens 13+</div>
-      <h1 class="bl-word" aria-label="Novamo"><span>NOV</span><span class="bl-cubes" aria-hidden="true"><svg viewBox="0 0 120 120" id="blCubes"></svg></span><span>MO</span></h1>
+      <div class="bl-tag"><span class="bl-dot"></span>Free personal coach for teens 13+</div>
+      <h1 class="bl-head">Your coach to get <span class="bl-rot in" id="blRot">stronger</span></h1>
       <div class="bl-sub">
-        <p>Tiny workouts, real food and a coach that cheers for you. Scroll to watch who you're becoming. <button class="bl-signin" type="button" id="blSignIn">Have an account? Sign in</button></p>
+        <p>Workouts, food, sleep and tracking in one free app for teens 13+. Scroll to watch two teens change in 30 days.</p>
         <div class="bl-nums"><div><b>5 min</b><span>to start</span></div><div><b>RM0</b><span>always free</span></div><div><b>30</b><span>days to Novamo 30</span></div></div>
       </div>
     </div>
@@ -2487,7 +2511,7 @@ body:not(.member) #vWelcome .why b { font-size: clamp(30px, 8vw, 52px); }
 
     <section id="blPath" aria-label="Who you become with Novamo">
       <div class="bl-sky" aria-hidden="true"><div class="bl-stage" id="blStage"></div></div>
-      <div class="bl-chap bl-intro"><div><h2>Watch yourself get better.</h2><p>Scroll from day 1 to day 30.</p></div></div>
+      <div class="bl-chap"><div class="bl-box on"><h3>Watch them get better.</h3><p>Day 0: tired and slouching on the way to school. Keep scrolling.</p></div></div>
     </section>
     <div id="blEnd">
       <h2>That's you, day 30.</h2>
@@ -3146,7 +3170,7 @@ body:not(.member) #vWelcome .why b { font-size: clamp(30px, 8vw, 52px); }
 </main>
 
 <nav class="tabs" id="tabs" hidden>
-  <div class="side-logo">NOVA<span>MO</span></div>
+  <div class="side-logo"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="#D4FF3A"/><path d="M35 10 16 36h13l-3 18 20-27H33z" fill="#1C2024"/></svg><b>NOVAMO</b></div>
   <div class="in">
     <button id="tabHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span>Home</span></button>
     <button id="tabToday" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Workouts</span></button>
@@ -12643,61 +12667,113 @@ body:not(.member) #vWelcome .why b { font-size: clamp(30px, 8vw, 52px); }
 </script>
 
 <script>
-/* Bloom welcome: wordmark cubes + "watch yourself get better" (one figure that grows stronger, chapter by chapter, as you scroll; guests only) */
+/* Bloom welcome: "Watch yourself get better" = a cartoon story (2026-12-16, Yvonne): two teens start slouched, then move, track and swap food every day,
+   and stand taller, get stronger and happier, until friends gather round. Drawn as flat SVG from a few body numbers, tweened as you scroll (guests only). */
 (function () {
   var path = document.getElementById("blPath"), stage = document.getElementById("blStage");
   if (!path || !stage) return;
   var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-  // [icon, day label, title, text, figure, streak, minutes, strength, energy, confidence]
+  // [icon, day label, title, text, streak, minutes, strength, energy, confidence]
   var chaps = [
-    ["bl-play", "Day 1", "Start tiny", "5-minute plans made for you. Easy days count.", "march", 1, 5, 12, 15, 10],
-    ["bl-cam", "Day 3", "Get coached", "Camera Coach counts reps and checks your form.", "squat", 3, 20, 22, 26, 22],
-    ["bl-leaf", "Day 7", "Eat smart", "Easy swaps and a clear daily calorie target.", "jack", 7, 60, 36, 44, 38],
-    ["bl-flame", "Day 14", "Keep the streak", "Streaks, points and a weekly league with friends.", "lunge", 14, 150, 54, 60, 56],
-    ["bl-medal", "Day 30", "Earn Novamo 30", "30 days of showing up, and a badge to prove it.", "starjump", 30, 330, 74, 78, 80],
-    ["bl-target", "Your goal", "Meet the new you", "Stronger, more energy, more confident.", "power", 30, 330, 90, 92, 96]
+    ["bl-play", "Day 1", "Start tiny", "5-minute plans made for you. Easy days count.", 1, 5, 12, 15, 10],
+    ["bl-cam", "Day 3", "Get coached", "Camera Coach counts reps and checks your form.", 3, 20, 22, 26, 22],
+    ["bl-leaf", "Day 7", "Eat smart", "Easy swaps and a clear daily calorie target.", 7, 60, 36, 44, 38],
+    ["bl-flame", "Day 14", "Keep the streak", "Track every day. Streaks, points and a weekly league.", 14, 150, 54, 60, 56],
+    ["bl-medal", "Day 30", "Earn Novamo 30", "30 days of showing up, and a badge to prove it.", 30, 330, 74, 78, 80],
+    ["bl-target", "Your goal", "You made it", "Standing tall, stronger and happier. Your friends noticed.", 30, 330, 90, 92, 96]
   ];
   path.insertAdjacentHTML("beforeend", chaps.map(function (c, i) {
     return '<div class="bl-chap"><div class="bl-box" data-i="' + i + '"><div class="bl-k"><i><svg class="bl-ico"><use href="#' + c[0] + '"/></svg></i>' + c[1] + ' · ' + (i + 1) + ' of 6</div><h3>' + c[2] + '</h3><p>' + c[3] + '</p><div class="bl-meter"><i data-w="' + Math.round((i + 1) / 6 * 100) + '%"></i></div></div></div>';
   }).join(""));
-  var cz = [[60,30],[40,42],[80,42],[60,54],[20,54],[100,54],[40,66],[80,66],[60,78]], cub = document.getElementById("blCubes");
-  if (cub) cub.innerHTML = cz.map(function (p, i) { return '<use class="bl-cube" style="--i:' + i + '" href="#bl-cube" x="' + (p[0] - 20) + '" y="' + (p[1] - 23) + '" width="40" height="46"/>'; }).join("");
-  // ONE quiz (2026-12-16, Yvonne): for guests the birthday + quiz card lives at the end of the story ("That's you, day 30."); members get it back in its old place
+  // ONE quiz (2026-12-16, Yvonne): for guests the birthday + quiz card lives at the end of the story; members get it back in its old place
   var card = document.getElementById("ageCard"), spot = document.getElementById("blQuizSpot"), home = card && document.createComment("ageCard home");
   if (card && spot) {
     card.parentNode.insertBefore(home, card);
     var place = function () { var m = document.body.classList.contains("member"); if (!m && card.parentNode !== spot) spot.appendChild(card); else if (m && card.previousSibling !== home) home.parentNode.insertBefore(card, home.nextSibling); };
     place(); new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
-  var si = document.getElementById("blSignIn");
-  if (si) si.addEventListener("click", function () { var b = document.getElementById("acctHome"); if (b) b.click(); });
-  // the stage: day label, a ring that fills, you (now) in front of you (day 1) as a faint shadow, and 3 bars
-  var fig = window.__nvFig || function () { return ""; }, C = 2 * Math.PI * 46;
-  stage.innerHTML = '<div class="bl-day"><small>You, on</small><b id="blDay">Day 0</b></div>' +
-    '<div class="bl-you"><svg class="bl-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="bl-ring-t"/><circle cx="50" cy="50" r="46" class="bl-ring-a" id="blArc" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/></svg>' +
-    '<div class="bl-aura"></div><div class="bl-badge" id="blBadge"></div><div class="bl-ghost">' + fig("march", 2, true) + '</div><div class="bl-me" id="blMe">' + fig("march", 2.4, true) + '</div></div>' +
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-bl-signin]")) { var b = document.getElementById("acctHome"); if (b) b.click(); }
+    if (e.target.closest("[data-bl-start]")) { var a = document.getElementById("ageCard"), m = document.getElementById("bdM"); if (a) a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); if (m) setTimeout(function () { try { m.focus({ preventScroll: true }); } catch (x) {} }, reduce ? 0 : 500); }
+  });
+  // rotating word in the hero
+  var rw = document.getElementById("blRot"), words = ["stronger", "fitter", "healthier", "happier"], wi = 0;
+  if (rw && !reduce) setInterval(function () { if (document.hidden) return; wi = (wi + 1) % words.length; rw.classList.remove("in"); void rw.offsetWidth; rw.textContent = words[wi]; rw.classList.add("in"); }, 2200);
+
+  // ---------- the cartoon people ----------
+  // body numbers 0..1: slouch, belly, shoulders, arms (muscle), smile (-1..1), cheer (arms up)
+  var SL = [1, .8, .55, .35, .15, 0], SM = [-.5, -.1, .3, .5, .8, 1], CH = [0, 0, 0, 0, .25, 1];
+  var A = { sex: "girl", skin: "#F2C9A5", hair: "#2B1E16", shirt: "#7C66DC", pants: "#2E3440", belly: [1, .95, .85, .7, .55, .45], sh: [.15, .22, .32, .44, .55, .62], arm: [.1, .2, .32, .46, .6, .72] };
+  var B = { sex: "boy", skin: "#C98E62", hair: "#15110E", shirt: "#12A594", pants: "#3A3F4B", belly: [0, 0, .05, .1, .15, .2], sh: [0, .1, .26, .44, .64, .8], arm: [0, .14, .3, .5, .7, .86] };
+  var F = [ // friends who gather round at the end
+    { sex: "girl", skin: "#E8B48C", hair: "#6B3E26", shirt: "#FFC53D", pants: "#2E3440", x: -128, s: .72 },
+    { sex: "boy", skin: "#F0C7A2", hair: "#3B2A1E", shirt: "#E54666", pants: "#2E3440", x: 128, s: .72 },
+    { sex: "boy", skin: "#8D5A3B", hair: "#0E0B09", shirt: "#3E63DD", pants: "#2E3440", x: -60, s: .6, back: 1 },
+    { sex: "girl", skin: "#D9A27A", hair: "#1A1A1A", shirt: "#46A758", pants: "#2E3440", x: 60, s: .6, back: 1 }
+  ];
+  function f1(n) { return Math.round(n * 10) / 10; }
+  function person(c, p, x, s, op) {
+    // p: { sl, be, sh, ar, sm, ch }; origin at the feet, y goes up (negative)
+    var lw = 15 + p.be * 7, lx = 9 + p.be * 5, ww = 19 + p.be * 15, sw = 23 + p.sh * 11, at = 10 + p.ar * 7, hipY = -108, shY = -186;
+    var tilt = p.sl * 8, nod = p.sl * 11, girl = c.sex === "girl";
+    var leg = function (sx) { return '<path d="M' + f1(sx * lx) + ',' + hipY + ' L' + f1(sx * (lx + 1)) + ',-10" stroke="' + c.pants + '" stroke-width="' + f1(lw) + '" stroke-linecap="round"/><ellipse cx="' + f1(sx * (lx + 3)) + '" cy="-5" rx="13" ry="6.5" fill="#1C2024"/>'; };
+    var torso = 'M' + f1(-ww) + ',' + (hipY + 4) + ' Q' + f1(-ww - 5 - p.be * 4) + ',-150 ' + f1(-sw) + ',' + (shY + 6) + ' Q' + f1(-sw + 1) + ',' + (shY - 4) + ' ' + f1(-sw + 11) + ',' + (shY - 4) +
+      ' L' + f1(sw - 11) + ',' + (shY - 4) + ' Q' + f1(sw - 1) + ',' + (shY - 4) + ' ' + f1(sw) + ',' + (shY + 6) + ' Q' + f1(ww + 5 + p.be * 4) + ',-150 ' + f1(ww) + ',' + (hipY + 4) + ' Z';
+    var arm = function (sx) {
+      var x0 = sx * (sw - 5), y0 = shY + 4, hx = sx * (sw + 3 + p.be * 3) + sx * p.ch * 16, hy = -110 + p.ch * (-150), ex = (x0 + hx) / 2 + sx * (4 + p.ch * 10), ey = (y0 + hy) / 2;
+      return '<path d="M' + f1(x0) + ',' + y0 + ' Q' + f1(ex) + ',' + f1(ey) + ' ' + f1(hx) + ',' + f1(hy) + '" fill="none" stroke="' + c.skin + '" stroke-width="' + f1(at) + '" stroke-linecap="round"/>' +
+        '<path d="M' + f1(x0) + ',' + y0 + ' L' + f1(x0 + (ex - x0) * .55) + ',' + f1(y0 + (ey - y0) * .55) + '" stroke="' + c.shirt + '" stroke-width="' + f1(at + 4) + '" stroke-linecap="round"/>' +
+        (p.ar > .45 ? '<path d="M' + f1(x0 + (ex - x0) * .55 + sx * 2) + ',' + f1(y0 + (ey - y0) * .7) + ' q' + f1(sx * 4) + ',6 0,12" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2" stroke-linecap="round"/>' : '');
+    };
+    var hy = shY - 32, mouthY = hy + 11, sm = p.sm;
+    var hairBack = girl ? '<path d="M-23,' + (hy - 2) + ' Q-30,' + (hy + 30) + ' -14,' + (hy + 34) + ' L14,' + (hy + 34) + ' Q30,' + (hy + 30) + ' 23,' + (hy - 2) + ' Z" fill="' + c.hair + '"/>' : '';
+    var hairTop = girl ? '<path d="M-25,' + (hy + 2) + ' Q-26,' + (hy - 28) + ' 0,' + (hy - 27) + ' Q26,' + (hy - 28) + ' 25,' + (hy + 2) + ' Q12,' + (hy - 12) + ' -8,' + (hy - 10) + ' Q-18,' + (hy - 8) + ' -25,' + (hy + 2) + ' Z" fill="' + c.hair + '"/>'
+      : '<path d="M-24,' + (hy - 2) + ' Q-24,' + (hy - 27) + ' 0,' + (hy - 27) + ' Q24,' + (hy - 27) + ' 24,' + (hy - 2) + ' Q20,' + (hy - 13) + ' 6,' + (hy - 14) + ' Q-12,' + (hy - 15) + ' -24,' + (hy - 2) + ' Z" fill="' + c.hair + '"/>';
+    var eyeY = hy + 1 + p.sl * 3;
+    var face = '<circle cx="-8.5" cy="' + f1(eyeY) + '" r="2.6" fill="#1C2024"/><circle cx="8.5" cy="' + f1(eyeY) + '" r="2.6" fill="#1C2024"/>' +
+      '<circle cx="-14" cy="' + (hy + 8) + '" r="3.6" fill="#FF8FA3" opacity="' + f1(.15 + Math.max(0, sm) * .35) + '"/><circle cx="14" cy="' + (hy + 8) + '" r="3.6" fill="#FF8FA3" opacity="' + f1(.15 + Math.max(0, sm) * .35) + '"/>' +
+      '<path d="M-6,' + mouthY + ' Q0,' + f1(mouthY + sm * 6) + ' 6,' + mouthY + '" fill="none" stroke="#1C2024" stroke-width="2.3" stroke-linecap="round"/>';
+    var upper = '<g transform="rotate(' + f1(tilt) + ' 0 ' + hipY + ')">' + arm(-1) + '<path d="' + torso + '" fill="' + c.shirt + '"/>' + arm(1) +
+      '<g transform="rotate(' + f1(nod) + ' 0 ' + (shY - 4) + ')"><rect x="-6" y="' + (shY - 14) + '" width="12" height="14" rx="4" fill="' + c.skin + '"/>' + hairBack + '<circle cx="0" cy="' + hy + '" r="24" fill="' + c.skin + '"/>' + hairTop + face + '</g></g>';
+    return '<g transform="translate(' + f1(x) + ' 0) scale(' + s + ')" opacity="' + f1(op) + '"><ellipse cx="0" cy="0" rx="' + f1(ww + 14) + '" ry="6" fill="rgba(28,32,36,.08)"/>' + leg(-1) + leg(1) + upper + '</g>';
+  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function target(c, i) { var k = Math.max(0, i); return { sl: SL[k], be: c.belly[k], sh: c.sh[k], ar: c.arm[k], sm: i < 0 ? -.6 : SM[k], ch: i < 0 ? 0 : CH[k] }; }
+  stage.innerHTML = '<div class="bl-day"><small>Their story</small><b id="blDay">Day 0</b></div>' +
+    '<div class="bl-scene"><div class="bl-badge" id="blBadge"></div><svg class="bl-svg" id="blSvg" viewBox="-200 -300 400 315" role="img" aria-label="Two teens who get stronger and happier"></svg></div>' +
     '<div class="bl-stats"><div class="bl-chips"><span>Streak <b id="blS">0</b> days</span><span><b id="blM">0</b> min moved</span></div>' +
     ["Strength", "Energy", "Confidence"].map(function (n, i) { return '<div class="bl-bar"><span>' + n + '</span><i><em id="blB' + i + '"></em></i><b id="blN' + i + '">0</b></div>'; }).join("") + '</div>';
-  var cur = -2, shown = [0, 0, 0, 0, 0], goal = [0, 0, 0, 0, 0], ticking = false;
-  function tick() {
-    var moving = false;
-    for (var k = 0; k < 5; k++) { var d = goal[k] - shown[k]; if (Math.abs(d) > .4 && !reduce) { shown[k] += d * .12; moving = true; } else shown[k] = goal[k]; }
-    document.getElementById("blS").textContent = Math.round(shown[0]); document.getElementById("blM").textContent = Math.round(shown[1]);
-    for (var j = 0; j < 3; j++) { document.getElementById("blN" + j).textContent = Math.round(shown[j + 2]); document.getElementById("blB" + j).style.width = shown[j + 2] + "%"; }
-    if (moving) requestAnimationFrame(tick); else ticking = false;
+  var svg = document.getElementById("blSvg"), cur = -2, pa = target(A, -1), pb = target(B, -1), ta = pa, tb = pb, fo = 0, tfo = 0, fo2 = 0, tfo2 = 0;
+  var shown = [0, 0, 0, 0, 0], goal = [0, 0, 0, 0, 0], running = false, t0 = 0;
+  function draw(t) {
+    var bob = reduce ? 0 : Math.sin(t / 420) * 2.2, h = '';
+    // friends behind, then the two teens
+    F.forEach(function (f, j) { var o = j < 1 ? Math.max(fo, fo2) : fo; if (o > .02) h += person(f, { sl: 0, be: .2, sh: .4, ar: .4, sm: 1, ch: .8 + Math.sin(t / 300 + j) * .2 * (reduce ? 0 : 1) }, f.x * (f.back ? 1 : 1), f.s, o * (f.back ? .55 : .9)); });
+    h += '<g transform="translate(0 ' + f1(bob) + ')">' + person(A, pa, -46, 1, 1) + '</g><g transform="translate(0 ' + f1(-bob) + ')">' + person(B, pb, 52, 1, 1) + '</g>';
+    if (fo > .5 && !reduce) for (var k = 0; k < 14; k++) { var a = k * 2.4 + t / 900, r = 120 + (k % 3) * 18; h += '<rect x="' + f1(Math.cos(a) * r) + '" y="' + f1(-220 + Math.sin(a * 1.3) * 60) + '" width="6" height="10" rx="2" fill="' + ["#D4FF3A", "#FFC53D", "#7CE2FE", "#FF8FA3"][k % 4] + '" opacity="' + f1(fo * .8) + '" transform="rotate(' + f1(a * 57) + ' ' + f1(Math.cos(a) * r) + ' ' + f1(-220 + Math.sin(a * 1.3) * 60) + ')"/>'; }
+    svg.innerHTML = h;
   }
+  function step(t) {
+    var k = reduce ? 1 : .07, moving = false;
+    [["sl"], ["be"], ["sh"], ["ar"], ["sm"], ["ch"]].forEach(function (q) { q = q[0]; var d1 = ta[q] - pa[q], d2 = tb[q] - pb[q]; if (Math.abs(d1) > .002 || Math.abs(d2) > .002) moving = true; pa[q] = lerp(pa[q], ta[q], k); pb[q] = lerp(pb[q], tb[q], k); });
+    if (Math.abs(tfo - fo) > .01 || Math.abs(tfo2 - fo2) > .01) moving = true; fo = lerp(fo, tfo, k); fo2 = lerp(fo2, tfo2, k);
+    for (var j = 0; j < 5; j++) { var d = goal[j] - shown[j]; if (Math.abs(d) > .4 && !reduce) { shown[j] += d * .12; moving = true; } else shown[j] = goal[j]; }
+    document.getElementById("blS").textContent = Math.round(shown[0]); document.getElementById("blM").textContent = Math.round(shown[1]);
+    for (var n = 0; n < 3; n++) { document.getElementById("blN" + n).textContent = Math.round(shown[n + 2]); document.getElementById("blB" + n).style.width = shown[n + 2] + "%"; }
+    draw(t);
+    if ((vis && !reduce) || moving) requestAnimationFrame(step); else running = false;
+  }
+  function kick() { if (!running) { running = true; requestAnimationFrame(step); } }
   function set(i) {
     if (i === cur) return; cur = i;
-    var c = chaps[i] || null, lv = c ? (i + 1) / chaps.length : 0;
-    stage.style.setProperty("--lv", lv.toFixed(2)); stage.classList.toggle("bl-has-past", i > 0);
+    var c = chaps[i] || null;
+    ta = target(A, i); tb = target(B, i); pa = Object.assign({}, pa); pb = Object.assign({}, pb); tfo = i === 5 ? 1 : 0; tfo2 = i === 4 ? .9 : 0;
     var dl = document.getElementById("blDay"); dl.textContent = c ? c[1] : "Day 0"; dl.classList.remove("bl-roll"); void dl.offsetWidth; dl.classList.add("bl-roll");
-    var me = document.getElementById("blMe"); me.innerHTML = fig(c ? c[4] : "march", 2.4 - lv * .9, reduce || !c); me.classList.remove("bl-pop"); void me.offsetWidth; me.classList.add("bl-pop");
-    document.getElementById("blArc").setAttribute("stroke-dashoffset", (C * (1 - lv)).toFixed(1));
     var bg = document.getElementById("blBadge"); bg.innerHTML = c ? '<svg class="bl-ico"><use href="#' + c[0] + '"/></svg>' : ""; bg.classList.toggle("on", !!c); bg.classList.remove("bl-pop"); void bg.offsetWidth; bg.classList.add("bl-pop");
-    goal = c ? [c[5], c[6], c[7], c[8], c[9]] : [0, 0, 0, 0, 0];
-    if (!ticking) { ticking = true; requestAnimationFrame(tick); }
+    goal = c ? [c[4], c[5], c[6], c[7], c[8]] : [0, 0, 0, 0, 0];
+    kick();
   }
-  var boxes = path.querySelectorAll(".bl-box");
+  var boxes = path.querySelectorAll(".bl-box[data-i]");
   function read() {
     var act = -1;
     for (var i = 0; i < boxes.length; i++) {
@@ -12709,9 +12785,9 @@ body:not(.member) #vWelcome .why b { font-size: clamp(30px, 8vw, 52px); }
     set(act);
   }
   var vis = false;
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) read(); }).observe(path);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { read(); kick(); } }).observe(path);
   addEventListener("scroll", function () { if (vis) read(); }, { passive: true });
-  read();
+  read(); draw(0);
 })();
 </script>
 </body></html>
