@@ -122,6 +122,16 @@ const SOFT = (o, k) => [6, side(o || 4), k || 14];  // standing with soft knees
   }), { styles: {} });
 })();
 
+// ---- Real-person motion (tools/figcheck/mocap): a move captured from a video of a real person wins over a spec above.
+(function () {
+  const dir = path.join(__dirname, 'mocap/figs');
+  if (!fs.existsSync(dir)) return;
+  fs.readdirSync(dir).filter(f => f.endsWith('.json')).forEach(f => {
+    const m = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')), k = f.replace(/\.json$/, '');
+    FIX[k] = { why: `copied from a real person doing it (${m.src}, ${m.view} view)`, cycle: m.cycle, frames: m.frames.map(x => ({ h: x.h, p: x.p })), styles: m.styles };
+  });
+})();
+
 function block() {
   let s = '  // FIGURE CHECK FIXES (2026-12-15, tools/figcheck): figures redrawn on a 3D skeleton (tools/figcheck/pose3d.js) so they\n' +
     '  // move the way a person really does. Regenerate with `node tools/figcheck/fixes.js`; don\'t edit by hand.\n  (function () {\n';

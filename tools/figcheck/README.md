@@ -28,3 +28,13 @@ It loads the real app, plays each move's figure and tests every frame:
 ## Adding a new move
 Add the move, then run `node tools/figcheck/run.js`. Fix anything it lists, or, if it's fine on purpose,
 add it to `accepted.json` with a one-line reason.
+
+## Copying real people's motion (mocap/)
+
+1. Record a short video of a real person doing the move (whole body in view, 2-3 reps).
+2. `python3 mocap/track.py video.mp4 /tmp/mc` tracks the body (MediaPipe Pose, 3D points) and writes `sheet.jpg`
+   (frames with the tracked skeleton drawn on: look at it to make sure the tracking is right).
+3. `node mocap/tofig.js /tmp/mc/track.json <figKey> front|side [startFrame endFrame]` keeps the real bone directions with
+   the app's bone lengths, in a straight front or side view (worked out from the body, so a slightly angled video is fine).
+4. `node mocap/preview.js mocap/figs/<figKey>.json out.png` to look at it, then `node fixes.js` puts it in the app.
+Needs `pip install mediapipe pillow numpy`, ffmpeg, and on Linux `apt-get install libegl1 libgles2`.
