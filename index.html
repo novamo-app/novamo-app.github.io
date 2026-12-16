@@ -2202,6 +2202,20 @@ body.member #blLib { display: none !important; }
   .bll-coach > h2, .bll-coach > p, .bll-coach > .bl-btn { grid-column: 1; }
   .bll-coach .bll-steps { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 }
+.bll-trust { display: grid; gap: 10px; margin-top: 4px; }
+.bll-trust > h2 { font: 900 clamp(32px, 7.5vw, 64px)/.92 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.035em; margin: 18px 0 2px; color: var(--bl-ink); max-width: 14ch; }
+.bll-trust > p { margin: 0 0 6px; font-size: 17px; color: var(--bl-ink2); max-width: 32em; }
+.bll-tg2 { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.bll-pr { border: 1px solid var(--bl-line); border-radius: 20px; background: #fff; padding: 16px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; align-items: start; }
+.bll-pr i { grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; background: var(--bl-lime); color: var(--bl-ink); display: grid; place-items: center; }
+.bll-pr b { font: 800 18px/1.2 "Archivo", "Arial Black", sans-serif; font-stretch: 112%; letter-spacing: -.01em; }
+.bll-pr span { font-size: 14px; color: var(--bl-ink2); line-height: 1.4; }
+.bll-pr.ink { background: var(--bl-ink); border-color: var(--bl-ink); color: #fff; }
+.bll-pr.ink span { color: #C9CDD3; }
+.bll-pr.ink b { color: var(--bl-lime); }
+.bll-priv { color: var(--bl-ink); font-weight: 700; text-underline-offset: 3px; justify-self: start; min-height: 44px; display: inline-flex; align-items: center; }
+@media (min-width: 640px) { .bll-tg2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .bll-tg2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .bll-track { animation: none; } .bll-row { overflow-x: auto; } .bll-rise { opacity: 1; transform: none; transition: none; } .bll-cat .bll-bar i, .bll-btn2 { transition: none; } }
 </style>
 
@@ -2223,6 +2237,10 @@ body.member #blLib { display: none !important; }
       <symbol id="bl-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/></symbol>
       <symbol id="bl-flame" viewBox="0 0 24 24"><path d="M12 21c-4 0-6.5-2.6-6.5-6 0-3.5 3-5.5 3.5-9 2 1.5 3 3 3 5 1-1 1.5-2 1.5-3.5 2.5 2 5 4.5 5 7.5 0 3.4-2.5 6-6.5 6z"/></symbol>
       <symbol id="bl-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10 6 3h4l2 4 2-4h4l-2.5 7"/><path d="M12 12.5v4"/></symbol>
+      <symbol id="bl-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="bl-book" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></symbol>
+      <symbol id="bl-hand" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.5C19 15.6 12 20 12 20z"/><path d="M12 11v4M10 13h4"/></symbol>
+      <symbol id="bl-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></symbol>
       <symbol id="bl-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
       <symbol id="bl-cube" viewBox="-20 -23 40 46"><path d="M0-22 19-11 0 0-19-11Z" fill="#EFFFB0"/><path d="M-19-11 0 0V22L-19 11Z" fill="#D4FF3A"/><path d="M19-11 0 0V22L19 11Z" fill="#A8D12A"/><path d="M0 0V22" stroke="#fff" stroke-opacity=".5"/></symbol>
     </svg>
@@ -2240,7 +2258,7 @@ body.member #blLib { display: none !important; }
           <div class="bll-k"><span class="bl-dot"></span>The Novamo move library</div>
           <div class="bll-num" id="bllNum" aria-hidden="true">0</div>
           <h2 class="bll-word" id="bllTitle"><span id="bllNumSr">All</span> moves, ready for you.</h2>
-          <p>Every move has its own moving figure, 3 easy steps and a safety tip. For your bedroom, the park or the gym.</p>
+          <p>Moving figures, easy steps and safety tips show you how to do each one. For your bedroom, the park or the gym.</p>
         </div>
         <div class="bll-cell bll-cat bll-rise lime" data-bll-cat="s"><div class="bll-k">Strength</div><b data-n="s">0</b><span>moves to get stronger</span><div class="bll-bar"><i data-w="s"></i></div></div>
         <div class="bll-cell bll-cat bll-rise" data-bll-cat="e"><div class="bll-k">Cardio</div><b data-n="e">0</b><span>moves for energy</span><div class="bll-bar"><i data-w="e"></i></div></div>
@@ -2273,6 +2291,19 @@ body.member #blLib { display: none !important; }
           <li><span><b>Get better every week</b>It gets a little harder when you're ready, and gives you easy days when you need them.</span></li>
         </ol>
         <button class="bl-btn" type="button" id="bllGo">Let Novamo coach me</button>
+      </div>
+      <div class="bll-trust bll-rise" aria-labelledby="bllTrustT">
+        <h2 id="bllTrustT">Built to be trusted.</h2>
+        <p>Your body, your data, your time. Here is exactly what Novamo promises.</p>
+        <div class="bll-tg2">
+          <div class="bll-pr ink"><i><svg class="bl-ico"><use href="#bl-shield"/></svg></i><b id="bllSafeN">Safety first</b><span>Library moves come with a "Careful" tip, and easier versions are there when you need them.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-cam"/></svg></i><b>Camera stays on your phone</b><span>The camera coach checks your form on your device. Video is never saved or sent.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-leaf"/></svg></i><b>No crash diets</b><span>No calorie counting and no starving. Just real food and smart swaps.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-book"/></svg></i><b>Answers with sources</b><span>Health answers are checked on trusted health sites, and we show you the link.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-hand"/></svg></i><b>Knows when to get help</b><span>If something hurts, Novamo tells you to rest and talk to a parent or a doctor.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-lock"/></svg></i><b>Free. No ads. Never sold.</b><span>Made for teens 13+. We never sell your data or show you ads. Friends only see your nickname.</span></div>
+        </div>
+        <a class="bll-priv" href="https://novamo-app.github.io/privacy.html" target="_blank" rel="noopener">Read our privacy promise in plain words &#8599;</a>
       </div>
     </section>
     <div id="homeDash" class="hd" hidden>
@@ -12383,6 +12414,8 @@ body.member #blLib { display: none !important; }
     var N = all.length, cnt = { s: 0, e: 0, f: 0 }, plans = LIB.filter(function (p) { return !p.hidden; }).length;
     all.forEach(function (m) { cnt[m.t]++; });
     var TG = { s: "Strength", e: "Cardio", f: "Stretch + calm" };
+    var safeSeen = {}; LIB.forEach(function (p) { p.moves.forEach(function (m) { if (m[3]) safeSeen[m[0]] = 1; }); });
+    var safeN = Object.keys(safeSeen).length; if (safeN) $("bllSafeN").textContent = safeN + " safety tips";
     $("bllNumSr").textContent = N; $("bllOpen").textContent = "See all " + N + " moves";
     box.querySelectorAll("[data-bll-f]").forEach(function (b) { var k = b.getAttribute("data-bll-f"); b.insertAdjacentHTML("beforeend", "<em>" + (k ? cnt[k] : N) + "</em>"); });
     var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
