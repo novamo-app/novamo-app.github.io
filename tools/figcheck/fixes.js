@@ -1,29 +1,31 @@
 // Redrawn figures, built on a 3D skeleton (pose3d.js) from how each move is really done, then drawn from the front.
 // node fixes.js  -> writes the FIGURE CHECK FIXES block into index.html (between its marker and `function midFrame`)
 const fs = require('fs'), path = require('path');
-const { build3, toFigs } = require('./pose3d');
+const { build3, toFigs, lerpPose } = require('./pose3d');
 const FIX = {};
-const fig = (k, why, cycle, frames, extra) => { FIX[k] = Object.assign({ why, cycle, frames }, extra || {}); };
+const fig = (k, why, cycle, frames, extra) => {
+  if (frames.yaw !== undefined && ![0, 90, -90].includes(frames.yaw)) throw new Error(k + ': diagonal view (yaw ' + frames.yaw + '). Use straight front (0) or side (-90).'); FIX[k] = Object.assign({ why, cycle, frames }, extra || {}); };
 // mirror a pose left <-> right (for "now the other way")
 const mir = P => { const o = Object.assign({}, P); o.LL = P.LR; o.LR = P.LL; o.AL = P.AR; o.AR = P.AL; if (P.x) o.x = -P.x; if (P.bend) o.bend = -P.bend; if (P.twist) o.twist = -P.twist; return o; };
 const side = out => Math.asin(Math.max(-1, Math.min(1, out / 36))) * 180 / Math.PI; // foot offset from the hip -> side angle
 const DOWN = [0, 8, 15], SWF = f => [f, 8, 25 + Math.max(0, f) * 0.5]; // relaxed arm; swinging arm (elbow bends more in front)
 
 // GRAPEVINE: step out to the side, cross the other foot BEHIND, step out again, bring the feet together and clap. Then back.
-// Arms swing like walking: one forward, one back, and they switch with every step. Seen a little from the side so the
-// forward/back arms and the foot crossing behind are easy to see.
+// Arms swing like walking: one forward, one back, switching with every step. Straight front view (Yvonne 2026-12-16: no
+// diagonal views). From the front a forward swing shows as that hand coming up in front of the body, the back arm stays low.
 (function () {
   const g = (x, lf, ls, lk, rf, rs, rk, al, ar) => ({ x, LL: [lf, ls, lk], LR: [rf, rs, rk], AL: al, AR: ar });
+  const FW = [55, 6, 70, 0, 18], BK = [-35, 10, 8];          // arm swung forward (hand up in front) / back (straight, low)
   const right = [
     [g(-10, 0, 0, 6, 0, 0, 6, DOWN, DOWN), 1, 3],                                   // feet together
-    [g(-4, 0, side(6), 8, 0, side(6), 10, SWF(60), SWF(-45)), 0, 3],                 // right foot steps out, left arm forward
-    [g(8, -8, side(-12), 10, 3, side(-11), 8, SWF(-45), SWF(60)), 1, 3],       // left foot crosses behind, arms switch
-    [g(16, 0, side(5), 8, 0, side(5), 10, SWF(60), SWF(-45)), 0, 3],                 // right foot steps out again
-    [g(18, 12, side(-2), 34, 0, side(-1), 10, [60, -28, 75], [60, -28, 75]), 1, 3]   // left toe taps next to it, clap
+    [g(-4, 0, side(6), 8, 0, side(6), 10, FW, BK), 0, 3],                            // right foot steps out, left arm forward
+    [g(8, -8, side(-12), 10, 3, side(-11), 8, BK, FW), 1, 3],                        // left foot crosses behind, arms switch
+    [g(16, 0, side(5), 8, 0, side(5), 10, FW, BK), 0, 3],                            // right foot steps out again
+    [g(18, 12, side(-2), 34, 0, side(-1), 10, [60, 0, 80, 0, 30], [60, 0, 80, 0, 30]), 1, 3]   // left toe taps next to it, clap
   ];
   const keys = right.concat(right.map(([p, h, b]) => [mir(Object.assign({}, p, { x: p.x - 4 })), h, b]));
   keys.forEach(k => { k[0].x = (k[0].x || 0) - 4; });
-  fig('grapevine', 'arms swing one forward, one back, and switch; the foot crosses behind; the feet travel to the side', 4.8, build3({ yaw: 16, keys }), { styles: {} });
+  fig('grapevine', 'straight front view; arms swing one forward (hand comes up in front), one back, and switch; the foot crosses behind; travels to the side', 4.8, build3({ yaw: 0, keys }), { styles: {} });
 })();
 
 // STEP TOUCH: step one foot out to the side, bring the other foot in and tap it, clap on the tap. Then the other way.
@@ -34,30 +36,21 @@ const DOWN = [0, 8, 15], SWF = f => [f, 8, 25 + Math.max(0, f) * 0.5]; // relaxe
   fig('steptouch', 'steps wide, then taps the other foot in and claps, then goes the other way', 3.2, build3({ yaw: 0, keys }), { styles: {} });
 })();
 
-// SEAL JACKS: feet together, arms straight out in front with the hands together. Hop the feet wide while the arms open
-// wide at shoulder height like a big hug, hop back in and clap the hands in front. Seen a little from the side so
-// "arms out in front" is visible.
+// SEAL JACKS: feet together, hands together in front of the chest. Hop the feet wide while the arms open wide at
+// shoulder height like a big hug, hop back in and clap the hands in front. Straight front view.
 (function () {
-  const shut = { LL: [0, 1, 6], LR: [0, 1, 6], AL: [88, -8, 4], AR: [88, -8, 4] };
-  const wide = { LL: [0, side(14), 8], LR: [0, side(14), 8], AL: [8, 88, 4], AR: [8, 88, 4] };
-  const mid = (a, b) => ({ y: 3.5, LL: a.LL.map((v, i) => (v + b.LL[i]) / 2), LR: a.LR.map((v, i) => (v + b.LR[i]) / 2), AL: a.AL.map((v, i) => (v + b.AL[i]) / 2), AR: a.AR.map((v, i) => (v + b.AR[i]) / 2) });
+  const CLAP = { u: [20, 60], f: [0, -100] };                            // elbows out, hands meet in front of the chest
+  const shut = { LL: [0, 1, 6], LR: [0, 1, 6], AL: CLAP, AR: CLAP };
+  const wide = { LL: [0, side(14), 8], LR: [0, side(14), 8], AL: { u: [0, 88], f: [0, 92] }, AR: { u: [0, 88], f: [0, 92] } };
+  const mid = (a, b) => Object.assign(lerpPose(a, b, 0.5), { y: 3.5 });
   const keys = [[shut, 2, 2], [mid(shut, wide), 0, 2], [wide, 2, 2], [mid(wide, shut), 0, 2]];
-  fig('sealjack', 'arms go from straight out in front (hands together) to wide at shoulder height; feet hop together and wide', 2.2, build3({ yaw: 32, keys }), { styles: {} });
+  fig('sealjack', 'straight front view; hands clap together in front of the chest, then the arms open wide at shoulder height while the feet hop wide', 2.2, build3({ yaw: 0, keys }), { styles: {} });
 })();
-
 // ---- 2026-12-15 second round: the same front-view problems (knees bowing out sideways, arms pointing at the camera
 // and shrinking to stubs) found on every other front-view move. Each is rebuilt in 3D from its own step text.
 const SIDE = { 2: 'opacity:.4', 4: 'opacity:.4' };   // side view facing right: far leg + far arm lighter
 const CHEST = [45, 0, 95, 0, 38];            // hands together at the chest
 const SOFT = (o, k) => [6, side(o || 4), k || 14];  // standing with soft knees
-
-// HANGING KNEE RAISES: hang from the bar, arms straight. Bend the knees and bring them up to the chest, lower slowly.
-fig('hangknee', 'knees come forward and up to the chest (they used to splay out to the sides); hands stay on the bar', 3.6, build3({
-  yaw: -90, handsY: 10.3, keys: [
-    [{ AL: [174, 0, 0], AR: [174, 0, 0], LL: [18, 0, 100], LR: [18, 0, 100] }, 2, 4],
-    [{ lean: -6, AL: [168, 0, 0], AR: [168, 0, 0], LL: [100, 0, 105], LR: [100, 0, 105] }, 2, 5]
-  ]
-}), { styles: SIDE });
 
 // ARM SCISSORS: arms straight out to the sides at shoulder height, swing them in and cross in front of the chest,
 // open wide again, switch which arm is on top.
@@ -65,7 +58,7 @@ fig('hangknee', 'knees come forward and up to the chest (they used to splay out 
   const open = { LL: SOFT(4, 6), LR: SOFT(4, 6), AL: [90, 0, 0, 0, -88], AR: [90, 0, 0, 0, -88] };   // straight out to the sides, level
   const cross = top => ({ LL: SOFT(4, 6), LR: SOFT(4, 6), AL: [top ? 96 : 84, 0, 0, 0, 72], AR: [top ? 84 : 96, 0, 0, 0, 72] });
   fig('armsciss', 'straight arms swing in and cross over each other in front of the chest, then open; the top arm switches', 2.6, build3({
-    yaw: 14, keys: [[open, 2, 2], [cross(true), 2, 2], [open, 2, 2], [cross(false), 2, 2]]
+    yaw: 0, keys: [[open, 2, 2], [cross(true), 2, 2], [open, 2, 2], [cross(false), 2, 2]]
   }));
 })();
 
@@ -79,14 +72,15 @@ fig('hangknee', 'knees come forward and up to the chest (they used to splay out 
   }));
 })();
 
-// SIDE SHUFFLES: knees a little bent, chest up, quick shuffle steps to the side, then back. Stay low.
+// SIDE SHUFFLES: knees a little bent, chest up, quick shuffle steps to the side, then back. Straight front view,
+// a calm ready stance: legs in an A shape with soft knees, hands loose in front of the belly.
 (function () {
-  const st = (x, w) => ({ x, lean: 22, LL: [62, w, 84], LR: [62, w, 84], AL: [40, 14, 75], AR: [40, 14, 75] });
-  const go = [st(-12, 24), st(-8, 10), st(-3, 24), st(1, 10), st(6, 24)];
+  const ARM = [25, 22, 60, 70];
+  const st = (x, w) => ({ x, lean: 8, LL: [36, w, 62], LR: [36, w, 62], AL: ARM, AR: ARM });
+  const go = [st(-12, 16), st(-8, 6), st(-3, 16), st(1, 6), st(6, 16)];
   const keys = go.concat(go.slice().reverse().slice(1, -1)).map(p => [p, 0, 2]);
-  fig('shuffle', 'low athletic stance with knees bent forward (they used to bow out); feet step apart and together as it moves sideways', 3.2, build3({ yaw: 0, keys }));
+  fig('shuffle', 'calm ready stance, legs in an A shape with soft knees (they used to bow out); feet step apart and together as it moves sideways', 3.2, build3({ yaw: 0, keys }), { styles: {} });
 })();
-
 // BREASTSTROKE ARMS: hands together at the chest, shoot them forward, sweep them out wide, scoop back to the chin.
 (function () {
   const L = SOFT(3, 4);

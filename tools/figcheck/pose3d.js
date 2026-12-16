@@ -35,6 +35,11 @@ function pose3(P) {
     return [root, knee, add(knee, sh, B.shin)];
   };
   const arm = (A, s) => {
+    if (A && !Array.isArray(A)) {   // {u: [flex, side, swing], f: [flex, side, swing]}: upper arm and forearm aimed on their own
+      const sj = shoulder(s), dir = q => torsoRot(rotY(limbDir(q[0], q[1], s), -s * (q[2] || 0)), P);
+      const el = add(sj, dir(A.u), B.upper);
+      return [neck, sj, el, add(el, dir(A.f), B.fore)];
+    }
     A = A || [0, 10, 10];
     const sj = shoulder(s), hz = v => rotY(v, -s * (A[4] || 0));  // A[4] swings the arm across the body (+) or out (-), level
     let u = torsoRot(hz(limbDir(A[0], A[1], s)), P);
@@ -52,7 +57,7 @@ function project(S, yaw, cx, floorY) {
   const L = S.legs, A = S.arms;
   return { h: pr(S.head), p: [S.torso.map(pr), L[0].map(pr), L[1].map(pr), A[0].map(pr), A[1].map(pr)], z: L.map(l => rotY(l[2], -(yaw || 0))[2]) };
 }
-function lerp(a, b, t) { return typeof a === 'number' && typeof b === 'number' ? a + (b - a) * t : Array.isArray(a) && Array.isArray(b) ? a.map((x, i) => lerp(x, b[i] === undefined ? x : b[i], t)) : (t < 0.5 ? a : b); }
+function lerp(a, b, t) { return typeof a === 'number' && typeof b === 'number' ? a + (b - a) * t : Array.isArray(a) && Array.isArray(b) ? a.map((x, i) => lerp(x, b[i] === undefined ? x : b[i], t)) : a && b && typeof a === 'object' && typeof b === 'object' ? lerpPose(a, b, t) : (t < 0.5 ? a : b); }
 function lerpPose(A, B, t) { const o = {}; new Set(Object.keys(A).concat(Object.keys(B))).forEach(k => { o[k] = A[k] === undefined ? B[k] : B[k] === undefined ? A[k] : lerp(A[k], B[k], t); }); return o; }
 // keys: [[pose, hold, blend]]; ground: keep the lowest foot on the floor unless the pose sets y (a hop) with g:false
 function build3(fig) {
@@ -62,7 +67,7 @@ function build3(fig) {
     for (let j = 0; j < e[1]; j++) out.push(A);
     for (let j = 1; j <= e[2]; j++) { const t = j / (e[2] + 1); out.push(lerpPose(A, Bk, t * t * (3 - 2 * t))); }
   });
-  return out.map(P => {
+  const res = out.map(P => {
     const S = pose3(Object.assign({}, P, { y: 0 }));
     let dy;
     if (fig.handsY !== undefined) dy = (90 - fig.handsY) - Math.max(S.arms[0][3][1], S.arms[1][3][1]); // hanging: hands on the bar
@@ -70,7 +75,9 @@ function build3(fig) {
     const S2 = pose3(Object.assign({}, P, { y: dy + (P.y || 0) }));
     return project(S2, fig.yaw, fig.cx || 50, 90);
   });
+  res.yaw = fig.yaw || 0;   // fixes.js refuses diagonal views
+  return res;
 }
 const r1 = n => Math.round(n * 10) / 10;
 function toFigs(frames) { return frames.map(f => ({ h: [r1(f.h[0]), r1(f.h[1])], p: f.p.map(l => l.map(q => r1(q[0]) + ',' + r1(q[1])).join(' ')) })); }
-module.exports = { pose3, build3, toFigs, B };
+module.exports = { pose3, build3, toFigs, lerpPose, B };

@@ -149,6 +149,9 @@ function checkFig(k, f, moveTexts) {
   if (hanging) { // hands up at the bar = hanging, so the feet must be off the floor
     const barY = Math.min(...P.filter(p => !p.any).map(p => p.y)), hang = idx.filter(i => F[i].arms.every(a => Math.abs(a.hand[1] - barY) < 5) && low[i] > FLOOR - 2.5);
     if (isFinite(barY) && hang.length) add('high', 'steps', 'hands hold the bar but the feet stand on the floor (steps say hang)', hang);
+    // hands that grip the bar stay where they are (Yvonne 2026-12-16: hands must not slide along the bar)
+    const grip = idx.filter(i => F[i].arms.every(a => Math.abs(a.hand[1] - barY) < 5));
+    if (isFinite(barY) && grip.length > 1) [0, 1].forEach(j => { const xs = grip.map(i => F[i].arms[j].hand[0]), ys = grip.map(i => F[i].arms[j].hand[1]); const mv = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)); if (mv > 1.5) add('high', 'grip', `hand ${j + 1} slides along the bar (moves ${mv.toFixed(1)}) while it should hold still`, grip); });
   }
   rule(/onto your toes|on your toes|rise up onto|calf raise/, () => F.some(B => B.legs.some(l => l.ankle[1] < FLOOR - 2.5 && l.toe[1] > FLOOR - 1.5)), 'steps say rise onto your toes, but no heel lifts with the toes on the floor', 'high');
   rule(/feet flat|heels? down|whole foot/, () => side ? F.some(B => B.legs.some(l => Math.abs(l.ankle[1] - FLOOR) < 2.5 && Math.abs(l.toe[1] - l.ankle[1]) < 2.5)) : true, 'steps say feet flat, but no foot is flat on the floor', 'low');

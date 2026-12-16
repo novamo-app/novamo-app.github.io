@@ -6,13 +6,12 @@ const b = JSON.parse(fs.readFileSync(BF, 'utf8')), a = JSON.parse(fs.readFileSyn
 const br = JSON.parse(fs.readFileSync(BR, 'utf8')), ar = JSON.parse(fs.readFileSync(AR, 'utf8'));
 // What a person saw on the contact sheets (the checker's own words are added below each).
 const WAS = {
-  grapevine: 'Arms barely moved and the knees bowed out like a squat. Now: arms swing one forward, one back and switch each step; the back foot crosses behind; the body travels sideways, then claps and goes back.',
+  grapevine: "Arms barely moved and the knees bowed out like a squat. Now: a straight front view; the arms swing one forward (that hand comes up in front) and one back, switching each step; the back foot crosses behind; the body travels sideways, claps, and goes back.",
   steptouch: 'Arms made bent wing shapes and the legs barely stepped. Now: a wide step out, the other foot taps in, hands clap on the tap, then the other way.',
-  sealjack: 'Knees bowed out and the arms in front looked like stubs (they pointed straight at you). Now: seen a little from the side, arms go from straight out in front to wide like a big hug, and the feet hop together and wide.',
-  hangknee: 'From the front the knees splayed out sideways instead of coming up. Now seen from the side: hang with straight arms, knees come forward and up to the chest, lower slowly.',
+  sealjack: "The figure stood at an angle and the knees bowed out. Now: a straight front view; the hands clap together in front of the chest, then the arms open wide at shoulder height while the feet hop wide.",
   armsciss: 'When the arms crossed they pointed at you and turned into stubs. Now: straight arms swing in and cross over each other in front of the chest, and the top arm switches each time.',
   starjump: 'The crouch had the knees bowing out like a cowboy. Now: a real crouch, a jump into a wide star (arms up and out), and a soft bent landing.',
-  shuffle: 'The knees bowed out sideways. Now: a low athletic stance, and the feet step apart and together as the body moves sideways and back.',
+  shuffle: "The knees bowed out sideways. Now: a calm ready stance, legs in an A shape with soft knees, and the feet step apart and together as the body moves sideways and back.",
   breaststroke: 'From the front, arms shooting forward looked like stubs. Now seen from the side: hands at the chest shoot straight forward, sweep out, and scoop back to the chin.',
 };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
