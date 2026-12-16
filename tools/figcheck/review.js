@@ -58,11 +58,27 @@ figure.after{background:#eefaf3}figcaption{font-size:12px;font-weight:600;color:
 .ok{display:flex;gap:8px;align-items:center;font-size:14px;padding:8px 10px;border-radius:10px;background:#f2f5f9;cursor:pointer}
 .ok input{width:18px;height:18px}.card.done{border-color:#7ad1a0}
 footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:var(--muted);font-size:14px}footer li{margin:4px 0}
+.how{background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:16px 20px;margin:0 0 20px}.how h2{font-size:18px;margin:0 0 6px}.how ol{padding-left:20px;margin:6px 0}.how li{margin:3px 0}
 </style></head><body>
 <header><h1>Move figures: before and after</h1>
 <p>The checker plays every move's figure frame by frame and tests it: limbs keep their length, knees bend the right way, feet stay on the floor, and the pose matches the move's own steps.</p>
 <div class="stats"><div class="stat"><b>${a.moves.length}</b>moves checked</div><div class="stat"><b>${changed.length}</b>figures fixed</div><div class="stat"><b>${ar.flagged}</b>still flagged</div></div>
 <p>Each card shows the old figure and the new one. Tick the ones that look right; tell me about any that still look off.</p></header>
+<section class="how"><h2>How the checker decides a move is wrong</h2>
+<p>It opens the real app, plays every move's figure, and measures each frame. A figure is flagged when:</p>
+<ol>
+<li><b>Bones change length</b> (an arm or leg stretches like rubber).</li>
+<li><b>The body comes apart</b> (head floating off the neck, a limb not attached).</li>
+<li><b>A knee bends backward</b>, or flips direction during the move.</li>
+<li><b>It breaks the floor</b> (a foot goes through it, or the body floats with no jump).</li>
+<li><b>It doesn't match its own steps</b>. Words in the steps become checks: "lie on your back" means the body must lie flat, "squat" means the hips drop, "hands on hips" means the hands are at the hips, "arms up" means a hand goes above the head, "hang" means the feet leave the floor.</li>
+<li><b>Front view: knees bow out sideways</b>. A real bent knee comes forward, so from the front it just looks shorter.</li>
+<li><b>Front view: an arm points at you</b> and shrinks to a stub, so you can't tell what it's doing.</li>
+<li><b>Hands slide on a bar</b> they should be gripping.</li>
+</ol>
+<p>New figures are built on a 3D skeleton, so bones keep their length and knees bend forward. They are only drawn from straight in front or straight from the side, never at an angle.</p>
+<p><b>What it can't see:</b> whether a move looks natural, scary, or like the real exercise. Numbers can't judge that, so I look at every changed figure frame by frame too, and your eye is the final check. Anything the checker flags that a person said is fine is listed at the bottom with the reason.</p>
+</section>
 <main>${cards}</main>
 <footer><h3>Flags I checked and left as they are</h3><ul>${acc.map(m => [...new Set(m.issues.filter(i => i.accepted).map(i => i.accepted))].map(t => `<li><b>${esc(m.name)}</b>: ${esc(t)}</li>`).join('')).join('')}</ul>
 <p>Made ${new Date().toISOString().slice(0, 10)} by tools/figcheck. Reduced motion settings freeze the animations.</p></footer>
