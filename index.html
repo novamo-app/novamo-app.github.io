@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#B6FF00">
-<meta name="description" content="Novamo: a free fitness and healthy food website for teens 13+. Short workouts with a camera coach, friend streaks, food swaps and easy recipes. No calorie counting.">
+<meta name="description" content="Novamo: a free fitness and healthy food website for teens 13+. Short workouts with a camera coach, friend streaks, food swaps and easy recipes. Smart calories, no crash diets.">
 <meta property="og:title" content="Novamo: teen fitness + food">
 <meta property="og:description" content="Short workouts with a camera coach, friend streaks and easy food swaps for teens 13+.">
 <meta property="og:image" content="https://novamo-app.github.io/favicon-192.png">
@@ -2115,7 +2115,6 @@ body:not(.member) .age-card { scroll-margin-top: 90px; }
 @media (min-width: 760px) { .bl-sub { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 #blPath { position: relative; color: var(--bl-ink); margin-inline: calc(50% - 50vw); }
 .bl-sky { position: sticky; top: 0; height: 100svh; pointer-events: none; }
-.bl-sky canvas { width: 100%; height: 100%; display: block; }
 .bl-sky + .bl-chap { margin-top: -100svh; }
 .bl-chap { min-height: 100svh; display: flex; align-items: flex-end; padding: 0 max(16px, 5vw) 7svh; position: relative; pointer-events: none; }
 .bl-chap.bl-intro { align-items: center; }
@@ -2216,6 +2215,74 @@ body.member #blLib { display: none !important; }
 .bll-priv { color: var(--bl-ink); font-weight: 700; text-underline-offset: 3px; justify-self: start; min-height: 44px; display: inline-flex; align-items: center; }
 @media (min-width: 640px) { .bll-tg2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .bll-tg2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* "Watch yourself get better" stage (replaces the dots): --lv goes 0 -> 1 as the chapters pass */
+.bl-stage { --lv: 0; height: 100%; display: grid; grid-template-rows: auto auto 1fr; justify-items: center; align-content: start; gap: 8px; padding: max(76px, 9svh) 16px 0; }
+.bl-day { text-align: center; }
+.bl-day small { display: block; font: 600 12px/1.2 "Space Grotesk", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--bl-ink2); }
+.bl-day b { display: inline-block; font: 900 clamp(40px, 10vw, 84px)/.95 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.04em; color: var(--bl-ink); }
+.bl-day b.bl-roll { animation: blRoll .55s cubic-bezier(.2,.8,.2,1); }
+@keyframes blRoll { from { opacity: 0; transform: translateY(45%); } }
+.bl-you { position: relative; width: min(36svh, 300px, 70vw); aspect-ratio: 1; display: grid; place-items: center; }
+.bl-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.bl-ring circle { fill: none; stroke-width: 3.5; }
+.bl-ring-t { stroke: var(--bl-line); }
+.bl-ring-a { stroke: var(--bl-ink); stroke-linecap: round; transition: stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1); }
+.bl-aura { position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(212,255,58,.95), rgba(212,255,58,0) 70%); opacity: calc(var(--lv) * .9); transform: scale(calc(.7 + var(--lv) * .45)); transition: opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1); }
+.bl-you .fig { width: 100%; height: 100%; overflow: visible; }
+.bl-you .fig .ground { stroke: var(--bl-line); }
+.bl-me, .bl-ghost { position: absolute; inset: 16%; display: grid; place-items: center; }
+.bl-me { transform: scale(calc(.86 + var(--lv) * .2)); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.bl-me .fig g polyline { stroke: color-mix(in srgb, var(--bl-ink) calc(45% + var(--lv) * 55%), #9EA2AA); stroke-width: calc(4px + var(--lv) * 2.4px); transition: stroke-width .8s; }
+.bl-me .fig g circle { fill: color-mix(in srgb, var(--bl-lime) calc(var(--lv) * 100%), #E2E4E8); stroke: var(--bl-ink); }
+.bl-me.bl-pop { animation: blPop .6s cubic-bezier(.2,.8,.2,1); }
+@keyframes blPop { from { opacity: 0; filter: blur(4px); } }
+.bl-ghost { opacity: 0; transform: translateX(-22%) scale(.8); transition: opacity .6s; }
+.bl-has-past .bl-ghost { opacity: .22; }
+.bl-ghost .fig g polyline { stroke: #9EA2AA; stroke-width: 3.5; }
+.bl-ghost .fig g circle { fill: #fff; stroke: #9EA2AA; }
+.bl-ghost .fig .ground { display: none; }
+.bl-stats { width: min(440px, 100%); display: grid; gap: 6px; align-self: start; }
+.bl-chips { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.bl-chips span { font-size: 13px; color: var(--bl-ink2); background: #fff; border: 1px solid var(--bl-line); border-radius: 999px; padding: 4px 10px; }
+.bl-chips b { color: var(--bl-ink); font-variant-numeric: tabular-nums; }
+.bl-bar { display: grid; grid-template-columns: 84px 1fr 28px; gap: 8px; align-items: center; font-size: 12px; font-weight: 600; color: var(--bl-ink2); }
+.bl-bar i { height: 6px; border-radius: 9px; background: #E9EAE4; overflow: hidden; }
+.bl-bar em { display: block; height: 100%; width: 0; background: var(--bl-ink); border-radius: 9px; }
+.bl-bar b { color: var(--bl-ink); text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-height: 760px) { .bl-stats .bl-bar { display: none; } }
+@media (min-width: 900px) { .bl-stage { grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 48px; justify-content: center; align-items: center; } .bl-day { grid-column: 1 / -1; } .bl-stats { width: 320px; align-self: center; } .bl-bar { grid-template-columns: 90px 1fr 28px; font-size: 13px; } .bl-chips { justify-content: flex-start; } .bl-chap { justify-content: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .bl-day b.bl-roll, .bl-me.bl-pop { animation: none; } .bl-ring-a, .bl-aura, .bl-me { transition: none; } }
+
+/* ---------- One look for the whole guest welcome (2026-12-16, Yvonne: "looks like one page, not parts put together") ---------- */
+body:not(.member):has(#vWelcome:not([hidden])), body:not(.member):has(#vWelcome:not([hidden]))::before { background: #F6F7F1; }
+body:not(.member) #vWelcome { --bl-ink: #1C2024; --bl-ink2: #60646C; --bl-line: #DDDDE3; --bl-lime: #D4FF3A; color: var(--bl-ink); }
+body:not(.member) #vWelcome .eyebrow { font: 600 12px/1.2 "Space Grotesk", var(--body, Inter), sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--bl-ink2); }
+body:not(.member) #vWelcome .eyebrow::before { content: none; }
+body:not(.member) #vWelcome .sec-head h2, body:not(.member) #vWelcome .card h2, body:not(.member) #vWelcome .faq-head h2 { font: 900 clamp(28px, 6vw, 48px)/.95 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.03em; color: var(--bl-ink); }
+body:not(.member) #vWelcome .card { background: #fff; border: 1px solid var(--bl-line); border-radius: 20px; box-shadow: none; }
+body:not(.member) #vWelcome .hl { background: linear-gradient(transparent 58%, var(--bl-lime) 58%); color: inherit; -webkit-text-fill-color: currentColor; text-shadow: none; }
+body:not(.member) #vWelcome .note, body:not(.member) #vWelcome .card p { color: var(--bl-ink2); }
+body:not(.member) #vWelcome .btn { background: var(--bl-lime); color: var(--bl-ink); border: 0; border-radius: 14px; box-shadow: none; font-weight: 700; }
+body:not(.member) #vWelcome .btn:disabled { opacity: .45; }
+body:not(.member) #vWelcome .btn.ghost { background: #fff; border: 1px solid var(--bl-ink); }
+body:not(.member) #vWelcome .btn.pink { background: var(--bl-ink); color: var(--bl-lime); }
+body:not(.member) #vWelcome .linkish, body:not(.member) #vWelcome .wl-mini { color: var(--bl-ink); }
+body:not(.member) #vWelcome select, body:not(.member) #vWelcome .fb-form input, body:not(.member) #vWelcome .fb-form textarea { border: 1px solid var(--bl-line); border-radius: 12px; background: #fff; box-shadow: none; color: var(--bl-ink); }
+body:not(.member) #vWelcome .age-card { border-radius: 24px; }
+body:not(.member) #vWelcome .calc-r > div { background: #F6F7F1; border: 0; border-radius: 14px; }
+body:not(.member) #vWelcome .calc-r b, body:not(.member) #vWelcome .why b { font-family: "Archivo", "Arial Black", sans-serif; font-weight: 900; font-stretch: 125%; letter-spacing: -.04em; color: var(--bl-ink); text-shadow: none; }
+body:not(.member) #vWelcome .why:first-child { background: var(--bl-lime); border-color: var(--bl-lime); }
+body:not(.member) #vWelcome .why:first-child p { color: var(--bl-ink); }
+body:not(.member) #vWelcome .why:nth-child(2) { background: var(--bl-ink); border-color: var(--bl-ink); }
+body:not(.member) #vWelcome .why:nth-child(2) b { color: var(--bl-lime); }
+body:not(.member) #vWelcome .why:nth-child(2) p { color: #C9CDD3; }
+body:not(.member) #vWelcome input[type=range] { accent-color: var(--bl-ink); }
+body:not(.member) #vWelcome .fb-stars button { border: 1px solid var(--bl-line); background: #fff; box-shadow: none; }
+body:not(.member) #vWelcome details { background: #fff; border: 1px solid var(--bl-line); border-radius: 16px; box-shadow: none; }
+body:not(.member) #vWelcome .goal-opts button { background: #fff; border: 1px solid var(--bl-line); border-radius: 14px; box-shadow: none; color: var(--bl-ink); }
+body:not(.member) #vWelcome .goal-opts button:hover { background: var(--bl-lime); }
+body:not(.member) #vWelcome .trust { border-color: var(--bl-line); color: var(--bl-ink); }
+body:not(.member) #vWelcome .trust svg { stroke: var(--bl-ink); }
 @media (prefers-reduced-motion: reduce) { .bll-track { animation: none; } .bll-row { overflow-x: auto; } .bll-rise { opacity: 1; transform: none; transition: none; } .bll-cat .bll-bar i, .bll-btn2 { transition: none; } }
 </style>
 
@@ -2230,7 +2297,7 @@ body.member #blLib { display: none !important; }
 
   <!-- Home (website landing) + age check -->
   <section id="vWelcome" class="stack home" hidden>
-    <div class="promo">100% free <i></i> Teens 13+ <i></i> No calorie counting <i></i> Works on phone, iPad and laptop</div>
+    <div class="promo">100% free <i></i> Teens 13+ <i></i> No crash diets <i></i> Works on phone, iPad and laptop</div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <symbol id="bl-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
       <symbol id="bl-cam" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="9" r="2"/><path d="M12 11v4l-2.5 3M12 15l2.5 3M9 13h6"/></symbol>
@@ -2298,7 +2365,7 @@ body.member #blLib { display: none !important; }
         <div class="bll-tg2">
           <div class="bll-pr ink"><i><svg class="bl-ico"><use href="#bl-shield"/></svg></i><b id="bllSafeN">Safety first</b><span>Library moves come with a "Careful" tip, and easier versions are there when you need them.</span></div>
           <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-cam"/></svg></i><b>Camera stays on your phone</b><span>The camera coach checks your form on your device. Video is never saved or sent.</span></div>
-          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-leaf"/></svg></i><b>No crash diets</b><span>No calorie counting and no starving. Just real food and smart swaps.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-leaf"/></svg></i><b>Smart calories, no crash diets</b><span>Your coach gives you a clear daily calorie target, so change is easy to see and steer. It never goes below a healthy teen minimum.</span></div>
           <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-book"/></svg></i><b>Answers with sources</b><span>Health answers are checked on trusted health sites, and we show you the link.</span></div>
           <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-hand"/></svg></i><b>Knows when to get help</b><span>If something hurts, Novamo tells you to rest and talk to a parent or a doctor.</span></div>
           <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-lock"/></svg></i><b>Free. No ads. Never sold.</b><span>Made for teens 13+. We never sell your data or show you ads. Friends only see your nickname.</span></div>
@@ -2390,8 +2457,8 @@ body.member #blLib { display: none !important; }
     </div>
 
     <section id="blPath" aria-label="Who you become with Novamo">
-      <div class="bl-sky" aria-hidden="true"><canvas id="blCv"></canvas></div>
-      <div class="bl-chap bl-intro"><div><h2>Every day you move, more of you lights up.</h2><p>Each dot is one small win. Keep scrolling to collect them.</p></div></div>
+      <div class="bl-sky" aria-hidden="true"><div class="bl-stage" id="blStage"></div></div>
+      <div class="bl-chap bl-intro"><div><h2>Watch yourself get better.</h2><p>This is you on day 1. Keep scrolling to see you on day 7, day 30 and beyond.</p></div></div>
     </section>
     <div id="blEnd">
       <h2>That's you, day 30.</h2>
@@ -2410,7 +2477,7 @@ body.member #blLib { display: none !important; }
     <div class="sec-head bl-dup"><div class="eyebrow">What you get</div><h2>Four ways to move</h2></div>
     <div class="pillars p4 bl-dup">
       <button class="pillar p-move" data-go="today"><span class="pi">01</span><h3>Workouts</h3><p>5 to 15 minute workouts for the gym, the park or your bedroom. A timer tells you every move, and the library shows you how.</p><span class="go">Open workouts &rarr;</span></button>
-      <button class="pillar p-food" data-go="food"><span class="pi">02</span><h3>Menu Hacks</h3><p>Keep the food you love, just smarter. 20 swaps, protein foods and 14 easy recipes. No calorie counting.</p><span class="go">Open Menu Hacks &rarr;</span></button>
+      <button class="pillar p-food" data-go="food"><span class="pi">02</span><h3>Menu Hacks</h3><p>Keep the food you love, just smarter. 20 swaps, protein foods and 14 easy recipes. No crash diets.</p><span class="go">Open Menu Hacks &rarr;</span></button>
       <button class="pillar p-glow" data-go="me"><span class="pi">03</span><h3>My Progress</h3><p>A daily Day score, a 30-day check-in reward, badges, and a Novamo map of every day you moved.</p><span class="go">Open my progress &rarr;</span></button>
       <button class="pillar p-guide" data-go="guide"><span class="pi">04</span><h3>Novamo Guide</h3><p>Ask about sleep, food, growing, periods or stress. Short answers checked on trusted health sites, with the source.</p><span id="ggHomeNew" hidden></span><span class="go">Ask a question &rarr;</span></button>
     </div>
@@ -2482,7 +2549,7 @@ body.member #blLib { display: none !important; }
       <details><summary>Is Novamo free?</summary><p>Yes. Novamo is 100% free. No ads, no payments, and we never sell your data. Check in 30 days in a row to earn the Novamo 30 badge.</p></details>
       <details><summary>What is the Day score?</summary><p>A score out of 100 for your day. You get points for moving, water, sleep, a smart food pick, and keeping sweet treats to about one a day. 70 or more is a great day. It never counts calories.</p></details>
       <details><summary>Do I need a gym?</summary><p>No. Every plan works in a gym, a park or your bedroom. You pick.</p></details>
-      <details><summary>Is this a weight loss app?</summary><p>It is a feel-strong, feel-good app. We track strength, energy, streaks and confidence, not calories.</p></details>
+      <details><summary>Is this a weight loss app?</summary><p>It is a get-better app. Strength, energy and confidence come first. If you have a body goal, your coach gives you a clear daily calorie target that never goes below a healthy teen minimum. No crash diets, ever.</p></details>
       <details><summary>Do I need protein powder?</summary><p>No. Real food is enough. Our Menu Hacks show easy protein foods like eggs, chicken, tofu and yogurt.</p></details>
       <details><summary>What if I miss a day?</summary><p>That is okay. You start with a Streak Saver, and you earn another every 7 days in a row (you can hold 2). If you miss a day, a Saver protects your streak automatically. Low energy? Lazy Mode is 2 easy minutes and still counts.</p></details>
       <details><summary>Do sports and PE count?</summary><p>Yes. Log sports practice, PE, walking, biking or dancing on the Workouts page. It all counts toward your streak and your weekly goal.</p></details>
@@ -7269,7 +7336,7 @@ body.member #blLib { display: none !important; }
     { ic: "👋", h: "Welcome to Novamo!", p: "Quick tour? 6 taps, about 20 seconds." },
     { t: "tabHome", ic: "🏠", h: "Home", p: "Your streak, water and check-in. Tap Start when you're ready to move." },
     { t: "tabToday", ic: "⚡", h: "Workouts", p: "Today's plan. Tap \"Where are you today?\" and it fits where you are." },
-    { t: "tabFood", ic: "🥗", h: "Food", p: "Easy food swaps and recipes. No calorie counting." },
+    { t: "tabFood", ic: "🥗", h: "Food", p: "Easy food swaps and recipes. No crash diets." },
     { t: "tabGuide", ic: "💬", h: "Guide", p: "Ask anything about your body, food, sleep or feelings." },
     { t: "tabMe", ic: "📈", h: "Progress", p: "Your streak, badges, friends and rankings." },
     { q: "[data-me-btn]", ic: "🙂", h: "Your profile", p: "Tap your picture at the top right for your profile, account and Settings." }
@@ -12519,6 +12586,7 @@ body.member #blLib { display: none !important; }
       po.observe($("bllRow1")); po.observe($("bllRow2"));
     } else { rs.forEach(function (r) { r.classList.add("on"); }); play(); }
   })();
+  window.__nvFig = figSvg; // the Bloom welcome stage draws "you" with the real move figures
   window.__coNote = coNote;
   if ($("coBack")) $("coBack").addEventListener("click", function () { show("welcome"); });
   try { coHome(); } catch (e) {}
@@ -12526,20 +12594,22 @@ body.member #blLib { display: none !important; }
 </script>
 
 <script>
-/* Bloom welcome: wordmark cubes + dots that gather into a person as you scroll (guests only) */
+/* Bloom welcome: wordmark cubes + "watch yourself get better" (one figure that grows stronger, chapter by chapter, as you scroll; guests only) */
 (function () {
-  var path = document.getElementById("blPath"), cv = document.getElementById("blCv");
-  if (!path || !cv || !cv.getContext) return;
+  var path = document.getElementById("blPath"), stage = document.getElementById("blStage");
+  if (!path || !stage) return;
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  // [icon, day label, title, text, figure, streak, minutes, strength, energy, confidence]
   var chaps = [
-    ["bl-play", "Day 1", "Start tiny", "A 5-minute plan made for you every morning. Easy days still count."],
-    ["bl-cam", "Day 3", "Get coached", "Camera Coach counts reps and checks your form. The Novamo Coach voice keeps you going."],
-    ["bl-leaf", "Day 7", "Eat real food", "Menu Hacks and simple swaps. No calorie counting."],
-    ["bl-flame", "Day 14", "Keep the streak", "Streaks, Novamo Score and bolts grow as you move. Race friends in a weekly league."],
-    ["bl-medal", "Day 30", "Earn Novamo 30", "Thirty days of showing up for yourself, with a badge to prove it."],
-    ["bl-target", "Your goal", "Meet the new you", "Stronger, more energy, more confident. Your goal coach plans what's next."]
+    ["bl-play", "Day 1", "Start tiny", "A 5-minute plan made for you every morning. Easy days still count.", "march", 1, 5, 12, 15, 10],
+    ["bl-cam", "Day 3", "Get coached", "Camera Coach counts reps and checks your form. The Novamo Coach voice keeps you going.", "squat", 3, 20, 22, 26, 22],
+    ["bl-leaf", "Day 7", "Eat smart", "Menu Hacks, easy swaps and a clear daily calorie target from your coach, so you can see the change and steer it. Never below a healthy teen minimum.", "jack", 7, 60, 36, 44, 38],
+    ["bl-flame", "Day 14", "Keep the streak", "Streaks, Novamo Score and bolts grow as you move. Race friends in a weekly league.", "lunge", 14, 150, 54, 60, 56],
+    ["bl-medal", "Day 30", "Earn Novamo 30", "Thirty days of showing up for yourself, with a badge to prove it.", "starjump", 30, 330, 74, 78, 80],
+    ["bl-target", "Your goal", "Meet the new you", "Stronger, more energy, more confident. Your coach plans what's next.", "power", 30, 330, 90, 92, 96]
   ];
   path.insertAdjacentHTML("beforeend", chaps.map(function (c, i) {
-    return '<div class="bl-chap"><div class="bl-box"><div class="bl-k"><i><svg class="bl-ico"><use href="#' + c[0] + '"/></svg></i>' + c[1] + ' · ' + (i + 1) + ' of 6</div><h3>' + c[2] + '</h3><p>' + c[3] + '</p><div class="bl-meter"><i data-w="' + Math.round((i + 1) / 6 * 100) + '%"></i></div></div></div>';
+    return '<div class="bl-chap"><div class="bl-box" data-i="' + i + '"><div class="bl-k"><i><svg class="bl-ico"><use href="#' + c[0] + '"/></svg></i>' + c[1] + ' · ' + (i + 1) + ' of 6</div><h3>' + c[2] + '</h3><p>' + c[3] + '</p><div class="bl-meter"><i data-w="' + Math.round((i + 1) / 6 * 100) + '%"></i></div></div></div>';
   }).join(""));
   var cz = [[60,30],[40,42],[80,42],[60,54],[20,54],[100,54],[40,66],[80,66],[60,78]], cub = document.getElementById("blCubes");
   if (cub) cub.innerHTML = cz.map(function (p, i) { return '<use class="bl-cube" style="--i:' + i + '" href="#bl-cube" x="' + (p[0] - 20) + '" y="' + (p[1] - 23) + '" width="40" height="46"/>'; }).join("");
@@ -12549,57 +12619,46 @@ body.member #blLib { display: none !important; }
     if (a) a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     if (m) setTimeout(function () { try { m.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 0 : 500);
   });
-  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var cx = cv.getContext("2d"), cols = ["#D4FF3A", "#BDEE63", "#46A758", "#12A594", "#7CE2FE", "#FFC53D"];
-  var W = 0, H = 0, P = [], seed = 11, prog = 0, shown = 0, running = false, vis = false;
-  function rnd() { seed = seed * 16807 % 2147483647; return seed / 2147483647; }
-  function figure(w, h) {
-    var o = document.createElement("canvas"); o.width = w; o.height = h; var g = o.getContext("2d");
-    var s = Math.min(h * 0.5 / 406, w * 0.8 / 180), cy = h * 0.1 + 236 * s;
-    g.strokeStyle = g.fillStyle = "#000"; g.lineCap = "round"; g.save(); g.translate(w / 2, cy); g.scale(s, s);
-    g.beginPath(); g.arc(0, -150, 26, 0, 7); g.fill();
-    g.lineWidth = 34; g.beginPath(); g.moveTo(0, -110); g.lineTo(0, 10); g.stroke();
-    g.lineWidth = 20; g.beginPath(); g.moveTo(-10, -100); g.lineTo(-58, -150); g.lineTo(-80, -210); g.moveTo(10, -100); g.lineTo(58, -150); g.lineTo(80, -210); g.stroke();
-    g.lineWidth = 24; g.beginPath(); g.moveTo(-8, 5); g.lineTo(-38, 90); g.lineTo(-48, 170); g.moveTo(8, 5); g.lineTo(38, 90); g.lineTo(48, 170); g.stroke();
-    g.restore();
-    var d = g.getImageData(0, 0, w, h).data, pts = [], step = Math.max(4, Math.round(Math.min(w, h) / 130));
-    for (var y = 0; y < h; y += step) for (var x = 0; x < w; x += step) if (d[(y * w + x) * 4 + 3] > 128) pts.push([x + (rnd() - .5) * step, y + (rnd() - .5) * step]);
-    return pts;
+  // the stage: day label, a ring that fills, you (now) in front of you (day 1) as a faint shadow, and 3 bars
+  var fig = window.__nvFig || function () { return ""; }, C = 2 * Math.PI * 46;
+  stage.innerHTML = '<div class="bl-day"><small>You, on</small><b id="blDay">Day 0</b></div>' +
+    '<div class="bl-you"><svg class="bl-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="bl-ring-t"/><circle cx="50" cy="50" r="46" class="bl-ring-a" id="blArc" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/></svg>' +
+    '<div class="bl-aura"></div><div class="bl-ghost">' + fig("march", 2, true) + '</div><div class="bl-me" id="blMe">' + fig("march", 2.4, true) + '</div></div>' +
+    '<div class="bl-stats"><div class="bl-chips"><span>Streak <b id="blS">0</b> days</span><span><b id="blM">0</b> min moved</span></div>' +
+    ["Strength", "Energy", "Confidence"].map(function (n, i) { return '<div class="bl-bar"><span>' + n + '</span><i><em id="blB' + i + '"></em></i><b id="blN' + i + '">0</b></div>'; }).join("") + '</div>';
+  var cur = -2, shown = [0, 0, 0, 0, 0], goal = [0, 0, 0, 0, 0], ticking = false;
+  function tick() {
+    var moving = false;
+    for (var k = 0; k < 5; k++) { var d = goal[k] - shown[k]; if (Math.abs(d) > .4 && !reduce) { shown[k] += d * .12; moving = true; } else shown[k] = goal[k]; }
+    document.getElementById("blS").textContent = Math.round(shown[0]); document.getElementById("blM").textContent = Math.round(shown[1]);
+    for (var j = 0; j < 3; j++) { document.getElementById("blN" + j).textContent = Math.round(shown[j + 2]); document.getElementById("blB" + j).style.width = shown[j + 2] + "%"; }
+    if (moving) requestAnimationFrame(tick); else ticking = false;
   }
-  function build() {
-    var dpr = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return;
-    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    seed = 11; var T = figure(Math.round(W), Math.round(H)); T.sort(function () { return rnd() - .5; });
-    P = T.map(function (t, i) { return { tx: t[0], ty: t[1], x: rnd() * W, y: rnd() * H, v: .2 + rnd() * .6, r: 1.6 + rnd() * 2.2, c: cols[i % 6], o: i / T.length, ph: rnd() * 6 }; });
-    for (var i = 0, n = Math.round(T.length * .35); i < n; i++) P.push({ tx: null, x: rnd() * W, y: rnd() * H, v: .2 + rnd() * .5, r: 1 + rnd() * 1.6, c: cols[i % 6], o: 2, ph: rnd() * 6 });
+  function set(i) {
+    if (i === cur) return; cur = i;
+    var c = chaps[i] || null, lv = c ? (i + 1) / chaps.length : 0;
+    stage.style.setProperty("--lv", lv.toFixed(2)); stage.classList.toggle("bl-has-past", i > 0);
+    var dl = document.getElementById("blDay"); dl.textContent = c ? c[1] : "Day 0"; dl.classList.remove("bl-roll"); void dl.offsetWidth; dl.classList.add("bl-roll");
+    var me = document.getElementById("blMe"); me.innerHTML = fig(c ? c[4] : "march", 2.4 - lv * .9, reduce || !c); me.classList.remove("bl-pop"); void me.offsetWidth; me.classList.add("bl-pop");
+    document.getElementById("blArc").setAttribute("stroke-dashoffset", (C * (1 - lv)).toFixed(1));
+    goal = c ? [c[5], c[6], c[7], c[8], c[9]] : [0, 0, 0, 0, 0];
+    if (!ticking) { ticking = true; requestAnimationFrame(tick); }
   }
-  var boxes = function () { return path.querySelectorAll(".bl-box"); };
+  var boxes = path.querySelectorAll(".bl-box");
   function read() {
-    var r = path.getBoundingClientRect(), span = r.height - innerHeight; prog = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-    var bs = boxes();
-    for (var i = 0; i < bs.length; i++) {
-      var t = bs[i].getBoundingClientRect().top, on = t < innerHeight * .85 && t > -innerHeight * .2;
-      bs[i].classList.toggle("on", on);
-      var m = bs[i].querySelector(".bl-meter i"); if (m) m.style.width = on ? m.getAttribute("data-w") : "0";
+    var act = -1;
+    for (var i = 0; i < boxes.length; i++) {
+      var t = boxes[i].getBoundingClientRect().top, on = t < innerHeight * .85 && t > -innerHeight * .2;
+      boxes[i].classList.toggle("on", on);
+      var m = boxes[i].querySelector(".bl-meter i"); if (m) m.style.width = on ? m.getAttribute("data-w") : "0";
+      if (t < innerHeight * .9) act = i;
     }
+    set(act);
   }
-  function draw(t) {
-    shown += (prog - shown) * (reduce ? 1 : .08); cx.clearRect(0, 0, W, H);
-    var lit = shown * 1.08;
-    for (var i = 0; i < P.length; i++) {
-      var p = P[i], join = p.tx !== null && p.o < lit;
-      if (join) { var k = reduce ? 1 : .09; p.x += (p.tx - p.x) * k; p.y += (p.ty - p.y) * k; }
-      else if (!reduce) { p.y -= p.v; p.x += Math.sin(t / 1400 + p.ph) * .35; if (p.y < -6) { p.y = H + 6; p.x = rnd() * W; } }
-      cx.globalAlpha = join ? 1 : .45; cx.fillStyle = p.c;
-      cx.beginPath(); cx.arc(p.x, p.y, join ? p.r : p.r * .8, 0, 6.283); cx.fill();
-    }
-    cx.globalAlpha = 1;
-    if (vis && !reduce) requestAnimationFrame(draw); else running = false;
-  }
-  function kick() { if (reduce) { draw(0); return; } if (!running && vis) { running = true; requestAnimationFrame(draw); } }
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { if (!P.length) build(); read(); } kick(); }).observe(path);
-  addEventListener("scroll", function () { if (!vis) return; read(); if (reduce) draw(0); }, { passive: true });
-  if ("ResizeObserver" in window) new ResizeObserver(function () { build(); read(); if (reduce) draw(0); }).observe(cv);
+  var vis = false;
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) read(); }).observe(path);
+  addEventListener("scroll", function () { if (vis) read(); }, { passive: true });
+  read();
 })();
 </script>
 </body></html>
