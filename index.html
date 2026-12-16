@@ -2232,7 +2232,7 @@ body.member #blLib { display: none !important; }
 .bl-you .fig .ground { stroke: var(--bl-line); }
 .bl-me, .bl-ghost { position: absolute; inset: 16%; display: grid; place-items: center; }
 .bl-me { transform: scale(calc(.86 + var(--lv) * .2)); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
-.bl-me .fig g polyline { stroke: color-mix(in srgb, var(--bl-ink) calc(45% + var(--lv) * 55%), #9EA2AA); stroke-width: calc(4px + var(--lv) * 2.4px); transition: stroke-width .8s; }
+.bl-me .fig g polyline { stroke: color-mix(in srgb, var(--bl-ink) calc(45% + var(--lv) * 55%), #9EA2AA); }
 .bl-me .fig g circle { fill: color-mix(in srgb, var(--bl-lime) calc(var(--lv) * 100%), #E2E4E8); stroke: var(--bl-ink); }
 .bl-me.bl-pop { animation: blPop .6s cubic-bezier(.2,.8,.2,1); }
 @keyframes blPop { from { opacity: 0; filter: blur(4px); } }
@@ -2283,6 +2283,35 @@ body:not(.member) #vWelcome .goal-opts button { background: #fff; border: 1px so
 body:not(.member) #vWelcome .goal-opts button:hover { background: var(--bl-lime); }
 body:not(.member) #vWelcome .trust { border-color: var(--bl-line); color: var(--bl-ink); }
 body:not(.member) #vWelcome .trust svg { stroke: var(--bl-ink); }
+
+/* round 3 (2026-12-16): "you" looks like a person (bold body, round head), grows stronger; chapter badge; one quiz; why-for; invite card */
+.bl-me .fig g polyline { stroke-width: 8px !important; }
+.bl-me .fig g circle:not(.dot) { r: 8.5px; stroke-width: 0; fill: var(--bl-ink); }
+.bl-me .fig .dot, .bl-ghost .fig .dot { display: none; }
+.bl-ghost .fig g polyline { stroke-width: 8 !important; }
+.bl-ghost .fig g circle:not(.dot) { r: 8.5px; fill: #9EA2AA; stroke-width: 0; }
+.bl-badge { position: absolute; right: 2%; top: 6%; width: 54px; height: 54px; border-radius: 16px; background: var(--bl-ink); color: var(--bl-lime); display: grid; place-items: center; opacity: 0; transform: scale(.6); transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1); z-index: 2; }
+.bl-badge.on { opacity: 1; transform: none; }
+.bl-badge .bl-ico { width: 28px; height: 28px; }
+.bl-badge.bl-pop { animation: blPop .5s cubic-bezier(.2,.8,.2,1); }
+.bl-signin { display: inline; border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--bl-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bl-endp { font-size: 17px; color: var(--bl-ink2); margin: 0 0 14px; max-width: 30em; }
+#blQuizSpot .age-card { max-width: 520px; }
+body:not(.member) #vWelcome .goal.card { display: none; }
+body:not(.member) #vWelcome .why3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body:not(.member) #vWelcome .why b { font-size: clamp(30px, 8vw, 52px); }
+@media (max-width: 420px) { body:not(.member) #vWelcome .why b { font-size: 30px; } body:not(.member) #vWelcome .why p { font-size: 14px; } }
+.why-all { display: grid; gap: 10px; }
+.why-all h3 { font: 900 clamp(22px, 5vw, 32px)/1 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.02em; margin: 10px 0 0; color: var(--bl-ink, #1C2024); }
+.why-for { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.why-for > div { background: #fff; border: 1px solid var(--bl-line, #DDDDE3); border-radius: 18px; padding: 14px; display: grid; gap: 6px; align-content: start; }
+.why-for i { width: 36px; height: 36px; border-radius: 11px; background: var(--bl-lime, #D4FF3A); color: var(--bl-ink, #1C2024); display: grid; place-items: center; }
+.why-for b { font: 800 16px/1.15 "Archivo", "Arial Black", sans-serif; font-stretch: 112%; }
+.why-for span { font-size: 14px; color: var(--bl-ink2, #60646C); line-height: 1.4; }
+@media (min-width: 760px) { .why-for { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.card.inv { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+.card.inv h2 { margin: 4px 0 4px; }
+.card.inv p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .bll-track { animation: none; } .bll-row { overflow-x: auto; } .bll-rise { opacity: 1; transform: none; transition: none; } .bll-cat .bll-bar i, .bll-btn2 { transition: none; } }
 </style>
 
@@ -2315,7 +2344,7 @@ body:not(.member) #vWelcome .trust svg { stroke: var(--bl-ink); }
       <div class="bl-tag"><span class="bl-dot"></span>Free fitness for teens 13+</div>
       <h1 class="bl-word" aria-label="Novamo"><span>NOV</span><span class="bl-cubes" aria-hidden="true"><svg viewBox="0 0 120 120" id="blCubes"></svg></span><span>MO</span></h1>
       <div class="bl-sub">
-        <p>Tiny workouts, real food and a coach that cheers for you. Start below, then scroll to watch who you're becoming.</p>
+        <p>Tiny workouts, real food and a coach that cheers for you. Scroll to watch who you're becoming. <button class="bl-signin" type="button" id="blSignIn">Have an account? Sign in</button></p>
         <div class="bl-nums"><div><b>5 min</b><span>to start</span></div><div><b>RM0</b><span>always free</span></div><div><b>30</b><span>days to Novamo 30</span></div></div>
       </div>
     </div>
@@ -2458,11 +2487,12 @@ body:not(.member) #vWelcome .trust svg { stroke: var(--bl-ink); }
 
     <section id="blPath" aria-label="Who you become with Novamo">
       <div class="bl-sky" aria-hidden="true"><div class="bl-stage" id="blStage"></div></div>
-      <div class="bl-chap bl-intro"><div><h2>Watch yourself get better.</h2><p>This is you on day 1. Keep scrolling to see you on day 7, day 30 and beyond.</p></div></div>
+      <div class="bl-chap bl-intro"><div><h2>Watch yourself get better.</h2><p>Scroll from day 1 to day 30.</p></div></div>
     </section>
     <div id="blEnd">
       <h2>That's you, day 30.</h2>
-      <button class="bl-btn" type="button" id="blGo">Start my 2-minute quiz</button>
+      <p class="bl-endp">Start here. Your birthday, then a 2-minute quiz, and Novamo makes your plan.</p>
+      <div id="blQuizSpot"></div>
     </div>
 
     <div class="hd-foot" id="hdFoot"><button class="btn ghost" type="button" id="homeMore" aria-expanded="false">More about Novamo ▾</button><button class="linkish" type="button" id="hdFb">💬 Feedback</button></div>
@@ -2487,7 +2517,7 @@ body:not(.member) #vWelcome .trust svg { stroke: var(--bl-ink); }
         <div class="eyebrow">Try it</div>
         <h2>How much can you do in 30 days?</h2>
         <label for="calcMins" class="note" style="margin:0">Minutes a day: <b id="calcMinsOut">10</b></label>
-        <input type="range" id="calcMins" min="0" max="4" step="1" value="1" aria-valuetext="10 minutes">
+        <input type="range" id="calcMins" min="5" max="60" step="1" value="10" aria-valuetext="10 minutes">
         <p class="note" style="margin:0" id="calcNote">Plus PE, sports and walks, aim for 60 minutes of moving a day.</p>
         <button class="btn" data-cta>Start my plan</button>
       </div>
@@ -2501,10 +2531,21 @@ body:not(.member) #vWelcome .trust svg { stroke: var(--bl-ink); }
     <div class="sec-head"><div class="eyebrow">Why we exist</div><h2>Healthy should be fun.</h2></div>
     <div class="why3">
       <div class="card why"><b>1 in 5</b><p>kids and teens aged 5 to 19 around the world live with overweight. That is 391 million young people.</p></div>
+      <div class="card why"><b>190 million</b><p>kids and teens aged 5 to 19 live with thinness. That means too slim for their age.</p></div>
       <div class="card why"><b>4 in 5</b><p>teens worldwide do not move enough every day.</p></div>
       <div class="card why"><b>4x</b><p>Teen obesity worldwide has grown 4 times since 1990.</p></div>
     </div>
-    <p class="note" style="margin:0">Sources: UNICEF (2025), WHO Obesity and Overweight fact sheet (2025), WHO Physical Activity fact sheet.</p>
+    <p class="note" style="margin:0">Sources: UNICEF (2025), WHO Obesity and Overweight fact sheet (2025), WHO Malnutrition fact sheet (2024), WHO Physical Activity fact sheet.</p>
+    <div class="why-all">
+      <h3>Whatever your start, Novamo has a plan.</h3>
+      <div class="why-for">
+        <div><i><svg class="bl-ico"><use href="#bl-flame"/></svg></i><b>Want to lose fat</b><span>Sweaty workouts and a calorie target that is never too low.</span></div>
+        <div><i><svg class="bl-ico"><use href="#bl-leaf"/></svg></i><b>Too slim</b><span>A gain-healthy-weight goal with more food, more protein and strength work.</span></div>
+        <div><i><svg class="bl-ico"><use href="#bl-play"/></svg></i><b>Not strong yet</b><span>Start with wall push-ups and easy holds. Get a little stronger every week.</span></div>
+        <div><i><svg class="bl-ico"><use href="#bl-target"/></svg></i><b>You eat, but don't build muscle</b><span>A build-muscle goal, protein foods that fit your day, and strength plans.</span></div>
+      </div>
+      <p class="note" style="margin:0">Worried about your height or how you're growing? Talk to a parent and a doctor. They can check it properly.</p>
+    </div>
 
     <div class="sec-head bl-dup"><div class="eyebrow">How it works</div><h2>Start in 2 minutes</h2></div>
     <div class="steps3 bl-dup">
@@ -2514,12 +2555,16 @@ body:not(.member) #vWelcome .trust svg { stroke: var(--bl-ink); }
     </div>
     <div class="bl-dup"><button class="btn" data-cta>I'm ready, let's go</button></div>
 
+    <div class="card inv">
+      <div><div class="eyebrow">Better together</div><h2>Bring a friend.</h2><p>Keep streaks together, race in the weekly league and cheer each other on.</p></div>
+      <button class="btn ghost fb-share" type="button" id="fbShare">Invite a friend</button>
+    </div>
+
     <div class="card wl fb" id="waitlist">
       <div class="stack" style="gap:8px">
         <div class="eyebrow">Tell us what you think</div>
         <h2>Help us make it <span class="hl">better.</span></h2>
         <p>Novamo is still in testing. Your ideas go straight to the founder. Every message gets read.</p>
-        <button class="btn ghost fb-share" type="button" id="fbShare">Invite a friend</button>
       </div>
       <form class="fb-form" id="fbForm" novalidate>
         <div class="fb-lbl">How do you like Novamo?</div>
@@ -2547,8 +2592,12 @@ body:not(.member) #vWelcome .trust svg { stroke: var(--bl-ink); }
     <div class="sec-head"><div class="eyebrow">Questions</div><h2>FAQ</h2></div>
     <div class="faq">
       <details><summary>Is Novamo free?</summary><p>Yes. Novamo is 100% free. No ads, no payments, and we never sell your data. Check in 30 days in a row to earn the Novamo 30 badge.</p></details>
-      <details><summary>What is the Day score?</summary><p>A score out of 100 for your day. You get points for moving, water, sleep, a smart food pick, and keeping sweet treats to about one a day. 70 or more is a great day. It never counts calories.</p></details>
+      <details><summary>What is the Day score?</summary><p>A score out of 100 for your day. You get points for moving, water, sleep, a smart food pick, and keeping sweet treats to about one a day. 70 or more is a great day.</p></details>
       <details><summary>Do I need a gym?</summary><p>No. Every plan works in a gym, a park or your bedroom. You pick.</p></details>
+      <details><summary>Does Novamo use calories?</summary><p>Yes, in My coach. It gives you a clear daily calorie target for your goal, so you can see the change and steer it. It never goes below a healthy teen minimum, and you never have to starve. Menu Hacks and recipes work without counting anything.</p></details>
+      <details><summary>I'm too slim. Can Novamo help?</summary><p>Yes. Pick "gain healthy weight" in My coach. You get more food and protein in your daily menu, a calorie target above your needs, and strength workouts so the weight you gain is strong, not just extra.</p></details>
+      <details><summary>I'm not strong at all. Is it too hard?</summary><p>No. Every move has an easier version, plans start at 5 minutes, and programs like the 14-Day Push-up Path start with wall push-ups. Easy days still count.</p></details>
+      <details><summary>Is my camera video saved?</summary><p>No. The camera coach works on your device. Video is never saved or sent anywhere.</p></details>
       <details><summary>Is this a weight loss app?</summary><p>It is a get-better app. Strength, energy and confidence come first. If you have a body goal, your coach gives you a clear daily calorie target that never goes below a healthy teen minimum. No crash diets, ever.</p></details>
       <details><summary>Do I need protein powder?</summary><p>No. Real food is enough. Our Menu Hacks show easy protein foods like eggs, chicken, tofu and yogurt.</p></details>
       <details><summary>What if I miss a day?</summary><p>That is okay. You start with a Streak Saver, and you earn another every 7 days in a row (you can hold 2). If you miss a day, a Saver protects your streak automatically. Low energy? Lazy Mode is 2 easy minutes and still counts.</p></details>
@@ -7970,7 +8019,7 @@ body:not(.member) #vWelcome .trust svg { stroke: var(--bl-ink); }
   $("goToday").addEventListener("click", function () { show("today"); });
   $("goFood").addEventListener("click", function () { show("food"); });
   function cta(goal) {
-    if (!S.ageOk) { window.scrollTo({ top: 0, behavior: "smooth" }); $("bdM").focus(); toast("Tell us your birthday first"); return; }
+    if (!S.ageOk) { var ac = $("ageCard"); if (ac) ac.scrollIntoView({ behavior: "smooth", block: "center" }); else window.scrollTo({ top: 0, behavior: "smooth" }); $("bdM").focus({ preventScroll: true }); toast("Tell us your birthday first"); return; }
     if (!S.answers || goal) { draft = goal ? { goals: [goal] } : {}; if (S.birth) draft.age = String(birthAge()); qi = 0; show("quiz"); return; }
     show("today");
   }
@@ -7980,12 +8029,12 @@ body:not(.member) #vWelcome .trust svg { stroke: var(--bl-ink); }
   });
   $("wlJump").addEventListener("click", function (e) { e.preventDefault(); var w = $("waitlist"); if (w) w.scrollIntoView({ behavior: "smooth", block: "center" }); });
   // 30-day calculator (2026-11-27): same choices as the quiz (5, 10, 15, 20, 30 min = 1, 2, 3, 4, 6 missions a day)
-  var CALC_MINS = [5, 10, 15, 20, 30];
+  // 2026-12-16 Yvonne: smooth again, one minute at a time (5 to 60 min)
   function calcPaint() {
-    var m = CALC_MINS[+$("calcMins").value] || 10;
+    var m = Math.min(60, Math.max(5, +$("calcMins").value || 10));
     $("calcMinsOut").textContent = m; $("calcMins").setAttribute("aria-valuetext", m + " minutes");
-    $("calcTotal").textContent = (m * 30).toLocaleString("en-US"); $("calcMissions").textContent = m / 5 * 30;
-    $("calcNote").textContent = m * 30 >= 600 ? "That's " + (m * 30 / 60) + " hours of moving! Add PE, sports and walks to hit 60 minutes a day." : "Plus PE, sports and walks, aim for 60 minutes of moving a day.";
+    $("calcTotal").textContent = (m * 30).toLocaleString("en-US"); $("calcMissions").textContent = Math.max(30, Math.round(m / 5 * 30));
+    $("calcNote").textContent = m * 30 >= 600 ? "That's " + Math.round(m * 30 / 6) / 10 + " hours of moving! Add PE, sports and walks to hit 60 minutes a day." : "Plus PE, sports and walks, aim for 60 minutes of moving a day.";
   }
   $("calcMins").addEventListener("input", calcPaint); calcPaint();
   document.querySelector(".pillars").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) show(b.getAttribute("data-go")); });
@@ -12601,29 +12650,32 @@ body:not(.member) #vWelcome .trust svg { stroke: var(--bl-ink); }
   var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   // [icon, day label, title, text, figure, streak, minutes, strength, energy, confidence]
   var chaps = [
-    ["bl-play", "Day 1", "Start tiny", "A 5-minute plan made for you every morning. Easy days still count.", "march", 1, 5, 12, 15, 10],
-    ["bl-cam", "Day 3", "Get coached", "Camera Coach counts reps and checks your form. The Novamo Coach voice keeps you going.", "squat", 3, 20, 22, 26, 22],
-    ["bl-leaf", "Day 7", "Eat smart", "Menu Hacks, easy swaps and a clear daily calorie target from your coach, so you can see the change and steer it. Never below a healthy teen minimum.", "jack", 7, 60, 36, 44, 38],
-    ["bl-flame", "Day 14", "Keep the streak", "Streaks, Novamo Score and bolts grow as you move. Race friends in a weekly league.", "lunge", 14, 150, 54, 60, 56],
-    ["bl-medal", "Day 30", "Earn Novamo 30", "Thirty days of showing up for yourself, with a badge to prove it.", "starjump", 30, 330, 74, 78, 80],
-    ["bl-target", "Your goal", "Meet the new you", "Stronger, more energy, more confident. Your coach plans what's next.", "power", 30, 330, 90, 92, 96]
+    ["bl-play", "Day 1", "Start tiny", "5-minute plans made for you. Easy days count.", "march", 1, 5, 12, 15, 10],
+    ["bl-cam", "Day 3", "Get coached", "Camera Coach counts reps and checks your form.", "squat", 3, 20, 22, 26, 22],
+    ["bl-leaf", "Day 7", "Eat smart", "Easy swaps and a clear daily calorie target.", "jack", 7, 60, 36, 44, 38],
+    ["bl-flame", "Day 14", "Keep the streak", "Streaks, points and a weekly league with friends.", "lunge", 14, 150, 54, 60, 56],
+    ["bl-medal", "Day 30", "Earn Novamo 30", "30 days of showing up, and a badge to prove it.", "starjump", 30, 330, 74, 78, 80],
+    ["bl-target", "Your goal", "Meet the new you", "Stronger, more energy, more confident.", "power", 30, 330, 90, 92, 96]
   ];
   path.insertAdjacentHTML("beforeend", chaps.map(function (c, i) {
     return '<div class="bl-chap"><div class="bl-box" data-i="' + i + '"><div class="bl-k"><i><svg class="bl-ico"><use href="#' + c[0] + '"/></svg></i>' + c[1] + ' · ' + (i + 1) + ' of 6</div><h3>' + c[2] + '</h3><p>' + c[3] + '</p><div class="bl-meter"><i data-w="' + Math.round((i + 1) / 6 * 100) + '%"></i></div></div></div>';
   }).join(""));
   var cz = [[60,30],[40,42],[80,42],[60,54],[20,54],[100,54],[40,66],[80,66],[60,78]], cub = document.getElementById("blCubes");
   if (cub) cub.innerHTML = cz.map(function (p, i) { return '<use class="bl-cube" style="--i:' + i + '" href="#bl-cube" x="' + (p[0] - 20) + '" y="' + (p[1] - 23) + '" width="40" height="46"/>'; }).join("");
-  var go = document.getElementById("blGo");
-  if (go) go.addEventListener("click", function () {
-    var a = document.getElementById("ageCard"), m = document.getElementById("bdM");
-    if (a) a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-    if (m) setTimeout(function () { try { m.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 0 : 500);
-  });
+  // ONE quiz (2026-12-16, Yvonne): for guests the birthday + quiz card lives at the end of the story ("That's you, day 30."); members get it back in its old place
+  var card = document.getElementById("ageCard"), spot = document.getElementById("blQuizSpot"), home = card && document.createComment("ageCard home");
+  if (card && spot) {
+    card.parentNode.insertBefore(home, card);
+    var place = function () { var m = document.body.classList.contains("member"); if (!m && card.parentNode !== spot) spot.appendChild(card); else if (m && card.previousSibling !== home) home.parentNode.insertBefore(card, home.nextSibling); };
+    place(); new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  }
+  var si = document.getElementById("blSignIn");
+  if (si) si.addEventListener("click", function () { var b = document.getElementById("acctHome"); if (b) b.click(); });
   // the stage: day label, a ring that fills, you (now) in front of you (day 1) as a faint shadow, and 3 bars
   var fig = window.__nvFig || function () { return ""; }, C = 2 * Math.PI * 46;
   stage.innerHTML = '<div class="bl-day"><small>You, on</small><b id="blDay">Day 0</b></div>' +
     '<div class="bl-you"><svg class="bl-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="bl-ring-t"/><circle cx="50" cy="50" r="46" class="bl-ring-a" id="blArc" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/></svg>' +
-    '<div class="bl-aura"></div><div class="bl-ghost">' + fig("march", 2, true) + '</div><div class="bl-me" id="blMe">' + fig("march", 2.4, true) + '</div></div>' +
+    '<div class="bl-aura"></div><div class="bl-badge" id="blBadge"></div><div class="bl-ghost">' + fig("march", 2, true) + '</div><div class="bl-me" id="blMe">' + fig("march", 2.4, true) + '</div></div>' +
     '<div class="bl-stats"><div class="bl-chips"><span>Streak <b id="blS">0</b> days</span><span><b id="blM">0</b> min moved</span></div>' +
     ["Strength", "Energy", "Confidence"].map(function (n, i) { return '<div class="bl-bar"><span>' + n + '</span><i><em id="blB' + i + '"></em></i><b id="blN' + i + '">0</b></div>'; }).join("") + '</div>';
   var cur = -2, shown = [0, 0, 0, 0, 0], goal = [0, 0, 0, 0, 0], ticking = false;
@@ -12641,6 +12693,7 @@ body:not(.member) #vWelcome .trust svg { stroke: var(--bl-ink); }
     var dl = document.getElementById("blDay"); dl.textContent = c ? c[1] : "Day 0"; dl.classList.remove("bl-roll"); void dl.offsetWidth; dl.classList.add("bl-roll");
     var me = document.getElementById("blMe"); me.innerHTML = fig(c ? c[4] : "march", 2.4 - lv * .9, reduce || !c); me.classList.remove("bl-pop"); void me.offsetWidth; me.classList.add("bl-pop");
     document.getElementById("blArc").setAttribute("stroke-dashoffset", (C * (1 - lv)).toFixed(1));
+    var bg = document.getElementById("blBadge"); bg.innerHTML = c ? '<svg class="bl-ico"><use href="#' + c[0] + '"/></svg>' : ""; bg.classList.toggle("on", !!c); bg.classList.remove("bl-pop"); void bg.offsetWidth; bg.classList.add("bl-pop");
     goal = c ? [c[5], c[6], c[7], c[8], c[9]] : [0, 0, 0, 0, 0];
     if (!ticking) { ticking = true; requestAnimationFrame(tick); }
   }
