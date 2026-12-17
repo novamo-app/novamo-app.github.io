@@ -2598,7 +2598,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       <div class="stack hh-txt">
         <div class="eyebrow">Novamo · Made for teens 13+</div>
         <h1>Confidence is the <span class="hl">best look.</span></h1>
-        <p class="lead">Tiny workouts. Real food. Streaks that keep you going, even on easy days. Answer 8 quick questions and get your plan.</p>
+        <p class="lead">Tiny workouts. Real food. Streaks that keep you going, even on easy days. Answer a few quick questions and get your plan.</p>
         <div id="ageCard" class="card stack age-card">
           <div class="stack" id="bdayBox">
             <b>When were you born?</b>
@@ -2608,7 +2608,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
               <select id="bdY" aria-label="Birth year"><option value="">Year</option></select>
             </div>
             <p class="note" style="margin:0">So your plan fits your age, and we can cheer on your birthday. It stays private.</p>
-            <button class="btn block" id="startQuiz" disabled>Start my 2-minute quiz</button>
+            <button class="btn block" id="startQuiz" disabled>Start my quiz</button>
           </div>
           <div class="stack" id="kidBox" hidden>
             <h3 style="margin:0">Hey, thanks for stopping by! 👋</h3>
@@ -2655,7 +2655,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     </section>
     <div id="blEnd">
       <h2>That's you, day 30.</h2>
-      <p class="bl-endp">Start here. Your birthday, then a 2-minute quiz, and Novamo makes your plan.</p>
+      <p class="bl-endp">Start here. Your birthday, then a few quick questions, and Novamo makes your plan.</p>
       <div id="blQuizSpot"></div>
     </div>
 
@@ -3053,6 +3053,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
 
   <section id="vMe" class="stack" hidden>
     <h1 style="font-size:2rem">My Progress</h1>
+    <div class="card you-card" id="youCard"><div class="you-t"><small>Who you're becoming</small><h2 id="youH">Day 0 of 30</h2><p id="youP"></p><div class="you-ms" id="youMs"></div></div><canvas id="youCv" aria-hidden="true"></canvas></div>
     <div class="dstats" id="dstats">
       <button class="dst" type="button" data-st="pts"><i>✨</i><span><b id="sPts">0</b><small>Novamo Score</small></span></button>
       <button class="dst" type="button" data-shop><i>⚡</i><span><b id="meBolt">0</b><small>Bolts</small></span></button>
@@ -3291,6 +3292,17 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       details.co-more summary { cursor: pointer; font-weight: 800; padding: 6px 0; }
       .co-home { display: flex; gap: 12px; align-items: center; cursor: pointer; text-align: left; width: 100%; font: inherit; }
       .cn { display: grid; gap: 10px; margin-bottom: 12px; }
+      .hp-box h3 { font: 900 26px/1.05 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.03em; margin: 2px 0 6px; color: #1C2024; }
+      .hp-box p { color: #1C2024; margin: 6px 0; } .hp-k { font: 600 13px Inter, sans-serif; color: #60646C; } .hp-pt { background: #FAFFE5; border: 1px solid #DDDDE3; border-radius: 12px; padding: 8px 10px; font-size: 14px; }
+      .hp-ch { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .hp-ch button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #DDDDE3; background: #fff; color: #1C2024; font: 600 15px Inter, sans-serif; cursor: pointer; } .hp-ch button:hover { border-color: #1C2024; }
+      .hp-list { margin: 6px 0; padding-left: 20px; color: #1C2024; } .hp-s { font-size: 14px; color: #60646C !important; }
+      .hp-clock { font: 900 44px "Archivo", "Arial Black", sans-serif; font-stretch: 125%; text-align: center; color: #1C2024; margin: 6px 0; font-variant-numeric: tabular-nums; }
+      .hp-box .btn { margin-top: 6px; width: 100%; }
+      .cn-help { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; } .cn-help button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #DDDDE3; background: #fff; color: #1C2024; font: 600 14px Inter, sans-serif; cursor: pointer; }
+      .you-card { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 12px; align-items: center; background: #fff; border: 1px solid #DDDDE3; border-radius: 20px; box-shadow: none; }
+      .you-card canvas { width: 130px; height: 190px; }
+      .you-t small { font: 600 13px Inter, sans-serif; color: #60646C; } .you-t h2 { font: 900 clamp(26px, 6vw, 36px)/1.02 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.035em; color: #1C2024; margin: 4px 0; }
+      .you-t p { margin: 0 0 8px; color: #1C2024; } .you-ms { display: flex; gap: 6px; flex-wrap: wrap; } .you-ms span { font: 600 12px Inter, sans-serif; padding: 3px 8px; border-radius: 999px; border: 1px solid #DDDDE3; color: #60646C; } .you-ms span.on { background: #D4FF3A; border-color: #1C2024; color: #1C2024; }
       .care-ov { position: fixed; inset: 0; z-index: 9999; background: rgba(21,19,43,.45); display: grid; place-items: center; padding: 16px; } .care-ov[hidden] { display: none; } .care-box { background: #fff; border-radius: 20px; padding: 14px; max-width: 440px; width: 100%; display: grid; gap: 10px; max-height: 90vh; overflow: auto; } .care-box .card { margin: 0; box-shadow: none; }
       .cn-rd { display: grid; gap: 6px; } .cn-rd small { color: var(--muted); font-weight: 700; } .cn-ch { display: flex; flex-wrap: wrap; gap: 6px; } .cn-ch button { font: inherit; font-size: .9rem; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--edge); background: #fff; cursor: pointer; } .cn-ch button[aria-pressed="true"] { background: #D4FF3A; border-color: #9BC400; font-weight: 700; } .cn-go { margin-top: 6px; } .cn-h { display: flex; gap: 10px; align-items: center; } .cn-h b { font-size: 1.1rem; } .cn-av { width: 40px; height: 40px; border-radius: 50%; background: #D4FF3A; display: grid; place-items: center; font-size: 1.3rem; flex: none; }
       .cn-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .cn-l li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; line-height: 1.4; } .cn-l .cn-f { background: var(--soft); border-radius: 12px; padding: 8px 10px; margin: 0 -10px; } .cn-l .cn-f b { display: block; }
@@ -7291,7 +7303,30 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
 
   // ---------- me ----------
+  // Welcome promise kept inside (2026-12-17, Yvonne): the welcome shows dots lighting up into a person by day 30. Members see THEIR person here, one lit part per day moved.
+  var YOU_MS = [[1, "Start tiny"], [3, "Get coached"], [7, "Eat real food"], [14, "Keep the streak"], [30, "Earn Novamo 30"]];
+  function youPaint() {
+    var cv = $("youCv"); if (!cv || !cv.getContext) return;
+    var x = Math.min(30, Object.keys(S.days || {}).filter(moved).length), W = cv.clientWidth || 140, H = cv.clientHeight || 200, dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr; var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var o = document.createElement("canvas"); o.width = W; o.height = H; var q = o.getContext("2d"), sc = Math.min(H * .9 / 406, W * .9 / 180);
+    q.strokeStyle = q.fillStyle = "#000"; q.lineCap = "round"; q.save(); q.translate(W / 2, H * .05 + 236 * sc); q.scale(sc, sc);
+    q.beginPath(); q.arc(0, -150, 26, 0, 7); q.fill(); q.lineWidth = 34; q.beginPath(); q.moveTo(0, -110); q.lineTo(0, 10); q.stroke();
+    q.lineWidth = 20; q.beginPath(); q.moveTo(-10, -100); q.lineTo(-58, -150); q.lineTo(-80, -210); q.moveTo(10, -100); q.lineTo(58, -150); q.lineTo(80, -210); q.stroke();
+    q.lineWidth = 24; q.beginPath(); q.moveTo(-8, 5); q.lineTo(-38, 90); q.lineTo(-48, 170); q.moveTo(8, 5); q.lineTo(38, 90); q.lineTo(48, 170); q.stroke(); q.restore();
+    var d = q.getImageData(0, 0, W, H).data, pts = [], st = 5;
+    for (var y = 0; y < H; y += st) for (var xx = 0; xx < W; xx += st) if (d[(y * W + xx) * 4 + 3] > 128) pts.push([xx, y]);
+    pts.sort(function (a, b) { return b[1] - a[1]; }); // lights up from the feet to the head
+    var lit = Math.round(pts.length * Math.min(30, x) / 30), cols = ["#D4FF3A", "#BDEE63", "#46A758", "#12A594"];
+    g.clearRect(0, 0, W, H);
+    pts.forEach(function (p, i) { g.fillStyle = i < lit ? cols[i % 4] : "#E4E4E9"; g.beginPath(); g.arc(p[0], p[1], i < lit ? 2.2 : 1.6, 0, 6.283); g.fill(); });
+    $("youH").textContent = x >= 30 ? "Day 30. That's you!" : "Day " + x + " of 30";
+    var nx = YOU_MS.filter(function (m) { return m[0] > x; })[0];
+    $("youP").textContent = x === 0 ? "Move today and the first part of you lights up." : x >= 30 ? "You moved on 30 days. That is the you from the welcome page." : Math.round(x / 30 * 100) + "% lit. " + (nx ? (nx[0] - x) + (nx[0] - x === 1 ? " more day" : " more days") + " to " + nx[1] + "." : "");
+    $("youMs").innerHTML = YOU_MS.map(function (m) { return '<span class="' + (x >= m[0] ? "on" : "") + '">Day ' + m[0] + '</span>'; }).join("");
+  }
   function renderMe() {
+    try { youPaint(); } catch (e) {}
     var keys = Object.keys(S.days).filter(moved), mins = keys.reduce(function (t, k) { return t + (S.days[k].mins || 0); }, 0);
     $("sStreak").textContent = streak(); $("sBest").textContent = Math.max(S.best, streak());
     $("sDays").textContent = keys.length; $("sMins").textContent = mins; $("sPts").textContent = fmtPts(ptsTotal());
@@ -11328,10 +11363,79 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     o.innerHTML = '<div class="care-box">' + careHtml(k) + (extra || "") + '<button class="btn ghost" type="button" data-care-x>OK</button></div>'; o.hidden = false;
   }
   window.__care = { kind: careKind, show: careShow };
+  // ---------- CRAVINGS + "I DON'T FEEL LIKE IT" HELPERS (2026-12-17, Yvonne): never says no, never shames. Ask why, then the right help. ----------
+  var HP = { k: "", why: "", left: 0, iv: 0 };
+  var CR_WHY = [["hungry", "Hungry"], ["bored", "Bored"], ["stress", "Stressed or sad"], ["tired", "Tired"], ["saw", "I saw it, now I want it"]];
+  var CR_SNACK = ["Greek yogurt with a banana", "Toast with peanut butter", "A boiled egg and some fruit", "A glass of milk and an apple", "A handful of nuts", "Leftover rice with an egg"];
+  var MH_WHY = [["tired", "I'm tired"], ["bored", "It's boring"], ["notime", "No time"], ["hurt", "Something hurts"], ["start", "I just can't start"]];
+  function hpLog(k, v) { S.help = S.help || []; S.help.push({ k: k, why: HP.why, out: v || "", t: Date.now() }); if (S.help.length > 200) S.help = S.help.slice(-200); save(); }
+  function hpPattern() {
+    var L = (S.help || []).filter(function (x) { return x.k === "crave" && Date.now() - x.t < 28 * 864e5; }); if (L.length < 3) return "";
+    var hrs = {}; L.forEach(function (x) { var h = new Date(x.t).getHours(); hrs[h] = (hrs[h] || 0) + 1; });
+    var top = Object.keys(hrs).sort(function (a, b) { return hrs[b] - hrs[a]; })[0], n = hrs[top]; if (n < 2) return "";
+    var h = +top, lbl = (h % 12 || 12) + (h < 12 ? " am" : " pm");
+    return "Your cravings often come around " + lbl + ". Plan a filling snack for then and they get easier.";
+  }
+  function hpTimer() {
+    clearInterval(HP.iv); HP.left = 600; hpPaint();
+    HP.iv = setInterval(function () { HP.left--; var el = $("hpClock"); if (!el || $("hpSheet").hidden) { clearInterval(HP.iv); return; } el.textContent = Math.floor(HP.left / 60) + ":" + ("0" + HP.left % 60).slice(-2); if (HP.left <= 0) { clearInterval(HP.iv); HP.left = -1; hpPaint(); } }, 1000);
+  }
+  function hpPaint() {
+    var o = $("hpSheet"), h = "", ch = function (L, at) { return '<div class="hp-ch" role="group">' + L.map(function (x) { return '<button type="button" ' + at + '="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div>'; };
+    var WL = typeof WHY_L !== "undefined" && S.answers && WHY_L[S.answers.why];
+    if (HP.k === "crave") {
+      var pt = hpPattern();
+      h = '<small class="hp-k">Your coach</small><h3>Craving something?</h3>' + (pt ? '<p class="hp-pt">' + esc(pt) + '</p>' : '');
+      if (!HP.why) h += '<p>Totally normal. What\'s going on right now?</p>' + ch(CR_WHY, "data-hp-why") + '<button class="linkish" type="button" data-hp-care>I often feel out of control with food</button>';
+      else {
+        var W = { hungry: "Then eat. Your body needs fuel. Pick something filling:", bored: "Bored cravings usually fade in about 10 minutes if you do something else.", stress: "Food helps for a minute. Moving or breathing helps for longer.", tired: "A tired brain wants sugar. Water, a snack with protein and an early night help more.", saw: "Seeing food makes anyone want it. Put it out of sight or walk away for 10 minutes." }[HP.why];
+        h += '<p>' + W + '</p>';
+        if (HP.why === "hungry" || HP.why === "tired") h += '<ul class="hp-list">' + CR_SNACK.slice(HP.why === "tired" ? 2 : 0, HP.why === "tired" ? 6 : 4).map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>';
+        if (HP.why !== "hungry") h += HP.left > 0 ? '<div class="hp-clock" id="hpClock" aria-live="polite">' + Math.floor(HP.left / 60) + ":" + ("0" + HP.left % 60).slice(-2) + '</div><p class="hp-s">Drink a glass of water. ' + (HP.why === "stress" ? "Breathe in for 4, hold for 4, out for 4." : "Do something with your hands.") + '</p>' : HP.left < 0 ? '<p class="hp-s"><b>10 minutes done.</b> How do you feel now?</p>' : '<button class="btn" type="button" data-hp-go="pause">Start a 10-minute pause</button>';
+        if (HP.why === "bored" || HP.why === "stress") h += '<button class="btn ghost" type="button" data-hp-go="fun">Do a 2-minute move instead</button>';
+        h += '<p class="hp-s">Still want it? Have it. One portion, on a plate, after a meal, and enjoy it. No guilt.</p>' + ch([["passed", "It passed"], ["ate", "I had some"], ["snack", "I ate a snack"]], "data-hp-out");
+      }
+    } else {
+      h = '<small class="hp-k">Your coach</small><h3>Don\'t feel like moving?</h3>';
+      if (!HP.why) h += '<p>That happens to everyone. What\'s stopping you?</p>' + ch(MH_WHY, "data-hp-why");
+      else {
+        var M = { tired: ["Easy day, then. Gentle moves still count for your streak.", "easy", "Start my easy day"], bored: ["Try something new and fun today.", "funall", "Start Fun Moves"], notime: ["5 minutes still counts. Short beats nothing.", "notime", "Make today 5 minutes"], start: ["Deal: do just 2 minutes. If you still want to stop after, stop. It still counts.", "fun", "Start 2 minutes"] }[HP.why];
+        if (HP.why === "hurt") { o.hidden = true; careShow("pain"); return; }
+        h += '<p>' + M[0] + '</p><button class="btn" type="button" data-hp-go="' + M[1] + '">' + M[2] + '</button>';
+      }
+      var st = 0; try { st = streak(); } catch (e) {}
+      if (WL || st) h += '<p class="hp-s">' + (WL ? 'Remember what matters most to you: <b>' + esc(WL) + '</b>. ' : '') + (st ? "You're on a " + st + "-day streak." : "") + '</p>';
+    }
+    o.innerHTML = '<div class="care-box hp-box">' + h + '<button class="btn ghost" type="button" data-hp-x>Close</button></div>';
+    o.hidden = false;
+  }
+  function hpOpen(k) {
+    var o = $("hpSheet");
+    if (!o) {
+      o = document.createElement("div"); o.id = "hpSheet"; o.className = "care-ov"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Coach help"); document.body.appendChild(o);
+      o.addEventListener("click", function (e) {
+        if (e.target === o || e.target.closest("[data-hp-x]")) { o.hidden = true; clearInterval(HP.iv); return; }
+        var w = e.target.closest("[data-hp-why]"); if (w) { HP.why = w.getAttribute("data-hp-why"); hpPaint(); return; }
+        if (e.target.closest("[data-hp-care]")) { o.hidden = true; careShow("food"); return; }
+        var ou = e.target.closest("[data-hp-out]"); if (ou) { hpLog("crave", ou.getAttribute("data-hp-out")); o.hidden = true; clearInterval(HP.iv); toast(ou.getAttribute("data-hp-out") === "passed" ? "Nice. You rode it out." : "Logged. Enjoying food is part of a healthy life."); return; }
+        var g = e.target.closest("[data-hp-go]"); if (!g) return; var a = g.getAttribute("data-hp-go");
+        if (a === "pause") { hpTimer(); return; }
+        if (HP.k === "meh") hpLog("meh", a);
+        o.hidden = true; clearInterval(HP.iv);
+        if (a === "easy" || a === "notime") { show("today"); try { ezSet({ r: a === "easy" ? "tired" : "notime" }); } catch (er) {} return; }
+        if (a === "fun" || a === "funall") { var p = libPlan("fun"), mv = p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }); if (a === "fun") mv = mv.slice(0, 4); startTimer(-1, { work: a === "fun" ? 25 : libTiming(p).work, rest: 5, noWarm: true, moves: applyNoMat(mv, ageBand(S.answers || {})) }, a === "fun" ? "__help" : p.id); }
+      });
+    }
+    clearInterval(HP.iv); HP.k = k; HP.why = ""; HP.left = 0; hpPaint();
+  }
+  window.__hp = hpOpen;
+
   function ggAsk(txt) {
     txt = String(txt || "").trim().slice(0, 160);
     if (txt.length < 3) { toast("Type a question first"); return; }
     var band = ggF.band, ck = careKind(txt), urgent = ck === "urgent", care = !urgent && !!ck;
+    if (!ck && /crav|can'?t stop eating|keep eating|junk food|want (some )?(chips|candy|sweets|chocolate|snacks?|bubble tea|ice cream)/i.test(txt)) { hpOpen("crave"); }
+    else if (!ck && /(don'?t|do not) (really )?(feel like|want to) (work(ing)? ?out|exercis|mov|train)|no motivation|not motivated|too lazy|can'?t be bothered/i.test(txt)) { hpOpen("meh"); }
     var hits = ggSearch(txt, band), good = hits.length && (hits[0].s >= 4 || (hits[0].cov >= 0.5 && hits[0].s >= 3));
     ggF.last = txt; ggF.lastHits = hits;
     var h = careHtml(ck);
@@ -13093,8 +13197,10 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       (dn < g ? '<li><span aria-hidden="true">🔋</span><div class="cn-rd"><small>' + (asked ? "Your ready check" : "Quick ready check: how are you today?") + '</small>' + chips(RD_E, c.mood, "data-rd-e") + chips(RD_B, c.sore, "data-rd-b") + (typeof c.sleepH !== "number" ? '<small>Add last night\'s sleep in your check-in and I\'ll use it too.</small>' : '') + '</div></li>' : '') +
       '<li class="cn-f"><span aria-hidden="true">🎯</span><span><b>Today\'s focus</b> ' + f + (btn ? '<br>' + btn : '') + '</span></li>' +
       (lowN >= 5 ? '<li><span aria-hidden="true">💛</span><span>You\'ve felt tired a lot this week. Sleep and food help, and if you feel low most days, talking to someone you trust really helps. <button class="linkish" type="button" data-cn-low>Who can I talk to?</button></span></li>' : '') +
-      '<li><span aria-hidden="true">' + tip[0] + '</span><span>' + tip[1] + '</span></li></ul>';
+      '<li><span aria-hidden="true">' + tip[0] + '</span><span>' + tip[1] + '</span></li></ul>' +
+      '<div class="cn-help"><button type="button" data-hp="meh">Don\'t feel like moving?</button><button type="button" data-hp="crave">Craving something?</button></div>';
     var lb = el.querySelector("[data-cn-low]"); if (lb) lb.onclick = function () { careShow("low"); };
+    el.querySelectorAll("[data-hp]").forEach(function (b) { b.onclick = function () { hpOpen(b.getAttribute("data-hp")); }; });
   }
   // ---------- MOVE LIBRARY ON THE GUEST WELCOME (2026-12-15, Yvonne): how many moves we have, all of them, then "let Novamo pick for you" ----------
   // Counts come from the real MOVES + LIB lists, so the number stays right when moves are added. Figures = the same figSvg as the Library.
@@ -13300,6 +13406,20 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   var SL0 = 1.05; // Day 0: most bent, scrolling a phone
   var PROP = [1, 2, 3, 4, 5, 6, 0], UP = [0, 0, 1, 0, 0, 0, .35], HOLD = [1, 1, 0, .6, 0, 0, 0];
   function target(c, i) { var k = Math.max(0, i), j = i + 1; return { sl: i < 0 ? SL0 : SL[k], fat: c.fat[k], mus: c.mus[k], sz: c.sz[k], up: UP[j], hold: HOLD[j], prop: PROP[j], pa: 1 }; }
+  // Shared with the app (Progress "Who you're becoming"): window.__nvBody(days, who) -> SVG string of one faceless body.
+  // days 0..30 (0 = bent forward, head down; 30 = tall, fat turned to muscle). who: "fat" (belly fat start) or "slim" (too slim start).
+  // Optional 3rd arg {prop: true} adds the stage prop (phone, laptop, bowl, level-up, medal).
+  var DAYS = [0, 1, 3, 7, 14, 30];
+  window.__nvBody = function (days, who, o) {
+    var c = who === "slim" ? B : A, d = Math.max(0, Math.min(30, +days || 0)), k = 0;
+    while (k < DAYS.length - 2 && d > DAYS[k + 1]) k++;
+    var t = Math.max(0, Math.min(1, (d - DAYS[k]) / (DAYS[k + 1] - DAYS[k]))), i0 = k - 1, i1 = k, P = target(c, i0), Q = target(c, i1), R = {};
+    KEYS0.forEach(function (q) { R[q] = lerp(P[q], Q[q], t); });
+    if (d >= 30) { R.up = 0; R.hold = 0; }
+    var j = t < .5 ? i0 : i1; R.prop = o && o.prop ? PROP[j + 1] : 0; R.pa = 1;
+    return '<svg viewBox="-110 -305 220 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Body at day ' + Math.round(d) + '">' + body(R, 0, d >= 30 ? 1 : 0).replace('url(#blGlow)', '#D4FF3A').replace('opacity="1"/>', 'opacity=".25"/>') + '</svg>';
+  };
+  var KEYS0 = ["sl", "fat", "mus", "sz", "up", "hold"];
   stage.innerHTML = '<div class="bl-day"><small>Their story</small><b id="blDay">Day 0</b></div>' +
     '<div class="bl-scene"><div class="bl-badge" id="blBadge"></div><svg class="bl-svg" id="blSvg" viewBox="-200 -270 400 290" role="img" aria-label="Two bodies that stand taller, lose fat and build muscle"></svg>' +
     '<div class="bl-labs"><span>' + A.lab + '</span><span>' + B.lab + '</span></div><div class="bl-key"><span><i class="k-fat"></i>Fat</span><span><i class="k-mus"></i>Muscle</span></div></div>' +
