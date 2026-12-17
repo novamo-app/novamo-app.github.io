@@ -2320,6 +2320,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
 #wdSleep { display: inline-flex; align-items: center; gap: 8px; }
 .wd-sl { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px; border-radius: 14px; background: #F6F7F8; }
 .wd-sl small { color: #5B636B; }
+.wd-hrs { display: flex; gap: 8px; flex-wrap: wrap; } .wd-hrs .cm-pill[aria-pressed="true"] { background: #B6FF00; }
+.wd-rem { display: grid; gap: 6px; margin-top: 16px; padding: 12px; border-radius: 16px; background: #F6F7F8; } .wd-rem small { color: #5B636B; }
+.wd-rem-b { display: flex; gap: 8px; flex-wrap: wrap; } .wd-rem a.cm-pill { text-decoration: none; } #wdNtf[aria-pressed="true"] { background: #F5FFE0; border-color: #8CC800; }
+.wd-ban { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 9990; width: min(480px, calc(100% - 24px)); display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; background: #fff; color: #1C2024; border: 1px solid #E1E4E7; border-radius: 18px; box-shadow: 0 12px 40px rgba(0,0,0,.18); animation: cmIn 220ms cubic-bezier(.23,1,.32,1); }
+.wd-ban[hidden] { display: none; } .wd-ban .ic { width: 40px; height: 40px; border-radius: 12px; background: #B6FF00; display: grid; place-items: center; flex: none; } .wd-ban > span:nth-child(2) { flex: 1; } .wd-ban small { display: block; color: #5B636B; }
+.wd-ban .cm-btn { min-height: 44px; padding: 0 16px; } .wd-ban .cm-x { position: static; flex: none; }
 @media (prefers-reduced-motion: reduce) { .cm-box { animation: none; } .cm-ta.gone { transition: none; } }
 </style>
 
@@ -9083,21 +9089,65 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function wdNice(m) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setMinutes(((m % 1440) + 1440) % 1440); return slNice(d); }
   function wdNight() { var d = new Date(); if (d.getHours() < 5) d = addDays(d, -1); return key(d); }
   function wdWakeGuess() { var ws = []; for (var i = 0; i < 14; i++) { var c = S.checkins[key(addDays(new Date(), -i))], m = c && wdMin(c.wake); if (m !== null && m !== undefined && m >= 240 && m <= 720) ws.push(m); } if (!ws.length) return "07:00"; ws.sort(function (a, b) { return a - b; }); return wdHM(Math.round(ws[ws.length >> 1] / 5) * 5); }
-  function wdPlan() { var w = S.wind && wdMin(S.wind.wake); if (w === null || w === undefined) return null; return { wake: w, bed: w - 540, start: w - 570 }; }
+  // v2 (2026-12-17 day): hours by age (AASM: 13-17 = 8 to 10 h, 18+ = 7 to 9 h), S.wind.hrs picks; reminders: in-app banner + browser
+  // notification while the app is open (S.wind.ntf = 1, fired once a night, S.wind.nt = night key), Google Calendar link + daily .ics alarm.
+  function wdAdult() { try { return birthAge() >= 18; } catch (er) { return false; } }
+  function wdRange() { return wdAdult() ? [7, 8, 9] : [8, 9, 10]; }
+  function wdHrs(h) { var r = wdRange(), v = h || (S.wind && S.wind.hrs); return r.indexOf(v) >= 0 ? v : r[1]; }
+  function wdPlan() { var w = S.wind && wdMin(S.wind.wake); if (w === null || w === undefined) return null; var hr = wdHrs(); return { wake: w, bed: w - hr * 60, start: w - hr * 60 - 30, hrs: hr }; }
   function wdNow() { var p = wdPlan(); if (!p) return ""; var d = new Date(), n = d.getHours() * 60 + d.getMinutes(), rel = ((n - p.start) % 1440 + 1440) % 1440; return rel <= 150 ? (rel < 30 ? "soon" : "late") : ""; } // within 2.5 h after wind-down start
   function wdDoneTonight() { var k = wdNight(); return !!(S.wind && (S.wind.log || []).some(function (x) { return x.d === k; })); }
   function wdLog(n) { S.wind = S.wind || {}; var k = wdNight(); S.wind.log = (S.wind.log || []).filter(function (x) { return x.d !== k; }).concat([{ d: k, n: n }]).slice(-21); save(); }
   function wdHtml() {
     var p = wdPlan(), edit = !p || WD.edit;
-    if (edit) return '<div class="cm-k">Wind down for bed</div><h2>Set your bedtime plan</h2><p>Teens need 8 to 10 hours of sleep. Tell me when you need to wake up, and I will work out your bedtime.</p><label class="wd-lab"><b>I need to wake up at</b><input type="time" class="cm-in" id="wdWake" value="' + esc((S.wind && S.wind.wake) || wdWakeGuess()) + '"></label><p class="wd-out" id="wdOut"></p><div class="cm-acts"><button class="cm-btn" type="button" id="wdSave">Save my plan</button>' + (p ? '<button class="cm-btn gh" type="button" id="wdCancel">Cancel</button>' : '') + '</div><p class="cm-help" style="border:0;padding:0">Tip: set the same bedtime in your phone\'s Bedtime or Sleep Focus mode, so your phone reminds you too.</p>';
+    if (edit) return '<div class="cm-k">Wind down for bed</div><h2>Set your bedtime plan</h2><p>' + (wdAdult() ? 'At 18 and up you need 7 to 9 hours of sleep.' : 'Teens 13 to 17 need 8 to 10 hours of sleep.') + ' Tell me when you need to wake up, and I will work out your bedtime.</p><label class="wd-lab"><b>I need to wake up at</b><input type="time" class="cm-in" id="wdWake" value="' + esc((S.wind && S.wind.wake) || wdWakeGuess()) + '"></label><div class="wd-lab"><b>Hours of sleep</b><div class="wd-hrs" role="group" aria-label="Hours of sleep">' + wdRange().map(function (x) { return '<button type="button" class="cm-pill" data-wd-h="' + x + '" aria-pressed="' + (x === (WD.h || wdHrs())) + '">' + x + ' h' + (x === wdRange()[1] ? ' (best start)' : '') + '</button>'; }).join("") + '</div></div><p class="wd-out" id="wdOut"></p><div class="cm-acts"><button class="cm-btn" type="button" id="wdSave">Save my plan</button>' + (p ? '<button class="cm-btn gh" type="button" id="wdCancel">Cancel</button>' : '') + '</div><p class="cm-help" style="border:0;padding:0">Tip: set the same bedtime in your phone\'s Bedtime or Sleep Focus mode, so your phone reminds you too.</p>';
     var n = WD_STEPS.filter(function (s) { return WD.done[s[0]]; }).length;
-    return '<div class="cm-k">Wind down for bed</div><h2>Asleep by ' + wdNice(p.bed) + '</h2><p>Start winding down at <b>' + wdNice(p.start) + '</b> to wake up at ' + wdNice(p.wake) + ' with 9 hours of sleep. <button class="wd-link" type="button" id="wdEdit">Change</button></p>' +
+    return '<div class="cm-k">Wind down for bed</div><h2>Asleep by ' + wdNice(p.bed) + '</h2><p>Start winding down at <b>' + wdNice(p.start) + '</b> to wake up at ' + wdNice(p.wake) + ' with ' + p.hrs + ' hours of sleep. <button class="wd-link" type="button" id="wdEdit">Change</button></p>' +
       '<div class="wd-steps">' + WD_STEPS.map(function (s) { var on = !!WD.done[s[0]]; return '<button class="wd-step" type="button" data-wd="' + s[0] + '" aria-pressed="' + on + '"><span class="ic">' + calmIco(on ? "circle-check" : s[1]) + '</span><span><b>' + s[2] + '</b><small>' + s[3] + '</small></span>' + (s[0] === "breathe" && !on ? '<span class="wd-go">Start</span>' : '') + '</button>'; }).join("") + '</div>' +
-      '<div class="cm-prog">' + n + ' of 5 done. Any steps help.</div><div class="cm-acts"><button class="cm-btn" type="button" id="wdSleep">' + calmIco("moon") + ' I\'m going to sleep</button></div>';
+      '<div class="cm-prog">' + n + ' of 5 done. Any steps help.</div><div class="cm-acts"><button class="cm-btn" type="button" id="wdSleep">' + calmIco("moon") + ' I\'m going to sleep</button></div>' + wdRemHtml(p);
   }
-  function wdPaintOut() { var w = wdMin(($("wdWake") || {}).value), o = $("wdOut"); if (!o) return; o.innerHTML = w === null ? 'Pick a time.' : 'Asleep by <b>' + wdNice(w - 540) + '</b>. Start winding down at <b>' + wdNice(w - 570) + '</b>.'; }
+  function wdT(m) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setMinutes(((m % 1440) + 1440) % 1440); if (d < new Date()) d = addDays(d, 1); return d; }
+  function wdStamp(d) { function z(n) { return (n < 10 ? "0" : "") + n; } return d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + "T" + z(d.getHours()) + z(d.getMinutes()) + "00"; }
+  function wdGcal(p) { var a = wdT(p.start), b = new Date(a.getTime() + 30 * 60000); return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Novamo: time to wind down") + "&dates=" + wdStamp(a) + "/" + wdStamp(b) + "&recur=" + encodeURIComponent("RRULE:FREQ=DAILY") + "&details=" + encodeURIComponent("Screens down, lights low, breathe. Asleep by " + wdNice(p.bed) + ". Open Novamo: https://novamo-app.github.io/"); }
+  function wdIcs() {
+    var p = wdPlan(); if (!p) return; var a = wdT(p.start), b = new Date(a.getTime() + 30 * 60000);
+    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Novamo//Wind-down//EN", "BEGIN:VEVENT", "UID:novamo-winddown-" + Date.now() + "@novamo-app.github.io", "DTSTAMP:" + wdStamp(new Date()), "DTSTART:" + wdStamp(a), "DTEND:" + wdStamp(b), "RRULE:FREQ=DAILY", "SUMMARY:Novamo: time to wind down", "DESCRIPTION:Screens down\\, lights low\\, breathe. Asleep by " + wdNice(p.bed) + ".", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Time to wind down", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    try { var u = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })), l = document.createElement("a"); l.href = u; l.download = "novamo-wind-down.ics"; document.body.appendChild(l); l.click(); setTimeout(function () { URL.revokeObjectURL(u); l.remove(); }, 4000); toast("Open the file to add the daily reminder"); } catch (er) { toast("Could not make the file here. Try Google Calendar."); }
+  }
+  function wdNtfOk() { return typeof Notification !== "undefined" && Notification.permission === "granted"; }
+  function wdAskNtf() {
+    S.wind = S.wind || {};
+    if (typeof Notification === "undefined") { S.wind.ntf = 1; save(); toast("This browser can't show alerts. I will show a note in the app."); calmGo("wind"); return; }
+    try { Promise.resolve(Notification.requestPermission()).then(function (r) { S.wind.ntf = 1; save(); toast(r === "granted" ? "Done! I will remind you while Novamo is open." : "Alerts are blocked, so I will show a note in the app."); calmGo("wind"); }); } catch (er) { S.wind.ntf = 1; save(); calmGo("wind"); }
+  }
+  function wdRemHtml(p) {
+    return '<div class="wd-rem"><b>Remind me at ' + wdNice(p.start) + '</b><small>Calendar reminders ring even when Novamo is closed. App reminders only work while Novamo is open in a tab.</small><div class="wd-rem-b">' +
+      '<a class="cm-pill" href="' + esc(wdGcal(p)) + '" target="_blank" rel="noopener">' + calmIco("calendar") + 'Google Calendar</a>' +
+      '<button class="cm-pill" type="button" id="wdIcs">' + calmIco("calendar") + 'Apple or Outlook calendar</button>' +
+      '<button class="cm-pill" type="button" id="wdNtf" aria-pressed="' + !!(S.wind && S.wind.ntf) + '">' + calmIco(S.wind && S.wind.ntf ? "circle-check" : "smartphone") + (S.wind && S.wind.ntf ? 'App reminder on' : 'Remind me in the app') + '</button></div></div>';
+  }
+  function wdBanner(show) {
+    var b = $("wdBan");
+    if (!show) { if (b) b.hidden = true; return; }
+    if (!b) { b = document.createElement("div"); b.id = "wdBan"; b.className = "wd-ban"; b.setAttribute("role", "status"); document.body.appendChild(b);
+      b.addEventListener("click", function (e) { if (e.target.closest("[data-wd-ban-x]")) { b.hidden = true; return; } if (e.target.closest("[data-calm-open]")) b.hidden = true; }); }
+    var p = wdPlan(); b.innerHTML = '<span class="ic">' + calmIco("moon") + '</span><span><b>Time to wind down</b><small>Asleep by ' + wdNice(p.bed) + '. 5 easy steps.</small></span><button class="cm-btn" type="button" data-calm-open="wind">Start</button><button class="cm-x" type="button" data-wd-ban-x aria-label="Later">' + calmIco("x") + '</button>'; b.hidden = false;
+  }
+  function wdCheck() {
+    var p = wdPlan(); if (!p || !S.wind.ntf || S.sleepOn || wdDoneTonight()) return;
+    var d = new Date(), n = d.getHours() * 60 + d.getMinutes(), rel = ((n - p.start) % 1440 + 1440) % 1440, k = wdNight();
+    if (rel > 90 || S.wind.nt === k) return;
+    S.wind.nt = k; save(); wdBanner(true);
+    if (wdNtfOk()) try { var nt = new Notification("Novamo: time to wind down", { body: "Screens down, lights low, breathe. Asleep by " + wdNice(p.bed) + ".", tag: "novamo-wind" }); nt.onclick = function () { try { window.focus(); } catch (er) {} calmOpen("wind"); nt.close(); }; } catch (er) {}
+  }
+  setInterval(wdCheck, 30000); setTimeout(wdCheck, 2500);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) wdCheck(); });
+  function wdPaintOut() { var w = wdMin(($("wdWake") || {}).value), o = $("wdOut"); if (!o) return; var hm = (WD.h || wdHrs()) * 60; o.innerHTML = w === null ? 'Pick a time.' : 'Asleep by <b>' + wdNice(w - hm) + '</b>. Start winding down at <b>' + wdNice(w - hm - 30) + '</b>.'; }
   function wdClick(b) {
-    if (b.id === "wdSave") { var v = ($("wdWake") || {}).value; if (wdMin(v) === null) { toast("Pick a wake-up time"); return true; } S.wind = S.wind || {}; S.wind.wake = v; save(); WD.edit = false; calmGo("wind"); try { slwPaint(); renderCi(); } catch (er) {} toast("Plan saved: asleep by " + wdNice(wdMin(v) - 540)); return true; }
+    if (b.id === "wdSave") { var v = ($("wdWake") || {}).value; if (wdMin(v) === null) { toast("Pick a wake-up time"); return true; } S.wind = S.wind || {}; S.wind.wake = v; S.wind.hrs = WD.h || wdHrs(); WD.h = 0; save(); WD.edit = false; calmGo("wind"); try { slwPaint(); renderCi(); } catch (er) {} toast("Plan saved: asleep by " + wdNice(wdPlan().bed)); return true; }
+    if (b.hasAttribute("data-wd-h")) { WD.h = +b.getAttribute("data-wd-h"); [].forEach.call(document.querySelectorAll("[data-wd-h]"), function (x) { x.setAttribute("aria-pressed", String(+x.getAttribute("data-wd-h") === WD.h)); }); wdPaintOut(); return true; }
+    if (b.id === "wdNtf") { wdAskNtf(); return true; }
+    if (b.id === "wdIcs") { wdIcs(); return true; }
     if (b.id === "wdCancel") { WD.edit = false; calmGo("wind"); return true; }
     if (b.id === "wdEdit") { WD.edit = true; calmGo("wind"); return true; }
     if (b.hasAttribute("data-wd")) { var k = b.getAttribute("data-wd"); if (k === "breathe" && !WD.done.breathe) { CM.from = "wind"; calmGo("box"); return true; } WD.done[k] = !WD.done[k]; calmGo("wind"); return true; }
