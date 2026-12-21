@@ -24,7 +24,7 @@ function body(fr) {
   if (!t || p.length < 5) return null;
   const h = fr.h, e0 = t[0], e1 = t[t.length - 1];
   const neck = dist(h, e0) <= dist(h, e1) ? e0 : e1, hip = neck === e0 ? e1 : e0;
-  const leg = q => q && q.length >= 3 ? { hip: q[0], knee: q[1], ankle: q[2], toe: q[3] || q[2], pts: q } : null;
+  const leg = q => { if (!q || q.length < 3) return null; const n = q.length; return n >= 5 && dist(q[0], q[1]) < 4 ? { hip: q[0], hj: q[n - 4], knee: q[n - 3], ankle: q[n - 2], toe: q[n - 1], pts: q } : { hip: q[0], knee: q[1], ankle: q[2], toe: q[3] || q[2], pts: q }; }; // newer figures: hip, hip joint(s), knee, ankle, toe
   const arm = q => { if (!q || q.length < 3) return null; const n = q.length; return { sh: q[n - 3], elbow: q[n - 2], hand: q[n - 1], root: q[0], pts: q }; };
   return { head: h, neck, hip, torso: t, legs: [leg(p[1]), leg(p[2])], arms: [arm(p[3]), arm(p[4])], extra: p.slice(5) };
 }
@@ -167,7 +167,7 @@ function checkFig(k, f, moveTexts) {
     // a bent knee goes FORWARD. Seen from the front it looks shorter, it does not bow out sideways ("cowboy legs").
     const kneesOut = has(/sumo|butterfly|spider|warrior|side lunge|lunge to the side|hip circle|side crunch|side kick|kick out to the side|knees out|frog|lift one (long )?leg out|leg out to the side|leg to the side/);
     if (!kneesOut) [0, 1].forEach(j => {
-      const bow = F.map(B => { const l = B.legs[j], cxh = B.hip[0], t = (l.knee[1] - l.hip[1]) / ((l.ankle[1] - l.hip[1]) || 1), lx = l.hip[0] + (l.ankle[0] - l.hip[0]) * t; return (l.knee[0] - lx) * Math.sign((l.ankle[0] - cxh) || (l.knee[0] - cxh) || 1); });
+      const bow = F.map(B => { const l = B.legs[j], h = l.hj || l.hip, cxh = B.hip[0], t = (l.knee[1] - h[1]) / ((l.ankle[1] - h[1]) || 1), lx = h[0] + (l.ankle[0] - h[0]) * t; return (l.knee[0] - lx) * Math.sign((l.ankle[0] - cxh) || (l.knee[0] - cxh) || 1); });
       const bad = idx.filter(i => bow[i] > 6);
       if (bad.length) add(Math.max(...bad.map(i => bow[i])) > 8 ? 'high' : 'med', 'bow', `knee ${j + 1} bows out to the side (${Math.max(...bad.map(i => bow[i])).toFixed(1)} off the hip-foot line); from the front a bent knee comes forward`, bad);
     });
