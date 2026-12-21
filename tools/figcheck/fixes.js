@@ -122,6 +122,88 @@ const SOFT = (o, k) => [6, side(o || 4), k || 14];  // standing with soft knees
   }), { styles: {} });
 })();
 
+// ---- 2026-12-21: night-build moves whose knees bowed out sideways. Straight front view; in a squat the knees come
+// forward and point the same way as the toes, so from the front they sit over the feet, not out past them.
+const HANDS = { u: [20, 60], f: [0, -100] };            // hands together at the chest, elbows out
+const UP = [172, -14, 0];                                  // arm reaching straight up
+
+// What a person reads as a squat (Yvonne 2026-12-21: my 3D front-view squats did not look like squats at all):
+//  - from the SIDE: hips go back and down like sitting on a chair, chest leans forward, thighs reach level.
+//    The app's own Bodyweight squats figure does this, so moves that can be seen from the side reuse its shape.
+//  - from the FRONT: a "box": shins straight up and down over the feet, thighs slanting out from the hips to the knees,
+//    hips dropped low. Knees sit right above the feet, never outside them (that's the diamond look) and never hidden.
+const r1 = n => Math.round(n * 10) / 10;
+function frontSquat(o) {               // o: { x, w (half foot width), drop (0 stand .. 1 deep), air (lift), arms: 'chest'|'up' }
+  const x = 50 + (o.x || 0), w = o.w, a = o.air || 0;
+  const standY = 90 - Math.sqrt(36 * 36 - w * w);                     // straight legs from the hip centre to the feet
+  const boxKnee = 72, boxY = boxKnee - Math.sqrt(Math.max(0, 20 * 20 - w * w));   // shins vertical, thighs 20 long
+  const hy = standY + (boxY - standY) * (o.drop || 0) - a;
+  const ky = (hy + 90 - a) / 2 + (boxKnee - (boxY + 90) / 2) * (o.drop || 0);
+  const kx = w * (0.5 + 0.5 * (o.drop || 0));                          // knees move out over the feet as you sink
+  const ny = hy - 26, leg = s => [[x, hy], [x + s * kx, ky], [x + s * w, 90 - a]];
+  const arm = s => o.arms === 'up' ? [[x, ny], [x + s * 5, ny + 3], [x + s * 8, ny - 9], [x + s * 9, ny - 21]]
+    : [[x, ny], [x + s * 5, ny + 3], [x + s * 13.5, ny + 12], [x + s * 1.4, ny + 9.5]];
+  const f = { h: [x, ny - 8], p: [[[x, ny], [x, hy]], leg(-1), leg(1), arm(-1), arm(1)] };
+  f.p = f.p.map(l => l.map(q => [r1(q[0]), r1(q[1])])); f.h = f.h.map(r1); return f;
+}
+const ease = (A, B, n) => [...Array(n).keys()].map(i => { const t = (i + 1) / (n + 1), e = t * t * (3 - 2 * t); return { h: A.h.map((v, k) => r1(v + (B.h[k] - v) * e)), p: A.p.map((l, li) => l.map((q, qi) => q.map((v, c) => r1(v + (B.p[li][qi][c] - v) * e)))) }; });
+const seq = keys => keys.flatMap(([f, hold, blend], i) => Array(hold).fill(f).concat(ease(f, keys[(i + 1) % keys.length][0], blend)));
+
+// POP SQUATS: squat with the feet close, hands at the chest; jump and land in a wide squat; jump back to narrow.
+(function () {
+  const narrow = frontSquat({ w: 9, drop: 1 }), wide = frontSquat({ w: 19, drop: 1 }), air = frontSquat({ w: 14, drop: 0, air: 7 });
+  FIX.popsquat = { why: 'front-view squats in the box shape (shins straight over the feet, hips low): narrow squat, jump, wide squat, jump back', cycle: 2.6, styles: {},
+    frames: seq([[narrow, 1, 2], [air, 0, 2], [wide, 1, 2], [air, 0, 2]]) };
+})();
+
+// SIDE STEP SQUATS: hands at the chest, step one foot out wide, sit into a squat, stand and step back in. One side shown.
+(function () {
+  const stand = frontSquat({ w: 6, drop: 0 }), out = frontSquat({ x: 6, w: 17, drop: 0 }), sq = frontSquat({ x: 6, w: 17, drop: 1 });
+  // stepping out: only the stepping foot moves (the left foot stays at 44)
+  stand.p[1][2][0] = 44; stand.p[1][1][0] = 47;
+  FIX.sidestepsq = { why: 'one foot steps out wide, then a front-view box squat (shins straight over the feet, hips low), then back in', cycle: 3.6, styles: {},
+    frames: seq([[stand, 1, 2], [out, 0, 2], [sq, 1, 2], [out, 0, 2]]) };
+})();
+
+// SQUAT AND REACH: side view, using the app's own squat shape (hips back like sitting on a chair), hands at the chest
+// on the way down, then stand tall and reach both arms up high.
+(function () {
+  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'base/squat.json'), 'utf8'));
+  const withArms = (f, mode) => {
+    const n = f.p[0][0], hp = f.p[0][1], L = Math.hypot(hp[0] - n[0], hp[1] - n[1]) || 1, t = [(hp[0] - n[0]) / L, (hp[1] - n[1]) / L], fw = [t[1], -t[0]];
+    const arm = (s0) => { const s = [n[0] + t[0] * 3, n[1] + t[1] * 3];
+      if (mode === 'fwd') { const e = [s[0] + fw[0] * 13, s[1] + fw[1] * 13 - 1]; return [s, e, [e[0] + fw[0] * 12 + s0, e[1] - 2]].map(q => [r1(q[0]), r1(q[1])]); }
+      const e = mode === 'up' ? [s[0] - t[0] * 12 + fw[0] * 6, s[1] - t[1] * 12 + fw[1] * 6] : [s[0] + t[0] * 10 + fw[0] * 5, s[1] + t[1] * 10 + fw[1] * 5];
+      const h = mode === 'up' ? [e[0] - t[0] * 11 + fw[0] * 4, e[1] - t[1] * 11 + fw[1] * 4] : [e[0] + fw[0] * 6 - t[0] * 8, e[1] + fw[1] * 6 - t[1] * 8];
+      return [s, e, [h[0] + s0, h[1]]].map(q => [r1(q[0]), r1(q[1])]); };
+    return { h: f.h, p: [f.p[0], f.p[1], f.p[2], arm(0), arm(0.4)] };
+  };
+  const P = o.poses, down = P.slice(0, 10).map(f => withArms(f, 'chest')), up = P.slice(1, 9).reverse().map(f => withArms(f, 'chest'));
+  const reach = withArms(P[0], 'up');
+  FIX.squatreach = { why: 'side view with the app\'s own squat shape (hips back and down), hands at the chest, then stands and reaches up', cycle: 4.2, styles: o.styles,
+    frames: down.concat([down[9]], up, [withArms(P[0], 'chest')], [withArms(P[0], 'fwd')], [reach, reach], [withArms(P[0], 'fwd')]) };
+})();
+
+// SHAKE IT OUT: soft bouncy knees, arms loose by the sides shaking, then shake one foot, then the other.
+(function () {
+  const arm = (a, b) => [[4 + a, 10 + b, 12 + a * 2], [4 - a, 10 + a, 12 + b * 2]];
+  const p = (y, a, b, l, r) => { const [al, ar] = arm(a, b); return { y, LL: l || [6, 2, 12], LR: r || [6, 2, 12], AL: al, AR: ar }; };
+  const lift = [24, 6, 46], wig = [28, 10, 54];
+  fig('shakeout', 'soft bouncing knees, loose arms shaking by the sides, then one foot shakes, then the other', 3.2, build3({
+    yaw: 0, keys: [[p(0, 0, 0), 0, 1], [p(1.2, 6, -4), 0, 1], [p(0, -5, 6), 0, 1], [p(1.2, 6, -4), 0, 1],
+      [p(0, 0, 4, [6, 2, 12], lift), 0, 1], [p(0, 4, 0, [6, 2, 12], wig), 0, 1], [p(0, 0, 4, [6, 2, 12], lift), 0, 1],
+      [p(0, 0, 4, lift, [6, 2, 12]), 0, 1], [p(0, 4, 0, wig, [6, 2, 12]), 0, 1], [p(0, 0, 4, lift, [6, 2, 12]), 0, 1]]
+  }), { styles: {} });
+})();
+
+// REVERSE LUNGES alternate legs each rep (Yvonne 2026-12-21). The original figure stepped back with one leg only, so it is
+// played twice: the second time with the two legs swapped, so the other leg steps back.
+(function () {
+  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'base/revlunge.json'), 'utf8'));
+  const sw = f => ({ h: f.h, p: [f.p[0], f.p[2], f.p[1], f.p[3], f.p[4]] });
+  FIX.revlunge = { why: 'alternates legs: one leg steps back, then the other', cycle: +(o.cycle * 2).toFixed(2), frames: o.poses.concat(o.poses.map(sw)), styles: o.styles };
+})();
+
 // ---- Real-person motion (tools/figcheck/mocap): a move captured from a video of a real person wins over a spec above.
 (function () {
   const dir = path.join(__dirname, 'mocap/figs');
