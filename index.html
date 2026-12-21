@@ -1613,6 +1613,8 @@ html.sl-lock, html.sl-lock body { overflow: hidden; }
 .pr-dots i.on { background: var(--pc, var(--cy)); }
 .pr-dots i.now { box-shadow: 0 0 0 3px rgba(0,213,255,.35); }
 .pr-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.mis-combo { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; margin: 4px 0 10px; }
+.mis-combo small { font-weight: 600; font-size: .78rem; opacity: .85; }
 .pr-how { margin: 10px 0; padding-left: 20px; display: grid; gap: 4px; }
 .pr-when, .pr-test { display: grid; gap: 6px; padding: 12px; border-radius: 14px; background: var(--soft); margin: 8px 0 12px; }
 .pr-when small, .pr-test small { color: var(--muted); }
@@ -3391,9 +3393,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       ["stress", "🌈", "Feel less stressed", "Moves that help you breathe and reset."],
       ["sport", "🏅", "Play my sport better", "Speed, balance and power."]] },
     { id: "level", q: "How much do you move now?", why: "So the timer starts at the right pace. No wrong answer here.", opts: [
-      ["new", "🌱", "Just starting", "This means 30 sec on, 30 sec rest."],
-      ["some", "🚶", "Sometimes", "This means 40 sec on, 20 sec rest."],
-      ["lots", "🔥", "A lot", "This means 45 sec on, 15 sec rest."]] },
+      ["new", "🌱", "Just starting", "This means easier moves and the longest rests."],
+      ["some", "🚶", "Sometimes", "This means the normal moves and short rests."],
+      ["lots", "🔥", "A lot", "This means harder moves, longer sets, the shortest rests."]] },
     { id: "place", q: "Where will you work out?", why: "Pick ALL that fit. On Today's plan you just tap where you are that day.", opts: [ // 2026-12-09 night run 3:37 QUIZ v4: 13 spots
       ["home", "🛏️", "Bedroom / home", "Small space, no gear"], ["living", "🛋️", "Living room", "A bit more space"], ["garden", "🌿", "Garden / backyard", "Fresh air"],
       ["park", "🌳", "Park / playground", "Benches and bars"], ["gym", "🏋️", "Gym", "Machines + dumbbells"], ["school", "🏫", "School / PE", "Open space"],
@@ -3605,7 +3607,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var rows = [], g = aGoals(a), t = a.level && TIMING[a.level], n = a.mins ? +a.mins / 5 : 0;
     rows.push(["Age", a.age ? builtFor(a) + ". " + AGE_PLAN[ageBand(a)] : ""]);
     rows.push(["Goal", g.length ? goalsLabel(a) + (a.custom && a.customNote && a.customRead ? ". " + a.customNote : "") : ""]);
-    rows.push(["Pace", t ? t[0] + " sec on, " + t[1] + " sec rest" : ""]);
+    rows.push(["Pace", t ? "Each move gets its own time, with short rests that fit (" + ["about 15", "about 12", "about 10"][a.level === "lots" ? 2 : a.level === "some" ? 1 : 0] + " sec)" : ""]);
     rows.push(["Where", a.place ? LABEL[a.place] + (a.place === "gym" ? (ageBand(a) === "young" ? ". Bodyweight moves and easy machines." : ". Light weights and easy machines.") : a.place === "mix" ? ". Tap where you are each day and your plan fits it." : ". No gear needed.") : ""]);
     if (a.place === "mix" && rows.length) rows[rows.length - 1][1] = placesLabel(a) + ". Tap where you are each day and your plan fits it.";
     rows.push(["Each day", n ? n + (n === 1 ? " mission" : " missions") + " of 5 minutes, plus a quick warm-up and cool-down" : ""]);
@@ -3640,7 +3642,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var rows = [
       ["Your goal", goalsLabel(a) + (a.customNote && a.custom ? ". " + a.customNote : "")],
       ["Where", LABEL[a.place] + (a.place === "gym" ? (ageBand(a) === "young" ? ". Bodyweight moves and easy machines." : ". Light weights and easy machines.") : a.place === "mix" ? ". Tap where you are each day and your plan fits it." : ". No gear needed.")].map(function (x, k) { return k === 1 && a.place === "mix" ? placesLabel(a) + ". Tap where you are each day and your plan fits it." : x; }),
-      ["Each day", p.length + (p.length === 1 ? " mission" : " missions") + " of 5 minutes, plus a quick warm-up and cool-down. " + t[0] + " sec on, " + t[1] + " sec rest."],
+      ["Each day", p.length + (p.length === 1 ? " mission" : " missions") + " of a few minutes each, plus one warm-up and one cool-down. Each move gets its own time, with short rests."],
       ["Daily goal", "From your quiz answer. Change it in your profile (top right), Settings: 10 to 60 minutes. Workouts, PE, sports and walks all count. The WHO aim is 60."],
       ["This week", "Up to " + (a.mins * 7) + " minutes if you go every day. Missing a day is okay."],
       ["First move", p[0].moves[0].name + ". " + p[0].moves[0].tip],
@@ -4490,7 +4492,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
         '<div class="cover c' + (i % 4) + '"><div><div class="idx">Mission 0' + (i + 1) + ' / 0' + plan.length + '</div><h3>' + b.name + '</h3></div><div class="mins">' + runMins(b) + '<small> min</small></div>' +
         '<button class="like" data-like="' + b.id + '" aria-pressed="' + lk + '" aria-label="Like this card"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></button></div>' +
         '<ul class="moves">' + b.moves.map(function (m, mi) { return '<li><i class="mini-fig">' + figSvg(m.fig) + '</i><b>' + m.name + '</b><span>' + moveLbl(m, b) + '</span><em>' + m.tip + '</em>' + (done ? '' : '<button class="swap" data-swap="' + i + ':' + mi + '" aria-label="Swap ' + m.name + ' for another move">&#8635; Swap</button>') + '</li>'; }).join("") + '</ul>' +
-        '<div class="note" style="padding:0 18px">Each move has its own time. ' + b.rest + ' sec rest. One round.</div>' + wcLine(b.moves) + gearHtml(b.moves.map(function (m) { return m.name; })) +
+        '<div class="note" style="padding:0 18px">Each move has its own time, with short rests that fit. One round.</div>' + wcLine(b.moves) + gearHtml(b.moves.map(function (m) { return m.name; })) +
         '<div class="acts"><button class="btn cyan" data-start="' + i + '">Start timer</button>' + (done ? '<span class="done-badge">Done!</span>' : '') + '</div>' +
         '</article>';
     }).join("");
@@ -4952,7 +4954,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       var isW = m.role === "warm", isC = m.role === "cool";
       if (!isW && !isC) mainI++;
       steps.push({ ph: isW ? "Warm-up" : isC ? "Cool-down stretch" : "Move " + mainI + " of " + mainN, name: m.name, tip: sideTip(m.name, m.tip), secs: isW ? (two(m) ? 30 : 20) : isC ? (two(m) ? 50 : 30) : moveSecs(m, b, libId), fig: m.fig, extra: isW || isC });
-      if (j < all.length - 1) { var nx2 = all[j + 1]; steps.push({ ph: "Rest", name: "Breathe", tip: "Next: " + nx2.name + (KNEE_MAT[nx2.name] ? ". Put your mat or towel under your knees." : ""), secs: (isW || isC || nx2.role === "cool" || nx2.role === "warm") ? 8 : b.rest, rest: true, fig: nx2.fig }); }
+      if (j < all.length - 1) { var nx2 = all[j + 1]; steps.push({ ph: "Rest", name: "Breathe", tip: "Next: " + nx2.name + (KNEE_MAT[nx2.name] ? ". Put your mat or towel under your knees." : ""), secs: (isW || isC || nx2.role === "cool" || nx2.role === "warm") ? 8 : restSecs(m, nx2, b, libId), rest: true, fig: nx2.fig }); }
     });
     return { steps: steps, gear: gear };
   }
@@ -5020,6 +5022,19 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var t = MT[moveKind(m.name)][lvlIx()], two = SIDES[m.name] === "leg" || SIDES[m.name] === "side";
     return two ? t * 2 : t;
   }
+  // REST TIME (2026-12-21, Yvonne: rests were way too long, sometimes too short). Like follow-along videos: a short break
+  // to breathe and see the next move, a bit longer after a hard burst or when you have to get down to the floor or back up.
+  // Beginner 15 s, medium 12 s, strong 10 s. Stretch to stretch: 6 s. Fixed formats (tabata, programs...) keep their rest.
+  function moveFloor(n) { return !!(LIE_MAT[n] || KNEE_MAT[n] || (typeof NO_MAT_ALT !== "undefined" && NO_MAT_ALT[n])); }
+  function restSecs(a, nx, b, libId) {
+    if (b.fixed || b.work >= 60 || libId === "__coach" || libId === "__surprise" || libId === "__prog") return b.rest;
+    var ka = moveKind(a.name), kb = moveKind(nx.name), calm = { stretch: 1, flow: 1, calm: 1, balance: 1 };
+    var t = calm[ka] && calm[kb] ? 6 : [15, 12, 10][lvlIx()];
+    if (ka === "burst" && !calm[kb]) t += 5;
+    if (moveFloor(a.name) !== moveFloor(nx.name)) t += 6; // time to get down to the mat, or back up
+    if (KNEE_MAT[nx.name] && !moveFloor(a.name)) t += 2;
+    return Math.max(6, Math.min(25, t));
+  }
   function moveLbl(m, b, libId) { var t = moveSecs(m, b, libId), two = SIDES[m.name] === "leg" || SIDES[m.name] === "side"; return two ? "2 × " + Math.round(t / 2) + "s" : t + "s"; }
   function sideTip(name, tip) { var k = SIDES[name]; if (!k || /switch|halfway|other side|other leg/i.test(tip || "")) return tip; return (tip || "") + (k === "dir" ? " Switch direction halfway." : k === "leg" ? " Switch legs halfway." : " Switch sides halfway."); }
   function sideSwitch(st) {
@@ -5075,16 +5090,25 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       REAL_MIN = Math.max(1, Math.round(realS / 60));
       beep(true); say(PRAISE[Math.floor(Math.random() * PRAISE.length)] + " Have some water and a good stretch.", true);
       later("You really moved for " + fmtTime(realS) + ". That's what counts!");
-      if (lib === "__lazy") lazyDone(); else if (lib === "__camtry") camTryDone(); else if (lib === "__surprise") surpriseDone(); else if (lib === "__custom") customDone(); else if (lib === "__coach") coachDone(); else if (lib === "__prog") progDayDone(); else if (lib === "__easy") easyDone(); else if (lib) libDone(lib); else markDone(i); resShow(resD); return; }
+      if (lib === "__lazy") lazyDone(); else if (lib === "__camtry") camTryDone(); else if (lib === "__surprise") surpriseDone(); else if (lib === "__custom") customDone(); else if (lib === "__coach") coachDone(); else if (lib === "__prog") progDayDone(); else if (lib === "__easy") easyDone(); else if (lib === "__combo") comboDone(); else if (lib) libDone(lib); else markDone(i); resShow(resD); return; }
     var st = T.steps[T.s]; T.left = st.secs;
     if (st.rest) {
       var nx = T.steps[T.s + 1] ? T.steps[T.s + 1].name : "the last one";
       T.rests = (T.rests || 0) + 1;
       var kneeNext = !!KNEE_MAT[nx];
-      if (T.rests % 2 === 0) { st.tip = "Water break! Take a sip if you're thirsty. Next: " + nx; say("Great job. Water break! Take a sip if you're thirsty. Next up, " + spokenName(nx) + ".", true); }
-      else say(["Great job. Take a slow breath in. Next up, " + spokenName(nx) + ".", "Nice work! Shake it out. Next, we're doing " + spokenName(nx) + ".", "Well done. Catch your breath. Coming up, " + spokenName(nx) + "."][Math.floor(Math.random() * 3)], true);
+      // 2026-12-21 (Yvonne: by the time it says what to do, we've already started): the coach explains the NEXT move during
+      // the rest, then counts 3-2-1 once, and on the move itself only says "Go!". Like Pamela Reif's videos.
+      var nxS = T.steps[T.s + 1], how = nxS && !nxS.rest ? (nxS.extra && nxS.ph === "Warm-up" ? "Warm-up. " : nxS.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(nxS) : "";
+      var nm = how ? " " + how : " " + spokenName(nx) + "."; // the cue starts with the move's name, so it follows "Next up," (recorded clips A21-A24)
+      if (T.rests % 2 === 0) { st.tip = "Water break! Take a sip if you're thirsty. Next: " + nx; say("Great job. Water break! Take a sip if you're thirsty. Next up," + nm, true); }
+      else say(["Great job. Take a slow breath in. Next up,", "Well done. Catch your breath. Coming up,"][Math.floor(Math.random() * 2)] + nm, true);
     }
-    else { beep(true); if (T.s && T.steps[T.s - 1].rest) T.cdGo = Date.now(); say((T.s && T.steps[T.s - 1].rest ? "Go! " : "") + (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); }
+    else { beep(true); var afterRest = T.s && T.steps[T.s - 1].rest; if (afterRest) T.cdGo = Date.now(); say(afterRest ? "Go!" : (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); }
+    // Camera on + the next move changes between standing and the floor: tell them where to put the phone (it can't move itself).
+    if (st.rest && FC.on && T.steps[T.s + 1] && T.steps[T.s - 1] && moveFloor(nx) !== moveFloor(T.steps[T.s - 1].name || "")) {
+      var ph = moveFloor(nx) ? "Floor move next. Put your phone low, on the floor or a chair, about 2 steps away, side-on, so I can see all of you." : "Standing move next. Lift your phone back up to about waist height.";
+      st.tip = ph + " " + st.tip; say(ph);
+    }
     if (st.rest && kneeNext) { if (st.tip.indexOf("under your knees") < 0) st.tip += ". Put your mat or towel under your knees."; say("Put your mat or towel under your knees."); }
     paint();
   }
@@ -6009,7 +6033,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var blk = cbBuild(), fName = CB_FOCUS.filter(function (o) { return o[0] === c.focus; })[0][1], pName = sf.e + " " + sf.l;
     var few = c.focus !== "full" && cbPool(c.place, c.focus).main.length < 4;
     $("cbPrev").innerHTML = '<div class="cb-prev-top"><div><div class="eyebrow">Your workout</div><h2>' + fName + ' · ' + pName + '</h2>' +
-      '<p class="note" style="margin:4px 0 0">' + blk.moves.length + ' moves · about ' + runMins(blk, "__custom") + ' min · ' + blk.rest + 's rest between moves' + (few ? '<br>➕ Bonus moves fill in for nearby muscles.' : '') + '</p></div>' +
+      '<p class="note" style="margin:4px 0 0">' + blk.moves.length + ' moves · about ' + runMins(blk, "__custom") + ' min · ' + 'short rests that fit each move' + (few ? '<br>➕ Bonus moves fill in for nearby muscles.' : '') + '</p></div>' +
       '<button class="btn cyan" id="cbStart">Start this workout</button></div>' +
       '<ol class="cb-list">' + blk.moves.map(function (m, i) { return '<li><i class="mini-fig">' + figSvg(m.fig) + '</i><div><b>' + m.name + '</b><small>' + m.tip + '</small></div><span class="role-' + (m.role || "main") + '">' + ({ warm: "Warm up", cool: "Cool down", bonus: "Bonus", round2: "Round 2" }[m.role] || moveLbl(m, blk, "__custom")) + '</span></li>'; }).join("") + '</ol>' +
       gearHtml(blk.moves.map(function (m) { return m.name; })) + '<p class="note" style="margin:0">Just for today. Your main plan stays.</p>';
@@ -6043,7 +6067,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       return '<button class="plan-pick" data-plan="' + q.id + '" aria-pressed="' + (q.id === p.id) + '"><span class="pi">' + (i < 9 ? "0" : "") + (i + 1) + '</span><b>' + q.place + '</b><small>' + q.moves.length + ' moves, ' + libMins(q) + ' min</small><small class="long">' + q.gear + '</small></button>';
     }).join("");
     $("libHead").innerHTML = (gymNext && p.id === "afterstretch" ? '<div class="gym-next" role="status"><b>Great lifting! 💪 Now stretch for ' + libMins(p) + ' min.</b><span>Your muscles just worked hard. Stretching after helps you feel less stiff tomorrow.</span></div>' : '') + '<div class="stack" style="gap:8px"><div class="eyebrow">' + (p.work ? "Stretch plan" : p.safe ? "Gym plan" : "Starter plan") + '</div><h2>' + p.name + '</h2><p>' + p.desc + '</p>' + lpTabsHtml(lpv) + (p.safe ? '<div class="gym-safe"><b>Gym safety</b> ' + p.safe + '</div>' : '') +
-      '<div class="lib-meta"><span class="tag">' + p.moves.length + ' moves</span><span class="tag">' + (t.work >= 60 ? t.work + ' sec on, ' : 'Own time per move, ') + t.rest + ' sec rest</span><span class="tag">About ' + libMins(p) + ' min</span><span class="tag"><span class="stars">' + starTxt(starsOf("lib:" + p.id)) + '</span> ' + ptsFor(libMins(p), starsOf("lib:" + p.id)) + ' pts</span>' + (n ? '<span class="tag">Done ' + n + (n === 1 ? ' time' : ' times') + '</span>' : '') + '</div></div>' +
+      '<div class="lib-meta"><span class="tag">' + p.moves.length + ' moves</span><span class="tag">' + (t.work >= 60 ? t.work + ' sec on, ' + t.rest + ' sec rest' : 'Own time per move, short rests') + '</span><span class="tag">About ' + libMins(p) + ' min</span><span class="tag"><span class="stars">' + starTxt(starsOf("lib:" + p.id)) + '</span> ' + ptsFor(libMins(p), starsOf("lib:" + p.id)) + ' pts</span>' + (n ? '<span class="tag">Done ' + n + (n === 1 ? ' time' : ' times') + '</span>' : '') + '</div></div>' +
       (p.noWarm ? '' : wcLine(p.moves.map(function (m) { return { name: m[0] }; }))) + gearHtml(p.moves.map(function (m) { return m[0]; })) + '<div class="lib-acts">' + (typeof misList === "function" && misList().indexOf("lib:" + p.id) >= 0 ? '<button class="btn ghost" type="button" disabled>✓ In your plan</button>' : '<button class="btn" type="button" data-mis-add="lib:' + p.id + '">＋ Add to my plan</button>') + '<button class="btn cyan" id="libStart">Start now</button></div><p class="note" style="margin:0">Counts when you finish it with the timer. Trained without your phone? Log it on Today\'s plan under "Moved some other way".</p>';
     $("libCount").textContent = "Learn each move";
     var lb = libBlk(p);
@@ -6731,6 +6755,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (e && e.r === "period" && typeof ggCard === "function") h += '<div class="mis-gg"><b>🌸 Tips from the Novamo Guide</b>' + ["p5", "p2"].map(function (id) { var g = GG.filter(function (x) { return x[0] === id; })[0]; return g ? ggCard(g, false) : ""; }).join("") + '</div>'; // PERIOD DAY tips (2026-12-11)
     if (list.length) h += '<ul class="mis-list">' + list.map(function (k) { var x = misInfo(k); return '<li class="' + (x.done ? "done" : "") + '"><i class="mini-fig">' + figSvg(x.fig, 1.8, true) + '</i><button class="mis-open" type="button" data-mis-peek="' + k + '" aria-expanded="' + (MIS.peek === k) + '"><b>' + esc(x.t) + '</b><small>' + x.mins + ' min <span class="stars" aria-label="' + x.st + ' of 3 stars">' + starTxt(x.st) + '</span> ' + x.pts + ' XP</small>' + misTagsHtml(k) + '<small class="mis-see">' + (MIS.peek === k ? "Hide moves &#9652;" : "See moves &#9662;") + '</small></button>' + (x.done ? '<em>✓ Done</em>' : '<button class="btn cyan sm" type="button" data-mis-go="' + k + '">Start</button><button class="mis-x" type="button" data-mis-rm="' + k + '" aria-label="Remove ' + esc(x.t) + '">✕</button>') + (MIS.peek === k ? misPeekHtml(k, x.done) : '') + '</li>'; }).join("") + '</ul>';
     else h += '<p class="note" style="margin:0">' + (e ? "Pick one gentle workout below." : "Your plan is empty. Tap Fill it for me, or add workouts yourself.") + '</p>';
+    var cks = e ? [] : comboKeys(); if (cks.length >= 2) h += '<button class="btn cyan mis-combo" type="button" data-mis="combo">▶ Do them all in one go · about ' + runMins(comboBlock(cks), "__combo") + ' min<small>One warm-up, every move once, stretches at the end</small></button>';
     h += '<div class="pr-acts"><button class="btn" type="button" data-mis="fill">Fill it for me</button><button class="btn ghost" type="button" data-mis="add">' + (MIS.pick ? "Close library" : "+ Add a workout") + '</button>' + '</div>';
     h += '<details class="mis-how"><summary>How do XP and bolts work?</summary><p>Every workout has stars. Harder workouts give more XP. Every 5 minutes: ★ = 25 XP, ★★ = 50, ★★★ = 100. With the camera on, you also get +1 XP for each good rep and +5 for every 5 good reps in a row. A saved check-in gives XP too. All your XP together is your Novamo Score.</p><p>Every 25 XP gives you 1 ⚡ bolt, and streaks give bonus bolts. Spend bolts in the shop on Streak Savers, app colours and figure outfits.</p></details>';
     if (MIS.pick && e) h += misPickHtml(list);
@@ -6797,8 +6822,43 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function misFill() {
     var list = misList().slice(), goal = misGoal(), d = misDay(), have = Math.round((d && d.mins) || 0);
     list.forEach(function (k) { var x = misInfo(k); if (x && !x.done) have += x.mins; });
-    misOptions().forEach(function (k) { if (have >= goal || list.indexOf(k) >= 0) return; var x = misInfo(k); if (!x || x.done) return; list.push(k); have += x.mins; });
+    // 2026-12-21: pick for variety. Each next workout is the one that repeats the fewest moves already in the plan.
+    var names = {}, addN = function (k) { var b = k === "walk" ? null : misMoves(k); (b ? b.moves : []).forEach(function (m) { names[m.name] = 1; }); };
+    list.forEach(addN);
+    var pool = misOptions().filter(function (k) { var x = misInfo(k); return list.indexOf(k) < 0 && x && !x.done; });
+    while (have < goal && pool.length) {
+      var best = 0, bs = 1e9; pool.forEach(function (k, i) { var b = k === "walk" ? null : misMoves(k), ms = b ? b.moves : [], rep = ms.filter(function (m) { return names[m.name]; }).length / Math.max(1, ms.length); var sc = rep * 10 + i * 0.01; if (sc < bs) { bs = sc; best = i; } });
+      var k = pool.splice(best, 1)[0]; list.push(k); addN(k); have += misInfo(k).mins;
+    }
     misSet(list); MIS.pick = false; misPaint(); toast(have >= goal ? "Plan ready! " + list.length + " workouts." : "Added what we have. Walks and PE count too!");
+  }
+  // ALL IN ONE GO (2026-12-21, Yvonne: a 20-minute plan had a warm-up and the same stretches in every workout).
+  // Joins today's planned workouts into ONE timer run: one warm-up, every move once, then the stretches together at the end.
+  function comboKeys() { return misList().filter(function (k) { var a = k.split(":")[0], x = misInfo(k); return x && !x.done && (a === "card" || a === "lib" || a === "easy"); }); }
+  function comboBlock(keys) {
+    var t = TIMING[(S.answers && S.answers.level) || "new"] || TIMING["new"], seen = {}, main = [], str = [];
+    keys.forEach(function (k) { var b = misRun(k); (b ? b.moves : []).forEach(function (m) {
+      if (seen[m.name] || m.role === "warm" || m.role === "cool") return; seen[m.name] = 1;
+      var o = Object.assign({}, m); delete o.role; (moveKind(m.name) === "stretch" ? str : main).push(o);
+    }); });
+    if (!main.length) { main = str; str = []; }
+    main = main.filter(function (m) { return !moveFloor(m.name); }).concat(main.filter(function (m) { return moveFloor(m.name); })); // standing moves first, then the floor: one trip down
+    var wc = warmCool(main), warm = wc.warm.filter(function (m) { return !seen[m.name]; });
+    var cool = str.map(function (m) { m.role = "cool"; return m; });
+    if (cool.length < 2) cool = cool.concat(wc.cool.filter(function (m) { return !seen[m.name]; }).slice(0, 2 - cool.length));
+    return { work: t[0], rest: t[1], moves: warm.concat(main, cool) };
+  }
+  function comboGo() { var ks = comboKeys(); if (ks.length < 2) return; MIS.combo = ks; startTimer(-1, comboBlock(ks), "__combo"); }
+  function comboDone() {
+    var ks = MIS.combo || []; MIS.combo = null; if (!ks.length) return;
+    var tk = todayKey(), wasMoved = moved(tk), day = ensureDay(), st = 1;
+    ks.forEach(function (k) { var a = k.split(":"), x = misInfo(k); st = Math.max(st, starsOf(a[0] === "easy" ? "easy" : k));
+      var id = a[0] === "card" && x ? plan[x.i].id : a[0] === "lib" ? "lib-" + a[1] : "easy-" + a[1]; if (day.cards.indexOf(id) < 0) day.cards.push(id);
+      if (a[0] === "lib") { S.lib.done[a[1]] = (S.lib.done[a[1]] || 0) + 1; S.lib.last = a[1]; } });
+    day.mins += ptsAdd(day, realMins(runMins(comboBlock(ks), "__combo")), st);
+    save(); renderStreak(); renderFeel(); syncStreak(); confetti(260);
+    toast(!wasMoved ? "All done in one go! Streak: " + streak() + "!" : "All " + ks.length + " workouts done in one go! 💪");
+    afterActivity(); misPaint();
   }
   function misGo(k) {
     var a = k.split(":"), x = misInfo(k); if (!x) return;
@@ -6830,6 +6890,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       d = ensureDay(); d.easy = { r: r }; d.mis = []; MIS.open = ""; MIS.pick = false; save(); misPaint(); toast("Easy day! 15 minutes of gentle moves still counts."); return;
     }
     if (b.hasAttribute("data-mis-p")) { d = ensureDay(); d.easy = { r: "injured", part: b.getAttribute("data-mis-p") }; d.mis = []; MIS.open = ""; MIS.pick = false; save(); misPaint(); toast("Rest the hurt part. Here is a gentle stretch for the rest of you."); return; }
+    if (a === "combo") { comboGo(); return; }
     if (a === "fill") misFill();
     else if (a === "add") { MIS.pick = !MIS.pick; MIS.open = ""; misPaint(); }
     else if (a === "easy") { MIS.open = MIS.open ? "" : "easy"; MIS.pick = false; misPaint(); }
@@ -7529,6 +7590,15 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   $("acctNews").addEventListener("change", function () { newsSet(this.checked); });
   $("newsYes").addEventListener("click", function () { newsSet(true); });
   $("newsNo").addEventListener("click", function () { S.newsAsked = 1; save(); newsPaint(); });
+  // Camera report for Yvonne (2026-12-21): her OWN camera numbers from this phone, to copy and paste to Claude. Nothing is sent.
+  function camRepTxt() {
+    var L = (S.camLog && S.camLog.sess) || [], by = {};
+    L.forEach(function (x) { var b = by[x.n] || (by[x.n] = { n: 0, r: 0, tap: 0, lost: 0, ease: 0, none: 0 }); b.n++; b.r += x.r; b.tap += x.tap; b.lost += x.lost; b.ease += x.ease; if (!x.seen || !x.r) b.none++; });
+    return "Novamo camera report, " + L.length + " moves\n" + Object.keys(by).map(function (n) { var b = by[n]; return n + ": " + b.n + "x, reps " + b.r + ", tapped " + b.tap + ", lost " + b.lost + ", eased " + b.ease + ", 0 reps " + b.none; }).join("\n") +
+      "\n--\n" + L.slice(-40).map(function (x) { return new Date(x.t).toISOString().slice(5, 16) + " " + x.n + " " + x.s + "s r" + x.r + " t" + x.tap + " l" + x.lost + " e" + x.ease + (x.seen ? "" : " NOT-SEEN"); }).join("\n");
+  }
+  function camRepHtml() { var n = ((S.camLog && S.camLog.sess) || []).length; return '<div class="card"><div class="eyebrow">Camera report (this phone)</div><p class="note">' + n + ' camera moves saved here. Numbers only: reps, taps, times it lost you. No video.</p><button class="btn ghost sm" type="button" id="camRepCopy"' + (n ? '' : ' disabled') + '>Copy camera report</button></div>'; }
+  document.addEventListener("click", function (e) { if (!e.target.closest || !e.target.closest("#camRepCopy")) return; var t = camRepTxt(); try { navigator.clipboard.writeText(t).then(function () { toast("Copied! Paste it to Claude."); }, function () { prompt("Copy this:", t); }); } catch (x) { prompt("Copy this:", t); } });
   // ---------- Team page (#admin, no link anywhere). Only ADMIN_UID can see the numbers. ----------
   var ADM = { src: null, uid: null, rows: null, err: "" };
   function admUid() { return ADM.uid || (FB && FB.user ? FB.user.uid : null); }
@@ -7576,7 +7646,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (uid !== ADMIN_UID) return msg('<h3>This page is for the Novamo team.</h3>' + (ADMIN_UID === "PASTE_YVONNE_UID" ? '<p class="note">Setting it up? Your user id is <code>' + esc(uid) + '</code>. Paste it into ADMIN_UID and the Firestore rules.</p>' : ''));
     if (ADM.err) return msg(ADM.err);
     if (!ADM.rows) { msg('<p class="note">Loading the numbers...</p>'); admFetch().then(function (r) { ADM.rows = r || []; admRender(); }, function (e) { ADM.err = (e && e.code === "permission-denied") ? '<h3>Paste the new Firestore rules to turn this on.</h3><p class="note">Firebase > Firestore > Rules. The rules are in the build notes.</p>' : '<h3>Could not load the numbers.</h3><p class="note">Check your internet and open this page again.</p>'; admRender(); }); return; }
-    box.innerHTML = '<div id="admPlan"></div>' + admHtml(ADM.rows).replace('<div class="adm-grid">', '<div id="admUsers"></div><div class="adm-grid">') + '<div class="adm-mod" id="admMod"><div class="card"><p class="note">Loading reports...</p></div></div>';
+    box.innerHTML = '<div id="admPlan"></div>' + admHtml(ADM.rows).replace('<div class="adm-grid">', '<div id="admUsers"></div><div class="adm-grid">') + '<div class="adm-mod" id="admMod"><div class="card"><p class="note">Loading reports...</p></div></div>' + camRepHtml();
     admModLoad(); admPlanLoad();
   }
   // ---------- Team page: "What's coming" coach plan, Yvonne only (2026-12-14). Steps live in coach-plan.json ----------
@@ -9491,7 +9561,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (fcEase(m, now)) { fcMsg("Tuning in to how you move. Keep going!", ""); m.hold = now + 1500; }
   }
   // Points flicker for a moment (fast move, arm in front of the body): keep the rep going for up to 0.9 s instead of starting over.
-  function fcLost(m, now) { if (!m.lostT) m.lostT = now; if (m.vis && now - m.lostT < 900) return true; if (m.vis) fcLog(m.kind || "squat", "lost"); return false; }
+  function fcLost(m, now) { if (!m.lostT) m.lostT = now; if (m.vis && now - m.lostT < 900) return true; if (m.vis) { fcLog(m.kind || "squat", "lost"); m.lostN = (m.lostN || 0) + 1; } return false; }
   function fcTapShow() {
     var b = $("fcTap"); if (!b) return; var st = T && T.steps[T.s], k = FC.on && st && !st.rest && CAM_MOVES[st.name];
     b.hidden = !k || (k !== "squat" && FC_RULES[k] && FC_RULES[k].type === "hold");
@@ -9577,7 +9647,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   // Figure layer over the camera: rests = next move's figure, moves the camera can't judge = the figure the whole time,
   // camera moves = the figure for about 4 seconds first (the move gets 4 extra seconds), then the camera counts.
-  var FC_DEMO_MS = 4000;
+  var FC_DEMO_MS = 4000, FC_DEMO_ON = false;
   function fcDemo(key, fig, title, sub, ms, mir, name) {
     var el = $("fcDemo"); if (!el) return;
     if (!key) { el.hidden = true; FC.demoKey = ""; return; }
@@ -9600,6 +9670,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var now = Date.now(), nx = T.steps[T.s + 1];
     if (st.rest) { fcMini(null); if (nx && !nx.rest && nx.fig) fcDemo("r" + T.s + nx.name, nx.fig, "Next up: " + nx.name, "Breathe. Watch the move.", 0); else fcDemo(""); return; }
     if (!CAM_MOVES[st.name]) { fcDemo(""); fcMini(st); return; } // the camera can't judge this one: you on camera, the figure in the corner
+    // 2026-12-21 (Yvonne: one 3-2-1 only, like Pamela Reif): the rest already shows the next move big, so a camera move
+    // starts right away on "Go!". No extra 4 s "watch first" figure and no second countdown.
+    if (!FC_DEMO_ON) { fcDemo(""); fcMini(st); return; }
     if (FC.demoStep !== T.s + st.name) {
       FC.demoStep = T.s + st.name; FC.demoUntil = now + FC_DEMO_MS; T.fcDemo = true;
       if (!st.demoX) { st.demoX = true; st.secs += 4; T.left += 4; }
@@ -9617,6 +9690,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   if ($("fcMini")) $("fcMini").addEventListener("click", function () { var big = this.classList.toggle("big"); if ($("fc")) $("fc").classList.toggle("mini-big", big); this.setAttribute("aria-label", big ? "Move figure. Tap to make it small." : "Move figure. Tap to make it bigger."); });
   function fcEndMove() {
     var m = FC.m; if (m && T) resCam(m); FC.m = null; FC.said = {}; fcCoachReset(false); fcTuneBack(m);
+    // CAMERA REPORT (2026-12-21, Yvonne: learn how the camera catches or misses real moves): numbers only, on this device only
+    // (cloudSafe strips camLog). Last 80 moves: reps counted, reps tapped in by hand (= misses), times lost, auto-eases.
+    if (m && T) { var CL = S.camLog = S.camLog || {}; CL.sess = (CL.sess || []).concat([{ t: Date.now(), n: m.name, k: m.kind || "squat", s: T.steps[T.s] ? T.steps[T.s].secs : 0, r: m.reps || 0, tap: m.taps || 0, lost: m.lostN || 0, ease: m.autoN || 0, seen: !!m.seen }]).slice(-80); }
     if (!m || !m.reps) return;
     fcEndCard(m); ptsCam(m);
     var f = fcData(); f.sessions++; if (m.pts > (f.best[m.name] || 0)) f.best[m.name] = m.pts; save();
@@ -10050,9 +10126,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   FC_RULES.march = Object.assign({}, FC_RULES.highknee, { word: ["knee lift", "knee lifts"], ready: "Face the camera and march, knees up!",
     good: ["Nice march!", "Knees up!", "Great rhythm!", "Keep marching!", "Tall and strong!"],
     step: function (m, d) {
-      for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.8, 0.92, true); if (b != null) return { count: true, ok: b <= 0.6, fix: "Lift your knees a little higher!" }; }
+      for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.86, 0.94, true); if (b != null) return { count: true, ok: b <= 0.76, fix: "Lift your knees a little higher!" }; }
       return null;
     } });
+  // 2026-12-21 (Yvonne: the camera missed her march "even though I did it right"): a normal march lifts the thigh about
+  // 40-50 degrees, so the knee rises only 25-35% of the thigh length (r 0.65-0.75). The old bar (r <= 0.6, nearly
+  // thigh-level, like high knees) never counted a normal march. Now: a lift starts at r < 0.86, counts at r <= 0.76.
   FC_RULES.buttkick = { type: "count", fast: true, seeKeys: ["hip", "kn"], view: "front", keys: ["hip", "kn", "an"], word: ["kick", "kicks"],
     ready: "Face the camera and kick your heels back!", good: ["Heels up!", "Quick feet!", "Great kicks!", "Keep it going!", "Bouncy!"], pink: [25, 26, 27, 28],
     read: function (P, S, m) {
@@ -10812,8 +10891,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     m.badIds = []; m.hist = []; m.kn = []; m.lastT = 0; m.lastProg = now;
     fcMsg(t, "fix"); fcSayOnce("view" + T.s, t); return true;
   }
+  // 2026-12-21 (Yvonne: in bear crawl you have to move, and the camera can't follow): moves that travel may leave the picture.
+  // Then the coach doesn't nag: it says once that it's fine, and the timer keeps counting.
+  var CAM_TRAVEL = { "Bear crawl": 1, "Crab walk": 1, "Walking lunges": 1, "Side shuffles": 1, "Grapevine": 1, "Skater steps": 1, "Side step squats": 1, "Inchworm": 1 };
   function fcAway(m, P) {
     m.vis = false; FC.guide = true;
+    if (CAM_TRAVEL[m.name] && m.seen) { var tt = "Moving out of the picture is fine. Come back to the middle, the timer counts it."; fcMsg(tt, ""); fcSayOnce("travel" + T.s, tt); return; }
     var t = FC.dark ? "It's a bit dark. Turn on a light so I can see you." : !P ? "I can't see you yet. Step into the box." : fcFrameHint(P);
     fcMsg(t, "fix"); fcSayOnce("away" + T.s + t, t);
   }
@@ -10993,7 +11076,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // Get ready: the first camera move of a workout says "Watch me first" (the figure shows the move), then every move gets 3-2-1. No scoring until "Go!".
   function fcReady(m, now) {
     if (FC.noReady) return;
-    var wait = Math.max(0, (FC.endUntil || 0) - now), demo = T && !T.fcDemo; if (T) T.fcDemo = true;
+    var wait = Math.max(0, (FC.endUntil || 0) - now), demo = FC_DEMO_ON && T && !T.fcDemo; if (T) T.fcDemo = true;
     var lead = demo ? 2400 : 0, total = wait + lead + 3000;
     if (T && T.cdGo && now - T.cdGo < 8000) {
       var e0 = $("fcCount"); FC.cdT = FC.cdT || []; FC.cdT.forEach(clearTimeout); FC.cdT = [];
@@ -11095,7 +11178,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (f.sessions) $("fcNote").textContent = "Points come from good form, not speed. 3 stars = every check good (like deep squat + chest up). Holds: 1 point for every 2 good seconds. Dance, kick and swim moves: 1 point for every 2 seconds you keep moving. The video stays on your device.";
   }
   // Test hook for the build robot (only when the page address ends with #fctest): feeds fake body points into the scorer.
-  if (/mintest/.test(location.hash)) window.__minTest = { noCam: function () { return Object.keys(BODY).filter(function (n) { return !CAM_MOVES[n]; }).join("|"); }, holds: function () { var o = []; Object.keys(MOVE_FIG).forEach(function (n) { if (moveHold(n)) o.push([n, moveKind(n), figSvg(MOVE_FIG[n], 1, true, true), figSvg(MOVE_FIG[n], 1, true)]); }); return o; }, start: function (b, id) { startTimer(-1, b, id); }, tick: function () { tick(); }, T: function () { return T; }, keys: function () { return lqKeys().map(function (o) { return o.k; }).concat(LIB.map(function (q) { return "lib:" + q.id; })).filter(function (k, i, a) { return a.indexOf(k) === i; }); }, info: misInfo, run: function (k) { var a = k.split(":"); if (a[0] === "card") { var x = misInfo0(k); return x ? runSecs(plan[x.i]) : 0; } var b = misMoves(k); return b ? runSecs(b, a[0] === "lib" ? a[1] : "__" + a[0]) : 0; }, lib: function () { return LIB.map(function (p) { return { id: p.id, mins: libMins(p) }; }); }, cb: function (f, m) { var c = cbData(); c.focus = f; c.mins = m; var b = cbBuild(); return [b.moves.length, Math.round(runSecs(b, "__custom") / 6) / 10]; }, cards: function () { if (!plan || !plan.length) plan = buildPlan(); return plan.map(function (b) { return [b.name, runMins(b), runSecs(b), b.moves.length, b.work, b.rest]; }); } };
+  if (/mintest/.test(location.hash)) window.__minTest = { combo: function () { misFill(); var ks = comboKeys(), blk = ks.length ? comboBlock(ks) : null; return { list: misList().map(function (k) { var x = misInfo(k); return k + " " + x.mins + "m"; }), keys: ks, mins: blk ? runMins(blk, "__combo") : 0, moves: blk ? blk.moves.map(function (m) { return (m.role ? m.role[0] + ":" : "") + m.name; }) : [], rests: blk ? timerSteps(blk, "__combo").steps.filter(function (x) { return x.rest; }).map(function (x) { return x.secs; }).join(",") : "" }; }, noCam: function () { return Object.keys(BODY).filter(function (n) { return !CAM_MOVES[n]; }).join("|"); }, holds: function () { var o = []; Object.keys(MOVE_FIG).forEach(function (n) { if (moveHold(n)) o.push([n, moveKind(n), figSvg(MOVE_FIG[n], 1, true, true), figSvg(MOVE_FIG[n], 1, true)]); }); return o; }, start: function (b, id) { startTimer(-1, b, id); }, tick: function () { tick(); }, T: function () { return T; }, keys: function () { return lqKeys().map(function (o) { return o.k; }).concat(LIB.map(function (q) { return "lib:" + q.id; })).filter(function (k, i, a) { return a.indexOf(k) === i; }); }, info: misInfo, run: function (k) { var a = k.split(":"); if (a[0] === "card") { var x = misInfo0(k); return x ? runSecs(plan[x.i]) : 0; } var b = misMoves(k); return b ? runSecs(b, a[0] === "lib" ? a[1] : "__" + a[0]) : 0; }, lib: function () { return LIB.map(function (p) { return { id: p.id, mins: libMins(p) }; }); }, cb: function (f, m) { var c = cbData(); c.focus = f; c.mins = m; var b = cbBuild(); return [b.moves.length, Math.round(runSecs(b, "__custom") / 6) / 10]; }, cards: function () { if (!plan || !plan.length) plan = buildPlan(); return plan.map(function (b) { return [b.name, runMins(b), runSecs(b), b.moves.length, b.work, b.rest]; }); } };
   if (/fctest/.test(location.hash)) window.__fcTest = { on: function (ar) { FC.on = true; FC.ar = ar || 4 / 3; $("fc").hidden = false; $("timer").classList.add("cam-on"); fcBtn(); if (T) paint(); }, feed: function (P) { fcProcess(P); }, state: function () { return { m: FC.m, form: fcData(), msg: $("fcMsg").textContent }; }, step: function (name) { T.steps[T.s] = Object.assign({}, T.steps[T.s], { name: name, rest: false }); FC.m = null; FC.lastSay = 0; }, end: function () { fcEndMove(); }, ready: function (b) { FC.noReady = !b; }, light: function (l) { FC.lightT = Date.now(); fcLight(l); }, guide: function () { return !!FC.guide; }, view: function (P) { return fcViewOf(P); } };
 
   // ---------- toast + confetti ----------
