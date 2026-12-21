@@ -1379,6 +1379,27 @@ nav.tabs .in { grid-template-columns: repeat(5, 1fr); }
 .fc-count { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(247,251,255,.4); pointer-events: none; text-align: center; padding: 0 16px; }
 .fc-count b { font-family: var(--future); font-weight: 800; font-size: 5rem; line-height: 1; color: #0B1220; text-shadow: 0 0 24px rgba(182,255,0,.95), 0 0 2px #fff; }
 .fc-count small { font-weight: 800; font-size: 1rem; background: rgba(255,255,255,.94); border-radius: 12px; padding: 6px 12px; box-shadow: var(--gc); }
+.fc-learn { position: absolute; z-index: 4; color: var(--text); }
+.fc-learn.watch { inset: 0; background: #fff; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.fc-learn .fl-top { align-self: stretch; display: flex; justify-content: space-between; align-items: center; }
+.fc-learn .fl-fig { width: min(38%, 170px); aspect-ratio: 1; flex: none; }
+.fc-learn .fl-fig .fig { width: 100%; height: 100%; }
+.fc-learn.mirror .fl-fig .fig { transform: scaleX(-1); }
+.fc-learn .fl-name { font-size: 1.15rem; }
+.fc-learn .fl-why { margin: 0; padding: 8px 12px; border-radius: 12px; background: #FFF4E0; font-weight: 700; font-size: .92rem; }
+.fc-learn .fl-steps { margin: 0; padding-left: 22px; text-align: left; display: flex; flex-direction: column; gap: 4px; font-size: .95rem; max-width: 440px; }
+.fc-learn .fl-steps li { color: var(--muted); transition: color .2s ease; }
+.fc-learn .fl-steps li.on { color: var(--text); font-weight: 800; }
+.fc-learn .fl-steps li.done { color: var(--text); }
+.fc-learn .fl-safe { color: var(--muted); font-size: .82rem; max-width: 440px; }
+.fc-learn.try, .fc-learn.won { left: 50%; top: 52px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 16px; background: rgba(255,255,255,.95); box-shadow: 0 0 0 2px #B6FF00, 0 10px 26px -10px rgba(11,18,32,.45); white-space: nowrap; max-width: calc(100% - 24px); }
+.fc-learn .fl-top span:last-child { display: flex; gap: 12px; align-items: center; }
+.fc-learn.try, .fc-learn.won { z-index: 6; }
+.fc-learn .fl-dots { display: flex; gap: 5px; }
+.fc-learn .fl-dots i { width: 12px; height: 12px; border-radius: 50%; background: #E3EAF2; }
+.fc-learn .fl-dots i.on { background: #B6FF00; box-shadow: 0 0 0 1px #6B8F00; }
+.mcard .ml-cam { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .fc-learn .fl-steps li { transition: none; } }
 .fc-end { position: absolute; left: 50%; top: 50%; z-index: 5; transform: translate(-50%, -50%); width: min(300px, calc(100% - 32px)); background: #fff; border-radius: 20px; padding: 14px 16px; box-shadow: 0 0 0 2px #B6FF00, 0 14px 40px -10px rgba(11,18,32,.4); color: var(--text); }
 .fc-end .eyebrow { margin: 0 0 8px; }
 .fc-end .fe-row { display: flex; gap: 8px; }
@@ -3227,6 +3248,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     <div class="fc-msg" id="fcMsg">Starting the camera...</div>
     <div class="fc-demo" id="fcDemo" hidden></div>
     <button class="fc-mini" id="fcMini" type="button" aria-label="Move figure. Tap to make it bigger." hidden></button>
+    <div class="fc-learn" id="fcLearn" aria-live="polite" hidden></div>
     <div class="fc-panel" id="fcPanel" hidden></div>
   </div>
   <div class="phase" id="tPhase">Get ready</div>
@@ -4962,7 +4984,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function runMins(b, libId) { return Math.max(1, Math.round(runSecs(b, libId) / 60)); }
   function startTimer(i, blk, libId) {
     var b = blk || plan[i], ts = timerSteps(b, libId), steps = ts.steps, gear = ts.gear;
-    T = { i: i, lib: libId || null, steps: steps, s: 0, left: steps[0].secs, paused: false, real: 0, moveDone: 0, movePlan: steps.reduce(function (t, x) { return t + (x.rest || x.extra ? 0 : x.secs); }, 0) };
+    T = { id: Date.now(), i: i, lib: libId || null, steps: steps, s: 0, left: steps[0].secs, paused: false, real: 0, moveDone: 0, movePlan: steps.reduce(function (t, x) { return t + (x.rest || x.extra ? 0 : x.secs); }, 0) };
     $("timer").hidden = false; $("tPause").textContent = "Pause"; soundBtn(); audioWake();
     say((gear ? (gear.knee ? "Before we start, grab a yoga mat or a folded towel, so your knees don't hurt. " : "Before we start, grab a yoga mat or a towel for the floor moves. ") : "") + "Okay, let's get started! First up, " + spokenName(b.moves[0].name) + ". You've got this.", true);
     try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { T && (T.lock = l); }).catch(function () {}); } catch (e) {}
@@ -5103,7 +5125,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       if (T.rests % 2 === 0) { st.tip = "Water break! Take a sip if you're thirsty. Next: " + nx; say("Great job. Water break! Take a sip if you're thirsty. Next up," + nm, true); }
       else say(["Great job. Take a slow breath in. Next up,", "Well done. Catch your breath. Coming up,"][Math.floor(Math.random() * 2)] + nm, true);
     }
-    else { beep(true); var afterRest = T.s && T.steps[T.s - 1].rest; if (afterRest) T.cdGo = Date.now(); say(afterRest ? "Go!" : (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); }
+    else { beep(true); var afterRest = T.s && T.steps[T.s - 1].rest; if (afterRest) T.cdGo = Date.now(); say(afterRest ? "Go!" : (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); var sN = T.s; setTimeout(function () { if (T && T.s === sN) newMoveTalk(st); }, 900); }
     // Camera on + the next move changes between standing and the floor: tell them where to put the phone (it can't move itself).
     if (st.rest && FC.on && T.steps[T.s + 1] && T.steps[T.s - 1] && moveFloor(nx) !== moveFloor(T.steps[T.s - 1].name || "")) {
       var ph = moveFloor(nx) ? "Floor move next. Put your phone low, on the floor or a chair, about 2 steps away, side-on, so I can see all of you." : "Standing move next. Lift your phone back up to about waist height.";
@@ -5113,7 +5135,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     paint();
   }
   function stopTimer() { if (!T) return; clearTimeout(T.swT); if ($("tSwitch")) $("tSwitch").hidden = true; fcEndMove(); fcStop(); hush(); $("timer").classList.remove("cd"); clearInterval(T.iv); try { T.lock && T.lock.release(); } catch (e) {} T = null; $("timer").hidden = true; rpOpen(); }
-  $("tPause").addEventListener("click", function () { if (!T) return; T.paused = !T.paused; this.textContent = T.paused ? "Resume" : "Pause"; if (T.paused) { say("No rush. Take your time.", true); } else say("Welcome back. Let's keep going.", true); });
+  $("tPause").addEventListener("click", function () { if (!T) return; if (LRN) { fcLearnClose(false); return; } T.paused = !T.paused; this.textContent = T.paused ? "Resume" : "Pause"; if (T.paused) { say("No rush. Take your time.", true); } else say("Welcome back. Let's keep going.", true); });
   // SWAP IN THE WORKOUT (2026-12-09, Yvonne): no machine or weights for this move (gym)? Swap it for a similar one instead of skipping.
   // In a rest it swaps the NEXT move. Moves you can do with no gear come first. Tap again for another choice.
   function tSwapIdx() { var st = T && T.steps[T.s]; if (!st) return -1; var i = st.rest ? T.s + 1 : T.s, t = T.steps[i]; return t && !t.rest ? i : -1; }
@@ -6097,7 +6119,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var lb = libBlk(p);
     $("moveGrid").innerHTML = p.moves.map(function (m, i) {
       return '<article class="mcard"><div class="mfig"><span class="num">0' + (i + 1) + '</span>' + figSvg(m[1], moveTempo(m[0]), false, moveHold(m[0])) + fvHtml(m[1]) + '</div><div class="mbody"><h3>' + m[0] + '</h3><p class="note" style="margin:0">⏱ ' + moveLbl({ name: m[0] }, lb, p.id) + (moveHold(m[0]) ? ' hold' : '') + '</p>' + musHtml(m[0]) + '<ol>' +
-        m[2].map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ol><div class="safe"><b>Careful:</b> ' + m[3] + '</div></div></article>';
+        m[2].map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ol><div class="safe"><b>Careful:</b> ' + m[3] + '</div>' + (CAM_MOVES[m[0]] ? '<button class="btn ghost sm ml-cam" type="button" data-learn="' + esc(m[0]) + '">' + (S.learned && S.learned[m[0]] ? "✓ Learned · Practice again" : "📷 Practice with the camera") + '</button>' : '') + '</div></article>';
     }).join("");
     var ytL = $("ytList"), ytOn = !!(YT[p.id] || []).length; ytL.hidden = !ytOn; ytL.previousElementSibling.hidden = !ytOn; ytL.previousElementSibling.previousElementSibling.hidden = !ytOn;
     $("ytList").innerHTML = (YT[p.id] || []).map(function (v) {
@@ -6107,6 +6129,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     }).join("");
     lqPaint();
   }
+  $("moveGrid").addEventListener("click", function (e) { var b = e.target.closest("[data-learn]"); if (b) learnPractice(b.getAttribute("data-learn")); });
   function libDone(id) {
     var p = libPlan(id), tk = todayKey(), wasMoved = moved(tk);
     var day = ensureDay();
@@ -6527,7 +6550,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var stx = resStretch(d), soc = typeof socOn === "function" && socOn() && S.socShare !== false;
     h += '<div class="res-acts">' + (stx ? '<button class="btn cyan" type="button" data-res="stretch">🧘 Do the ' + stx.mins + '-min ' + stx.t.toLowerCase() + '</button>' : '') +
       (soc ? '<button class="btn ghost" type="button" data-res="share">🙌 Share with my friends</button>' : '') +
-      '<button class="btn' + (stx ? ' ghost' : '') + '" type="button" data-res="done">Done</button></div></div>';
+      crecBtn() + '<button class="btn' + (stx ? ' ghost' : '') + '" type="button" data-res="done">Done</button></div></div>';
     ov.innerHTML = h; ov.hidden = false; RES.stx = stx;
     ov.scrollTop = 0;
   }
@@ -7621,7 +7644,32 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     return "Novamo camera report, " + L.length + " moves\n" + Object.keys(by).map(function (n) { var b = by[n]; return n + ": " + b.n + "x, reps " + b.r + ", tapped " + b.tap + ", lost " + b.lost + ", eased " + b.ease + ", 0 reps " + b.none; }).join("\n") +
       "\n--\n" + L.slice(-40).map(function (x) { return new Date(x.t).toISOString().slice(5, 16) + " " + x.n + " " + x.s + "s r" + x.r + " t" + x.tap + " l" + x.lost + " e" + x.ease + (x.seen ? "" : " NOT-SEEN"); }).join("\n");
   }
-  function camRepHtml() { var n = ((S.camLog && S.camLog.sess) || []).length; return '<div class="card"><div class="eyebrow">Camera report (this phone)</div><p class="note">' + n + ' camera moves saved here. Numbers only: reps, taps, times it lost you. No video.</p><button class="btn ghost sm" type="button" id="camRepCopy"' + (n ? '' : ' disabled') + '>Copy camera report</button></div>'; }
+  // ---------- CAMERA TEST RECORDER (2026-12-21, Yvonne: "record my frames yourself"). ONLY on the team account (ADMIN_UID).
+  // Keeps the body points of each camera move (33 dots per frame: numbers, no picture) in this page's memory, never in storage
+  // or the cloud. The results screen and the team page offer "Download camera test file" for Claude to replay (tools/camtest/split.js).
+  var CREC = { segs: [], cur: null, lastT: 0 };
+  function crecOn() { try { return admUid() === ADMIN_UID; } catch (e) { return false; } }
+  function crecPush(lm) {
+    if (!T || !FC.on) return; var st = T.steps[T.s], now = Date.now();
+    if (!st || st.rest || !CAM_MOVES[st.name] || (T.paused && !(LRN && LRN.phase === "try")) || !crecOn()) return;
+    if (now - CREC.lastT < 66) return; CREC.lastT = now; // about 15 frames a second
+    var c = CREC.cur;
+    if (!c || c.s !== T.s || c.w !== T.id) { c = CREC.cur = { s: T.s, w: T.id, move: st.name, ar: FC.ar, t0: now, t1: now, frames: [] }; CREC.segs.push(c); while (CREC.segs.length > 40) CREC.segs.shift(); }
+    c.t1 = now; c.frames.push(lm ? lm.map(function (p) { return { x: +p.x.toFixed(4), y: +p.y.toFixed(4), v: +(p.visibility == null ? 1 : p.visibility).toFixed(2) }; }) : null);
+  }
+  function crecFile() {
+    return JSON.stringify({ app: "novamo-camtest", made: new Date().toISOString(), segs: CREC.segs.filter(function (c) { return c.frames.length > 15; }).map(function (c) {
+      return { move: c.move, fps: Math.round(c.frames.length / Math.max(1, (c.t1 - c.t0) / 1000) * 10) / 10, ar: c.ar, t: c.t0, res: c.res || null, frames: c.frames };
+    }) });
+  }
+  function crecBtn() { return crecOn() && CREC.segs.length ? '<button class="btn ghost sm" type="button" data-crec>⬇️ Download camera test file (' + CREC.segs.length + ' moves, team only)</button>' : ''; }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("[data-crec]") || !crecOn()) return;
+    var a = document.createElement("a"), u = URL.createObjectURL(new Blob([crecFile()], { type: "application/json" }));
+    a.href = u; a.download = "novamo-camtest-" + todayKey() + "-" + Date.now() % 100000 + ".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+    toast("Saved! Send the file to Claude in the project chat.");
+  });
+  function camRepHtml() { var n = ((S.camLog && S.camLog.sess) || []).length; return '<div class="card"><div class="eyebrow">Camera report (this phone)</div><p class="note">' + n + ' camera moves saved here. Numbers only: reps, taps, times it lost you. No video.</p><button class="btn ghost sm" type="button" id="camRepCopy"' + (n ? '' : ' disabled') + '>Copy camera report</button>' + crecBtn() + '</div>'; }
   document.addEventListener("click", function (e) { if (!e.target.closest || !e.target.closest("#camRepCopy")) return; var t = camRepTxt(); try { navigator.clipboard.writeText(t).then(function () { toast("Copied! Paste it to Claude."); }, function () { prompt("Copy this:", t); }); } catch (x) { prompt("Copy this:", t); } });
   // ---------- Team page (#admin, no link anywhere). Only ADMIN_UID can see the numbers. ----------
   var ADM = { src: null, uid: null, rows: null, err: "" };
@@ -8483,7 +8531,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (day.cards.indexOf("camtry") < 0) day.cards.push("camtry");
     day.mins += ptsAdd(day, realMins(2), 1); save();
     renderStreak(); renderFeel(); syncStreak(); confetti(160);
-    toast(!wasMoved ? "Camera squats done! Streak: " + streak() + "!" : "Camera squats done. Nice form!");
+    toast(!wasMoved ? "Camera practice done! Streak: " + streak() + "!" : "Camera practice done. Nice form!");
     afterActivity();
   }
   // EASY DAY (2026-12-07, Yvonne: it jumped away): pick the kind of day in this card, then the gentle plan fills itself.
@@ -9582,6 +9630,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (!m.missT0) m.missT0 = now;
     if (range < big || now - Math.max(m.missT0, m.lastRepT || 0, m.readyUntil || 0, m.easeT || 0, m.tapT || 0) < 5000) return;
     m.easeT = now; m.autoN = (m.autoN || 0) + 1; fcLog(m.kind || "squat", "auto");
+    if (m.autoN >= 2) { fcLearnCheck(m, "miss"); if (LRN) return; } // missed twice: teach it instead of guessing more
     if (fcEase(m, now)) { fcMsg("Tuning in to how you move. Keep going!", ""); m.hold = now + 1500; }
   }
   // Points flicker for a moment (fast move, arm in front of the body): keep the rep going for up to 0.9 s instead of starting over.
@@ -9600,6 +9649,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     fcLog(k, "tap"); if (now - (m.easeT || 0) > 3000) fcEase(m, now); else save();
     var w = R ? R.word : ["squat", "squats"];
     fcMsg("Counted! " + m.reps + " " + w[m.reps === 1 ? 0 : 1] + ". I'll watch more closely.", "good");
+    if (m.taps >= 2) fcLearnCheck(m, "miss");
   }
   // A clean set (5+ reps, nothing missed or tapped) makes the coach a little stricter again, so tuning never gets stuck loose.
   function fcTuneBack(m) { if (!m || !m.ease || m.taps || m.autoN || m.reps < 5) return; var t = fcTune(m.kind || "squat"); t.ease = Math.max(0, m.ease - 1); }
@@ -9713,10 +9763,10 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   if ($("fcMini")) $("fcMini").addEventListener("click", function () { var big = this.classList.toggle("big"); if ($("fc")) $("fc").classList.toggle("mini-big", big); this.setAttribute("aria-label", big ? "Move figure. Tap to make it small." : "Move figure. Tap to make it bigger."); });
   function fcEndMove() {
-    var m = FC.m; if (m && T) resCam(m); FC.m = null; FC.said = {}; fcCoachReset(false); fcTuneBack(m);
+    fcLearnClose(false, true); var m = FC.m; if (m && T) resCam(m); FC.m = null; FC.said = {}; fcCoachReset(false); fcTuneBack(m);
     // CAMERA REPORT (2026-12-21, Yvonne: learn how the camera catches or misses real moves): numbers only, on this device only
     // (cloudSafe strips camLog). Last 80 moves: reps counted, reps tapped in by hand (= misses), times lost, auto-eases.
-    if (m && T) { var CL = S.camLog = S.camLog || {}; CL.sess = (CL.sess || []).concat([{ t: Date.now(), n: m.name, k: m.kind || "squat", s: T.steps[T.s] ? T.steps[T.s].secs : 0, r: m.reps || 0, tap: m.taps || 0, lost: m.lostN || 0, ease: m.autoN || 0, seen: !!m.seen }]).slice(-80); }
+    if (m && T) { var CL = S.camLog = S.camLog || {}; CL.sess = (CL.sess || []).concat([{ t: Date.now(), n: m.name, k: m.kind || "squat", s: T.steps[T.s] ? T.steps[T.s].secs : 0, r: m.reps || 0, tap: m.taps || 0, lost: m.lostN || 0, ease: m.autoN || 0, seen: !!m.seen }]).slice(-80); if (CREC.cur && CREC.cur.s === T.s && CREC.cur.w === T.id) CREC.cur.res = { r: m.reps || 0, tap: m.taps || 0, lost: m.lostN || 0, ease: m.autoN || 0, learn: !!m.learnDone }; }
     if (!m || !m.reps) return;
     fcEndCard(m); ptsCam(m);
     var f = fcData(); f.sessions++; if (m.pts > (f.best[m.name] || 0)) f.best[m.name] = m.pts; save();
@@ -9725,7 +9775,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     later("Form points: " + m.pts + " " + (avg >= 2.6 ? "★★★" : avg >= 1.8 ? "★★" : "★") + " (" + m.reps + (m.reps === 1 ? " squat" : " squats") + ")");
   }
   function fcStop() {
-    FC.on = false; FC.starting = false; cancelAnimationFrame(FC.raf); FC.busy = false; FC.hist = [];
+    fcLearnClose(false, true); FC.on = false; FC.starting = false; cancelAnimationFrame(FC.raf); FC.busy = false; FC.hist = [];
     try { if (FC.stream) FC.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
     FC.stream = null; var v = $("fcVid"); if (v) v.srcObject = null;
     $("fc").hidden = true; $("fcPanel").hidden = true; $("timer").classList.remove("cam-on");
@@ -9733,6 +9783,107 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     fcCoachReset(true);
     if (FC.askPaused && T) { T.paused = false; $("tPause").textContent = "Pause"; } FC.askPaused = false;
     fcBtn();
+  }
+  // ---------- LEARN IT (2026-12-21, Yvonne): when the camera keeps missing a move, the coach stops the clock, the big figure
+  // shows the move, the coach says what went wrong and teaches it step by step, you try a few slow ones on camera,
+  // then the workout goes on and you get +10 XP. Also used by "Practice with the camera" in Learn the moves (T.teach).
+  var LRN = null;
+  function moveSteps(name) {
+    for (var i = 0; i < LIB.length; i++) for (var j = 0; j < LIB[i].moves.length; j++) { var x = LIB[i].moves[j]; if (x[0] === name && x[2] && x[2].length) return { steps: x[2], safe: x[3] || "", fig: x[1] }; }
+    return null;
+  }
+  function plainTxt(s) { return String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim(); }
+  // why: "fix" (same fix 3 times), "miss" (moving, but no rep counted / tapped by hand twice) or "new" (practice from the library)
+  function fcLearnCheck(m, why, fix) {
+    if (LRN || !FC.on || !T || !m || m.learnDone || S.camLearn === "off") return;
+    if (T.paused && !(why === "new" && T.teach)) return;
+    var st = T.steps[T.s]; if (!st || st.rest || st.name !== m.name) return;
+    if (why !== "new" && ((T.learnN || 0) >= 2 || T.left < 8)) return; // at most 2 lessons a workout, none in the last seconds
+    var info = moveSteps(m.name); if (!info) return;
+    m.learnDone = true; fcLearnOpen(m, st, info, why, fix);
+  }
+  function fcLearnOpen(m, st, info, why, fix) {
+    var R = m.kind ? FC_RULES[m.kind] : null;
+    T.paused = true; T.learnN = (T.learnN || 0) + 1; $("tPause").textContent = "Resume"; fcCoachReset(false); fcTag("");
+    LRN = { m: m, s: T.s, name: m.name, fig: st.fig || info.fig, mir: !!(st.sw && SIDES[st.name] !== "dir"), steps: info.steps.map(plainTxt), safe: plainTxt(info.safe), why: why,
+      fix: why === "fix" && fix ? fcCue(fix) : "", phase: "watch", i: -1, tt: [], hold: !!(R && R.type === "hold"), need: R && R.type === "hold" ? 5 : R && R.type === "count" ? 6 : 3 };
+    fcLearnPaint();
+    var intro = why === "new" ? "Let's learn " + spokenName(m.name) + " together. Watch the figure." : "Let's pause and learn this one together. " + (LRN.fix ? "Here's what I saw. " + LRN.fix + " " : "I couldn't catch a full one. Go bigger and slower. ") + "Watch the figure.";
+    hush(); say(intro, true); FC.lastSay = Date.now();
+    var t = 800 + intro.length * 58;
+    LRN.steps.forEach(function (s, i) { LRN.tt.push(setTimeout(function () { if (!LRN) return; LRN.i = i; fcLearnPaint(); say("Step " + (i + 1) + ". " + s); FC.lastSay = Date.now(); }, t)); t += 1000 + s.length * 58; });
+    LRN.tt.push(setTimeout(fcLearnTry, t + 400));
+  }
+  function fcLearnTry() {
+    if (!LRN || LRN.phase !== "watch") return; var m = LRN.m, now = Date.now();
+    LRN.tt.forEach(clearTimeout); LRN.tt = []; LRN.phase = "try"; LRN.t0 = now; LRN.i = LRN.steps.length;
+    LRN.base = LRN.hold ? (m.goodMs || 0) : (m.reps || 0);
+    m.lastProg = m.missT0 = m.easeT = now; m.hold = 0; m.idleSaid = false; m.readyUntil = 0;
+    say("Your turn! " + (LRN.hold ? "Hold it for five seconds." : "Do " + LRN.need + " slow ones. I'm watching."));
+    fcLearnPaint(0); clearInterval(LRN.iv); LRN.iv = setInterval(fcLearnTick, 250);
+  }
+  function fcLearnGot() { var m = LRN.m; return LRN.hold ? ((m.goodMs || 0) - LRN.base) / 1000 : (m.reps || 0) - LRN.base; }
+  function fcLearnTick() {
+    if (!LRN || LRN.phase !== "try") return;
+    if (!FC.on || !T || T.s !== LRN.s) { fcLearnClose(false, true); return; }
+    var got = fcLearnGot();
+    if (got >= LRN.need) { fcLearnWin(); return; }
+    if (Date.now() - LRN.t0 > 45000) { fcLearnClose(false); return; } // 45 s of trying: no stress, the workout goes on
+    fcLearnPaint(got);
+  }
+  function fcLearnWin() {
+    LRN.phase = "won"; clearInterval(LRN.iv);
+    var day = ensureDay(); day.pts = (day.pts || 0) + 10; S.learned = S.learned || {}; S.learned[LRN.name] = todayKey(); save();
+    fcChime(3); if (typeof confetti === "function") confetti(90); fcLearnPaint();
+    say(T && T.teach ? "You got it! You learned " + spokenName(LRN.name) + ". Keep going!" : "You got it! That's exactly it. Let's keep going!", true); FC.lastSay = Date.now();
+    LRN.tt.push(setTimeout(function () { fcLearnClose(true); }, 2600));
+  }
+  // won = learned (XP given). quiet = the move ended or the camera went off, so just tidy up.
+  function fcLearnClose(won, quiet) {
+    if (!LRN) return; var L = LRN; LRN = null;
+    L.tt.forEach(clearTimeout); clearInterval(L.iv); var el = $("fcLearn"); if (el) { el.hidden = true; el.innerHTML = ""; }
+    if (quiet || !T) return;
+    var m = L.m, now = Date.now(); m.lastProg = m.missT0 = m.easeT = now; m.hold = now + 1500;
+    T.paused = false; $("tPause").textContent = "Pause";
+    if (!won) { hush(); say(L.phase === "try" ? "Good practice! Let's keep going." : "Okay, let's keep going.", true); }
+    fcMsg(won ? "Learned it! +10 XP" : "Keep going!", "good"); paint();
+  }
+  function fcLearnPaint(got) {
+    var el = $("fcLearn"); if (!el || !LRN) return; var L = LRN;
+    el.className = "fc-learn " + L.phase + (L.mir ? " mirror" : "");
+    if (L.phase === "watch") {
+      el.innerHTML = '<div class="fl-top"><span class="eyebrow">' + (L.why === "new" ? "New move" : "Let's learn it") + '</span><span><button class="linkish" type="button" data-fl="skip">Skip</button><button class="btn sm" type="button" data-fl="try">I\'m ready</button></span></div>' +
+        '<div class="fl-fig">' + figSvg(L.fig, moveTempo(L.name) * 1.5, false, moveHold(L.name)) + '</div><b class="fl-name">' + esc(L.name) + '</b>' +
+        (L.why === "new" ? "" : '<p class="fl-why">' + (L.fix ? "👀 I saw: " + esc(L.fix) : "👀 I couldn't catch a full one. Go bigger and slower, with all of you in the picture.") + '</p>') +
+        '<ol class="fl-steps">' + L.steps.map(function (s, i) { return '<li class="' + (i === L.i ? "on" : i < L.i ? "done" : "") + '">' + esc(s) + '</li>'; }).join("") + '</ol>' +
+        (L.safe ? '<small class="fl-safe">Careful: ' + esc(L.safe) + '</small>' : "");
+    } else if (L.phase === "try") {
+      var n = Math.max(0, Math.min(L.need, Math.floor(got || 0)));
+      el.innerHTML = '<b>Your turn: ' + (L.hold ? "hold it 5 seconds" : L.need + " slow ones") + '</b><span class="fl-dots">' + Array.apply(null, Array(L.need)).map(function (x, i) { return '<i class="' + (i < n ? "on" : "") + '"></i>'; }).join("") + '</span><button class="linkish" type="button" data-fl="skip">Skip</button>';
+    } else el.innerHTML = '<b>🎉 You learned it! +10 XP</b>';
+    el.hidden = false;
+  }
+  if ($("fcLearn")) $("fcLearn").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-fl]"); if (!b || !LRN) return;
+    if (b.getAttribute("data-fl") === "try") fcLearnTry(); else fcLearnClose(false);
+  });
+  // First time you meet a move (2026-12-21, Yvonne: "we could teach them if it is a new move"): the coach talks you
+  // through its steps while you start. Moves from workouts you've already done count as known.
+  function newMoveTalk(st) {
+    if (!st || st.rest || st.extra || !coachOn() || (T && T.teach)) return;
+    var K = S.movesSeen;
+    if (!K) { K = S.movesSeen = {}; Object.keys((S.lib && S.lib.done) || {}).forEach(function (id) { var p = libPlan(id); if (p && p.id === id) p.moves.forEach(function (m) { K[m[0]] = 1; }); });
+      if (Object.keys(S.days || {}).length) (plan || []).forEach(function (b) { (b.moves || []).forEach(function (m) { K[m.name] = 1; }); }); } // your usual plan's moves are known too
+    if (K[st.name]) return; K[st.name] = 1; save();
+    var info = moveSteps(st.name); if (!info) return;
+    say("This one's new for you, so here's how. " + info.steps.slice(0, 3).map(function (s, i) { return (i ? "Then, " : "First, ") + plainTxt(s).replace(/^./, function (c) { return c.toLowerCase(); }); }).join(" "));
+  }
+  // Practice one move with the camera from Learn the moves: the lesson opens as soon as the camera sees you.
+  function learnPractice(name) {
+    var info = moveSteps(name); if (!info || !CAM_MOVES[name]) return;
+    startTimer(-1, { work: 45, rest: 8, noWarm: true, fixed: true, moves: [{ name: name, tip: plainTxt(info.steps[0]), fig: info.fig }] }, "__camtry");
+    if (T) T.teach = true;
+    if (S.camAsk === "never") setTimeout(function () { if (T && !FC.on) fcAsk(); }, 250); // practice needs the camera
   }
   function fcShowPanel(html) {
     $("fc").hidden = false; $("timer").classList.add("cam-on");
@@ -9877,7 +10028,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var ax = (a.x - b.x) * FC.ar, ay = a.y - b.y, cx = (c.x - b.x) * FC.ar, cy = c.y - b.y;
     var d = Math.atan2(ay, ax) - Math.atan2(cy, cx), deg = Math.abs(d * 180 / Math.PI); return deg > 180 ? 360 - deg : deg;
   }
-  function fcOnResults(r) { fcProcess(r && r.poseLandmarks ? fcSmooth(r.poseLandmarks) : null); }
+  function fcOnResults(r) { crecPush(r && r.poseLandmarks); fcProcess(r && r.poseLandmarks ? fcSmooth(r.poseLandmarks) : null); }
   function fcProcess(P) {
     if (!P) { FC.hist = []; FC.last = []; }
     fcScore(P); fcDraw(P);
@@ -9885,7 +10036,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function fcScore(P) {
     if (!T || !FC.on) return;
     var st = T.steps[T.s], kind = st && !st.rest && CAM_MOVES[st.name];
-    if (!kind || T.paused) { if (T.paused && kind) fcMsg("Paused. Tap Resume when you're ready."); return; }
+    if (!kind || (T.paused && !(LRN && LRN.phase === "try"))) { if (T.paused && kind && !LRN) fcMsg("Paused. Tap Resume when you're ready."); return; }
     if (Date.now() < (FC.demoUntil || 0)) return; // watching the figure first
     if (kind !== "squat") { fcScore2(P, kind, st); return; } // Night 8d moves
     if (!FC.m || FC.m.s !== T.s) FC.m = { s: T.s, name: st.name, pts: 0, reps: 0, phase: "up", minKnee: 180, maxLean: 0, kn: [], legBad: false, chestBad: false, idleSaid: false, seen: false, ease: fcTune("squat").ease || 0 };
@@ -9901,7 +10052,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var knee = fcAngle(hip, kneeP, ank);
     var lean = Math.atan2(Math.abs(sh.x - hip.x) * FC.ar, Math.abs(hip.y - sh.y)) * 180 / Math.PI;
     m.knee = knee; m.chestBad = lean >= 45;
-    if (!m.seen) { m.seen = true; m.lastProg = now; if (!m.reps) fcMsg("I can see you! Squat down when you're ready.", "good"); fcReady(m, now); }
+    if (!m.seen) { m.seen = true; m.lastProg = now; if (!m.reps) fcMsg("I can see you! Squat down when you're ready.", "good"); fcReady(m, now); if (T.teach) { fcLearnCheck(m, "new"); if (LRN) return; } }
     if (now < (m.readyUntil || 0)) return;
     m.kn.push({ t: now, k: knee }); while (m.kn.length && now - m.kn[0].t > 4000) m.kn.shift();
     if (m.ease) knee = fcStretch(knee, m.kn.map(function (q) { return q.k; }), m.ease);
@@ -10971,7 +11122,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     m.vis = true; FC.guide = false;
     if (fcViewCheck(m, R.view, P, now)) return;
     var d = R.read(P, sd.S, m), dt = m.lastT ? Math.min(now - m.lastT, 300) : 0; m.lastT = now;
-    if (!m.seen) { m.seen = true; m.lastProg = now; m.hold = now + 1500; fcMsg("I can see you! " + R.ready, "good"); fcReady(m, now); }
+    if (!m.seen) { m.seen = true; m.lastProg = now; m.hold = now + 1500; fcMsg("I can see you! " + R.ready, "good"); fcReady(m, now); if (T.teach) { fcLearnCheck(m, "new"); if (LRN) return; } }
     if (now < (m.readyUntil || 0)) return;
     if (R.type === "hold") { fcHold(m, R, d, dt, now); return; }
     m.hist.push({ t: now, v: d.v }); while (m.hist.length && now - m.hist[0].t > 4000) m.hist.shift();
@@ -11076,6 +11227,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (m.fixing !== fix) m.fixN[fix] = (m.fixN[fix] || 0) + 1;
     m.fixing = fix; var cue = fcCue(fix); fcTag(cue);
     if (!m.fixSaid[fix]) { m.fixSaid[fix] = true; fcCoach(cue, true); }
+    if (m.fixN[fix] >= 3 && (m.good || 0) <= 1 && fix !== FC_PACE) fcLearnCheck(m, "fix", fix); // same fix again and again: teach it
     return "fix";
   }
   function fcGradePop(stars) {
@@ -11203,7 +11355,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   // Test hook for the build robot (only when the page address ends with #fctest): feeds fake body points into the scorer.
   if (/mintest/.test(location.hash)) window.__minTest = { combo: function () { misFill(); var ks = comboKeys(), blk = ks.length ? comboBlock(ks) : null; return { list: misList().map(function (k) { var x = misInfo(k); return k + " " + x.mins + "m"; }), keys: ks, mins: blk ? runMins(blk, "__combo") : 0, moves: blk ? blk.moves.map(function (m) { return (m.role ? m.role[0] + ":" : "") + m.name; }) : [], rests: blk ? timerSteps(blk, "__combo").steps.filter(function (x) { return x.rest; }).map(function (x) { return x.secs; }).join(",") : "" }; }, noCam: function () { return Object.keys(BODY).filter(function (n) { return !CAM_MOVES[n]; }).join("|"); }, holds: function () { var o = []; Object.keys(MOVE_FIG).forEach(function (n) { if (moveHold(n)) o.push([n, moveKind(n), figSvg(MOVE_FIG[n], 1, true, true), figSvg(MOVE_FIG[n], 1, true)]); }); return o; }, start: function (b, id) { startTimer(-1, b, id); }, tick: function () { tick(); }, T: function () { return T; }, keys: function () { return lqKeys().map(function (o) { return o.k; }).concat(LIB.map(function (q) { return "lib:" + q.id; })).filter(function (k, i, a) { return a.indexOf(k) === i; }); }, info: misInfo, run: function (k) { var a = k.split(":"); if (a[0] === "card") { var x = misInfo0(k); return x ? runSecs(plan[x.i]) : 0; } var b = misMoves(k); return b ? runSecs(b, a[0] === "lib" ? a[1] : "__" + a[0]) : 0; }, lib: function () { return LIB.map(function (p) { return { id: p.id, mins: libMins(p) }; }); }, cb: function (f, m) { var c = cbData(); c.focus = f; c.mins = m; var b = cbBuild(); return [b.moves.length, Math.round(runSecs(b, "__custom") / 6) / 10]; }, cards: function () { if (!plan || !plan.length) plan = buildPlan(); return plan.map(function (b) { return [b.name, runMins(b), runSecs(b), b.moves.length, b.work, b.rest]; }); } };
-  if (/fctest/.test(location.hash)) window.__fcTest = { on: function (ar) { FC.on = true; FC.ar = ar || 4 / 3; $("fc").hidden = false; $("timer").classList.add("cam-on"); fcBtn(); if (T) paint(); }, feed: function (P) { fcProcess(P); }, state: function () { return { m: FC.m, form: fcData(), msg: $("fcMsg").textContent }; }, step: function (name) { T.steps[T.s] = Object.assign({}, T.steps[T.s], { name: name, rest: false }); FC.m = null; FC.lastSay = 0; }, end: function () { fcEndMove(); }, ready: function (b) { FC.noReady = !b; }, light: function (l) { FC.lightT = Date.now(); fcLight(l); }, guide: function () { return !!FC.guide; }, view: function (P) { return fcViewOf(P); } };
+  if (/fctest/.test(location.hash)) window.__fcTest = { on: function (ar) { FC.on = true; FC.ar = ar || 4 / 3; $("fc").hidden = false; $("timer").classList.add("cam-on"); fcBtn(); if (T) paint(); }, feed: function (P) { fcProcess(P); }, state: function () { return { m: FC.m, form: fcData(), msg: $("fcMsg").textContent }; }, step: function (name) { T.steps[T.s] = Object.assign({}, T.steps[T.s], { name: name, rest: false }); FC.m = null; FC.lastSay = 0; }, end: function () { fcEndMove(); }, ready: function (b) { FC.noReady = !b; }, light: function (l) { FC.lightT = Date.now(); fcLight(l); }, guide: function () { return !!FC.guide; }, view: function (P) { return fcViewOf(P); }, learn: function (why, fix) { fcLearnCheck(FC.m, why, fix); }, lrn: function () { return LRN && { phase: LRN.phase, i: LRN.i, need: LRN.need, n: LRN.steps.length }; }, rec: function () { return CREC.segs.map(function (c) { return { move: c.move, n: c.frames.length, res: c.res }; }); }, recFile: function () { return crecFile(); } };
 
   // ---------- toast + confetti ----------
   var tt;
