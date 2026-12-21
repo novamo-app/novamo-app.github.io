@@ -7665,9 +7665,10 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function crecBtn() { return crecOn() && CREC.segs.length ? '<button class="btn ghost sm" type="button" data-crec>⬇️ Download camera test file (' + CREC.segs.length + ' moves, team only)</button>' : ''; }
   document.addEventListener("click", function (e) {
     if (!e.target.closest || !e.target.closest("[data-crec]") || !crecOn()) return;
-    var a = document.createElement("a"), u = URL.createObjectURL(new Blob([crecFile()], { type: "application/json" }));
-    a.href = u; a.download = "novamo-camtest-" + todayKey() + "-" + Date.now() % 100000 + ".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
-    toast("Saved! Send the file to Claude in the project chat.");
+    var data = crecFile(), name = "novamo-camtest-" + todayKey() + "-" + Date.now() % 100000 + ".json", ok = function () { toast("Saved! Send the file to Claude in the project chat."); };
+    var plain = function () { var a = document.createElement("a"), u = URL.createObjectURL(new Blob([data], { type: "application/json" })); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); ok(); };
+    // Inside the Claude app the page can't use a plain download link: ask the app to save it instead.
+    if (window.claude && window.claude.use) window.claude.use("downloads").then(function (d) { if (!d) return plain(); d.save({ filename: name, data: data }).then(ok, function () { toast("Not saved. Try again?"); }); }, plain); else plain();
   });
   function camRepHtml() { var n = ((S.camLog && S.camLog.sess) || []).length; return '<div class="card"><div class="eyebrow">Camera report (this phone)</div><p class="note">' + n + ' camera moves saved here. Numbers only: reps, taps, times it lost you. No video.</p><button class="btn ghost sm" type="button" id="camRepCopy"' + (n ? '' : ' disabled') + '>Copy camera report</button>' + crecBtn() + '</div>'; }
   document.addEventListener("click", function (e) { if (!e.target.closest || !e.target.closest("#camRepCopy")) return; var t = camRepTxt(); try { navigator.clipboard.writeText(t).then(function () { toast("Copied! Paste it to Claude."); }, function () { prompt("Copy this:", t); }); } catch (x) { prompt("Copy this:", t); } });
