@@ -168,8 +168,13 @@ function checkFig(k, f, moveTexts) {
     const kneesOut = has(/sumo|butterfly|spider|warrior|side lunge|lunge to the side|hip circle|side crunch|side kick|kick out to the side|knees out|frog|lift one (long )?leg out|leg out to the side|leg to the side/);
     if (!kneesOut) [0, 1].forEach(j => {
       const bow = F.map(B => { const l = B.legs[j], h = l.hj || l.hip, cxh = B.hip[0], t = (l.knee[1] - h[1]) / ((l.ankle[1] - h[1]) || 1), lx = h[0] + (l.ankle[0] - h[0]) * t; return (l.knee[0] - lx) * Math.sign((l.ankle[0] - cxh) || (l.knee[0] - cxh) || 1); });
-      const bad = idx.filter(i => bow[i] > 6);
-      if (bad.length) add(Math.max(...bad.map(i => bow[i])) > 8 ? 'high' : 'med', 'bow', `knee ${j + 1} bows out to the side (${Math.max(...bad.map(i => bow[i])).toFixed(1)} off the hip-foot line); from the front a bent knee comes forward`, bad);
+      // a front-view squat is a "box" (shins straight up over the feet, thighs slanting out): that's right. Wrong is
+      // a knee further out than its foot (diamond legs) or knees bowing out while standing on nearly straight legs.
+      const out = (B, q) => Math.abs(q[0] - B.hip[0]);
+      const diamond = i => { const l = F[i].legs[j]; return out(F[i], l.knee) > out(F[i], l.ankle) + 4 && l.ankle[1] > 85 && (l.ankle[1] - (l.hj || l.hip)[1]) < 33; };
+      const cowboy = i => { const l = F[i].legs[j]; return bow[i] > 6 && (l.ankle[1] - (l.hj || l.hip)[1]) > 31; };
+      const bad = idx.filter(i => diamond(i) || cowboy(i));
+      if (bad.length) add(Math.max(...bad.map(i => bow[i])) > 8 ? 'high' : 'med', 'bow', `knee ${j + 1} bows out past the foot or sideways on straight legs (${Math.max(...bad.map(i => bow[i])).toFixed(1)} off the hip-foot line)`, bad);
     });
     // an arm pointing straight at you shrinks to a stub; then the move can't be read from the front
     [0, 1].forEach(j => {
