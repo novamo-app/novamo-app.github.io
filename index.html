@@ -7438,7 +7438,16 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     });
     return FB.loading;
   }
-  function stateKey(x) { var c = Object.assign({}, x); delete c.updatedAt; return JSON.stringify(c); }
+  // 2026-12-21 (Yvonne: the site kept refreshing itself): compare by content with keys sorted, so the same data in a
+  // different key order (a merge adds local-only keys like camLog at the end) never counts as "changed" and reloads the page.
+  function stateKey(x) { var c = Object.assign({}, x); delete c.updatedAt; return JSON.stringify(c, function (k, v) { if (v && typeof v === "object" && !Array.isArray(v)) { var o = {}; Object.keys(v).sort().forEach(function (q) { o[q] = v[q]; }); return o; } return v; }); }
+  // A sync reload at most once a minute. If the account copy still looks different right after one, use it without reloading.
+  function syncReload() {
+    var t = 0; try { t = +sessionStorage.getItem("nvSyncReload") || 0; } catch (e) {}
+    if (Date.now() - t < 60000) { if (!cloudApply(S)) saveLocal(); acctSync("Saved to your account. All good!"); return; }
+    try { sessionStorage.setItem("nvSyncReload", String(Date.now())); } catch (e) {}
+    location.reload();
+  }
   function dayScore(d) { return d ? ((d.cards || []).length * 100 + (d.mins || 0)) : -1; }
   // PROGRESS RELIABILITY (2026-12-09): a day done on two devices keeps both sides' workouts, so the streak and badges never drop.
   // Minutes and XP take the bigger side (we can't tell which part both devices already shared, so we never double count).
@@ -7532,8 +7541,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       var merged = mergeS(S, cloud);
       if (stateKey(merged) !== stateKey(S)) {
         try { localStorage.setItem(KEY, JSON.stringify(merged)); } catch (e) {}
-        if (stateKey(cloudSafe(merged)) !== stateKey(cloud)) { S = merged; cloudPush(true); setTimeout(function () { location.reload(); }, 900); }
-        else location.reload();
+        S = merged;
+        if (stateKey(cloudSafe(merged)) !== stateKey(cloud)) { cloudPush(true); setTimeout(syncReload, 900); }
+        else syncReload();
       } else if (stateKey(cloudSafe(merged)) !== stateKey(cloud)) cloudPush(true);
       else acctSync("Saved to your account. All good!");
     }, function () { FB.pulled = false; acctSync("Could not reach your account. Check your internet."); });
