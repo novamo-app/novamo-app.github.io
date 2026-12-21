@@ -1,4 +1,130 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Novamo</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* COACH HOME (2026-12-21, "move the whole app into the coach"): members' Home = story intro + ring of today's parts + bento tiles. Prefix nvc-. Chrome colours: lime, graphite, silver, ink. */
+#nvc { --nk: #1C2024; --nk2: #60646C; --nk3: #8B8D98; --nl: #DDDDE3; --ns: #EEF0EE; --nlime: #D4FF3A; --ngr: #4B5563; --nsil: #A8B0BB; --ne: cubic-bezier(.22, 1, .36, 1);
+  position: relative; margin: 0 0 16px; border-radius: 24px; background: radial-gradient(90% 40% at 50% 0%, rgba(212,255,58,.34), rgba(212,255,58,0) 70%), #F6F7F1; box-shadow: 0 0 0 1px var(--nl); color: var(--nk); overflow: hidden; text-align: left; font-family: Inter, system-ui, sans-serif; }
+#nvc button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#nvc button:focus-visible { outline: 2px solid var(--nk); outline-offset: 3px; }
+#nvc .nvc-svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.nvc-wrap { display: grid; grid-template-columns: 1fr; min-height: 0; }
+.nvc-left { padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.nvc-who { font-size: 13px; color: var(--nk2); display: flex; align-items: center; gap: 6px; }
+.nvc-who i { width: 6px; height: 6px; border-radius: 50%; background: #9BC400; }
+.nvc-who .nvc-re { margin-left: auto; font-size: 13px; color: var(--nk2); min-height: 32px; padding: 0 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--nl) !important; background: #fff !important; }
+.nvc-say { font-size: 21px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; margin: 2px 0 0; max-width: 32ch; }
+.nvc-say mark { background: linear-gradient(transparent 58%, rgba(212,255,58,.95) 58%); color: inherit; padding: 0 2px; }
+.nvc-hud { position: relative; display: grid; place-items: center; padding: 14px 0 26px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.nvc-ring { position: relative; width: min(300px, 82%); aspect-ratio: 1; }
+.nvc-ring > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nvc-node { position: absolute; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #fff !important; display: grid; place-items: center; box-shadow: 0 0 0 1px var(--nl), 0 6px 14px -8px rgba(11,18,32,.35) !important; transition: transform .35s var(--ne), background .25s, box-shadow .25s; z-index: 2; }
+.nvc-node.done { background: var(--nlime) !important; box-shadow: 0 0 0 1px rgba(11,18,32,.25) !important; }
+.nvc-node.next { background: var(--nk) !important; color: #fff !important; }
+.nvc-node.next::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--nk); opacity: .35; animation: nvcHalo 2.4s var(--ne) infinite; pointer-events: none; }
+@keyframes nvcHalo { 0% { transform: scale(.9); opacity: .5; } 100% { transform: scale(1.25); opacity: 0; } }
+.nvc-node.hot { transform: scale(1.18); box-shadow: 0 0 0 2px var(--nk), 0 12px 24px -10px rgba(11,18,32,.5) !important; z-index: 3; }
+@media (hover: hover) { .nvc-node:hover { transform: scale(1.18); box-shadow: 0 0 0 2px var(--nk), 0 12px 24px -10px rgba(11,18,32,.5) !important; z-index: 3; } }
+.nvc-node em { position: absolute; top: 100%; margin-top: 4px; font-style: normal; font-size: 11px; font-weight: 600; color: var(--nk2); white-space: nowrap; pointer-events: none; }
+.nvc-core { position: absolute; inset: 23%; border-radius: 50% !important; background: #fff !important; box-shadow: 0 0 0 1px var(--nl), 0 20px 40px -24px rgba(11,18,32,.4) !important; display: grid; place-items: center; align-content: center; text-align: center; padding: 8px; z-index: 1; }
+.nvc-core .lab { font-size: 13px; color: var(--nk2); }
+.nvc-core .val { font: 900 46px/1 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.05em; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.nvc-core .val small { font: 600 16px Inter, sans-serif; color: var(--nk3); letter-spacing: -.01em; margin-left: 2px; }
+.nvc-core .sub { font-size: 12px; color: var(--nk3); }
+.nvc-core .pbar { width: 84px; height: 4px; border-radius: 9px; background: var(--ns); margin: 8px auto 0; overflow: hidden; }
+.nvc-core .pbar s { display: block; height: 100%; background: var(--nk); border-radius: 9px; transition: width .4s var(--ne); }
+.nvc-hint { text-align: center; font-size: 12px; color: var(--nk3); margin: 4px 0 0; }
+/* tiles */
+.nvc-zoom { padding: 0 14px 16px; }
+.nvc-zh { display: flex; align-items: center; gap: 10px; padding: 4px 4px 10px; }
+.nvc-back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 999px; background: #fff !important; box-shadow: inset 0 0 0 1px var(--nl) !important; font-size: 14px; font-weight: 600; }
+.nvc-zh h3 { margin: 0; font: 900 22px/1 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.03em; }
+.nvc-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.nvc-t { background: #fff; border-radius: 20px; padding: 14px; box-shadow: 0 0 0 1px var(--nl); display: flex; flex-direction: column; gap: 6px; min-height: 108px; min-width: 0; position: relative; }
+.nvc-t.w { grid-column: span 2; }
+.nvc-t.lime { background: var(--nlime); box-shadow: 0 0 0 1px rgba(11,18,32,.12); }
+.nvc-t.dark { background: var(--nk); color: #fff; }
+.nvc-t .lab { font-size: 13px; color: var(--nk2); display: flex; justify-content: space-between; gap: 8px; }
+.nvc-t.dark .lab { color: #A3ABB6; } .nvc-t.lime .lab { color: #3C4A10; }
+.nvc-t .val { font: 900 34px/1 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.04em; margin-top: auto; font-variant-numeric: tabular-nums; }
+.nvc-t .val small { font: 600 14px Inter, sans-serif; color: var(--nk3); margin-left: 3px; letter-spacing: 0; }
+.nvc-t.dark .val small { color: #A3ABB6; } .nvc-t.lime .val small { color: #3C4A10; }
+.nvc-t .name { font-size: 20px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.nvc-t .sub, .nvc-t p { font-size: 14px; color: var(--nk2); margin: 0; }
+.nvc-t.dark .sub, .nvc-t.dark p { color: #C2C8D0; }
+.nvc-tag { font-size: 12px; font-weight: 700; background: var(--nlime); color: var(--nk); border-radius: 999px; padding: 1px 8px; align-self: flex-start; }
+.nvc-btn { display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 14px; background: var(--nk) !important; color: #fff !important; font-weight: 700 !important; font-size: 15px; transition: transform .15s var(--ne); margin-top: auto; }
+.nvc-btn:active { transform: scale(.97); }
+.nvc-btn.ok { background: var(--nlime) !important; color: var(--nk) !important; }
+.nvc-btn.gh { background: #fff !important; color: var(--nk) !important; box-shadow: inset 0 0 0 1px var(--nl); }
+.nvc-t.dark .nvc-btn { background: var(--nlime) !important; color: var(--nk) !important; }
+.nvc-t.dark .nvc-btn.gh { background: transparent !important; color: #fff !important; box-shadow: inset 0 0 0 1px #5B636E; }
+.nvc-btn .nvc-svg { width: 18px; height: 18px; }
+.nvc-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.nvc-row .nvc-btn { flex: 1 1 auto; margin: 0; }
+.nvc-bar { height: 6px; border-radius: 9px; background: var(--ns); overflow: hidden; }
+.nvc-bar s { display: block; height: 100%; background: var(--nk); border-radius: 9px; }
+.nvc-t.dark .nvc-bar { background: #3A3F46; } .nvc-t.dark .nvc-bar s { background: var(--nlime); }
+.nvc-cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)); gap: 6px; }
+.nvc-cells i { height: 36px; border-radius: 9px; background: var(--ns); }
+.nvc-cells i.f { background: var(--nk); }
+.nvc-bars { display: flex; align-items: flex-end; gap: 6px; height: 76px; }
+.nvc-bars div { flex: 1; display: grid; justify-items: center; gap: 4px; font-size: 11px; color: var(--nk3); }
+.nvc-bars span { width: 100%; border-radius: 6px; background: var(--nsil); min-height: 4px; }
+.nvc-bars span.hit { background: var(--nk); } .nvc-bars span.no { background: var(--ns); }
+.nvc-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.nvc-list li { padding: 9px 0; border-top: 1px solid var(--nl); font-size: 14px; color: var(--nk); display: grid; gap: 2px; }
+.nvc-list li:first-child { border-top: 0; padding-top: 2px; }
+.nvc-list li b { font-size: 12px; color: var(--nk3); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.nvc-week { display: flex; gap: 6px; }
+.nvc-week span { flex: 1; display: grid; justify-items: center; gap: 4px; font-size: 11px; color: var(--nk3); }
+.nvc-week span i { width: 100%; max-width: 30px; aspect-ratio: 1; border-radius: 50%; background: var(--ns); }
+.nvc-week span.on i { background: var(--nlime); box-shadow: inset 0 0 0 1px rgba(11,18,32,.2); }
+.nvc-week span.now { color: var(--nk); font-weight: 700; }
+.nvc-breath { width: 96px; height: 96px; margin: 4px auto; display: block; }
+.nvc-breath circle.b { animation: nvcBr 8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes nvcBr { 0%, 100% { transform: scale(.6); } 50% { transform: scale(1); } }
+.nvc-t .cm-tools { display: grid; gap: 8px; }
+.nvc-ask { display: flex; gap: 8px; background: #fff; border-radius: 16px; padding: 5px; box-shadow: 0 0 0 1px var(--nl); }
+.nvc-ask input { flex: 1; min-width: 0; font: 16px Inter, sans-serif; color: var(--nk); border: 0 !important; background: none !important; padding: 0 10px; min-height: 44px; outline: none; box-shadow: none !important; }
+#nvc .nvc-ask input:focus, #nvc .nvc-ask input:focus-visible { outline: none !important; box-shadow: none !important; }
+.nvc-ask:focus-within { box-shadow: 0 0 0 2px var(--nk); }
+.nvc-ask button { width: 44px; height: 44px; border-radius: 12px; background: var(--nk) !important; color: #fff !important; display: grid; place-items: center; flex: none; }
+.nvc-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.nvc-chip { min-height: 38px; padding: 0 12px; border-radius: 999px; background: #fff !important; box-shadow: inset 0 0 0 1px var(--nl) !important; font-size: 13px; font-weight: 600; }
+.nvc-chip:hover { box-shadow: inset 0 0 0 1px var(--nk) !important; }
+.nvc-pop { animation: nvcPop .5s var(--ne) both; }
+.nvc-pop > * { animation: nvcUp .5s var(--ne) both; }
+.nvc-pop > *:nth-child(2) { animation-delay: .05s; } .nvc-pop > *:nth-child(3) { animation-delay: .1s; } .nvc-pop > *:nth-child(4) { animation-delay: .15s; } .nvc-pop > *:nth-child(5) { animation-delay: .2s; }
+@keyframes nvcPop { from { clip-path: circle(0% at var(--ox, 50%) var(--oy, 0%)); } to { clip-path: circle(150% at var(--ox, 50%) var(--oy, 0%)); } }
+@keyframes nvcUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* story intro */
+.nvc-intro { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; padding: 18px; background: radial-gradient(90% 50% at 50% 0%, rgba(212,255,58,.45), rgba(212,255,58,0) 70%), #F6F7F1; cursor: pointer; transition: opacity .45s var(--ne), transform .45s var(--ne); }
+.nvc-intro.out { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.nvc-prog { display: flex; gap: 4px; }
+.nvc-prog i { flex: 1; height: 3px; border-radius: 9px; background: var(--nl); overflow: hidden; }
+.nvc-prog i s { display: block; height: 100%; width: 0; background: var(--nk); }
+.nvc-prog i.d s { width: 100%; }
+.nvc-prog i.r s { width: 100%; transition: width var(--nd, 1.6s) linear; }
+.nvc-big { font: 900 clamp(44px, 13vw, 92px)/.92 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.05em; margin: auto 0 18px; }
+.nvc-big .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+.nvc-big .wd { display: inline-block; transform: translateY(105%); transition: transform .6s var(--ne); }
+.nvc-big.on .wd { transform: none; }
+.nvc-big .l2 { color: var(--ngr); }
+.nvc-big mark { background: var(--nlime); color: var(--nk); padding: 0 .08em; border-radius: 6px; }
+.nvc-ifoot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--nk2); }
+.nvc-skip { min-height: 40px; padding: 0 14px; border-radius: 999px; background: #fff !important; box-shadow: inset 0 0 0 1px var(--nl) !important; font-size: 14px; font-weight: 600; }
+/* hide the old dashboard parts the ring now covers */
+body.member.nvc-on #homeDash > .hd-hi, body.member.nvc-on #homeDash > .hd-grid { display: none !important; }
+@media (min-width: 900px) {
+  .nvc-wrap { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); }
+  .nvc-left { border-right: 1px solid var(--nl); padding-bottom: 18px; }
+  .nvc-zoom { padding: 18px; }
+  .nvc-bento { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nvc-t.w { grid-column: 1 / -1; }
+  .nvc-back.nvc-ph { display: none !important; }
+  .nvc-big { font-size: clamp(64px, 7vw, 112px); }
+  .nvc-hint { display: none; }
+}
+@media (max-width: 899px) { #nvc.zoomed .nvc-hud, #nvc.zoomed .nvc-hint { display: none; } #nvc:not(.zoomed) .nvc-zoom { display: none; } }
+@media (prefers-reduced-motion: reduce) { #nvc *, #nvc *::before, #nvc *::after { animation: none !important; transition: none !important; } .nvc-big .wd { transform: none; } }
+</style><title>Novamo</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -9216,6 +9342,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       if (typeof wS === "function") { var w = wS(), ml = wMl(wCi()); $("hdWa").textContent = Math.round(ml / 250); $("hdWaG").textContent = "/" + Math.round(w.goal / 250); }
       hdSleepPaint();
       if (window.__coNote) window.__coNote();
+      if (window.__nvc) window.__nvc();
     } catch (e) {}
   }
   // STREAK GOAL + REWARD BOXES (2026-12-09 Yvonne): pick a streak goal (7, 14, 30... or your own number); every goal is a box you open once you get there.
@@ -13510,6 +13637,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // Home card: the coach is the first thing members see.
   function coHome() {
     try { coNote(); } catch (e) {}
+    try { NVC.open = ""; NVC.hot = ""; nvcPaint(); } catch (e) {}
     var hd = $("homeDash"); if (!hd) return;
     var c = $("coHomeCard");
     if (!c) { c = document.createElement("button"); c.type = "button"; c.id = "coHomeCard"; c.className = "card co-home"; c.addEventListener("click", function () { show("coach"); }); var hi = $("coNote") || hd.querySelector(".hd-hi"); if (hi && hi.nextSibling) hd.insertBefore(c, hi.nextSibling); else hd.insertBefore(c, hd.firstChild); }
@@ -13673,6 +13801,232 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       po.observe($("bllRow1")); po.observe($("bllRow2"));
     } else { rs.forEach(function (r) { r.classList.add("on"); }); play(); }
   })();
+  // ===== COACH HOME (2026-12-21, Yvonne: "move everything into the new app, our coach thing"; v4 ring mockup approved) =====
+  // Members' Home opens with a short big-word story (once a day), then a ring of today's parts around your score.
+  // Hover (laptop) or hold + slide (phone) peeks a part in the centre; tap opens its tiles, which start the real feature.
+  // Uses existing data only (check-ins, days, water, calm log, goal coach). New key: S.nvcIntro (day the story last played).
+  var NVC_IC = {
+    gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+    dumbbell: '<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
+    utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+    droplet: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+    wind: '<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    msg: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    back: '<path d="m15 18-6-6 6-6"/>', arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+    plus: '<path d="M5 12h14"/><path d="M12 5v14"/>', undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', check: '<path d="M20 6 9 17l-5-5"/>'
+  };
+  function nvcI(n) { return '<svg viewBox="0 0 24 24" class="nvc-svg" aria-hidden="true">' + (NVC_IC[n] || "") + '</svg>'; }
+  var NVC_P = [["checkin", "Check-in", "gauge"], ["move", "Workout", "dumbbell"], ["food", "Food", "utensils"], ["water", "Water", "droplet"], ["calm", "Calm", "wind"], ["sleep", "Sleep", "moon"], ["coach", "Ask", "msg"]];
+  var NVC = { open: "", hot: "", drag: null, moved: false, intro: null };
+  function nvcNoEmo(s) { return String(s == null ? "" : s).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu, "").replace(/\s{2,}/g, " ").replace(/^[\s+·]+/, "").trim(); }
+  function nvcData() {
+    var tk = todayKey(), c = (S.checkins && S.checkins[tk]) || {}, g = dayGoal(), dn = Math.round((S.days[tk] && S.days[tk].mins) || 0);
+    var w = wS(), ml = wMl(wCi()), td = null, rd = null, wn = g + "-minute workout";
+    try { td = CB.goal ? coToday() : null; } catch (e) {}
+    try { rd = coReady(c); } catch (e) {}
+    try { if (td) wn = td === "focus" ? CO_PARTS.filter(function (x) { return x[0] === coFocus(); })[0][2] + " day" : nvcNoEmo(CO_DAYT[td][1]); } catch (e) {}
+    var sl = typeof c.sleepH === "number" && c.sleepH > 0 && c.sleepH <= 16 ? c.sleepH : null;
+    var d = { tk: tk, c: c, g: g, dn: dn, w: w, ml: ml, cups: Math.round(ml / 250), cupG: Math.max(1, Math.round(w.goal / 250)), td: td, rd: rd, wn: wn, sl: sl, st: streak(), score: ciScore(tk) };
+    d.done = { checkin: ciSaved(tk), move: dn >= g || td === "rest", food: c.food === true, water: ml >= w.goal, calm: (S.calm && S.calm.log || []).some(function (x) { return x.d === tk; }), sleep: sl !== null, coach: false };
+    var hr = new Date().getHours(), ord = hr < 11 ? ["checkin", "sleep", "food", "water", "move", "calm"] : hr < 19 ? ["move", "food", "water", "checkin", "sleep", "calm"] : ["checkin", "calm", "water", "food", "move", "sleep"];
+    d.next = ord.filter(function (k) { return !d.done[k]; })[0] || "";
+    d.n = ord.filter(function (k) { return d.done[k]; }).length;
+    return d;
+  }
+  function nvcPeek(k, d) {
+    switch (k) {
+      case "checkin": return d.done.checkin ? [d.score, "/100", "Day score"] : ["10", "sec", "Check in"];
+      case "move": return d.td === "rest" ? ["Rest", "", "Rest day"] : [d.dn, "/" + d.g + " min", d.wn];
+      case "food": return d.done.food ? ["Yes", "", "Good plate today"] : ["½", "veg", "Today's menu"];
+      case "water": return [d.cups, "/" + d.cupG, "Cups of water"];
+      case "calm": return d.done.calm ? ["Done", "", "Calm minute"] : ["60", "sec", "One calm minute"];
+      case "sleep": return d.sl !== null ? [Math.round(d.sl * 10) / 10, "h", "Last night"] : ["Add", "", "Last night's sleep"];
+      case "coach": return ["Ask", "", "Your coach"];
+    }
+    return [d.n, "/6", "Done today"];
+  }
+  function nvcSay(d) {
+    var nm = S.profile && S.profile.nick ? esc(S.profile.nick) : "";
+    if (d.rd && d.rd.lv === "pain") return "Something hurts, so today is gentle moves only. If it still hurts tomorrow, tell a parent.";
+    if (!d.next) return "All six parts done today" + (nm ? ", " + nm : "") + ". <mark>That's a real win.</mark>";
+    var easy = d.rd && d.rd.lv === "easy" ? " Easy day today, because " + esc(d.rd.why) + "." : "";
+    var L = { checkin: "Next up: <mark>check in</mark>. It takes 10 seconds and sets today's workout.", sleep: "Next up: <mark>add last night's sleep</mark>, so I can plan your day.", food: "Next up: <mark>a good plate</mark>. Half veg, a palm of protein, a fist of rice.", water: "Next up: <mark>a glass of water</mark>. " + d.cups + " of " + d.cupG + " so far.", move: "Next up: <mark>" + (d.td ? esc(d.wn.toLowerCase()) + "</mark>, " + d.g + " minutes" : "your " + d.g + "-minute workout</mark>") + ". Start the first move and the rest gets easier.", calm: "Next up: <mark>one calm minute</mark>. Breathe with me before bed." };
+    return (L[d.next] || "") + easy;
+  }
+  function nvcWeek() {
+    var now = new Date(), wd = (now.getDay() + 6) % 7, L = ["M", "T", "W", "T", "F", "S", "S"], h = "";
+    for (var i = 0; i < 7; i++) { var dk = key(addDays(now, i - wd)), on = i <= wd && moved(dk); h += '<span class="' + (on ? "on" : "") + (i === wd ? " now" : "") + '"><i></i>' + L[i] + '</span>'; }
+    return '<div class="nvc-week" aria-label="Days you moved this week">' + h + '</div>';
+  }
+  function nvcSleepBars() {
+    var now = new Date(), h = "", D = ["S", "M", "T", "W", "T", "F", "S"];
+    for (var i = 6; i >= 0; i--) { var dd = addDays(now, -i), c = S.checkins[key(dd)], v = c && typeof c.sleepH === "number" && c.sleepH > 0 && c.sleepH <= 16 ? c.sleepH : null;
+      h += '<div><span class="' + (v === null ? "no" : v >= 8 ? "hit" : "") + '" style="height:' + (v === null ? 4 : Math.max(6, Math.min(11, v) / 11 * 56)) + 'px"></span>' + D[dd.getDay()] + '</div>'; }
+    return '<div class="nvc-bars" aria-hidden="true">' + h + '</div>';
+  }
+  function nvcBtn(t, act, cls, ic) { return '<button class="nvc-btn' + (cls ? " " + cls : "") + '" type="button" data-nvc-do="' + act + '">' + (ic ? nvcI(ic) : "") + t + '</button>'; }
+  function nvcPanel(k, d) {
+    var tag = function (on, t) { return on ? '<span class="nvc-tag">' + (t || "Done") + '</span>' : ""; };
+    if (k === "checkin") {
+      var RL = { hard: ["Push day", "You feel great and slept well. Go for it."], normal: ["Normal day", "A steady workout today."], easy: ["Easy day", "Because " + (d.rd && d.rd.why ? esc(d.rd.why) : "you need it") + "."], pain: ["Gentle day", "Gentle moves only. Tell a parent if it still hurts tomorrow."] }, r = d.rd ? RL[d.rd.lv] : null;
+      return '<div class="nvc-t w dark"><div class="lab">Check-in ' + tag(d.done.checkin) + '</div><div class="name">' + (d.done.checkin ? "Checked in. Nice." : "How do you feel today?") + '</div><p>Energy, body and sleep pick how hard today\'s workout is.</p>' + nvcBtn(d.done.checkin ? "Change my check-in" : "Check in, 10 seconds", "ci", "", "arrow") + '</div>' +
+        '<div class="nvc-t"><div class="lab">Today is</div><div class="name">' + (r ? r[0] : "Not set yet") + '</div><p>' + (r ? r[1] : "Check in and I'll tell you.") + '</p></div>' +
+        '<div class="nvc-t"><div class="lab">Day score</div><div class="val">' + d.score + '<small>/100</small></div><p>70+ is a great day.</p></div>';
+    }
+    if (k === "move") {
+      var p = Math.min(100, Math.round(d.dn / d.g * 100)), easy = d.rd && (d.rd.lv === "easy" || d.rd.lv === "pain");
+      return '<div class="nvc-t w dark"><div class="lab">Today\'s workout ' + tag(d.done.move) + '</div><div class="name">' + esc(d.wn) + '</div><p>' + (easy ? (d.rd.lv === "pain" ? "Gentle moves only today." : "Easy day, because " + esc(d.rd.why) + ".") : d.dn + " of " + d.g + " minutes done.") + '</p><div class="nvc-bar"><s style="width:' + p + '%"></s></div><div class="nvc-row">' + nvcBtn(d.dn > 0 ? "Keep going" : "Start workout", "move", "", "play") + nvcBtn("Not feeling it?", "meh", "gh") + '</div></div>' +
+        '<div class="nvc-t"><div class="lab">Streak</div><div class="val">' + d.st + '<small>' + (d.st === 1 ? "day" : "days") + '</small></div><p>Best ' + Math.max(S.best || 0, d.st) + '</p></div>' +
+        '<div class="nvc-t"><div class="lab">This week</div>' + nvcWeek() + '<p>Days you moved.</p></div>';
+    }
+    if (k === "food") {
+      var m = []; try { m = coMenu(); } catch (e) {}
+      return '<div class="nvc-t w"><div class="lab">Today\'s menu <span>Smart calories, no crash diets</span></div><ul class="nvc-list">' + m.map(function (x) { return '<li><b>' + esc(nvcNoEmo(x[1])) + '</b>' + esc(nvcNoEmo(x[2])) + '</li>'; }).join("") + '</ul>' + nvcBtn("Another menu idea", "menu", "gh") + '</div>' +
+        '<div class="nvc-t lime"><div class="lab">Good plate? ' + tag(d.done.food, "Logged") + '</div><div class="name">' + (d.done.food ? "Logged. Nice work." : "Half veg, a palm of protein, a fist of rice.") + '</div>' + (d.done.food ? "" : nvcBtn("I ate a good plate", "plate", "", "check")) + '</div>' +
+        '<div class="nvc-t"><div class="lab">Craving something?</div><p>Tell me why, and get a 10-minute plan. No guilt.</p>' + nvcBtn("Help me", "crave", "gh") + '</div>' +
+        '<div class="nvc-t w"><div class="lab">More food</div><p>Recipes, Menu Hacks and swaps.</p>' + nvcBtn("Open Food", "food", "gh", "arrow") + '</div>';
+    }
+    if (k === "water") {
+      var cells = ""; for (var i = 0; i < Math.max(d.cupG, d.cups); i++) cells += '<i class="' + (i < d.cups ? "f" : "") + '"></i>';
+      return '<div class="nvc-t w"><div class="lab">Water ' + tag(d.done.water, "Goal done") + '</div><div class="val">' + d.cups + '<small>of ' + d.cupG + ' cups · ' + wFmt(d.ml) + '</small></div><div class="nvc-cells" aria-hidden="true">' + cells + '</div><div class="nvc-row">' + nvcBtn("Add a glass", "w250", "ok", "plus") + nvcBtn("Undo", "wundo", "gh", "undo") + '</div></div>';
+    }
+    if (k === "calm") {
+      var tools = ""; try { tools = calmTools(); } catch (e) {}
+      return '<div class="nvc-t w dark"><div class="lab">One calm minute ' + tag(d.done.calm) + '</div><svg class="nvc-breath" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#5B636E" stroke-dasharray="2 6"/><circle class="b" cx="60" cy="60" r="44" fill="#D4FF3A"/><circle class="b" cx="60" cy="60" r="20" fill="#fff"/></svg>' + '<p>Slow breathing calms your heart and your thoughts. Good before tests, games and bed.</p>' + nvcBtn("Breathe with me", "calm", "", "play") + '</div>' +
+        "" +
+        (tools ? '<div class="nvc-t w"><div class="lab">More calm tools</div>' + tools + '</div>' : "");
+    }
+    if (k === "sleep") {
+      return '<div class="nvc-t w"><div class="lab">Last night ' + tag(d.done.sleep, "Added") + '</div><div class="val">' + (d.sl !== null ? hrsTxt(d.sl) : "Not added") + '</div>' + nvcSleepBars() + '<p>Teens need 8 to 10 hours.</p><div class="nvc-row">' + nvcBtn(d.done.sleep ? "Fix my sleep" : "Add last night", "sleep", "", "plus") + nvcBtn("Wind down tonight", "wind", "gh", "moon") + '</div></div>';
+    }
+    if (k === "coach") {
+      var Q = ["I'm tired today", "What should I eat before PE?", "I don't feel like moving", "How do I get stronger?"];
+      return '<div class="nvc-t w"><div class="lab">Ask your coach</div><p>Training, food, sleep, stress, anything. You get checked answers. Serious things go to a grown-up you trust.</p><form class="nvc-ask" data-nvc-ask><input id="nvcQ" maxlength="160" autocomplete="off" placeholder="Ask me anything" aria-label="Ask your coach"><button type="submit" aria-label="Ask">' + nvcI("arrow") + '</button></form><div class="nvc-chips">' + Q.map(function (q) { return '<button class="nvc-chip" type="button" data-nvc-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join("") + '</div></div>';
+    }
+    // all of today (laptop default + tap on the centre)
+    return NVC_P.map(function (x) { var pk = nvcPeek(x[0], d); return '<button class="nvc-t' + (x[0] === "coach" ? " w" : "") + '" type="button" data-nvc-open="' + x[0] + '"><div class="lab">' + x[1] + ' ' + tag(d.done[x[0]]) + '</div><div class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></div><p>' + esc(pk[2]) + '</p></button>'; }).join("");
+  }
+  function nvcCore(k, d) {
+    var pk = nvcPeek(k, d), all = !k;
+    return '<span class="lab">' + (all ? "Today" : esc(NVC_P.filter(function (x) { return x[0] === k; })[0][1])) + '</span><span class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></span><span class="sub">' + (all ? "parts done" : esc(pk[2])) + '</span>' + (all ? '<span class="pbar"><s style="width:' + Math.round(d.n / 6 * 100) + '%"></s></span>' : "");
+  }
+  function nvcZoomHtml(k, d) {
+    var nm = k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
+    return '<div class="nvc-zh"><button class="nvc-back' + (k ? "" : " nvc-ph") + '" type="button" data-nvc-back>' + nvcI("back") + (k ? "Ring" : "Back") + '</button><h3>' + nm + '</h3></div><div class="nvc-bento">' + nvcPanel(k, d) + '</div>';
+  }
+  function nvcBuild() {
+    var el = document.createElement("section"); el.id = "nvc"; el.setAttribute("aria-label", "Your coach today");
+    var nodes = NVC_P.map(function (x, i) { var a = (i / NVC_P.length) * 2 * Math.PI - Math.PI / 2, l = 50 + 46 * Math.cos(a), t = 50 + 46 * Math.sin(a);
+      return '<button class="nvc-node" type="button" data-nvc="' + x[0] + '" style="left:' + l.toFixed(2) + '%;top:' + t.toFixed(2) + '%;--i:' + i + '" aria-label="' + x[1] + '">' + nvcI(x[2]) + '<em>' + x[1] + '</em></button>'; }).join("");
+    el.innerHTML = '<div class="nvc-wrap"><div class="nvc-left"><div class="nvc-who"><i></i>Your coach<button class="nvc-re" type="button" data-nvc-replay>Replay</button></div><p class="nvc-say" id="nvcSay" aria-live="polite"></p>' +
+      '<div class="nvc-hud"><div class="nvc-ring" id="nvcRing"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#DDDDE3" stroke-width=".6"/><circle id="nvcArc" cx="50" cy="50" r="46" fill="none" stroke="#1C2024" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .6s cubic-bezier(.22,1,.36,1)"/></svg>' + nodes + '<button class="nvc-core" type="button" id="nvcCore" data-nvc-open="" aria-label="All of today"></button></div></div>' +
+      '<p class="nvc-hint">Tap a part to open it. Hold and slide to peek.</p></div><div class="nvc-zoom" id="nvcZoom"></div></div>';
+    return el;
+  }
+  function nvcPaint(pop) {
+    var hd = $("homeDash"); if (!hd || !S || !S.ageOk || !S.answers) { document.body.classList.remove("nvc-on"); return; }
+    var el = $("nvc"); if (!el) { el = nvcBuild(); hd.insertBefore(el, hd.firstChild); }
+    document.body.classList.add("nvc-on");
+    var d = nvcData();
+    $("nvcSay").innerHTML = nvcSay(d);
+    NVC_P.forEach(function (x) { var b = el.querySelector('[data-nvc="' + x[0] + '"]'); b.classList.toggle("done", !!d.done[x[0]]); b.classList.toggle("next", d.next === x[0]); b.classList.toggle("hot", NVC.hot === x[0]); b.setAttribute("aria-label", x[1] + (d.done[x[0]] ? ", done" : d.next === x[0] ? ", next up" : "")); });
+    $("nvcArc").setAttribute("stroke-dashoffset", (289 * (1 - d.n / 6)).toFixed(1));
+    $("nvcCore").innerHTML = nvcCore(NVC.hot, d);
+    var z = $("nvcZoom"); z.innerHTML = nvcZoomHtml(NVC.open, d);
+    if (pop) { z.classList.remove("nvc-pop"); void z.offsetWidth; z.classList.add("nvc-pop"); }
+    el.classList.toggle("zoomed", !!NVC.open);
+    if (!NVC.intro && S.nvcIntro !== d.tk) nvcIntro(d);
+  }
+  function nvcOpen(k, node) {
+    NVC.open = k || ""; NVC.hot = "";
+    var z = $("nvcZoom"), el = $("nvc");
+    if (node && z) { var r = node.getBoundingClientRect(), er = el.getBoundingClientRect(); z.style.setProperty("--ox", Math.round(r.left + r.width / 2 - er.left) + "px"); z.style.setProperty("--oy", "0px"); }
+    nvcPaint(true);
+    if (window.innerWidth < 900 && el) { var top = el.getBoundingClientRect().top + window.pageYOffset - 70; if (Math.abs(window.pageYOffset - top) > 40) window.scrollTo({ top: Math.max(0, top), behavior: "smooth" }); }
+    var f = z && z.querySelector(k ? ".nvc-bento button, .nvc-bento input" : "[data-nvc-back]"); if (f && k) try { f.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function nvcHot(k) { if (NVC.hot === k) return; NVC.hot = k; var el = $("nvc"); if (!el) return; el.querySelectorAll(".nvc-node").forEach(function (b) { b.classList.toggle("hot", b.getAttribute("data-nvc") === k); }); $("nvcCore").innerHTML = nvcCore(k, nvcData()); }
+  function nvcAt(x, y) { // nearest part to a finger on the ring, or "" in the middle
+    var r = $("nvcRing").getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = x - cx, dy = y - cy;
+    if (Math.sqrt(dx * dx + dy * dy) < r.width * 0.26) return "";
+    var a = Math.atan2(dy, dx) + Math.PI / 2; if (a < 0) a += 2 * Math.PI;
+    return NVC_P[Math.round(a / (2 * Math.PI / NVC_P.length)) % NVC_P.length][0];
+  }
+  // story intro: 3 or 4 big-word slides, tap to go on, then the ring parts fly out from the centre
+  function nvcIntro(d, replay) {
+    var el = $("nvc"); if (!el) return;
+    var nm = S.profile && S.profile.nick ? esc(S.profile.nick) : "", hr = new Date().getHours();
+    var sl = [[hr < 12 ? "Morning," : hr < 18 ? "Hey," : "Evening,", (nm || "you") + "."]];
+    if (d.sl !== null) sl.push(["You slept", hrsTxt(d.sl).replace(" min", "m") + "."]);
+    sl.push(d.st > 0 ? [d.st + (d.st === 1 ? " day" : " days"), "in a row."] : ["Today is", "a fresh start."]);
+    sl.push(d.td === "rest" ? ["Today:", "<mark>rest</mark> + stretch."] : d.rd && d.rd.lv === "easy" ? ["Today:", "an <mark>easy</mark> day."] : ["Today:", "<mark>" + d.g + " min</mark> to move."]);
+    var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var ov = document.createElement("div"); ov.className = "nvc-intro"; ov.setAttribute("role", "button"); ov.setAttribute("tabindex", "0"); ov.setAttribute("aria-label", "Your day story. Tap to go on.");
+    ov.innerHTML = '<div class="nvc-prog">' + sl.map(function () { return '<i><s></s></i>'; }).join("") + '</div><div class="nvc-big" aria-live="polite"></div><div class="nvc-ifoot"><span>Tap to go on</span><button class="nvc-skip" type="button">Skip</button></div>';
+    el.appendChild(ov); var i = -1, T = 0; NVC.intro = ov;
+    function words(s) { return s.split(/(<mark>.*?<\/mark>|\s+)/).filter(function (w) { return w && !/^\s+$/.test(w); }).map(function (w) { return '<span class="wd">' + w + '</span>'; }).join(" "); }
+    function step() {
+      clearTimeout(T); i++;
+      if (i >= sl.length) return end();
+      var bars = ov.querySelectorAll(".nvc-prog i"); bars.forEach(function (b, j) { b.className = j < i ? "d" : ""; });
+      var big = ov.querySelector(".nvc-big"); big.classList.remove("on"); big.innerHTML = '<span class="ln">' + words(sl[i][0]) + '</span><span class="ln l2">' + words(sl[i][1]) + '</span>';
+      big.querySelectorAll(".wd").forEach(function (w, j) { w.style.transitionDelay = (j * 70) + "ms"; });
+      void big.offsetWidth; big.classList.add("on");
+      var cur = bars[i]; cur.style.setProperty("--nd", "1.9s"); void cur.offsetWidth; cur.className = "r";
+      T = setTimeout(step, RM ? 2600 : 2000);
+    }
+    function end() {
+      clearTimeout(T); if (!NVC.intro) return; NVC.intro = null;
+      if (!replay) { S.nvcIntro = d.tk; save(); }
+      ov.classList.add("out"); setTimeout(function () { ov.remove(); }, 480);
+      if (!RM) nvcShoot();
+    }
+    ov.addEventListener("click", function (e) { if (e.target.closest(".nvc-skip")) { i = sl.length; } step(); });
+    ov.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); step(); } else if (e.key === "Escape") { i = sl.length; step(); } });
+    step();
+  }
+  function nvcShoot() {
+    var ring = $("nvcRing"); if (!ring) return; var w = ring.offsetWidth;
+    ring.querySelectorAll(".nvc-node").forEach(function (b, i) {
+      var dx = (50 - parseFloat(b.style.left)) / 100 * w, dy = (50 - parseFloat(b.style.top)) / 100 * w;
+      if (b.animate) b.animate([{ transform: "translate(" + dx + "px," + dy + "px) scale(.3)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 650, delay: 120 + i * 55, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+    });
+  }
+  // pointer: hover peeks on a laptop; on a phone hold + slide peeks and lifting the finger opens
+  document.addEventListener("pointerdown", function (e) { var r = e.target.closest && e.target.closest("#nvcRing"); if (!r || e.pointerType === "mouse") return; NVC.drag = { x: e.clientX, y: e.clientY }; NVC.moved = false; nvcHot(nvcAt(e.clientX, e.clientY)); });
+  document.addEventListener("pointermove", function (e) {
+    if (NVC.drag) { if (Math.abs(e.clientX - NVC.drag.x) + Math.abs(e.clientY - NVC.drag.y) > 10) NVC.moved = true; nvcHot(nvcAt(e.clientX, e.clientY)); return; }
+    if (e.pointerType !== "mouse") return; var n = e.target.closest && e.target.closest("#nvcRing .nvc-node"), inR = e.target.closest && e.target.closest("#nvcRing");
+    if (n) nvcHot(n.getAttribute("data-nvc")); else if (!inR && NVC.hot && $("nvc")) nvcHot("");
+  });
+  document.addEventListener("pointerup", function (e) { if (!NVC.drag) return; var k = NVC.hot, mv = NVC.moved; NVC.drag = null; if (mv) { NVC.skipClick = Date.now(); nvcOpen(k, k ? document.querySelector('#nvcRing [data-nvc="' + k + '"]') : null); } else nvcHot(""); });
+  document.addEventListener("pointercancel", function () { if (NVC.drag) { NVC.drag = null; nvcHot(""); } });
+  document.addEventListener("submit", function (e) { var f = e.target.closest && e.target.closest("[data-nvc-ask]"); if (!f) return; e.preventDefault(); nvcAsk($("nvcQ").value); });
+  function nvcAsk(q) { q = String(q || "").trim(); if (q.length < 3) { toast("Type a question first"); return; } show("guide"); var i = $("ggQ"); if (i) i.value = q; try { ggAsk(q); } catch (er) {} }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("#nvc [data-nvc], #nvc [data-nvc-open], #nvc [data-nvc-back], #nvc [data-nvc-do], #nvc [data-nvc-q], #nvc [data-nvc-replay]"); if (!t) return;
+    if (NVC.skipClick && Date.now() - NVC.skipClick < 400) return;
+    if (t.hasAttribute("data-nvc")) return nvcOpen(t.getAttribute("data-nvc"), t);
+    if (t.hasAttribute("data-nvc-open")) return nvcOpen(t.getAttribute("data-nvc-open"), t);
+    if (t.hasAttribute("data-nvc-back")) { NVC.open = ""; nvcPaint(); var n = document.querySelector("#nvcRing .nvc-node.next") || document.querySelector("#nvcRing .nvc-node"); if (n) try { n.focus({ preventScroll: true }); } catch (er) {} return; }
+    if (t.hasAttribute("data-nvc-q")) return nvcAsk(t.getAttribute("data-nvc-q"));
+    if (t.hasAttribute("data-nvc-replay")) { if (!NVC.intro) nvcIntro(nvcData(), true); return; }
+    var a = t.getAttribute("data-nvc-do");
+    if (a === "ci") openCheckin();
+    else if (a === "move") show("today");
+    else if (a === "meh") hpOpen("meh");
+    else if (a === "crave") hpOpen("crave");
+    else if (a === "food") show("food");
+    else if (a === "menu") { coMenuShift++; nvcPaint(); }
+    else if (a === "plate") { ciEdit(function (c) { c.food = true; }); toast("Good plate logged. Nice work."); nvcPaint(); try { hdPaint(); } catch (er) {} }
+    else if (a === "w250") { wAdd(250); nvcPaint(); }
+    else if (a === "wundo") { wUndo(); nvcPaint(); }
+    else if (a === "calm") calmOpen("box");
+    else if (a === "sleep") $("hdSleep").click();
+    else if (a === "wind") calmOpen("wind");
+  });
+  window.__nvc = function () { try { nvcPaint(); } catch (e) {} };
   window.__coNote = coNote;
   if ($("coBack")) $("coBack").addEventListener("click", function () { show("welcome"); });
   try { coHome(); } catch (e) {}
