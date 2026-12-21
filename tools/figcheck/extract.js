@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), http = require('http');
 const SRC = path.resolve(process.argv[2] || path.join(__dirname, '../../index.html'));
 const OUT = process.argv[3] || path.join(__dirname, 'out/figs.json');
-const HOOK_A = '  function figSvg(k, dur, still) {';
+const HOOK_A = '  function figSvg(k, dur, still';
 const HOOK_B = '    frames = withFeet(frames, side0, sty.feet);';
 (async () => {
   let html = fs.readFileSync(SRC, 'utf8');

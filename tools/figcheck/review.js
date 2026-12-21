@@ -15,7 +15,12 @@ const WAS = {
   breaststroke: 'From the front, arms shooting forward looked like stubs. Now seen from the side: hands at the chest shoot straight forward, sweep out, and scoop back to the chin.',
   heeldig: "New move from last night. From the front, the heel tapping forward looked like a knee kicking out sideways. Now seen from the side: one heel taps out in front with the leg long, arms swing open, then the other heel.",
   armopen: "New move from last night. Arms 'in front' pointed at you and looked like stubs. Now: a straight front view; the hands meet in front of the chest, then the arms open wide at shoulder height and come back.",
-  reachup: "New move from last night. The arms never went up. Now: one arm reaches high above the head while the body lifts a little, then the other arm."
+  reachup: "New move from last night. The arms never went up. Now: one arm reaches high above the head while the body lifts a little, then the other arm.",
+  popsquat: "The knees bowed far out to the sides in the narrow squat. Now: narrow squat, jump, land in a wide squat, jump back, with the knees over the toes.",
+  squatreach: "The squat had the knees splayed out like a frog. Now: sits back into a squat with the knees over the toes and hands at the chest, then stands and reaches up.",
+  sidestepsq: "The knees bowed out in the squat. Now: one foot steps out wide, sits into a squat with the knees over the toes, then steps back in.",
+  shakeout: "It barely moved. Now: soft bouncing knees, loose arms shaking by the sides, then one foot shakes, then the other.",
+  revlunge: "Only one leg ever stepped back. Now it alternates: one leg steps back, then the other. The steps say 'Alternate legs each rep'."
 };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const changed = Object.keys(a.figs).filter(k => b.figs[k] && JSON.stringify(b.figs[k].frames) !== JSON.stringify(a.figs[k].frames));

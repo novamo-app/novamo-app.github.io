@@ -122,6 +122,62 @@ const SOFT = (o, k) => [6, side(o || 4), k || 14];  // standing with soft knees
   }), { styles: {} });
 })();
 
+// ---- 2026-12-21: night-build moves whose knees bowed out sideways. Straight front view; in a squat the knees come
+// forward and point the same way as the toes, so from the front they sit over the feet, not out past them.
+const HANDS = { u: [20, 60], f: [0, -100] };            // hands together at the chest, elbows out
+const UP = [172, -14, 0];                                  // arm reaching straight up
+
+// POP SQUATS: narrow squat, hands at the chest; jump and land in a wide squat; jump back to narrow.
+(function () {
+  const sq = (w, hf, kb) => ({ lean: 24, LL: [hf, w, kb], LR: [hf, w, kb], AL: HANDS, AR: HANDS });
+  const air = w => ({ y: 10, lean: 6, LL: [10, w, 12], LR: [10, w, 12], AL: HANDS, AR: HANDS });
+  fig('popsquat', 'narrow squat, jump, land in a wide squat, jump back; knees over the toes the whole time (they used to bow out)', 2.6, build3({
+    yaw: 0, keys: [[sq(6, 72, 96), 1, 2], [air(12), 0, 2], [sq(26, 74, 98), 1, 2], [air(12), 0, 2]]
+  }), { styles: {} });
+})();
+
+// SQUAT AND REACH: feet a bit wider than the hips, sit back into a squat with the hands at the chest, stand and reach up.
+(function () {
+  const L = [0, side(8), 4];
+  const stand = { LL: L, LR: L, AL: HANDS, AR: HANDS };
+  const squat = { lean: 28, LL: [80, 16, 102], LR: [80, 16, 102], AL: HANDS, AR: HANDS };
+  const reach = { LL: L, LR: L, AL: UP, AR: UP };
+  fig('squatreach', 'sits back into a squat with knees over the toes and hands at the chest, then stands tall and reaches both arms up', 3.6, build3({
+    yaw: 0, keys: [[stand, 0, 2], [squat, 1, 3], [reach, 1, 3]]
+  }), { styles: {} });
+})();
+
+// SIDE STEP SQUATS: hands at the chest, step one foot out wide and sit into a squat, push up and step back in.
+// Switch sides halfway, so the figure shows one side.
+(function () {
+  const stand = { x: 0, LL: [0, 1, 4], LR: [0, 1, 4], AL: HANDS, AR: HANDS };
+  const out = { x: 6, LL: [0, side(9), 6], LR: [0, side(9), 6], AL: HANDS, AR: HANDS };
+  const squat = { x: 6, lean: 24, LL: [70, 22, 92], LR: [70, 22, 92], AL: HANDS, AR: HANDS };
+  fig('sidestepsq', 'one foot steps out wide, the body sits into a squat with knees over the toes, then stands and steps back in', 3.6, build3({
+    yaw: 0, keys: [[stand, 1, 2], [out, 0, 2], [squat, 1, 2], [out, 0, 2]]
+  }), { styles: {} });
+})();
+
+// SHAKE IT OUT: soft bouncy knees, arms loose by the sides shaking, then shake one foot, then the other.
+(function () {
+  const arm = (a, b) => [[4 + a, 10 + b, 12 + a * 2], [4 - a, 10 + a, 12 + b * 2]];
+  const p = (y, a, b, l, r) => { const [al, ar] = arm(a, b); return { y, LL: l || [6, 2, 12], LR: r || [6, 2, 12], AL: al, AR: ar }; };
+  const lift = [24, 6, 46], wig = [28, 10, 54];
+  fig('shakeout', 'soft bouncing knees, loose arms shaking by the sides, then one foot shakes, then the other', 3.2, build3({
+    yaw: 0, keys: [[p(0, 0, 0), 0, 1], [p(1.2, 6, -4), 0, 1], [p(0, -5, 6), 0, 1], [p(1.2, 6, -4), 0, 1],
+      [p(0, 0, 4, [6, 2, 12], lift), 0, 1], [p(0, 4, 0, [6, 2, 12], wig), 0, 1], [p(0, 0, 4, [6, 2, 12], lift), 0, 1],
+      [p(0, 0, 4, lift, [6, 2, 12]), 0, 1], [p(0, 4, 0, wig, [6, 2, 12]), 0, 1], [p(0, 0, 4, lift, [6, 2, 12]), 0, 1]]
+  }), { styles: {} });
+})();
+
+// REVERSE LUNGES alternate legs each rep (Yvonne 2026-12-21). The original figure stepped back with one leg only, so it is
+// played twice: the second time with the two legs swapped, so the other leg steps back.
+(function () {
+  const o = JSON.parse(fs.readFileSync(path.join(__dirname, 'base/revlunge.json'), 'utf8'));
+  const sw = f => ({ h: f.h, p: [f.p[0], f.p[2], f.p[1], f.p[3], f.p[4]] });
+  FIX.revlunge = { why: 'alternates legs: one leg steps back, then the other', cycle: +(o.cycle * 2).toFixed(2), frames: o.poses.concat(o.poses.map(sw)), styles: o.styles };
+})();
+
 // ---- Real-person motion (tools/figcheck/mocap): a move captured from a video of a real person wins over a spec above.
 (function () {
   const dir = path.join(__dirname, 'mocap/figs');
