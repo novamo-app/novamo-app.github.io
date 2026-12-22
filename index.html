@@ -14601,7 +14601,7 @@ function tick(){
     if(s.cw){var nx=S[k+1]?ease(cl((p-k-1+.12)/.3)):0;s.cw.style.opacity=fin*(1-nx)*(1-zx);s.cw.style.transformOrigin=s.zoom||"50% 50%";s.cw.style.transform="scale("+(sc+zx*1.1)+")";
       var po=Math.sin(Math.PI*cl((t-.08)/.84));po=po*po; var sway=Math.sin(now/900+k*2)*.7, bob=Math.sin(now/650+k)*.5;
       s.ci.style.transform="translateY("+(bob*.6)+"%) scale("+(1+po*.17)+") rotate("+(sway*(.3+.5*po))+"deg)"}
-    if(s.vf){var vi=Math.round(cl((t+.12)/(s.zoom?.74:1.2))*(VN-1));if(vi!==s.vi){var fi=s.vf[vi];if(fi.complete&&fi.naturalWidth){s.vi=vi;s.cx.drawImage(fi,0,0,450,800);if(s.vimg.parentNode)s.vimg.remove()}}}
+    if(s.vf){var vi=Math.round(cl((t+.12)/(s.zoom?.74:1.2))*(VN-1));if(vi!==s.vi){var fi=s.vf[vi];if(fi.complete&&fi.naturalWidth){s.vi=vi;var c2=s.cx.canvas;if(c2.width!==fi.naturalWidth){c2.width=fi.naturalWidth;c2.height=fi.naturalHeight}s.cx.drawImage(fi,0,0);if(s.vimg.parentNode)s.vimg.remove()}}}
     s.bar.style.width=(cl(t)*100)+"%";
     if(s.wel.classList.contains("nvs-on")!==(k===act))s.wel.classList.toggle("nvs-on",k===act);
     if(s.coach){var c=s.el.querySelector(".nvs-coach");c.classList.toggle("nvs-on",lt>.15&&lt<.95);var q=cl((lt-.2)/.7);c.querySelector(".nvs-cc").style.strokeDashoffset=94-94*q;c.querySelector(".nvs-ct").textContent="0:"+String(Math.max(0,Math.round(30-30*q))).padStart(2,"0")}
