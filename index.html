@@ -14584,6 +14584,18 @@ var AC=null,sndOn=true,lastP=-9;
 // sound is always on; browsers only start audio after the visitor's first tap, click or key, so wake it then
 function sndWake(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}}
 sndWake();["pointerdown","touchstart","keydown"].forEach(function(ev){document.addEventListener(ev,sndWake,{passive:true,capture:true})});
+// auto-play: inside the story, when the visitor stops scrolling for a moment it keeps playing down by itself (about 4.5 s a scene); any touch, wheel or key hands control back
+(function(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var idle=performance.now(),last=0,acc=0;function hand(){idle=performance.now()}
+  ["wheel","touchstart","touchmove","pointerdown","keydown"].forEach(function(ev){addEventListener(ev,hand,{passive:true})});
+  function step(now){requestAnimationFrame(step);var dt=Math.min(50,now-(last||now));last=now;
+    if(document.hidden||document.body.classList.contains("member"))return;
+    var r=story.getBoundingClientRect(),vh=innerHeight;
+    if(r.top>2||r.bottom<vh*1.02)return; // only while the story fills the screen
+    if(now-idle<1400)return;
+    acc+=dt*(vh*1.1)/4500; if(acc<1)return; var d=Math.floor(acc);acc-=d;
+    scrollTo({top:scrollY+d,behavior:"instant"})}
+  requestAnimationFrame(step)})();
 function tone(f,t0,d,g,type,f2){var o=AC.createOscillator(),a=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);a.gain.setValueAtTime(0,t0);a.gain.linearRampToValueAtTime(g,t0+.012);a.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(a);a.connect(AC.destination);o.start(t0);o.stop(t0+d+.02)}
 function ding(){if(!sndOn||!AC||AC.state!=="running")return;var t=AC.currentTime+.01;tone(1318.5,t,.35,.09);tone(1975.5,t+.11,.5,.07)}
 function buzz(){try{if(navigator.vibrate)navigator.vibrate([170,90,170])}catch(e){}if(!sndOn||!AC||AC.state!=="running")return;var t=AC.currentTime+.01,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=320;lp.connect(AC.destination);
