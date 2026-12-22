@@ -164,6 +164,56 @@ body.nvf :is(#vToday, #vFood, #vGuide, #vMe) > .today-head, body.nvf #vMe > h1 {
 .nvx-ic { display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .nvx-gone { font-size: 0 !important; line-height: 0 !important; color: transparent !important; background: none !important; box-shadow: none !important; display: inline-flex !important; align-items: center; justify-content: center; min-width: 10px; }
 .nvx-gone::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #9BC400; display: block; }
+/* WELCOME THEME FOR MEMBERS (2026-12-22, Yvonne: "did u forgot our theme"): member pages use the welcome page's look.
+   Flat off-white #F6F7F1 ground (no grid, no cyan glow), white cards with a 1px #DDDDE3 line, ink #1C2024 / #60646C,
+   lime #D4FF3A buttons with ink text, white ghost buttons with an ink line, Archivo 900 headings, Space Grotesk eyebrows. */
+html:has(body.nvf), body.nvf, body.nvf::before { background: #F6F7F1 !important; background-image: none !important; }
+body.nvf { color: #1C2024; }
+body.nvf header.top { background: rgba(246,247,241,.86) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid #DDDDE3 !important; box-shadow: none !important; }
+body.nvf header.top .logo, body.nvf .side-logo { font: 900 22px/1 "Archivo", "Arial Black", sans-serif !important; font-stretch: 125%; letter-spacing: -.03em !important; color: #1C2024 !important; text-shadow: none !important; }
+body.nvf :is(.streak-pill, .bolt-pill) { background: #fff !important; border: 1px solid #DDDDE3 !important; box-shadow: none !important; color: #1C2024 !important; animation: none !important; font-family: Inter, system-ui, sans-serif !important; }
+body.nvf nav.tabs { background: rgba(246,247,241,.9) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 0 !important; border-top: 1px solid #DDDDE3 !important; box-shadow: none !important; }
+body.nvf nav.tabs .in { background: none !important; border: 0 !important; box-shadow: none !important; }
+body.nvf nav.tabs button { color: #60646C !important; font-family: Inter, system-ui, sans-serif !important; text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important; border: 0 !important; background: transparent !important; }
+body.nvf nav.tabs button[aria-current="page"] { background: #D4FF3A !important; color: #1C2024 !important; }
+body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #vShop, #vMins, #vCoach, #homeDash) .btn { background: #D4FF3A !important; color: #1C2024 !important; border: 0 !important; box-shadow: none !important; }
+body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #vShop, #vMins, #vCoach, #homeDash) .btn.ghost { background: #fff !important; color: #1C2024 !important; border: 1px solid #1C2024 !important; box-shadow: none !important; }
+body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #vShop, #vMins, #vCoach, #homeDash) .btn.pink { background: #1C2024 !important; color: #D4FF3A !important; }
+body.nvf :is(#vShop, #vMins, #vCoach) .card { background: #fff !important; border: 1px solid #DDDDE3 !important; border-radius: 20px !important; box-shadow: none !important; color: #1C2024 !important; }
+body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #vShop, #vMins, #vCoach, #homeDash) .eyebrow { font: 600 12px/1.2 "Space Grotesk", Inter, sans-serif !important; letter-spacing: .14em !important; text-transform: uppercase; color: #60646C !important; }
+body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #vShop, #vMins, #vCoach, #homeDash) .eyebrow::before { content: none !important; }
+body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #vShop, #vMins, #vCoach, #homeDash) :is(input:not([type=range]):not([type=checkbox]):not([type=radio]), select, textarea) { border: 1px solid #DDDDE3 !important; border-radius: 12px !important; background: #fff !important; box-shadow: none !important; color: #1C2024 !important; }
+body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #vShop, #vMins, #vCoach, #homeDash) :is(.chips button, .pick, .chip) { background: #fff !important; border: 1px solid #DDDDE3 !important; box-shadow: none !important; color: #1C2024 !important; }
+body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #vShop, #vMins, #vCoach, #homeDash) :is(.chips button, .pick, .chip):is([aria-pressed="true"], .on) { background: #D4FF3A !important; border-color: #D4FF3A !important; }
+body.nvf input[type=range] { accent-color: #1C2024; }
+/* coach parts follow the welcome page: flat white cards on the off-white ground, lime buttons */
+body.nvf #nvc, body.nvf .nvh { background: #fff !important; box-shadow: 0 0 0 1px #DDDDE3 !important; }
+body.nvf .nvc-intro { background: #F6F7F1 !important; }
+body.nvf .nvc-btn { background: #D4FF3A !important; color: #1C2024 !important; }
+body.nvf .nvc-btn.gh { background: #fff !important; color: #1C2024 !important; box-shadow: inset 0 0 0 1px #1C2024 !important; }
+body.nvf .nvc-t.dark .nvc-btn.gh { background: transparent !important; color: #fff !important; box-shadow: inset 0 0 0 1px #8B8D98 !important; }
+body.nvf .nvc-node, body.nvf .nvc-core { box-shadow: 0 0 0 1px #DDDDE3 !important; }
+body.nvf .nvc-node.done { box-shadow: 0 0 0 1px rgba(28,32,36,.25) !important; }
+body.nvf .nvc-node.hot { box-shadow: 0 0 0 2px #1C2024 !important; }
+body.nvf .nvc-t.dark .val, body.nvf .nvc-t.dark .name { color: #D4FF3A; }
+body.nvf .nvc-t.dark :is(p, .sub) { color: #C9CDD3; }
+body.nvf .nvc-t .lab, body.nvf .nvc-core .lab { font: 600 11px/1.2 "Space Grotesk", Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #homeDash) .btn { min-height: 48px; }
+body.nvf .hb-box { border: 1px solid #DDDDE3 !important; background: #fff !important; box-shadow: none !important; }
+body.nvf .hb-box.ready { background: #D4FF3A !important; border-color: #D4FF3A !important; }
+body.nvf .hb-box.open { background: #F6F7F1 !important; }
+body.nvf .hb-box.goal { outline: 2px solid #1C2024 !important; }
+body.nvf :is(.bolt-chip, .hb-goal) { background: #fff !important; border: 1px solid #DDDDE3 !important; box-shadow: none !important; color: #1C2024 !important; }
+body.nvf { --display: "Archivo", "Arial Black", sans-serif; --future: "Archivo", "Arial Black", sans-serif; }
+body.nvf .logo span, body.nvf .side-logo span { background: #D4FF3A !important; color: #1C2024 !important; border: 0 !important; box-shadow: none !important; text-shadow: none !important; }
+body.nvf .dst { background: #fff !important; border: 1px solid #DDDDE3 !important; box-shadow: none !important; }
+body.nvf .logo b, body.nvf .side-logo b { box-shadow: none !important; text-shadow: none !important; filter: none !important; }
+body.nvf .cn-f { background: #F6F7F1 !important; border: 0 !important; }
+body.nvf .cn-ch button { background: #fff !important; border: 1px solid #DDDDE3 !important; box-shadow: none !important; color: #1C2024 !important; }
+body.nvf .cn-ch button[aria-pressed="true"] { background: #D4FF3A !important; border-color: #D4FF3A !important; }
+body.nvf .cn-av { background: #D4FF3A !important; box-shadow: none !important; }
+body.nvf .nvc-t:not(.dark):not(.lime) { background: #F6F7F1; box-shadow: none; }
+body.nvf .nvc-t .nvc-cells i:not(.f), body.nvf .nvc-t .nvc-week span:not(.on) i, body.nvf .nvc-t .nvc-bar { background: #E6E7E0; }
 </style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
