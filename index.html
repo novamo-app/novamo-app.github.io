@@ -116,7 +116,7 @@
 #nvStory .nvs-grain{opacity:.1}
 #nvStory .nvs-vig,#nvStory .nvs-bar{display:none}
 @media (max-width:760px){@keyframes nvs-shake{0%,100%{transform:none}10%,50%{transform:translateX(-1.2%) rotate(-.6deg)}30%,70%{transform:translateX(1.2%) rotate(.6deg)}90%{transform:translateX(-.5%)}}
-#nvStory .nvs-pic.nvs-shake img{animation:nvs-shake .55s ease-in-out}
+#nvStory .nvs-pic.nvs-shake img{animation:nvs-shake .55s ease-in-out}}
 @media (prefers-reduced-motion:reduce){#nvStory .nvs-pic.nvs-shake img{animation:none}}
 @media (min-width:761px){#nvStory .nvs-sc .nvs-pic.nvs-phone{-webkit-mask-image:radial-gradient(ellipse 62% 56% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 62% 56% at 50% 50%,#000 78%,transparent 100%)}}
 @media (max-width:760px){#nvStory .nvs-sc .nvs-pic.nvs-full{left:50%;width:100%;height:100%}
@@ -134,6 +134,21 @@
 .nvs-intro h2 b{background:#D4FF3A;padding:0 .12em;border-radius:.12em}
 .nvs-intro p{margin:18px 0 0;font-size:18px;color:#5b6168;max-width:30em}
 body.member #nvStory,body.member .nvs-intro{display:none!important}
+/* ONE FRAME FOR THE WHOLE PAGE (idea 1, 2026-12-22): her story frame stays beside the page and plays the clip that fits each part */
+#nvPin{position:fixed;z-index:30;pointer-events:none;opacity:0;transition:opacity .5s;border-radius:22px;overflow:hidden;background:#e9ebdf;box-shadow:0 30px 80px -30px rgba(28,32,36,.45);aspect-ratio:9/16}
+#nvPin.on{opacity:1}
+#nvPin .nvp-l{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+#nvPin .nvp-l.on{opacity:1}
+#nvPin canvas,#nvPin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.08) contrast(.94) saturate(.96);transform-origin:50% 50%}
+#nvPin .nvp-cap{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:14px;background:rgba(246,247,241,.92);font:700 11px/1.25 "Space Grotesk",sans-serif;letter-spacing:.06em;color:#1C2024;text-transform:uppercase;transition:opacity .4s}
+#nvPin .nvp-cap b{display:block;font:800 15px/1.15 Archivo,sans-serif;letter-spacing:-.02em;text-transform:none;margin-top:2px}
+#nvPin .nvp-gr{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.16;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>")}
+@media (min-width:1100px){#nvPin{height:min(72vh,680px);right:max(24px,calc((100vw - 1160px)/2));top:calc(50% + 34px);translate:0 -50%}
+ body.nvp #blLib,body.nvp #vWelcome>.home-hero,body.nvp #blEnd,body.nvp #vWelcome>.calc,body.nvp #vWelcome>.sec-head,body.nvp #vWelcome>.why3,body.nvp #vWelcome>.why-all,body.nvp #vWelcome>.inv,body.nvp #vWelcome>#waitlist,body.nvp #vWelcome>.faq{margin-right:calc(min(72vh,680px)*9/16 + 48px)!important}
+ body.nvp .bll-num{font-size:clamp(84px,10.5vw,150px)}body.nvp .bll-word{font-size:clamp(28px,3.3vw,46px)}body.nvp .bll-coach h2,body.nvp .bll-trust>h2{font-size:clamp(32px,4.2vw,58px)}}
+@media (max-width:1099px){#nvPin{width:min(26vw,120px);right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));border-radius:14px;box-shadow:0 14px 34px -10px rgba(28,32,36,.5)}#nvPin .nvp-cap{display:none}}
+@media (prefers-reduced-motion:reduce){#nvPin{transition:none}}
+body.member #nvPin{display:none!important}
 
 </style>
 <style>/* COACH HOME (2026-12-21, "move the whole app into the coach"): members' Home = story intro + ring of today's parts + bento tiles. Prefix nvc-. Chrome colours: lime, graphite, silver, ink. */
@@ -14668,6 +14683,48 @@ function screenStep(s,t){
 measure();requestAnimationFrame(tick);
 }
 if("IntersectionObserver" in window){var bo=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){bo.disconnect();boot()}},{rootMargin:"150% 0px"});bo.observe(story0)}else boot();
+
+// ONE FRAME FOR THE WHOLE PAGE (idea 1, 2026-12-22): outside the story, her frame stays beside the page (laptop: right side; phone: small window)
+// and scroll-plays the clip that fits the part you're reading. Uses only the clips the story already has.
+(function(){
+  var W=document.getElementById("vWelcome"); if(!W) return;
+  var MAP=[["#blLib .bll-bento","squat","Day 5","Squats in the sun"],["#blLib .bll-coach","curious","Day 1","Curious, she tapped it"],["#blLib .bll-trust","lunge","Day 9","Rain outside. Still going"],
+    ["#vWelcome>.home-hero","plankout","Day 2","Her first plank"],["#blEnd","day1","Day 1","Now it's yours"],["#vWelcome>.calc","jacks","Day 14","Jumping for it"],
+    ["#vWelcome>.why3","@13.jpg","Day 30","Standing tall"],["#vWelcome>.why-all","@13.jpg","Day 30","Standing tall"],["#vWelcome>.inv","@11b.jpg","Day 18","Dinner, together"],["#vWelcome>#waitlist","@11b.jpg","Day 18","Dinner, together"],["#vWelcome>.faq","mirror","Day 90","Proud of who she sees"]];
+  var pin=document.createElement("div");pin.id="nvPin";pin.setAttribute("aria-hidden","true");document.body.appendChild(pin);
+  var layers={},cap=document.createElement("div");cap.className="nvp-cap";
+  function layer(src){if(layers[src])return layers[src];var d=document.createElement("div");d.className="nvp-l";var L={el:d,src:src,vf:null,vi:-1};
+    if(src[0]==="@"){var im=new Image();im.src="story/img/"+src.slice(1);d.appendChild(im);L.pic=im}
+    else{var po=new Image();po.src="story/img/"+({squat:"07",curious:"04",lunge:"08",plankout:"06",day1:"01",jacks:"09",mirror:"16"})[src]+".jpg";d.appendChild(po);var cv=document.createElement("canvas");cv.width=450;cv.height=800;d.appendChild(cv);L.cx=cv.getContext("2d");L.pic=cv;L.poster=po}
+    pin.insertBefore(d,pin.firstChild);layers[src]=L;return L}
+  function load(L){if(L.vf||!L.cx)return;L.vf=[];for(var j=0;j<8;j++){var im=new Image();im.decoding="async";im.src="story/vid/"+L.src+"/s"+j+".webp";L.vf.push(im)}}
+  pin.insertAdjacentHTML("beforeend",'<div class="nvp-gr"></div>');pin.appendChild(cap);
+  var cur=null,items=[],lastCap="";
+  function collect(){items=MAP.map(function(m){return {el:document.querySelector(m[0]),src:m[1],day:m[2],w:m[3]}}).filter(function(x){return x.el&&x.el.offsetParent})}
+  function wide(){return innerWidth>=1100}
+  function hideFor(){var h=document.getElementById("blHero"),st=document.getElementById("nvStory"),it=document.querySelector(".nvs-intro"),vh=innerHeight;
+    if(h&&h.getBoundingClientRect().bottom>vh*.35)return true;
+    var a=it||st,ar=a&&a.getBoundingClientRect(),sr=st&&st.getBoundingClientRect();if(ar&&sr&&ar.top<vh*.85&&sr.bottom>vh*.55)return true;
+    return false}
+  function tick(){requestAnimationFrame(tick);
+    var guest=!document.body.classList.contains("member")&&W.offsetParent;document.body.classList.toggle("nvp",!!guest&&wide());
+    if(!guest){pin.classList.remove("on");return}
+    if(!items.length)collect();
+    var vh=innerHeight,mid=vh*.5,best=null,bp=0;
+    items.forEach(function(x){var r=x.el.getBoundingClientRect();if(r.top<mid+vh*.15&&r.bottom>mid-vh*.15&&!best){best=x;bp=Math.max(0,Math.min(1,(mid-r.top+vh*.25)/(r.height+vh*.5)))}});
+    var narrowHide=!wide()&&best&&(best.el.id==="blEnd"||best.el.id==="waitlist");
+    var show=!!best&&!hideFor()&&!narrowHide;pin.classList.toggle("on",show);
+    if(!best)return;
+    var L=layer(best.src);load(L);
+    if(cur!==L){if(cur)cur.el.classList.remove("on");L.el.classList.add("on");cur=L}
+    var c=best.day+"<b>"+best.w+".</b>";if(c!==lastCap){cap.innerHTML=c;lastCap=c}
+    // slow camera push like the story
+    L.pic.style.transform="scale("+(1.08-.07*bp)+")";if(L.poster)L.poster.style.transform=L.pic.style.transform;
+    if(L.vf){var vi=Math.round(bp*60),fi=L.vf[vi>>3];if(vi!==L.vi&&fi.complete&&fi.naturalWidth){L.vi=vi;var fw=fi.naturalWidth/8,fh=fi.naturalHeight,c2=L.cx.canvas;if(c2.width!==fw){c2.width=fw;c2.height=fh}L.cx.drawImage(fi,(vi&7)*fw,0,fw,fh,0,0,fw,fh);if(L.poster.parentNode)L.poster.remove()}}
+  }
+  addEventListener("resize",function(){items=[]});new MutationObserver(function(){items=[]}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  requestAnimationFrame(tick);
+})();
 })();
 
 </script>
