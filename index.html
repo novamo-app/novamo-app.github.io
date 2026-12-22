@@ -2909,7 +2909,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       <div class="bl-tag"><span class="bl-dot"></span>Free personal coach for teens 13+</div>
       <h1 class="bl-head"><span class="bl-l1">Your coach to</span> <span class="bl-l2"><span class="bl-get">get</span> <span class="bl-rot in" id="blRot">stronger</span></span></h1>
       <div class="bl-sub">
-        <p>Workouts, food, sleep and tracking in one free app for teens 13+. Scroll to watch two teens change in 30 days.</p>
+        <p>Workouts, food, sleep and tracking in one free app for teens 13+. Scroll down to watch her story.</p>
         <div class="bl-nums"><div><b>5 min</b><span>to start</span></div><div><b>RM0</b><span>always free</span></div><div><b>30</b><span>days to Novamo 30</span></div></div>
       </div>
     </div>
@@ -14522,8 +14522,8 @@ var S=[
  {scr:"lock",day:"Day 1, 9 pm",w:"Someone <em>gets</em> it."},
  {img:"04.jpg",vid:"curious",day:"Day 1",w:"<em>Curious</em>, she tapped it.",zoom:"57% 37%"},
  {scr:"quiz",day:"Day 1",w:"One minute about <em>her</em>."},
- {img:"06.jpg",walk:"plankout",day:"Day 2",w:"Her first <em>plank</em>.",coach:1},
- {img:"07.jpg",vid:"squat",walk:"squatout",day:"Day 5",w:"Squats in the <em>sun</em>."},
+ {img:"06.jpg",walk:"plankout",len:2,hold:.62,day:"Day 2",w:"Her first <em>plank</em>.",coach:1},
+ {img:"07.jpg",vid:"squat",vcut:41,walk:"squatout",day:"Day 5",w:"Squats in the <em>sun</em>."},
  {img:"08.jpg",vid:"lunge",walk:"lungeout",day:"Day 9",w:"Rain outside. <em>Still going</em>."},
  {img:"09.jpg",vid:"jacks",walk:"jacksout",day:"Day 14",w:"Jumping for <em>it</em>."},
  {scr:"done",day:"Day 14",w:"Every day <em>counts</em>."},
@@ -14532,10 +14532,12 @@ var S=[
  {img:"13.jpg",day:"Day 30",w:"Standing <em>tall</em>."},
  {img:"14.jpg",walk:"topout",day:"Day 45",w:"The top she always <em>wanted</em>."},
  {img:"16.jpg",vid:"mirror",day:"Day 90",w:"Proud of who she <em>sees</em>.",zoom:"28% 40%"},
- {scr:"win",day:"Day 90",w:"You <em>did it</em>."}
+ {scr:"win",dive:1,day:"Day 90",w:"You <em>did it</em>."}
 ];
 var VN=61, pop=document.getElementById("nvsPop"), N=S.length, frame=document.getElementById("nvsFrame"), words=document.getElementById("nvsWords"), bar=document.getElementById("nvsBar"), story=document.getElementById("nvStory");
-story.style.height=(N*110+60)+"vh";
+var LEN=S.map(function(s){return s.len||1}),CUM=[0];LEN.forEach(function(l,i){CUM.push(CUM[i]+l)});var TOT=CUM[N];
+function toP(u){for(var k=0;k<N;k++)if(u<CUM[k+1])return k+(u-CUM[k])/LEN[k];return N}
+story.style.height=(TOT*110+60)+"vh";
 function wrap(h){return h.split(/(<em>.*?<\/em>[.,!?]?|\s+)/).filter(function(x){return x&&x.trim()}).map(function(x,i){return '<span style="transition-delay:'+(i*60)+'ms">'+x+'</span>'}).join(' ')}
 var tapCount=0;
 function phoneScreen(kind){
@@ -14573,10 +14575,10 @@ S.forEach(function(s,i){
   if(s.coach) d.innerHTML+='<div class="nvs-coach"><svg class="nvs-cr" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(28,32,36,.15)" stroke-width="4"/><circle class="nvs-cc" cx="18" cy="18" r="15" fill="none" stroke="#1C2024" stroke-width="4" stroke-dasharray="94" stroke-dashoffset="94" transform="rotate(-90 18 18)"/></svg><div><small>NOVAMO COACH</small>Plank <span class="nvs-ct">0:30</span></div></div>';
   d.insertAdjacentHTML('afterbegin','<div class="nvs-wash" style="background-image:url(story/img/'+(s.img||'phone.jpg')+')"></div>');
   frame.appendChild(d); s.el=d; s.pic=d.querySelector(".nvs-pic");
-  if(s.vid||s.walk){var o=s.pic.querySelector("img"),cv=document.createElement("canvas");cv.width=450;cv.height=800;cv.className="nvs-ph";s.cx=cv.getContext("2d");s.pic.appendChild(cv);s.vimg=o;s.vf=[];s.fu=[];s.fr=[];[s.vid,s.walk].forEach(function(nm){if(!nm)return;var b=s.fu.length;for(var j=0;j<8;j++)s.fu.push("story/vid/"+nm+"/s"+j+".webp");for(var f=0;f<VN;f++)s.fr.push([b+(f>>3),f&7])});s.vi=-1;o.onload=function(){};}
+  if(s.vid||s.walk){var o=s.pic.querySelector("img"),cv=document.createElement("canvas");cv.width=450;cv.height=800;cv.className="nvs-ph";s.cx=cv.getContext("2d");s.pic.appendChild(cv);s.vimg=o;s.vf=[];s.fu=[];s.fr=[];[s.vid,s.walk].forEach(function(nm,ci){if(!nm)return;var b=s.fu.length,n=ci===0&&s.vcut?s.vcut:VN;for(var j=0;j<8;j++)s.fu.push("story/vid/"+nm+"/s"+j+".webp");for(var f=0;f<n;f++)s.fr.push([b+(f>>3),f&7])});s.vi=-1;o.onload=function(){};}
   if(s.cut){var c=document.createElement("div");c.className="nvs-cw";var b=s.cut;c.innerHTML='<img src="story/cut/'+s.img.replace('.jpg','.webp')+'" alt="" style="left:'+(b[0]/9)+'%;top:'+(b[1]/16.03)+'%;width:'+((b[2]-b[0])/9)+'%;height:'+((b[3]-b[1])/16.03)+'%">';pop.appendChild(c);s.cw=c;s.ci=c.firstChild}
   var w=document.createElement("div");w.className="nvs-w";w.innerHTML='<div class="nvs-day">'+s.day+'</div><h2>'+wrap(s.w)+'</h2>';words.appendChild(w);s.wel=w;
-  var b=document.createElement("i");b.innerHTML="<b></b>";bar.appendChild(b);s.bar=b.firstChild;
+  var b=document.createElement("i");b.innerHTML="<b></b>";b.style.flex=s.len||1;bar.appendChild(b);s.bar=b.firstChild;
 });
 frame.insertAdjacentHTML("beforeend",'<div class="nvs-grain" style="z-index:99"></div>');
 // sound: a soft buzz when her phone buzzes, a chime for each Novamo notification.
@@ -14605,7 +14607,7 @@ function cl(x){return x<0?0:x>1?1:x}
 function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
 var cur=0,target=0,last=-1,lastTap=-1;
 function fit(){var w=frame.clientWidth,h=frame.clientHeight,r=1536/2736,pw,ph;if(innerWidth>760){ph=(h-72)*.9;pw=ph*r}else if(w/h>r){pw=w*1.06;ph=pw/r}else{ph=h*1.06;pw=ph*r}frame.style.setProperty('--pw',pw+'px');frame.style.setProperty('--ph',ph+'px');var fr=frame.getBoundingClientRect(),st=frame.parentNode.getBoundingClientRect();pop.style.left=(fr.left-st.left)+'px';pop.style.top=(fr.top-st.top)+'px';pop.style.width=fr.width+'px';pop.style.height=fr.height+'px';pop.style.setProperty('--pw',pw+'px');pop.style.setProperty('--ph',ph+'px')}
-function measure(){fit();var r=story.getBoundingClientRect();var vh=innerHeight;var total=story.offsetHeight-vh;target=cl(-r.top/total)*N}
+function measure(){fit();var r=story.getBoundingClientRect();var vh=innerHeight;var total=story.offsetHeight-vh;target=toP(cl(-r.top/total)*TOT)}
 addEventListener("scroll",measure,{passive:true});addEventListener("resize",measure);
 function tick(){
   var R0=story.getBoundingClientRect(); if(!story.offsetParent||R0.bottom<-innerHeight||R0.top>2*innerHeight){requestAnimationFrame(tick);return}
@@ -14628,13 +14630,21 @@ function tick(){
     var zx=0;
     if(s.zoom&&t>.62){zx=ease(cl((t-.62)/.5));s.pic.style.transformOrigin=s.zoom}
     s.pic.style.transform="scale("+(sc+zx*1.1)+")";
+    // the ending dives into her phone: the screen grows until it IS the page, then the page goes on below (one scene, 2026-12-22)
+    if(s.dive){var dz=ease(cl((t-.35)/.45));if(dz!==s.dz){
+      if(!s.dz||!s.dv){var fr=frame.getBoundingClientRect(),sr=s.el.querySelector(".nvs-scr").getBoundingClientRect(),stg=frame.parentNode.getBoundingClientRect(),cx=sr.left+sr.width/2,cy=sr.top+sr.height/2;
+        s.dv={ox:cx-fr.left,oy:cy-fr.top,dx:stg.left+stg.width/2-cx,dy:stg.top+stg.height/2-cy,K:Math.max(stg.width/sr.width,stg.height/sr.height)*1.4}}
+      if(dz===0)s.dv=null;s.dz=dz;var dv=s.dv;
+      frame.style.transformOrigin=dv?dv.ox+"px "+dv.oy+"px":"";frame.style.transform=dv?"translate("+(dv.dx*dz)+"px,"+(dv.dy*dz)+"px) scale("+(1+(dv.K-1)*dz)+")":"";frame.style.boxShadow=dz>0?"none":"";
+      var fd=1-cl(dz/.35);words.style.opacity=fd;bar.style.opacity=fd;var gr=frame.querySelector(".nvs-grain");if(gr)gr.style.opacity=fd*.16;
+      var pg=s.el.querySelector(".nvs-pg");if(pg)pg.style.opacity=1-cl((dz-.25)/.4)}}
     if(s.cw){var nx=S[k+1]?ease(cl((p-k-1+.12)/.3)):0;s.cw.style.opacity=fin*(1-nx)*(1-zx);s.cw.style.transformOrigin=s.zoom||"50% 50%";s.cw.style.transform="scale("+(sc+zx*1.1)+")";
       var po=Math.sin(Math.PI*cl((t-.08)/.84));po=po*po; var sway=Math.sin(now/900+k*2)*.7, bob=Math.sin(now/650+k)*.5;
       s.ci.style.transform="translateY("+(bob*.6)+"%) scale("+(1+po*.17)+") rotate("+(sway*(.3+.5*po))+"deg)"}
-    if(s.vf&&s.vf.length){var vi=Math.round(cl((t+.12)/(s.walk?1.07:s.zoom?.74:1.2))*(s.fr.length-1));if(vi!==s.vi){var fq=s.fr[vi],fi=s.vf[fq[0]];if(fi.complete&&fi.naturalWidth){s.vi=vi;var fw=fi.naturalWidth/8,fh=fi.naturalHeight,c2=s.cx.canvas;if(c2.width!==fw){c2.width=fw;c2.height=fh}s.cx.drawImage(fi,fq[1]*fw,0,fw,fh,0,0,fw,fh);if(s.vimg.parentNode)s.vimg.remove()}}}
+    if(s.vf&&s.vf.length){var vi;if(s.hold&&t<s.hold){var hp=(Math.max(0,t)*14)%2;vi=Math.round(hp<1?hp:2-hp)}else vi=Math.round(cl((t-(s.hold||-.12))/((s.walk?1.07:s.zoom?.74:1.2)-(s.hold||-.12)-(s.hold?.12:0)))*(s.fr.length-1));if(vi!==s.vi){var fq=s.fr[vi],fi=s.vf[fq[0]];if(fi.complete&&fi.naturalWidth){s.vi=vi;var fw=fi.naturalWidth/8,fh=fi.naturalHeight,c2=s.cx.canvas;if(c2.width!==fw){c2.width=fw;c2.height=fh}s.cx.drawImage(fi,fq[1]*fw,0,fw,fh,0,0,fw,fh);if(s.vimg.parentNode)s.vimg.remove()}}}
     s.bar.style.width=(cl(t)*100)+"%";
     if(s.wel.classList.contains("nvs-on")!==(k===act))s.wel.classList.toggle("nvs-on",k===act);
-    if(s.coach){var c=s.el.querySelector(".nvs-coach");c.classList.toggle("nvs-on",lt>.15&&lt<.95);var q=cl((lt-.2)/.7);c.querySelector(".nvs-cc").style.strokeDashoffset=94-94*q;c.querySelector(".nvs-ct").textContent="0:"+String(Math.max(0,Math.round(30-30*q))).padStart(2,"0")}
+    if(s.coach){var c=s.el.querySelector(".nvs-coach");var he=s.hold||.95;c.classList.toggle("nvs-on",lt>.1&&lt<he+.04);var q=cl((lt-.12)/(he-.14));c.querySelector(".nvs-cc").style.strokeDashoffset=94-94*q;c.querySelector(".nvs-ct").textContent="0:"+String(Math.max(0,Math.round(30-30*q))).padStart(2,"0")}
     if(s.scr&&k===act||s.scr&&Math.abs(t-.5)<.8) screenStep(s,lt);
   });
   requestAnimationFrame(tick);
