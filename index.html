@@ -10,6 +10,127 @@
 <meta property="og:image" content="https://novamo-app.github.io/favicon-192.png">
 <link rel="canonical" href="https://novamo-app.github.io/">
 </head><body>
+<style id="nvStoryCss">
+/* Welcome "their story" (2026-12-22, Yvonne): her Tap Now pictures + 4 scroll-scrubbed clips, real app screens on the phone. Guests only. */
+#nvStory *{box-sizing:border-box;margin:0;padding:0}
+@keyframes nvs-hint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+#nvStory{position:relative}
+#nvStory .nvs-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5vw;padding:0 6vw}
+#nvStory .nvs-words{position:relative;height:60%;align-self:center}
+#nvStory .nvs-w{position:absolute;inset:auto 0 0 0;top:50%;transform:translateY(-50%)}
+#nvStory .nvs-w .nvs-day{font:700 14px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:#5b6168;margin-bottom:14px}
+#nvStory .nvs-w h2{font-size:clamp(40px,5.6vw,92px);line-height:.95;letter-spacing:-.05em;font-weight:900}
+#nvStory .nvs-w h2 span{display:inline-block;opacity:0;transform:translateY(.5em);transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+#nvStory .nvs-w h2 em{font-style:normal;background:linear-gradient(transparent 58%,#D4FF3A 58%)}
+#nvStory .nvs-w.nvs-on h2 span{opacity:1;transform:none}
+#nvStory .nvs-w:not(.nvs-on) h2 span{transition-duration:.18s;transition-delay:0s!important}
+#nvStory .nvs-w:not(.nvs-on) .nvs-day{transition-duration:.15s}
+#nvStory .nvs-w .nvs-day{opacity:0;transition:opacity .4s}
+#nvStory .nvs-w.nvs-on .nvs-day{opacity:1}
+#nvStory .nvs-frame{position:relative;height:min(90svh,1200px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#e9ebdf;box-shadow:0 30px 80px -30px rgba(28,32,36,.45)}
+#nvStory .nvs-sc{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+#nvStory .nvs-sc .nvs-pic{position:absolute;left:50%;top:50%;width:var(--pw,100%);height:var(--ph,100%);translate:-50% -50%;transform-origin:50% 50%;will-change:transform}
+#nvStory .nvs-sc .nvs-pic.nvs-full{width:100%;height:100%}
+#nvStory .nvs-sc img.nvs-ph{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(1.08) contrast(.94) saturate(.96)}
+#nvStory .nvs-sc .nvs-bgblur{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(24px) brightness(1.1);opacity:.7}
+#nvStory .nvs-sc img.nvs-sq{position:absolute;left:0;width:100%;top:50%;transform:translateY(-50%);height:auto}
+#nvStory .nvs-grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.16;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");animation:nvs-gr 0.9s steps(3) infinite}
+@keyframes nvs-gr{0%{background-position:0 0}33%{background-position:-40px 20px}66%{background-position:30px -30px}}
+#nvStory .nvs-vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(28,32,36,.25)}
+#nvStory .nvs-bar{position:absolute;left:14px;right:14px;top:12px;display:flex;gap:4px;z-index:50}
+#nvStory .nvs-bar i{flex:1;height:3px;border-radius:3px;background:rgba(28,32,36,.18);overflow:hidden}
+#nvStory .nvs-bar i b{display:block;height:100%;width:0;background:#1C2024}
+#nvStory #nvsPop{position:absolute;pointer-events:none;z-index:40}
+#nvStory .nvs-cw{position:absolute;left:50%;top:50%;width:var(--pw);height:var(--ph);translate:-50% -50%;opacity:0;will-change:transform,opacity}
+#nvStory .nvs-cw img{position:absolute;transform-origin:50% 100%;will-change:transform;filter:brightness(1.08) contrast(.94) drop-shadow(0 10px 14px rgba(28,32,36,.28))}
+#nvStory .nvs-scr{position:absolute;left:18.9%;top:9.35%;width:62.2%;height:79.85%;border-radius:7.5% / 4.2%;overflow:hidden;background:#F6F7F1;font-family:Archivo,sans-serif;color:#1C2024;container-type:inline-size}
+#nvStory .nvs-scr .nvs-pill{position:absolute;left:50%;top:1.6%;width:21%;height:2.7%;transform:translateX(-50%);background:#14171a;border-radius:99px;z-index:5}
+#nvStory .nvs-scr .nvs-sb{position:absolute;top:1.7%;left:7%;right:7%;display:flex;justify-content:space-between;font:700 4.4cqi "Space Grotesk";z-index:4}
+#nvStory .nvs-pg{position:absolute;inset:0;padding:16cqi 7cqi 8cqi;opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);transform:translateY(4%)}
+#nvStory .nvs-pg.nvs-on{opacity:1;transform:none}
+#nvStory .nvs-pg h3{font-size:9.5cqi;line-height:.98;letter-spacing:-.045em;font-weight:900}
+#nvStory .nvs-pg h3 em{font-style:normal;color:#1C2024;background:#D4FF3A;padding:0 .1em;border-radius:.1em}
+#nvStory .nvs-pg .nvs-k{font:700 3.6cqi "Space Grotesk";letter-spacing:.14em;text-transform:uppercase;color:#5b6168;margin-bottom:3cqi}
+#nvStory .nvs-btn{display:block;margin-top:7cqi;background:#D4FF3A;border:2px solid #1C2024;border-radius:99px;padding:4cqi;text-align:center;font:800 4.8cqi Archivo}
+#nvStory .nvs-chip{display:inline-block;margin:0 1.6cqi 2.4cqi 0;padding:2.6cqi 4cqi;border:2px solid #1C2024;border-radius:99px;font:700 4.3cqi Archivo;background:#fff;transition:background .25s,transform .25s}
+#nvStory .nvs-chip.nvs-sel{background:#D4FF3A;transform:scale(1.04)}
+#nvStory .nvs-wheel{margin-top:8cqi;display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:2cqi;height:40cqi;position:relative;overflow:hidden;border-radius:4cqi;background:#fff;border:2px solid #1C2024}
+#nvStory .nvs-wheel:before{content:"";position:absolute;left:0;right:0;top:50%;height:10cqi;transform:translateY(-50%);background:#D4FF3A;opacity:.9}
+#nvStory .nvs-col{position:relative;overflow:hidden}
+#nvStory .nvs-col div{position:absolute;left:0;right:0;top:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+#nvStory .nvs-col span{display:block;height:10cqi;line-height:10cqi;text-align:center;font:800 5cqi Archivo}
+#nvStory .nvs-tap{position:absolute;width:12cqi;height:12cqi;border-radius:50%;background:rgba(28,32,36,.25);border:2px solid rgba(28,32,36,.5);transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:9}
+#nvStory .nvs-tap.nvs-go{animation:nvs-tap .7s ease-out}
+@keyframes nvs-tap{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+#nvStory .nvs-lock{background:linear-gradient(170deg,#2a3036,#14171a);color:#f6f7f1;text-align:center;padding-top:12cqi}
+#nvStory .nvs-lock .nvs-t{font:800 15cqi Archivo;letter-spacing:-.04em;line-height:1}
+#nvStory .nvs-lock .nvs-d{font:600 4.4cqi "Space Grotesk";opacity:.8;margin-top:2cqi}
+#nvStory .nvs-note{position:absolute;left:5cqi;right:5cqi;top:46%;padding:3cqi!important;background:rgba(246,247,241,.96);color:#1C2024;border-radius:5cqi;padding:4cqi;text-align:left;display:flex;gap:3.4cqi;transform:translateY(-30cqi);opacity:0;transition:transform .7s cubic-bezier(.2,1.3,.3,1),opacity .4s}
+#nvStory .nvs-note.nvs-on{transform:none;opacity:1}
+#nvStory .nvs-ico{flex:none;width:8.5cqi;height:8.5cqi;border-radius:2.6cqi;background:#D4FF3A;display:grid;place-items:center}
+#nvStory .nvs-note b{font:800 3.8cqi "Space Grotesk";letter-spacing:.06em;display:flex;justify-content:space-between}
+#nvStory .nvs-note b small{font-weight:500;opacity:.6;letter-spacing:0}
+#nvStory .nvs-note p{font:600 3.9cqi/1.22 Archivo;margin-top:1cqi}
+#nvStory .nvs-ring{width:46cqi;height:46cqi;margin:6cqi auto 0;position:relative}
+#nvStory .nvs-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+#nvStory .nvs-ring .nvs-num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:900 12cqi Archivo;letter-spacing:-.04em;line-height:.9}
+#nvStory .nvs-ring .nvs-num small{display:block;font:700 3.6cqi "Space Grotesk";letter-spacing:.1em;color:#5b6168}
+#nvStory .nvs-week{display:flex;justify-content:space-between;margin-top:7cqi}
+#nvStory .nvs-week i{width:9cqi;height:9cqi;border-radius:50%;border:2px solid #1C2024;display:grid;place-items:center;font:700 3.4cqi "Space Grotesk";font-style:normal;transition:background .3s}
+#nvStory .nvs-week i.nvs-on{background:#D4FF3A}
+#nvStory .nvs-stat{display:flex;gap:3cqi;margin-top:6cqi}
+#nvStory .nvs-stat div{flex:1;background:#fff;border:2px solid #1C2024;border-radius:4cqi;padding:3cqi}
+#nvStory .nvs-stat b{display:block;font:900 7cqi Archivo;letter-spacing:-.03em}
+#nvStory .nvs-stat span{font:700 3.2cqi "Space Grotesk";color:#5b6168}
+#nvStory .nvs-plate{margin-top:5cqi;border-radius:5cqi;overflow:hidden;border:2px solid #1C2024;height:44cqi;background:#ddd center/cover}
+#nvStory .nvs-row{display:flex;justify-content:space-between;align-items:center;padding:3cqi 0;border-bottom:1.5px solid rgba(28,32,36,.15);font:700 4.4cqi Archivo;opacity:0;transform:translateX(-6%);transition:.4s}
+#nvStory .nvs-row.nvs-on{opacity:1;transform:none}
+#nvStory .nvs-row span{font:700 4cqi "Space Grotesk";background:#D4FF3A;padding:1cqi 2.4cqi;border-radius:99px}
+#nvStory .nvs-conf{position:absolute;inset:0;pointer-events:none}
+#nvStory .nvs-conf i{position:absolute;width:2.2cqi;height:4.4cqi;background:#1C2024;top:-5%;border-radius:1px}
+#nvStory .nvs-pg.nvs-on .nvs-conf i{animation:nvs-fall 2.6s linear infinite}
+@keyframes nvs-fall{to{transform:translateY(120cqi) rotate(540deg)}}
+#nvStory .nvs-coach{position:absolute;right:6%;top:10%;background:#F6F7F1;border:2px solid #1C2024;border-radius:16px;padding:10px 14px;display:flex;gap:10px;align-items:center;font:800 15px Archivo;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);opacity:0;transform:translateY(-10px);transition:.5s}
+#nvStory .nvs-coach.nvs-on{opacity:1;transform:none}
+#nvStory .nvs-coach .nvs-cr{width:34px;height:34px}
+#nvStory .nvs-coach small{display:block;font:700 11px "Space Grotesk";color:#5b6168;letter-spacing:.08em}
+@media (max-width:760px){#nvStory .nvs-stage{grid-template-columns:1fr;padding:0}
+#nvStory .nvs-frame{position:absolute;inset:0;height:auto;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+#nvStory .nvs-words{position:absolute;left:0;right:0;bottom:0;height:auto;min-height:28%;z-index:60;padding:0 22px 28px;background:linear-gradient(transparent,rgba(246,247,241,.92) 38%);pointer-events:none}
+#nvStory .nvs-w{top:auto;bottom:28px;left:22px;right:22px;transform:none}
+#nvStory .nvs-w h2{font-size:clamp(34px,10vw,52px)}
+#nvStory .nvs-words.nvs-lift{background:none}
+#nvStory .nvs-words.nvs-lift .nvs-w{bottom:auto;top:-62vh}}
+@media (prefers-reduced-motion:reduce){#nvStory .nvs-grain{animation:none}
+#nvStory .nvs-w h2 span{transition:none}}
+#nvStory .nvs-stage{display:block;padding:0}
+#nvStory .nvs-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+#nvStory #nvsPop{left:0!important;top:0!important;width:100%!important;height:100%!important}
+#nvStory .nvs-words{position:absolute;left:6vw;top:0;bottom:0;width:38vw;height:auto;z-index:60;pointer-events:none}
+#nvStory .nvs-sc .nvs-pic,#nvStory .nvs-cw{left:var(--cx,64%)}
+#nvStory .nvs-sc .nvs-pic{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%,#000 86%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 32%,#000 86%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+#nvStory .nvs-sc .nvs-pic.nvs-full{left:60%;width:min(100vw,100svh*1.05);height:min(100vw,100svh*1.05);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 88%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 30%,#000 88%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+#nvStory .nvs-sc .nvs-pic.nvs-full img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;filter:brightness(1.08) contrast(.94)}
+#nvStory .nvs-wash{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(50px) saturate(1.1);opacity:.32}
+#nvStory .nvs-grain{opacity:.1}
+#nvStory .nvs-vig,#nvStory .nvs-bar{display:none}
+@media (max-width:760px){#nvStory .nvs-sc .nvs-pic.nvs-full{left:50%;width:100%;height:100%}
+#nvStory .nvs-words{left:0;right:0;width:auto;top:auto;bottom:0}
+#nvStory .nvs-sc .nvs-pic,#nvStory .nvs-cw{left:50%}
+#nvStory .nvs-sc .nvs-pic{-webkit-mask-image:linear-gradient(#000 70%,transparent 96%);mask-image:linear-gradient(#000 70%,transparent 96%)}
+#nvStory .nvs-sc .nvs-pic.nvs-full{-webkit-mask-image:linear-gradient(#000 60%,transparent 92%);mask-image:linear-gradient(#000 60%,transparent 92%)}}
+#nvStory{position:relative;color:#1C2024;font-family:Archivo,system-ui,sans-serif;margin-inline:calc(50% - 50vw);background:#F6F7F1}
+#nvStory img{max-width:none}
+#nvStory h2,#nvStory h3,#nvStory p{margin:0;padding:0}
+#nvStory *{box-sizing:border-box}
+.nvs-intro{position:relative;z-index:2;padding:10vh 6vw 4vh;margin-inline:calc(50% - 50vw);color:#1C2024}
+.nvs-intro small{font:700 13px "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5b6168}
+.nvs-intro h2{font:900 clamp(40px,8vw,104px)/.92 Archivo,sans-serif;letter-spacing:-.05em;margin:14px 0 0;max-width:12em}
+.nvs-intro h2 b{background:#D4FF3A;padding:0 .12em;border-radius:.12em}
+.nvs-intro p{margin:18px 0 0;font-size:18px;color:#5b6168;max-width:30em}
+body.member #nvStory,body.member .nvs-intro{display:none!important}
+
+</style>
 <style>/* COACH HOME (2026-12-21, "move the whole app into the coach"): members' Home = story intro + ring of today's parts + bento tiles. Prefix nvc-. Chrome colours: lime, graphite, silver, ink. */
 #nvc { --nk: #1C2024; --nk2: #60646C; --nk3: #8B8D98; --nl: #DDDDE3; --ns: #EEF0EE; --nlime: #D4FF3A; --ngr: #4B5563; --nsil: #A8B0BB; --ne: cubic-bezier(.22, 1, .36, 1);
   position: relative; margin: 0 0 16px; border-radius: 24px; background: radial-gradient(90% 40% at 50% 0%, rgba(212,255,58,.34), rgba(212,255,58,0) 70%), #F6F7F1; box-shadow: 0 0 0 1px var(--nl); color: var(--nk); overflow: hidden; text-align: left; font-family: Inter, system-ui, sans-serif; }
@@ -2912,12 +3033,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       </div>
     </div>
 
-    <section id="blPath" aria-label="Who you become with Novamo">
-      <div class="bl-sky" aria-hidden="true"><div class="bl-stage" id="blStage"></div></div>
-      <div class="bl-chap"><div class="bl-box on"><h3>Watch them get better.</h3><p>Ever scrolled for two hours and felt worse after? Day 0: back bent, head down, stuck on the phone. Keep scrolling, it gets better.</p></div></div>
+    <div class="nvs-intro"><small>Their story</small><h2>Ever scrolled for two hours and <b>felt worse</b> after?</h2><p>Keep scrolling. It gets better.</p></div>
+    <section id="nvStory" aria-label="Their story: a teen gets stronger and more confident with Novamo" style="height:1820vh">
+      <div class="nvs-stage"><div class="nvs-words" id="nvsWords"></div><div id="nvsPop"></div><div class="nvs-frame" id="nvsFrame"><div class="nvs-bar" id="nvsBar"></div></div></div>
     </section>
     <div id="blEnd">
-      <h2>That's you, day 30.</h2>
+      <h2>Now it's your Day 1.</h2>
       <p class="bl-endp">Start here. Your birthday, then a few quick questions, and Novamo makes your plan.</p>
       <div id="blQuizSpot"></div>
     </div>
@@ -14382,6 +14503,131 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
 })();
 </script>
 
+<script>
+/* Welcome "their story" scroll film (nvs- prefix). Assets in /story/. Boots when the section is near. */
+
+(function(){
+var story0=document.getElementById("nvStory"); if(!story0) return;
+function boot(){
+var L="var(--lime)";
+// scenes: img, words, optional day label, zoomTo (origin when zooming into phone before a screen scene), screen builder
+var S=[
+ {img:"01.jpg",sq:1,day:"Day 1",w:"Hiding from the <em>mirror</em>."},
+ {img:"02.jpg",cut:[252,45,646,1527],day:"Day 1, 9 pm",w:"Then her phone <em>buzzed</em>.",zoom:"66% 33%"},
+ {scr:"lock",day:"Day 1, 9 pm",w:"Someone <em>gets</em> it."},
+ {img:"04.jpg",cut:[7,194,728,1589],day:"Day 1",w:"<em>Curious</em>, she tapped it.",zoom:"57% 37%"},
+ {scr:"quiz",day:"Day 1",w:"One minute about <em>her</em>."},
+ {img:"06.jpg",day:"Day 2",w:"Her first <em>plank</em>.",coach:1},
+ {img:"07.jpg",vid:"squat",day:"Day 5",w:"Squats in the <em>sun</em>."},
+ {img:"08.jpg",vid:"lunge",day:"Day 9",w:"Rain outside. <em>Still going</em>."},
+ {img:"09.jpg",vid:"jacks",day:"Day 14",w:"Jumping for <em>it</em>.",zoom:"20% 40%"},
+ {scr:"done",day:"Day 14",w:"Every day <em>counts</em>."},
+ {img:"11b.jpg",sq:1,day:"Day 18",w:"Dinner, <em>together</em>.",zoom:"52% 33%"},
+ {scr:"plate",day:"Day 18",w:"The <em>easy</em> plate."},
+ {img:"13.jpg",cut:[280,44,629,1550],day:"Day 30",w:"Standing <em>tall</em>."},
+ {img:"14.jpg",cut:[191,52,664,1551],day:"Day 45",w:"The top she always <em>wanted</em>."},
+ {img:"16.jpg",vid:"mirror",day:"Day 90",w:"Proud of who she <em>sees</em>.",zoom:"28% 40%"},
+ {scr:"win",day:"Day 90",w:"You <em>did it</em>."}
+];
+var VN=61, pop=document.getElementById("nvsPop"), N=S.length, frame=document.getElementById("nvsFrame"), words=document.getElementById("nvsWords"), bar=document.getElementById("nvsBar"), story=document.getElementById("nvStory");
+story.style.height=(N*110+60)+"vh";
+function wrap(h){return h.split(/(<em>.*?<\/em>[.,!?]?|\s+)/).filter(function(x){return x&&x.trim()}).map(function(x,i){return '<span style="transition-delay:'+(i*60)+'ms">'+x+'</span>'}).join(' ')}
+var tapCount=0;
+function phoneScreen(kind){
+  var h='<div class="nvs-pic"><img class="nvs-ph" src="story/img/phone.jpg" alt=""><div class="nvs-scr"><div class="nvs-pill"></div><div class="nvs-sb"><span>9:41</span><span>5G ▮</span></div>';
+  if(kind==="lock"){h+='<div class="nvs-pg nvs-lock nvs-on" style="transform:none"><div class="nvs-t">9:41</div><div class="nvs-d">Monday, 6 January</div>'+
+   '<div class="nvs-note" data-s=".1" style="top:22%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Avoiding the mirror lately? You\'re not the only one.</p></div></div>'+
+   '<div class="nvs-note" data-s=".22" style="top:33%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Clothes you love still on the hanger? Let\'s change that.</p></div></div>'+
+   '<div class="nvs-note" data-s=".34" style="top:44%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Want to stand tall and smile like you mean it?</p></div></div>'+
+   '<div class="nvs-note" data-s=".46" style="top:55%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Comparing yourself to everyone online? You only need to beat yesterday.</p></div></div>'+
+   '<div class="nvs-note" data-s=".58" style="top:68%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Not hungry, just craving? That\'s normal. Let\'s get through it together.</p></div></div>'+
+   '<div class="nvs-note" data-s=".72" style="top:81%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Start with 1 minute. No judging, just you.</p></div></div>'+'</div>';}
+  if(kind==="quiz"){
+   h+='<div class="nvs-pg" data-a="0" data-b=".24"><div class="nvs-k">Novamo</div><h3>Your coach to get <em>stronger</em></h3><p style="margin-top:4cqi;font:600 4.3cqi/1.35 Archivo;color:#5b6168">Free. No crash diets. Made for teens.</p><span class="nvs-btn" data-tap=".16">Start free</span></div>'+
+      '<div class="nvs-pg" data-a=".24" data-b=".5"><div class="nvs-k">Question 1 of 4</div><h3>When were you born?</h3><div class="nvs-wheel">'+col(["1","2","3","4","5","6","7","8","9","10","11","12","13","14"],"d")+col(["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep"],"m")+col(["2008","2009","2010","2011","2012","2013"],"y")+'</div><span class="nvs-btn" data-tap=".46">Next</span></div>'+
+      '<div class="nvs-pg" data-a=".5" data-b=".8"><div class="nvs-k">Question 2 of 4</div><h3>What do you want to change?</h3><div style="margin-top:6cqi">'+
+        ["Feel stronger","More energy","Eat better","Sleep better","Feel confident","Stop scrolling"].map(function(c,i){return '<span class="nvs-chip" data-sel="'+[.56,.62,-1,-1,.68,.73][i]+'">'+c+'</span>'}).join("")+'</div><span class="nvs-btn" data-tap=".77">Next</span></div>'+
+      '<div class="nvs-pg" data-a=".8" data-b="1.01"><div class="nvs-k">Your plan</div><h3>Ready. <em>12 min</em> a day.</h3><div class="nvs-stat"><div><b>4</b><span>DAYS A WEEK</span></div><div><b>156</b><span>MOVES</span></div></div><span class="nvs-btn">Let\'s go</span></div>'+
+      '<div class="nvs-tap"></div>';}
+  if(kind==="done"){h+='<div class="nvs-pg nvs-on" style="transform:none"><div class="nvs-k">Workout done</div><h3>Day 14. <em>Nice.</em></h3>'+
+     '<div class="nvs-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(28,32,36,.12)" stroke-width="9"/><circle class="nvs-rg" cx="50" cy="50" r="42" fill="none" stroke="#1C2024" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg><div class="nvs-num"><span><span class="nvs-cnt" data-to="14">0</span><small>DAY STREAK</small></span></div></div>'+
+     '<div class="nvs-week">'+"MTWTFSS".split("").map(function(d,i){return '<i data-on="'+(.15+i*.08)+'">'+d+'</i>'}).join("")+'</div>'+
+     '<div class="nvs-stat"><div><b>12</b><span>MINUTES</span></div><div><b>6</b><span>MOVES</span></div><div><b>+40</b><span>XP</span></div></div></div>';}
+  if(kind==="plate"){h+='<div class="nvs-pg nvs-on" style="transform:none"><div class="nvs-k">Food</div><h3>The easy <em>plate</em></h3><div class="nvs-plate" style="background-image:url(story/img/plate.jpg)"></div>'+'<div style="margin-top:3cqi">'+[["Half: veggies","done"],["A quarter: protein","done"],["A quarter: rice","done"],["Treats are still fine","yes"]].map(function(r,i){return '<div class="nvs-row" data-on="'+(.2+i*.14)+'">'+r[0]+'<span>'+r[1]+'</span></div>'}).join("")+'</div></div>';}
+  if(kind==="win"){h+='<div class="nvs-pg nvs-on" style="transform:none;text-align:center;padding-top:26cqi"><div class="nvs-conf">'+confetti()+'</div><div class="nvs-k">Day 90</div><h3 style="font-size:13cqi">You did <em>it</em>.</h3><p style="margin-top:5cqi;font:600 4.6cqi/1.4 Archivo">You changed so much.<br>Look how far you came.</p><div class="nvs-stat"><div><b class="nvs-cnt" data-to="72">0</b><span>WORKOUTS</span></div><div><b class="nvs-cnt" data-to="90">0</b><span>DAYS</span></div></div><span class="nvs-btn">See my journey</span></div>';}
+  return h+'</div></div>';
+}
+function col(a,k){return '<div class="nvs-col"><div data-col="'+k+'">'+a.map(function(x){return '<span>'+x+'</span>'}).join("")+'</div></div>'}
+function bolt(){return '<svg width="55%" height="55%" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#1C2024"/></svg>'}
+function confetti(){var s="";for(var i=0;i<26;i++){s+='<i style="left:'+(Math.random()*100)+'%;animation-delay:'+(-Math.random()*2.6)+'s;background:'+(i%2?"#1C2024":"#D4FF3A")+';border:1px solid #1C2024"></i>'}return s}
+S.forEach(function(s,i){
+  var d=document.createElement("div");d.className="nvs-sc";d.style.zIndex=i+1;
+  if(s.scr) d.innerHTML=phoneScreen(s.scr);
+  else if(s.sq) d.innerHTML='<div class="nvs-pic nvs-full"><img src="story/img/'+s.img+'" alt=""></div>';
+  else d.innerHTML='<div class="nvs-pic"><img class="nvs-ph" src="story/img/'+s.img+'" alt=""></div>';
+  if(s.coach) d.innerHTML+='<div class="nvs-coach"><svg class="nvs-cr" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(28,32,36,.15)" stroke-width="4"/><circle class="nvs-cc" cx="18" cy="18" r="15" fill="none" stroke="#1C2024" stroke-width="4" stroke-dasharray="94" stroke-dashoffset="94" transform="rotate(-90 18 18)"/></svg><div><small>NOVAMO COACH</small>Plank <span class="nvs-ct">0:30</span></div></div>';
+  d.insertAdjacentHTML('afterbegin','<div class="nvs-wash" style="background-image:url(story/img/'+(s.img||'phone.jpg')+')"></div>');
+  d.innerHTML+='<div class="nvs-grain"></div><div class="nvs-vig"></div>';
+  frame.appendChild(d); s.el=d; s.pic=d.querySelector(".nvs-pic");
+  if(s.vid){s.vimg=s.pic.querySelector("img");s.vf=[];for(var f=0;f<VN;f++){var im=new Image();im.src="story/vid/"+s.vid+"/"+String(f).padStart(3,"0")+".webp";s.vf.push(im)}s.vi=-1}
+  if(s.cut){var c=document.createElement("div");c.className="nvs-cw";var b=s.cut;c.innerHTML='<img src="story/cut/'+s.img.replace('.jpg','.webp')+'" alt="" style="left:'+(b[0]/9)+'%;top:'+(b[1]/16.03)+'%;width:'+((b[2]-b[0])/9)+'%;height:'+((b[3]-b[1])/16.03)+'%">';pop.appendChild(c);s.cw=c;s.ci=c.firstChild}
+  var w=document.createElement("div");w.className="nvs-w";w.innerHTML='<div class="nvs-day">'+s.day+'</div><h2>'+wrap(s.w)+'</h2>';words.appendChild(w);s.wel=w;
+  var b=document.createElement("i");b.innerHTML="<b></b>";bar.appendChild(b);s.bar=b.firstChild;
+});
+function cl(x){return x<0?0:x>1?1:x}
+function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+var cur=0,target=0,last=-1,lastTap=-1;
+function fit(){var w=frame.clientWidth,h=frame.clientHeight,r=1536/2736,pw,ph;if(innerWidth>760){ph=h*.97;pw=ph*r}else if(w/h>r){pw=w*1.06;ph=pw/r}else{ph=h*1.06;pw=ph*r}frame.style.setProperty('--pw',pw+'px');frame.style.setProperty('--ph',ph+'px');var fr=frame.getBoundingClientRect(),st=frame.parentNode.getBoundingClientRect();pop.style.left=(fr.left-st.left)+'px';pop.style.top=(fr.top-st.top)+'px';pop.style.width=fr.width+'px';pop.style.height=fr.height+'px';pop.style.setProperty('--pw',pw+'px');pop.style.setProperty('--ph',ph+'px')}
+function measure(){fit();var r=story.getBoundingClientRect();var vh=innerHeight;var total=story.offsetHeight-vh;target=cl(-r.top/total)*N}
+addEventListener("scroll",measure,{passive:true});addEventListener("resize",measure);
+function tick(){
+  var R0=story.getBoundingClientRect(); if(!story.offsetParent||R0.bottom<-innerHeight||R0.top>2*innerHeight){requestAnimationFrame(tick);return}
+  cur+=(target-cur)*.12; if(Math.abs(target-cur)<.0005)cur=target;
+  var p=cur, now=performance.now();
+  var act=Math.min(N-1,Math.floor(p));
+  S.forEach(function(s,k){
+    var t=p-k; // local time 0..1 while active
+    var fin=k===0?1:ease(cl((t+.12)/.3));
+    var outv=S[k+1]?ease(cl((p-k-1+.12)/.3)):0;
+    s.el.style.opacity=fin*(1-outv);
+    var lt=cl(t);
+    var sc=1.07-.07*ease(lt)+.006*Math.sin(now/1600+k); // slow push + idle breathing
+    var zx=0;
+    if(s.zoom&&t>.62){zx=ease(cl((t-.62)/.5));s.pic.style.transformOrigin=s.zoom}
+    s.pic.style.transform="scale("+(sc+zx*1.1)+")";
+    if(s.cw){var nx=S[k+1]?ease(cl((p-k-1+.12)/.3)):0;s.cw.style.opacity=fin*(1-nx)*(1-zx);s.cw.style.transformOrigin=s.zoom||"50% 50%";s.cw.style.transform="scale("+(sc+zx*1.1)+")";
+      var po=Math.sin(Math.PI*cl((t-.08)/.84));po=po*po; var sway=Math.sin(now/900+k*2)*.7, bob=Math.sin(now/650+k)*.5;
+      s.ci.style.transform="translateY("+(bob*.6)+"%) scale("+(1+po*.17)+") rotate("+(sway*(.3+.5*po))+"deg)"}
+    if(s.vf&&t>-.4&&t<1.4){var vi=Math.round(cl((t-.04)/(s.zoom?.6:.9))*(VN-1));if(vi!==s.vi&&s.vf[vi].complete){s.vi=vi;s.vimg.src=s.vf[vi].src}}
+    s.bar.style.width=(cl(t)*100)+"%";
+    if(s.wel.classList.contains("nvs-on")!==(k===act))s.wel.classList.toggle("nvs-on",k===act);
+    if(s.coach){var c=s.el.querySelector(".nvs-coach");c.classList.toggle("nvs-on",lt>.15&&lt<.95);var q=cl((lt-.2)/.7);c.querySelector(".nvs-cc").style.strokeDashoffset=94-94*q;c.querySelector(".nvs-ct").textContent="0:"+String(Math.max(0,Math.round(30-30*q))).padStart(2,"0")}
+    if(s.scr&&k===act||s.scr&&Math.abs(t-.5)<.8) screenStep(s,lt);
+  });
+  requestAnimationFrame(tick);
+}
+function screenStep(s,t){
+  var el=s.el;
+  el.querySelectorAll(".nvs-note").forEach(function(n){n.classList.toggle("nvs-on",t>=+n.dataset.s)});
+  el.querySelectorAll(".nvs-pg[data-a]").forEach(function(g){g.classList.toggle("nvs-on",t>=+g.dataset.a&&t<+g.dataset.b)});
+  // birthday wheel
+  var q=cl((t-.28)/.14);
+  var cols={d:13,m:4,y:3};
+  el.querySelectorAll("[data-col]").forEach(function(c){var n=cols[c.dataset.col];c.style.transform="translateY("+(15-Math.round(q*n)*10*0+0)+"%)";c.style.transform="translateY(calc(15cqi - "+(Math.round(q*n)*10)+"cqi))"});
+  el.querySelectorAll(".nvs-chip").forEach(function(c){var v=+c.dataset.sel;c.classList.toggle("nvs-sel",v>0&&t>=v)});
+  el.querySelectorAll("[data-on]").forEach(function(c){c.classList.toggle("nvs-on",t>=+c.dataset.on)});
+  var rg=el.querySelector(".nvs-rg"); if(rg) rg.style.strokeDashoffset=264-264*ease(cl((t-.1)/.6));
+  el.querySelectorAll(".nvs-cnt").forEach(function(c){c.textContent=Math.round(+c.dataset.to*ease(cl((t-.1)/.6)))});
+  // tap ripple at buttons when crossing their time
+  var tap=el.querySelector(".nvs-tap");
+  if(tap){el.querySelectorAll("[data-tap]").forEach(function(b){var at=+b.dataset.tap;if(t>=at&&t<at+.03&&b.offsetParent&&lastTap!==at){lastTap=at;var r=b.getBoundingClientRect(),R=el.querySelector(".nvs-scr").getBoundingClientRect();tap.style.left=(r.left+r.width/2-R.left)+"px";tap.style.top=(r.top+r.height/2-R.top)+"px";tap.classList.remove("nvs-go");void tap.offsetWidth;tap.classList.add("nvs-go")}})}
+}
+measure();requestAnimationFrame(tick);
+}
+if("IntersectionObserver" in window){var bo=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){bo.disconnect();boot()}},{rootMargin:"150% 0px"});bo.observe(story0)}else boot();
+})();
+
+</script>
 <script>
 /* Bloom welcome: "Watch yourself get better" = a cartoon story (2026-12-16, Yvonne): two teens start slouched, then move, track and swap food every day,
    Two faceless side-view bodies (one with belly fat, one too slim): back bent forward and head down on Day 0, then fat (grey) turns into muscle (lime) and they stand tall. Tweened as you scroll (guests only). */
