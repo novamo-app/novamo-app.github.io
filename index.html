@@ -44,7 +44,7 @@
 #nvStory #nvsPop{position:absolute;pointer-events:none;z-index:40}
 #nvStory .nvs-cw{position:absolute;left:50%;top:50%;width:var(--pw);height:var(--ph);translate:-50% -50%;opacity:0;will-change:transform,opacity}
 #nvStory .nvs-cw img{position:absolute;transform-origin:50% 100%;will-change:transform;filter:brightness(1.08) contrast(.94) drop-shadow(0 10px 14px rgba(28,32,36,.28))}
-#nvStory .nvs-scr{position:absolute;left:18.9%;top:9.35%;width:62.2%;height:79.85%;border-radius:7.5% / 4.2%;overflow:hidden;background:#F6F7F1;font-family:Archivo,sans-serif;color:#1C2024;container-type:inline-size}
+#nvStory .nvs-scr{position:absolute;left:18.6%;top:9.05%;width:62.7%;height:80.5%;border-radius:8.5% / 4.8%;overflow:hidden;background:#F6F7F1;font-family:Archivo,sans-serif;color:#1C2024;container-type:inline-size}
 #nvStory .nvs-scr .nvs-pill{position:absolute;left:50%;top:1.6%;width:21%;height:2.7%;transform:translateX(-50%);background:#14171a;border-radius:99px;z-index:5}
 #nvStory .nvs-scr .nvs-sb{position:absolute;top:1.7%;left:7%;right:7%;display:flex;justify-content:space-between;font:700 4.4cqi "Space Grotesk";z-index:4}
 #nvStory .nvs-pg{position:absolute;inset:0;padding:16cqi 7cqi 8cqi;opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);transform:translateY(4%)}
@@ -115,6 +115,15 @@
 #nvStory .nvs-wash{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(50px) saturate(1.1);opacity:.32}
 #nvStory .nvs-grain{opacity:.1}
 #nvStory .nvs-vig,#nvStory .nvs-bar{display:none}
+#nvStory .nvs-snd{position:absolute;right:18px;bottom:18px;z-index:120;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;border:1.5px solid #1C2024;background:rgba(246,247,241,.92);color:#1C2024;font:700 13px "Space Grotesk",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#nvStory .nvs-snd svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nvStory .nvs-snd.nvs-son{background:#D4FF3A}
+#nvStory .nvs-snd .nvs-x{display:inline}#nvStory .nvs-snd.nvs-son .nvs-x{display:none}#nvStory .nvs-snd .nvs-w2{display:none}#nvStory .nvs-snd.nvs-son .nvs-w2{display:inline}
+@media (max-width:760px){#nvStory .nvs-snd{top:76px;bottom:auto;right:12px;padding:7px 11px;font-size:12px}}
+@keyframes nvs-shake{0%,100%{transform:none}10%,50%{transform:translateX(-1.2%) rotate(-.6deg)}30%,70%{transform:translateX(1.2%) rotate(.6deg)}90%{transform:translateX(-.5%)}}
+#nvStory .nvs-pic.nvs-shake img{animation:nvs-shake .55s ease-in-out}
+@media (prefers-reduced-motion:reduce){#nvStory .nvs-pic.nvs-shake img{animation:none}}
+@media (min-width:761px){#nvStory .nvs-sc .nvs-pic.nvs-phone{-webkit-mask-image:radial-gradient(ellipse 62% 56% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 62% 56% at 50% 50%,#000 78%,transparent 100%)}}
 @media (max-width:760px){#nvStory .nvs-sc .nvs-pic.nvs-full{left:50%;width:100%;height:100%}
 #nvStory .nvs-words{left:0;right:0;width:auto;top:auto;bottom:0}
 #nvStory .nvs-sc .nvs-pic,#nvStory .nvs-cw{left:50%;top:50%}
@@ -14535,7 +14544,7 @@ story.style.height=(N*110+60)+"vh";
 function wrap(h){return h.split(/(<em>.*?<\/em>[.,!?]?|\s+)/).filter(function(x){return x&&x.trim()}).map(function(x,i){return '<span style="transition-delay:'+(i*60)+'ms">'+x+'</span>'}).join(' ')}
 var tapCount=0;
 function phoneScreen(kind){
-  var h='<div class="nvs-pic"><img class="nvs-ph" src="story/img/phone.jpg" alt=""><div class="nvs-scr"><div class="nvs-pill"></div><div class="nvs-sb"><span>9:41</span><span>5G ▮</span></div>';
+  var h='<div class="nvs-pic nvs-phone"><img class="nvs-ph" src="story/img/phone.jpg" alt=""><div class="nvs-scr"><div class="nvs-pill"></div><div class="nvs-sb"><span>9:41</span><span>5G ▮</span></div>';
   if(kind==="lock"){h+='<div class="nvs-pg nvs-lock nvs-on" style="transform:none"><div class="nvs-t">9:41</div><div class="nvs-d">Monday, 6 January</div>'+
    '<div class="nvs-note" data-s=".1" style="top:22%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Avoiding the mirror lately? You\'re not the only one.</p></div></div>'+
    '<div class="nvs-note" data-s=".22" style="top:33%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Clothes you love still on the hanger? Let\'s change that.</p></div></div>'+
@@ -14575,6 +14584,19 @@ S.forEach(function(s,i){
   var b=document.createElement("i");b.innerHTML="<b></b>";bar.appendChild(b);s.bar=b.firstChild;
 });
 frame.insertAdjacentHTML("beforeend",'<div class="nvs-grain" style="z-index:99"></div>');
+// sound: a soft buzz when her phone buzzes, a chime for each Novamo notification. Browsers only allow sound after a tap, so it starts with the Sound button (or any tap on the story).
+var AC=null,sndOn=false,lastP=-9,sndBtn=document.createElement("button");
+sndBtn.type="button";sndBtn.className="nvs-snd";sndBtn.setAttribute("aria-pressed","false");
+sndBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="nvs-x" d="m16 9 5 6m0-6-5 6"/><path class="nvs-w2" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="nvs-x">Sound off</span><span class="nvs-w2">Sound on</span>';
+frame.appendChild(sndBtn);
+function sndSet(on){sndOn=on;sndBtn.classList.toggle("nvs-son",on);sndBtn.setAttribute("aria-pressed",on?"true":"false");if(on){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){sndOn=false}}}
+sndBtn.addEventListener("click",function(e){e.stopPropagation();sndSet(!sndOn);if(sndOn)ding()});
+story.addEventListener("pointerdown",function(e){if(!sndOn&&e.target!==sndBtn&&!sndBtn.contains(e.target))sndSet(true)},{passive:true});
+function tone(f,t0,d,g,type,f2){var o=AC.createOscillator(),a=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);a.gain.setValueAtTime(0,t0);a.gain.linearRampToValueAtTime(g,t0+.012);a.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(a);a.connect(AC.destination);o.start(t0);o.stop(t0+d+.02)}
+function ding(){if(!sndOn||!AC)return;var t=AC.currentTime+.01;tone(1318.5,t,.35,.09);tone(1975.5,t+.11,.5,.07)}
+function buzz(){if(!sndOn||!AC)return;var t=AC.currentTime+.01,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=320;lp.connect(AC.destination);
+  [0,.26].forEach(function(dt){var o=AC.createOscillator(),a=AC.createGain();o.type="sawtooth";o.frequency.value=150;a.gain.setValueAtTime(0,t+dt);a.gain.linearRampToValueAtTime(.16,t+dt+.02);a.gain.setValueAtTime(.16,t+dt+.17);a.gain.linearRampToValueAtTime(0,t+dt+.2);o.connect(a);a.connect(lp);o.start(t+dt);o.stop(t+dt+.22)});
+  try{if(navigator.vibrate)navigator.vibrate([170,90,170])}catch(e){}}
 function cl(x){return x<0?0:x>1?1:x}
 function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
 var cur=0,target=0,last=-1,lastTap=-1;
@@ -14585,6 +14607,9 @@ function tick(){
   var R0=story.getBoundingClientRect(); if(!story.offsetParent||R0.bottom<-innerHeight||R0.top>2*innerHeight){requestAnimationFrame(tick);return}
   cur+=(target-cur)*.24; if(Math.abs(target-cur)<.0005)cur=target;
   var p=cur, now=performance.now();
+  if(p>lastP&&lastP>-9){S.forEach(function(s,k){if(s.zoom&&s.w.indexOf("buzzed")>-1){var at=k+.3;if(lastP<at&&p>=at){buzz();s.pic.classList.remove("nvs-shake");void s.pic.offsetWidth;s.pic.classList.add("nvs-shake")}}
+    if(s.scr==="lock")s.el.querySelectorAll(".nvs-note").forEach(function(n,i){var at=k+(+n.dataset.s);if(lastP<at&&p>=at)setTimeout(ding,i*40)})})}
+  lastP=p;
   var act=Math.min(N-1,Math.floor(p));
   S.forEach(function(s,k){
     var t=p-k; // local time 0..1 while active
