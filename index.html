@@ -115,12 +115,7 @@
 #nvStory .nvs-wash{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(50px) saturate(1.1);opacity:.32}
 #nvStory .nvs-grain{opacity:.1}
 #nvStory .nvs-vig,#nvStory .nvs-bar{display:none}
-#nvStory .nvs-snd{position:absolute;right:18px;bottom:18px;z-index:120;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;border:1.5px solid #1C2024;background:rgba(246,247,241,.92);color:#1C2024;font:700 13px "Space Grotesk",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#nvStory .nvs-snd svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#nvStory .nvs-snd.nvs-son{background:#D4FF3A}
-#nvStory .nvs-snd .nvs-x{display:inline}#nvStory .nvs-snd.nvs-son .nvs-x{display:none}#nvStory .nvs-snd .nvs-w2{display:none}#nvStory .nvs-snd.nvs-son .nvs-w2{display:inline}
-@media (max-width:760px){#nvStory .nvs-snd{top:76px;bottom:auto;right:12px;padding:7px 11px;font-size:12px}}
-@keyframes nvs-shake{0%,100%{transform:none}10%,50%{transform:translateX(-1.2%) rotate(-.6deg)}30%,70%{transform:translateX(1.2%) rotate(.6deg)}90%{transform:translateX(-.5%)}}
+@media (max-width:760px){@keyframes nvs-shake{0%,100%{transform:none}10%,50%{transform:translateX(-1.2%) rotate(-.6deg)}30%,70%{transform:translateX(1.2%) rotate(.6deg)}90%{transform:translateX(-.5%)}}
 #nvStory .nvs-pic.nvs-shake img{animation:nvs-shake .55s ease-in-out}
 @media (prefers-reduced-motion:reduce){#nvStory .nvs-pic.nvs-shake img{animation:none}}
 @media (min-width:761px){#nvStory .nvs-sc .nvs-pic.nvs-phone{-webkit-mask-image:radial-gradient(ellipse 62% 56% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 62% 56% at 50% 50%,#000 78%,transparent 100%)}}
@@ -14584,19 +14579,16 @@ S.forEach(function(s,i){
   var b=document.createElement("i");b.innerHTML="<b></b>";bar.appendChild(b);s.bar=b.firstChild;
 });
 frame.insertAdjacentHTML("beforeend",'<div class="nvs-grain" style="z-index:99"></div>');
-// sound: a soft buzz when her phone buzzes, a chime for each Novamo notification. Browsers only allow sound after a tap, so it starts with the Sound button (or any tap on the story).
-var AC=null,sndOn=false,lastP=-9,sndBtn=document.createElement("button");
-sndBtn.type="button";sndBtn.className="nvs-snd";sndBtn.setAttribute("aria-pressed","false");
-sndBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="nvs-x" d="m16 9 5 6m0-6-5 6"/><path class="nvs-w2" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="nvs-x">Sound off</span><span class="nvs-w2">Sound on</span>';
-frame.appendChild(sndBtn);
-function sndSet(on){sndOn=on;sndBtn.classList.toggle("nvs-son",on);sndBtn.setAttribute("aria-pressed",on?"true":"false");if(on){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){sndOn=false}}}
-sndBtn.addEventListener("click",function(e){e.stopPropagation();sndSet(!sndOn);if(sndOn)ding()});
-story.addEventListener("pointerdown",function(e){if(!sndOn&&e.target!==sndBtn&&!sndBtn.contains(e.target))sndSet(true)},{passive:true});
+// sound: a soft buzz when her phone buzzes, a chime for each Novamo notification.
+var AC=null,sndOn=true,lastP=-9;
+// sound is always on; browsers only start audio after the visitor's first tap, click or key, so wake it then
+function sndWake(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}}
+sndWake();["pointerdown","touchstart","keydown"].forEach(function(ev){document.addEventListener(ev,sndWake,{passive:true,capture:true})});
 function tone(f,t0,d,g,type,f2){var o=AC.createOscillator(),a=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);a.gain.setValueAtTime(0,t0);a.gain.linearRampToValueAtTime(g,t0+.012);a.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(a);a.connect(AC.destination);o.start(t0);o.stop(t0+d+.02)}
-function ding(){if(!sndOn||!AC)return;var t=AC.currentTime+.01;tone(1318.5,t,.35,.09);tone(1975.5,t+.11,.5,.07)}
-function buzz(){if(!sndOn||!AC)return;var t=AC.currentTime+.01,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=320;lp.connect(AC.destination);
+function ding(){if(!sndOn||!AC||AC.state!=="running")return;var t=AC.currentTime+.01;tone(1318.5,t,.35,.09);tone(1975.5,t+.11,.5,.07)}
+function buzz(){try{if(navigator.vibrate)navigator.vibrate([170,90,170])}catch(e){}if(!sndOn||!AC||AC.state!=="running")return;var t=AC.currentTime+.01,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=320;lp.connect(AC.destination);
   [0,.26].forEach(function(dt){var o=AC.createOscillator(),a=AC.createGain();o.type="sawtooth";o.frequency.value=150;a.gain.setValueAtTime(0,t+dt);a.gain.linearRampToValueAtTime(.16,t+dt+.02);a.gain.setValueAtTime(.16,t+dt+.17);a.gain.linearRampToValueAtTime(0,t+dt+.2);o.connect(a);a.connect(lp);o.start(t+dt);o.stop(t+dt+.22)});
-  try{if(navigator.vibrate)navigator.vibrate([170,90,170])}catch(e){}}
+}
 function cl(x){return x<0?0:x>1?1:x}
 function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
 var cur=0,target=0,last=-1,lastTap=-1;
