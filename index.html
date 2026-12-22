@@ -212,8 +212,21 @@ body.nvf .cn-f { background: #F6F7F1 !important; border: 0 !important; }
 body.nvf .cn-ch button { background: #fff !important; border: 1px solid #DDDDE3 !important; box-shadow: none !important; color: #1C2024 !important; }
 body.nvf .cn-ch button[aria-pressed="true"] { background: #D4FF3A !important; border-color: #D4FF3A !important; }
 body.nvf .cn-av { background: #D4FF3A !important; box-shadow: none !important; }
-body.nvf .nvc-t:not(.dark):not(.lime) { background: #F6F7F1; box-shadow: none; }
+body.nvf .nvc-t:not(.dark):not(.lime) { background: #fff; box-shadow: 0 0 0 1px #DDDDE3; }
+body.nvf .hd-foot :is(#homeMore, .linkish) { color: #1C2024 !important; font-family: Inter, system-ui, sans-serif !important; }
 body.nvf .nvc-t .nvc-cells i:not(.f), body.nvf .nvc-t .nvc-week span:not(.on) i, body.nvf .nvc-t .nvc-bar { background: #E6E7E0; }
+/* TOP BAR + CALMER HOME (2026-12-22, Yvonne: "top line match the welcoming page"): members get the welcome top bar (one-word NOVAMO + lime bolt mark,
+   no bolt/streak pills; those live in the ring). Home shows only the coach: the ring, your body-goal card and streak boxes. */
+body.nvf header.top .logo { display: flex !important; align-items: center; gap: 8px; }
+body.nvf .side-logo { align-items: center; gap: 8px; white-space: nowrap; }
+@media (min-width: 900px) { body.nvf nav.tabs .side-logo { display: flex !important; } }
+body.nvf .side-logo .logo-mark { display: inline-block; vertical-align: middle; margin-right: 6px; }
+body.nvf nav.tabs .side-note :is(.streak-mini, .bolt-pill) { display: none !important; }
+body.nvf .logo .logo-mark, body.nvf .side-logo .logo-mark { width: 30px; height: 30px; flex: none; display: block; }
+body.nvf .logo b, body.nvf .side-logo b { font: inherit; background: none !important; padding: 0 !important; border: 0 !important; }
+body.nvf header.top :is(.bolt-pill, .streak-pill) { display: none !important; }
+@media (max-width: 420px) { body.nvf header.top .logo { font-size: 19px !important; } body.nvf .logo .logo-mark { width: 26px; height: 26px; } }
+body.nvf #homeDash > :is(#coNote, #hdSleep) { display: none !important; }
 </style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14018,6 +14031,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var hd = $("homeDash"); if (!hd || !S || !S.ageOk || !S.answers) { document.body.classList.remove("nvc-on"); document.body.classList.remove("nvf"); return; }
     var el = $("nvc"); if (!el) { el = nvcBuild(); hd.insertBefore(el, hd.firstChild); }
     document.body.classList.add("nvc-on"); document.body.classList.add("nvf");
+    try { nvLogo(true); } catch (e) {}
     var d = nvcData();
     $("nvcSay").innerHTML = nvcSay(d);
     NVC_P.forEach(function (x) { var b = el.querySelector('[data-nvc="' + x[0] + '"]'); b.classList.toggle("done", !!d.done[x[0]]); b.classList.toggle("next", d.next === x[0]); b.classList.toggle("hot", NVC.hot === x[0]); b.setAttribute("aria-label", x[1] + (d.done[x[0]] ? ", done" : d.next === x[0] ? ", next up" : "")); });
@@ -14130,8 +14144,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (v === "me") return d && d.st > 0 ? "<mark>" + d.st + (d.st === 1 ? " day" : " days") + " in a row.</mark> Look how far you've come." : "Every day you move fills in your progress. <mark>Start with today.</mark>";
     return "";
   }
+  var NV_MARK = '<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="#D4FF3A"/><path d="M35 10 16 36h13l-3 18 20-27H33z" fill="#1C2024"/></svg><b>NOVAMO</b>';
+  function nvLogo(on) { document.querySelectorAll("header.top .logo, .side-logo").forEach(function (l) { if (on && !l.hasAttribute("data-nv-old")) { l.setAttribute("data-nv-old", l.innerHTML); l.innerHTML = NV_MARK; l.setAttribute("aria-label", "Novamo"); } else if (!on && l.hasAttribute("data-nv-old")) { l.innerHTML = l.getAttribute("data-nv-old"); l.removeAttribute("data-nv-old"); } }); }
   function nvhPaint(v) {
     var on = !!(S && S.ageOk && S.answers); document.body.classList.toggle("nvf", on);
+    nvLogo(on);
     if (!on || !NVH_V[v]) return;
     var sec = $(NVH_V[v]); if (!sec) return;
     var h = sec.querySelector(":scope > .nvh");
