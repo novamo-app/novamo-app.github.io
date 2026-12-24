@@ -255,6 +255,7 @@ body.nvf .nvw-me .nvc-btn { justify-self: start; }
 /* quiz on a phone: only the count of the plan so far, not the whole list under every question (2026-12-24, simpler) */
 @media (max-width: 899px) { body #vQuiz .q-prev-list { display: none; } body #vQuiz .q-prev { padding-block: 12px; } }
 .nvk-old { text-decoration: line-through; color: var(--nk3, #80838D) !important; margin: 0 0 2px; }
+#nvc .nvb-bar{position:relative;height:8px;border-radius:99px;background:#ECEDE6;margin:8px 0 6px}#nvc .nvb-bar i{position:absolute;top:0;bottom:0;border-radius:99px;background:#D4FF3A}#nvc .nvb-bar b{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#1C2024}#nvc .nvb-s{display:block;color:#60646C;font-size:.86em;margin-top:2px}
 /* life mode chip + week tile (2026-12-24 night) */
 .nvc-who .nvc-mode { margin-left: auto; font: 600 12px/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: .02em; color: var(--nk); min-height: 32px; padding: 0 12px; border-radius: 999px; background: #fff !important; box-shadow: inset 0 0 0 1px var(--nl) !important; }
 .nvc-who .nvc-mode::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
@@ -14132,13 +14133,32 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       '<div class="nvc-t w lime"><div class="lab">Look forward</div><div class="name">Pick one goal for next month</div><p>One small goal is enough. Your week shows how it goes.</p>' + nvcBtn("Pick my goals", "gopen", "", "arrow") + '</div>';
   }
   // MEASURING GUIDE (plan step 24). Numbers stay on this phone. Waist-to-height is a rough guide only.
+  // BODY NUMBERS WITH TEEN RANGES (plan step 26). Only ranges with strong sources get a label:
+  // BMI-for-age = WHO 2007 reference 5-19 y (healthy -2 SD to +1 SD, same as coRange); waist-to-height under 0.5 (pooled teen cut-off 0.49, 2022 meta-analysis).
+  // Fat % and muscle % from home scales: teen ranges differ a lot by machine (BIA vs DXA), so they show the trend only, no label.
+  function nvbBar(x, lo, hi, a, b) { var pc = function (v) { return Math.max(0, Math.min(100, (v - a) / (b - a) * 100)); }; return '<div class="nvb-bar" aria-hidden="true"><i style="left:' + pc(lo) + '%;width:' + (pc(hi) - pc(lo)) + '%"></i><b style="left:' + pc(x) + '%"></b></div>'; }
+  function nvbTrend(f, u) { var l = coLatest(f); if (!l) return null; var now = coAvg(l.k, f), was = coAvg(key(addDays(new Date(l.k + "T12:00:00"), -7)), f); return { v: Math.round(now * 10) / 10 + u, d: was == null ? "" : (now - was >= 0.05 ? "up " : now - was <= -0.05 ? "down " : "steady") + (Math.abs(now - was) >= 0.05 ? (function (n) { return n + (u === "%" ? (n === 1 ? " point" : " points") : u); })(Math.round(Math.abs(now - was) * 10) / 10) + " in a week" : "") }; }
+  function nvbTile() {
+    var h = +(CB && CB.h) || 0, w = null, wl = null, out = [];
+    try { w = coNow("w"); wl = coLatest("waist"); } catch (e) {}
+    if (h && w && coTeen() && coAge() >= 10) {
+      var bmi = w / Math.pow(h / 100, 2), z = coZ(coSex(), coAge(), bmi), st = z < -2 ? "Below the healthy range" : z <= 1 ? "In the healthy range" : "Above the healthy range";
+      out.push('<li class="nvw-li"><b>Weight for your age and height</b>' + st + nvbBar(z, -2, 1, -3, 3) + '<span class="nvb-s">' + (z < -2 ? "Eat enough, every meal, and build strength. Please check it with a parent or doctor." : z <= 1 ? "Keep it simple: eat well, move, sleep." : "No crash diets and no skipping meals. Strength, sleep and regular meals help. A parent or doctor can check it with you.") + ' Uses the WHO teen growth reference, by your 7-day average.</span></li>');
+    }
+    if (h && wl) { var r = wl.v / h; out.push('<li class="nvw-li"><b>Waist-to-height</b>' + r.toFixed(2) + (r < 0.5 ? ", in the healthy range" : ", above 0.5") + nvbBar(r, 0.35, 0.5, 0.3, 0.7) + '<span class="nvb-s">Under 0.5 is a healthy range for most teens.</span></li>'); }
+    var f = null, m = null; try { f = nvbTrend("f", "%"); m = nvbTrend("m", "%"); } catch (e) {}
+    if (f) out.push('<li class="nvw-li"><b>Fat %</b>' + f.v + (f.d ? ", " + f.d : "") + '<span class="nvb-s">Home scales differ a lot for teens, so I watch the trend, not a label.</span></li>');
+    if (m) out.push('<li class="nvw-li"><b>Muscle %</b>' + m.v + (m.d ? ", " + m.d : "") + '<span class="nvb-s">Going up slowly is a great sign of strength work.</span></li>');
+    if (!out.length) return "";
+    return '<div class="nvc-t w"><div class="lab">Your numbers</div><ul class="nvc-list">' + out.join("") + '</ul><p>These stay on this phone. They\'re a rough guide, not a diagnosis.</p></div>';
+  }
   function nvmePanel() {
     var wl = null, h = +(CB && CB.h) || 0; try { wl = coLatest("waist"); } catch (e) {}
     var r = wl && h ? wl.v / h : null;
-    return '<div class="nvc-t w"><div class="lab">Weigh in, if you want to</div><ul class="nvc-list"><li class="nvw-li">Same time each morning, after the toilet, before you eat.</li><li class="nvw-li">Light clothes are fine. No need to take everything off.</li><li class="nvw-li">Look at the 7-day trend, not one day. Water and food make it swing.</li></ul></div>' +
+    return nvbTile() + '<div class="nvc-t w"><div class="lab">Weigh in, if you want to</div><ul class="nvc-list"><li class="nvw-li">Same time each morning, after the toilet, before you eat.</li><li class="nvw-li">Light clothes are fine. No need to take everything off.</li><li class="nvw-li">Look at the 7-day trend, not one day. Water and food make it swing.</li></ul></div>' +
       '<div class="nvc-t w"><div class="lab">Measure with a soft tape</div><ul class="nvc-list"><li class="nvw-li"><b>Waist</b>Around your belly button. Stand tall, breathe out normally, tape flat and snug, not tight.</li><li class="nvw-li"><b>Hips</b>Around the widest part of your bottom, feet together.</li><li class="nvw-li"><b>Chest</b>Around the fullest part, under your arms.</li><li class="nvw-li">Measure once a week, same day, same time.</li></ul></div>' +
       '<div class="nvc-t w"><div class="lab">Fat %</div><p>A smart scale gives a rough fat %. Use it at the same time of day, because water changes it a lot. No smart scale? Waist and height work too.</p>' +
-      (r ? '<p>Your waist-to-height: <b>' + (Math.round(r * 100) / 100) + '</b>. ' + (r < 0.5 ? "That's in the healthy range for most teens (under 0.5)." : "That's above 0.5. Strength, steady sleep and regular meals help. A parent or doctor can check it with you. Never skip meals for it.") + ' It\'s a rough guide, not a diagnosis.</p>' : '<p>Add your height and waist in Body & goal, and I\'ll show your waist-to-height, a rough guide where under 0.5 is a healthy range for most teens.</p>') +
+      (r ? "": '<p>Add your height and waist in Body & goal, and I\'ll show your waist-to-height, a rough guide where under 0.5 is a healthy range for most teens.</p>') +
       nvcBtn("Log my numbers", "me", "gh", "arrow") + '</div>' +
       '<div class="nvc-t w lime"><div class="lab">Remember</div><p>Your numbers stay on this phone. Strength, energy and how your clothes fit count as much as the scale.</p></div>';
   }
