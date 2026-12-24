@@ -14383,7 +14383,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var el = $("nvcLog"); if (!el) return; var a = nvaS(); el.innerHTML = "";
     if (!a.log.length) { var e0 = document.createElement("p"); e0.className = "nvc-msg c"; e0.textContent = "Hey! Ask me about workouts, food, sleep, stress or your day."; el.appendChild(e0); }
     a.log.slice(-12).forEach(function (m) { var b = document.createElement("p"); b.className = "nvc-msg " + (m.r === "u" ? "u" : "c"); b.textContent = m.t; el.appendChild(b); });
-    if (NVA_BUSY) { var w = document.createElement("p"); w.className = "nvc-msg c nvc-dots"; w.textContent = "Thinking"; el.appendChild(w); }
+    if (NVA_BUSY) { var w = document.createElement("p"); w.className = "nvc-msg c nvc-dots"; w.textContent = "Thinking. This can take up to 30 seconds"; el.appendChild(w); }
     el.scrollTop = el.scrollHeight;
   }
   function nvcChat(q) {
@@ -14395,11 +14395,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     a.log.push({ r: "u", t: q }); a.log = a.log.slice(-20); nvaSave(); NVA_BUSY = true; nvcLogPaint();
     var msgs = a.log.slice(-8).map(function (m) { return { role: m.r === "u" ? "user" : "assistant", content: m.t }; });
     var done = function (txt, count) { NVA_BUSY = false; var s2 = nvaS(); if (count) s2.n++; s2.log.push({ r: "c", t: txt }); s2.log = s2.log.slice(-20); nvaSave(); nvcLogPaint(); var lb = document.querySelector(".nvc-chat .lab span"); if (lb) { var l = nvcLeft(); lb.textContent = l > 0 ? l + " of " + NVA_FREE + " AI chats left today" : "AI chats done for today"; } };
-    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
     fetch(NVA_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs, device: a.dev }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); })
       .then(function (d) { clearTimeout(tm); if (d && d.care === "urgent") { done(String(d.reply || ""), false); nvcAsk(q); return; } done(String((d && d.reply) || "Hmm, I lost my words. Try again?"), !!(d && d.reply && !d.error && !d.limit)); })
-      .catch(function () { clearTimeout(tm); done("I can't reach the coach right now. Try again in a minute, or tap Checked answers in the Guide.", false); });
+      .catch(function () { clearTimeout(tm); done("The coach is slow to answer right now. Try again in a minute, or tap Checked answers in the Guide.", false); });
   }
   function nvcAsk(q) { q = String(q || "").trim(); if (q.length < 3) { toast("Type a question first"); return; } show("guide"); var i = $("ggQ"); if (i) i.value = q; try { ggAsk(q); } catch (er) {} }
   document.addEventListener("click", function (e) {
