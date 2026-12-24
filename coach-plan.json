@@ -121,6 +121,76 @@
      "status": "done"
     }
    ]
+  },
+  {
+   "name": "Part 5: See your food and your change",
+   "steps": [
+    {
+     "n": 21,
+     "title": "Plate scan: photo calories as a range",
+     "status": "later"
+    },
+    {
+     "n": 22,
+     "title": "Daily target from the goal coach, never below teen minimums",
+     "status": "done"
+    },
+    {
+     "n": 23,
+     "title": "Weekly report: weight trend, waist, strength and energy",
+     "status": "done"
+    },
+    {
+     "n": 24,
+     "title": "Measuring guide (waist, weigh-in, rough fat guide)",
+     "status": "done"
+    },
+    {
+     "n": 25,
+     "title": "Meals through the day (plate scan slots)",
+     "status": "later"
+    },
+    {
+     "n": 26,
+     "title": "Body numbers explained with teen ranges",
+     "status": "later"
+    },
+    {
+     "n": 27,
+     "title": "Food ideas: eat, make, bake, order; school lunch picks",
+     "status": "building"
+    }
+   ]
+  },
+  {
+   "name": "Part 6: A warm AI food coach",
+   "steps": [
+    {
+     "n": 30,
+     "title": "Photo meal log with calories and fat",
+     "status": "later"
+    },
+    {
+     "n": 31,
+     "title": "Kind words that are true",
+     "status": "done"
+    },
+    {
+     "n": 32,
+     "title": "Big meals still count, no guilt",
+     "status": "done"
+    },
+    {
+     "n": 33,
+     "title": "What changed because of you",
+     "status": "done"
+    },
+    {
+     "n": 34,
+     "title": "Weight is your choice",
+     "status": "done"
+    }
+   ]
   }
  ]
 }
