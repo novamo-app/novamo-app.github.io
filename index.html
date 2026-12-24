@@ -256,6 +256,8 @@ body.nvf .nvw-me .nvc-btn { justify-self: start; }
 @media (max-width: 899px) { body #vQuiz .q-prev-list { display: none; } body #vQuiz .q-prev { padding-block: 12px; } }
 .nvk-old { text-decoration: line-through; color: var(--nk3, #80838D) !important; margin: 0 0 2px; }
 #nvc .nvb-bar{position:relative;height:8px;border-radius:99px;background:#ECEDE6;margin:8px 0 6px}#nvc .nvb-bar i{position:absolute;top:0;bottom:0;border-radius:99px;background:#D4FF3A}#nvc .nvb-bar b{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#1C2024}#nvc .nvb-s{display:block;color:#60646C;font-size:.86em;margin-top:2px}
+body.nvf .onb-dots i { background: #DDDDE3; } body.nvf .onb-dots i.on { background: #1C2024; }
+body.nvf .onb { background: rgba(246,247,241,.94); }
 /* life mode chip + week tile (2026-12-24 night) */
 .nvc-who .nvc-mode { margin-left: auto; font: 600 12px/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: .02em; color: var(--nk); min-height: 32px; padding: 0 12px; border-radius: 999px; background: #fff !important; box-shadow: inset 0 0 0 1px var(--nl) !important; }
 .nvc-who .nvc-mode::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
@@ -8189,14 +8191,15 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // 2026-12-09 Yvonne: an eye button to see/check your password
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-pw-eye]"); if (!b) return; var i = $(b.getAttribute("data-pw-eye")); if (!i) return; var show = i.type === "password"; i.type = show ? "text" : "password"; b.setAttribute("aria-pressed", String(show)); b.setAttribute("aria-label", show ? "Hide password" : "Show password"); b.textContent = show ? "🙈" : "👁️"; i.focus(); });
   // ---------- APP TOUR (2026-12-09, Yvonne): after the quiz, a short skippable tour of the tabs, then Home with the Start button ----------
+  var TOUR_IC = { bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>', home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>', food: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>', guide: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>', up: '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>', user: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>' };
   var TOUR = [
-    { ic: "👋", h: "Welcome to Novamo!", p: "Quick tour? 6 taps, about 20 seconds." },
-    { t: "tabHome", ic: "🏠", h: "Home", p: "Your streak, water and check-in. Tap Start when you're ready to move." },
-    { t: "tabToday", ic: "⚡", h: "Workouts", p: "Today's plan. Tap \"Where are you today?\" and it fits where you are." },
-    { t: "tabFood", ic: "🥗", h: "Food", p: "Easy food swaps and recipes. No calorie counting." },
-    { t: "tabGuide", ic: "💬", h: "Guide", p: "Ask anything about your body, food, sleep or feelings." },
-    { t: "tabMe", ic: "📈", h: "Progress", p: "Your streak, badges, friends and rankings." },
-    { q: "[data-me-btn]", ic: "🙂", h: "Your profile", p: "Tap your picture at the top right for your profile, account and Settings." }
+    { ic: "bolt", h: "Welcome to Novamo!", p: "Quick tour? 6 taps, about 20 seconds." },
+    { t: "tabHome", ic: "home", h: "Home", p: "Your coach ring: check-in, workout, food, water, calm, sleep and Ask. Tap a part to open it." },
+    { t: "tabToday", ic: "bolt", h: "Workouts", p: "Today's plan. Tap \"Where are you today?\" and it fits where you are." },
+    { t: "tabFood", ic: "food", h: "Food", p: "Today's menu, food ideas and swaps. Smart calories, no crash diets." },
+    { t: "tabGuide", ic: "guide", h: "Guide", p: "Ask anything about your body, food, sleep or feelings." },
+    { t: "tabMe", ic: "up", h: "Progress", p: "Your streak, this week's wins, badges and friends." },
+    { q: "[data-me-btn]", ic: "user", h: "Your profile", p: "Tap your picture at the top right for your profile, account and Settings." }
   ], tourI = -1;
   function tourBlocked() { return !!document.querySelector(".move-modal:not([hidden])") || document.documentElement.classList.contains("gated") || ($("tabs") && $("tabs").hidden); }
   function tourMaybe() {
@@ -8209,7 +8212,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     document.body.classList.remove("touring");
     document.querySelectorAll(".tour-hi").forEach(function (x) { x.classList.remove("tour-hi"); });
     ["tourDim", "tourCard"].forEach(function (id) { var x = $(id); if (x) x.remove(); });
-    show("welcome"); toast(skip ? "No problem! Tap Start whenever you're ready 💪" : "You're all set! Tap Start whenever you're ready 💪");
+    show("welcome"); toast(skip ? "No problem! Tap Workout on the ring whenever you're ready." : "You're all set! Tap Workout on the ring whenever you're ready.");
   }
   function tourPaint() {
     var st = TOUR[tourI]; if (!st) { tourEnd(false); return; }
@@ -8219,7 +8222,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     document.querySelectorAll(".tour-hi").forEach(function (x) { x.classList.remove("tour-hi"); });
     var tg = st.t ? $(st.t) : st.q ? Array.prototype.filter.call(document.querySelectorAll(st.q), function (x) { return x.getBoundingClientRect().width > 0; })[0] : null, last = tourI === TOUR.length - 1;
     if (tg) tg.classList.add("tour-hi");
-    c.innerHTML = '<div class="tour-ic">' + st.ic + '</div><h3>' + st.h + '</h3><p>' + st.p + '</p>' +
+    c.innerHTML = '<div class="tour-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (TOUR_IC[st.ic] || "") + '</svg></div><h3>' + st.h + '</h3><p>' + st.p + '</p>' +
       '<div class="tour-acts"><div class="tour-dots">' + TOUR.map(function (_, k) { return '<i class="' + (k === tourI ? "on" : "") + '"></i>'; }).join("") + '</div>' +
       '<div class="qnav" style="margin:0"><button class="linkish" type="button" data-tour="skip">Skip</button><button class="btn" type="button" data-tour="next">' + (tourI === 0 ? "Show me" : last ? "Done" : "Next") + '</button></div></div>';
     var r = tg ? tg.getBoundingClientRect() : null, H = window.innerHeight;
@@ -12589,7 +12592,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     S.profile = p; S.onbDone = 1; delete S.nickQ;
     if (FB && FB.user) { S.news = !!($("onbNews") && $("onbNews").checked); S.newsAsked = 1; }
     save(); onbClose(); profRender(); FR.pushed = ""; frPushProfile(); frPaint(); if (typeof statsPush === "function") statsPush(true);
-    toast("Hi " + p.nick + "! Let's move 💚");
+    toast("Hi " + p.nick + "! Let's move.");
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-onb],[data-onbav],[data-onbcol],[data-copyh],[data-inv]"); if (!b) return;
@@ -14600,7 +14603,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     });
   }
   var NVX_Q = 0;
-  if (window.MutationObserver) new MutationObserver(function () { if (NVX_Q || !document.body.classList.contains("nvf")) return; NVX_Q = requestAnimationFrame(function () { NVX_Q = 0; ["vToday", "vFood", "vGuide", "vMe", "vProfile", "vCheckin", "homeDash"].forEach(function (id) { var el = $(id); if (el && el.getClientRects().length) nvxScan(el); }); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  if (window.MutationObserver) new MutationObserver(function () { if (NVX_Q || !document.body.classList.contains("nvf")) return; NVX_Q = requestAnimationFrame(function () { NVX_Q = 0; ["vToday", "vFood", "vGuide", "vMe", "vProfile", "vCheckin", "homeDash", "onb"].forEach(function (id) { var el = $(id); if (el && el.getClientRects().length) nvxScan(el); }); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
   window.__nvh = function (v) { try { nvhPaint(v); if (v === "welcome") nvxScan($("homeDash")); } catch (e) {} };
   window.__coNote = coNote;
   if ($("coBack")) $("coBack").addEventListener("click", function () { show("welcome"); });
