@@ -251,6 +251,8 @@ body.nvf .nvw-me { background: #fff; border: 1px solid var(--nl, #DDDDE3); borde
 body.nvf .nvw-me .lab { font: 600 11px/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #60646C; }
 body.nvf .nvw-me p { margin: 0; color: #60646C; font-size: 14px; }
 body.nvf .nvw-me .nvc-btn { justify-self: start; }
+/* quiz on a phone: only the count of the plan so far, not the whole list under every question (2026-12-24, simpler) */
+@media (max-width: 899px) { body #vQuiz .q-prev-list { display: none; } body #vQuiz .q-prev { padding-block: 12px; } }
 /* life mode chip + week tile (2026-12-24 night) */
 .nvc-who .nvc-mode { margin-left: auto; font: 600 12px/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: .02em; color: var(--nk); min-height: 32px; padding: 0 12px; border-radius: 999px; background: #fff !important; box-shadow: inset 0 0 0 1px var(--nl) !important; }
 .nvc-who .nvc-mode::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
@@ -14301,7 +14303,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     return el;
   }
   function nvcPaint(pop) {
-    var hd = $("homeDash"); if (!hd || !S || !S.ageOk || !S.answers) { document.body.classList.remove("nvc-on"); document.body.classList.remove("nvf"); return; }
+    var hd = $("homeDash"); if (!hd || !S || !S.ageOk || !S.answers) { document.body.classList.remove("nvc-on"); if (!($("vQuiz") && !$("vQuiz").hidden)) document.body.classList.remove("nvf"); return; }
     var el = $("nvc"); if (!el) { el = nvcBuild(); hd.insertBefore(el, hd.firstChild); }
     document.body.classList.add("nvc-on"); document.body.classList.add("nvf");
     try { nvLogo(true); } catch (e) {}
@@ -14460,7 +14462,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   var NV_MARK = '<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="#D4FF3A"/><path d="M35 10 16 36h13l-3 18 20-27H33z" fill="#1C2024"/></svg><b>NOVAMO</b>';
   function nvLogo(on) { document.querySelectorAll("header.top .logo, .side-logo").forEach(function (l) { if (on && !l.hasAttribute("data-nv-old")) { l.setAttribute("data-nv-old", l.innerHTML); l.innerHTML = NV_MARK; l.setAttribute("aria-label", "Novamo"); } else if (!on && l.hasAttribute("data-nv-old")) { l.innerHTML = l.getAttribute("data-nv-old"); l.removeAttribute("data-nv-old"); } }); }
   function nvhPaint(v) {
-    var on = !!(S && S.ageOk && S.answers); document.body.classList.toggle("nvf", on);
+    var on = !!(S && S.ageOk && S.answers) || v === "quiz"; document.body.classList.toggle("nvf", on); // the quiz gets the welcome theme top bar too, also for new visitors
     nvLogo(on);
     if (!on || !NVH_V[v]) return;
     var sec = $(NVH_V[v]); if (!sec) return;
