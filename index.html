@@ -14147,7 +14147,6 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // GOALS FOR EVERY AREA (plan step 7): one small goal for sleep, move days, mood, a skill and school balance. Kept in S.nvg.
   var NVG = [
     ["sleep", "Sleep", [["8", "8 hours a night"], ["9", "9 hours a night"], ["10", "10 hours a night"]]],
-    ["wake", "School-day wake-up", [["6", "6:00"], ["6.5", "6:30"], ["7", "7:00"], ["7.5", "7:30"]]],
     ["days", "Move days", [["3", "3 days a week"], ["4", "4 days a week"], ["5", "5 days a week"]]],
     ["mood", "Mood", [["calm", "One calm minute a day"], ["ci", "Check in every day"]]],
     ["skill", "A skill", [["push", "10 push-ups in a row"], ["run", "Run 2 km without stopping"], ["toes", "Touch your toes"], ["plank", "Hold a 1-minute plank"]]],
@@ -14155,19 +14154,19 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   ];
   function nvgGet() { return (S && S.nvg) || {}; }
   // routine (plan step 11): wake-up time + sleep goal = bedtime; 30 minutes before it, phone away and wind down
-  function nvgBed() { var G = nvgGet(); if (!G.wake) return null; var sl = +(G.sleep || 9), t = (+G.wake - sl + 24) % 24, f = function (x) { x = (x + 24) % 24; var h = Math.floor(x), m = Math.round((x - h) * 60); if (m === 60) { h = (h + 1) % 24; m = 0; } var ap = h >= 12 ? "pm" : "am", h12 = h % 12 || 12; return h12 + ":" + (m < 10 ? "0" : "") + m + " " + ap; }; return { bed: f(t), wind: f(t - 0.5), sl: sl }; }
+  function nvgBed() { var w = null; try { w = wdPlan(); } catch (e) {} if (!w) return null; var f = function (m) { m = ((m % 1440) + 1440) % 1440; var h = Math.floor(m / 60), mi = m % 60, ap = h >= 12 ? "pm" : "am"; return (h % 12 || 12) + ":" + (mi < 10 ? "0" : "") + mi + " " + ap; }; return { bed: f(w.bed), wind: f(w.start), sl: w.hrs }; } // one bedtime plan: the Wind down plan (S.wind)
   function nvgLabel(a, v) { var r = NVG.filter(function (x) { return x[0] === a; })[0]; if (!r) return ""; var o = r[2].filter(function (x) { return x[0] === v; })[0]; return o ? o[1] : ""; }
   function nvgPanel() {
     var G = nvgGet();
     return NVG.map(function (r) { return '<div class="nvc-t w"><div class="lab">' + r[1] + (G[r[0]] ? ' <span class="nvc-tag">Set</span>' : "") + '</div><div class="nvg-row">' + r[2].map(function (o) { var on = G[r[0]] === o[0]; return '<button type="button" class="nvg-ch' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-nvc-do="g:' + r[0] + ':' + o[0] + '">' + o[1] + '</button>'; }).join("") + '</div>' +
-      (r[0] === "wake" && nvgBed() ? '<p>Bedtime for ' + nvgBed().sl + ' hours of sleep: <b>' + nvgBed().bed + '</b>. Phone away and wind down at ' + nvgBed().wind + '.</p>' : "") +
+      (r[0] === "sleep" ? (nvgBed() ? '<p>Bedtime plan: in bed by <b>' + nvgBed().bed + '</b>, wind down at ' + nvgBed().wind + '.</p>' : "") + nvcBtn(nvgBed() ? "Change bedtime plan" : "Set my bedtime plan", "wind", "gh", "moon") : "") +
       (r[0] === "skill" && G.skill ? (G.skillDone && G.skillDone[G.skill] ? '<p>You did it on ' + new Date(G.skillDone[G.skill] + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" }) + '. Pick the next one when you\'re ready.</p>' : nvcBtn("I did it!", "gdone", "gh", "check")) : "") + '</div>'; }).join("") +
       '<div class="nvc-t w"><div class="lab">How it works</div><p>Pick one small goal for each part of your life, or just one. Tap again to clear it. Your week shows how you did.</p></div>';
   }
   function nvgWeek(a) { // lines for the week panel
     var G = nvgGet(), L = [];
     if (G.sleep) { var n = a.sl.filter(function (x) { return x >= +G.sleep; }).length; L.push([nvgLabel("sleep", G.sleep), n + " of 7 nights", n >= 5]); }
-    if (G.wake && nvgBed()) L.push(["Bedtime", nvgBed().bed, false]);
+    if (nvgBed()) L.push(["Bedtime", nvgBed().bed, false]);
     if (G.days) L.push([nvgLabel("days", G.days), a.moved + " of " + G.days + " days", a.moved >= +G.days]);
     if (G.mood === "calm") L.push([nvgLabel("mood", "calm"), a.calm + " of 7 days", a.calm >= 5]);
     if (G.mood === "ci") L.push([nvgLabel("mood", "ci"), a.ci + " of 7 days", a.ci >= 5]);
@@ -14273,7 +14272,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     }
     if (k === "sleep") {
       var bd = nvgBed();
-      return (bd ? '<div class="nvc-t w lime"><div class="lab">Tonight</div><div class="name">In bed by ' + bd.bed + '</div><p>Wind down and put the phone away at ' + bd.wind + '. That gives you ' + bd.sl + ' hours before your alarm.</p></div>' : '<div class="nvc-t w"><div class="lab">Your bedtime</div><p>Tell me when you wake up for school, and I\'ll work out your bedtime.</p>' + nvcBtn("Set my wake-up time", "gopen", "gh") + '</div>') +
+      return (bd ? '<div class="nvc-t w lime"><div class="lab">Tonight</div><div class="name">In bed by ' + bd.bed + '</div><p>Wind down and put the phone away at ' + bd.wind + '. That gives you ' + bd.sl + ' hours before your alarm.</p></div>' : '<div class="nvc-t w"><div class="lab">Your bedtime</div><p>Tell me when you wake up for school, and I\'ll work out your bedtime.</p>' + nvcBtn("Set my bedtime plan", "wind", "gh", "moon") + '</div>') +
         '<div class="nvc-t w"><div class="lab">Last night ' + tag(d.done.sleep, "Added") + '</div><div class="val">' + (d.sl !== null ? hrsTxt(d.sl) : "Not added") + '</div>' + nvcSleepBars() + '<p>Teens need 8 to 10 hours.</p><div class="nvc-row">' + nvcBtn(d.done.sleep ? "Fix my sleep" : "Add last night", "sleep", "", "plus") + nvcBtn("Wind down tonight", "wind", "gh", "moon") + '</div></div>';
     }
     if (k === "coach") {
@@ -14282,7 +14281,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     }
     // all of today (laptop default + tap on the centre)
     var W7 = nvwSpan(6, 0);
-    return '<button class="nvc-t w nvc-wk" type="button" data-nvc-open="week"><div class="lab">Your week</div><div class="val">' + W7.moved + '<small>of 7 days moved</small></div><p>Wins, what changed, and next week\'s aim.</p></button>' + '<button class="nvc-t" type="button" data-nvc-open="goals"><div class="lab">My goals</div><div class="val">' + Object.keys(nvgGet()).filter(function (x) { return x !== "skillDone"; }).length + '<small>/6 set</small></div><p>Sleep, wake-up, moving, mood, a skill, school.</p></button>' + NVC_P.map(function (x) { var pk = nvcPeek(x[0], d); return '<button class="nvc-t' + (x[0] === "coach" ? " w" : "") + '" type="button" data-nvc-open="' + x[0] + '"><div class="lab">' + x[1] + ' ' + tag(d.done[x[0]]) + '</div><div class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></div><p>' + esc(pk[2]) + '</p></button>'; }).join("");
+    return '<button class="nvc-t w nvc-wk" type="button" data-nvc-open="week"><div class="lab">Your week</div><div class="val">' + W7.moved + '<small>of 7 days moved</small></div><p>Wins, what changed, and next week\'s aim.</p></button>' + '<button class="nvc-t" type="button" data-nvc-open="goals"><div class="lab">My goals</div><div class="val">' + Object.keys(nvgGet()).filter(function (x) { return x !== "skillDone"; }).length + '<small>/5 set</small></div><p>Sleep, moving, mood, a skill, school.</p></button>' + NVC_P.map(function (x) { var pk = nvcPeek(x[0], d); return '<button class="nvc-t' + (x[0] === "coach" ? " w" : "") + '" type="button" data-nvc-open="' + x[0] + '"><div class="lab">' + x[1] + ' ' + tag(d.done[x[0]]) + '</div><div class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></div><p>' + esc(pk[2]) + '</p></button>'; }).join("");
   }
   function nvcCore(k, d) {
     var pk = nvcPeek(k, d), all = !k;
@@ -14436,7 +14435,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "wind") calmOpen("wind");
     else if (a && a.indexOf("mode:") === 0) { var mk = a.slice(5); nvmSet(mk); NVC.open = ""; nvcPaint(true); toast(mk === "normal" ? "Back to your usual plan" : NVM[mk][0] + " is on. Your plan changed to fit."); try { hdPaint(); } catch (er) {} }
     else if (a === "share") nvwShare();
-    else if (a && a.indexOf("g:") === 0) { var gp = a.split(":"); S.nvg = S.nvg || {}; if (S.nvg[gp[1]] === gp[2]) delete S.nvg[gp[1]]; else S.nvg[gp[1]] = gp[2]; save(); nvcPaint(); }
+    else if (a && a.indexOf("g:") === 0) { var gp = a.split(":"); S.nvg = S.nvg || {}; if (S.nvg[gp[1]] === gp[2]) delete S.nvg[gp[1]]; else { S.nvg[gp[1]] = gp[2]; if (gp[1] === "sleep") { try { if (wdRange().indexOf(+gp[2]) >= 0) { S.wind = S.wind || {}; S.wind.hrs = +gp[2]; } } catch (er) {} } } save(); nvcPaint(); }
     else if (a === "gdone") { S.nvg = S.nvg || {}; S.nvg.skillDone = S.nvg.skillDone || {}; S.nvg.skillDone[S.nvg.skill] = todayKey(); save(); toast("You did it! That's a real win."); nvcPaint(); }
     else if (a === "gopen") nvcOpen("goals");
     else if (a === "fsk") { S.fsk = S.fsk || {}; S.fsk[nvfSkill()[0]] = todayKey(); save(); toast("Nice. That's a real food skill."); nvcPaint(); }
