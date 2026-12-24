@@ -14115,6 +14115,22 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { toast("Copied. Paste it in a message."); }, function () { toast("Couldn't copy. Try again."); });
     else toast("Sharing isn't available here.");
   }
+  // FOOD SKILL OF THE WEEK (plan step 15): one small skill a week, canteen picks and workout snacks. "I tried it" is kept in S.fsk.
+  var NVF_SK = [
+    ["plate", "Build a good plate", ["Half the plate veg or fruit.", "A palm of protein: egg, fish, chicken, tofu or beans.", "A fist of rice, noodles or bread."]],
+    ["canteen", "Pick well at the school canteen", ["Pick: rice with grilled chicken or fish and veg, soup noodles, fruit.", "Go easy on: fried snacks, sweet drinks, sauces on everything.", "Skip a meal? No. Eat something, even a small plate."]],
+    ["snack", "Snack before and after a workout", ["1 to 2 hours before: banana, toast or a small rice ball.", "After: milk, yogurt, an egg or a sandwich.", "Water before, during and after."]],
+    ["drink", "Drink smarter", ["Water first, every meal.", "Bubble tea? Ask for 25% sugar.", "Energy drinks aren't made for teens. Sleep is the real power-up."]],
+    ["breakfast", "Never skip breakfast", ["Quick picks: eggs and toast, oats with milk, peanut butter bread.", "Add a fruit if you can.", "Breakfast helps you focus in class."]],
+    ["label", "Read a food label", ["Look at sugar per serving: 5 g is about one teaspoon.", "Check the serving size: a pack can be 2 servings.", "More protein and fibre keeps you full longer."]],
+    ["out", "Order smart when eating out", ["Grilled, steamed or soup instead of deep-fried.", "Share the fries, keep the burger.", "Water or plain tea instead of soda."]],
+    ["cook", "Cook one easy thing", ["Scrambled eggs: 2 eggs, a pan, low heat, keep stirring.", "Add a handful of veg or a slice of cheese.", "Ask a grown-up the first time you use the stove."]]
+  ];
+  function nvfSkill() { var w = Math.floor((Date.now() - new Date(2026, 0, 5).getTime()) / 604800000); return NVF_SK[((w % NVF_SK.length) + NVF_SK.length) % NVF_SK.length]; }
+  function nvfTile() {
+    var k = nvfSkill(), tried = S.fsk && S.fsk[k[0]];
+    return '<div class="nvc-t w"><div class="lab">Food skill this week ' + (tried ? '<span class="nvc-tag">Tried</span>' : "") + '</div><div class="name">' + k[1] + '</div><ul class="nvc-list">' + k[2].map(function (x) { return '<li class="nvw-li">' + x + '</li>'; }).join("") + '</ul>' + (tried ? "" : nvcBtn("I tried it", "fsk", "", "check")) + '</div>';
+  }
   // KIND COMEBACK (plan step 17): moved before, but not in the last 3 days -> no catching up, a 5-minute start counts.
   function nvcBack() { var st = 0; for (var i = 1; i <= 3; i++) if (moved(key(addDays(new Date(), -i)))) return false; for (var j = 4; j <= 60; j++) if (moved(key(addDays(new Date(), -j)))) { st = j; break; } return st ? st - 1 : false; }
   function nvcData() {
@@ -14197,7 +14213,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       var m = []; try { m = coMenu(); } catch (e) {}
       return '<div class="nvc-t w"><div class="lab">Today\'s menu <span>Smart calories, no crash diets</span></div><ul class="nvc-list">' + m.map(function (x) { return '<li><b>' + esc(nvcNoEmo(x[1])) + '</b>' + esc(nvcNoEmo(x[2])) + '</li>'; }).join("") + '</ul>' + nvcBtn("Another menu idea", "menu", "gh") + '</div>' +
         '<div class="nvc-t lime"><div class="lab">Good plate? ' + tag(d.done.food, "Logged") + '</div><div class="name">' + (d.done.food ? "Logged. Nice work." : "Half veg, a palm of protein, a fist of rice.") + '</div>' + (d.done.food ? "" : nvcBtn("I ate a good plate", "plate", "", "check")) + '</div>' +
-        '<div class="nvc-t"><div class="lab">Craving something?</div><p>Tell me why, and get a 10-minute plan. No guilt.</p>' + nvcBtn("Help me", "crave", "gh") + '</div>' +
+        '<div class="nvc-t"><div class="lab">Craving something?</div><p>Tell me why, and get a 10-minute plan. No guilt.</p>' + nvcBtn("Help me", "crave", "gh") + '</div>' + nvfTile() +
         '<div class="nvc-t w"><div class="lab">More food</div><p>Recipes, Menu Hacks and swaps.</p>' + nvcBtn("Open Food", "food", "gh", "arrow") + '</div>';
     }
     if (k === "water") {
@@ -14373,6 +14389,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "wind") calmOpen("wind");
     else if (a && a.indexOf("mode:") === 0) { var mk = a.slice(5); nvmSet(mk); NVC.open = ""; nvcPaint(true); toast(mk === "normal" ? "Back to your usual plan" : NVM[mk][0] + " is on. Your plan changed to fit."); try { hdPaint(); } catch (er) {} }
     else if (a === "share") nvwShare();
+    else if (a === "fsk") { S.fsk = S.fsk || {}; S.fsk[nvfSkill()[0]] = todayKey(); save(); toast("Nice. That's a real food skill."); nvcPaint(); }
     else if (a === "modeopen") nvcOpen("mode", $("nvcMode"));
     else if (a === "me") show("me");
     else if (a === "guide") { var qv = $("nvcQ") && $("nvcQ").value.trim(); if (qv.length >= 3) nvcAsk(qv); else show("guide"); }
