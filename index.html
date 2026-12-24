@@ -14173,6 +14173,40 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var k = nvfSkill(), tried = S.fsk && S.fsk[k[0]];
     return '<div class="nvc-t w"><div class="lab">Food skill this week ' + (tried ? '<span class="nvc-tag">Tried</span>' : "") + '</div><div class="name">' + k[1] + '</div><ul class="nvc-list">' + k[2].map(function (x) { return '<li class="nvw-li">' + x + '</li>'; }).join("") + '</ul>' + (tried ? "" : nvcBtn("I tried it", "fsk", "", "check")) + '</div>';
   }
+  // FOOD IDEAS (plan step 27): what to eat, make, bake or order, and school lunch picks. No ordering buttons (Yvonne 12-16).
+  var NVI = [
+    ["eat", "Eat", "Ready in 2 minutes, no cooking.", [
+      ["Yogurt bowl", "Plain yogurt, a fruit and a spoon of oats or nuts."],
+      ["Peanut butter toast", "Wholegrain bread, peanut butter, banana slices."],
+      ["Egg and fruit box", "2 boiled eggs, an apple and a few crackers."],
+      ["Milk and cheese snack", "A glass of milk, cheese and wholegrain crackers."]]],
+    ["make", "Make", "10 to 15 minutes on the stove. Ask a grown-up the first time.", [
+      ["Egg fried rice", "Yesterday's rice, 2 eggs, frozen peas and corn, a little soy sauce."],
+      ["Tomato egg noodles", "Noodles in soup with tomato, egg and greens."],
+      ["Chicken wrap", "Wrap, cooked chicken or tuna, lettuce, cucumber, a little mayo."],
+      ["Overnight oats", "Oats and milk in a jar, fruit on top. Make it at night, eat it at breakfast."]]],
+    ["bake", "Bake", "Oven food. A grown-up helps with the hot tray.", [
+      ["Banana oat muffins", "2 ripe bananas, 2 eggs, 1.5 cups oats, cinnamon. 180°C for about 20 minutes. Sweet without much sugar."],
+      ["Egg muffins", "Eggs, chopped veg and cheese in a muffin tray. 180°C for 15 to 20 minutes. Good for school mornings."],
+      ["Tray chicken and sweet potato", "Chicken pieces, sweet potato cubes, a little oil and pepper. 200°C for about 30 minutes."],
+      ["Oat cookies, less sugar", "Oats, banana, peanut butter, a few chocolate chips. A treat you made yourself."]]],
+    ["order", "Order", "Takeaway, food court or eating out.", [
+      ["Chicken rice", "Steamed or roasted chicken, add a side of veg, water to drink."],
+      ["Yong tau foo or fish soup", "Soup with veg, tofu and fish. Warm, filling and light."],
+      ["Mixed rice", "Half the plate veg, one protein, go easy on deep-fried and extra gravy."],
+      ["Burger meal", "Grilled chicken burger, share the fries, water or plain tea instead of soda."]]]
+  ];
+  var NVI_T = "eat";
+  function nviPanel() {
+    var t = NVI.filter(function (x) { return x[0] === NVI_T; })[0] || NVI[0];
+    return '<div class="nvc-t w"><div class="lab">What kind of food?</div><div class="nvg-row">' + NVI.map(function (x) { var on = x[0] === t[0]; return '<button type="button" class="nvg-ch' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-nvc-do="it:' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div><p>' + t[2] + '</p></div>' +
+      t[3].map(function (x) { return '<div class="nvc-t"><div class="lab">' + t[1] + '</div><div class="name">' + x[0] + '</div><p>' + x[1] + '</p></div>'; }).join("") +
+      '<div class="nvc-t w"><div class="lab">School lunch</div><ul class="nvc-list">' +
+        '<li class="nvw-li"><b>At the canteen</b>Rice with grilled or steamed chicken or fish and veg, soup noodles, or fruit. Go easy on fried snacks and sweet drinks.</li>' +
+        '<li class="nvw-li"><b>Packed from home</b>A wrap, a rice box with egg and veg, or a sandwich with fruit and milk.</li>' +
+        '<li class="nvw-li"><b>Thinking of skipping?</b>Don\'t. Eat the best plate there, even a small one. Skipping lunch makes you hungrier later and harder to focus in class.</li></ul>' +
+        '<p>If eating often feels stressful, or you don\'t want to eat, tell a grown-up you trust.</p></div>';
+  }
   // GOALS FOR EVERY AREA (plan step 7): one small goal for sleep, move days, mood, a skill and school balance. Kept in S.nvg.
   var NVG = [
     ["sleep", "Sleep", [["8", "8 hours a night"], ["9", "9 hours a night"], ["10", "10 hours a night"]]],
@@ -14271,6 +14305,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (k === "goals") return nvgPanel();
     if (k === "month") return nvmoPanel();
     if (k === "measure") return nvmePanel();
+    if (k === "ideas") return nviPanel();
     var why = k === "move" && S.answers && typeof WHY_L !== "undefined" && WHY_L[S.answers.why] ? '<div class="nvc-t w"><div class="lab">Why you move</div><div class="name">' + esc(WHY_L[S.answers.why]) + '</div><p>You picked this in your quiz. On hard days, this is what it\'s for.</p></div>' : "";
     return nvmTile(k, d) + nvcPanel2(k, d) + why;
   }
@@ -14294,7 +14329,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
         '<div class="nvc-t lime"><div class="lab">Good plate? ' + tag(d.done.food, "Logged") + '</div><div class="name">' + (d.done.food ? "Logged. Nice work." : "Half veg, a palm of protein, a fist of rice.") + '</div>' + (d.done.food ? "" : nvcBtn("I ate a good plate", "plate", "", "check")) + '</div>' +
         '<div class="nvc-t"><div class="lab">Craving something?</div><p>Tell me why, and get a 10-minute plan. No guilt.</p>' + nvcBtn("Help me", "crave", "gh") + '</div>' + nvfTile() +
         '<div class="nvc-t w"><div class="lab">Big meal or party today? ' + (S.big === d.tk ? '<span class="nvc-tag">Logged</span>' : "") + '</div><p>' + (S.big === d.tk ? "Enjoy it. Tomorrow is a normal day: normal breakfast, no skipping meals." : "Buffets, birthdays and festivals happen. One big meal doesn't undo your week. No guilt, and no skipping meals tomorrow.") + '</p>' + (S.big === d.tk ? "" : nvcBtn("I had a big meal", "big", "gh")) + '</div>' +
-        '<div class="nvc-t w"><div class="lab">More food</div><p>Recipes, Menu Hacks and swaps.</p>' + nvcBtn("Open Food", "food", "gh", "arrow") + '</div>';
+        '<div class="nvc-t w"><div class="lab">Food ideas</div><p>What to eat, make, bake or order, and school lunch picks.</p>' + nvcBtn("Food ideas", "ideaopen", "", "arrow") + '</div>' + '<div class="nvc-t w"><div class="lab">More food</div><p>Recipes, Menu Hacks and swaps.</p>' + nvcBtn("Open Food", "food", "gh", "arrow") + '</div>';
     }
     if (k === "water") {
       var cells = ""; for (var i = 0; i < Math.max(d.cupG, d.cups); i++) cells += '<i class="' + (i < d.cups ? "f" : "") + '"></i>';
@@ -14324,7 +14359,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     return '<span class="lab">' + (all ? "Today" : esc(NVC_P.filter(function (x) { return x[0] === k; })[0][1])) + '</span><span class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></span><span class="sub">' + (all ? "parts done" : esc(pk[2])) + '</span>' + (all ? '<span class="pbar"><s style="width:' + Math.round(d.n / 6 * 100) + '%"></s></span>' : "");
   }
   function nvcZoomHtml(k, d) {
-    var nm = k === "mode" ? "What kind of day?" : k === "week" ? "Your week" : k === "goals" ? "My goals" : k === "month" ? "Your month" : k === "measure" ? "How to measure" : k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
+    var nm = k === "mode" ? "What kind of day?" : k === "week" ? "Your week" : k === "goals" ? "My goals" : k === "month" ? "Your month" : k === "measure" ? "How to measure" : k === "ideas" ? "Food ideas" : k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
     return '<div class="nvc-zh"><button class="nvc-back' + (k ? "" : " nvc-ph") + '" type="button" data-nvc-back>' + nvcI("back") + (k ? "Ring" : "Back") + '</button><h3>' + nm + '</h3></div><div class="nvc-bento">' + nvcPanel(k, d) + '</div>';
   }
   function nvcBuild() {
@@ -14473,6 +14508,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "share") nvwShare();
     else if (a === "monthopen") nvcOpen("month");
     else if (a === "measopen") nvcOpen("measure");
+    else if (a === "ideaopen") nvcOpen("ideas");
+    else if (a && a.indexOf("it:") === 0) { NVI_T = a.slice(3); nvcPaint(); }
     else if (a === "big") { S.big = todayKey(); save(); toast("Logged. One big meal doesn't undo your week."); nvcPaint(); }
     else if (a === "kind") { NVK_I++; nvcPaint(); }
     else if (a && a.indexOf("g:") === 0) { var gp = a.split(":"); S.nvg = S.nvg || {}; if (S.nvg[gp[1]] === gp[2]) delete S.nvg[gp[1]]; else { S.nvg[gp[1]] = gp[2]; if (gp[1] === "sleep") { try { if (wdRange().indexOf(+gp[2]) >= 0) { S.wind = S.wind || {}; S.wind.hrs = +gp[2]; } } catch (er) {} } } save(); nvcPaint(); }
