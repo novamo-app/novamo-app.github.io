@@ -242,6 +242,11 @@ body.nvf .nvc-msg.c { background: #F6F7F1; box-shadow: inset 0 0 0 1px #DDDDE3; 
 
 .nvc-list li.nvw-li { display: block; }
 .nvw-top .nvc-bars span.hit { background: var(--nlime); box-shadow: inset 0 0 0 1px rgba(11,18,32,.25); }
+.nvg-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.nvg-ch { min-height: 40px; padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--nl); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; color: var(--nk); text-align: left; }
+#nvc .nvg-ch.on { background: var(--nlime) !important; box-shadow: inset 0 0 0 1px rgba(11,18,32,.3) !important; color: var(--nk) !important; }
+.nvc-list li.nvg-li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.nvg-li b { font-size: 13px; white-space: nowrap; color: var(--nk2); } .nvg-li b.hit { color: var(--nk); background: var(--nlime); padding: 1px 6px; border-radius: 6px; }
 /* life mode chip + week tile (2026-12-24 night) */
 .nvc-who .nvc-mode { margin-left: auto; font: 600 12px/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: .02em; color: var(--nk); min-height: 32px; padding: 0 12px; border-radius: 999px; background: #fff !important; box-shadow: inset 0 0 0 1px var(--nl) !important; }
 .nvc-who .nvc-mode::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
@@ -14073,7 +14078,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function nvwData() {
     var a = nvwSpan(6, 0), b = nvwSpan(13, 7), wins = [], ch = [];
     if (a.moved) wins.push("You moved on " + a.moved + (a.moved === 1 ? " day" : " days") + ", " + a.mins + " minutes in all.");
-    if (a.sl8) wins.push("You slept 8 hours or more on " + a.sl8 + (a.sl8 === 1 ? " night." : " nights."));
+    var sg = +(nvgGet().sleep || 8); a.sl8 = a.sl.filter(function (x) { return x >= sg; }).length; b.sl8 = b.sl.filter(function (x) { return x >= sg; }).length;
+    if (nvgGet().skill && nvgGet().skillDone && nvgGet().skillDone[nvgGet().skill] && nvgGet().skillDone[nvgGet().skill] >= key(addDays(new Date(), -6))) wins.push("You hit a new skill: " + nvgLabel("skill", nvgGet().skill).toLowerCase() + ".");
+    if (a.sl8) wins.push("You slept " + sg + " hours or more on " + a.sl8 + (a.sl8 === 1 ? " night." : " nights."));
     if (a.water) wins.push("You hit your water goal on " + a.water + (a.water === 1 ? " day." : " days."));
     if (a.plate) wins.push("You ate a good plate on " + a.plate + (a.plate === 1 ? " day." : " days."));
     if (a.calm) wins.push("You took a calm minute on " + a.calm + (a.calm === 1 ? " day." : " days."));
@@ -14081,11 +14088,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var st = streak(); if (st >= 3) wins.push(st + " days in a row right now.");
     var cmp = function (x, y, txt) { if (x > y) ch.push("<mark>" + (x - y) + " more</mark> " + txt + " than last week."); };
     cmp(a.moved, b.moved, a.moved - b.moved === 1 ? "day moved" : "days moved");
-    cmp(a.sl8, b.sl8, a.sl8 - b.sl8 === 1 ? "night of 8+ hours of sleep" : "nights of 8+ hours of sleep");
+    cmp(a.sl8, b.sl8, a.sl8 - b.sl8 === 1 ? "night of " + sg + "+ hours of sleep" : "nights of " + sg + "+ hours of sleep");
     cmp(a.water, b.water, a.water - b.water === 1 ? "water goal day" : "water goal days");
     cmp(a.plate, b.plate, a.plate - b.plate === 1 ? "good-plate day" : "good-plate days");
     if (a.mins > b.mins && b.mins > 0) ch.push("<mark>" + Math.round((a.mins - b.mins) / b.mins * 100) + "% more</mark> minutes moving than last week.");
-    var aim = a.moved < 3 ? ["Move on " + Math.min(3, a.moved + 1) + (a.moved === 0 ? " day" : " days"), "Small and steady beats big and rare."] : a.sl8 < 4 ? ["Sleep 8+ hours on 4 nights", "More sleep makes every workout easier."] : a.water < 4 ? ["Hit your water goal on 4 days", "Keep a bottle in your school bag."] : a.moved < 5 ? ["Move on " + (a.moved + 1) + " days", "One more day than this week."] : ["Keep this week's rhythm", "You're doing the hard part already."];
+    var gd = +(nvgGet().days || 0);
+    var aim = gd && a.moved < gd ? ["Move on " + gd + " days", "That's your goal. Pick the days now and it's easier."] : a.moved < 3 ? ["Move on " + Math.min(3, a.moved + 1) + (a.moved === 0 ? " day" : " days"), "Small and steady beats big and rare."] : a.sl8 < 4 ? ["Sleep 8+ hours on 4 nights", "More sleep makes every workout easier."] : a.water < 4 ? ["Hit your water goal on 4 days", "Keep a bottle in your school bag."] : a.moved < 5 ? ["Move on " + (a.moved + 1) + " days", "One more day than this week."] : ["Keep this week's rhythm", "You're doing the hard part already."];
     return { a: a, b: b, wins: wins, ch: ch, aim: aim };
   }
   function nvwPanel() {
@@ -14097,6 +14105,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       '<div class="nvc-t"><div class="lab">Water</div><div class="val">' + a.water + '<small>/7 days</small></div><p>Days you hit your goal.</p></div>' +
       '<div class="nvc-t w"><div class="lab">Wins this week</div>' + (W.wins.length ? '<ul class="nvc-list">' + W.wins.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : '<p>' + (none ? "Your first week starts now. Every check-in, glass of water and workout shows up here." : "Your wins show up here as you go.") + '</p>') + '</div>' +
       (W.ch.length ? '<div class="nvc-t w"><div class="lab">What changed because of you</div><ul class="nvc-list">' + W.ch.map(function (x) { return '<li class="nvw-li">' + x + '</li>'; }).join("") + '</ul></div>' : "") +
+      (function () { var L = nvgWeek(a); return '<div class="nvc-t w"><div class="lab">Your goals</div>' + (L.length ? '<ul class="nvc-list">' + L.map(function (x) { return '<li class="nvg-li"><span>' + esc(x[0]) + '</span><b' + (x[2] ? ' class="hit"' : "") + '>' + esc(x[1]) + '</b></li>'; }).join("") + '</ul>' : '<p>Pick a small goal for sleep, moving, mood, a skill or school.</p>') + nvcBtn(L.length ? "Change my goals" : "Pick my goals", "gopen", "gh", "arrow") + '</div>'; })() +
       '<div class="nvc-t w"><div class="lab">Share my week</div><p>Send this week to a parent, coach or friend, only if you want to. It shares what you see here, never your body numbers.</p>' + nvcBtn("Share my week", "share", "gh", "arrow") + '</div>' +
       '<div class="nvc-t w lime"><div class="lab">Next week, aim for</div><div class="name">' + esc(W.aim[0]) + '</div><p>' + esc(W.aim[1]) + '</p>' + (CB && CB.goal ? nvcBtn("Body numbers report", "me", "gh", "arrow") : "") + '</div>';
   }
@@ -14130,6 +14139,32 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function nvfTile() {
     var k = nvfSkill(), tried = S.fsk && S.fsk[k[0]];
     return '<div class="nvc-t w"><div class="lab">Food skill this week ' + (tried ? '<span class="nvc-tag">Tried</span>' : "") + '</div><div class="name">' + k[1] + '</div><ul class="nvc-list">' + k[2].map(function (x) { return '<li class="nvw-li">' + x + '</li>'; }).join("") + '</ul>' + (tried ? "" : nvcBtn("I tried it", "fsk", "", "check")) + '</div>';
+  }
+  // GOALS FOR EVERY AREA (plan step 7): one small goal for sleep, move days, mood, a skill and school balance. Kept in S.nvg.
+  var NVG = [
+    ["sleep", "Sleep", [["8", "8 hours a night"], ["9", "9 hours a night"], ["10", "10 hours a night"]]],
+    ["days", "Move days", [["3", "3 days a week"], ["4", "4 days a week"], ["5", "5 days a week"]]],
+    ["mood", "Mood", [["calm", "One calm minute a day"], ["ci", "Check in every day"]]],
+    ["skill", "A skill", [["push", "10 push-ups in a row"], ["run", "Run 2 km without stopping"], ["toes", "Touch your toes"], ["plank", "Hold a 1-minute plank"]]],
+    ["school", "School balance", [["break", "Move 5 minutes after homework"], ["phone", "Phone away 1 hour before bed"], ["exam", "Switch on Exam week when tests come"]]]
+  ];
+  function nvgGet() { return (S && S.nvg) || {}; }
+  function nvgLabel(a, v) { var r = NVG.filter(function (x) { return x[0] === a; })[0]; if (!r) return ""; var o = r[2].filter(function (x) { return x[0] === v; })[0]; return o ? o[1] : ""; }
+  function nvgPanel() {
+    var G = nvgGet();
+    return NVG.map(function (r) { return '<div class="nvc-t w"><div class="lab">' + r[1] + (G[r[0]] ? ' <span class="nvc-tag">Set</span>' : "") + '</div><div class="nvg-row">' + r[2].map(function (o) { var on = G[r[0]] === o[0]; return '<button type="button" class="nvg-ch' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-nvc-do="g:' + r[0] + ':' + o[0] + '">' + o[1] + '</button>'; }).join("") + '</div>' +
+      (r[0] === "skill" && G.skill ? (G.skillDone && G.skillDone[G.skill] ? '<p>You did it on ' + new Date(G.skillDone[G.skill] + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" }) + '. Pick the next one when you\'re ready.</p>' : nvcBtn("I did it!", "gdone", "gh", "check")) : "") + '</div>'; }).join("") +
+      '<div class="nvc-t w"><div class="lab">How it works</div><p>Pick one small goal for each part of your life, or just one. Tap again to clear it. Your week shows how you did.</p></div>';
+  }
+  function nvgWeek(a) { // lines for the week panel
+    var G = nvgGet(), L = [];
+    if (G.sleep) { var n = a.sl.filter(function (x) { return x >= +G.sleep; }).length; L.push([nvgLabel("sleep", G.sleep), n + " of 7 nights", n >= 5]); }
+    if (G.days) L.push([nvgLabel("days", G.days), a.moved + " of " + G.days + " days", a.moved >= +G.days]);
+    if (G.mood === "calm") L.push([nvgLabel("mood", "calm"), a.calm + " of 7 days", a.calm >= 5]);
+    if (G.mood === "ci") L.push([nvgLabel("mood", "ci"), a.ci + " of 7 days", a.ci >= 5]);
+    if (G.skill) L.push([nvgLabel("skill", G.skill), G.skillDone && G.skillDone[G.skill] ? "Done!" : "Working on it", !!(G.skillDone && G.skillDone[G.skill])]);
+    if (G.school) L.push([nvgLabel("school", G.school), "Your school balance goal", false]);
+    return L;
   }
   // KIND COMEBACK (plan step 17): moved before, but not in the last 3 days -> no catching up, a 5-minute start counts.
   function nvcBack() { var st = 0; for (var i = 1; i <= 3; i++) if (moved(key(addDays(new Date(), -i)))) return false; for (var j = 4; j <= 60; j++) if (moved(key(addDays(new Date(), -j)))) { st = j; break; } return st ? st - 1 : false; }
@@ -14192,6 +14227,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (k === "mode") return Object.keys(NVM).map(function (m) { var on = d.mode === m; return '<button class="nvc-t' + (on ? " on" : "") + '" type="button" data-nvc-do="mode:' + m + '" aria-pressed="' + on + '"><div class="lab">' + (on ? "On now" : NVM[m][2] > 1 ? "For " + NVM[m][2] + " days" : m === "normal" ? "Usual plan" : "Just today") + '</div><div class="name">' + NVM[m][0] + '</div><p>' + NVM[m][1] + '</p></button>'; }).join("") +
       '<div class="nvc-t w"><div class="lab">How it works</div><p>Pick what kind of day it is. Your workout, food and sleep tips change to fit. Sick day and festival last today only; exam week and holiday last 7 days. This stays on your phone.</p></div>';
     if (k === "week") return nvwPanel();
+    if (k === "goals") return nvgPanel();
     var why = k === "move" && S.answers && typeof WHY_L !== "undefined" && WHY_L[S.answers.why] ? '<div class="nvc-t w"><div class="lab">Why you move</div><div class="name">' + esc(WHY_L[S.answers.why]) + '</div><p>You picked this in your quiz. On hard days, this is what it\'s for.</p></div>' : "";
     return nvmTile(k, d) + nvcPanel2(k, d) + why;
   }
@@ -14235,14 +14271,14 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     }
     // all of today (laptop default + tap on the centre)
     var W7 = nvwSpan(6, 0);
-    return '<button class="nvc-t w nvc-wk" type="button" data-nvc-open="week"><div class="lab">Your week</div><div class="val">' + W7.moved + '<small>of 7 days moved</small></div><p>Wins, what changed, and next week\'s aim.</p></button>' + NVC_P.map(function (x) { var pk = nvcPeek(x[0], d); return '<button class="nvc-t' + (x[0] === "coach" ? " w" : "") + '" type="button" data-nvc-open="' + x[0] + '"><div class="lab">' + x[1] + ' ' + tag(d.done[x[0]]) + '</div><div class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></div><p>' + esc(pk[2]) + '</p></button>'; }).join("");
+    return '<button class="nvc-t w nvc-wk" type="button" data-nvc-open="week"><div class="lab">Your week</div><div class="val">' + W7.moved + '<small>of 7 days moved</small></div><p>Wins, what changed, and next week\'s aim.</p></button>' + '<button class="nvc-t" type="button" data-nvc-open="goals"><div class="lab">My goals</div><div class="val">' + Object.keys(nvgGet()).filter(function (x) { return x !== "skillDone"; }).length + '<small>/5 set</small></div><p>Sleep, moving, mood, a skill, school.</p></button>' + NVC_P.map(function (x) { var pk = nvcPeek(x[0], d); return '<button class="nvc-t' + (x[0] === "coach" ? " w" : "") + '" type="button" data-nvc-open="' + x[0] + '"><div class="lab">' + x[1] + ' ' + tag(d.done[x[0]]) + '</div><div class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></div><p>' + esc(pk[2]) + '</p></button>'; }).join("");
   }
   function nvcCore(k, d) {
     var pk = nvcPeek(k, d), all = !k;
     return '<span class="lab">' + (all ? "Today" : esc(NVC_P.filter(function (x) { return x[0] === k; })[0][1])) + '</span><span class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></span><span class="sub">' + (all ? "parts done" : esc(pk[2])) + '</span>' + (all ? '<span class="pbar"><s style="width:' + Math.round(d.n / 6 * 100) + '%"></s></span>' : "");
   }
   function nvcZoomHtml(k, d) {
-    var nm = k === "mode" ? "What kind of day?" : k === "week" ? "Your week" : k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
+    var nm = k === "mode" ? "What kind of day?" : k === "week" ? "Your week" : k === "goals" ? "My goals" : k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
     return '<div class="nvc-zh"><button class="nvc-back' + (k ? "" : " nvc-ph") + '" type="button" data-nvc-back>' + nvcI("back") + (k ? "Ring" : "Back") + '</button><h3>' + nm + '</h3></div><div class="nvc-bento">' + nvcPanel(k, d) + '</div>';
   }
   function nvcBuild() {
@@ -14389,6 +14425,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "wind") calmOpen("wind");
     else if (a && a.indexOf("mode:") === 0) { var mk = a.slice(5); nvmSet(mk); NVC.open = ""; nvcPaint(true); toast(mk === "normal" ? "Back to your usual plan" : NVM[mk][0] + " is on. Your plan changed to fit."); try { hdPaint(); } catch (er) {} }
     else if (a === "share") nvwShare();
+    else if (a && a.indexOf("g:") === 0) { var gp = a.split(":"); S.nvg = S.nvg || {}; if (S.nvg[gp[1]] === gp[2]) delete S.nvg[gp[1]]; else S.nvg[gp[1]] = gp[2]; save(); nvcPaint(); }
+    else if (a === "gdone") { S.nvg = S.nvg || {}; S.nvg.skillDone = S.nvg.skillDone || {}; S.nvg.skillDone[S.nvg.skill] = todayKey(); save(); toast("You did it! That's a real win."); nvcPaint(); }
+    else if (a === "gopen") nvcOpen("goals");
     else if (a === "fsk") { S.fsk = S.fsk || {}; S.fsk[nvfSkill()[0]] = todayKey(); save(); toast("Nice. That's a real food skill."); nvcPaint(); }
     else if (a === "modeopen") nvcOpen("mode", $("nvcMode"));
     else if (a === "me") show("me");
