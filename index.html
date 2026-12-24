@@ -14085,7 +14085,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     cmp(a.water, b.water, a.water - b.water === 1 ? "water goal day" : "water goal days");
     cmp(a.plate, b.plate, a.plate - b.plate === 1 ? "good-plate day" : "good-plate days");
     if (a.mins > b.mins && b.mins > 0) ch.push("<mark>" + Math.round((a.mins - b.mins) / b.mins * 100) + "% more</mark> minutes moving than last week.");
-    var aim = a.moved < 3 ? ["Move on " + Math.min(3, a.moved + 1) + " days", "Small and steady beats big and rare."] : a.sl8 < 4 ? ["Sleep 8+ hours on 4 nights", "More sleep makes every workout easier."] : a.water < 4 ? ["Hit your water goal on 4 days", "Keep a bottle in your school bag."] : a.moved < 5 ? ["Move on " + (a.moved + 1) + " days", "One more day than this week."] : ["Keep this week's rhythm", "You're doing the hard part already."];
+    var aim = a.moved < 3 ? ["Move on " + Math.min(3, a.moved + 1) + (a.moved === 0 ? " day" : " days"), "Small and steady beats big and rare."] : a.sl8 < 4 ? ["Sleep 8+ hours on 4 nights", "More sleep makes every workout easier."] : a.water < 4 ? ["Hit your water goal on 4 days", "Keep a bottle in your school bag."] : a.moved < 5 ? ["Move on " + (a.moved + 1) + " days", "One more day than this week."] : ["Keep this week's rhythm", "You're doing the hard part already."];
     return { a: a, b: b, wins: wins, ch: ch, aim: aim };
   }
   function nvwPanel() {
@@ -14097,7 +14097,23 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       '<div class="nvc-t"><div class="lab">Water</div><div class="val">' + a.water + '<small>/7 days</small></div><p>Days you hit your goal.</p></div>' +
       '<div class="nvc-t w"><div class="lab">Wins this week</div>' + (W.wins.length ? '<ul class="nvc-list">' + W.wins.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : '<p>' + (none ? "Your first week starts now. Every check-in, glass of water and workout shows up here." : "Your wins show up here as you go.") + '</p>') + '</div>' +
       (W.ch.length ? '<div class="nvc-t w"><div class="lab">What changed because of you</div><ul class="nvc-list">' + W.ch.map(function (x) { return '<li class="nvw-li">' + x + '</li>'; }).join("") + '</ul></div>' : "") +
+      '<div class="nvc-t w"><div class="lab">Share my week</div><p>Send this week to a parent, coach or friend, only if you want to. It shares what you see here, never your body numbers.</p>' + nvcBtn("Share my week", "share", "gh", "arrow") + '</div>' +
       '<div class="nvc-t w lime"><div class="lab">Next week, aim for</div><div class="name">' + esc(W.aim[0]) + '</div><p>' + esc(W.aim[1]) + '</p>' + (CB && CB.goal ? nvcBtn("Body numbers report", "me", "gh", "arrow") : "") + '</div>';
+  }
+  // SHARE MY WEEK (plan step 19, parent corner): the teen chooses to share; the app sends nothing itself. No body numbers, no name.
+  function nvwText() {
+    var W = nvwData(), a = W.a, L = ["My Novamo week:", "Moved on " + a.moved + " of 7 days (" + a.mins + " minutes)."];
+    if (a.slAvg !== null) L.push("Sleep: about " + Math.round(a.slAvg * 10) / 10 + " hours a night.");
+    L.push("Water goal: " + a.water + " of 7 days.");
+    if (W.wins.length) L.push("Wins: " + W.wins.slice(0, 3).join(" "));
+    L.push("Next week I'm aiming to: " + W.aim[0].charAt(0).toLowerCase() + W.aim[0].slice(1) + ".");
+    return L.join("\n");
+  }
+  function nvwShare() {
+    var t = nvwText();
+    if (navigator.share) { navigator.share({ title: "My Novamo week", text: t }).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { toast("Copied. Paste it in a message."); }, function () { toast("Couldn't copy. Try again."); });
+    else toast("Sharing isn't available here.");
   }
   // KIND COMEBACK (plan step 17): moved before, but not in the last 3 days -> no catching up, a 5-minute start counts.
   function nvcBack() { var st = 0; for (var i = 1; i <= 3; i++) if (moved(key(addDays(new Date(), -i)))) return false; for (var j = 4; j <= 60; j++) if (moved(key(addDays(new Date(), -j)))) { st = j; break; } return st ? st - 1 : false; }
@@ -14160,8 +14176,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (k === "mode") return Object.keys(NVM).map(function (m) { var on = d.mode === m; return '<button class="nvc-t' + (on ? " on" : "") + '" type="button" data-nvc-do="mode:' + m + '" aria-pressed="' + on + '"><div class="lab">' + (on ? "On now" : NVM[m][2] > 1 ? "For " + NVM[m][2] + " days" : m === "normal" ? "Usual plan" : "Just today") + '</div><div class="name">' + NVM[m][0] + '</div><p>' + NVM[m][1] + '</p></button>'; }).join("") +
       '<div class="nvc-t w"><div class="lab">How it works</div><p>Pick what kind of day it is. Your workout, food and sleep tips change to fit. Sick day and festival last today only; exam week and holiday last 7 days. This stays on your phone.</p></div>';
     if (k === "week") return nvwPanel();
-    var mt = nvmTile(k, d); if (mt) return mt + nvcPanel2(k, d);
-    return nvcPanel2(k, d);
+    var why = k === "move" && S.answers && typeof WHY_L !== "undefined" && WHY_L[S.answers.why] ? '<div class="nvc-t w"><div class="lab">Why you move</div><div class="name">' + esc(WHY_L[S.answers.why]) + '</div><p>You picked this in your quiz. On hard days, this is what it\'s for.</p></div>' : "";
+    return nvmTile(k, d) + nvcPanel2(k, d) + why;
   }
   function nvcPanel2(k, d) {
     var tag = function (on, t) { return on ? '<span class="nvc-tag">' + (t || "Done") + '</span>' : ""; };
@@ -14356,6 +14372,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "sleep") $("hdSleep").click();
     else if (a === "wind") calmOpen("wind");
     else if (a && a.indexOf("mode:") === 0) { var mk = a.slice(5); nvmSet(mk); NVC.open = ""; nvcPaint(true); toast(mk === "normal" ? "Back to your usual plan" : NVM[mk][0] + " is on. Your plan changed to fit."); try { hdPaint(); } catch (er) {} }
+    else if (a === "share") nvwShare();
     else if (a === "modeopen") nvcOpen("mode", $("nvcMode"));
     else if (a === "me") show("me");
     else if (a === "guide") { var qv = $("nvcQ") && $("nvcQ").value.trim(); if (qv.length >= 3) nvcAsk(qv); else show("guide"); }
