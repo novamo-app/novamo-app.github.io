@@ -42,6 +42,8 @@
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-bar i{flex:1;height:3px;border-radius:3px;background:rgba(28,32,36,.18);overflow:hidden}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-bar i b{display:block;height:100%;width:0;background:#1C2024}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pop{position:absolute;pointer-events:none;z-index:40}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-xw{position:absolute;bottom:-2%;left:50%;aspect-ratio:var(--xa,.43);overflow:hidden;pointer-events:none;z-index:50;opacity:0;filter:drop-shadow(0 18px 24px rgba(28,32,36,.25))}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-xw img{display:block;height:100%;max-width:none}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-cw{position:absolute;left:50%;top:50%;width:var(--pw);height:var(--ph);translate:-50% -50%;opacity:0;will-change:transform,opacity}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-cw img{position:absolute;transform-origin:50% 100%;will-change:transform;filter:brightness(1.08) contrast(.94) drop-shadow(0 10px 14px rgba(28,32,36,.28))}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-scr{position:absolute;left:18.6%;top:9.05%;width:62.7%;height:80.5%;border-radius:8.5% / 4.8%;overflow:hidden;background:#F6F7F1;font-family:Archivo,sans-serif;color:#1C2024;container-type:inline-size}
@@ -14548,14 +14550,14 @@ var S0=[
  {img:"04.jpg",vid:"curious",day:"Day 1",w:"<em>Curious</em>, she tapped it.",zoom:"57% 37%"},
  {scr:"quiz",day:"Day 1",w:"One minute about <em>her</em>."},
  {img:"06.jpg",walk:"plankout",len:2,hold:1.3,day:"Day 2",w:"Her first <em>plank</em>.",coach:1},
- {img:"07.jpg",vid:"squat",day:"Day 5",w:"Squats in the <em>sun</em>."},
- {img:"08.jpg",vid:"lunge",day:"Day 9",w:"Rain outside. <em>Still going</em>."},
+ {img:"07.jpg",vid:"squat",xw:["squatout",5,58],day:"Day 5",w:"Squats in the <em>sun</em>."},
+ {img:"08.jpg",vid:"lunge",xw:["lungeout",5,58],day:"Day 9",w:"Rain outside. <em>Still going</em>."},
  {img:"09.jpg",vid:"jacks",day:"Day 14",w:"Jumping for <em>it</em>."},
  {scr:"done",day:"Day 14",w:"Every day <em>counts</em>."},
  {img:"11b.jpg",sq:1,day:"Day 18",w:"Dinner, <em>together</em>.",zoom:"52% 33%"},
  {scr:"plate",day:"Day 18",w:"The <em>easy</em> plate."},
  {img:"13.jpg",day:"Day 30",w:"Standing <em>tall</em>."},
- {img:"14.jpg",day:"Day 45",w:"The top she always <em>wanted</em>."},
+ {img:"14.jpg",xw:["topout",4,58],day:"Day 45",w:"The top she always <em>wanted</em>."},
  {img:"16.jpg",vid:"mirror",day:"Day 90",w:"Proud of who she <em>sees</em>.",zoom:"28% 40%"},
  {scr:"win",dive:1,day:"Day 90",w:"You <em>did it</em>."}
 ];
@@ -14594,6 +14596,9 @@ S.forEach(function(s,i){
   frame.appendChild(d); s.el=d; s.pic=d.querySelector(".nvs-pic");
   if(s.vid||s.walk){var o=s.pic.querySelector("img"),cv=document.createElement("canvas");cv.width=450;cv.height=800;cv.className="nvs-ph";s.cx=cv.getContext("2d");s.pic.appendChild(cv);s.vimg=o;s.vf=[];s.fu=[];s.fr=[];[s.vid,s.walk].forEach(function(nm,ci){if(!nm)return;var b=s.fu.length,n=ci===0&&s.vcut?s.vcut:VN;for(var j=0;j<(s.hold>1?1:8);j++)s.fu.push("story/vid/"+nm+"/s"+j+".webp");for(var f=0;f<n;f++)s.fr.push([b+(f>>3),f&7])});s.vi=-1;o.onload=function(){};}
   if(s.cut){var c=document.createElement("div");c.className="nvs-cw";var b=s.cut;c.innerHTML='<img src="story/cut/'+s.img.replace('.jpg','.webp')+'" alt="" style="left:'+(b[0]/9)+'%;top:'+(b[1]/16.03)+'%;width:'+((b[2]-b[0])/9)+'%;height:'+((b[3]-b[1])/16.03)+'%">';pop.appendChild(c);s.cw=c;s.ci=c.firstChild}
+  // BIG WALK (2026-12-24, Yvonne): when her frame changes side, she is cut out of the clip, big, and walks across the whole screen to the next frame; her old room empties behind her
+  if(s.xw&&!s.cx){var o2=s.pic.querySelector("img"),cv2=document.createElement("canvas");cv2.width=450;cv2.height=800;cv2.className="nvs-ph";s.cx=cv2.getContext("2d");s.pic.appendChild(cv2);s.vimg=o2}
+  if(s.xw){var xw=document.createElement("div");xw.className="nvs-xw";xw.innerHTML='<img src="story/walk/'+s.xw[0]+'/w.webp" alt="" style="width:'+(s.xw[1]*100)+'%">';frame.parentNode.appendChild(xw);s.xwe=xw;s.xwi=xw.firstChild;s.xe=null;(function(e,n){e.firstChild.onload=function(){e.style.setProperty('--xa',this.naturalWidth/n/this.naturalHeight)}})(xw,s.xw[1])}
   var w=document.createElement("div");w.className="nvs-w"+(SIDE[i]==="L"?" nvs-wr":"");w.innerHTML='<div class="nvs-day">'+s.day+'</div><h2>'+wrap(s.w)+'</h2>';words.appendChild(w);s.wel=w;
   var b=document.createElement("i");b.innerHTML="<b></b>";b.style.flex=s.len||1;bar.appendChild(b);s.bar=b.firstChild;
 });
@@ -14636,6 +14641,11 @@ function tick(){
   var act=Math.min(N-1,Math.floor(p));
   S.forEach(function(s,k){
     var t=p-k; // local time 0..1 while active
+    if(s.xwe){var wt=S[k+1]&&SIDE[k]!==SIDE[k+1]?cl((p-k-1+.32)/.6):0,wo=wt>0&&wt<1?cl(wt/.14)*cl((1-wt)/.18):0;s.xwe.style.opacity=wo;s.xwt=wt;
+      if(wo>0){if(!s.xe){s.xe=new Image();s.xe.src="story/vid/"+s.xw[0]+"/s"+(s.xw[2]>>3)+".webp"}
+        var big=innerWidth>760,X2=function(sd){return big?(sd==="R"?66:34):(sd==="R"?78:22)},a=X2(SIDE[k]),b=X2(SIDE[k+1]),xx=a+(b-a)*wt,st=frame.parentNode,sw=st.clientWidth,hh=st.clientHeight*(big?1.02:.84);
+        s.xwe.style.height=hh+"px";s.xwe.style.left=xx+"%";s.xwe.style.transform="translateX(-50%)"+(b<a?" scaleX(-1)":"");
+        var fi=Math.floor(Math.abs(xx-a)*sw/100/(hh*.16))%s.xw[1];s.xwi.style.transform="translateX("+(-fi*100/s.xw[1])+"%)"}}
     var fin=k===0?1:ease(cl((t+.16)/.36));
     var outv=S[k+1]?ease(cl((p-k-1+.16)/.36)):0;
     var op=fin*(1-outv); s.el.style.opacity=op;
@@ -14662,7 +14672,9 @@ function tick(){
     if(s.cw){var nx=S[k+1]?ease(cl((p-k-1+.12)/.3)):0;s.cw.style.opacity=fin*(1-nx)*(1-zx);s.cw.style.transformOrigin=s.zoom||"50% 50%";s.cw.style.transform="scale("+(sc+zx*1.1)+")";
       var po=Math.sin(Math.PI*cl((t-.08)/.84));po=po*po; var sway=Math.sin(now/900+k*2)*.7, bob=Math.sin(now/650+k)*.5;
       s.ci.style.transform="translateY("+(bob*.6)+"%) scale("+(1+po*.17)+") rotate("+(sway*(.3+.5*po))+"deg)"}
-    if(s.vf&&s.vf.length){var vi;if(s.hold&&t<s.hold){var hp=(Math.max(0,t)*14)%2;vi=Math.round(hp<1?hp:2-hp)}else vi=Math.round(cl((t-(s.hold||-.12))/((s.walk?1.07:s.zoom?.74:1.2)-(s.hold||-.12)-(s.hold?.12:0)))*(s.fr.length-1));if(vi!==s.vi){var fq=s.fr[vi],fi=s.vf[fq[0]];if(fi.complete&&fi.naturalWidth){s.vi=vi;var fw=fi.naturalWidth/8,fh=fi.naturalHeight,c2=s.cx.canvas;if(c2.width!==fw){c2.width=fw;c2.height=fh}s.cx.drawImage(fi,fq[1]*fw,0,fw,fh,0,0,fw,fh);if(s.vimg.parentNode)s.vimg.remove()}}}
+    if(s.xwe&&s.xwt>.06&&s.xe&&s.xe.complete&&s.xe.naturalWidth){if(s.vi!==-2){var ew=s.xe.naturalWidth/8,eh=s.xe.naturalHeight,c3=s.cx.canvas;if(c3.width!==ew){c3.width=ew;c3.height=eh}s.cx.drawImage(s.xe,(s.xw[2]&7)*ew,0,ew,eh,0,0,ew,eh);s.vi=-2;if(s.vf&&s.vimg.parentNode)s.vimg.remove()}}
+    else if(s.vi===-2&&!s.vf){s.cx.clearRect(0,0,s.cx.canvas.width,s.cx.canvas.height);s.vi=-1}
+    else if(s.vf&&s.vf.length){var vi;if(s.hold&&t<s.hold){var hp=(Math.max(0,t)*14)%2;vi=Math.round(hp<1?hp:2-hp)}else vi=Math.round(cl((t-(s.hold||-.12))/((s.walk?1.07:s.zoom?.74:1.2)-(s.hold||-.12)-(s.hold?.12:0)))*(s.fr.length-1));if(vi!==s.vi){var fq=s.fr[vi],fi=s.vf[fq[0]];if(fi.complete&&fi.naturalWidth){s.vi=vi;var fw=fi.naturalWidth/8,fh=fi.naturalHeight,c2=s.cx.canvas;if(c2.width!==fw){c2.width=fw;c2.height=fh}s.cx.drawImage(fi,fq[1]*fw,0,fw,fh,0,0,fw,fh);if(s.vimg.parentNode)s.vimg.remove()}}}
     s.bar.style.width=(cl(t)*100)+"%";
     if(s.wel.classList.contains("nvs-on")!==(k===act))s.wel.classList.toggle("nvs-on",k===act);
     if(s.coach){var c=s.el.querySelector(".nvs-coach");var he=s.hold||.95;c.classList.toggle("nvs-on",lt>.1&&lt<he+.04);var q=cl((lt-.12)/(he-.14));c.querySelector(".nvs-cc").style.strokeDashoffset=94-94*q;c.querySelector(".nvs-ct").textContent="0:"+String(Math.max(0,Math.round(30-30*q))).padStart(2,"0")}
