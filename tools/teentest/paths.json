@@ -136,7 +136,9 @@
 "sleepmode": [
 [
 "Check-in@1",
-"Check in, # seconds@1"
+"Check in, # seconds@1",
+"css:#ciRows .ci-nav [data-ci-to]:last-child",
+"css:#ciRows .ci-nav [data-ci-to]:last-child"
 ]
 ],
 "moodcard": [
