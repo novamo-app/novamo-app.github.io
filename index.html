@@ -419,6 +419,7 @@ body.nvf .res-coach { margin: 12px 0 4px; padding: 12px 14px; border-radius: 14p
 /* 12-25 polish: the workout list opened by the coach = just the moves, no old-page extras (XP rows, second title, how-XP) */
 body.nvf.nvo-focus #moveGoal #todayDate, body.nvf.nvo-focus #moveGoal #todayTitle, body.nvf.nvo-focus #moveGoal .mis-pts, body.nvf.nvo-focus #moveGoal .goal-bolt, body.nvf.nvo-focus #moveGoal .mis-how, body.nvf.nvo-focus #moveGoal #mgSub { display: none !important; }
 @media (max-width: 480px) { #nvc .nvc-fold > summary span { display: none; } }
+#nvc .nvc-node { z-index: 3; } #nvc .nvc-node em { background: #fff; padding: 0 4px; border-radius: 4px; } /* label sits on top of the ring line (teen tests 12-25) */
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
