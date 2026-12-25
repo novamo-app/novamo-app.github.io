@@ -427,6 +427,7 @@ body.nvf.nvo-focus #moveGoal #todayDate, body.nvf.nvo-focus #moveGoal #todayTitl
 #nvc .nvf-sm { font-size: .82rem; color: #5B636E; margin: 8px 0 0; } #nvc .nvf-link { background: none; border: 0; padding: 0; font: inherit; color: #0B1220; text-decoration: underline; cursor: pointer; }
 #nvc .nvf-add input { width: 100%; box-sizing: border-box; margin: 8px 0; padding: 12px 14px; border: 1px solid #DDDDE3; border-radius: 12px; font: inherit; font-size: 16px; background: #fff; }
 #nvc .nvf-res { margin-top: 10px; padding: 12px; border-radius: 14px; background: #F6F7F1; } #nvc .nvf-res p { margin: 4px 0 8px; }
+.care-tell h3 { margin-top: 0; } .care-tell .btn { width: 100%; margin-top: 6px; }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -12498,7 +12499,17 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function careKind(txt) { var m = ""; try { m = careMore(txt); } catch (e) {} if (m === "urgent" || ggHas(txt, GG_URGENT)) return "urgent"; return ggHas(txt, GG_CARE) ? "food" : ggHas(txt, CARE_LOW) ? "low" : ggHas(txt, CARE_PAIN) ? "pain" : m; }
   var CARE_PAIN_HTML = '<div class="card gg-care"><h3>Let\'s protect that 💛</h3><p>Stop any move that hurts. Rest the sore part, and a cold pack for 15 minutes can help. Tell a parent. If it is swollen, you can\'t put weight on it, or it still hurts after 2 to 3 days, see a doctor or physio.</p><p>You can still keep your streak: an Easy day gives you gentle moves that skip the hurt part.</p></div>';
   var CARE_LOW_HTML = '<div class="card gg-care"><h3>You matter 💛</h3><p>Feeling low for a long time is not your fault, and you don\'t have to carry it alone. Please talk to someone you trust today: a parent, teacher or school counselor.</p><p>You can also talk to someone right now. Malaysia: Talian HEAL 15555 or Befrienders 03-7627 2929. USA: call or text 988. Other countries: <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></p></div>';
-  function careHtml(k) { return k === "urgent" ? GG_HELP : k === "food" ? GG_CARE_HTML : k === "low" ? CARE_LOW_HTML : k === "pain" ? CARE_PAIN_HTML : ""; }
+  // 12-25 Yvonne picked "help them find a trusted adult": helplines first, then a button that opens the phone's share
+  // sheet with a short message the teen can change. The app sends nothing itself, and never puts what they typed in it.
+  var CARE_TELL_MSG = "Hi, I'm having a hard time and I'd like to talk to you. Can we talk today?";
+  var CARE_TELL = '<div class="card care-tell"><h3>Help me tell an adult I trust</h3><p>Pick someone you feel safe with: a teacher, school counsellor, relative or a friend\'s parent. I\'ll write a short message, and you choose who gets it. You can change the words first.</p><button class="btn" type="button" data-care-tell>Write the message</button></div>';
+  function careTell() {
+    var m = CARE_TELL_MSG;
+    if (navigator.share) { navigator.share({ text: m }).catch(function () {}); return; }
+    try { navigator.clipboard.writeText(m).then(function () { toast("Message copied. Paste it in a chat with someone you trust."); }, function () { prompt("Copy this message:", m); }); } catch (e) { prompt("Copy this message:", m); }
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-care-tell]")) careTell(); });
+  function careHtml(k) { return k === "urgent" ? GG_HELP + CARE_TELL : k === "food" ? GG_CARE_HTML + CARE_TELL : k === "low" ? CARE_LOW_HTML + CARE_TELL : k === "pain" ? CARE_PAIN_HTML : ""; }
   function careShow(k, extra) {
     if (!careHtml(k)) return;
     var o = $("careSheet");
@@ -12583,6 +12594,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var hits = ggSearch(txt, band), good = hits.length && (hits[0].s >= 4 || (hits[0].cov >= 0.5 && hits[0].s >= 3));
     ggF.last = txt; ggF.lastHits = hits;
     var h = careHtml(ck);
+    if (urgent) good = false; // never show "closest answers" (like toe touches) under a serious message
     if (good) {
       h += '<div class="eyebrow">Closest answers</div>' + hits.filter(function (x, i) { return i === 0 || x.s >= Math.max(2.5, hits[0].s * 0.6); }).map(function (x) { return ggCard(x.e, true); }).join("");
       if (!urgent) h += '<div class="card gg-miss"><span>Not quite what you asked?</span><button class="btn ghost" id="ggSend" type="button">Send my question to our researchers</button></div>';
