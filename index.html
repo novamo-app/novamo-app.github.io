@@ -1876,6 +1876,9 @@ body.touring header.top { z-index: 902; }
 .gate .move-card { max-height: calc(100vh - 32px); overflow-y: auto; }
 .gate-or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .85rem; }
 .gate-or::before, .gate-or::after { content: ""; flex: 1; height: 1px; background: #CBD5E1; }
+.gate .move-card { position: relative; }
+.gate-x { position: sticky; top: 0; z-index: 2; align-self: flex-end; justify-self: end; flex: none; width: 44px; height: 44px; margin: -6px -6px -44px auto; border: 0; border-radius: 50%; background: #EEF1F5; color: var(--text); font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+#gateRedo { align-self: flex-start; min-height: 32px; padding-top: 0; margin-right: 48px; }
 #gateMail, #gatePass { resize: none; min-height: 44px; }
 /* Novamo Guide (Night 8b, 2026-11-28) */
 .gg-ask .q-own-row { display: flex; gap: 8px; }
@@ -2993,6 +2996,7 @@ body #vQuiz .q-count b { font: 900 28px "Archivo", "Arial Black", sans-serif; fo
 body #vQuiz .q-fit-row { border: 1px solid var(--qz-line); border-radius: 16px; padding: 12px 14px; }
 body #vQuiz .q-fit-row b { font: 700 16px Inter, sans-serif; }
 body #vQuiz .q-fit-row small { color: var(--qz-ink2); font-size: 13px; }
+body #vQuiz .q-fit-n { margin: 0; text-align: center; font: 900 72px/1.1 "Archivo", "Arial Black", sans-serif; font-variant-numeric: tabular-nums; color: var(--qz-ink); }
 body #vQuiz .q-fit .prof-in { border: 1px solid var(--qz-line); border-radius: 12px; min-height: 48px; }
 body #vQuiz .ready-list li { border-color: var(--qz-line); }
 body #vQuiz .q-wb { display: grid; gap: 10px; margin-top: 12px; }
@@ -3992,6 +3996,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
 </div>
 
 <div class="move-modal gate" id="gate" hidden><div class="card stack move-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <button class="gate-x" id="gateX" type="button" aria-label="Close">✕</button>
+  <button class="linkish" id="gateRedo" type="button" hidden>Back to my answers</button>
   <div class="eyebrow">Your plan is ready</div>
   <h3 id="gateTitle">Sign in to save your plan</h3>
   <p class="note" style="margin:0">Your account keeps your plan, streak and badges safe, and they follow you to your phone, iPad and laptop. We only save your Novamo progress. Never your weight, height or photos.</p>
@@ -4007,7 +4013,6 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   <p class="note" id="gateErr" style="margin:0;color:#B0145F" hidden>Could not reach sign-in. Check your internet, then tap the button again.</p>
   <button class="linkish" id="gateSkip" type="button">I don't have an email</button>
   <p class="note" style="margin:0">Novamo is for teens 13+. Tell a parent or guardian you are using it. <a href="https://novamo-app.github.io/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
-  <button class="linkish" id="gateRedo" type="button" hidden>Redo my quiz</button>
 </div></div>
 <div class="move-modal" id="ageUp" hidden><div class="card stack move-card" role="dialog" aria-modal="true" aria-labelledby="ageUpTitle">
   <div class="eyebrow">Birthday check 🎂</div>
@@ -4497,11 +4502,21 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     renderQuiz();
   });
   var FIT_T = [["pu", "Push-ups in 30 seconds", "Any kind counts: wall, knee or full.", 80], ["sq", "Squats in 30 seconds", "Hips back, chest up.", 80], ["pl", "Plank hold, in seconds", "Knees down is fine. Stop when your form breaks.", 600]];
+  // 30-second timer (2026-12-25, Yvonne): 3, 2, 1, Go! first, one number a second, and only then the 30 seconds.
   var fitIv = 0;
   $("qCard").addEventListener("click", function (e) {
-    if (!e.target.closest("#qFitClock")) return;
-    clearInterval(fitIv); var left = 30, el = $("qFitT"); el.textContent = "Go! 30"; try { cdStep(3); } catch (er) {}
-    fitIv = setInterval(function () { left--; if (!$("qFitT")) { clearInterval(fitIv); return; } el.textContent = left > 0 ? left + " seconds left" : "Time! Type how many you did."; if (left <= 0) { clearInterval(fitIv); try { cdStep("Go"); } catch (er) {} } }, 1000);
+    var btn = e.target.closest("#qFitClock"); if (!btn) return;
+    var on = !!fitIv; clearInterval(fitIv); fitIv = 0;
+    var el = $("qFitT"), end = function (t) { clearInterval(fitIv); fitIv = 0; el.className = "note"; el.textContent = t; btn.textContent = "Start a 30-second timer"; };
+    if (on && btn.getAttribute("data-on")) { btn.removeAttribute("data-on"); end(""); return; }
+    btn.setAttribute("data-on", "1"); btn.textContent = "Stop the timer"; el.className = "q-fit-n"; setTimeout(function () { try { el.scrollIntoView({ block: "nearest" }); } catch (x) {} }, 0);
+    var pre = 3, left = 30, step = function () {
+      if (!el.isConnected) { clearInterval(fitIv); fitIv = 0; return; }
+      if (pre >= 0) { el.textContent = pre || "Go!"; cdStep(pre || "Go"); pre--; return; }
+      left--; el.textContent = left;
+      if (left <= 0) { btn.removeAttribute("data-on"); end("Time! Type how many you did."); beep(true); say("Time! Type how many you did.", true); }
+    };
+    fitIv = setInterval(step, 1000); step();
   });
   $("qCard").addEventListener("input", function (e) {
     if (e.target.hasAttribute && e.target.hasAttribute("data-fit")) {
@@ -4535,7 +4550,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (draft.nick && !draft.nickSkip) { var nkr = nickCheck(draft.nick); if (!nkr.err) { var pp = S.profile || {}; if (pp.nick !== nkr.nick) { pp.nick = nkr.nick; if (!pp.handle) pp.handle = frHandle(nkr.nick); if (!pp.joined) pp.joined = frMonth(); if (!pp.avatar) pp.avatar = { base: "coach", color: "lime" }; S.profile = pp; if (!S.onbDone) S.nickQ = 1; try { FR.pushed = ""; frPushProfile(); profRender(); } catch (e2) {} } } } // 2026-12-09 night run 4:37 // GENDER QUESTION (2026-12-04): its own key, never in answers, never sent to friends or the form
     if (S.swaps) delete S.swaps[todayKey()]; // new answers = fresh plan today
     delete S.goal; delete S.goalAt; // the move goal follows the quiz answer
-    save(); renderReady(); window.scrollTo(0, 0);
+    GATE_BACK = false; save(); renderReady(); window.scrollTo(0, 0);
     toast("Plan updated!" + (placesOf(S.answers).length > 1 ? " On Workouts, tap where you are today." : ""));
   });
   $("qCard").addEventListener("input", function (e) { // 2026-12-09 night run 4:37
@@ -8537,11 +8552,17 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   acctPaint();
   // Sign-in gate (Yvonne chose option B, 2026-11-27): quiz first, then an account is needed to use the app.
   var GATE_ON = true; // Yvonne 2026-11-27: people must sign in (so their progress is saved). Novamo is free (2026-12-06). "I don't have an email" lets them in for 7 days, then asks again.
+  // 2026-12-25 (Yvonne: the box had no way to close it or go back): the X and Esc close it (same as "I don't have an email": asks again in 7 days),
+  // "Back to my answers" goes back to the quiz; the box comes back when the plan is made again.
+  var GATE_BACK = false;
   function gatePaint() {
     var g = document.getElementById("gate"); if (!g || !FB) return;
     var skipped = S.skipAcct && daysSince(S.skipAcct) < 7;
     var need = !!(CLOUD_OK && !FB.user && (GATE_FORCE || (GATE_ON && S.answers && (FB.known || FB.failed) && !skipped)));
+    if (GATE_BACK && $("vQuiz").hidden) GATE_BACK = false;
+    if (GATE_BACK) need = false;
     if (FB.user) GATE_FORCE = false;
+    $("gateRedo").hidden = $("vQuiz").hidden || GATE_FORCE;
     g.hidden = !need;
     document.documentElement.classList.toggle("gated", need);
     $("gateErr").hidden = !FB.failed;
@@ -8618,7 +8639,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     fbLoad().then(function () { return FB.auth.sendPasswordResetEmail(e); }).then(function () { gateMsg("Check your email for a link to make a new password."); }, function (er) { gateMsg(MAIL_ERR[er && er.code] || "Could not send the email. Try again."); });
   });
   $("gateSkip").addEventListener("click", function () { var f = GATE_FORCE; GATE_FORCE = false; if (f && !S.answers) { gatePaint(); return; } S.skipAcct = todayKey(); save(); gatePaint(); toast("No problem! You can sign in anytime: tap your picture at the top right."); });
-  $("gateRedo").addEventListener("click", function () { $("redoQuiz") && $("redoQuiz").click(); });
+  $("gateRedo").addEventListener("click", function () { GATE_BACK = true; gatePaint(); renderQuiz(); window.scrollTo(0, 0); });
+  $("gateX").addEventListener("click", function () { $("gateSkip").click(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("gate").hidden) $("gateSkip").click(); });
   if (CLOUD_OK) fbLoad().catch(function () { FB.failed = true; gatePaint(); });
 
 
