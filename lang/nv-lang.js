@@ -48,7 +48,7 @@
   document.addEventListener("DOMContentLoaded", picker);
   var css = document.createElement("style");
   css.textContent = ".nvl-top{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;flex:none}.nvl-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}.nvl-top:focus-within{outline:3px solid currentColor;outline-offset:1px}.nvl-sel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.nvl-set{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 12px;border:1px solid #1C2024;border-radius:12px;background:#fff;color:#1C2024;max-width:100%}" +
-    ":lang(zh) *,:lang(ja) *,:lang(ko) *,:lang(ar) *,:lang(hi) *,:lang(th) *{letter-spacing:0!important}:lang(ja) body,:lang(zh) body{line-break:strict}:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(th),:lang(ar)):is(.nvc-big,.nvs-w h2,.bl-head,.bl-l2){line-height:1.22!important}:lang(ko) body{word-break:keep-all}:lang(de) body{hyphens:auto}[dir=rtl] input[type=range],[dir=rtl] video,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] .nvs-frame,[dir=rtl] .nvc-ring,[dir=rtl] #nvcRing{direction:ltr}";
+    ":lang(zh) *,:lang(ja) *,:lang(ko) *,:lang(ar) *,:lang(hi) *,:lang(th) *{letter-spacing:0!important}:lang(ja) body,:lang(zh) body{line-break:strict}:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(th),:lang(ar)):is(.nvc-big,.nvs-w h2,.bl-head,.bl-l2){line-height:1.22!important}:lang(ko) body{word-break:keep-all}:lang(de) p{hyphens:auto}[dir=rtl] input[type=range],[dir=rtl] video,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] .nvs-frame,[dir=rtl] .nvc-ring,[dir=rtl] #nvcRing{direction:ltr}";
   document.head.appendChild(css);
   if (pick === "en") return;
 
@@ -173,6 +173,14 @@
     },
     chat: function (m) { return m + "\n\n(Please answer in " + L[1] + ".)"; }
   };
+  // longer words: shrink the welcome headline to one line, and leave Log in to the link below when the top bar is too narrow
+  function fit() {
+    document.querySelectorAll(".bl-head .bl-l1, .bl-head .bl-l2").forEach(function (e) { e.style.fontSize = ""; var w = e.clientWidth, n = e.scrollWidth; if (w && n > w + 1) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * w / n * 0.98 + "px"; });
+    var g = document.querySelector("header.top .top-guest"), b = g && g.querySelectorAll("button, a"); if (!b || b.length < 2) return;
+    b[0].style.display = ""; if (g.getBoundingClientRect().right > innerWidth - 15 || document.documentElement.scrollWidth > innerWidth + 1) b[0].style.display = "none";
+  }
+  window.addEventListener("load", function () { fit(); setTimeout(fit, 1200); var r = document.getElementById("blRot"); if (r) new MutationObserver(function () { requestAnimationFrame(fit); }).observe(r, { childList: true, characterData: true, subtree: true }); });
+  window.addEventListener("resize", fit);
   document.documentElement.lang = pick === "zh" ? "zh-Hans" : pick === "zh-hant" ? "zh-Hant" : pick;
   if (pick === "ar") document.documentElement.dir = "rtl";
   var src = (document.currentScript && document.currentScript.src || "lang/nv-lang.js").replace(/nv-lang\.js.*$/, "") + pick + ".js?v=" + READY[pick];
