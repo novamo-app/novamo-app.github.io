@@ -11,4 +11,7 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `node tools/teentest/days.js .` past midnight, sick day and other modes, serious messages in the chat, no internet, damaged saved data
 - `node tools/teentest/care-test.js .` serious sentences that must open a help card, and ordinary ones that must not (`care.js` is a wider check the app can use)
 
+- `node tools/teentest/bodygoal.js .` body goals of slim and bigger teens: no weight-loss plan for a slim teen, never under 1,800 kcal
+- `node tools/teentest/welcome.js .` scrolls the welcome page to the end, and checks that a 12-year-old is stopped
+
 A script ends with "all good" or lists what is wrong. Screenshots go to `/tmp/tt`. When a feature moves, add its new way to `paths.json`.
