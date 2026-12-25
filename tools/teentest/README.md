@@ -6,6 +6,7 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `tell.js .` types every serious sentence in Ask: help card, the "tell an adult I trust" button, and nothing sent to any server
 - `followup.js .` the coach remembers yesterday's check-in, and the mic in Ask with a pretend speech service
 - `means.js . <server file>` runs the coach server file with a pretend model, then the app against it: the hidden "means" line must work and never show
+- `speak.js .` the coach reads replies aloud, with a pretend phone voice; serious replies must stay silent
 - `slim.js .` what Ask says when teens of different sizes want to lose weight; `slim-words.js` is the word check on its own
 - `foodlog.js .` typed meals, plate photo with a pretend server, no internet, food worries
 - `day1.js .`: that new teen's first day through the coach button (check in, workout, water, bedtime), then the next morning. Run `newvisitor.js` first.
