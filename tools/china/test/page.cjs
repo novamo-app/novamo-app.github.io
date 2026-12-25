@@ -1,0 +1,94 @@
+// Uses the finished China copy like two friends would, with the real server code and a pretend database: node test/page.cjs
+// Nothing leaves this computer. Any try to reach another website is caught and fails the check.
+"use strict";
+const http = require("node:http"), fs = require("node:fs"), path = require("node:path"), assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+const site = path.join(__dirname, "../dist/site"), fn = path.join(__dirname, "../dist/functions/novamo"), shots = process.argv[2];
+const { api } = require(path.join(fn, "api.js")), { memoryStore } = require(path.join(fn, "store.js")), { makeCoach } = require(path.join(fn, "coach.js"));
+const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css", json: "application/json", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", webp: "image/webp", mp3: "audio/mpeg", mp4: "video/mp4", woff2: "font/woff2", wasm: "application/wasm" };
+const store = memoryStore(), handle = api({ store, adminUid: "u13800000009", coach: makeCoach({}) });
+const server = http.createServer((q, r) => {
+  if (q.url === "/__api") { let b = ""; q.on("data", (c) => (b += c)); q.on("end", async () => { const x = JSON.parse(b); r.writeHead(200, { "Content-Type": "application/json" }); r.end(JSON.stringify(await handle(x.me, x.body))); }); return; }
+  const f = path.normalize(path.join(site, decodeURIComponent(q.url.split("?")[0]).replace(/\/$/, "/index.html")));
+  if (!f.startsWith(site + path.sep) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { "Content-Type": TYPES[f.split(".").pop()] || "application/octet-stream" }); fs.createReadStream(f).pipe(r);
+});
+// stands in for Tencent's sign-in: the right code is always 246810
+function backend() {
+  const me = () => localStorage.getItem("__who") || "", person = (w) => (w ? { uid: "u" + w.replace(/\W/g, ""), phone: /@/.test(w) ? "" : w, email: /@/.test(w) ? w : "", created: "2027-01-01" } : null);
+  window.__sent = [];
+  window.__nvcnBackend = {
+    start: async () => person(me()), out: async () => localStorage.removeItem("__who"),
+    send: async (to) => { window.__sent.push(to); return async (code) => { if (code !== "246810") throw Object.assign(new Error("x"), { code: "cn/bad-code" }); localStorage.setItem("__who", to.phone || to.email); return person(to.phone || to.email); }; },
+    call: async (body) => (await fetch("/__api", { method: "POST", body: JSON.stringify({ me: (person(me()) || {}).uid || "", body }) })).json()
+  };
+}
+let n = 0; const check = (x, name) => { assert.ok(x, name); n++; console.log("ok  " + name); };
+(async () => {
+  await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
+  const url = "http://127.0.0.1:" + server.address().port + "/", browser = await chromium.launch(), outside = new Set(), errors = [];
+  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  const answers = { goal: "strength", goals: ["strength", "sleep"], level: "some", place: "mix", places: ["bedroom", "park"], spots: ["home", "park"], mins: 20, fav: "dance", favs: ["dance", "sports"], struggles: ["time"], struggle: "time", age: "15", custom: "", customNote: "", customRead: "", time: "after", why: "proud", days: ["1", "2", "4", "6"], avoid: [], ageSetOn: today };
+  const saved = (nick) => ({ answers, days: { [today]: { cards: ["lib:legs"], mins: 12, pts: 40, feel: "great", other: [] } }, likes: {}, best: 1, ageOk: true, birth: new Date().getFullYear() - 16 + "-01-05", gender: "girl", hacks: { saved: {}, tried: {} }, lib: { done: {}, last: "" }, freezes: 1, frozen: {}, seenBadges: {}, lazy: 0, checkins: {}, reward: { best: 0, months: 0, last: "" }, profile: { nick, handle: "@" + nick.toLowerCase() + "1", joined: "Jan 2027", avatar: { base: "coach", color: "lime" } }, onbDone: 1, tourDone: today, nvcIntro: today, updatedAt: Date.now() - 1000 });
+  async function open(data, who) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, timezoneId: "Asia/Shanghai", locale: "zh-CN" });
+    await ctx.route((u) => !u.href.startsWith(url) && !/^(data|blob):/.test(u.href), (r) => { outside.add(new URL(r.request().url()).host); r.abort(); });
+    await ctx.addInitScript(backend); await ctx.addInitScript(({ data, who }) => { if (localStorage.getItem("__seed")) return; localStorage.setItem("__seed", "1"); if (data) localStorage.setItem("glowup.v1", JSON.stringify(data)); if (who) localStorage.setItem("__who", who); }, { data, who });
+    const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => errors.push((e.stack || e.name + " " + e.message).slice(0, 300)));
+    await p.goto(url + "#frtest"); await p.waitForTimeout(900); return p;
+  }
+  const state = (p) => p.evaluate(() => JSON.parse(localStorage.getItem("glowup.v1") || "null")), shot = (p, name) => shots && p.screenshot({ path: path.join(shots, name + ".png") });
+
+  // a new visitor: Chinese by default, nothing from Google or YouTube
+  const v = await open(null, "");
+  check(await v.evaluate(() => localStorage.getItem("novamo.lang")) === "zh", "Chinese is chosen for a new visitor");
+  check(await v.evaluate(async () => { await document.fonts.load('900 20px "Archivo"'); return [...document.fonts].some((f) => f.family.replace(/"/g, "") === "Archivo" && f.status === "loaded"); }), "fonts load from our own site");
+  check(await v.evaluate(() => [...document.querySelectorAll("a[href]")].every((a) => !/google|youtube|github/i.test(a.href))), "no Google, YouTube or GitHub links");
+
+  // a phone number, a wrong code, then the right one
+  const a = await open(saved("AnnRuns"), "");
+  await a.waitForSelector("#gateIn", { state: "visible" }).catch(async (e) => { console.error(errors, await state(a)); throw e; }); await shot(a, "gate"); await a.click("#gateIn"); await a.waitForSelector("#cnSign");
+  check(await a.locator("#gateMailBox").isHidden(), "the Google and password boxes are gone");
+  await a.fill("#cnTo", "12345"); await a.click(".cnx-send"); check(await a.locator(".cnx-e").isVisible(), "a wrong phone number is refused");
+  await a.fill("#cnTo", "138 0000 0001"); await a.click(".cnx-send"); check((await a.evaluate(() => window.__sent.length)) === 0, "no code is sent before the box is ticked");
+  await a.check("#cnOk"); await a.click(".cnx-send"); await a.waitForFunction(() => window.__sent.length === 1); await shot(a, "sign-in");
+  await a.fill("#cnCode", "111111"); await a.click(".cnx-go"); await a.waitForSelector(".cnx-e:not([hidden])"); check(true, "a wrong code is refused");
+  await a.fill("#cnCode", "246810"); await a.click(".cnx-go"); await a.waitForSelector("#cnSign", { state: "detached" }); await a.waitForTimeout(3500);
+  const row = await store.get("users", "u13800000001"); check(row && JSON.stringify(row.data).includes(today), "signed in by phone, progress saved on the server"); check(!JSON.stringify(row.data).includes("13800000001"), "the phone number is not inside the saved progress");
+  check((await a.evaluate(() => document.getElementById("acctWho").textContent)).includes("138****0001"), "the phone number is shown with stars");
+
+  // the same person on a laptop gets everything back
+  const a2 = await open(null, "13800000001"); await a2.waitForTimeout(2500); check(((await state(a2)) || {}).days[today].mins === 12, "a second device gets the same progress");
+
+  // friends: code, accept, both see each other; a stranger cannot
+  const b = await open(saved("BoboJump"), "bobo@qq.com"); await b.waitForTimeout(2500);
+  check((await b.evaluate(() => document.getElementById("acctWho").textContent)).includes("bobo@qq.com"), "signed in by email");
+  const tap = (p, sel) => p.evaluate((s) => { const x = document.querySelector(s); if (!x) throw new Error("missing " + s + ": " + (document.getElementById("frBody") || {}).innerText); x.click(); }, sel);
+  await a.evaluate(() => window.__frTest.refresh(true)); await a.waitForTimeout(600); await tap(a, '[data-fr="invite"]'); await a.waitForTimeout(600);
+  const code = (await state(a)).profile.invite.code; check(/^[A-Z0-9]{6}$/.test(code), "a friend code is made");
+  await b.evaluate((c) => window.__frTest.lookup(c), code); await b.waitForTimeout(600); await tap(b, '[data-fr="accept"]'); await b.waitForTimeout(1200);
+  await a.evaluate(() => window.__frTest.refresh(true)); await a.waitForTimeout(1200);
+  const names = (p) => p.evaluate(() => window.__frTest.FR.friends.map((f) => f.prof && f.prof.nick)); assert.deepEqual([await names(a), await names(b)], [["BoboJump"], ["AnnRuns"]]); check(true, "both see each other as friends");
+  const pair = (await store.query("pairs", [], 9))[0].data; check(pair.streak === 1, "the shared flame grows when both moved");
+
+  // league
+  const groups = await store.query("leagues", [], 9), inGroup = groups.length === 1 ? Object.keys(groups[0].data.m) : []; check(inGroup.includes("u13800000001") && inGroup.includes("ubobo" + "qqcom"), "both are in this week's league");
+
+  // the coach while AI waits for its registration: checked answers, helplines
+  await a.evaluate(() => { location.hash = ""; }); check(await a.evaluate(() => !window.NVCN.ai), "AI is off until it is registered");
+  const coach = await a.evaluate(() => fetch("cn:coach", { method: "POST", body: JSON.stringify({ messages: [{ role: "user", content: "i want to die" }], device: "d" }) }).then((r) => r.json())); check(/12356/.test(coach.reply), "a serious message gets Chinese helplines");
+  await a.evaluate(() => fetch("cn:form/formResponse", { method: "POST", body: new URLSearchParams({ "entry.418083094": "5", "entry.1061458710": "more dance" }) })); check((await store.query("feedback", [], 9)).some((d) => d.data.fix === "more dance" && d.data.stars === "5"), "feedback reaches our own server");
+
+  // delete the account: nothing stays
+  await a.evaluate(() => document.getElementById("acctDelYes").click()); await a.waitForTimeout(1500);
+  check(!(await store.get("users", "u13800000001")) && !(await store.get("profiles", "u13800000001")) && !(await store.query("pairs", [], 9)).length, "deleting the account removes progress, profile and friends");
+
+  // under 14
+  const kid = await open(null, ""); const y = new Date().getFullYear() - 13; await kid.evaluate((yy) => { for (const [i, val] of [["bdM", "1"], ["bdD", "1"], ["bdY", String(yy)]]) { const e = document.getElementById(i); e.value = val; e.dispatchEvent(new Event("change", { bubbles: true })); } }, y); await kid.evaluate(() => { const g = document.querySelector("#ageCard .btn"); g && g.click(); }); await kid.waitForTimeout(500);
+  check(/14 岁生日/.test(await kid.evaluate(() => document.getElementById("kidWhen").textContent)), "a 13-year-old is asked to come back at 14");
+
+  // the camera model really starts from our own copy
+  const cam = await v.evaluate(async () => { await new Promise((ok, no) => { const s = document.createElement("script"); s.src = "pose/pose.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); const p = new window.Pose({ locateFile: (f) => "pose/" + f }); p.setOptions({ modelComplexity: 0 }); let got = false; p.onResults(() => { got = true; }); const c = document.createElement("canvas"); c.width = c.height = 128; c.getContext("2d").fillRect(0, 0, 128, 128); await p.send({ image: c }); return got; }).catch((e) => String(e)); check(cam === true, "the camera coach's body model runs from our own site" + (cam === true ? "" : ": " + cam));
+  check(!outside.size, "nothing tried to reach another website" + (outside.size ? ": " + [...outside] : "")); check(!errors.length, "no errors on the page" + (errors.length ? ": " + errors.join("\n") : ""));
+  console.log(n + " page checks passed"); await browser.close(); server.close();
+})().catch((e) => { console.error(e); process.exit(1); });

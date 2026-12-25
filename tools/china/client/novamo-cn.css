@@ -1,0 +1,25 @@
+/* China copy only */
+#gateMailBox, #gate .gate-or, #acctMail, a.cm-pill[href="cn:calendar"] { display: none !important; }
+#cnSign { position: fixed; inset: 0; z-index: 100000; background: rgba(11,18,32,.55); display: grid; place-items: center; padding: 16px; overflow: auto; }
+#cnSign .cnx-card { position: relative; width: 100%; max-width: 400px; background: #F6F7F1; color: #0B1220; border-radius: 22px; padding: 24px 20px; display: grid; gap: 8px; font: 16px/1.5 "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+#cnSign h3 { margin: 0; font-size: 24px; font-weight: 900; color: inherit; }
+#cnSign .cnx-n { margin: 0 0 6px; color: #4B5563; font-size: 14px; }
+#cnSign .cnx-x { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; background: none; font-size: 26px; color: #0B1220; cursor: pointer; }
+#cnSign .cnx-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #E4E6DD; border-radius: 14px; padding: 4px; }
+#cnSign .cnx-tabs button { min-height: 44px; border: 0; border-radius: 11px; background: none; font: inherit; font-weight: 700; color: #4B5563; cursor: pointer; }
+#cnSign .cnx-tabs button[aria-pressed="true"] { background: #fff; color: #0B1220; }
+#cnSign .cnx-l { font-size: 14px; font-weight: 700; margin-top: 6px; }
+#cnSign input:not([type="checkbox"]) { width: 100%; min-width: 0; box-sizing: border-box; min-height: 48px; border: 1px solid #A8B0BB; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px; background: #fff; color: #0B1220; }
+#cnSign .cnx-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+#cnSign .cnx-send { min-height: 48px; min-width: 112px; padding: 0 14px; border-radius: 12px; border: 1px solid #0B1220; background: #fff; color: #0B1220; font: inherit; font-weight: 700; cursor: pointer; }
+#cnSign .cnx-send:disabled { opacity: .55; cursor: default; }
+#cnSign .cnx-ok { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 14px; }
+#cnSign .cnx-ok input { width: 22px; height: 22px; flex: none; accent-color: #0B1220; }
+#cnSign .cnx-ok a { color: #0B1220; font-weight: 700; }
+#cnSign .cnx-e { margin: 0; color: #B0145F; font-size: 14px; font-weight: 600; }
+#cnSign .cnx-go { min-height: 52px; border: 0; border-radius: 14px; background: #B6FF00; color: #0B1220; font: inherit; font-weight: 800; cursor: pointer; }
+#cnSign .cnx-go:disabled { opacity: .6; }
+#cnSign :focus-visible { outline: 3px solid #0B1220; outline-offset: 2px; }
+.cnx-foot { padding: 12px 16px calc(96px + env(safe-area-inset-bottom)); text-align: center; font-size: 12px; line-height: 1.8; color: #4B5563; }
+.cnx-foot a { color: inherit; }
+.cnx-noemail .news-opt, .cnx-noemail #newsAsk { display: none !important; } /* signed in by phone: no email to send news to */
