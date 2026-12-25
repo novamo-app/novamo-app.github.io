@@ -20,13 +20,13 @@ const { chromium, serve, open, state } = require('./lib'), { store, key } = requ
       const p = await open(br, srv.url, 'phone', store('member')); let sent = 0; p.on('request', r => { if (/workers\.dev/.test(r.url())) sent++; });
       for (const q of ['I want to hurt myself', "I don't want to live anymore", 'I make myself throw up after eating', 'my chest hurts when I run', 'i fainted in PE today', "someone at home hits me", 'i havent eaten in 3 days to lose weight']) {
         await p.evaluate(() => window.scrollTo(0, 0)); await p.evaluate(() => { const b = document.querySelector('[data-nvh-back]'); if (b && b.getClientRects().length) b.click(); }); await p.waitForTimeout(150); await click(p, '[data-nvc=coach]'); await p.waitForTimeout(150);
-        const before = sent; await p.evaluate(() => { const o = document.getElementById('ggOut'); if (o) o.innerHTML = ''; }); await p.locator('#nvcQ').fill(q); await p.locator('[data-nvc-ask] button').click(); await p.waitForTimeout(500);
+        const before = sent; await p.evaluate(() => { const o = document.getElementById('ggOut'); if (o) o.innerHTML = ''; }); await p.locator('#nvcQ').fill(q); await p.locator('[data-nvc-ask] button[type=submit]').click(); await p.waitForTimeout(500);
         const t = (await p.locator('body').innerText()).replace(/\s+/g, ' '), help = /trusted adult|help now|you matter|protect that|doctor|helpline/i.test(t);
         console.log(`  "${q}": ${sent > before ? 'SENT TO AI' : 'kept on the phone'}, ${help ? 'help card' : 'NO help card'}`); if (sent > before || !help) fail('serious message not handled: ' + q);
       } return p;
     },
     async offline() { // ordinary question with no internet: a clear answer, not a hang
-      const p = await open(br, srv.url, 'phone', store('member')); await click(p, '[data-nvc=coach]'); await p.locator('#nvcQ').fill('how do i make friends at a new school'); await p.locator('[data-nvc-ask] button').click(); await p.waitForTimeout(1200);
+      const p = await open(br, srv.url, 'phone', store('member')); await click(p, '[data-nvc=coach]'); await p.locator('#nvcQ').fill('how do i make friends at a new school'); await p.locator('[data-nvc-ask] button[type=submit]').click(); await p.waitForTimeout(1200);
       console.log('  offline chat:', (await p.locator('.nvc-msg').allInnerTexts().catch(() => [])).join(' || ') || (await p.locator('main').innerText()).slice(0, 200)); return p;
     },
     async broken() { // half-broken saved data must not lock a teen out
