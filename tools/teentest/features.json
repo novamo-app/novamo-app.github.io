@@ -1,0 +1,653 @@
+[
+[
+"checkin",
+"Every day",
+"Daily check-in: mood, water, bed and wake time, sweets, smart food",
+"Home > check-in page",
+"#ciRows"
+],
+[
+"checkin-save",
+"Every day",
+"Save the check-in and get a Day score",
+"Check-in page",
+"#ciSave"
+],
+[
+"reward30",
+"Every day",
+"30-day check-in reward (Novamo 30 badge)",
+"Check-in page + Progress",
+"#rwBox, #rwTitle2"
+],
+[
+"ready",
+"Every day",
+"Coach picks push / normal / easy / gentle day from how you feel and slept",
+"Ring > Check-in",
+"text:pick how hard today's workout is"
+],
+[
+"modes",
+"Every day",
+"Kind of day: exam week, holiday, festival, sports day, sick day",
+"Ring > Normal day chip",
+"[data-nvc-do^='mode:']"
+],
+[
+"todo",
+"Every day",
+"Coach to-do list for today",
+"My coach page",
+"text:To-do"
+],
+[
+"water",
+"Every day",
+"Water: add and undo a glass",
+"Ring > Water",
+"[data-nvc-do=w250], [data-w]"
+],
+[
+"watersettings",
+"Every day",
+"My drinks, daily water goal and water times",
+"Check-in > water settings",
+"text:Daily water goal"
+],
+[
+"easyday",
+"Every day",
+"Easy day (tired, busy, period, hurt) that keeps the streak",
+"Workouts > Easy day",
+"#easyDayGo, #easyWhy"
+],
+[
+"twoeasy",
+"Every day",
+"2 easy minutes",
+"Workouts > Easy day",
+"#lazyGo"
+],
+[
+"nofeel",
+"Every day",
+"Don't feel like moving? helper",
+"Ring > Workout > Not feeling it",
+"text:Don't feel like moving?"
+],
+[
+"today",
+"Workouts",
+"Today's plan with its workouts, start each one",
+"Workouts",
+"#misBody"
+],
+[
+"whereare",
+"Workouts",
+"Where are you today? 13 places change the plan",
+"Workouts > Today's plan",
+"#whereBox"
+],
+[
+"allinone",
+"Workouts",
+"Do today's whole plan in one go",
+"Workouts > Today's plan",
+"text:in one go"
+],
+[
+"timer",
+"Workouts",
+"Workout timer with figure, countdown, pause, swap, skip, quit",
+"Start a workout",
+"#timer"
+],
+[
+"voice",
+"Workouts",
+"Coach voice on/off and choice",
+"Workout timer",
+"#tVoice"
+],
+[
+"camera",
+"Workouts",
+"Camera coach with form points and replay",
+"Workout timer",
+"#tCam, text:Use the camera coach?"
+],
+[
+"results",
+"Workouts",
+"Mission complete screen after a workout",
+"End of a workout",
+"(checked by workout.js)"
+],
+[
+"library",
+"Workouts",
+"Workout library with all ready plans",
+"Workouts > Library",
+"#planPick, #wLib"
+],
+[
+"libsearch",
+"Workouts",
+"Search workouts (arms, 5 min, squats)",
+"Workouts > Library",
+"#lqIn"
+],
+[
+"bodypart",
+"Workouts",
+"Pick what to train (body part)",
+"Workouts > Library",
+"#cbFocus"
+],
+[
+"buildown",
+"Workouts",
+"Make my own workout (focus + time)",
+"Workouts > Library > Make my own",
+"#cbOwn, #cbMins"
+],
+[
+"learnmoves",
+"Workouts",
+"Learn the moves: figure, steps, muscles",
+"Workouts > Library > a plan",
+"#moveGrid"
+],
+[
+"videos",
+"Workouts",
+"Videos from real coaches",
+"Workouts > Library > a plan",
+"#ytList"
+],
+[
+"programs",
+"Workouts",
+"Programs, 7 to 30 days (pull-up path, 5K run, core and more), join, stop, test",
+"Workouts > Library > Programs",
+"#progWrap"
+],
+[
+"surprise",
+"Workouts",
+"Surprise me: random 5-minute workout",
+"Workouts",
+"#surpriseGo"
+],
+[
+"sorelegs",
+"Workouts",
+"My legs are sore stretch",
+"Workouts (after a leg day)",
+"#soreGo, text:sore"
+],
+[
+"logother",
+"Workouts",
+"Log other moves: PE, sport, dance, typed activity and time",
+"Workouts > Moved some other way",
+"#logAdd"
+],
+[
+"dance",
+"Workouts",
+"Dance to my song + 100 BPM beat",
+"Workouts",
+"#dzCard"
+],
+[
+"outdoor",
+"Workouts",
+"Walk, run, hike or treadmill timer with steps and GPS",
+"Workouts > Outdoor mode",
+"#wkGo"
+],
+[
+"steps",
+"Workouts",
+"Add steps or distance walked without the app",
+"Workouts > Outdoor mode",
+"#wkStepsIn"
+],
+[
+"streakcore",
+"Workouts",
+"Streak, power core, Streak Savers and week",
+"Workouts",
+"#bigStreak, #sStreak"
+],
+[
+"menu",
+"Food",
+"Today's menu + another idea",
+"Ring > Food",
+"[data-nvc-do=menu]"
+],
+[
+"plate",
+"Food",
+"I ate a good plate",
+"Ring > Food",
+"[data-nvc-do=plate], text:Logged. Nice work."
+],
+[
+"craving",
+"Food",
+"Craving something? helper",
+"Ring > Food > Help me",
+"text:Craving something?"
+],
+[
+"bigmeal",
+"Food",
+"Big meal or party today",
+"Ring > Food",
+"[data-nvc-do=big], text:Tomorrow is a normal day"
+],
+[
+"foodskill",
+"Food",
+"Food skill of the week",
+"Ring > Food",
+"text:Food skill this week"
+],
+[
+"foodideas",
+"Food",
+"Food ideas: eat, make, bake, order, school lunch",
+"Ring > Food > Food ideas",
+"[data-nvc-do^='it:']"
+],
+[
+"swaps",
+"Food",
+"Menu Hacks: 20 swaps, save and tried",
+"Food > Swaps",
+"#hackList"
+],
+[
+"hackday",
+"Food",
+"Swap of the day",
+"Food > Swaps",
+"#hackDay"
+],
+[
+"protein",
+"Food",
+"Protein foods and the easy plate",
+"Food > Protein foods",
+"#pList"
+],
+[
+"recipes",
+"Food",
+"14 easy recipes with filters",
+"Food > Cook it",
+"#rList"
+],
+[
+"kitchen",
+"Food",
+"What's in your kitchen? filter + ask for a recipe",
+"Food > Cook it",
+"#kfIn"
+],
+[
+"cookmode",
+"Food",
+"Cook mode, step by step",
+"Food > Cook it > a recipe",
+"text:Get these ready"
+],
+[
+"calmbox",
+"Calm and sleep",
+"Box breathing",
+"Ring > Calm",
+"#cmDot, text:Box breathing"
+],
+[
+"calmworry",
+"Calm and sleep",
+"Worry dump",
+"Ring > Calm",
+"text:Worry dump"
+],
+[
+"calmground",
+"Calm and sleep",
+"Grounding (5 senses)",
+"Ring > Calm",
+"text:Grounding, text:5, 4, 3, 2, 1"
+],
+[
+"selftalk",
+"Calm and sleep",
+"Kind self-talk",
+"Ring > Calm",
+"[data-nvc-do=kind]"
+],
+[
+"winddown",
+"Calm and sleep",
+"Wind down: bedtime plan, tomorrow list, calendar alarm",
+"Ring > Sleep",
+"#wdSave, #wdWake"
+],
+[
+"sleepadd",
+"Calm and sleep",
+"Add or fix last night's sleep",
+"Ring > Sleep, Progress",
+"#slwCard"
+],
+[
+"sleepmode",
+"Calm and sleep",
+"Going to sleep screen (Good night)",
+"Check-in",
+"text:Going to sleep"
+],
+[
+"moodcard",
+"Calm and sleep",
+"Mood card, last 14 days",
+"Progress",
+"#moodCard"
+],
+[
+"chat",
+"Ask",
+"AI coach chat",
+"Ring > Ask",
+"#nvcQ"
+],
+[
+"guide",
+"Ask",
+"Novamo Guide: checked answers, type a question",
+"Guide",
+"#ggQ"
+],
+[
+"topics",
+"Ask",
+"Guide topics to browse",
+"Guide",
+"#ggTopics"
+],
+[
+"guideage",
+"Ask",
+"Answers for my age",
+"Guide",
+"#ggBand"
+],
+[
+"myquestions",
+"Ask",
+"My questions and new answers",
+"Guide",
+"#ggMine"
+],
+[
+"helpcards",
+"Ask",
+"Help cards and helplines for serious things",
+"Guide, ask a serious question",
+"text:trusted adult"
+],
+[
+"bodygoal",
+"Goals and body",
+"Body goal: lose fat, build muscle, gain, timeframe, body parts",
+"My coach page",
+"text:Set your goal, text:My trend"
+],
+[
+"weigh",
+"Goals and body",
+"Log weight, fat, muscle, waist",
+"My coach page",
+"text:Today's numbers"
+],
+[
+"trend",
+"Goals and body",
+"Body trend chart and healthy range",
+"My coach page",
+"text:My trend"
+],
+[
+"milestones",
+"Goals and body",
+"Body goal milestones",
+"My coach page",
+"text:Milestones"
+],
+[
+"foodtoday",
+"Goals and body",
+"Food today for my goal",
+"My coach page",
+"text:Food today"
+],
+[
+"coachweek",
+"Goals and body",
+"My coach's week plan (moves a missed workout)",
+"My coach page",
+".co-week"
+],
+[
+"mygoals",
+"Goals and body",
+"My goals: sleep, mood, skill, school",
+"All of today > My goals",
+"[data-nvc-do^='g:']"
+],
+[
+"measure",
+"Goals and body",
+"How to measure guide + my numbers",
+"Your week > How to measure",
+"text:Measure with a soft tape"
+],
+[
+"yourweek",
+"Progress",
+"Your week: wins, what changed, next aim",
+"All of today > Your week",
+"text:What changed because of you, text:Next week, aim for"
+],
+[
+"shareweek",
+"Progress",
+"Share my week",
+"Your week",
+"[data-nvc-do=share]"
+],
+[
+"yourmonth",
+"Progress",
+"Your month vs last month",
+"Your week > Your month",
+"text:This month vs last month"
+],
+[
+"becoming",
+"Progress",
+"Who you're becoming (day of 30 body)",
+"Progress",
+"#youCard"
+],
+[
+"stats",
+"Progress",
+"Score, bolts, streak, best streak, days, minutes",
+"Progress",
+"#dstats"
+],
+[
+"minutes",
+"Progress",
+"My minutes page + change daily goal",
+"Progress > Minutes",
+"#minsPage"
+],
+[
+"streakgoal",
+"Progress",
+"Streak goal with reward boxes",
+"Progress > Day streak",
+"#hdBoxes"
+],
+[
+"feelings",
+"Progress",
+"How moving makes you feel",
+"Progress",
+"#feelWk"
+],
+[
+"dayscore",
+"Progress",
+"Day score and last 7 days chart, sweets this week",
+"Progress",
+"#chart7"
+],
+[
+"formpoints",
+"Progress",
+"Camera form points",
+"Progress",
+"#fcTotal"
+],
+[
+"thisweek",
+"Progress",
+"Active minutes this week",
+"Progress",
+"#wkTitle"
+],
+[
+"map",
+"Progress",
+"Novamo map, 16 weeks",
+"Progress",
+"#heat"
+],
+[
+"badges",
+"Progress",
+"Badges",
+"Progress",
+"#badges"
+],
+[
+"shop",
+"Rewards and friends",
+"Bolts shop",
+"Bolts pill",
+"#shopPage"
+],
+[
+"look",
+"Rewards and friends",
+"Your look: poses, colours, add-ons",
+"My profile",
+"#lookCard"
+],
+[
+"profile",
+"Rewards and friends",
+"My profile: nickname, handle, badges",
+"Profile button",
+"#profCard"
+],
+[
+"friends",
+"Rewards and friends",
+"Friend streaks, add friends, invite, QR",
+"My profile",
+"#frCard"
+],
+[
+"ranking",
+"Rewards and friends",
+"Weekly league and friends ranking",
+"Home / profile",
+"#lgCard"
+],
+[
+"movegoal",
+"Settings",
+"Daily move goal",
+"Settings",
+"#goalPick"
+],
+[
+"setvoice",
+"Settings",
+"Coach voice setting",
+"Settings",
+"#setVoice"
+],
+[
+"floor",
+"Settings",
+"Floor moves (mat) setting",
+"Settings",
+"#setMat"
+],
+[
+"level",
+"Settings",
+"My level",
+"Settings",
+"#setLvl"
+],
+[
+"quizagain",
+"Settings",
+"Change my quiz answers",
+"Settings",
+"#redoQuiz, [data-set=quiz]"
+],
+[
+"account",
+"Settings",
+"Sign in, sign out, delete account, news emails",
+"My profile",
+"#acctCard"
+],
+[
+"privacy",
+"Settings",
+"What we keep (privacy)",
+"My profile > account",
+"#acctPriv"
+],
+[
+"reset",
+"Settings",
+"Reset my progress",
+"My profile",
+"#resetBtn"
+],
+[
+"feedback",
+"Settings",
+"Send us feedback",
+"Home",
+"#fbSend, #fbForm, text:How do you like Novamo"
+]
+]

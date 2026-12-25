@@ -1,0 +1,542 @@
+{
+"look": [
+[
+"My profile and settings@1"
+]
+],
+"profile": [
+[
+"My profile and settings@1"
+]
+],
+"movegoal": [
+[
+"My profile and settings@1"
+]
+],
+"setvoice": [
+[
+"My profile and settings@1"
+]
+],
+"floor": [
+[
+"My profile and settings@1"
+]
+],
+"level": [
+[
+"My profile and settings@1"
+]
+],
+"quizagain": [
+[
+"My profile and settings@1"
+]
+],
+"account": [
+[
+"My profile and settings@1"
+]
+],
+"privacy": [
+[
+"My profile and settings@1"
+]
+],
+"reset": [
+[
+"My profile and settings@1"
+]
+],
+"modes": [
+[
+"Normal day@1"
+]
+],
+"ready": [
+[
+"Check-in@1"
+]
+],
+"menu": [
+[
+"Food@1"
+]
+],
+"plate": [
+[
+"Food@1"
+]
+],
+"craving": [
+[
+"Food@1"
+]
+],
+"bigmeal": [
+[
+"Food@1"
+]
+],
+"foodskill": [
+[
+"Food@1"
+]
+],
+"calmbox": [
+[
+"Calm@1"
+]
+],
+"calmworry": [
+[
+"Calm@1"
+]
+],
+"selftalk": [
+[
+"Calm@1"
+]
+],
+"water": [
+[
+"Water@1"
+]
+],
+"chat": [
+[
+"Ask@1"
+]
+],
+"shop": [
+[
+"My profile and settings@1",
+"Open the Shop@1"
+]
+],
+"checkin": [
+[
+"Check-in@1",
+"Check in, # seconds@1"
+]
+],
+"checkin-save": [
+[
+"Check-in@1",
+"Check in, # seconds@1"
+]
+],
+"reward30": [
+[
+"Check-in@1",
+"Check in, # seconds@1"
+]
+],
+"sleepmode": [
+[
+"Check-in@1",
+"Check in, # seconds@1"
+]
+],
+"moodcard": [
+[
+"Check-in@1",
+"nvo:mood@1"
+]
+],
+"nofeel": [
+[
+"Workout@1",
+"Not feeling it?@1"
+]
+],
+"today": [
+[
+"Workout@1",
+"Start workout@1"
+]
+],
+"whereare": [
+[
+"Workout@1",
+"Start workout@1"
+]
+],
+"allinone": [
+[
+"Workout@1",
+"Start workout@1"
+]
+],
+"sorelegs": [
+[
+"Workout@1",
+"More I can help with (#)@1"
+]
+],
+"surprise": [
+[
+"Workout@1",
+"nvo:surprise@1"
+]
+],
+"easyday": [
+[
+"Workout@1",
+"nvo:easy@1"
+]
+],
+"twoeasy": [
+[
+"Workout@1",
+"nvo:easy@1"
+]
+],
+"outdoor": [
+[
+"Workout@1",
+"nvo:walk@1"
+]
+],
+"steps": [
+[
+"Workout@1",
+"nvo:walk@1"
+]
+],
+"dance": [
+[
+"Workout@1",
+"nvo:dance@1"
+]
+],
+"logother": [
+[
+"Workout@1",
+"nvo:other@1"
+]
+],
+"streakcore": [
+[
+"Workout@1",
+"nvo:streak@1"
+]
+],
+"formpoints": [
+[
+"Workout@1",
+"nvo:cam@1"
+]
+],
+"foodideas": [
+[
+"Food@1",
+"Food ideas@1"
+]
+],
+"swaps": [
+[
+"Food@1",
+"nvo:swaps@1"
+]
+],
+"hackday": [
+[
+"Food@1",
+"nvo:swaps@1"
+]
+],
+"todo": [
+[
+"Food@1",
+"nvo:goal@1"
+]
+],
+"bodygoal": [
+[
+"Food@1",
+"nvo:goal@1"
+]
+],
+"weigh": [
+[
+"Food@1",
+"nvo:goal@1"
+]
+],
+"trend": [
+[
+"Food@1",
+"nvo:goal@1"
+]
+],
+"milestones": [
+[
+"Food@1",
+"nvo:goal@1"
+]
+],
+"foodtoday": [
+[
+"Food@1",
+"nvo:goal@1"
+]
+],
+"coachweek": [
+[
+"Food@1",
+"nvo:goal@1"
+]
+],
+"protein": [
+[
+"Food@1",
+"nvo:protein@1"
+]
+],
+"recipes": [
+[
+"Food@1",
+"nvo:recipes@1"
+]
+],
+"kitchen": [
+[
+"Food@1",
+"nvo:recipes@1"
+]
+],
+"helpcards": [
+[
+"Calm@1",
+"Breathe with me@1"
+]
+],
+"calmground": [
+[
+"Calm@1",
+"#-#-#-#-# # min. Come back to right here, righ@1"
+]
+],
+"sleepadd": [
+[
+"Sleep@1",
+"Add last night@1"
+]
+],
+"becoming": [
+[
+"Sleep@1",
+"Add last night@1"
+]
+],
+"stats": [
+[
+"Sleep@1",
+"Add last night@1"
+]
+],
+"feelings": [
+[
+"Sleep@1",
+"Add last night@1"
+]
+],
+"thisweek": [
+[
+"Sleep@1",
+"Add last night@1"
+]
+],
+"friends": [
+[
+"Sleep@1",
+"Add last night@1"
+]
+],
+"ranking": [
+[
+"Sleep@1",
+"Add last night@1"
+]
+],
+"guide": [
+[
+"Ask@1",
+"Checked answers in the Guide@1"
+]
+],
+"topics": [
+[
+"Ask@1",
+"Checked answers in the Guide@1"
+]
+],
+"guideage": [
+[
+"Ask@1",
+"Checked answers in the Guide@1"
+]
+],
+"library": [
+[
+"css:[data-nvc=move]",
+"css:[data-nvo=plan]",
+"+ Add a workout@1"
+]
+],
+"libsearch": [
+[
+"css:[data-nvc=move]",
+"css:[data-nvo=plan]",
+"+ Add a workout@1"
+]
+],
+"bodypart": [
+[
+"css:[data-nvc=move]",
+"css:[data-nvo=plan]",
+"+ Add a workout@1"
+]
+],
+"learnmoves": [
+[
+"css:[data-nvc=move]",
+"css:[data-nvo=plan]",
+"+ Add a workout@1"
+]
+],
+"videos": [
+[
+"css:[data-nvc=move]",
+"css:[data-nvo=plan]",
+"+ Add a workout@1"
+]
+],
+"programs": [
+[
+"css:[data-nvc=move]",
+"css:[data-nvo=plan]",
+"+ Add a workout@1"
+]
+],
+"buildown": [
+[
+"css:[data-nvc=move]",
+"css:[data-nvo=plan]",
+"+ Add a workout@1",
+"css:#cbFocus button:nth-child(2)"
+]
+],
+"timer": [
+[
+"css:[data-nvc=move]",
+"css:[data-nvc-do=move]",
+"Start@1"
+]
+],
+"voice": [
+[
+"css:[data-nvc=move]",
+"css:[data-nvc-do=move]",
+"Start@1"
+]
+],
+"camera": [
+[
+"css:[data-nvc=move]",
+"css:[data-nvc-do=move]",
+"Start@1"
+]
+],
+"cookmode": [
+[
+"css:[data-nvc=food]",
+"css:[data-nvo=recipes]",
+"css:#rList summary",
+"Cook mode: one step at a time@1"
+]
+],
+"winddown": [
+[
+"css:[data-nvc=sleep]",
+"css:[data-nvc-do=wind]",
+"Change@1"
+]
+],
+"mygoals": [
+[
+"css:#nvcCore",
+"css:[data-nvc-open=goals]"
+]
+],
+"measure": [
+[
+"css:#nvcCore",
+"css:[data-nvc-open=week]",
+"css:[data-nvc-do=measopen]"
+]
+],
+"yourweek": [
+[
+"css:#nvcCore",
+"css:[data-nvc-open=week]"
+]
+],
+"shareweek": [
+[
+"css:#nvcCore",
+"css:[data-nvc-open=week]"
+]
+],
+"yourmonth": [
+[
+"css:#nvcCore",
+"css:[data-nvc-open=week]",
+"css:[data-nvc-do=monthopen]"
+]
+],
+"minutes": [
+[
+"css:#nvcCore",
+"css:[data-nvc-open=progress]",
+"css:[data-nvo=stats]",
+"css:[data-st=mins]"
+]
+],
+"streakgoal": [
+[
+"css:#nvcCore",
+"css:[data-nvc-open=progress]",
+"css:[data-nvo=boxes]"
+]
+],
+"dayscore": [
+[
+"css:#nvcCore",
+"css:[data-nvc-open=progress]",
+"css:[data-nvo=score]"
+]
+],
+"map": [
+[
+"css:#nvcCore",
+"css:[data-nvc-open=progress]",
+"css:[data-nvo=map]"
+]
+],
+"badges": [
+[
+"css:#nvcCore",
+"css:[data-nvc-open=progress]",
+"css:[data-nvo=badges]"
+]
+],
+"feedback": [
+[
+"css:#nvcCore",
+"css:[data-nvc-do=fb]"
+]
+]
+}
