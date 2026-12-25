@@ -21,7 +21,7 @@ async function open(browser, url, size, store, fakeClock) {
   if (store) await ctx.addInitScript(s => { if (!localStorage.getItem('teentest')) { localStorage.setItem('teentest', '1'); for (const k in s) localStorage.setItem(k, s[k]); } }, store);
   const page = await ctx.newPage(); page.setDefaultTimeout(5000); page.errs = [];
   page.on('pageerror', e => page.errs.push(String(e.stack || e).split('\n').slice(0, 3).join(' | ')));
-  if (fakeClock) await page.clock.install();
+  if (fakeClock) await page.clock.install(fakeClock === true ? undefined : { time: fakeClock });
   await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(700);
   return page;
 }

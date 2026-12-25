@@ -16,6 +16,8 @@ const PEOPLE = {
   back: () => ({ S: base(Object.assign({ best: 30, freezes: 0, answers: answers({ mins: 15, age: '17' }), birth: birth(17), gender: 'boy' }, history(39, 10))), body: { log: {} } }),
   // missed only yesterday, with one Streak Saver left
   saver: () => ({ S: base(Object.assign({ best: 12, freezes: 1 }, history(13, 2))), body: { log: {} } }),
+  // the member, already checked in this morning
+  checked: () => { const m = PEOPLE.member(); m.S.checkins[key(0)] = Object.assign(check(0), { water: 0, ml: 0, food: null }); return m; },
   // first day, quiz done, nothing logged
   fresh: () => ({ S: base({ tourDone: key(0), birth: birth(13), answers: answers({ level: 'new', mins: 10, age: '13' }) }), body: { log: {} } })
 };
