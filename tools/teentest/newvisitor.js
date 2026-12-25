@@ -15,7 +15,7 @@ const TEENS = [
       const start = p.locator('[data-cta]:visible').first(); if (await start.count()) await start.click(); else fail('no visible start button on the welcome page');
       await p.waitForTimeout(1200);
       await p.selectOption('#bdM', t.bd[0]); await p.selectOption('#bdD', t.bd[1]); await p.selectOption('#bdY', String(new Date().getFullYear() - t.bd[2]));
-      await p.click('#startQuiz'); await p.waitForTimeout(300);
+      await p.click('#startQuiz', { timeout: 15000 }); await p.waitForTimeout(300);
       if (await p.locator('#vQuiz').isHidden()) fail('quiz did not open after the birthday');
       for (let i = 0; i < 25; i++) {
         if (await p.locator('#vQuiz').isHidden()) break;
