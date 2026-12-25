@@ -9893,16 +9893,19 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function hrsTxt(h) { var m = Math.round(h * 60), hh = Math.floor(m / 60), mm = m % 60; return hh + " h" + (mm ? " " + mm + " min" : ""); }
   function sleepPts(c) {
-    if (typeof c.sleepH === "number") return c.sleepH >= 8 && c.sleepH <= 13 ? 20 : c.sleepH >= 7 && c.sleepH < 8 ? 10 : 0;
+    if (typeof c.sleepH === "number") { var lo = sleepLo(); return c.sleepH >= lo && c.sleepH <= 13 ? 20 : c.sleepH >= lo - 1 && c.sleepH < lo ? 10 : 0; }
     return c.sleep === true ? 20 : 0;
   }
+  function sleepLo() { try { return wdAdult() ? 7 : 8; } catch (e) { return 8; } } // 13 to 17: 8 to 10 h, 18+: 7 to 9 h (same rule as the bedtime plan)
   function sleepTip(h) {
-    if (h == null) return "Teens need about 8 to 10 hours. Pick both times to see yours.";
+    var ad = sleepLo() === 7;
+    if (h == null) return ad ? "At 18 and up you need about 7 to 9 hours. Pick both times to see yours." : "Teens need about 8 to 10 hours. Pick both times to see yours.";
     var t = hrsTxt(h) + ". ";
     if (h > 13) return t + "Hmm, check the times? Bed time is last night, wake time is this morning.";
     if (h > 10) return t + "Lots of rest! Your growing body says thanks.";
+    if (ad && h >= 7) return t + "Right in the sweet spot (7 to 9 hours). Nice!";
     if (h >= 8) return t + "Right in the teen sweet spot (8 to 10 hours). Nice!";
-    if (h >= 7) return t + "So close! Going to bed 30 minutes earlier gets you to 8.";
+    if (h >= sleepLo() - 1) return t + "So close! Going to bed 30 minutes earlier gets you to " + sleepLo() + ".";
     if (h >= 5) return t + "A short night. Tonight, try putting your phone away a little earlier.";
     return t + "A really short night. Be kind to yourself today and try for an early night.";
   }
@@ -9946,7 +9949,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
         '<label class="tpick"><span>🌙 What time did you go to bed?</span><input type="time" id="ciBed" value="' + esc(c.bed || "") + '"></label>' +
         '<label class="tpick"><span>☀️ What time did you wake up?</span><input type="time" id="ciWake" value="' + esc(c.wake || "") + '"></label>' +
         (ls ? '<button class="pick" id="ciSame" type="button">Same as last time (' + esc(ls.bed) + ' to ' + esc(ls.wake) + ')</button>' : '') + slRowHtml() +
-      '</div><p class="ci-help' + (sh != null && sh >= 8 && sh <= 13 ? " good" : "") + '" id="ciSleepTip" aria-live="polite">' + esc(sleepTip(sh)) + '</p></div>' +
+      '</div><p class="ci-help' + (sh != null && sh >= sleepLo() && sh <= 13 ? " good" : "") + '" id="ciSleepTip" aria-live="polite">' + esc(sleepTip(sh)) + '</p></div>' +
       '<div class="ci-row"><b>Sweet treats today</b>' + ptsTag(sug, 15) + '<div class="ctl">' + sugBtns + '<small>Sweet drinks, candy, desserts, sweet snacks</small></div>' + (typeof c.sugar === "number" ? '<p class="ci-help' + (c.sugar <= 1 ? " good" : "") + '">' + TREAT_TAG[Math.min(3, c.sugar)] + '</p>' : '') + '</div>' +
       '<div class="ci-row"><b>Ate a smart swap or power plate?</b>' + ptsTag(c.food === true ? 20 : 0, 20) + '<div class="ctl">' + yn("food", "y", "lime") + yn("food", "n") + '</div></div>' +
       '<div class="ci-row"><b>Mood</b><span class="pts">just for you</span><div class="ctl">' + moodBtns + (c.mood === "tired" ? '<div class="ci-calm"><button class="cm-pill" type="button" data-calm-open="">' + calmIco("wind") + 'Stressed or worn out? Take a calm minute</button></div>' : '') + '</div></div>';
@@ -9964,7 +9967,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (CIF.d !== tk) { CIF.d = tk; CIF.i = c.saved ? rows.length : 0; }
     box.classList.add("ci-flow");
     var mv = moved(tk), extra = [
-      mv ? '<p class="ci-coach-ok">Nice, that\'s the biggest part of your day score. How did it feel?</p>' + ciChips("mfeel", [["easy", "Easy"], ["right", "Just right"], ["hard", "Hard"]]) + (c.mfeel ? '<p class="ci-help good">' + (c.mfeel === "easy" ? "Got it. I'll make the next one a little harder." : c.mfeel === "hard" ? "Thanks for telling me. I'll keep the next one gentle." : "Perfect. We keep this level.") + '</p>' : "") : '<p class="ci-coach-ok">Not yet? That\'s okay. Two easy minutes still counts.</p><div class="ci-go">' + '<button class="btn" type="button" data-ci-go="move">Do 2 easy minutes now</button><button class="btn ghost" type="button" data-ci-skip>Later</button></div>',
+      mv ? '<p class="ci-coach-ok">Nice, that\'s the biggest part of your day score. How did it feel?</p>' + ciChips("mfeel", [["easy", "Easy"], ["right", "Just right"], ["hard", "Hard"]]) + (c.mfeel ? '<p class="ci-help good">' + (c.mfeel === "easy" ? "Nice! Next time, try the harder version of one move, or add one more round." : c.mfeel === "hard" ? "Thanks for telling me. Next time it's okay to go slower and take more breaks." : "Perfect. That's the right level for you.") + '</p>' : "") : '<p class="ci-coach-ok">Not yet? That\'s okay. Two easy minutes still counts.</p><div class="ci-go">' + '<button class="btn" type="button" data-ci-go="move">Do 2 easy minutes now</button><button class="btn ghost" type="button" data-ci-skip>Later</button></div>',
       (c.water || 0) < 6 ? '<p class="ci-coach-ok">' + ((c.water || 0) ? "Good start. A glass with your next meal gets you closer to 6." : "Tap a cup for each glass. A glass now is a great start.") + '</p>' : '<p class="ci-coach-ok">6 cups. Your body thanks you.</p>',
       ciSleepX(c),
       typeof c.sugar === "number" && c.sugar >= 1 ? '<div class="ci-fu"><p class="ci-coach-ok">What did you have?</p><div class="ctl">' + CIF_TREATS.map(function (t) { return '<button class="pick" type="button" data-ci-treat="' + esc(t) + '" aria-pressed="' + (c.treat === t) + '">' + esc(t) + '</button>'; }).join("") + '</div>' +
@@ -9987,7 +9990,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function ciChips(f, L) { var c = ci(todayKey()); return '<div class="ctl ci-chips">' + L.map(function (x) { return '<button class="pick" type="button" data-ci-f="' + f + '" data-ci-fv="' + x[0] + '" aria-pressed="' + (c[f] === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div>'; }
   function ciSleepX(c) {
     var sh = sleepHrs(c.bed, c.wake); if (sh == null) return "";
-    return sh < 8 ? '<p class="ci-coach-ok">A short night. Want me to set a bedtime for tonight?</p><div class="ci-go"><button class="btn" type="button" data-ci-go="sleep">Set my bedtime</button><button class="btn ghost" type="button" data-ci-skip>Not now</button></div>' : '<p class="ci-coach-ok">Good sleep. That\'s when your body gets stronger.</p>';
+    return sh < sleepLo() ? '<p class="ci-coach-ok">A short night. Want me to set a bedtime for tonight?</p><div class="ci-go"><button class="btn" type="button" data-ci-go="sleep">Set my bedtime</button><button class="btn ghost" type="button" data-ci-skip>Not now</button></div>' : '<p class="ci-coach-ok">Good sleep. That\'s when your body gets stronger.</p>';
   }
   function ciMoodX(c) {
     if (!c.mood) return "";
@@ -9995,14 +9998,14 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       c.mood === "okay" ? ["What would make today a bit better?", [["walk", "A short walk"], ["music", "Music"], ["friend", "Talk to a friend"], ["rest", "Rest"]]] :
       ["Tired from what?", [["sleep", "Not enough sleep"], ["school", "School"], ["sport", "Sport"], ["stress", "Stress or worry"]]];
     var A = { friends: "Good friends are the best.", school: "Proud of you.", sport: "Moving lifts your mood. You know it now.", sleep: "Sleep really is a superpower.", walk: "Great idea. Even 5 minutes outside helps.", music: "Put on one song you love.", friend: "Send them a message now.", rest: "Rest is part of getting stronger.", stress: "Thanks for telling me. A calm minute can help right now.", other: "Nice. Keep doing more of that." };
-    return '<p class="ci-coach-ok">' + Q[0] + '</p>' + ciChips("mwhy", Q[1]) + (c.mwhy ? '<p class="ci-help good">' + (c.mood === "tired" && c.mwhy === "sleep" ? "Then tonight, an early bedtime is your workout." : A[c.mwhy] || "") + '</p>' : "");
+    return '<p class="ci-coach-ok">' + Q[0] + '</p>' + ciChips("mwhy", Q[1]) + (c.mwhy ? '<p class="ci-help good">' + (c.mood === "tired" ? { sleep: "Then tonight, an early bedtime is your workout.", school: "School can take a lot out of you. Take a short break before homework.", sport: "Your body worked hard. Water, food and an early night will help.", stress: A.stress }[c.mwhy] || "" : A[c.mwhy] || "") + '</p>' : "");
   }
   function ciNext(ms) { var at = CIF.i; setTimeout(function () { if (CIF.i === at) { CIF.i++; ciFlow(); } }, ms || 450); }
   $("ciRows").addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-ci-f], [data-ci-to], [data-ci-go], [data-ci-skip], [data-ci-treat], [data-ci-tfeel], [data-sugar], [data-mood], [data-ci]"); if (!b || !$("ciRows").classList.contains("ci-flow")) return;
     if (b.hasAttribute("data-ci-to")) { CIF.i = +b.getAttribute("data-ci-to"); ciFlow(); return; }
     if (b.hasAttribute("data-ci-skip")) { CIF.i++; ciFlow(); return; }
-    if (b.hasAttribute("data-ci-go")) { var g = b.getAttribute("data-ci-go"); ciEdit(function () {}); show(CI_BACK || "welcome"); setTimeout(function () { try { nvcOpen(g); } catch (er) {} }, 120); return; }
+    if (b.hasAttribute("data-ci-go")) { var g = b.getAttribute("data-ci-go"); ciEdit(function () {}); show(CI_BACK || "welcome"); setTimeout(function () { try { if (g === "sleep") calmOpen("wind"); else nvcOpen(g); } catch (er) {} }, 120); return; }
     if (b.hasAttribute("data-ci-treat")) { var t = b.getAttribute("data-ci-treat"); ciEdit(function (c) { c.treat = c.treat === t ? "" : t; c.tfeel = c.treat ? c.tfeel : ""; }); return; }
     if (b.hasAttribute("data-ci-f")) { var cf = b.getAttribute("data-ci-f"), cv = b.getAttribute("data-ci-fv"); ciEdit(function (c) { c[cf] = c[cf] === cv ? "" : cv; }); if (cf !== "mfeel") ciNext(1100); else ciNext(1100); return; }
     if (b.hasAttribute("data-ci-tfeel")) { var f = b.getAttribute("data-ci-tfeel"); ciEdit(function (c) { c.tfeel = f; }); ciNext(900); return; }
@@ -10038,9 +10041,10 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var c = S.checkins[tk], b = $("ciBed"), w = $("ciWake");
     c.bed = b ? b.value : ""; c.wake = w ? w.value : "";
     var h = sleepHrs(c.bed, c.wake);
-    if (h == null) { delete c.sleepH; c.sleep = null; } else { c.sleepH = h; c.sleep = h >= 8 && h <= 13; }
+    if (h == null) { delete c.sleepH; c.sleep = null; } else { c.sleepH = h; c.sleep = h >= sleepLo() && h <= 13; }
     c.score = ciScore(tk); save();
-    $("ciSleepTip").textContent = sleepTip(h); $("ciSleepTip").classList.toggle("good", !!(h != null && h >= 8 && h <= 13));
+    $("ciSleepTip").textContent = sleepTip(h); $("ciSleepTip").classList.toggle("good", !!(h != null && h >= sleepLo() && h <= 13));
+    var sx = document.querySelector("#ciRows.ci-flow .ci-sleep .ci-x"); if (sx) sx.innerHTML = ciSleepX(c); // the bedtime offer shows as soon as both times are in
     $("ciSleepPts").innerHTML = ptsTag(sleepPts(c), 20);
     var same = $("ciSame"); if (same && (c.bed || c.wake)) same.remove();
     ciHead();
@@ -10053,12 +10057,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function slStreak() {
     var d = new Date(), n = 0, c = S.checkins[key(d)];
     if (!(c && typeof c.sleepH === "number")) d = addDays(d, -1);
-    for (var i = 0; i < 400; i++) { c = S.checkins[key(d)]; if (c && typeof c.sleepH === "number" && c.sleepH >= 8 && c.sleepH <= 13) { n++; d = addDays(d, -1); } else break; }
+    for (var i = 0; i < 400; i++) { c = S.checkins[key(d)]; if (c && typeof c.sleepH === "number" && c.sleepH >= sleepLo() && c.sleepH <= 13) { n++; d = addDays(d, -1); } else break; }
     return n;
   }
   function slRowHtml() {
     var n = slStreak();
-    return '<div class="sl-row"><button class="btn sl-go" id="slGo" type="button">🌙 Going to sleep</button><span class="sl-streak">😴 Sleep streak: <b>' + n + '</b> ' + (n === 1 ? "night" : "nights") + ' of 8+ hours</span></div>' + (typeof wdPill === "function" ? wdPill() : '');
+    return '<div class="sl-row"><button class="btn sl-go" id="slGo" type="button">🌙 Going to sleep</button><span class="sl-streak">😴 Sleep streak: <b>' + n + '</b> ' + (n === 1 ? "night" : "nights") + ' of ' + sleepLo() + '+ hours</span></div>' + (typeof wdPill === "function" ? wdPill() : '');
   }
   function slHM(d) { var h = d.getHours(), m = d.getMinutes(); return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m; }
   function slNice(d) { try { return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); } catch (e) { return slHM(d); } }
@@ -10083,7 +10087,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (morning) {
       var n = slStreak();
       $("slTitle").textContent = "Good morning!";
-      $("slSub").innerHTML = "You slept <b>" + esc(hrsTxt(h)) + "</b>. Saved to today's check-in. " + (h >= 8 && h <= 13 ? "That's a full night. 💚" : h >= 7 ? "Almost there. Try going to bed 30 minutes earlier tonight." : "Short night. Try an earlier bedtime tonight.") + "<br>😴 Sleep streak: <b>" + n + "</b> " + (n === 1 ? "night" : "nights") + " of 8+ hours." + (typeof wdMorningList === "function" ? wdMorningList() : "");
+      $("slSub").innerHTML = "You slept <b>" + esc(hrsTxt(h)) + "</b>. Saved to today's check-in. " + (h >= sleepLo() && h <= 13 ? "That's a full night. 💚" : h >= sleepLo() - 1 ? "Almost there. Try going to bed 30 minutes earlier tonight." : "Short night. Try an earlier bedtime tonight.") + "<br>😴 Sleep streak: <b>" + n + "</b> " + (n === 1 ? "night" : "nights") + " of 8+ hours." + (typeof wdMorningList === "function" ? wdMorningList() : "");
       $("slWake").textContent = "Start my day";
     } else {
       $("slTitle").textContent = "Good night";
@@ -10107,9 +10111,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (ms > 16 * 3600000) { save(); slShow(false); renderCi(); toast("Sleep Mode was on too long, so nothing was logged. Add your times in the check-in."); return; }
     var tk = todayKey(); S.checkins[tk] = S.checkins[tk] || { water: 0, sleep: null, sugar: null, food: null, mood: "", saved: false, score: 0 };
     var c = S.checkins[tk]; c.bed = slHM(new Date(on)); c.wake = slHM(now);
-    var h = sleepHrs(c.bed, c.wake); c.sleepH = h; c.sleep = h >= 8 && h <= 13; c.score = ciScore(tk);
+    var h = sleepHrs(c.bed, c.wake); c.sleepH = h; c.sleep = h >= sleepLo() && h <= 13; c.score = ciScore(tk);
     save(); renderCi(); SL.morning = true; slPaint(true, h);
-    if (h >= 8 && h <= 13) confetti(120);
+    if (h >= sleepLo() && h <= 13) confetti(120);
   }
   function slCancel() { delete S.sleepOn; save(); slShow(false); toast("Sleep Mode off. Sleep well later!"); }
   $("ciRows").addEventListener("click", function (e) { if (e.target.closest("#slGo")) slGo(); });
@@ -10258,7 +10262,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var el = $("hdSleep"); if (!el || !S || !S.checkins) return;
     var now = new Date(), hs = [], bars = "";
     for (var i = 6; i >= 0; i--) { var c = S.checkins[key(addDays(now, -i))], h = c && typeof c.sleepH === "number" && c.sleepH > 0 && c.sleepH <= 16 ? c.sleepH : null; if (h !== null) hs.push(h);
-      bars += '<i class="' + (h === null ? 'no' : h >= 8 && h <= 10.5 ? 'ok' : '') + '" style="height:' + (h === null ? 6 : Math.max(5, Math.min(11, h) / 11 * 40)) + 'px"></i>'; }
+      bars += '<i class="' + (h === null ? 'no' : h >= sleepLo() && h <= 10.5 ? 'ok' : '') + '" style="height:' + (h === null ? 6 : Math.max(5, Math.min(11, h) / 11 * 40)) + 'px"></i>'; }
     var tc = S.checkins[todayKey()], last = tc && typeof tc.sleepH === "number" && tc.sleepH > 0 ? tc.sleepH : null, avg = hs.length ? hs.reduce(function (a, b) { return a + b; }, 0) / hs.length : 0;
     el.innerHTML = '<span class="ic" aria-hidden="true">😴</span><span class="tx"><b>' + (last !== null ? 'Last night: ' + hrsTxt(last) : '＋ Add last night\'s sleep') + '</b><small>' + (hs.length ? 'Week average ' + hrsTxt(avg) + ' (goal 8 to 10 h)' : 'Teens need 8 to 10 h a night') + '</small></span><span class="bars" aria-hidden="true">' + bars + '</span>';
     el.setAttribute("aria-label", "Your sleep week" + (hs.length ? ", average " + hrsTxt(avg) : "") + (last === null ? ". Add last night's sleep" : ""));
@@ -10525,7 +10529,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var avg = hrs.length ? hrs.reduce(function (a, b) { return a + b; }, 0) / hrs.length : 0, top = 11, H = 124;
     var h = '<div class="slw-top"><div class="stack" style="gap:2px"><div class="eyebrow">😴 Your sleep week</div><h3>' + (hrs.length ? hrsTxt(avg) + ' a night' : 'No nights saved yet') + '</h3></div><small>' + (hrs.length ? 'Average of ' + hrs.length + (hrs.length === 1 ? ' night' : ' nights') + '. Teens need 8 to 10 h.' : 'Tap a night to add your times, or use Going to sleep.') + '</small></div>';
     h += '<div class="slw-chart" role="group" aria-label="Sleep, last 7 nights. Tap a night to add or fix its times."><div class="slw-band" style="bottom:' + (8 / top * H) + 'px;height:' + (2 / top * H) + 'px"><span>8 to 10 h</span></div>' + nights.map(function (n) {
-      var ok = n.h !== null && n.h >= 8 && n.h <= 10.5, lab = SLW_DOW[n.d.getDay()] + " " + n.d.getDate();
+      var ok = n.h !== null && n.h >= sleepLo() && n.h <= 10.5, lab = SLW_DOW[n.d.getDay()] + " " + n.d.getDate();
       return '<button class="slw-b' + (n.h === null ? ' none' : ok ? ' ok' : '') + '" type="button" data-slw="' + n.k + '" aria-pressed="' + (SLW.ed === n.k) + '" aria-label="' + lab + ': ' + (n.h === null ? 'no time saved, tap to add' : hrsTxt(n.h) + ', tap to fix') + '"><i style="height:' + (n.h === null ? 22 : Math.max(6, Math.min(top, n.h) / top * H)) + 'px"></i></button>';
     }).join("") + '</div><div class="slw-days" aria-hidden="true">' + nights.map(function (n) { return '<span' + (n.today ? ' class="td"' : '') + '><b>' + (n.h === null ? '+' : (Math.round(n.h * 10) / 10) + ' h') + '</b>' + (n.today ? 'Today' : SLW_DOW[n.d.getDay()]) + '</span>'; }).join("") + '</div>';
     var bs = slwSpread(beds), ws = slwSpread(wakes), con = [];
@@ -10552,7 +10556,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (hh === null) { toast("Add both times first."); return; }
     if (hh > 16 || hh < 1) { toast("That looks off. Check the times again."); return; }
     var tk = SLW.ed; S.checkins[tk] = S.checkins[tk] || { water: 0, sleep: null, sugar: null, food: null, mood: "", saved: false, score: 0 };
-    var c = S.checkins[tk]; c.bed = bed; c.wake = wake; c.sleepH = hh; c.sleep = hh >= 8 && hh <= 13; c.score = ciScore(tk);
+    var c = S.checkins[tk]; c.bed = bed; c.wake = wake; c.sleepH = hh; c.sleep = hh >= sleepLo() && hh <= 13; c.score = ciScore(tk);
     SLW.ed = ""; save(); if (tk === todayKey() && typeof renderCi === "function") renderCi(); renderGlow(); hdSleepPaint(); toast("Saved: " + hrsTxt(hh) + " of sleep.");
   });
   $("gsGo").addEventListener("click", openCheckin);
