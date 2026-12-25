@@ -506,7 +506,7 @@ yoga poses
 {} .{0,30}?beats? me( up)? ?([.,!?]|with|when|if|every|because|$)
 {} [page: {}{}]
 {}#friend={}
-{}18px
+{}8px
 {}24px
 {}formResponse
 {}ms
