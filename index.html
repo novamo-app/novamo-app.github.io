@@ -14497,8 +14497,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     o.sl8 = o.sl.filter(function (x) { return x >= 8; }).length;
     return o;
   }
-  function nvwData() {
-    var a = nvwSpan(6, 0), b = nvwSpan(13, 7), wins = [], ch = [];
+  function nvwData(o) {
+    o = o || 0; var a = nvwSpan(6 + o, o), b = nvwSpan(13 + o, 7 + o), wins = [], ch = [];
     if (a.moved) wins.push("You moved on " + a.moved + (a.moved === 1 ? " day" : " days") + ", " + a.mins + " minutes in all.");
     var sg = +(nvgGet().sleep || 8); a.sl8 = a.sl.filter(function (x) { return x >= sg; }).length; b.sl8 = b.sl.filter(function (x) { return x >= sg; }).length;
     if (nvgGet().skill && nvgGet().skillDone && nvgGet().skillDone[nvgGet().skill] && nvgGet().skillDone[nvgGet().skill] >= key(addDays(new Date(), -6))) wins.push("You hit a new skill: " + nvgLabel("skill", nvgGet().skill).toLowerCase() + ".");
@@ -14522,15 +14522,18 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // Step 6 (12-25): the coach tells you what got better. Habits vs last week, fitness test vs your first one, sleep.
   // Never weight: body numbers stay in the body-goal part.
   function nvcBetter() {
-    var W = nvwData(), F = S.fit || [], H = !W.b.moved && !W.b.ci && !W.b.sl.length ? [] : W.ch.slice(), L = H.splice(0, 2); // first week: nothing to compare yet
-    if (W.a.slAvg != null && W.b.slAvg != null && W.a.slAvg - W.b.slAvg >= 0.3) L.push("<mark>" + Math.round((W.a.slAvg - W.b.slAvg) * 10) / 10 + " h more</mark> sleep a night than last week.");
-    if (F.length > 1) { var f0 = F[0], f1 = F[F.length - 1]; [["pu", "push-ups"], ["sq", "squats"], ["pl", "seconds of plank"]].forEach(function (m) { if (f0[m[0]] != null && f1[m[0]] != null && +f1[m[0]] > +f0[m[0]]) L.push("<mark>" + (f1[m[0]] - f0[m[0]]) + " more</mark> " + m[1] + " than your first fitness test."); }); }
-    return { L: L.concat(H).slice(0, 4), W: W };
+    var W = nvwData(), F = S.fit || [], first = !W.b.moved && !W.b.ci && !W.b.sl.length;
+    var H = first ? [] : W.ch.slice(), wk = H.splice(0, 2), fit = []; // first week: nothing to compare yet
+    if (!first && W.a.slAvg != null && W.b.slAvg != null && W.a.slAvg - W.b.slAvg >= 0.3) wk.push("<mark>" + Math.round((W.a.slAvg - W.b.slAvg) * 10) / 10 + " h more</mark> sleep a night than last week.");
+    if (F.length > 1) { var f0 = F[0], f1 = F[F.length - 1]; [["pu", "push-ups"], ["sq", "squats"], ["pl", "seconds of plank"]].forEach(function (m) { if (f0[m[0]] != null && f1[m[0]] != null && +f1[m[0]] > +f0[m[0]]) fit.push("<mark>" + (f1[m[0]] - f0[m[0]]) + " more</mark> " + m[1] + " than your first fitness test."); }); }
+    wk = wk.concat(H);
+    var top = wk[0] ? "This week: " + wk[0].charAt(0).toLowerCase() + wk[0].slice(1) : fit[0] ? "Since you started: " + fit[0].charAt(0).toLowerCase() + fit[0].slice(1) : "";
+    return { L: wk.slice(0, 2).concat(fit).concat(wk.slice(2)).slice(0, 4), W: W, first: first, top: top };
   }
   function nvcBetterTile() {
-    var B = nvcBetter(), W = B.W, first = !W.b.moved && !W.b.ci && !W.b.sl.length;
+    var B = nvcBetter(), W = B.W, first = B.first, steady = W.a.moved + (moved(todayKey()) ? 0 : 1) >= W.b.moved && W.a.moved > 0; // today isn't over: it can't make the week "quieter"
     var body = B.L.length ? '<ul class="nvc-list">' + B.L.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' :
-      '<p>' + (first ? "Your first week is still going. Next week I'll show you what got better." : "This week was quieter than last week, and that's okay. One small step: " + esc(W.aim[0].toLowerCase()) + ".") + '</p>';
+      '<p>' + (first ? "Your first week is still going. Next week I'll show you what got better." : steady ? "You kept it steady: " + W.a.moved + (W.a.moved === 1 ? " day" : " days") + " moved this week. That's how it sticks." : "This week was quieter than last week, and that's okay. One small step: " + esc(W.aim[0].toLowerCase()) + ".") + '</p>';
     return '<div class="nvc-t lime nvc-better"><div class="lab">What got better</div>' + body + '</div>';
   }
   function nvwPanel() {
@@ -14780,7 +14783,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var x0 = nvcCtx(d);
     if (d.back && x0.late) return md + "Welcome back. <mark>No catching up needed.</mark> Tonight, just wind down. Tomorrow a 5-minute start counts as a full day.";
     if (d.back && !x0.meal) return md + "Welcome back. <mark>No catching up needed.</mark> A 5-minute start today counts as a full day.";
-    var bt = ""; if (!d.next) { try { bt = nvcBetter().L[0] || ""; } catch (e) {} if (bt) bt = " This week: " + bt.charAt(0).toLowerCase() + bt.slice(1); bt = bt.replace("<mark>", "<mark>"); }
+    var bt = ""; if (!d.next) { try { bt = nvcBetter().top; } catch (e) {} if (bt) bt = " " + bt; }
     if (!d.next && nvcCtx(d).late) return md + "Good night" + (nm ? ", " + nm : "") + ". " + (d.n > 1 ? "You did " + d.n + " parts today." : "") + bt + " <mark>Phone away</mark>, and sleep well.";
     if (!d.next) return md + "All six parts done today" + (nm ? ", " + nm : "") + ". <mark>That's a real win.</mark>" + bt;
     var easy = d.rd && d.rd.lv === "easy" ? " Easy day today, because " + esc(d.rd.why) + "." : "", x = nvcCtx(d);
@@ -14974,11 +14977,40 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (NVA_BUSY) { var w = document.createElement("p"); w.className = "nvc-msg c nvc-dots"; w.textContent = "Thinking. This can take up to 30 seconds"; el.appendChild(w); }
     el.scrollTop = el.scrollHeight;
   }
+  // Step 7 (12-25): short "I'm tired" / "I want a snack" messages open the right part of the app, matched on this
+  // device (English, Chinese, Malay). Nothing is sent to the AI for these and they don't use an AI chat.
+  // [pattern, coach reply, what to open]  ("do:x" = same as tapping data-nvc-do="x", "part:x" = open ring part x)
+  var NVW = [
+    [/(can'?t|cannot|couldn'?t|hard to) (fall )?(a)?sleep|insomnia|睡不着|失眠|tak boleh tidur/i, "Let's get you sleepy. Phone away and wind down with me.", "do:wind"],
+    [/(don'?t|dont|do not) (really )?(feel like|want to) (mov(e|ing)|work(ing)? ?out|exercis(e|ing)|train(ing)?|do(ing)? anything)|\blazy\b|no motivation|不想(动|运动|练)|懒得|\bmalas\b/i, "That happens to everyone. Let's find a way in that feels okay today.", "do:meh"],
+    [/\b(tired|sleepy|exhausted|no energy|drained|worn out)\b|好累|很累|累了|好困|没精神|\b(penat|letih|mengantuk)\b/i, "Got it. Today is an easy day: one calm minute first, then a short, gentle workout.", "tired"],
+    [/\b(snacks?|hungry|craving|crave|starving)\b|want (some |a )?(chips|chocolate|sweets|candy|ice cream|bubble tea|boba|cake)|饿|想吃|嘴馋|\blapar\b|nak makan/i, "Let's see what you need. Hungry, bored or stressed? Pick one and I'll help.", "do:crave"],
+    [/(ate|eaten|eat) (way )?too much|overate|big meal|buffet|吃太多|吃撑|makan banyak/i, "That's okay. One big meal doesn't undo your week. Tomorrow is a normal day, no skipping meals.", "do:big"],
+    [/\b(stress(ed)?|anxious|nervous|worried|panick?(ing|ed)?|overwhelmed)\b|\bexams?\b|test tomorrow|压力|紧张|焦虑|考试|\b(stres|risau|gementar)\b/i, "Let's slow your breathing down together. One minute, then you'll think clearer.", "do:calm"],
+    [/\bthirsty\b|drink(ing)? water|(add|log) (a )?(glass|cup)|口渴|喝水|\bdahaga\b/i, "Water break. Here's your water for today.", "part:water"],
+    [/what (should|can|do) i eat|what'?s for (breakfast|lunch|dinner)|meal ideas?|food ideas?|吃什么|makan apa/i, "Here's today's menu, with a pick for right now.", "part:food"],
+    [/how am i doing|my progress|what got better|am i improving|我的进步|进步了吗|kemajuan/i, "Here's what got better.", "part:progress"],
+    [/^(let'?s |i want to |i wanna |start (a |my )?)?(work ?out|exercise|train)( now)?[.!]*$|start (my |a )?workout|开始运动|我要运动|我想运动|\bsenaman\b/i, "Let's go. Here's today's workout.", "do:move"],
+    [/^(check ?in|签到|打卡)[.!]*$/i, "Check-in time. 10 seconds.", "do:ci"]
+  ];
+  function nvcIntent(q) {
+    q = q.replace(/[\u2018\u2019\u02BC]/g, "'"); // phone keyboards type a curly apostrophe
+    if (q.length > 70 || q.split(/\s+/).length > 12) return null; // longer messages are real questions for the AI
+    for (var i = 0; i < NVW.length; i++) if (NVW[i][0].test(q)) return NVW[i];
+    return null;
+  }
+  function nvcRun(act) {
+    if (act === "tired") { try { ciEdit(function (c) { c.mood = "tired"; }); } catch (e) {} act = "do:calm"; }
+    if (act.indexOf("part:") === 0) { nvcOpen(act.slice(5)); return; }
+    var b = document.createElement("button"); b.type = "button"; b.hidden = true; b.setAttribute("data-nvc-do", act.slice(3)); $("nvc").appendChild(b); NVC.skipClick = 0; b.click(); b.remove();
+  }
   function nvcChat(q) {
     q = String(q || "").trim(); if (q.length < 2 || NVA_BUSY) return;
     var ck = ""; try { ck = careKind(q); } catch (e) {}
     if (ck) { nvcAsk(q); return; } // pain, food worries, low mood, urgent: the Guide's care cards and helplines
     var a = nvaS(), inp = $("nvcQ"); if (inp) inp.value = "";
+    var it = nvcIntent(q);
+    if (it) { a.log.push({ r: "u", t: q }, { r: "c", t: it[1] }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); setTimeout(function () { nvcRun(it[2]); }, 700); return; }
     if (a.n >= NVA_FREE) { a.log.push({ r: "u", t: q }, { r: "c", t: "That's your " + NVA_FREE + " AI chats for today. They come back tomorrow. The Guide still has checked answers any time." }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); return; }
     a.log.push({ r: "u", t: q }); a.log = a.log.slice(-20); nvaSave(); NVA_BUSY = true; nvcLogPaint();
     var msgs = a.log.slice(-8).map(function (m) { return { role: m.r === "u" ? "user" : "assistant", content: m.t }; });
