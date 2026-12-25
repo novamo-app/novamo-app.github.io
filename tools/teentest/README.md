@@ -9,6 +9,7 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `speak.js .` the coach reads replies aloud, with a pretend phone voice; serious replies must stay silent
 - `checkin.js .` the check-in as a chat, answered by five different teens
 - `myday.js .` the My day timetable: change times, switches, calendar file, reminders
+- `private.js .` the names told to the coach never leave the device (pretend cloud that records every save)
 - `slim.js .` what Ask says when teens of different sizes want to lose weight; `slim-words.js` is the word check on its own
 - `foodlog.js .` typed meals, plate photo with a pretend server, no internet, food worries
 - `day1.js .`: that new teen's first day through the coach button (check in, workout, water, bedtime), then the next morning. Run `newvisitor.js` first.
