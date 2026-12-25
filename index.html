@@ -450,6 +450,20 @@ body.member #ciRows .ci-dots { display: flex; gap: 6px; } body.member #ciRows .c
 html { overflow-x: clip; }
 body:not(.has-tabs) header.top.wrap { max-width: none; margin-inline: calc(50% - 50vw); padding-inline: max(16px, calc(50vw - 240px)); }
 @media (min-width: 900px) { body:not(.has-tabs) header.top.wrap { padding-inline: max(32px, calc(50vw - 580px)); } }
+/* MY DAY timetable (nvd-) */
+#nvc .nvd-l { list-style: none; margin: 8px 0 6px; padding: 0; display: grid; gap: 6px; }
+#nvc .nvd-r { display: grid; grid-template-columns: 124px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #E4E5DC; border-radius: 14px; background: #fff; }
+#nvc .nvd-r.now { border-color: #9AD800; background: #F6FFD9; }
+#nvc .nvd-r.past .nvd-tx { opacity: .6; } #nvc .nvd-r.off { opacity: .5; }
+#nvc .nvd-tm { font: 700 14px/1 var(--body, system-ui), system-ui, sans-serif; font-variant-numeric: tabular-nums; min-height: 40px; width: 124px; border: 1px solid #DDDDE3; border-radius: 10px; background: #F6F7F1; color: #0B1220; padding: 0 4px; font-size: 14px; text-align: center; }
+#nvc button.nvd-tm { cursor: pointer; }
+#nvc .nvd-tx b { display: block; font-size: 15px; } #nvc .nvd-tx small { display: block; color: #60646C; font-size: 13px; line-height: 1.3; }
+#nvc .nvd-sw { width: 44px; height: 28px; border-radius: 99px; border: 1px solid #C9CBC0; background: #E9EAE2; position: relative; padding: 0; cursor: pointer; }
+#nvc .nvd-sw i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .18s ease; }
+#nvc .nvd-sw[aria-checked="true"] { background: #D4FF3A; border-color: #9AD800; } #nvc .nvd-sw[aria-checked="true"] i { transform: translateX(16px); }
+#nvc .nvd-b { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } #nvc .nvd-fine { font-size: 12px; color: #60646C; }
+#nvc .nvd-v { font-size: 30px !important; }
+@media (prefers-reduced-motion: reduce) { #nvc .nvd-sw i { transition: none; } }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -14944,6 +14958,90 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (G.school) L.push([nvgLabel("school", G.school), "Your school balance goal", false]);
     return L;
   }
+  // MY DAY (12-25, Yvonne: "a clock for everything ... a schedule ... send notifications"): one daily timetable built from the wake-up time,
+  // the quiz workout days and the bedtime plan. Times can be changed (S.nvd.t), parts switched off (S.nvd.off). Reminders: one calendar file
+  // with every part (rings even when Novamo is closed, free), and alerts inside Novamo while it is open (S.nvd.rem; each part once a day, S.nvd.f).
+  var NVD = [
+    ["wake", "Wake up", "A glass of water first thing.", "part:water"],
+    ["breakfast", "Breakfast", "Eat something before school, even small.", "part:food"],
+    ["lunch", "Lunch", "Best plate at the canteen, or your packed lunch.", "part:food"],
+    ["snack", "After school", "A snack and a glass of water.", "part:water"],
+    ["move", "Move", "Your workout for today.", "move"],
+    ["dinner", "Dinner", "Half the plate veg, one protein.", "part:food"],
+    ["wind", "Wind down", "Phone away, lights low, 5 easy steps.", "wind"],
+    ["bed", "Sleep", "Lights out. Your body grows stronger tonight.", "wind"]
+  ];
+  NVC_IC.cal = '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>';
+  NVC_IC.bell = '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>';
+  NVC_IC.clock = '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>';
+  var NVD_BY = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
+  function nvdGet() { S.nvd = S.nvd || {}; S.nvd.t = S.nvd.t || {}; S.nvd.off = S.nvd.off || {}; return S.nvd; }
+  function nvdNice(m) { return wdNice(m); }
+  function nvdWorkDay(dt) { var d = S.answers && S.answers.days; if (!Array.isArray(d) || !d.length) return true; return d.indexOf(String(((dt || new Date()).getDay() + 6) % 7)) >= 0; }
+  function nvdDef(k) {
+    var p = null; try { p = wdPlan(); } catch (e) {}
+    var w = p ? p.wake : (wdMin((S.wind && S.wind.wake) || "") || 420);
+    return { wake: w, breakfast: w + 30, lunch: 750, snack: 960, move: 1050, dinner: 1140, wind: p ? p.start : 1290, bed: p ? p.bed : 1320 }[k];
+  }
+  function nvdT(k) { var v = nvdGet().t[k]; v = (k === "wake" || k === "wind" || k === "bed") ? null : wdMin(v); if (v === null || v === undefined) v = nvdDef(k); return ((v % 1440) + 1440) % 1440; }
+  function nvdList(dt) {
+    var o = nvdGet().off, work = nvdWorkDay(dt);
+    return NVD.filter(function (r) { return !o[r[0]] && (r[0] !== "move" || work); }).map(function (r) { return { k: r[0], t: nvdT(r[0]), name: r[1], tip: r[2], go: r[3] }; }).sort(function (a, b) { return a.t - b.t; });
+  }
+  function nvdNext() { var d = new Date(), n = d.getHours() * 60 + d.getMinutes(), L = nvdList(); return L.filter(function (x) { return x.t >= n; })[0] || null; }
+  function nvdPanel() {
+    var G = nvdGet(), d = new Date(), n = d.getHours() * 60 + d.getMinutes(), nx = nvdNext(), work = nvdWorkDay();
+    var rows = NVD.map(function (r) { return { k: r[0], t: nvdT(r[0]), name: r[1], tip: r[2] }; }).sort(function (a, b) { return a.t - b.t; }).map(function (x) {
+      var off = !!G.off[x.k] || (x.k === "move" && !work), fixed = x.k === "wake" || x.k === "wind" || x.k === "bed", now = nx && nx.k === x.k;
+      return '<li class="nvd-r' + (off ? " off" : "") + (now ? " now" : "") + (x.t < n && !off ? " past" : "") + '">' +
+        (fixed ? '<button class="nvd-tm" type="button" data-nvc-do="wind" aria-label="Change in your bedtime plan">' + nvdNice(x.t) + '</button>' : '<input class="nvd-tm" type="time" data-nvd-t="' + x.k + '" value="' + wdHM(x.t) + '" aria-label="' + x.name + ' time">') +
+        '<span class="nvd-tx"><b>' + x.name + (now ? ' <span class="nvc-tag">Next</span>' : "") + '</b><small>' + (x.k === "move" && !work ? "Day off you picked in your quiz." : x.tip) + '</small></span>' +
+        (x.k === "move" && !work ? "" : '<button class="nvd-sw" type="button" data-nvc-do="dsw:' + x.k + '" role="switch" aria-checked="' + !G.off[x.k] + '" aria-label="' + x.name + ' on or off"><i></i></button>') + '</li>';
+    }).join("");
+    return '<div class="nvc-t w"><div class="lab">Today' + (nx ? ' · next: ' + esc(nx.name) + ' at ' + nvdNice(nx.t) : "") + '</div><ul class="nvd-l">' + rows + '</ul>' +
+      '<p>Tap a time to change it. Wake up and bedtime come from your <button class="wd-link" type="button" data-nvc-do="wind">bedtime plan</button>' + (S.answers && Array.isArray(S.answers.days) && S.answers.days.length ? ", workouts go on the days you picked in your quiz." : ".") + '</p></div>' +
+      '<div class="nvc-t w"><div class="lab">Reminders</div><div class="name">Get a ping at each time</div>' +
+      '<p><b>Calendar:</b> rings on your phone or laptop even when Novamo is closed. <b>In the app:</b> only while Novamo is open in a tab.</p><div class="nvd-b">' +
+      nvcBtn("Add my day to my calendar", "dics", "", "cal") + nvcBtn(G.rem ? "In-app reminders on" : "Remind me in the app", "drem", "gh", G.rem ? "check" : "bell") + '</div>' +
+      '<p class="nvd-fine">The calendar file is made on your phone. Nothing is sent to us. If you change a time, add it again and delete the old one.</p></div>';
+  }
+  function nvdIcs() {
+    var L = NVD.filter(function (r) { return !nvdGet().off[r[0]]; }), now = new Date(), days = S.answers && Array.isArray(S.answers.days) && S.answers.days.length && S.answers.days.length < 7 ? S.answers.days.map(function (x) { return NVD_BY[+x]; }).filter(Boolean) : null;
+    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Novamo//My day//EN"];
+    L.forEach(function (r) {
+      var t = nvdT(r[0]), a = new Date(); a.setHours(0, 0, 0, 0); a.setMinutes(t); if (r[0] === "move" && days) for (var i = 0; i < 7 && days.indexOf(NVD_BY[(a.getDay() + 6) % 7]) < 0; i++) a.setDate(a.getDate() + 1); var b = new Date(a.getTime() + 15 * 60000);
+      ics.push("BEGIN:VEVENT", "UID:novamo-day-" + r[0] + "-" + now.getTime() + "@novamo-app.github.io", "DTSTAMP:" + wdStamp(now), "DTSTART:" + wdStamp(a), "DTEND:" + wdStamp(b),
+        (r[0] === "move" && days ? "RRULE:FREQ=WEEKLY;BYDAY=" + days.join(",") : "RRULE:FREQ=DAILY"), "SUMMARY:Novamo: " + r[1], "DESCRIPTION:" + r[2].replace(/,/g, "\\,") + " https://novamo-app.github.io/",
+        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + r[1], "TRIGGER:PT0M", "END:VALARM", "END:VEVENT");
+    });
+    ics.push("END:VCALENDAR");
+    try { var u = URL.createObjectURL(new Blob([ics.join("\r\n")], { type: "text/calendar" })), l = document.createElement("a"); l.href = u; l.download = "novamo-my-day.ics"; document.body.appendChild(l); l.click(); setTimeout(function () { URL.revokeObjectURL(u); l.remove(); }, 4000); toast("Open the file to add your day to your calendar"); } catch (er) { toast("Could not make the file here. Try on another browser."); }
+  }
+  function nvdRem() {
+    var G = nvdGet();
+    if (G.rem) { G.rem = 0; save(); toast("In-app reminders off"); nvcPaint(); return; }
+    G.rem = 1; save();
+    if (typeof Notification === "undefined" || Notification.permission === "granted") { toast("Done. I'll remind you while Novamo is open."); nvcPaint(); return; }
+    try { Promise.resolve(Notification.requestPermission()).then(function (r) { toast(r === "granted" ? "Done. I'll remind you while Novamo is open." : "Alerts are blocked, so I'll show a note in the app."); nvcPaint(); }); } catch (er) { nvcPaint(); }
+  }
+  function nvdCheck() {
+    if (!S || !S.nvd || !S.nvd.rem || typeof todayKey !== "function") return;
+    var G = S.nvd, d = new Date(), n = d.getHours() * 60 + d.getMinutes(), tk = todayKey(); G.f = G.f && G.f.d === tk ? G.f : { d: tk };
+    var due = nvdList().filter(function (x) { return n >= x.t && n - x.t <= 10 && !G.f[x.k] && !(x.k === "wind" && S.wind && S.wind.ntf); })[0]; // the wind-down plan has its own reminder
+    if (!due) return; G.f[due.k] = 1; save();
+    try { if (typeof Notification !== "undefined" && Notification.permission === "granted" && document.hidden) { var nt = new Notification("Novamo: " + due.name, { body: due.tip, tag: "novamo-day" }); nt.onclick = function () { window.focus(); nvdGo(due.go); nt.close(); }; return; } } catch (er) {}
+    nvdBan(due);
+  }
+  function nvdGo(g) { try { if (g.indexOf("part:") === 0) { show("welcome"); nvcOpen(g.slice(5)); } else if (g === "wind") calmOpen("wind"); else { show("welcome"); nvcOpen("move"); } } catch (er) {} }
+  function nvdBan(x) {
+    var b = $("nvdBan");
+    if (!b) { b = document.createElement("div"); b.id = "nvdBan"; b.className = "wd-ban"; b.setAttribute("role", "status"); document.body.appendChild(b);
+      b.addEventListener("click", function (e) { var g = e.target.closest("[data-nvd-go]"); if (g) { b.hidden = true; nvdGo(g.getAttribute("data-nvd-go")); return; } if (e.target.closest("[data-nvd-x]")) b.hidden = true; }); }
+    b.innerHTML = '<span class="ic">' + calmIco("clock") + '</span><span><b>' + esc(x.name) + ' · ' + nvdNice(x.t) + '</b><small>' + esc(x.tip) + '</small></span><button class="cm-btn" type="button" data-nvd-go="' + x.go + '">Go</button><button class="cm-x" type="button" data-nvd-x aria-label="Later">' + calmIco("x") + '</button>'; b.hidden = false;
+  }
+  setInterval(nvdCheck, 30000); setTimeout(nvdCheck, 3000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) nvdCheck(); });
+  document.addEventListener("change", function (e) { var t = e.target; if (!t || !t.hasAttribute || !t.hasAttribute("data-nvd-t")) return; var m = wdMin(t.value); if (m === null) return; nvdGet().t[t.getAttribute("data-nvd-t")] = wdHM(m); if (S.nvd.f) delete S.nvd.f[t.getAttribute("data-nvd-t")]; save(); toast("Time changed"); nvcPaint(); });
   // KIND SELF-TALK (plan step 10): swap a harsh thought for a kind, true one. Rotates with "Another one".
   var NVK = [["I'm so lazy.", "I'm tired today. A 5-minute start still counts."], ["I'll never be fit.", "Every workout makes me a little stronger than last week."], ["I ruined it, I ate junk.", "One meal doesn't undo my week. Next plate, back on track."], ["Everyone is better than me.", "I'm only racing the me from last month."], ["I missed 3 days, why bother.", "Coming back is the real skill. Today is day one again."], ["My body looks wrong.", "My body carries me all day. I'll treat it well."], ["I'm bad at sports.", "Skills are learned. I'm still learning."]], NVK_I = Math.floor(Math.random() * 7);
   function nvkTile() { var k = NVK[NVK_I % NVK.length]; return '<div class="nvc-t w"><div class="lab">Kind self-talk</div><p class="nvk-old">' + esc(k[0]) + '</p><div class="name">' + esc(k[1]) + '</div><p>Talk to yourself like you\'d talk to a friend.</p>' + nvcBtn("Another one", "kind", "gh") + '</div>'; }
@@ -15182,6 +15280,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       '<div class="nvc-t w"><div class="lab">How it works</div><p>Pick what kind of day it is. Your workout, food and sleep tips change to fit. Sick day and festival last today only; exam week and holiday last 7 days. This stays on your phone.</p></div>';
     if (k === "week") return nvwPanel();
     if (k === "goals") return nvgPanel();
+    if (k === "day") return nvdPanel();
     if (k === "month") return nvmoPanel();
     if (k === "measure") return nvmePanel();
     if (k === "ideas") return nviPanel();
@@ -15237,7 +15336,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     }
     // all of today (laptop default + tap on the centre)
     var W7 = nvwSpan(6, 0);
-    return '<button class="nvc-t w nvc-wk" type="button" data-nvc-open="week"><div class="lab">Your week</div><div class="val">' + W7.moved + '<small>of 7 days moved</small></div><p>Wins, what changed, and next week\'s aim.</p></button>' + '<button class="nvc-t" type="button" data-nvc-open="progress"><div class="lab">Your progress</div><div class="val">' + d.st + '<small>' + (d.st === 1 ? "day" : "days") + ' streak</small></div><p>' + ((function () { try { var b = nvcBetter().L[0]; return b ? b.replace(/<\/?mark>/g, "") : ""; } catch (e) { return ""; } })() || 'Who you\'re becoming, badges, friends, map.') + '</p></button>' + '<button class="nvc-t" type="button" data-nvc-open="goals"><div class="lab">My goals</div><div class="val">' + Object.keys(nvgGet()).filter(function (x) { return ["sleep", "mood", "skill", "school"].indexOf(x) >= 0; }).length + '<small>/4 set</small></div><p>Sleep, mood, a skill, school.</p></button>' + NVC_P.filter(function (x) { return x[0] !== "coach"; }).map(function (x) { var pk = nvcPeek(x[0], d); return '<button class="nvc-t' + (x[0] === "coach" ? " w" : "") + '" type="button" data-nvc-open="' + x[0] + '"><div class="lab">' + x[1] + ' ' + tag(d.done[x[0]]) + '</div><div class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></div><p>' + esc(pk[2]) + '</p></button>'; }).join("") + '<div class="nvc-t w"><div class="lab">Help make Novamo better</div><p>Something wrong, or an idea? Tell the team.</p>' + nvcBtn("Send feedback", "fb", "gh") + '</div>';
+    return '<button class="nvc-t w nvc-wk" type="button" data-nvc-open="week"><div class="lab">Your week</div><div class="val">' + W7.moved + '<small>of 7 days moved</small></div><p>Wins, what changed, and next week\'s aim.</p></button>' + '<button class="nvc-t" type="button" data-nvc-open="progress"><div class="lab">Your progress</div><div class="val">' + d.st + '<small>' + (d.st === 1 ? "day" : "days") + ' streak</small></div><p>' + ((function () { try { var b = nvcBetter().L[0]; return b ? b.replace(/<\/?mark>/g, "") : ""; } catch (e) { return ""; } })() || 'Who you\'re becoming, badges, friends, map.') + '</p></button>' + (function () { var nx = null; try { nx = nvdNext(); } catch (e) {} return '<button class="nvc-t" type="button" data-nvc-open="day"><div class="lab">My day</div><div class="val nvd-v">' + (nx ? esc(nvdNice(nx.t)) : "Done") + '</div><p>' + (nx ? "Next: " + esc(nx.name) + ". Your times and reminders." : "That's today. Your times and reminders.") + '</p></button>'; })() + '<button class="nvc-t" type="button" data-nvc-open="goals"><div class="lab">My goals</div><div class="val">' + Object.keys(nvgGet()).filter(function (x) { return ["sleep", "mood", "skill", "school"].indexOf(x) >= 0; }).length + '<small>/4 set</small></div><p>Sleep, mood, a skill, school.</p></button>' + NVC_P.filter(function (x) { return x[0] !== "coach"; }).map(function (x) { var pk = nvcPeek(x[0], d); return '<button class="nvc-t' + (x[0] === "coach" ? " w" : "") + '" type="button" data-nvc-open="' + x[0] + '"><div class="lab">' + x[1] + ' ' + tag(d.done[x[0]]) + '</div><div class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></div><p>' + esc(pk[2]) + '</p></button>'; }).join("") + '<div class="nvc-t w"><div class="lab">Help make Novamo better</div><p>Something wrong, or an idea? Tell the team.</p>' + nvcBtn("Send feedback", "fb", "gh") + '</div>';
   }
   function nvcCore(k, d) {
     var pk = nvcPeek(k, d), all = !k;
@@ -15245,7 +15344,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function nvcZoomHtml(k, d) {
     if (k === "all") k = "";
-    var nm = k === "mode" ? "What kind of day?" : k === "week" ? "Your week" : k === "goals" ? "My goals" : k === "month" ? "Your month" : k === "measure" ? "How to measure" : k === "ideas" ? "Food ideas" : k === "progress" ? "Your progress" : k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
+    var nm = k === "mode" ? "What kind of day?" : k === "week" ? "Your week" : k === "goals" ? "My goals" : k === "day" ? "My day" : k === "month" ? "Your month" : k === "measure" ? "How to measure" : k === "ideas" ? "Food ideas" : k === "progress" ? "Your progress" : k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
     return '<div class="nvc-zh"><button class="nvc-back' + (k ? "" : " nvc-ph") + '" type="button" data-nvc-back>' + nvcI("back") + (k ? "Ring" : "Back") + '</button><h3>' + nm + '</h3></div><div class="nvc-bento">' + nvcPanel(k, d) + '</div>';
   }
   function nvcBuild() {
@@ -15416,6 +15515,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     [/what (should|can|do) i eat|what'?s for (breakfast|lunch|dinner)|meal ideas?|food ideas?|吃什么|makan apa/i, "Here's today's menu, with a pick for right now.", "part:food"],
     [/how am i doing|my progress|what got better|am i improving|我的进步|进步了吗|kemajuan/i, "Here's what got better.", "part:progress"],
     [/^(let'?s |i want to |i wanna |start (a |my )?)?(work ?out|exercise|train)( now)?[.!]*$|start (my |a )?workout|开始运动|我要运动|我想运动|\bsenaman\b/i, "Let's go. Here's today's workout.", "do:move"],
+    [/\b(my (day|schedule|timetable|routine)|schedule|timetable|remind(er|ers)?|alarm|what time)\b|时间表|日程|提醒我|jadual|peringatan/i, "Here's your day, with times. I can remind you too.", "do:dopen"],
     [/^(check ?in|签到|打卡)[.!]*$/i, "Check-in time. 10 seconds.", "do:ci"]
   ];
   // Is this short message about how *I* feel right now (act on it), or a real question (AI)? From the teen-test thread.
@@ -15523,6 +15623,10 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a && a.indexOf("g:") === 0) { var gp = a.split(":"); S.nvg = S.nvg || {}; if (S.nvg[gp[1]] === gp[2]) delete S.nvg[gp[1]]; else { S.nvg[gp[1]] = gp[2]; if (gp[1] === "sleep") { try { if (wdRange().indexOf(+gp[2]) >= 0) { S.wind = S.wind || {}; S.wind.hrs = +gp[2]; } } catch (er) {} } } save(); nvcPaint(); }
     else if (a === "gdone") { S.nvg = S.nvg || {}; S.nvg.skillDone = S.nvg.skillDone || {}; S.nvg.skillDone[S.nvg.skill] = todayKey(); save(); toast("You did it! That's a real win."); nvcPaint(); }
     else if (a === "gopen") nvcOpen("goals");
+    else if (a === "dopen") nvcOpen("day");
+    else if (a === "dics") nvdIcs();
+    else if (a === "drem") nvdRem();
+    else if (a && a.indexOf("dsw:") === 0) { var dk = a.slice(4), dg = nvdGet(); if (dg.off[dk]) delete dg.off[dk]; else dg.off[dk] = 1; save(); nvcPaint(); }
     else if (a === "fsk") { S.fsk = S.fsk || {}; S.fsk[nvfSkill()[0]] = todayKey(); save(); toast("Nice. That's a real food skill."); nvcPaint(); }
     else if (a === "modeopen") nvcOpen("mode", $("nvcMode"));
     else if (a === "me") nvcOpen("progress");
