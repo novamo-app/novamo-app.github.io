@@ -464,6 +464,13 @@ body:not(.has-tabs) header.top.wrap { max-width: none; margin-inline: calc(50% -
 #nvc .nvd-b { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } #nvc .nvd-fine { font-size: 12px; color: #60646C; }
 #nvc .nvd-v { font-size: 30px !important; }
 @media (prefers-reduced-motion: reduce) { #nvc .nvd-sw i { transition: none; } }
+/* PICTURES in the coach parts (nvp-) */
+#nvc .nvc-t.nvp { position: relative; padding: 0 !important; overflow: hidden; height: 168px; border: 0; background: #1C2024; }
+#nvc .nvp img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; display: block; animation: nvpIn .6s ease-out both; }
+#nvc .nvp-cap { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); font: 800 17px/1.2 var(--display, inherit); color: #0B1220; background: #D4FF3A; padding: 6px 10px; border-radius: 10px; }
+@keyframes nvpIn { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+@media (min-width: 900px) { #nvc .nvc-t.nvp { height: 210px; } }
+@media (prefers-reduced-motion: reduce) { #nvc .nvp img { animation: none; } }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -14988,16 +14995,17 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     return { wake: w, breakfast: w + 30, lunch: 750, snack: 960, move: 1050, dinner: 1140, wind: p ? p.start : 1290, bed: p ? p.bed : 1320 }[k];
   }
   function nvdT(k) { var v = nvdGet().t[k]; v = (k === "wake" || k === "wind" || k === "bed") ? null : wdMin(v); if (v === null || v === undefined) v = nvdDef(k); return ((v % 1440) + 1440) % 1440; }
+  function nvdRel(m) { return ((m - nvdT("wake")) % 1440 + 1440) % 1440; } // minutes after wake-up, so a bedtime after midnight is still "tonight"
   function nvdList(dt) {
     var o = nvdGet().off, work = nvdWorkDay(dt);
-    return NVD.filter(function (r) { return !o[r[0]] && (r[0] !== "move" || work); }).map(function (r) { return { k: r[0], t: nvdT(r[0]), name: r[1], tip: r[2], go: r[3] }; }).sort(function (a, b) { return a.t - b.t; });
+    return NVD.filter(function (r) { return !o[r[0]] && (r[0] !== "move" || work); }).map(function (r) { return { k: r[0], t: nvdT(r[0]), name: r[1], tip: r[2], go: r[3] }; }).sort(function (a, b) { return nvdRel(a.t) - nvdRel(b.t); });
   }
-  function nvdNext() { var d = new Date(), n = d.getHours() * 60 + d.getMinutes(), L = nvdList(); return L.filter(function (x) { return x.t >= n; })[0] || null; }
+  function nvdNext() { var d = new Date(), n = nvdRel(d.getHours() * 60 + d.getMinutes()), L = nvdList(); return L.filter(function (x) { return nvdRel(x.t) >= n; })[0] || null; }
   function nvdPanel() {
     var G = nvdGet(), d = new Date(), n = d.getHours() * 60 + d.getMinutes(), nx = nvdNext(), work = nvdWorkDay();
-    var rows = NVD.map(function (r) { return { k: r[0], t: nvdT(r[0]), name: r[1], tip: r[2] }; }).sort(function (a, b) { return a.t - b.t; }).map(function (x) {
+    var rows = NVD.map(function (r) { return { k: r[0], t: nvdT(r[0]), name: r[1], tip: r[2] }; }).sort(function (a, b) { return nvdRel(a.t) - nvdRel(b.t); }).map(function (x) {
       var off = !!G.off[x.k] || (x.k === "move" && !work), fixed = x.k === "wake" || x.k === "wind" || x.k === "bed", now = nx && nx.k === x.k;
-      return '<li class="nvd-r' + (off ? " off" : "") + (now ? " now" : "") + (x.t < n && !off ? " past" : "") + '">' +
+      return '<li class="nvd-r' + (off ? " off" : "") + (now ? " now" : "") + (nvdRel(x.t) < nvdRel(n) && !off ? " past" : "") + '">' +
         (fixed ? '<button class="nvd-tm" type="button" data-nvc-do="wind" aria-label="Change in your bedtime plan">' + nvdNice(x.t) + '</button>' : '<input class="nvd-tm" type="time" data-nvd-t="' + x.k + '" value="' + wdHM(x.t) + '" aria-label="' + x.name + ' time">') +
         '<span class="nvd-tx"><b>' + x.name + (now ? ' <span class="nvc-tag">Next</span>' : "") + '</b><small>' + (x.k === "move" && !work ? "Day off you picked in your quiz." : x.tip) + '</small></span>' +
         (x.k === "move" && !work ? "" : '<button class="nvd-sw" type="button" data-nvc-do="dsw:' + x.k + '" role="switch" aria-checked="' + !G.off[x.k] + '" aria-label="' + x.name + ' on or off"><i></i></button>') + '</li>';
@@ -15031,7 +15039,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function nvdCheck() {
     if (!S || !S.nvd || !S.nvd.rem || typeof todayKey !== "function") return;
     var G = S.nvd, d = new Date(), n = d.getHours() * 60 + d.getMinutes(), tk = todayKey(); G.f = G.f && G.f.d === tk ? G.f : { d: tk };
-    var due = nvdList().filter(function (x) { return n >= x.t && n - x.t <= 10 && !G.f[x.k] && !(x.k === "wind" && S.wind && S.wind.ntf); })[0]; // the wind-down plan has its own reminder
+    var due = nvdList().filter(function (x) { return ((n - x.t) % 1440 + 1440) % 1440 <= 10 && !G.f[x.k] && !(x.k === "wind" && S.wind && S.wind.ntf); })[0]; // the wind-down plan has its own reminder
     if (!due) return; G.f[due.k] = 1; save();
     try { if (typeof Notification !== "undefined" && Notification.permission === "granted" && document.hidden) { var nt = new Notification("Novamo: " + due.name, { body: due.tip, tag: "novamo-day" }); nt.onclick = function () { window.focus(); nvdGo(due.go); nt.close(); }; return; } } catch (er) {}
     nvdBan(due);
@@ -15045,7 +15053,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   setInterval(nvdCheck, 30000); setTimeout(nvdCheck, 3000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) nvdCheck(); });
-  document.addEventListener("change", function (e) { var t = e.target; if (!t || !t.hasAttribute || !t.hasAttribute("data-nvd-t")) return; var m = wdMin(t.value); if (m === null) return; nvdGet().t[t.getAttribute("data-nvd-t")] = wdHM(m); if (S.nvd.f) delete S.nvd.f[t.getAttribute("data-nvd-t")]; save(); toast("Time changed"); nvcPaint(); });
+  document.addEventListener("change", function (e) { var t = e.target; if (!t || !t.hasAttribute || !t.hasAttribute("data-nvd-t")) return; var m = wdMin(t.value); if (m === null) return; nvdGet().t[t.getAttribute("data-nvd-t")] = wdHM(m); if (S.nvd.f) delete S.nvd.f[t.getAttribute("data-nvd-t")]; save(); NVD_DIRTY = 1; }); // no repaint while typing: it would replace the box before the minutes are in
+  var NVD_DIRTY = 0;
+  document.addEventListener("focusout", function (e) { var t = e.target; if (!NVD_DIRTY || !t || !t.hasAttribute || !t.hasAttribute("data-nvd-t")) return; if (e.relatedTarget && e.relatedTarget.hasAttribute && e.relatedTarget.hasAttribute("data-nvd-t")) return; NVD_DIRTY = 0; toast("Time changed"); setTimeout(function () { try { nvcPaint(); } catch (er) {} }, 0); });
   // KIND SELF-TALK (plan step 10): swap a harsh thought for a kind, true one. Rotates with "Another one".
   var NVK = [["I'm so lazy.", "I'm tired today. A 5-minute start still counts."], ["I'll never be fit.", "Every workout makes me a little stronger than last week."], ["I ruined it, I ate junk.", "One meal doesn't undo my week. Next plate, back on track."], ["Everyone is better than me.", "I'm only racing the me from last month."], ["I missed 3 days, why bother.", "Coming back is the real skill. Today is day one again."], ["My body looks wrong.", "My body carries me all day. I'll treat it well."], ["I'm bad at sports.", "Skills are learned. I'm still learning."]], NVK_I = Math.floor(Math.random() * 7);
   function nvkTile() { var k = NVK[NVK_I % NVK.length]; return '<div class="nvc-t w"><div class="lab">Kind self-talk</div><p class="nvk-old">' + esc(k[0]) + '</p><div class="name">' + esc(k[1]) + '</div><p>Talk to yourself like you\'d talk to a friend.</p>' + nvcBtn("Another one", "kind", "gh") + '</div>'; }
@@ -15279,7 +15289,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     nvfSave(m, { m: m, t: String(w).trim().slice(0, 80), kc: Math.round(kc), how: "typed" }); NVC.fadd = ""; NVC.fw = ""; toast(nvfName(m) + " saved. Nice work."); nvcPaint();
   });
   function nvcBtn(t, act, cls, ic) { return '<button class="nvc-btn' + (cls ? " " + cls : "") + '" type="button" data-nvc-do="' + act + '">' + (ic ? nvcI(ic) : "") + t + '</button>'; }
-  function nvcPanel(k, d) {
+  // PICTURES (12-25, Yvonne: "we need photos, images to make it look good"): the welcome story's own pictures (her approved
+  // duotone poster style, story/img) head the coach's parts. No new pictures were made for this; nothing private (no pic 17).
+  var NVP = { "": ["16", "Look how far you've come."], checkin: ["04", "How you feel picks today's plan."], move: ["07", "Every rep makes you stronger."], food: ["11b", "Real food, real energy."], water: ["13", "Sip by sip, all day."], coach: ["02", "Ask me anything."], day: ["09", "Your day, your times."], goals: ["14", "Small goals, big change."] };
+  function nvpTile(k) { var r = NVP[k || ""]; if (!r) return ""; return '<div class="nvc-t w nvp" aria-hidden="true"><img src="story/img/' + r[0] + '.jpg" alt="" loading="lazy" decoding="async" onerror="this.parentNode.remove()"><span class="nvp-cap">' + r[1] + '</span></div>'; }
+  function nvcPanel(k, d) { return nvpTile(k) + nvcPanel1(k, d); }
+  function nvcPanel1(k, d) {
     if (k === "mode") return Object.keys(NVM).map(function (m) { var on = d.mode === m; return '<button class="nvc-t' + (on ? " on" : "") + '" type="button" data-nvc-do="mode:' + m + '" aria-pressed="' + on + '"><div class="lab">' + (on ? "On now" : NVM[m][2] > 1 ? "For " + NVM[m][2] + " days" : m === "normal" ? "Usual plan" : "Just today") + '</div><div class="name">' + NVM[m][0] + '</div><p>' + NVM[m][1] + '</p></button>'; }).join("") +
       '<div class="nvc-t w"><div class="lab">How it works</div><p>Pick what kind of day it is. Your workout, food and sleep tips change to fit. Sick day and festival last today only; exam week and holiday last 7 days. This stays on your phone.</p></div>';
     if (k === "week") return nvwPanel();
