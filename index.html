@@ -4,12 +4,163 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#B6FF00">
-<meta name="description" content="Novamo: a free fitness and healthy food website for teens 13+. Short workouts with a camera coach, friend streaks, food swaps and easy recipes. No calorie counting.">
+<meta name="description" content="Novamo: a free fitness and healthy food website for teens 13+. Short workouts with a camera coach, friend streaks, food swaps and easy recipes. Smart calories, no crash diets.">
 <meta property="og:title" content="Novamo: teen fitness + food">
 <meta property="og:description" content="Short workouts with a camera coach, friend streaks and easy food swaps for teens 13+.">
 <meta property="og:image" content="https://novamo-app.github.io/favicon-192.png">
 <link rel="canonical" href="https://novamo-app.github.io/">
 </head><body>
+<style id="nvStoryCss">
+/* Welcome "their story" (2026-12-22, Yvonne): her Tap Now pictures + 4 scroll-scrubbed clips, real app screens on the phone. Guests only. */
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) *{box-sizing:border-box;margin:0;padding:0}
+@keyframes nvs-hint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD){position:relative}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5vw;padding:0 6vw}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-words{position:relative;height:60%;align-self:center}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w{position:absolute;inset:auto 0 0 0;top:50%;transform:translateY(-50%)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w .nvs-day{font:700 14px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:#5b6168;margin-bottom:14px}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w h2{font-size:clamp(40px,5.6vw,92px);line-height:.95;letter-spacing:-.05em;font-weight:900}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w h2 span{display:inline-block;opacity:0;transform:translateY(.5em);transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w h2 em{font-style:normal;background:linear-gradient(transparent 58%,#D4FF3A 58%)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w.nvs-on h2 span{opacity:1;transform:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w:not(.nvs-on) h2 span{transition-duration:.18s;transition-delay:0s!important}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w:not(.nvs-on) .nvs-day{transition-duration:.15s}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w .nvs-day{opacity:0;transition:opacity .4s}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w.nvs-on .nvs-day{opacity:1}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-frame{position:relative;height:min(90svh,1200px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#e9ebdf;box-shadow:0 30px 80px -30px rgba(28,32,36,.45)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic{position:absolute;left:50%;top:50%;width:var(--pw,100%);height:var(--ph,100%);translate:-50% -50%;transform-origin:50% 50%;will-change:transform}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic.nvs-full{width:100%;height:100%}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc img.nvs-ph{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(1.08) contrast(.94) saturate(.96)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc canvas.nvs-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:brightness(1.08) contrast(.94) saturate(.96)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-bgblur{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(24px) brightness(1.1);opacity:.7}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc img.nvs-sq{position:absolute;left:0;width:100%;top:50%;transform:translateY(-50%);height:auto}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.16;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");animation:nvs-gr 0.9s steps(3) infinite}
+@keyframes nvs-gr{0%{background-position:0 0}33%{background-position:-40px 20px}66%{background-position:30px -30px}}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(28,32,36,.25)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-bar{position:absolute;left:14px;right:14px;top:12px;display:flex;gap:4px;z-index:50}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-bar i{flex:1;height:3px;border-radius:3px;background:rgba(28,32,36,.18);overflow:hidden}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-bar i b{display:block;height:100%;width:0;background:#1C2024}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pop{position:absolute;pointer-events:none;z-index:40}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-xw{position:absolute;bottom:-2%;left:50%;aspect-ratio:var(--xa,.43);overflow:hidden;pointer-events:none;z-index:50;opacity:0;filter:drop-shadow(0 18px 24px rgba(28,32,36,.25))}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-xw img{display:block;height:100%;max-width:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-cw{position:absolute;left:50%;top:50%;width:var(--pw);height:var(--ph);translate:-50% -50%;opacity:0;will-change:transform,opacity}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-cw img{position:absolute;transform-origin:50% 100%;will-change:transform;filter:brightness(1.08) contrast(.94) drop-shadow(0 10px 14px rgba(28,32,36,.28))}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-scr{position:absolute;left:18.6%;top:9.05%;width:62.7%;height:80.5%;border-radius:8.5% / 4.8%;overflow:hidden;background:#F6F7F1;font-family:Archivo,sans-serif;color:#1C2024;container-type:inline-size}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-scr .nvs-pill{position:absolute;left:50%;top:1.6%;width:21%;height:2.7%;transform:translateX(-50%);background:#14171a;border-radius:99px;z-index:5}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-scr .nvs-sb{position:absolute;top:1.7%;left:7%;right:7%;display:flex;justify-content:space-between;font:700 4.4cqi "Space Grotesk";z-index:4}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg{position:absolute;inset:0;padding:16cqi 7cqi 8cqi;opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);transform:translateY(4%)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg.nvs-on{opacity:1;transform:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg h3{font-size:9.5cqi;line-height:.98;letter-spacing:-.045em;font-weight:900}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg h3 em{font-style:normal;color:#1C2024;background:#D4FF3A;padding:0 .1em;border-radius:.1em}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg .nvs-k{font:700 3.6cqi "Space Grotesk";letter-spacing:.14em;text-transform:uppercase;color:#5b6168;margin-bottom:3cqi}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-btn{display:block;margin-top:7cqi;background:#D4FF3A;border:2px solid #1C2024;border-radius:99px;padding:4cqi;text-align:center;font:800 4.8cqi Archivo}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-chip{display:inline-block;margin:0 1.6cqi 2.4cqi 0;padding:2.6cqi 4cqi;border:2px solid #1C2024;border-radius:99px;font:700 4.3cqi Archivo;background:#fff;transition:background .25s,transform .25s}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-chip.nvs-sel{background:#D4FF3A;transform:scale(1.04)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-wheel{margin-top:8cqi;display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:2cqi;height:40cqi;position:relative;overflow:hidden;border-radius:4cqi;background:#fff;border:2px solid #1C2024}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-wheel:before{content:"";position:absolute;left:0;right:0;top:50%;height:10cqi;transform:translateY(-50%);background:#D4FF3A;opacity:.9}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-col{position:relative;overflow:hidden}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-col div{position:absolute;left:0;right:0;top:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-col span{display:block;height:10cqi;line-height:10cqi;text-align:center;font:800 5cqi Archivo}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-tap{position:absolute;width:12cqi;height:12cqi;border-radius:50%;background:rgba(28,32,36,.25);border:2px solid rgba(28,32,36,.5);transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:9}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-tap.nvs-go{animation:nvs-tap .7s ease-out}
+@keyframes nvs-tap{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-lock{background:linear-gradient(170deg,#2a3036,#14171a);color:#f6f7f1;text-align:center;padding-top:12cqi}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-lock .nvs-t{font:800 15cqi Archivo;letter-spacing:-.04em;line-height:1}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-lock .nvs-d{font:600 4.4cqi "Space Grotesk";opacity:.8;margin-top:2cqi}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-note{position:absolute;left:5cqi;right:5cqi;top:46%;padding:3cqi!important;background:rgba(246,247,241,.96);color:#1C2024;border-radius:5cqi;padding:4cqi;text-align:left;display:flex;gap:3.4cqi;transform:translateY(-30cqi);opacity:0;transition:transform .7s cubic-bezier(.2,1.3,.3,1),opacity .4s}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-note.nvs-on{transform:none;opacity:1}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-ico{flex:none;width:8.5cqi;height:8.5cqi;border-radius:2.6cqi;background:#D4FF3A;display:grid;place-items:center}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-note b{font:800 3.8cqi "Space Grotesk";letter-spacing:.06em;display:flex;justify-content:space-between}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-note b small{font-weight:500;opacity:.6;letter-spacing:0}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-note p{font:600 3.9cqi/1.22 Archivo;margin-top:1cqi}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-ring{width:46cqi;height:46cqi;margin:6cqi auto 0;position:relative}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-ring .nvs-num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:900 12cqi Archivo;letter-spacing:-.04em;line-height:.9}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-ring .nvs-num small{display:block;font:700 3.6cqi "Space Grotesk";letter-spacing:.1em;color:#5b6168}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-week{display:flex;justify-content:space-between;margin-top:7cqi}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-week i{width:9cqi;height:9cqi;border-radius:50%;border:2px solid #1C2024;display:grid;place-items:center;font:700 3.4cqi "Space Grotesk";font-style:normal;transition:background .3s}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-week i.nvs-on{background:#D4FF3A}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stat{display:flex;gap:3cqi;margin-top:6cqi}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stat div{flex:1;background:#fff;border:2px solid #1C2024;border-radius:4cqi;padding:3cqi}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stat b{display:block;font:900 7cqi Archivo;letter-spacing:-.03em}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stat span{font:700 3.2cqi "Space Grotesk";color:#5b6168}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-plate{margin-top:5cqi;border-radius:5cqi;overflow:hidden;border:2px solid #1C2024;height:44cqi;background:#ddd center/cover}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-row{display:flex;justify-content:space-between;align-items:center;padding:3cqi 0;border-bottom:1.5px solid rgba(28,32,36,.15);font:700 4.4cqi Archivo;opacity:0;transform:translateX(-6%);transition:.4s}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-row.nvs-on{opacity:1;transform:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-row span{font:700 4cqi "Space Grotesk";background:#D4FF3A;padding:1cqi 2.4cqi;border-radius:99px}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-conf{position:absolute;inset:0;pointer-events:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-conf i{position:absolute;width:2.2cqi;height:4.4cqi;background:#1C2024;top:-5%;border-radius:1px}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg.nvs-on .nvs-conf i{animation:nvs-fall 2.6s linear infinite}
+@keyframes nvs-fall{to{transform:translateY(120cqi) rotate(540deg)}}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-coach{position:absolute;right:6%;top:10%;background:#F6F7F1;border:2px solid #1C2024;border-radius:16px;padding:10px 14px;display:flex;gap:10px;align-items:center;font:800 15px Archivo;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);opacity:0;transform:translateY(-10px);transition:.5s}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-coach.nvs-on{opacity:1;transform:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-coach .nvs-cr{width:34px;height:34px}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-coach small{display:block;font:700 11px "Space Grotesk";color:#5b6168;letter-spacing:.08em}
+@media (max-width:760px){:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stage{grid-template-columns:1fr;padding:0}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-frame{position:absolute;inset:0;height:auto;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-words{position:absolute;left:0;right:0;bottom:0;height:auto;min-height:28%;z-index:60;padding:0 22px 28px;background:linear-gradient(transparent,rgba(246,247,241,.92) 38%);pointer-events:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w{top:auto;bottom:28px;left:22px;right:22px;transform:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w h2{font-size:clamp(34px,10vw,52px)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-words.nvs-lift{background:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-words.nvs-lift .nvs-w{bottom:auto;top:-62vh}}
+@media (prefers-reduced-motion:reduce){:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-grain{animation:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w h2 span{transition:none}}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stage{display:block;padding:0}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pop{left:0!important;top:0!important;width:100%!important;height:100%!important}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-words{position:absolute;left:6vw;top:0;bottom:0;width:38vw;height:auto;z-index:60;pointer-events:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic,:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-cw{left:var(--cx,64%);top:calc(50% + 34px)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%,#000 86%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 32%,#000 86%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic.nvs-full{left:60%;width:min(100vw,(100svh - 72px)*.92);height:min(100vw,(100svh - 72px)*.92);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 88%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 30%,#000 88%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic.nvs-full img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;filter:brightness(1.08) contrast(.94)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-wash{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(50px) saturate(1.1);opacity:.32}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-grain{opacity:.1}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-vig,:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-bar{display:none}
+@media (max-width:760px){@keyframes nvs-shake{0%,100%{transform:none}10%,50%{transform:translateX(-1.2%) rotate(-.6deg)}30%,70%{transform:translateX(1.2%) rotate(.6deg)}90%{transform:translateX(-.5%)}}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pic.nvs-shake img{animation:nvs-shake .55s ease-in-out}}
+@media (prefers-reduced-motion:reduce){:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pic.nvs-shake img{animation:none}}
+@media (min-width:761px){:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic.nvs-phone{-webkit-mask-image:radial-gradient(ellipse 62% 56% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 62% 56% at 50% 50%,#000 78%,transparent 100%)}}
+@media (max-width:760px){:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic.nvs-full{left:50%;width:100%;height:100%}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-words{left:0;right:0;width:auto;top:auto;bottom:0}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic,:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-cw{left:50%;top:50%}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic{-webkit-mask-image:linear-gradient(#000 70%,transparent 96%);mask-image:linear-gradient(#000 70%,transparent 96%)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic.nvs-full{-webkit-mask-image:linear-gradient(#000 60%,transparent 92%);mask-image:linear-gradient(#000 60%,transparent 92%)}}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD){position:relative;color:#1C2024;font-family:Archivo,system-ui,sans-serif;margin-inline:calc(50% - 50vw);background:#F6F7F1}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) img{max-width:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) h2,:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) h3,:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) p{margin:0;padding:0}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) *{box-sizing:border-box}
+.nvs-intro{position:relative;z-index:2;padding:10vh 6vw 4vh;margin-inline:calc(50% - 50vw);color:#1C2024}
+.nvs-intro small{font:700 13px "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5b6168}
+.nvs-intro h2{font:900 clamp(40px,8vw,104px)/.92 Archivo,sans-serif;letter-spacing:-.05em;margin:14px 0 0;max-width:12em}
+.nvs-intro h2 b{background:#D4FF3A;padding:0 .12em;border-radius:.12em}
+.nvs-intro p{margin:18px 0 0;font-size:18px;color:#5b6168;max-width:30em}
+body.member :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD),body.member .nvs-intro{display:none!important}
+@media (min-width:761px){:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w.nvs-wr{left:50vw;right:-50vw}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic.nvs-L{-webkit-mask-image:linear-gradient(270deg,transparent,#000 32%,#000 86%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(270deg,transparent,#000 32%,#000 86%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic.nvs-full.nvs-L{-webkit-mask-image:linear-gradient(270deg,transparent,#000 30%,#000 88%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(270deg,transparent,#000 30%,#000 88%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic.nvs-phone.nvs-L{-webkit-mask-image:radial-gradient(ellipse 62% 56% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 62% 56% at 50% 50%,#000 78%,transparent 100%)}}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg.nvs-app{padding:9cqi 0 0;background:#fff;transition:opacity .25s;transform:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg.nvs-app img{display:block;width:100%;height:auto}
+/* ONE FRAME FOR THE WHOLE PAGE (idea 1, 2026-12-22): her story frame stays beside the page and plays the clip that fits each part */
+#nvPin{position:fixed;z-index:30;pointer-events:none;opacity:0;transition:opacity .5s;border-radius:22px;overflow:hidden;background:#e9ebdf;box-shadow:0 30px 80px -30px rgba(28,32,36,.45);aspect-ratio:9/16}
+#nvPin.on{opacity:1}
+#nvPin.on.nvp-swap{opacity:0;transition:opacity .4s}
+#nvPin .nvp-l{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+#nvPin .nvp-l.on{opacity:1}
+#nvPin canvas,#nvPin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.08) contrast(.94) saturate(.96);transform-origin:50% 50%}
+#nvPin .nvp-cap{position:absolute;left:10px;right:10px;bottom:10px;padding:8px 12px;border-radius:14px;background:rgba(246,247,241,.92);font:700 11px/1.25 "Space Grotesk",sans-serif;letter-spacing:.06em;color:#1C2024;text-transform:uppercase;transition:opacity .4s}
+#nvPin .nvp-cap b{display:block;font:800 15px/1.15 Archivo,sans-serif;letter-spacing:-.02em;text-transform:none;margin-top:2px}
+#nvPin .nvp-gr{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.16;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>")}
+@media (min-width:1100px){#nvPin{--pw:calc(min(72vh,680px)*9/16);--edge:max(24px,calc((100vw - 1160px)/2));height:min(72vh,680px);left:calc(100vw - var(--edge) - var(--pw));top:calc(50% + 34px);translate:0 -50%;transition:opacity .5s}
+ #nvPin.nvp-left{left:var(--edge)}
+ body.nvp .nvp-sr{margin-right:calc(min(72vh,680px)*9/16 + 48px)!important}body.nvp .nvp-sl{margin-left:calc(min(72vh,680px)*9/16 + 48px)!important}
+ body.nvp .bll-num{font-size:clamp(84px,10.5vw,150px)}body.nvp .bll-word{font-size:clamp(28px,3.3vw,46px)}body.nvp .bll-coach h2,body.nvp .bll-trust>h2{font-size:clamp(32px,4.2vw,58px)}}
+@media (max-width:1099px){#nvPin{width:min(26vw,120px);right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));border-radius:14px;box-shadow:0 14px 34px -10px rgba(28,32,36,.5)}#nvPin .nvp-cap{display:none}}
+@media (prefers-reduced-motion:reduce){#nvPin{transition:none}}
+body.member #nvPin{display:none!important}
+
+</style>
 <style>/* COACH HOME (2026-12-21, "move the whole app into the coach"): members' Home = story intro + ring of today's parts + bento tiles. Prefix nvc-. Chrome colours: lime, graphite, silver, ink. */
 #nvc { --nk: #1C2024; --nk2: #60646C; --nk3: #8B8D98; --nl: #DDDDE3; --ns: #EEF0EE; --nlime: #D4FF3A; --ngr: #4B5563; --nsil: #A8B0BB; --ne: cubic-bezier(.22, 1, .36, 1);
   position: relative; margin: 0 0 16px; border-radius: 24px; background: radial-gradient(90% 40% at 50% 0%, rgba(212,255,58,.34), rgba(212,255,58,0) 70%), #F6F7F1; box-shadow: 0 0 0 1px var(--nl); color: var(--nk); overflow: hidden; text-align: left; font-family: Inter, system-ui, sans-serif; }
@@ -2495,7 +2646,6 @@ body:not(.member) .age-card { scroll-margin-top: 90px; }
 @media (min-width: 760px) { .bl-sub { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 #blPath { position: relative; color: var(--bl-ink); margin-inline: calc(50% - 50vw); }
 .bl-sky { position: sticky; top: 0; height: 100svh; pointer-events: none; }
-.bl-sky canvas { width: 100%; height: 100%; display: block; }
 .bl-sky + .bl-chap { margin-top: -100svh; }
 .bl-chap { min-height: 100svh; display: flex; align-items: flex-end; padding: 0 max(16px, 5vw) 7svh; position: relative; pointer-events: none; }
 .bl-chap.bl-intro { align-items: center; }
@@ -2596,6 +2746,160 @@ body.member #blLib { display: none !important; }
 .bll-priv { color: var(--bl-ink); font-weight: 700; text-underline-offset: 3px; justify-self: start; min-height: 44px; display: inline-flex; align-items: center; }
 @media (min-width: 640px) { .bll-tg2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .bll-tg2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* "Watch yourself get better" stage (replaces the dots): --lv goes 0 -> 1 as the chapters pass */
+.bl-stage { --lv: 0; height: 100%; display: grid; grid-template-rows: auto auto 1fr; justify-items: center; align-content: start; gap: 8px; padding: max(76px, 9svh) 16px 0; }
+.bl-day { text-align: center; }
+.bl-day small { display: block; font: 600 12px/1.2 "Space Grotesk", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--bl-ink2); }
+.bl-day b { display: inline-block; font: 900 clamp(40px, 10vw, 84px)/.95 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.04em; color: var(--bl-ink); }
+.bl-day b.bl-roll { animation: blRoll .55s cubic-bezier(.2,.8,.2,1); }
+@keyframes blRoll { from { opacity: 0; transform: translateY(45%); } }
+.bl-you { position: relative; width: min(36svh, 300px, 70vw); aspect-ratio: 1; display: grid; place-items: center; }
+.bl-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.bl-ring circle { fill: none; stroke-width: 3.5; }
+.bl-ring-t { stroke: var(--bl-line); }
+.bl-ring-a { stroke: var(--bl-ink); stroke-linecap: round; transition: stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1); }
+.bl-aura { position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(212,255,58,.95), rgba(212,255,58,0) 70%); opacity: calc(var(--lv) * .9); transform: scale(calc(.7 + var(--lv) * .45)); transition: opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1); }
+.bl-you .fig { width: 100%; height: 100%; overflow: visible; }
+.bl-you .fig .ground { stroke: var(--bl-line); }
+.bl-me, .bl-ghost { position: absolute; inset: 16%; display: grid; place-items: center; }
+.bl-me { transform: scale(calc(.86 + var(--lv) * .2)); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.bl-me .fig g polyline { stroke: color-mix(in srgb, var(--bl-ink) calc(45% + var(--lv) * 55%), #9EA2AA); }
+.bl-me .fig g circle { fill: color-mix(in srgb, var(--bl-lime) calc(var(--lv) * 100%), #E2E4E8); stroke: var(--bl-ink); }
+.bl-me.bl-pop { animation: blPop .6s cubic-bezier(.2,.8,.2,1); }
+@keyframes blPop { from { opacity: 0; filter: blur(4px); } }
+.bl-ghost { opacity: 0; transform: translateX(-22%) scale(.8); transition: opacity .6s; }
+.bl-has-past .bl-ghost { opacity: .22; }
+.bl-ghost .fig g polyline { stroke: #9EA2AA; stroke-width: 3.5; }
+.bl-ghost .fig g circle { fill: #fff; stroke: #9EA2AA; }
+.bl-ghost .fig .ground { display: none; }
+.bl-stats { width: min(440px, 100%); display: grid; gap: 6px; align-self: start; }
+.bl-chips { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.bl-chips span { font-size: 13px; color: var(--bl-ink2); background: #fff; border: 1px solid var(--bl-line); border-radius: 999px; padding: 4px 10px; }
+.bl-chips b { color: var(--bl-ink); font-variant-numeric: tabular-nums; }
+.bl-bar { display: grid; grid-template-columns: 84px 1fr 28px; gap: 8px; align-items: center; font-size: 12px; font-weight: 600; color: var(--bl-ink2); }
+.bl-bar i { height: 6px; border-radius: 9px; background: #E9EAE4; overflow: hidden; }
+.bl-bar em { display: block; height: 100%; width: 0; background: var(--bl-ink); border-radius: 9px; }
+.bl-bar b { color: var(--bl-ink); text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-height: 760px) { .bl-stats .bl-bar { display: none; } }
+@media (min-width: 900px) { .bl-stage { grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 48px; justify-content: center; align-items: center; } .bl-day { grid-column: 1 / -1; } .bl-stats { width: 320px; align-self: center; } .bl-bar { grid-template-columns: 90px 1fr 28px; font-size: 13px; } .bl-chips { justify-content: flex-start; } .bl-chap { justify-content: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .bl-day b.bl-roll, .bl-me.bl-pop { animation: none; } .bl-ring-a, .bl-aura, .bl-me { transition: none; } }
+
+/* ---------- One look for the whole guest welcome (2026-12-16, Yvonne: "looks like one page, not parts put together") ---------- */
+body:not(.member):has(#vWelcome:not([hidden])), body:not(.member):has(#vWelcome:not([hidden]))::before { background: #F6F7F1; }
+body:not(.member) #vWelcome { --bl-ink: #1C2024; --bl-ink2: #60646C; --bl-line: #DDDDE3; --bl-lime: #D4FF3A; color: var(--bl-ink); }
+body:not(.member) #vWelcome .eyebrow { font: 600 12px/1.2 "Space Grotesk", var(--body, Inter), sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--bl-ink2); }
+body:not(.member) #vWelcome .eyebrow::before { content: none; }
+body:not(.member) #vWelcome .sec-head h2, body:not(.member) #vWelcome .card h2, body:not(.member) #vWelcome .faq-head h2 { font: 900 clamp(28px, 6vw, 48px)/.95 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.03em; color: var(--bl-ink); }
+body:not(.member) #vWelcome .card { background: #fff; border: 1px solid var(--bl-line); border-radius: 20px; box-shadow: none; }
+body:not(.member) #vWelcome .hl { background: linear-gradient(transparent 58%, var(--bl-lime) 58%); color: inherit; -webkit-text-fill-color: currentColor; text-shadow: none; }
+body:not(.member) #vWelcome .note, body:not(.member) #vWelcome .card p { color: var(--bl-ink2); }
+body:not(.member) #vWelcome .btn { background: var(--bl-lime); color: var(--bl-ink); border: 0; border-radius: 14px; box-shadow: none; font-weight: 700; }
+body:not(.member) #vWelcome .btn:disabled { opacity: .45; }
+body:not(.member) #vWelcome .btn.ghost { background: #fff; border: 1px solid var(--bl-ink); }
+body:not(.member) #vWelcome .btn.pink { background: var(--bl-ink); color: var(--bl-lime); }
+body:not(.member) #vWelcome .linkish, body:not(.member) #vWelcome .wl-mini { color: var(--bl-ink); }
+body:not(.member) #vWelcome select, body:not(.member) #vWelcome .fb-form input, body:not(.member) #vWelcome .fb-form textarea { border: 1px solid var(--bl-line); border-radius: 12px; background: #fff; box-shadow: none; color: var(--bl-ink); }
+body:not(.member) #vWelcome .age-card { border-radius: 24px; }
+body:not(.member) #vWelcome .calc-r > div { background: #F6F7F1; border: 0; border-radius: 14px; }
+body:not(.member) #vWelcome .calc-r b, body:not(.member) #vWelcome .why b { font-family: "Archivo", "Arial Black", sans-serif; font-weight: 900; font-stretch: 125%; letter-spacing: -.04em; color: var(--bl-ink); text-shadow: none; }
+body:not(.member) #vWelcome .why:first-child { background: var(--bl-lime); border-color: var(--bl-lime); }
+body:not(.member) #vWelcome .why:first-child p { color: var(--bl-ink); }
+body:not(.member) #vWelcome .why:nth-child(2) { background: var(--bl-ink); border-color: var(--bl-ink); }
+body:not(.member) #vWelcome .why:nth-child(2) b { color: var(--bl-lime); }
+body:not(.member) #vWelcome .why:nth-child(2) p { color: #C9CDD3; }
+body:not(.member) #vWelcome input[type=range] { accent-color: var(--bl-ink); }
+body:not(.member) #vWelcome .fb-stars button { border: 1px solid var(--bl-line); background: #fff; box-shadow: none; }
+body:not(.member) #vWelcome details { background: #fff; border: 1px solid var(--bl-line); border-radius: 16px; box-shadow: none; }
+body:not(.member) #vWelcome .goal-opts button { background: #fff; border: 1px solid var(--bl-line); border-radius: 14px; box-shadow: none; color: var(--bl-ink); }
+body:not(.member) #vWelcome .goal-opts button:hover { background: var(--bl-lime); }
+body:not(.member) #vWelcome .trust { border-color: var(--bl-line); color: var(--bl-ink); }
+body:not(.member) #vWelcome .trust svg { stroke: var(--bl-ink); }
+
+/* round 3 (2026-12-16): "you" looks like a person (bold body, round head), grows stronger; chapter badge; one quiz; why-for; invite card */
+.bl-me .fig g polyline { stroke-width: 8px !important; }
+.bl-me .fig g circle:not(.dot) { r: 8.5px; stroke-width: 0; fill: var(--bl-ink); }
+.bl-me .fig .dot, .bl-ghost .fig .dot { display: none; }
+.bl-ghost .fig g polyline { stroke-width: 8 !important; }
+.bl-ghost .fig g circle:not(.dot) { r: 8.5px; fill: #9EA2AA; stroke-width: 0; }
+.bl-badge { position: absolute; right: 2%; top: 6%; width: 54px; height: 54px; border-radius: 16px; background: var(--bl-ink); color: var(--bl-lime); display: grid; place-items: center; opacity: 0; transform: scale(.6); transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1); z-index: 2; }
+.bl-badge.on { opacity: 1; transform: none; }
+.bl-badge .bl-ico { width: 28px; height: 28px; }
+.bl-badge.bl-pop { animation: blPop .5s cubic-bezier(.2,.8,.2,1); }
+.bl-signin { display: inline; border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--bl-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bl-endp { font-size: 17px; color: var(--bl-ink2); margin: 0 0 14px; max-width: 30em; }
+#blQuizSpot .age-card { max-width: 520px; }
+body:not(.member) #vWelcome .goal.card { display: none; }
+body:not(.member) #vWelcome .why3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body:not(.member) #vWelcome .why b { font-size: clamp(30px, 8vw, 52px); }
+@media (max-width: 420px) { body:not(.member) #vWelcome .why b { font-size: 30px; } body:not(.member) #vWelcome .why p { font-size: 14px; } }
+.why-all { display: grid; gap: 10px; }
+.why-all h3 { font: 900 clamp(22px, 5vw, 32px)/1 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.02em; margin: 10px 0 0; color: var(--bl-ink, #1C2024); }
+.why-for { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.why-for > div { background: #fff; border: 1px solid var(--bl-line, #DDDDE3); border-radius: 18px; padding: 14px; display: grid; gap: 6px; align-content: start; }
+.why-for i { width: 36px; height: 36px; border-radius: 11px; background: var(--bl-lime, #D4FF3A); color: var(--bl-ink, #1C2024); display: grid; place-items: center; }
+.why-for b { font: 800 16px/1.15 "Archivo", "Arial Black", sans-serif; font-stretch: 112%; }
+.why-for span { font-size: 14px; color: var(--bl-ink2, #60646C); line-height: 1.4; }
+@media (min-width: 760px) { .why-for { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.card.inv { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+.card.inv h2 { margin: 4px 0 4px; }
+.card.inv p { margin: 0; }
+/* round 4 (2026-12-16): one-word logo with the bolt mark, guest top bar, kinetic hero, cartoon story scene */
+.logo, .side-logo { display: inline-flex; align-items: center; gap: 8px; }
+.logo-mark { width: 30px; height: 30px; flex: none; display: block; }
+.logo b, .side-logo b { font: inherit; letter-spacing: inherit; color: inherit; }
+.top-guest { display: none; gap: 8px; align-items: center; margin-left: auto; }
+.top-guest button { white-space: nowrap; min-height: 40px; padding: 0 14px; border-radius: 12px; font: 700 15px var(--body, Inter), sans-serif; cursor: pointer; touch-action: manipulation; }
+.tg-in { background: transparent; border: 1px solid #DDDDE3; color: #1C2024; }
+.tg-go { background: #D4FF3A; border: 0; color: #1C2024; }
+.top-guest button:focus-visible { outline: 3px solid #12A594; outline-offset: 2px; }
+body:not(.member):has(#vWelcome:not([hidden])) .top-guest { display: flex; }
+body:not(.member):has(#vWelcome:not([hidden])) header.top { background: rgba(246,247,241,.86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid #DDDDE3; box-shadow: none; }
+body:not(.member):has(#vWelcome:not([hidden])) header.top .logo { font: 900 22px/1 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.03em; color: #1C2024; }
+body:not(.member):has(#vWelcome:not([hidden])) header.top .bolt-pill, body:not(.member):has(#vWelcome:not([hidden])) header.top .streak-pill { display: none !important; }
+@media (max-width: 420px) { .top-guest button { padding: 0 10px; font-size: 14px; } body:not(.member):has(#vWelcome:not([hidden])) header.top .logo { font-size: 19px; } .logo-mark { width: 26px; height: 26px; } }
+@media (max-width: 340px) { .tg-in { display: none; } }
+.bl-head { font: 900 clamp(44px, 11vw, 120px)/.9 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.045em; margin: 16px 0 8px; color: var(--bl-ink); }
+.bl-rot { display: inline-block; background: var(--bl-lime); padding: 0 .12em; border-radius: .12em; }
+.bl-rot.in { animation: blRise .6s cubic-bezier(.2,.8,.2,1) both; }
+.bl-scene { position: relative; width: min(440px, 100%); }
+.bl-svg { width: 100%; height: auto; display: block; overflow: visible; max-height: 40svh; }
+.bl-scene .bl-badge { right: 4%; top: 0; }
+@media (min-width: 900px) { .bl-scene { width: 460px; } .bl-svg { max-height: 52svh; } }
+@media (prefers-reduced-motion: reduce) { .bl-rot.in { animation: none; } }
+
+/* round 5 (2026-12-17) */
+#calcMins { touch-action: pan-y; }
+body:not(.member) #vWelcome #calcMins { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; width: 100%; }
+body:not(.member) #vWelcome #calcMins::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(90deg, #1C2024 var(--calc-p, 9%), #DDDDE3 var(--calc-p, 9%)); }
+body:not(.member) #vWelcome #calcMins::-moz-range-track { height: 8px; border-radius: 99px; background: #DDDDE3; }
+body:not(.member) #vWelcome #calcMins::-moz-range-progress { height: 8px; border-radius: 99px; background: #1C2024; }
+body:not(.member) #vWelcome #calcMins::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: #D4FF3A; border: 3px solid #1C2024; box-shadow: 0 2px 8px rgba(28,32,36,.2); transition: transform .15s; }
+body:not(.member) #vWelcome #calcMins:active::-webkit-slider-thumb { transform: scale(1.15); }
+body:not(.member) #vWelcome #calcMins::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #D4FF3A; border: 3px solid #1C2024; }
+#blHero { container-type: inline-size; }
+@supports (font-size: 1cqi) { .bl-head { font-size: min(12cqi, 140px) !important; letter-spacing: -.055em; } .bl-head .bl-l2 { font-size: 1.2em; line-height: .95; } .bl-head .bl-get { font-size: .42em; letter-spacing: -.02em; vertical-align: .9em; margin-right: .06em; } }
+@container (max-width: 700px) { #blHero .bl-sub { grid-template-columns: 1fr !important; } }
+body:not(.member) #vWelcome #wlJump { display: none; }
+.bl-head .bl-l1, .bl-head .bl-l2 { display: block; white-space: nowrap; }
+.bl-head { font-size: min(10.4vw, 120px); }
+.bll-row { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding: 2px 16px 4px; }
+.bll-row::-webkit-scrollbar { display: none; }
+.bll-row .bll-track { animation: none; }
+.bll-mini { border: 0; font: inherit; color: var(--bl-ink); cursor: pointer; }
+.bll-row .bll-track { padding-right: 8px; }
+.bll-pop { position: fixed; inset: 0; z-index: 950; background: rgba(28,32,36,.55); display: grid; place-items: center; padding: 20px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: pointer; }
+.bll-pop[hidden] { display: none; }
+.bll-pop-in { background: #fff; border-radius: 24px; padding: 20px; width: min(420px, 100%); display: grid; gap: 6px; color: #1C2024; outline: none; animation: blPop .35s cubic-bezier(.2,.8,.2,1); }
+.bll-pop-fig { background: #F6F7F1; border-radius: 16px; display: grid; place-items: center; }
+.bll-pop-fig .fig { width: min(260px, 70vw); height: auto; aspect-ratio: 1; }
+.bll-pop-in b { font: 900 26px/1.05 "Archivo", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.02em; }
+.bll-pop-in small { color: #60646C; font-size: 14px; }
+.bll-pop-in p { margin: 0; font-size: 15px; }
+.bll-pop-x { font-size: 13px; color: #60646C; margin-top: 4px; }
+.bl-labs, .bl-key { display: flex; justify-content: space-around; gap: 8px; font-size: 12px; font-weight: 700; color: var(--bl-ink2); text-align: center; }
+.bl-key { justify-content: center; gap: 14px; margin-top: 4px; font-weight: 600; }
+.bl-key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.k-fat { background: #9EA2AA; } .k-mus { background: #D4FF3A; box-shadow: inset 0 0 0 1px rgba(28,32,36,.25); }
 @media (prefers-reduced-motion: reduce) { .bll-track { animation: none; } .bll-row { overflow-x: auto; } .bll-rise { opacity: 1; transform: none; transition: none; } .bll-cat .bll-bar i, .bll-btn2 { transition: none; } }
 /* Quiz v5 (2026-12-16, full coach step 6): same look as the Bloom welcome. Off-white, white cards, ink + lime, line icons, Archivo headings. */
 body #vQuiz { --qz-ink: #1C2024; --qz-ink2: #60646C; --qz-line: #DDDDE3; --qz-lime: #D4FF3A; color: var(--qz-ink); }
@@ -2724,17 +3028,18 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
 </style>
 
 <header class="top wrap">
-  <div class="logo">NOVA<span>MO</span></div>
+  <div class="logo"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="#D4FF3A"/><path d="M35 10 16 36h13l-3 18 20-27H33z" fill="#1C2024"/></svg><b>NOVAMO</b></div>
   <button class="bolt-pill" type="button" id="boltPill" data-shop aria-label="Bolts and shop">⚡<span id="boltNum">0</span></button>
   <div class="streak-pill" id="topStreak" aria-label="Streak"><i class="flame"></i><span id="topStreakNum">0</span></div>
   <button class="me-btn" type="button" data-me-btn aria-label="My profile and settings"></button>
+  <div class="top-guest"><button type="button" class="tg-in" data-bl-signin>Sign in</button><button type="button" class="tg-go" data-bl-start>Start free</button></div>
 </header>
 
 <main class="wrap">
 
   <!-- Home (website landing) + age check -->
   <section id="vWelcome" class="stack home" hidden>
-    <div class="promo">100% free <i></i> Teens 13+ <i></i> No calorie counting <i></i> Works on phone, iPad and laptop</div>
+    <div class="promo">100% free <i></i> Teens 13+ <i></i> No crash diets <i></i> Works on phone, iPad and laptop</div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <symbol id="bl-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
       <symbol id="bl-cam" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="9" r="2"/><path d="M12 11v4l-2.5 3M12 15l2.5 3M9 13h6"/></symbol>
@@ -2749,67 +3054,13 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       <symbol id="bl-cube" viewBox="-20 -23 40 46"><path d="M0-22 19-11 0 0-19-11Z" fill="#EFFFB0"/><path d="M-19-11 0 0V22L-19 11Z" fill="#D4FF3A"/><path d="M19-11 0 0V22L19 11Z" fill="#A8D12A"/><path d="M0 0V22" stroke="#fff" stroke-opacity=".5"/></symbol>
     </svg>
     <div id="blHero">
-      <div class="bl-tag"><span class="bl-dot"></span>Free fitness for teens 13+</div>
-      <h1 class="bl-word" aria-label="Novamo"><span>NOV</span><span class="bl-cubes" aria-hidden="true"><svg viewBox="0 0 120 120" id="blCubes"></svg></span><span>MO</span></h1>
+      <div class="bl-tag"><span class="bl-dot"></span>Free personal coach for teens 13+</div>
+      <h1 class="bl-head"><span class="bl-l1">Your coach to</span> <span class="bl-l2"><span class="bl-get">get</span> <span class="bl-rot in" id="blRot">stronger</span></span></h1>
       <div class="bl-sub">
-        <p>Tiny workouts, real food and a coach that cheers for you. Start below, then scroll to watch who you're becoming.</p>
+        <p>Workouts, food, sleep and tracking in one free app for teens 13+. Scroll down to watch her story.</p>
         <div class="bl-nums"><div><b>5 min</b><span>to start</span></div><div><b>RM0</b><span>always free</span></div><div><b>30</b><span>days to Novamo 30</span></div></div>
       </div>
     </div>
-    <section id="blLib" aria-labelledby="bllTitle">
-      <div class="bll-bento">
-        <div class="bll-cell bll-big bll-rise">
-          <div class="bll-k"><span class="bl-dot"></span>The Novamo move library</div>
-          <div class="bll-num" id="bllNum" aria-hidden="true">0</div>
-          <h2 class="bll-word" id="bllTitle"><span id="bllNumSr">All</span> moves, ready for you.</h2>
-          <p>Moving figures, easy steps and safety tips show you how to do each one. For your bedroom, the park or the gym.</p>
-        </div>
-        <div class="bll-cell bll-cat bll-rise lime" data-bll-cat="s"><div class="bll-k">Strength</div><b data-n="s">0</b><span>moves to get stronger</span><div class="bll-bar"><i data-w="s"></i></div></div>
-        <div class="bll-cell bll-cat bll-rise" data-bll-cat="e"><div class="bll-k">Cardio</div><b data-n="e">0</b><span>moves for energy</span><div class="bll-bar"><i data-w="e"></i></div></div>
-        <div class="bll-cell bll-cat bll-rise" data-bll-cat="f"><div class="bll-k">Stretch + calm</div><b data-n="f">0</b><span>moves to loosen up</span><div class="bll-bar"><i data-w="f"></i></div></div>
-        <div class="bll-cell bll-cat bll-rise"><div class="bll-k">Plans</div><b id="bllPlans">0</b><span>ready-made workouts</span><div class="bll-bar"><i data-w="p"></i></div></div>
-        <div class="bll-cell bll-strip bll-rise" aria-hidden="true">
-          <div class="bll-k">Some of the moves</div>
-          <div class="bll-row" id="bllRow1"></div>
-          <div class="bll-row rev" id="bllRow2" style="margin-top:8px"></div>
-        </div>
-      </div>
-      <div class="bll-all"><button class="bll-btn2" type="button" id="bllOpen" aria-expanded="false" aria-controls="bllFull">See all moves</button></div>
-      <div id="bllFull" hidden>
-        <div class="bll-tools" role="group" aria-label="Show moves">
-          <button class="bll-chip" type="button" data-bll-f="" aria-pressed="true">All</button>
-          <button class="bll-chip" type="button" data-bll-f="s" aria-pressed="false">Strength</button>
-          <button class="bll-chip" type="button" data-bll-f="e" aria-pressed="false">Cardio</button>
-          <button class="bll-chip" type="button" data-bll-f="f" aria-pressed="false">Stretch + calm</button>
-          <input class="bll-find" id="bllFind" type="search" placeholder="Find a move" aria-label="Find a move" autocomplete="off">
-        </div>
-        <div class="bll-grid" id="bllGrid"></div>
-        <p class="bll-none" id="bllNone" hidden>No move with that name. Try "squat" or "stretch".</p>
-      </div>
-      <div class="bll-coach bll-rise">
-        <h2>You don't have to pick.</h2>
-        <p>That's a lot of moves. Novamo is your coach: it picks today's workout for you, every day.</p>
-        <ol class="bll-steps">
-          <li><span><b>Tell us about you</b>Your goal, your level, where you work out and how many minutes you have.</span></li>
-          <li><span><b>Get today's plan</b>Novamo picks the right moves and the timer shows you each one.</span></li>
-          <li><span><b>Get better every week</b>It gets a little harder when you're ready, and gives you easy days when you need them.</span></li>
-        </ol>
-        <button class="bl-btn" type="button" id="bllGo">Let Novamo coach me</button>
-      </div>
-      <div class="bll-trust bll-rise" aria-labelledby="bllTrustT">
-        <h2 id="bllTrustT">Built to be trusted.</h2>
-        <p>Your body, your data, your time. Here is exactly what Novamo promises.</p>
-        <div class="bll-tg2">
-          <div class="bll-pr ink"><i><svg class="bl-ico"><use href="#bl-shield"/></svg></i><b id="bllSafeN">Safety first</b><span>Library moves come with a "Careful" tip, and easier versions are there when you need them.</span></div>
-          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-cam"/></svg></i><b>Camera stays on your phone</b><span>The camera coach checks your form on your device. Video is never saved or sent.</span></div>
-          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-leaf"/></svg></i><b>No crash diets</b><span>No calorie counting and no starving. Just real food and smart swaps.</span></div>
-          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-book"/></svg></i><b>Answers with sources</b><span>Health answers are checked on trusted health sites, and we show you the link.</span></div>
-          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-hand"/></svg></i><b>Knows when to get help</b><span>If something hurts, Novamo tells you to rest and talk to a parent or a doctor.</span></div>
-          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-lock"/></svg></i><b>Free. No ads. Never sold.</b><span>Made for teens 13+. We never sell your data or show you ads. Friends only see your nickname.</span></div>
-        </div>
-        <a class="bll-priv" href="https://novamo-app.github.io/privacy.html" target="_blank" rel="noopener">Read our privacy promise in plain words &#8599;</a>
-      </div>
-    </section>
     <div id="homeDash" class="hd" hidden>
       <div class="hd-hi"><h1 id="hdHi">Hi 👋</h1><span id="hdDay"></span></div>
       <div class="hd-grid">
@@ -2893,13 +3144,75 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       </div>
     </div>
 
-    <section id="blPath" aria-label="Who you become with Novamo">
-      <div class="bl-sky" aria-hidden="true"><canvas id="blCv"></canvas></div>
-      <div class="bl-chap bl-intro"><div><h2>Every day you move, more of you lights up.</h2><p>Each dot is one small win. Keep scrolling to collect them.</p></div></div>
+    <div class="nvs-intro"><small>Their story</small><h2>Ever scrolled for two hours and <b>felt worse</b> after?</h2><p>Keep scrolling. It gets better.</p></div>
+    <section id="nvStory" class="nvs-story" style="height:830vh" aria-label="Her story, part 1: Day 1, a buzz, her first plank"><div class="nvs-stage"><div class="nvs-words"></div><div class="nvs-pop"></div><div class="nvs-frame"><div class="nvs-bar"></div></div></div></section>
+    <section id="blLib" aria-labelledby="bllTitle">
+      <div class="bll-bento">
+        <div class="bll-cell bll-big bll-rise">
+          <div class="bll-k"><span class="bl-dot"></span>The Novamo move library</div>
+          <div class="bll-num" id="bllNum" aria-hidden="true">0</div>
+          <h2 class="bll-word" id="bllTitle"><span id="bllNumSr">All</span> moves, ready for you.</h2>
+          <p>Moving figures, easy steps and safety tips show you how to do each one. For your bedroom, the park or the gym.</p>
+        </div>
+        <div class="bll-cell bll-cat bll-rise lime" data-bll-cat="s"><div class="bll-k">Strength</div><b data-n="s">0</b><span>moves to get stronger</span><div class="bll-bar"><i data-w="s"></i></div></div>
+        <div class="bll-cell bll-cat bll-rise" data-bll-cat="e"><div class="bll-k">Cardio</div><b data-n="e">0</b><span>moves for energy</span><div class="bll-bar"><i data-w="e"></i></div></div>
+        <div class="bll-cell bll-cat bll-rise" data-bll-cat="f"><div class="bll-k">Stretch + calm</div><b data-n="f">0</b><span>moves to loosen up</span><div class="bll-bar"><i data-w="f"></i></div></div>
+        <div class="bll-cell bll-cat bll-rise"><div class="bll-k">Plans</div><b id="bllPlans">0</b><span>ready-made workouts</span><div class="bll-bar"><i data-w="p"></i></div></div>
+        <div class="bll-cell bll-strip bll-rise">
+          <div class="bll-row" id="bllRow1"></div>
+          <div class="bll-row rev" id="bllRow2" style="margin-top:8px"></div>
+        </div>
+      </div>
+      <div class="bll-pop" id="bllPop" hidden><div class="bll-pop-in" tabindex="-1" role="dialog" aria-label="Move"></div></div>
+      <div class="bll-coach bll-rise">
+        <h2>You don't have to pick.</h2>
+        <p>That's a lot of moves. Novamo is your coach: it picks today's workout for you, every day.</p>
+        <ol class="bll-steps">
+          <li><span><b>Tell us about you</b>Your goal, your level, where you work out and how many minutes you have.</span></li>
+          <li><span><b>Get today's plan</b>Novamo picks the right moves and the timer shows you each one.</span></li>
+          <li><span><b>Get better every week</b>It gets a little harder when you're ready, and gives you easy days when you need them.</span></li>
+        </ol>
+        <button class="bl-btn" type="button" id="bllGo">Let Novamo coach me</button>
+      </div>
     </section>
+    <section id="nvStoryB" class="nvs-story" style="height:500vh" aria-label="Her story, part 2: squats, lunges, jumping jacks"><div class="nvs-stage"><div class="nvs-words"></div><div class="nvs-pop"></div><div class="nvs-frame"><div class="nvs-bar"></div></div></div></section>
+    <div class="calc card">
+      <div class="calc-l">
+        <div class="eyebrow">Try it</div>
+        <h2>How much can you do in 30 days?</h2>
+        <label for="calcMins" class="note" style="margin:0">Minutes a day: <b id="calcMinsOut">10</b></label>
+        <input type="range" id="calcMins" min="5" max="60" step="any" value="10" aria-valuetext="10 minutes">
+        <p class="note" style="margin:0" id="calcNote">Plus PE, sports and walks, aim for 60 minutes of moving a day.</p>
+        <button class="btn" data-cta>Start my plan</button>
+      </div>
+      <div class="calc-r">
+        <div><b id="calcTotal">300</b><small>minutes moved</small></div>
+        <div><b id="calcMissions">60</b><small>workouts done</small></div>
+        <div><b>30</b><small>day streak</small></div>
+      </div>
+    </div>
+
+    <section id="nvStoryC" class="nvs-story" style="height:280vh" aria-label="Her story, part 3: dinner and the easy plate"><div class="nvs-stage"><div class="nvs-words"></div><div class="nvs-pop"></div><div class="nvs-frame"><div class="nvs-bar"></div></div></div></section>
+    <section id="blTrust" class="bl-trust-wrap">
+      <div class="bll-trust bll-rise" aria-labelledby="bllTrustT">
+        <h2 id="bllTrustT">Built to be trusted.</h2>
+        <p>Your body, your data, your time. Here is exactly what Novamo promises.</p>
+        <div class="bll-tg2">
+          <div class="bll-pr ink"><i><svg class="bl-ico"><use href="#bl-shield"/></svg></i><b id="bllSafeN">Safety first</b><span>Library moves come with a "Careful" tip, and easier versions are there when you need them.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-cam"/></svg></i><b>Camera stays on your phone</b><span>The camera coach checks your form on your device. Video is never saved or sent.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-leaf"/></svg></i><b>Smart calories, no crash diets</b><span>Your coach gives you a clear daily calorie target, so change is easy to see and steer. It never goes below a healthy teen minimum.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-book"/></svg></i><b>Answers with sources</b><span>Health answers are checked on trusted health sites, and we show you the link.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-hand"/></svg></i><b>Knows when to get help</b><span>If something hurts, Novamo tells you to rest and talk to a parent or a doctor.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-lock"/></svg></i><b>Free. No ads. Never sold.</b><span>Made for teens 13+. We never sell your data or show you ads. Friends only see your nickname.</span></div>
+        </div>
+        <a class="bll-priv" href="https://novamo-app.github.io/privacy.html" target="_blank" rel="noopener">Read our privacy promise in plain words &#8599;</a>
+      </div>
+    </section>
+    <section id="nvStoryD" class="nvs-story" style="height:500vh" aria-label="Her story, part 4: standing tall, proud of who she sees"><div class="nvs-stage"><div class="nvs-words"></div><div class="nvs-pop"></div><div class="nvs-frame"><div class="nvs-bar"></div></div></div></section>
     <div id="blEnd">
-      <h2>That's you, day 30.</h2>
-      <button class="bl-btn" type="button" id="blGo">Start my quiz</button>
+      <h2>Now it's your Day 1.</h2>
+      <p class="bl-endp">Start here. Your birthday, then a few quick questions, and Novamo makes your plan.</p>
+      <div id="blQuizSpot"></div>
     </div>
 
     <div class="hd-foot" id="hdFoot"><button class="btn ghost" type="button" id="homeMore" aria-expanded="false">More about Novamo ▾</button><button class="linkish" type="button" id="hdFb">💬 Feedback</button></div>
@@ -2914,34 +3227,29 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     <div class="sec-head bl-dup"><div class="eyebrow">What you get</div><h2>Four ways to move</h2></div>
     <div class="pillars p4 bl-dup">
       <button class="pillar p-move" data-go="today"><span class="pi">01</span><h3>Workouts</h3><p>5 to 15 minute workouts for the gym, the park or your bedroom. A timer tells you every move, and the library shows you how.</p><span class="go">Open workouts &rarr;</span></button>
-      <button class="pillar p-food" data-go="food"><span class="pi">02</span><h3>Menu Hacks</h3><p>Keep the food you love, just smarter. 20 swaps, protein foods and 14 easy recipes. No calorie counting.</p><span class="go">Open Menu Hacks &rarr;</span></button>
+      <button class="pillar p-food" data-go="food"><span class="pi">02</span><h3>Menu Hacks</h3><p>Keep the food you love, just smarter. 20 swaps, protein foods and 14 easy recipes. No crash diets.</p><span class="go">Open Menu Hacks &rarr;</span></button>
       <button class="pillar p-glow" data-go="me"><span class="pi">03</span><h3>My Progress</h3><p>A daily Day score, a 30-day check-in reward, badges, and a Novamo map of every day you moved.</p><span class="go">Open my progress &rarr;</span></button>
       <button class="pillar p-guide" data-go="guide"><span class="pi">04</span><h3>Novamo Guide</h3><p>Ask about sleep, food, growing, periods or stress. Short answers checked on trusted health sites, with the source.</p><span id="ggHomeNew" hidden></span><span class="go">Ask a question &rarr;</span></button>
-    </div>
-
-    <div class="calc card">
-      <div class="calc-l">
-        <div class="eyebrow">Try it</div>
-        <h2>How much can you do in 30 days?</h2>
-        <label for="calcMins" class="note" style="margin:0">Minutes a day: <b id="calcMinsOut">10</b></label>
-        <input type="range" id="calcMins" min="0" max="4" step="1" value="1" aria-valuetext="10 minutes">
-        <p class="note" style="margin:0" id="calcNote">Plus PE, sports and walks, aim for 60 minutes of moving a day.</p>
-        <button class="btn" data-cta>Start my plan</button>
-      </div>
-      <div class="calc-r">
-        <div><b id="calcTotal">300</b><small>minutes moved</small></div>
-        <div><b id="calcMissions">60</b><small>workouts done</small></div>
-        <div><b>30</b><small>day streak</small></div>
-      </div>
     </div>
 
     <div class="sec-head"><div class="eyebrow">Why we exist</div><h2>Healthy should be fun.</h2></div>
     <div class="why3">
       <div class="card why"><b>1 in 5</b><p>kids and teens aged 5 to 19 around the world live with overweight. That is 391 million young people.</p></div>
+      <div class="card why"><b>190 million</b><p>kids and teens aged 5 to 19 live with thinness. That means too slim for their age.</p></div>
       <div class="card why"><b>4 in 5</b><p>teens worldwide do not move enough every day.</p></div>
       <div class="card why"><b>4x</b><p>Teen obesity worldwide has grown 4 times since 1990.</p></div>
     </div>
-    <p class="note" style="margin:0">Sources: UNICEF (2025), WHO Obesity and Overweight fact sheet (2025), WHO Physical Activity fact sheet.</p>
+    <p class="note" style="margin:0">Sources: UNICEF (2025), WHO Obesity and Overweight fact sheet (2025), WHO Malnutrition fact sheet (2024), WHO Physical Activity fact sheet.</p>
+    <div class="why-all">
+      <h3>Whatever your start, Novamo has a plan.</h3>
+      <div class="why-for">
+        <div><i><svg class="bl-ico"><use href="#bl-flame"/></svg></i><b>Want to lose fat</b><span>Sweaty workouts and a calorie target that is never too low.</span></div>
+        <div><i><svg class="bl-ico"><use href="#bl-leaf"/></svg></i><b>Too slim</b><span>A gain-healthy-weight goal with more food, more protein and strength work.</span></div>
+        <div><i><svg class="bl-ico"><use href="#bl-play"/></svg></i><b>Not strong yet</b><span>Start with wall push-ups and easy holds. Get a little stronger every week.</span></div>
+        <div><i><svg class="bl-ico"><use href="#bl-target"/></svg></i><b>You eat, but don't build muscle</b><span>A build-muscle goal, protein foods that fit your day, and strength plans.</span></div>
+      </div>
+      <p class="note" style="margin:0">Worried about your height or how you're growing? Talk to a parent and a doctor. They can check it properly.</p>
+    </div>
 
     <div class="sec-head bl-dup"><div class="eyebrow">How it works</div><h2>Start in 2 minutes</h2></div>
     <div class="steps3 bl-dup">
@@ -2951,12 +3259,16 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     </div>
     <div class="bl-dup"><button class="btn" data-cta>I'm ready, let's go</button></div>
 
+    <div class="card inv">
+      <div><div class="eyebrow">Better together</div><h2>Bring a friend.</h2><p>Keep streaks together, race in the weekly league and cheer each other on.</p></div>
+      <button class="btn ghost fb-share" type="button" id="fbShare">Invite a friend</button>
+    </div>
+
     <div class="card wl fb" id="waitlist">
       <div class="stack" style="gap:8px">
         <div class="eyebrow">Tell us what you think</div>
         <h2>Help us make it <span class="hl">better.</span></h2>
         <p>Novamo is still in testing. Your ideas go straight to the founder. Every message gets read.</p>
-        <button class="btn ghost fb-share" type="button" id="fbShare">Invite a friend</button>
       </div>
       <form class="fb-form" id="fbForm" novalidate>
         <div class="fb-lbl">How do you like Novamo?</div>
@@ -2984,9 +3296,13 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     <div class="sec-head"><div class="eyebrow">Questions</div><h2>FAQ</h2></div>
     <div class="faq">
       <details><summary>Is Novamo free?</summary><p>Yes. Novamo is 100% free. No ads, no payments, and we never sell your data. Check in 30 days in a row to earn the Novamo 30 badge.</p></details>
-      <details><summary>What is the Day score?</summary><p>A score out of 100 for your day. You get points for moving, water, sleep, a smart food pick, and keeping sweet treats to about one a day. 70 or more is a great day. It never counts calories.</p></details>
+      <details><summary>What is the Day score?</summary><p>A score out of 100 for your day. You get points for moving, water, sleep, a smart food pick, and keeping sweet treats to about one a day. 70 or more is a great day.</p></details>
       <details><summary>Do I need a gym?</summary><p>No. Every plan works in a gym, a park or your bedroom. You pick.</p></details>
-      <details><summary>Is this a weight loss app?</summary><p>It is a feel-strong, feel-good app. We track strength, energy, streaks and confidence, not calories.</p></details>
+      <details><summary>Does Novamo use calories?</summary><p>Yes, in My coach. It gives you a clear daily calorie target for your goal, so you can see the change and steer it. It never goes below a healthy teen minimum, and you never have to starve. Menu Hacks and recipes work without counting anything.</p></details>
+      <details><summary>I'm too slim. Can Novamo help?</summary><p>Yes. Pick "gain healthy weight" in My coach. You get more food and protein in your daily menu, a calorie target above your needs, and strength workouts so the weight you gain is strong, not just extra.</p></details>
+      <details><summary>I'm not strong at all. Is it too hard?</summary><p>No. Every move has an easier version, plans start at 5 minutes, and programs like the 14-Day Push-up Path start with wall push-ups. Easy days still count.</p></details>
+      <details><summary>Is my camera video saved?</summary><p>No. The camera coach works on your device. Video is never saved or sent anywhere.</p></details>
+      <details><summary>Is this a weight loss app?</summary><p>It is a get-better app. Strength, energy and confidence come first. If you have a body goal, your coach gives you a clear daily calorie target that never goes below a healthy teen minimum. No crash diets, ever.</p></details>
       <details><summary>Do I need protein powder?</summary><p>No. Real food is enough. Our Menu Hacks show easy protein foods like eggs, chicken, tofu and yogurt.</p></details>
       <details><summary>What if I miss a day?</summary><p>That is okay. You start with a Streak Saver, and you earn another every 7 days in a row (you can hold 2). If you miss a day, a Saver protects your streak automatically. Low energy? Lazy Mode is 2 easy minutes and still counts.</p></details>
       <details><summary>Do sports and PE count?</summary><p>Yes. Log sports practice, PE, walking, biking or dancing on the Workouts page. It all counts toward your streak and your weekly goal.</p></details>
@@ -3548,7 +3864,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
 </main>
 
 <nav class="tabs" id="tabs" hidden>
-  <div class="side-logo">NOVA<span>MO</span></div>
+  <div class="side-logo"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="16" fill="#D4FF3A"/><path d="M35 10 16 36h13l-3 18 20-27H33z" fill="#1C2024"/></svg><b>NOVAMO</b></div>
   <div class="in">
     <button id="tabHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span>Home</span></button>
     <button id="tabToday" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Workouts</span></button>
@@ -8834,7 +9150,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   $("goToday").addEventListener("click", function () { show("today"); });
   $("goFood").addEventListener("click", function () { show("food"); });
   function cta(goal) {
-    if (!S.ageOk) { window.scrollTo({ top: 0, behavior: "smooth" }); $("bdM").focus(); toast("Tell us your birthday first"); return; }
+    if (!S.ageOk) { var ac = $("ageCard"); if (ac) ac.scrollIntoView({ behavior: "smooth", block: "center" }); else window.scrollTo({ top: 0, behavior: "smooth" }); $("bdM").focus({ preventScroll: true }); toast("Tell us your birthday first"); return; }
     if (!S.answers || goal) { draft = goal ? { goals: [goal] } : {}; if (S.birth) draft.age = String(birthAge()); qi = 0; show("quiz"); return; }
     show("today");
   }
@@ -8844,14 +9160,31 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   });
   $("wlJump").addEventListener("click", function (e) { e.preventDefault(); var w = $("waitlist"); if (w) w.scrollIntoView({ behavior: "smooth", block: "center" }); });
   // 30-day calculator (2026-11-27): same choices as the quiz (5, 10, 15, 20, 30 min = 1, 2, 3, 4, 6 missions a day)
-  var CALC_MINS = [5, 10, 15, 20, 30];
-  function calcPaint() {
-    var m = CALC_MINS[+$("calcMins").value] || 10;
-    $("calcMinsOut").textContent = m; $("calcMins").setAttribute("aria-valuetext", m + " minutes");
-    $("calcTotal").textContent = (m * 30).toLocaleString("en-US"); $("calcMissions").textContent = m / 5 * 30;
-    $("calcNote").textContent = m * 30 >= 600 ? "That's " + (m * 30 / 60) + " hours of moving! Add PE, sports and walks to hit 60 minutes a day." : "Plus PE, sports and walks, aim for 60 minutes of moving a day.";
+  // 2026-12-16 Yvonne: smooth again, one minute at a time (5 to 60 min)
+  // 2026-12-17 Yvonne: the drag must GLIDE, not jump minute by minute -> step="any" (the thumb follows the finger), the shown
+  // minute is rounded, the big numbers ease to their new value, and the thumb settles on a whole minute when you let go
+  var calcShow = { t: 300, w: 60 }, calcGoal = { t: 300, w: 60 }, calcRun = false;
+  function calcTick() {
+    var moving = false;
+    ["t", "w"].forEach(function (k) { var d = calcGoal[k] - calcShow[k]; if (Math.abs(d) > .5) { calcShow[k] += d * .22; moving = true; } else calcShow[k] = calcGoal[k]; });
+    $("calcTotal").textContent = Math.round(calcShow.t).toLocaleString("en-US"); $("calcMissions").textContent = Math.round(calcShow.w);
+    if (moving) requestAnimationFrame(calcTick); else calcRun = false;
   }
-  $("calcMins").addEventListener("input", calcPaint); calcPaint();
+  function calcPaint() {
+    var el = $("calcMins"), v = Math.min(60, Math.max(5, +el.value || 10)), m = Math.round(v);
+    el.style.setProperty("--calc-p", ((v - 5) / 55 * 100).toFixed(2) + "%");
+    $("calcMinsOut").textContent = m; el.setAttribute("aria-valuetext", m + " minutes");
+    calcGoal.t = m * 30; calcGoal.w = Math.max(30, Math.round(m / 5 * 30));
+    if (!calcRun) { calcRun = true; requestAnimationFrame(calcTick); }
+    $("calcNote").textContent = m * 30 >= 600 ? "That's " + Math.round(m * 30 / 6) / 10 + " hours of moving! Add PE, sports and walks to hit 60 minutes a day." : "Plus PE, sports and walks, aim for 60 minutes of moving a day.";
+  }
+  $("calcMins").addEventListener("input", calcPaint);
+  $("calcMins").addEventListener("change", function () { this.value = Math.round(+this.value); calcPaint(); });
+  $("calcMins").addEventListener("keydown", function (e) {
+    var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); this.value = Math.min(60, Math.max(5, Math.round(+this.value) + d)); calcPaint();
+  });
+  calcPaint();
   document.querySelector(".pillars").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) show(b.getAttribute("data-go")); });
   $("tabMe").addEventListener("click", function () { show("me"); });
   $("tabFood").addEventListener("click", function () { show("food"); });
@@ -13972,37 +14305,52 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var TG = { s: "Strength", e: "Cardio", f: "Stretch + calm" };
     var safeSeen = {}; LIB.forEach(function (p) { p.moves.forEach(function (m) { if (m[3]) safeSeen[m[0]] = 1; }); });
     var safeN = Object.keys(safeSeen).length; if (safeN) $("bllSafeN").textContent = safeN + " safety tips";
-    $("bllNumSr").textContent = N; $("bllOpen").textContent = "See all " + N + " moves";
-    box.querySelectorAll("[data-bll-f]").forEach(function (b) { var k = b.getAttribute("data-bll-f"); b.insertAdjacentHTML("beforeend", "<em>" + (k ? cnt[k] : N) + "</em>"); });
+    $("bllNumSr").textContent = N;
     var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-    // two sliding rows of moving figures (a mix of all 3 kinds)
+    // two rows of moving figures that slide slowly by themselves (2026-12-17, Yvonne): a finger can swipe them,
+    // they keep sliding after you let go, and tapping a move shows it big (tap again to close)
     var mix = all.slice().sort(function (a, b) { return (a.n.length * 7 + a.n.charCodeAt(0)) % 13 - (b.n.length * 7 + b.n.charCodeAt(0)) % 13; });
-    function row(id, list) {
-      var h = list.map(function (m) { return '<div class="bll-mini">' + figSvg(m.fig) + '<small>' + m.n + '</small></div>'; }).join("");
-      var el = $(id); el.innerHTML = '<div class="bll-track" style="--t:' + list.length * 3.2 + 's">' + h + '</div>' + (reduce ? '' : '<div class="bll-track" style="--t:' + list.length * 3.2 + 's">' + h + '</div>');
+    var lists = [mix.filter(function (m, i) { return i % 2 === 0; }).slice(0, 14), mix.filter(function (m, i) { return i % 2 === 1; }).slice(0, 14)];
+    var pop = $("bllPop"), anyOpen = false;
+    function slider(el, list, dir) {
+      var h = list.map(function (m, i) { return '<button type="button" class="bll-mini" data-bll-i="' + i + '">' + figSvg(m.fig) + '<small>' + m.n + '</small></button>'; }).join("");
+      el.innerHTML = '<div class="bll-track">' + h + (reduce ? '' : h) + '</div>';
+      var hold = 0, vis = false, last = 0, down = null, pos = -1;
+      function wrap() { var w = el.scrollWidth / 2; if (el.scrollLeft >= w) el.scrollLeft -= w; else if (el.scrollLeft <= 0 && dir < 0) el.scrollLeft += w; }
+      function auto(t) {
+        if (!vis) { last = 0; return; }
+        var dt = last ? Math.min(50, t - last) : 16; last = t;
+        if (!reduce) {
+          if (pos < 0) { pos = dir < 0 ? el.scrollWidth / 2 : 0; el.scrollLeft = pos; }
+          if (performance.now() > hold && !anyOpen) { pos = (Math.abs(el.scrollLeft - pos) > 2 ? el.scrollLeft : pos) + dir * dt * .03; el.scrollLeft = pos; }
+          else pos = el.scrollLeft;
+          wrap(); if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
+        }
+        requestAnimationFrame(auto);
+      }
+      var wait = function (ms) { hold = performance.now() + ms; };
+      el.addEventListener("pointerdown", function (e) { wait(1e9); down = { x: e.clientX, y: e.clientY }; });
+      ["pointerup", "pointercancel"].forEach(function (ev) { el.addEventListener(ev, function () { wait(1800); }); });
+      el.addEventListener("touchstart", function () { wait(1e9); }, { passive: true });
+      el.addEventListener("touchend", function () { wait(1800); }, { passive: true });
+      el.addEventListener("wheel", function () { wait(1800); }, { passive: true });
+      el.addEventListener("mouseenter", function () { wait(1e9); });
+      el.addEventListener("mouseleave", function () { wait(600); });
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) requestAnimationFrame(auto); }).observe(el);
+      el.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-bll-i]"); if (!b) return;
+        if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) return; // that was a swipe
+        openMove(list[+b.getAttribute("data-bll-i")]);
+      });
     }
-    row("bllRow1", mix.filter(function (m, i) { return i % 2 === 0; }).slice(0, 14));
-    row("bllRow2", mix.filter(function (m, i) { return i % 2 === 1; }).slice(0, 14));
-    // the whole library: filter by kind + find by name; tap a move to see how to do it
-    var flt = "", built = false;
-    function grid() {
-      var q = ($("bllFind").value || "").trim().toLowerCase(), list = all.filter(function (m) { return (!flt || m.t === flt) && (!q || m.n.toLowerCase().indexOf(q) >= 0 || m.mus.indexOf(q) >= 0); });
-      $("bllGrid").innerHTML = list.map(function (m) {
-        return '<button type="button" class="bll-tile" aria-expanded="false">' + figSvg(m.fig) + '<span class="bll-tg">' + TG[m.t] + '</span><b>' + m.n + '</b>' + (m.mus ? '<small>Works: ' + m.mus.replace(/, heart|heart, |^heart$/g, "") + '</small>' : '') + (m.tip ? '<small class="bll-tip">' + m.tip + '</small>' : '') + '</button>';
-      }).join("");
-      $("bllNone").hidden = list.length > 0;
+    function openMove(m) {
+      pop.querySelector(".bll-pop-in").innerHTML = '<div class="bll-pop-fig">' + figSvg(m.fig, 1.6) + '</div><span class="bll-tg">' + TG[m.t] + '</span><b>' + m.n + '</b>' + (m.mus ? '<small>Works: ' + m.mus.replace(/, heart|heart, |^heart$/g, "") + '</small>' : '') + (m.tip ? '<p>' + m.tip + '</p>' : '') + '<span class="bll-pop-x">Tap to close</span>';
+      pop.hidden = false; anyOpen = true; var c = pop.querySelector(".bll-pop-in"); try { c.focus({ preventScroll: true }); } catch (x) {}
     }
-    $("bllOpen").addEventListener("click", function () {
-      var f = $("bllFull"), open = f.hidden; f.hidden = !open; this.setAttribute("aria-expanded", open);
-      this.textContent = open ? "Hide the list" : "See all " + N + " moves";
-      if (open && !built) { built = true; grid(); }
-    });
-    box.addEventListener("click", function (e) {
-      var c = e.target.closest("[data-bll-f]");
-      if (c) { flt = c.getAttribute("data-bll-f"); box.querySelectorAll("[data-bll-f]").forEach(function (b) { b.setAttribute("aria-pressed", b === c); }); grid(); return; }
-      var t = e.target.closest(".bll-tile"); if (t) t.setAttribute("aria-expanded", t.getAttribute("aria-expanded") !== "true");
-    });
-    $("bllFind").addEventListener("input", grid);
+    function closeMove() { pop.hidden = true; anyOpen = false; }
+    pop.addEventListener("click", closeMove);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) closeMove(); });
+    slider($("bllRow1"), lists[0], 1); slider($("bllRow2"), lists[1], -1);
     $("bllGo").addEventListener("click", function () {
       var a = $("ageCard"), m = $("bdM");
       if (a) a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
@@ -14020,15 +14368,13 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       ["s", "e", "f"].forEach(function (k) { count(box.querySelector('[data-n="' + k + '"]'), cnt[k], 1100); box.querySelector('[data-w="' + k + '"]').style.width = Math.round(cnt[k] / N * 100) + "%"; });
       box.querySelector('[data-w="p"]').style.width = "100%";
     }
-    var rs = box.querySelectorAll(".bll-rise");
+    var rs = document.querySelectorAll("#blLib .bll-rise, #blTrust .bll-rise");
     if ("IntersectionObserver" in window && !reduce) {
       var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("on"); if (x.target.classList.contains("bll-big")) play(); io.unobserve(x.target); } }); }, { threshold: .25 });
       rs.forEach(function (r) { io.observe(r); });
-      // pause the sliding rows (and their figures) while they're off screen
-      var po = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle("paused", !x.isIntersecting); }); });
-      po.observe($("bllRow1")); po.observe($("bllRow2"));
     } else { rs.forEach(function (r) { r.classList.add("on"); }); play(); }
   })();
+  window.__nvFig = figSvg; // the Bloom welcome stage draws "you" with the real move figures
   // ===== COACH HOME (2026-12-21, Yvonne: "move everything into the new app, our coach thing"; v4 ring mockup approved) =====
   // Members' Home opens with a short big-word story (once a day), then a ring of today's parts around your score.
   // Hover (laptop) or hold + slide (phone) peeks a part in the centre; tap opens its tiles, which start the real feature.
@@ -14612,80 +14958,402 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
 </script>
 
 <script>
-/* Bloom welcome: wordmark cubes + dots that gather into a person as you scroll (guests only) */
+/* Welcome "their story" scroll film (nvs- prefix). Assets in /story/. Boots when the section is near. */
+
+(function(){
+var story0=document.getElementById("nvStory"); if(!story0) return;
+function boot(story,PART,SIDE0){
+var L="var(--lime)";
+// scenes: img, words, optional day label, zoomTo (origin when zooming into phone before a screen scene), screen builder
+var S0=[
+ {img:"01.jpg",vid:"day1",sq:1,day:"Day 1",w:"Hiding from the <em>mirror</em>."},
+ {img:"02.jpg",walk:"bed",day:"Day 1, 9 pm",w:"Then her phone <em>buzzed</em>."},
+ {scr:"lock",day:"Day 1, 9 pm",w:"Someone <em>gets</em> it."},
+ {img:"04.jpg",vid:"curious",day:"Day 1",w:"<em>Curious</em>, she tapped it.",zoom:"57% 37%"},
+ {scr:"quiz",day:"Day 1",w:"One minute about <em>her</em>."},
+ {img:"06.jpg",walk:"plankout",len:2,hold:1.3,day:"Day 2",w:"Her first <em>plank</em>.",coach:1},
+ {img:"07.jpg",vid:"squat",xw:["squatout",5,58],day:"Day 5",w:"Squats in the <em>sun</em>."},
+ {img:"08.jpg",vid:"lunge",xw:["lungeout",5,58],day:"Day 9",w:"Rain outside. <em>Still going</em>."},
+ {img:"09.jpg",vid:"jacks",day:"Day 14",w:"Jumping for <em>it</em>."},
+ {scr:"done",day:"Day 14",w:"Every day <em>counts</em>."},
+ {img:"11b.jpg",sq:1,day:"Day 18",w:"Dinner, <em>together</em>.",zoom:"52% 33%"},
+ {scr:"plate",day:"Day 18",w:"The <em>easy</em> plate."},
+ {img:"13.jpg",day:"Day 30",w:"Standing <em>tall</em>."},
+ {img:"14.jpg",xw:["topout",4,58],day:"Day 45",w:"The top she always <em>wanted</em>."},
+ {img:"16.jpg",vid:"mirror",day:"Day 90",w:"Proud of who she <em>sees</em>.",zoom:"28% 40%"},
+ {scr:"win",dive:1,day:"Day 90",w:"You <em>did it</em>."}
+];
+var S=S0.slice(PART[0],PART[1]), SIDE=SIDE0.split(""), VN=61, pop=story.querySelector(".nvs-pop"), N=S.length, frame=story.querySelector(".nvs-frame"), words=story.querySelector(".nvs-words"), bar=story.querySelector(".nvs-bar");
+var LEN=S.map(function(s){return s.len||1}),CUM=[0];LEN.forEach(function(l,i){CUM.push(CUM[i]+l)});var TOT=CUM[N];
+function toP(u){for(var k=0;k<N;k++)if(u<CUM[k+1])return k+(u-CUM[k])/LEN[k];return N}
+story.style.height=(TOT*110+60-(S[N-1].dive?40:0))+"vh";
+function wrap(h){return h.split(/(<em>.*?<\/em>[.,!?]?|\s+)/).filter(function(x){return x&&x.trim()}).map(function(x,i){return '<span style="transition-delay:'+(i*60)+'ms">'+x+'</span>'}).join(' ')}
+var tapCount=0;
+function phoneScreen(kind){
+  var h='<div class="nvs-pic nvs-phone"><img class="nvs-ph" src="story/img/phone.jpg" alt=""><div class="nvs-scr"><div class="nvs-pill"></div><div class="nvs-sb"><span>9:41</span><span>5G ▮</span></div>';
+  if(kind==="lock"){h+='<div class="nvs-pg nvs-lock nvs-on" style="transform:none"><div class="nvs-t">9:41</div><div class="nvs-d">Monday, 6 January</div>'+
+   '<div class="nvs-note" data-s=".1" style="top:22%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Avoiding the mirror lately? You\'re not the only one.</p></div></div>'+
+   '<div class="nvs-note" data-s=".22" style="top:33%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Clothes you love still on the hanger? Let\'s change that.</p></div></div>'+
+   '<div class="nvs-note" data-s=".34" style="top:44%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Want to stand tall and smile like you mean it?</p></div></div>'+
+   '<div class="nvs-note" data-s=".46" style="top:55%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Comparing yourself to everyone online? You only need to beat yesterday.</p></div></div>'+
+   '<div class="nvs-note" data-s=".58" style="top:68%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Not hungry, just craving? That\'s normal. Let\'s get through it together.</p></div></div>'+
+   '<div class="nvs-note" data-s=".72" style="top:81%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Start with 1 minute. No judging, just you.</p></div></div>'+'</div>';}
+  // REAL app screens (2026-12-23, Yvonne): captured from the real Novamo quiz and workout timer, not drawings
+  if(kind==="quiz"){h+=["q0","q2","q3","q6"].map(function(n,i){return '<div class="nvs-pg nvs-app" data-a="'+(i*.25)+'" data-b="'+(i===3?1.01:(i+1)*.25)+'"><img src="story/img/app/'+n+'.webp" alt=""></div>'}).join("");}
+  if(kind==="done"){h+=[0,1,2,3,4,5].map(function(n){return '<div class="nvs-pg nvs-app" data-a="'+(n*.16)+'" data-b="'+(n===5?1.01:(n+1)*.16)+'"><img src="story/img/app/t'+n+'.webp" alt=""></div>'}).join("");}
+  if(kind==="plate"){h+='<div class="nvs-pg nvs-on" style="transform:none"><div class="nvs-k">Food</div><h3>The easy <em>plate</em></h3><div class="nvs-plate" style="background-image:url(story/img/plate.jpg)"></div>'+'<div style="margin-top:3cqi">'+[["Half: veggies","done"],["A quarter: protein","done"],["A quarter: rice","done"],["Treats are still fine","yes"]].map(function(r,i){return '<div class="nvs-row" data-on="'+(.2+i*.14)+'">'+r[0]+'<span>'+r[1]+'</span></div>'}).join("")+'</div></div>';}
+  if(kind==="win"){h+='<div class="nvs-pg nvs-on" style="transform:none;text-align:center;padding-top:26cqi"><div class="nvs-conf">'+confetti()+'</div><div class="nvs-k">Day 90</div><h3 style="font-size:13cqi">You did <em>it</em>.</h3><p style="margin-top:5cqi;font:600 4.6cqi/1.4 Archivo">You changed so much.<br>Look how far you came.</p><div class="nvs-stat"><div><b class="nvs-cnt" data-to="72">0</b><span>WORKOUTS</span></div><div><b class="nvs-cnt" data-to="90">0</b><span>DAYS</span></div></div><span class="nvs-btn">See my journey</span></div>';}
+  return h+'</div></div>';
+}
+function col(a,k){return '<div class="nvs-col"><div data-col="'+k+'">'+a.map(function(x){return '<span>'+x+'</span>'}).join("")+'</div></div>'}
+function bolt(){return '<svg width="55%" height="55%" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#1C2024"/></svg>'}
+function confetti(){var s="";for(var i=0;i<26;i++){s+='<i style="left:'+(Math.random()*100)+'%;animation-delay:'+(-Math.random()*2.6)+'s;background:'+(i%2?"#1C2024":"#D4FF3A")+';border:1px solid #1C2024"></i>'}return s}
+S.forEach(function(s,i){
+  var d=document.createElement("div");d.className="nvs-sc";d.style.zIndex=i+1;
+  if(s.scr) d.innerHTML=phoneScreen(s.scr);
+  else if(s.sq) d.innerHTML='<div class="nvs-pic nvs-full"><img src="story/img/'+s.img+'" alt=""></div>';
+  else d.innerHTML='<div class="nvs-pic"><img class="nvs-ph" src="story/img/'+s.img+'" alt=""></div>';
+  if(s.coach) d.innerHTML+='<div class="nvs-coach"><svg class="nvs-cr" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(28,32,36,.15)" stroke-width="4"/><circle class="nvs-cc" cx="18" cy="18" r="15" fill="none" stroke="#1C2024" stroke-width="4" stroke-dasharray="94" stroke-dashoffset="94" transform="rotate(-90 18 18)"/></svg><div><small>NOVAMO COACH</small>Plank <span class="nvs-ct">0:30</span></div></div>';
+  d.insertAdjacentHTML('afterbegin','<div class="nvs-wash" style="background-image:url(story/img/'+(s.img||'phone.jpg')+')"></div>');
+  frame.appendChild(d); s.el=d; s.pic=d.querySelector(".nvs-pic");
+  if(s.vid||s.walk){var o=s.pic.querySelector("img"),cv=document.createElement("canvas");cv.width=450;cv.height=800;cv.className="nvs-ph";s.cx=cv.getContext("2d");s.pic.appendChild(cv);s.vimg=o;s.vf=[];s.fu=[];s.fr=[];[s.vid,s.walk].forEach(function(nm,ci){if(!nm)return;var b=s.fu.length,n=ci===0&&s.vcut?s.vcut:VN;for(var j=0;j<(s.hold>1?1:8);j++)s.fu.push("story/vid/"+nm+"/s"+j+".webp");for(var f=0;f<n;f++)s.fr.push([b+(f>>3),f&7])});s.vi=-1;o.onload=function(){};}
+  if(s.cut){var c=document.createElement("div");c.className="nvs-cw";var b=s.cut;c.innerHTML='<img src="story/cut/'+s.img.replace('.jpg','.webp')+'" alt="" style="left:'+(b[0]/9)+'%;top:'+(b[1]/16.03)+'%;width:'+((b[2]-b[0])/9)+'%;height:'+((b[3]-b[1])/16.03)+'%">';pop.appendChild(c);s.cw=c;s.ci=c.firstChild}
+  // BIG WALK (2026-12-24, Yvonne): when her frame changes side, she is cut out of the clip, big, and walks across the whole screen to the next frame; her old room empties behind her
+  if(s.xw&&!s.cx){var o2=s.pic.querySelector("img"),cv2=document.createElement("canvas");cv2.width=450;cv2.height=800;cv2.className="nvs-ph";s.cx=cv2.getContext("2d");s.pic.appendChild(cv2);s.vimg=o2}
+  if(s.xw){var xw=document.createElement("div");xw.className="nvs-xw";xw.innerHTML='<img src="story/walk/'+s.xw[0]+'/w.webp" alt="" style="width:'+(s.xw[1]*100)+'%">';frame.parentNode.appendChild(xw);s.xwe=xw;s.xwi=xw.firstChild;s.xe=null;(function(e,n){e.firstChild.onload=function(){e.style.setProperty('--xa',this.naturalWidth/n/this.naturalHeight)}})(xw,s.xw[1])}
+  var w=document.createElement("div");w.className="nvs-w"+(SIDE[i]==="L"?" nvs-wr":"");w.innerHTML='<div class="nvs-day">'+s.day+'</div><h2>'+wrap(s.w)+'</h2>';words.appendChild(w);s.wel=w;
+  var b=document.createElement("i");b.innerHTML="<b></b>";b.style.flex=s.len||1;bar.appendChild(b);s.bar=b.firstChild;
+});
+frame.insertAdjacentHTML("beforeend",'<div class="nvs-grain" style="z-index:99"></div>');
+// sound: a soft buzz when her phone buzzes, a chime for each Novamo notification.
+var AC=null,sndOn=true,lastP=-9;
+// sound is always on; browsers only start audio after the visitor's first tap, click or key, so wake it then
+function sndWake(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}}
+sndWake();["pointerdown","touchstart","keydown"].forEach(function(ev){document.addEventListener(ev,sndWake,{passive:true,capture:true})});
+// auto-play: inside the story, when the visitor stops scrolling for a moment it keeps playing down by itself (about 4.5 s a scene); any touch, wheel or key hands control back
+(function(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var idle=performance.now(),last=0,acc=0;function hand(){idle=performance.now()}
+  ["wheel","touchstart","touchmove","pointerdown","keydown"].forEach(function(ev){addEventListener(ev,hand,{passive:true})});
+  function step(now){requestAnimationFrame(step);var dt=Math.min(50,now-(last||now));last=now;
+    if(document.hidden||document.body.classList.contains("member"))return;
+    var r=story.getBoundingClientRect(),vh=innerHeight;
+    if(r.top>2||r.bottom<vh*1.02)return; // only while the story fills the screen
+    if(now-idle<1400)return;
+    acc+=dt*(vh*1.1)/4500; if(acc<1)return; var d=Math.floor(acc);acc-=d;
+    scrollTo({top:scrollY+d,behavior:"instant"})}
+  requestAnimationFrame(step)})();
+function tone(f,t0,d,g,type,f2){var o=AC.createOscillator(),a=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);a.gain.setValueAtTime(0,t0);a.gain.linearRampToValueAtTime(g,t0+.012);a.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(a);a.connect(AC.destination);o.start(t0);o.stop(t0+d+.02)}
+function ding(){if(!sndOn||!AC||AC.state!=="running")return;var t=AC.currentTime+.01;tone(1318.5,t,.35,.09);tone(1975.5,t+.11,.5,.07)}
+function buzz(){try{if(navigator.vibrate)navigator.vibrate([170,90,170])}catch(e){}if(!sndOn||!AC||AC.state!=="running")return;var t=AC.currentTime+.01,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=320;lp.connect(AC.destination);
+  [0,.26].forEach(function(dt){var o=AC.createOscillator(),a=AC.createGain();o.type="sawtooth";o.frequency.value=150;a.gain.setValueAtTime(0,t+dt);a.gain.linearRampToValueAtTime(.16,t+dt+.02);a.gain.setValueAtTime(.16,t+dt+.17);a.gain.linearRampToValueAtTime(0,t+dt+.2);o.connect(a);a.connect(lp);o.start(t+dt);o.stop(t+dt+.22)});
+}
+function cl(x){return x<0?0:x>1?1:x}
+function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+var cur=0,target=0,last=-1,lastTap=-1;
+function fit(){var w=frame.clientWidth,h=frame.clientHeight,r=1536/2736,pw,ph;if(innerWidth>760){ph=(h-72)*.9;pw=ph*r}else if(w/h>r){pw=w*1.06;ph=pw/r}else{ph=h*1.06;pw=ph*r}frame.style.setProperty('--pw',pw+'px');frame.style.setProperty('--ph',ph+'px');var fr=frame.getBoundingClientRect(),st=frame.parentNode.getBoundingClientRect();pop.style.left=(fr.left-st.left)+'px';pop.style.top=(fr.top-st.top)+'px';pop.style.width=fr.width+'px';pop.style.height=fr.height+'px';pop.style.setProperty('--pw',pw+'px');pop.style.setProperty('--ph',ph+'px')}
+function measure(){fit();var r=story.getBoundingClientRect();var vh=innerHeight;var total=story.offsetHeight-vh;target=toP(cl(-r.top/total)*TOT)}
+addEventListener("scroll",measure,{passive:true});addEventListener("resize",measure);
+function tick(){
+  var R0=story.getBoundingClientRect(); if(!story.offsetParent||R0.bottom<-innerHeight||R0.top>2*innerHeight){requestAnimationFrame(tick);return}
+  cur+=(target-cur)*.24; if(Math.abs(target-cur)<.0005)cur=target;
+  var p=cur, now=performance.now();
+  if(p>lastP&&lastP>-9){S.forEach(function(s,k){if(s.zoom&&s.w.indexOf("buzzed")>-1){var at=k+.3;if(lastP<at&&p>=at){buzz();s.pic.classList.remove("nvs-shake");void s.pic.offsetWidth;s.pic.classList.add("nvs-shake")}}
+    if(s.scr==="lock")s.el.querySelectorAll(".nvs-note").forEach(function(n,i){var at=k+(+n.dataset.s);if(lastP<at&&p>=at)setTimeout(ding,i*40)})})}
+  lastP=p;
+  var act=Math.min(N-1,Math.floor(p));
+  S.forEach(function(s,k){
+    var t=p-k; // local time 0..1 while active
+    if(s.xwe){var wt=S[k+1]&&SIDE[k]!==SIDE[k+1]?cl((p-k-1+.32)/.6):0,wo=wt>0&&wt<1?cl(wt/.14)*cl((1-wt)/.18):0;s.xwe.style.opacity=wo;s.xwt=wt;
+      if(wo>0){if(!s.xe){s.xe=new Image();s.xe.src="story/vid/"+s.xw[0]+"/s"+(s.xw[2]>>3)+".webp"}
+        var big=innerWidth>760,X2=function(sd){return big?(sd==="R"?66:34):(sd==="R"?78:22)},a=X2(SIDE[k]),b=X2(SIDE[k+1]),xx=a+(b-a)*wt,st=frame.parentNode,sw=st.clientWidth,hh=st.clientHeight*(big?1.02:.84);
+        s.xwe.style.height=hh+"px";s.xwe.style.left=xx+"%";s.xwe.style.transform="translateX(-50%)"+(b<a?" scaleX(-1)":"");
+        var fi=Math.floor(Math.abs(xx-a)*sw/100/(hh*.16))%s.xw[1];s.xwi.style.transform="translateX("+(-fi*100/s.xw[1])+"%)"}}
+    var fin=k===0?1:ease(cl((t+.16)/.36));
+    var outv=S[k+1]?ease(cl((p-k-1+.16)/.36)):0;
+    var op=fin*(1-outv); s.el.style.opacity=op;
+    if(s.fu&&!s.vf.length&&Math.abs(p-k)<2.6){s.fu.forEach(function(u){var im=new Image();im.decoding="async";im.src=u;if(im.decode)im.decode().catch(function(){});s.vf.push(im)})}
+    var vis=op>.002; if(s.vis!==vis){s.vis=vis;s.el.style.visibility=vis?"visible":"hidden"}
+    if(!vis){if(s.wel.classList.contains("nvs-on")!==(k===act))s.wel.classList.toggle("nvs-on",k===act);return}
+    var lt=cl(t);
+    var tt=Math.max(-.3,Math.min(1.3,t)); var sc=1.075-.06*((tt+.3)/1.6)+.004*Math.sin(now/1900+k); // one long camera push through the whole scene, never stops
+    var zx=0;
+    if(s.zoom&&t>.62){zx=ease(cl((t-.62)/.5));s.pic.style.transformOrigin=s.zoom}
+    s.pic.style.transform="scale("+(sc+zx*1.1)+")";
+    // travel: while scenes cross-fade, both frames glide from the old side to the new side together
+    var sA=SIDE[k-1]||SIDE[k],sB=SIDE[k],sC=SIDE[k+1]||SIDE[k],tin=cl((t+.32)/.6),tout=S[k+1]?cl((p-k-1+.32)/.6):0,m=tin<1?[sA,sB,tin]:[sB,sC,tout];
+    if(innerWidth>760){var X=function(sd){return sd==="R"?(s.sq?60:64):(s.sq?40:36)},x=X(m[0])+(X(m[1])-X(m[0]))*ease(m[2]);s.pic.style.left=x+"%";s.pic.style.translate="";s.pic.classList.toggle("nvs-L",x<50)}
+    else{var dir=m[0]===m[1]?0:(m[1]==="L"?1:-1),off=tin<1?(1-ease(tin))*dir*38:-ease(tout)*dir*38;s.pic.style.left="";s.pic.style.translate=off?"calc(-50% + "+off+"vw) -50%":""}
+    // the ending dives into her phone: the screen grows until it IS the page, then the page goes on below (one scene, 2026-12-22)
+    if(s.dive){var dz=ease(cl((t-.3)/.65)); /* grows until the story lets go, so there is no empty screen before the page (2026-12-24) */if(dz!==s.dz){
+      if(!s.dz||!s.dv){var fr=frame.getBoundingClientRect(),sr=s.el.querySelector(".nvs-scr").getBoundingClientRect(),stg=frame.parentNode.getBoundingClientRect(),cx=sr.left+sr.width/2,cy=sr.top+sr.height/2;
+        s.dv={ox:cx-fr.left,oy:cy-fr.top,dx:stg.left+stg.width/2-cx,dy:stg.top+stg.height/2-cy,K:Math.max(stg.width/sr.width,stg.height/sr.height)*1.4}}
+      if(dz===0)s.dv=null;s.dz=dz;var dv=s.dv;
+      frame.style.transformOrigin=dv?dv.ox+"px "+dv.oy+"px":"";frame.style.transform=dv?"translate("+(dv.dx*dz)+"px,"+(dv.dy*dz)+"px) scale("+(1+(dv.K-1)*dz)+")":"";frame.style.boxShadow=dz>0?"none":"";
+      var fd=1-cl(dz/.35);words.style.opacity=fd;bar.style.opacity=fd;var gr=frame.querySelector(".nvs-grain");if(gr)gr.style.opacity=fd*.16;
+      var pg=s.el.querySelector(".nvs-pg");if(pg)pg.style.opacity=1-cl((dz-.55)/.4)}}
+    if(s.cw){var nx=S[k+1]?ease(cl((p-k-1+.12)/.3)):0;s.cw.style.opacity=fin*(1-nx)*(1-zx);s.cw.style.transformOrigin=s.zoom||"50% 50%";s.cw.style.transform="scale("+(sc+zx*1.1)+")";
+      var po=Math.sin(Math.PI*cl((t-.08)/.84));po=po*po; var sway=Math.sin(now/900+k*2)*.7, bob=Math.sin(now/650+k)*.5;
+      s.ci.style.transform="translateY("+(bob*.6)+"%) scale("+(1+po*.17)+") rotate("+(sway*(.3+.5*po))+"deg)"}
+    if(s.xwe&&s.xwt>.06&&s.xe&&s.xe.complete&&s.xe.naturalWidth){if(s.vi!==-2){var ew=s.xe.naturalWidth/8,eh=s.xe.naturalHeight,c3=s.cx.canvas;if(c3.width!==ew){c3.width=ew;c3.height=eh}s.cx.drawImage(s.xe,(s.xw[2]&7)*ew,0,ew,eh,0,0,ew,eh);s.vi=-2;if(s.vf&&s.vimg.parentNode)s.vimg.remove()}}
+    else if(s.vi===-2&&!s.vf){s.cx.clearRect(0,0,s.cx.canvas.width,s.cx.canvas.height);s.vi=-1}
+    else if(s.vf&&s.vf.length){var vi;if(s.hold&&t<s.hold){var hp=(Math.max(0,t)*14)%2;vi=Math.round(hp<1?hp:2-hp)}else vi=Math.round(cl((t-(s.hold||-.12))/((s.walk?1.07:s.zoom?.74:1.2)-(s.hold||-.12)-(s.hold?.12:0)))*(s.fr.length-1));if(vi!==s.vi){var fq=s.fr[vi],fi=s.vf[fq[0]];if(fi.complete&&fi.naturalWidth){s.vi=vi;var fw=fi.naturalWidth/8,fh=fi.naturalHeight,c2=s.cx.canvas;if(c2.width!==fw){c2.width=fw;c2.height=fh}s.cx.drawImage(fi,fq[1]*fw,0,fw,fh,0,0,fw,fh);if(s.vimg.parentNode)s.vimg.remove()}}}
+    s.bar.style.width=(cl(t)*100)+"%";
+    if(s.wel.classList.contains("nvs-on")!==(k===act))s.wel.classList.toggle("nvs-on",k===act);
+    if(s.coach){var c=s.el.querySelector(".nvs-coach");var he=s.hold||.95;c.classList.toggle("nvs-on",lt>.1&&lt<he+.04);var q=cl((lt-.12)/(he-.14));c.querySelector(".nvs-cc").style.strokeDashoffset=94-94*q;c.querySelector(".nvs-ct").textContent="0:"+String(Math.max(0,Math.round(30-30*q))).padStart(2,"0")}
+    if(s.scr&&k===act||s.scr&&Math.abs(t-.5)<.8) screenStep(s,lt);
+  });
+  requestAnimationFrame(tick);
+}
+function screenStep(s,t){
+  var el=s.el;
+  el.querySelectorAll(".nvs-note").forEach(function(n){n.classList.toggle("nvs-on",t>=+n.dataset.s)});
+  el.querySelectorAll(".nvs-pg[data-a]").forEach(function(g){g.classList.toggle("nvs-on",t>=+g.dataset.a&&t<+g.dataset.b)});
+  // birthday wheel
+  var q=cl((t-.28)/.14);
+  var cols={d:13,m:4,y:3};
+  el.querySelectorAll("[data-col]").forEach(function(c){var n=cols[c.dataset.col];c.style.transform="translateY("+(15-Math.round(q*n)*10*0+0)+"%)";c.style.transform="translateY(calc(15cqi - "+(Math.round(q*n)*10)+"cqi))"});
+  el.querySelectorAll(".nvs-chip").forEach(function(c){var v=+c.dataset.sel;c.classList.toggle("nvs-sel",v>0&&t>=v)});
+  el.querySelectorAll("[data-on]").forEach(function(c){c.classList.toggle("nvs-on",t>=+c.dataset.on)});
+  var rg=el.querySelector(".nvs-rg"); if(rg) rg.style.strokeDashoffset=264-264*ease(cl((t-.1)/.6));
+  el.querySelectorAll(".nvs-cnt").forEach(function(c){c.textContent=Math.round(+c.dataset.to*ease(cl((t-.1)/.6)))});
+  // tap ripple at buttons when crossing their time
+  var tap=el.querySelector(".nvs-tap");
+  if(tap){el.querySelectorAll("[data-tap]").forEach(function(b){var at=+b.dataset.tap;if(t>=at&&t<at+.03&&b.offsetParent&&lastTap!==at){lastTap=at;var r=b.getBoundingClientRect(),R=el.querySelector(".nvs-scr").getBoundingClientRect();tap.style.left=(r.left+r.width/2-R.left)+"px";tap.style.top=(r.top+r.height/2-R.top)+"px";tap.classList.remove("nvs-go");void tap.offsetWidth;tap.classList.add("nvs-go")}})}
+}
+measure();requestAnimationFrame(tick);
+}
+// the story is told in 4 parts, with the page's own parts in between at their moment (2026-12-23, Yvonne)
+[["nvStory",[0,6],"RRRLLR"],["nvStoryB",[6,10],"LRLL"],["nvStoryC",[10,12],"RR"],["nvStoryD",[12,16],"LRLL"]].forEach(function(c){var el=document.getElementById(c[0]);if(!el)return;
+  if("IntersectionObserver" in window){var o=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){o.disconnect();boot(el,c[1],c[2])}},{rootMargin:"150% 0px"});o.observe(el)}else boot(el,c[1],c[2])});
+
+// ONE FRAME FOR THE WHOLE PAGE (idea 1, 2026-12-22): outside the story, her frame stays beside the page (laptop: right side; phone: small window)
+// and scroll-plays the clip that fits the part you're reading. Uses only the clips the story already has.
+(function(){
+  var W=document.getElementById("vWelcome"); if(!W) return;
+  var MAP=[["#blLib .bll-bento","squat","Day 5","Squats in the sun"],["#blLib .bll-coach","curious","Day 1","Curious, she tapped it"],[".bll-trust","@11b.jpg","Day 18","Dinner, together"],
+    ["#vWelcome>.home-hero","plankout","Day 2","Her first plank"],["#blEnd","day1","Day 1","Now it's yours"],["#vWelcome>.calc","jacks","Day 14","Jumping for it"],
+    ["#vWelcome>.why3","@13.jpg","Day 30","Standing tall"],["#vWelcome>.why-all","@13.jpg","Day 30","Standing tall"],["#vWelcome>.inv","@11b.jpg","Day 18","Dinner, together"],["#vWelcome>#waitlist","@11b.jpg","Day 18","Dinner, together"],["#vWelcome>.faq","mirror","Day 90","Proud of who she sees"]];
+  var SIDES="RRRLRLLLRRL";
+  var pin=document.createElement("div");pin.id="nvPin";pin.setAttribute("aria-hidden","true");document.body.appendChild(pin);
+  var layers={},cap=document.createElement("div");cap.className="nvp-cap";
+  function layer(src){if(layers[src])return layers[src];var d=document.createElement("div");d.className="nvp-l";var L={el:d,src:src,vf:null,vi:-1};
+    if(src[0]==="@"){var im=new Image();im.src="story/img/"+src.slice(1);d.appendChild(im);L.pic=im}
+    else{var po=new Image();po.src="story/img/"+({squat:"07",curious:"04",lunge:"08",plankout:"06",day1:"01",jacks:"09",mirror:"16"})[src]+".jpg";d.appendChild(po);var cv=document.createElement("canvas");cv.width=450;cv.height=800;d.appendChild(cv);L.cx=cv.getContext("2d");L.pic=cv;L.poster=po}
+    pin.insertBefore(d,pin.firstChild);layers[src]=L;return L}
+  function load(L){if(L.vf||!L.cx)return;L.vf=[];for(var j=0;j<8;j++){var im=new Image();im.decoding="async";im.src="story/vid/"+L.src+"/s"+j+".webp";L.vf.push(im)}}
+  pin.insertAdjacentHTML("beforeend",'<div class="nvp-gr"></div>');pin.appendChild(cap);
+  var cur=null,items=[],lastCap="";
+  function collect(){items=MAP.map(function(m,i){var el=document.querySelector(m[0]),sd=SIDES[i];if(el){el.classList.add(sd==="L"?"nvp-sl":"nvp-sr");var h=el.previousElementSibling;if(h&&h.classList.contains("sec-head"))h.classList.add(sd==="L"?"nvp-sl":"nvp-sr")}return {el:el,src:m[1],day:m[2],w:m[3],side:sd}}).filter(function(x){return x.el&&x.el.offsetParent})}
+  function wide(){return innerWidth>=1100}
+  function hideFor(){var h=document.getElementById("blHero"),it=document.querySelector(".nvs-intro"),vh=innerHeight;
+    if(h&&h.getBoundingClientRect().bottom>vh*.35)return true;
+    if(it){var ir=it.getBoundingClientRect();if(ir.top<vh*.85&&ir.bottom>0)return true}
+    var on=false;document.querySelectorAll(".nvs-story").forEach(function(st){var sr=st.getBoundingClientRect();if(sr.top<vh*.45&&sr.bottom>vh*.55)on=true});if(on)return true;
+    return false}
+  function tick(){requestAnimationFrame(tick);
+    var guest=!document.body.classList.contains("member")&&W.offsetParent;document.body.classList.toggle("nvp",!!guest&&wide());
+    if(!guest){pin.classList.remove("on");return}
+    if(!items.length)collect();
+    var vh=innerHeight,mid=vh*.5,best=null,bp=0;
+    var bo=0;items.forEach(function(x){var r=x.el.getBoundingClientRect(),ov=Math.min(r.bottom,mid+vh*.15)-Math.max(r.top,mid-vh*.15);if(ov>bo){bo=ov;best=x;bp=Math.max(0,Math.min(1,(mid-r.top+vh*.25)/(r.height+vh*.5)))}}); /* the part that fills the middle of the screen most (2026-12-24: the first match in the list could be the wrong part, so the frame sat on the wrong side over the text) */
+    var narrowHide=!wide()&&best&&(best.el.id==="blEnd"||best.el.id==="waitlist");
+    var show=!!best&&!hideFor()&&!narrowHide;pin.classList.toggle("on",show);
+    if(!best)return;
+    var wantL=best.side==="L";if(pin.classList.contains("nvp-left")!==wantL){if(!pin.dataset.sw){pin.dataset.sw=1;pin.classList.add("nvp-swap");setTimeout(function(){pin.classList.toggle("nvp-left",pin.dataset.want==="L");setTimeout(function(){pin.classList.remove("nvp-swap");delete pin.dataset.sw},120)},420)}}pin.dataset.want=best.side; /* fade out, jump sides, fade in: never slides across the text */
+    var L=layer(best.src);load(L);
+    if(cur!==L){if(cur)cur.el.classList.remove("on");L.el.classList.add("on");cur=L}
+    var c=best.day+"<b>"+best.w+".</b>";if(c!==lastCap){cap.innerHTML=c;lastCap=c}
+    // slow camera push like the story
+    L.pic.style.transform="scale("+(1.08-.07*bp)+")";if(L.poster)L.poster.style.transform=L.pic.style.transform;
+    if(L.vf){var vi=Math.floor(performance.now()/83)%61,fi=L.vf[vi>>3];if(vi!==L.vi&&fi.complete&&fi.naturalWidth){L.vi=vi;var fw=fi.naturalWidth/8,fh=fi.naturalHeight,c2=L.cx.canvas;if(c2.width!==fw){c2.width=fw;c2.height=fh}L.cx.drawImage(fi,(vi&7)*fw,0,fw,fh,0,0,fw,fh);if(L.poster.parentNode)L.poster.remove()}}
+  }
+  addEventListener("resize",function(){items=[]});new MutationObserver(function(){items=[]}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  requestAnimationFrame(tick);
+})();
+})();
+
+</script>
+<script>
+/* Bloom welcome: "Watch yourself get better" = a cartoon story (2026-12-16, Yvonne): two teens start slouched, then move, track and swap food every day,
+   Two faceless side-view bodies (one with belly fat, one too slim): back bent forward and head down on Day 0, then fat (grey) turns into muscle (lime) and they stand tall. Tweened as you scroll (guests only). */
 (function () {
-  var path = document.getElementById("blPath"), cv = document.getElementById("blCv");
-  if (!path || !cv || !cv.getContext) return;
+  var path = document.getElementById("blPath"), stage = document.getElementById("blStage");
+  if (!path || !stage) return;
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  // [icon, day label, title, text, streak, minutes, strength, energy, confidence]
   var chaps = [
-    ["bl-play", "Day 1", "Start tiny", "A 5-minute plan made for you every morning. Easy days still count."],
-    ["bl-cam", "Day 3", "Get coached", "Camera Coach counts reps and checks your form. The Novamo Coach voice keeps you going."],
-    ["bl-leaf", "Day 7", "Eat real food", "Menu Hacks and simple swaps. No calorie counting."],
-    ["bl-flame", "Day 14", "Keep the streak", "Streaks, Novamo Score and bolts grow as you move. Race friends in a weekly league."],
-    ["bl-medal", "Day 30", "Earn Novamo 30", "Thirty days of showing up for yourself, with a badge to prove it."],
-    ["bl-target", "Your goal", "Meet the new you", "Stronger, more energy, more confident. Your goal coach plans what's next."]
+    ["bl-play", "Day 1", "Start tiny", "5-minute plans made for you. Easy days count.", 1, 5, 12, 15, 10],
+    ["bl-cam", "Day 3", "Get coached", "Camera Coach counts reps and checks your form.", 3, 20, 22, 26, 22],
+    ["bl-leaf", "Day 7", "Eat smart", "Easy swaps and a clear daily calorie target.", 7, 60, 36, 44, 38],
+    ["bl-flame", "Day 14", "Keep the streak", "Track every day. Streaks, points and a weekly league.", 14, 150, 54, 60, 56],
+    ["bl-medal", "Day 30", "Earn Novamo 30", "30 days of showing up, and a badge to prove it.", 30, 330, 74, 78, 80],
+    ["bl-target", "Your goal", "You made it", "Standing tall. Fat turned into muscle.", 30, 330, 90, 92, 96]
   ];
   path.insertAdjacentHTML("beforeend", chaps.map(function (c, i) {
-    return '<div class="bl-chap"><div class="bl-box"><div class="bl-k"><i><svg class="bl-ico"><use href="#' + c[0] + '"/></svg></i>' + c[1] + ' · ' + (i + 1) + ' of 6</div><h3>' + c[2] + '</h3><p>' + c[3] + '</p><div class="bl-meter"><i data-w="' + Math.round((i + 1) / 6 * 100) + '%"></i></div></div></div>';
+    return '<div class="bl-chap"><div class="bl-box" data-i="' + i + '"><div class="bl-k"><i><svg class="bl-ico"><use href="#' + c[0] + '"/></svg></i>' + c[1] + ' · ' + (i + 1) + ' of 6</div><h3>' + c[2] + '</h3><p>' + c[3] + '</p><div class="bl-meter"><i data-w="' + Math.round((i + 1) / 6 * 100) + '%"></i></div></div></div>';
   }).join(""));
-  var cz = [[60,30],[40,42],[80,42],[60,54],[20,54],[100,54],[40,66],[80,66],[60,78]], cub = document.getElementById("blCubes");
-  if (cub) cub.innerHTML = cz.map(function (p, i) { return '<use class="bl-cube" style="--i:' + i + '" href="#bl-cube" x="' + (p[0] - 20) + '" y="' + (p[1] - 23) + '" width="40" height="46"/>'; }).join("");
-  var go = document.getElementById("blGo");
-  if (go) go.addEventListener("click", function () {
-    var a = document.getElementById("ageCard"), m = document.getElementById("bdM");
-    if (a) a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-    if (m) setTimeout(function () { try { m.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 0 : 500);
+  // ONE quiz (2026-12-16, Yvonne): for guests the birthday + quiz card lives at the end of the story; members get it back in its old place
+  var card = document.getElementById("ageCard"), spot = document.getElementById("blQuizSpot"), home = card && document.createComment("ageCard home");
+  if (card && spot) {
+    card.parentNode.insertBefore(home, card);
+    var place = function () { var m = document.body.classList.contains("member"); if (!m && card.parentNode !== spot) spot.appendChild(card); else if (m && card.previousSibling !== home) home.parentNode.insertBefore(card, home.nextSibling); };
+    place(); new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-bl-signin]")) { var b = document.getElementById("acctHome"); if (b) b.click(); }
+    if (e.target.closest("[data-bl-start]")) { var a = document.getElementById("ageCard"), m = document.getElementById("bdM"); if (a) a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); if (m) setTimeout(function () { try { m.focus({ preventScroll: true }); } catch (x) {} }, reduce ? 0 : 500); }
   });
-  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var cx = cv.getContext("2d"), cols = ["#D4FF3A", "#BDEE63", "#46A758", "#12A594", "#7CE2FE", "#FFC53D"];
-  var W = 0, H = 0, P = [], seed = 11, prog = 0, shown = 0, running = false, vis = false;
-  function rnd() { seed = seed * 16807 % 2147483647; return seed / 2147483647; }
-  function figure(w, h) {
-    var o = document.createElement("canvas"); o.width = w; o.height = h; var g = o.getContext("2d");
-    var s = Math.min(h * 0.5 / 406, w * 0.8 / 180), cy = h * 0.1 + 236 * s;
-    g.strokeStyle = g.fillStyle = "#000"; g.lineCap = "round"; g.save(); g.translate(w / 2, cy); g.scale(s, s);
-    g.beginPath(); g.arc(0, -150, 26, 0, 7); g.fill();
-    g.lineWidth = 34; g.beginPath(); g.moveTo(0, -110); g.lineTo(0, 10); g.stroke();
-    g.lineWidth = 20; g.beginPath(); g.moveTo(-10, -100); g.lineTo(-58, -150); g.lineTo(-80, -210); g.moveTo(10, -100); g.lineTo(58, -150); g.lineTo(80, -210); g.stroke();
-    g.lineWidth = 24; g.beginPath(); g.moveTo(-8, 5); g.lineTo(-38, 90); g.lineTo(-48, 170); g.moveTo(8, 5); g.lineTo(38, 90); g.lineTo(48, 170); g.stroke();
-    g.restore();
-    var d = g.getImageData(0, 0, w, h).data, pts = [], step = Math.max(4, Math.round(Math.min(w, h) / 130));
-    for (var y = 0; y < h; y += step) for (var x = 0; x < w; x += step) if (d[(y * w + x) * 4 + 3] > 128) pts.push([x + (rnd() - .5) * step, y + (rnd() - .5) * step]);
-    return pts;
-  }
-  function build() {
-    var dpr = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return;
-    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    seed = 11; var T = figure(Math.round(W), Math.round(H)); T.sort(function () { return rnd() - .5; });
-    P = T.map(function (t, i) { return { tx: t[0], ty: t[1], x: rnd() * W, y: rnd() * H, v: .2 + rnd() * .6, r: 1.6 + rnd() * 2.2, c: cols[i % 6], o: i / T.length, ph: rnd() * 6 }; });
-    for (var i = 0, n = Math.round(T.length * .35); i < n; i++) P.push({ tx: null, x: rnd() * W, y: rnd() * H, v: .2 + rnd() * .5, r: 1 + rnd() * 1.6, c: cols[i % 6], o: 2, ph: rnd() * 6 });
-  }
-  var boxes = function () { return path.querySelectorAll(".bl-box"); };
-  function read() {
-    var r = path.getBoundingClientRect(), span = r.height - innerHeight; prog = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-    var bs = boxes();
-    for (var i = 0; i < bs.length; i++) {
-      var t = bs[i].getBoundingClientRect().top, on = t < innerHeight * .85 && t > -innerHeight * .2;
-      bs[i].classList.toggle("on", on);
-      var m = bs[i].querySelector(".bl-meter i"); if (m) m.style.width = on ? m.getAttribute("data-w") : "0";
+  // rotating word in the hero
+  var rw = document.getElementById("blRot"), words = ["stronger", "fitter", "healthier", "happier"], wi = 0;
+  if (rw && !reduce) setInterval(function () { if (document.hidden) return; wi = (wi + 1) % words.length; rw.classList.remove("in"); void rw.offsetWidth; rw.textContent = words[wi]; rw.classList.add("in"); }, 2200);
+
+  // ---------- the two bodies (2026-12-17, Yvonne): side-view silhouettes, no face. Day 0: back bent forward, head down.
+  // Then fat (grey) turns into muscle (lime) and they stand tall. One starts with belly fat, one starts too slim.
+  // body numbers: sl = slouch 0..1, fat 0..1, mus 0..1, sz = overall width (slim < 1)
+  var SL = [1, .82, .6, .38, .16, 0];
+  var A = { lab: "Too much belly fat", fat: [1, .9, .75, .58, .42, .3], mus: [0, .15, .32, .5, .68, .82], sz: [1, 1, 1, 1, 1, 1] };
+  var B = { lab: "Too slim", fat: [0, 0, .02, .04, .06, .08], mus: [0, .15, .32, .52, .72, .88], sz: [.72, .75, .8, .86, .92, .96] };
+  function f1(n) { return Math.round(n * 10) / 10; }
+  // smooth closed path through points (Catmull-Rom -> cubic Bezier)
+  function blob(P) {
+    var n = P.length, d = "M" + f1(P[0][0]) + "," + f1(P[0][1]);
+    for (var i = 0; i < n; i++) {
+      var p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+      d += " C" + f1(p1[0] + (p2[0] - p0[0]) / 6) + "," + f1(p1[1] + (p2[1] - p0[1]) / 6) + " " + f1(p2[0] - (p3[0] - p1[0]) / 6) + "," + f1(p2[1] - (p3[1] - p1[1]) / 6) + " " + f1(p2[0]) + "," + f1(p2[1]);
     }
+    return d + "Z";
   }
+  function ell(cx, cy, rx, ry, rot, fill, op) { return op < .02 ? "" : '<ellipse cx="' + f1(cx) + '" cy="' + f1(cy) + '" rx="' + f1(rx) + '" ry="' + f1(ry) + '" transform="rotate(' + f1(rot) + ' ' + f1(cx) + ' ' + f1(cy) + ')" fill="' + fill + '" opacity="' + f1(op) + '"/>'; }
+  function body(p, x, lit) {
+    // facing right, feet at y = 0
+    var sl = p.sl, fat = p.fat, mu = p.mus, z = p.sz, w = function (v) { return v * z; };
+    var K = [6, -64], H = [0, -122], L = [-3 - sl * 2, -150];
+    var U = [2 + sl * 20, -196 + sl * 12]; // upper back moves forward and down when slouching
+    var N = [U[0] + 5 + sl * 19, U[1] - 12 + sl * 10], Hd = [N[0] + 3 + sl * 17, N[1] - 20 + sl * 16];
+    var lw = w(30) + fat * 10 + mu * 4;
+    var legs = '<path d="M' + f1(H[0]) + ',' + f1(H[1]) + ' L' + f1(K[0]) + ',' + f1(K[1]) + ' L2,-10" fill="none" stroke="#1C2024" stroke-width="' + f1(lw) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<ellipse cx="12" cy="-6" rx="17" ry="7" fill="#1C2024"/>';
+    var bel = fat * 34, glu = w(16) + fat * 6 + mu * 9, ch = w(14) + mu * 8;
+    var torso = blob([
+      [H[0] + w(14) + fat * 10, H[1] + 6],                    // front of hip
+      [H[0] + w(16) + bel, H[1] - 26 + sl * 4],               // belly
+      [U[0] + w(14) + ch * .55, U[1] + 34],                    // chest
+      [U[0] + w(10), U[1] + 2],                                // front of shoulder
+      [U[0] - w(6), U[1] - 6],                                 // top of shoulder
+      [U[0] - w(16) - sl * 8, U[1] + 16],                      // upper back (rounded when slouching)
+      [L[0] - w(12) + sl * 6, L[1] + 6],                       // lower back
+      [H[0] - glu, H[1] + 8]                                   // glutes
+    ]);
+    var neck = '<path d="M' + f1(U[0] + 2) + ',' + f1(U[1] + 6) + ' L' + f1(N[0]) + ',' + f1(N[1]) + '" stroke="#1C2024" stroke-width="' + f1(w(14) + 2) + '" stroke-linecap="round"/>';
+    var head = '<circle cx="' + f1(Hd[0]) + '" cy="' + f1(Hd[1]) + '" r="19" fill="#1C2024"/>';
+    var S = [U[0] + 2, U[1] + 6], up = p.up || 0, hold = p.hold || 0;
+    var E = [S[0] + lerp(4 + sl * 10, 10, up) + hold * 6, S[1] + lerp(46 - sl * 2, -40, up) - hold * 6];
+    var W2 = [E[0] + lerp(6 + sl * 8, 2, up) + hold * 18, E[1] + lerp(42 - sl * 4, -40, up) - hold * 30];
+    var aw = w(13) + fat * 4 + mu * 6;
+    var arm = '<path d="M' + f1(S[0]) + ',' + f1(S[1]) + ' L' + f1(E[0]) + ',' + f1(E[1]) + ' L' + f1(W2[0]) + ',' + f1(W2[1]) + '" fill="none" stroke="#3A3F47" stroke-width="' + f1(aw) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+    var tA = Math.atan2(K[1] - H[1], K[0] - H[0]) * 57.3, aA = Math.atan2(E[1] - S[1], E[0] - S[0]) * 57.3;
+    // fat (grey) and muscle (lime) inside the body
+    var inside = ell(H[0] + w(12) + bel * .72, H[1] - 20, 6 + bel * .45, 14 + fat * 6, sl * 10, "#9EA2AA", fat * .9) +              // belly fat
+      ell(H[0] - glu * .45, H[1] - 2, 5 + mu * 7, 9 + mu * 6, 0, "#D4FF3A", mu) +                                               // glutes
+      ell((H[0] + K[0]) / 2 + w(6), (H[1] + K[1]) / 2, 4 + mu * 5, 18 + mu * 6, tA - 90, "#D4FF3A", mu) +                        // thigh (quads)
+                                                    // calf
+      ell(U[0] + w(8) + ch * .3, U[1] + 26, 5 + mu * 6, 9 + mu * 6, 20 + sl * 20, "#D4FF3A", mu) +                              // chest
+      (mu > .45 && fat < .5 ? [0, 1, 2].map(function (k) { return '<rect x="' + f1(H[0] + w(10) + bel * .4) + '" y="' + f1(H[1] - 40 + k * 11 + sl * 4) + '" width="6" height="8" rx="2.5" fill="#D4FF3A" opacity="' + f1((mu - .45) * 2) + '"/>'; }).join("") : "");
+    var armIn = ell(S[0] + (E[0] - S[0]) * .45, S[1] + (E[1] - S[1]) * .45, 3 + mu * 4, 11 + mu * 6, aA - 90, "#D4FF3A", mu) +       // upper arm
+      '';                                                    // shoulder
+    var glow = lit > .02 ? '<ellipse cx="0" cy="-120" rx="80" ry="130" fill="url(#blGlow)" opacity="' + f1(lit) + '"/>' : '';
+    return '<g transform="translate(' + f1(x) + ' 0)">' + glow + '<ellipse cx="6" cy="0" rx="46" ry="6" fill="rgba(28,32,36,.1)"/>' + legs + '<path d="' + torso + '" fill="#1C2024"/>' + inside + neck + head + arm + armIn + prop(p.prop, p.pa, W2, Hd) + '</g>';
+  }
+  // what they hold or see at each stage: 0 none, 1 phone scrolling (grey), 2 phone with Novamo, 3 floor screen with a move, 4 healthy bowl, 5 level chip, 6 medal
+  function prop(k, a, W, Hd) {
+    if (!k || a < .02) return "";
+    var o = ' opacity="' + f1(a) + '"', x = W[0], y = W[1], g = "";
+    if (k === 1 || k === 2) {
+      g = '<g' + o + ' transform="rotate(-28 ' + f1(x) + ' ' + f1(y) + ')"><rect x="' + f1(x - 2) + '" y="' + f1(y - 30) + '" width="18" height="32" rx="4" fill="#1C2024"/><rect x="' + f1(x) + '" y="' + f1(y - 27) + '" width="14" height="25" rx="2" fill="' + (k === 1 ? "#C9CDD3" : "#D4FF3A") + '"/>' +
+        (k === 1 ? [0, 1, 2].map(function (q) { return '<rect x="' + f1(x + 2) + '" y="' + f1(y - 24 + q * 7) + '" width="10" height="4" rx="1" fill="#9EA2AA"/>'; }).join("") : '<path d="M' + f1(x + 8) + ',' + f1(y - 22) + ' l-4,8 h4 l-2,8 6,-10 h-4 l2,-6z" fill="#1C2024"/>') + '</g>';
+      if (k === 1) g += '<path d="M' + f1(Hd[0] + 10) + ',' + f1(Hd[1] + 8) + ' L' + f1(x + 4) + ',' + f1(y - 20) + '" stroke="#9EA2AA" stroke-width="1.5" stroke-dasharray="3 4"' + o + '/>';
+    } else if (k === 3) {
+      g = '<g' + o + '><rect x="34" y="-34" width="44" height="30" rx="4" fill="#1C2024"/><rect x="37" y="-31" width="38" height="24" rx="2" fill="#F6F7F1"/><circle cx="56" cy="-26" r="3" fill="#D4FF3A" stroke="#1C2024" stroke-width="1.5"/><path d="M56,-23 v8 M56,-15 l-5,6 M56,-15 l5,6 M56,-20 l-6,-5 M56,-20 l6,-5" stroke="#1C2024" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="28" y="-4" width="56" height="4" rx="2" fill="#3A3F47"/></g>';
+    } else if (k === 4) {
+      g = '<g' + o + '><path d="M' + f1(x - 12) + ',' + f1(y - 6) + ' h36 a18,14 0 0 1 -36,0z" fill="#fff" stroke="#1C2024" stroke-width="2.5"/><circle cx="' + f1(x - 2) + '" cy="' + f1(y - 9) + '" r="6" fill="#D4FF3A"/><circle cx="' + f1(x + 9) + '" cy="' + f1(y - 10) + '" r="5" fill="#8BC34A"/><circle cx="' + f1(x + 17) + '" cy="' + f1(y - 8) + '" r="4" fill="#FFB86B"/></g>';
+    } else if (k === 5 || k === 6) {
+      var cx = Hd[0] - 4, cy = Hd[1] - 46;
+      g = k === 5 ? '<g' + o + '><rect x="' + f1(cx - 52) + '" y="' + f1(cy - 11) + '" width="76" height="22" rx="11" fill="#D4FF3A" stroke="#1C2024" stroke-width="2"/><text x="' + f1(cx - 14) + '" y="' + f1(cy + 4) + '" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="#1C2024">LEVEL UP</text></g>'
+        : '<g' + o + '><path d="M' + f1(U0(Hd) - 8) + ',' + f1(Hd[1] + 24) + ' l8,16 8,-16" stroke="#9EA2AA" stroke-width="3" fill="none"/><circle cx="' + f1(U0(Hd)) + '" cy="' + f1(Hd[1] + 46) + '" r="9" fill="#D4FF3A" stroke="#1C2024" stroke-width="2"/></g>';
+    }
+    return g;
+  }
+  function U0(Hd) { return Hd[0] - 10;
+  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  var SL0 = 1.05; // Day 0: most bent, scrolling a phone
+  var PROP = [1, 2, 3, 4, 5, 6, 0], UP = [0, 0, 1, 0, 0, 0, .35], HOLD = [1, 1, 0, .6, 0, 0, 0];
+  function target(c, i) { var k = Math.max(0, i), j = i + 1; return { sl: i < 0 ? SL0 : SL[k], fat: c.fat[k], mus: c.mus[k], sz: c.sz[k], up: UP[j], hold: HOLD[j], prop: PROP[j], pa: 1 }; }
+  // Shared with the app (Progress "Who you're becoming"): window.__nvBody(days, who) -> SVG string of one faceless body.
+  // days 0..30 (0 = bent forward, head down; 30 = tall, fat turned to muscle). who: "fat" (belly fat start) or "slim" (too slim start).
+  // Optional 3rd arg {prop: true} adds the stage prop (phone, laptop, bowl, level-up, medal).
+  var DAYS = [0, 1, 3, 7, 14, 30];
+  window.__nvBody = function (days, who, o) {
+    var c = who === "slim" ? B : A, d = Math.max(0, Math.min(30, +days || 0)), k = 0;
+    while (k < DAYS.length - 2 && d > DAYS[k + 1]) k++;
+    var t = Math.max(0, Math.min(1, (d - DAYS[k]) / (DAYS[k + 1] - DAYS[k]))), i0 = k - 1, i1 = k, P = target(c, i0), Q = target(c, i1), R = {};
+    KEYS0.forEach(function (q) { R[q] = lerp(P[q], Q[q], t); });
+    if (d >= 30) { R.up = 0; R.hold = 0; }
+    var j = t < .5 ? i0 : i1; R.prop = o && o.prop ? PROP[j + 1] : 0; R.pa = 1;
+    return '<svg viewBox="-110 -305 220 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Body at day ' + Math.round(d) + '">' + body(R, 0, d >= 30 ? 1 : 0).replace('url(#blGlow)', '#D4FF3A').replace('opacity="1"/>', 'opacity=".25"/>') + '</svg>';
+  };
+  var KEYS0 = ["sl", "fat", "mus", "sz", "up", "hold"];
+  stage.innerHTML = '<div class="bl-day"><small>Their story</small><b id="blDay">Day 0</b></div>' +
+    '<div class="bl-scene"><div class="bl-badge" id="blBadge"></div><svg class="bl-svg" id="blSvg" viewBox="-200 -270 400 290" role="img" aria-label="Two bodies that stand taller, lose fat and build muscle"></svg>' +
+    '<div class="bl-labs"><span>' + A.lab + '</span><span>' + B.lab + '</span></div><div class="bl-key"><span><i class="k-fat"></i>Fat</span><span><i class="k-mus"></i>Muscle</span></div></div>' +
+    '<div class="bl-stats"><div class="bl-chips"><span>Day streak <b id="blS">0</b></span><span><b id="blM">0</b> min moved</span></div>' +
+    ["Strength", "Energy", "Confidence"].map(function (n, i) { return '<div class="bl-bar"><span>' + n + '</span><i><em id="blB' + i + '"></em></i><b id="blN' + i + '">0</b></div>'; }).join("") + '</div>';
+  var svg = document.getElementById("blSvg"), cur = -2, pa = target(A, -1), pb = target(B, -1), ta = pa, tb = pb, fo = 0, tfo = 0;
+  var shown = [0, 0, 0, 0, 0], goal = [0, 0, 0, 0, 0], running = false, KEYS = ["sl", "fat", "mus", "sz", "up", "hold", "pa"];
+  var DEFS = '<defs><radialGradient id="blGlow"><stop offset="0" stop-color="#D4FF3A" stop-opacity=".75"/><stop offset="1" stop-color="#D4FF3A" stop-opacity="0"/></radialGradient></defs>';
   function draw(t) {
-    shown += (prog - shown) * (reduce ? 1 : .08); cx.clearRect(0, 0, W, H);
-    var lit = shown * 1.08;
-    for (var i = 0; i < P.length; i++) {
-      var p = P[i], join = p.tx !== null && p.o < lit;
-      if (join) { var k = reduce ? 1 : .09; p.x += (p.tx - p.x) * k; p.y += (p.ty - p.y) * k; }
-      else if (!reduce) { p.y -= p.v; p.x += Math.sin(t / 1400 + p.ph) * .35; if (p.y < -6) { p.y = H + 6; p.x = rnd() * W; } }
-      cx.globalAlpha = join ? 1 : .45; cx.fillStyle = p.c;
-      cx.beginPath(); cx.arc(p.x, p.y, join ? p.r : p.r * .8, 0, 6.283); cx.fill();
-    }
-    cx.globalAlpha = 1;
-    if (vis && !reduce) requestAnimationFrame(draw); else running = false;
+    // always a little alive (2026-12-17, Yvonne: "start at the motion"): breathing sway, arm swing on the moves stage
+    var br = reduce ? 0 : Math.sin(t / 700), sw = reduce ? 0 : Math.sin(t / 380);
+    var A2 = Object.assign({}, pa, { sl: pa.sl + br * .04, up: pa.up * (.75 + .25 * sw) }), B2 = Object.assign({}, pb, { sl: pb.sl - br * .04, up: pb.up * (.75 - .25 * sw) });
+    var h = DEFS + body(A2, -82, fo) + body(B2, 70, fo);
+    if (fo > .5 && !reduce) for (var k = 0; k < 14; k++) { var a = k * 2.4 + t / 900, r = 130 + (k % 3) * 18, cx = Math.cos(a) * r, cy = -170 + Math.sin(a * 1.3) * 60; h += '<rect x="' + f1(cx) + '" y="' + f1(cy) + '" width="6" height="10" rx="2" fill="' + ["#D4FF3A", "#1C2024", "#9EA2AA"][k % 3] + '" opacity="' + f1(fo * .7) + '" transform="rotate(' + f1(a * 57) + ' ' + f1(cx) + ' ' + f1(cy) + ')"/>'; }
+    svg.innerHTML = h;
   }
-  function kick() { if (reduce) { draw(0); return; } if (!running && vis) { running = true; requestAnimationFrame(draw); } }
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { if (!P.length) build(); read(); } kick(); }).observe(path);
-  addEventListener("scroll", function () { if (!vis) return; read(); if (reduce) draw(0); }, { passive: true });
-  if ("ResizeObserver" in window) new ResizeObserver(function () { build(); read(); if (reduce) draw(0); }).observe(cv);
+  function step(t) {
+    var k = reduce ? 1 : .06, moving = false;
+    KEYS.forEach(function (q) { if (Math.abs(ta[q] - pa[q]) > .002 || Math.abs(tb[q] - pb[q]) > .002) moving = true; pa[q] = lerp(pa[q], ta[q], k); pb[q] = lerp(pb[q], tb[q], k); });
+    if (Math.abs(tfo - fo) > .01) moving = true; fo = lerp(fo, tfo, k);
+    for (var j = 0; j < 5; j++) { var d = goal[j] - shown[j]; if (Math.abs(d) > .4 && !reduce) { shown[j] += d * .12; moving = true; } else shown[j] = goal[j]; }
+    document.getElementById("blS").textContent = Math.round(shown[0]); document.getElementById("blM").textContent = Math.round(shown[1]);
+    for (var n = 0; n < 3; n++) { document.getElementById("blN" + n).textContent = Math.round(shown[n + 2]); document.getElementById("blB" + n).style.width = shown[n + 2] + "%"; }
+    draw(t);
+    if ((vis && !reduce) || moving) requestAnimationFrame(step); else running = false;
+  }
+  function kick() { if (!running) { running = true; requestAnimationFrame(step); } }
+  function set(i) {
+    if (i === cur) return; cur = i;
+    var c = chaps[i] || null;
+    ta = target(A, i); tb = target(B, i); pa = Object.assign({}, pa, { prop: ta.prop, pa: reduce ? 1 : 0 }); pb = Object.assign({}, pb, { prop: tb.prop, pa: reduce ? 1 : 0 }); tfo = i === 5 ? 1 : 0;
+    var dl = document.getElementById("blDay"); dl.textContent = c ? c[1] : "Day 0"; dl.classList.remove("bl-roll"); void dl.offsetWidth; dl.classList.add("bl-roll");
+    var bg = document.getElementById("blBadge"); bg.innerHTML = c ? '<svg class="bl-ico"><use href="#' + c[0] + '"/></svg>' : ""; bg.classList.toggle("on", !!c); bg.classList.remove("bl-pop"); void bg.offsetWidth; bg.classList.add("bl-pop");
+    goal = c ? [c[4], c[5], c[6], c[7], c[8]] : [0, 0, 0, 0, 0];
+    kick();
+  }
+  var boxes = path.querySelectorAll(".bl-box[data-i]");
+  function read() {
+    var act = -1;
+    for (var i = 0; i < boxes.length; i++) {
+      var t = boxes[i].getBoundingClientRect().top, on = t < innerHeight * .85 && t > -innerHeight * .2;
+      boxes[i].classList.toggle("on", on);
+      var m = boxes[i].querySelector(".bl-meter i"); if (m) m.style.width = on ? m.getAttribute("data-w") : "0";
+      if (t < innerHeight * .9) act = i;
+    }
+    set(act);
+  }
+  var vis = false;
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { read(); kick(); } }).observe(path);
+  addEventListener("scroll", function () { if (vis) read(); }, { passive: true });
+  read(); draw(0);
 })();
 </script>
 </body></html>
