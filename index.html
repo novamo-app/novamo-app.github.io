@@ -429,6 +429,9 @@ body.nvf.nvo-focus #moveGoal #todayDate, body.nvf.nvo-focus #moveGoal #todayTitl
 #nvc .nvf-add input { width: 100%; box-sizing: border-box; margin: 8px 0; padding: 12px 14px; border: 1px solid #DDDDE3; border-radius: 12px; font: inherit; font-size: 16px; background: #fff; }
 #nvc .nvf-res { margin-top: 10px; padding: 12px; border-radius: 14px; background: #F6F7F1; } #nvc .nvf-res p { margin: 4px 0 8px; }
 .care-tell h3 { margin-top: 0; } .care-tell .btn { width: 100%; margin-top: 6px; }
+#nvc .nvc-msg.c { position: relative; } #nvc .nvs-say { display: inline-flex; vertical-align: middle; margin-left: 6px; width: 28px; height: 28px; padding: 4px; border: 0; border-radius: 99px; background: transparent; color: #5B636E; cursor: pointer; }
+#nvc .nvs-say.on, #nvc .nvs-auto.on { background: #D4FF3A; color: #0B1220; } #nvc .nvs-say .nvc-svg { width: 18px; height: 18px; }
+#nvc .nvs-auto { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 8px; padding: 6px 12px; border: 1px solid #DDDDE3; border-radius: 99px; background: #fff; font: inherit; font-size: .85rem; cursor: pointer; } #nvc .nvs-auto .nvc-svg { width: 16px; height: 16px; }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -14475,7 +14478,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // Members' Home opens with a short big-word story (once a day), then a ring of today's parts around your score.
   // Hover (laptop) or hold + slide (phone) peeks a part in the centre; tap opens its tiles, which start the real feature.
   // Uses existing data only (check-ins, days, water, calm log, goal coach). New key: S.nvcIntro (day the story last played).
-  var NVC_IC = { camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  var NVC_IC = { speak: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>', camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
     dumbbell: '<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
     utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
@@ -15007,7 +15010,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     }
     if (k === "coach") {
       var Q = ["I'm tired today", "What should I eat before PE?", "I don't feel like moving", "How do I get stronger?"], left = nvcLeft();
-      return '<div class="nvc-t w nvc-chat"><div class="lab">Ask your coach <span>' + (left > 0 ? left + ' of ' + NVA_FREE + ' AI chats left today' : 'AI chats done for today') + '</span></div><div class="nvc-log" id="nvcLog" aria-live="polite"></div><form class="nvc-ask" data-nvc-ask><input id="nvcQ" maxlength="300" autocomplete="off" placeholder="Ask me anything" aria-label="Ask your coach">' + (window.SpeechRecognition || window.webkitSpeechRecognition ? '<button type="button" class="nvc-mic" data-nvc-mic aria-label="Speak to your coach">' + nvcI("mic") + '</button>' : "") + '<button type="submit" aria-label="Send">' + nvcI("arrow") + '</button></form><div class="nvc-chips">' + Q.map(function (q) { return '<button class="nvc-chip" type="button" data-nvc-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join("") + '</div><p class="nvc-fine">AI coach: it can get things wrong. Don\'t share your name, school or address. Serious things go to a grown-up you trust. <button class="nvc-link" type="button" data-nvc-do="guide">Checked answers in the Guide</button></p></div>';
+      return '<div class="nvc-t w nvc-chat"><div class="lab">Ask your coach <span>' + (left > 0 ? left + ' of ' + NVA_FREE + ' AI chats left today' : 'AI chats done for today') + '</span></div><div class="nvc-log" id="nvcLog" aria-live="polite"></div>' + (window.speechSynthesis ? '<button type="button" class="nvs-auto' + (S.nvTalk ? " on" : "") + '" data-nvs-auto aria-pressed="' + (S.nvTalk ? "true" : "false") + '">' + nvcI("speak") + (S.nvTalk ? "Reading replies aloud: on" : "Read replies aloud") + '</button>' : "") + '<form class="nvc-ask" data-nvc-ask><input id="nvcQ" maxlength="300" autocomplete="off" placeholder="Ask me anything" aria-label="Ask your coach">' + (window.SpeechRecognition || window.webkitSpeechRecognition ? '<button type="button" class="nvc-mic" data-nvc-mic aria-label="Speak to your coach">' + nvcI("mic") + '</button>' : "") + '<button type="submit" aria-label="Send">' + nvcI("arrow") + '</button></form><div class="nvc-chips">' + Q.map(function (q) { return '<button class="nvc-chip" type="button" data-nvc-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join("") + '</div><p class="nvc-fine">AI coach: it can get things wrong. Don\'t share your name, school or address. Serious things go to a grown-up you trust. <button class="nvc-link" type="button" data-nvc-do="guide">Checked answers in the Guide</button></p></div>';
     }
     // all of today (laptop default + tap on the centre)
     var W7 = nvwSpan(6, 0);
@@ -15032,6 +15035,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     return el;
   }
   function nvcPaint(pop) {
+    if (NVC.open !== "coach") try { nvsStop(); } catch (e) {}
     var hd = $("homeDash"); if (!hd || !S || !S.ageOk || !S.answers) { document.body.classList.remove("nvc-on"); if (!($("vQuiz") && !$("vQuiz").hidden)) document.body.classList.remove("nvf"); return; }
     var el = $("nvc"); if (!el) { el = nvcBuild(); hd.insertBefore(el, hd.firstChild); }
     document.body.classList.add("nvc-on"); document.body.classList.add("nvf");
@@ -15114,11 +15118,37 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   document.addEventListener("submit", function (e) { var f = e.target.closest && e.target.closest("[data-nvc-ask]"); if (!f) return; e.preventDefault(); nvcChat($("nvcQ").value); });
   // 12-25: talk to the coach (idea from 蚂蚁阿福). Uses the browser's own speech-to-text; the words then go the
   // same way as typed ones (serious-message check first, then shortcuts, then the AI).
+  // 12-25 Yvonne: "an AI that can talk, so you don't need to buy anything": the phone's own free voice
+  // (speechSynthesis). Off by default; never reads a serious reply by itself; stops on tap, mic or leaving Ask.
+  var NVS = { hush: false, el: null };
+  function nvsLang(t) { return /[\u3400-\u9fff]/.test(t) ? "zh" : /\b(saya|awak|kamu|tak|boleh|makan|tidur|sangat|dengan|untuk)\b/i.test(t) ? "ms" : "en"; }
+  function nvsVoice(t) {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return null;
+    var L = nvsLang(t), vs = speechSynthesis.getVoices().filter(function (v) { return String(v.lang).toLowerCase().indexOf(L) === 0; });
+    if (!vs.length) return null;
+    return vs.filter(function (v) { return v.localService; })[0] || vs[0];
+  }
+  function nvsStop() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} if (NVS.el) NVS.el.classList.remove("on"); NVS.el = null; }
+  function nvsSay(t, btn) {
+    var v = nvsVoice(t); if (!v) return; nvsStop();
+    var u = new SpeechSynthesisUtterance(String(t).slice(0, 1200)); u.voice = v; u.lang = v.lang; u.rate = 1.02;
+    if (btn) { NVS.el = btn; btn.classList.add("on"); }
+    u.onend = u.onerror = function () { if (NVS.el) NVS.el.classList.remove("on"); NVS.el = null; };
+    speechSynthesis.speak(u);
+  }
+  if (window.speechSynthesis) try { speechSynthesis.onvoiceschanged = function () { try { nvcLogPaint(); } catch (e) {} }; } catch (e) {}
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-nvs-say], [data-nvs-auto]"); if (!t) return;
+    if (t.hasAttribute("data-nvs-auto")) { S.nvTalk = !S.nvTalk; if (!S.nvTalk) delete S.nvTalk, nvsStop(); save(); t.classList.toggle("on", !!S.nvTalk); t.setAttribute("aria-pressed", S.nvTalk ? "true" : "false"); t.innerHTML = nvcI("speak") + (S.nvTalk ? "Reading replies aloud: on" : "Read replies aloud"); return; }
+    if (NVS.el === t) { nvsStop(); return; }
+    var p = t.parentNode; nvsSay(p ? p.firstChild.textContent : "", t);
+  });
   var NVC_REC = null;
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-nvc-mic]"); if (!b) return;
     var R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return;
     if (NVC_REC) { try { NVC_REC.stop(); } catch (er) {} return; }
+    nvsStop();
     var r = new R(), lg = (navigator.language || "en").toLowerCase(); r.lang = window.__nvL ? window.__nvL.tag : /^zh/.test(lg) ? "zh-CN" : /^ms/.test(lg) ? "ms-MY" : "en-US"; r.interimResults = true; r.maxAlternatives = 1;
     var inp = $("nvcQ"), fin = ""; NVC_REC = r; b.classList.add("on"); if (inp) inp.placeholder = "Listening...";
     r.onresult = function (ev) { var t = ""; for (var i = 0; i < ev.results.length; i++) { t += ev.results[i][0].transcript; if (ev.results[i].isFinal) fin = t; } if (inp) inp.value = t; };
@@ -15137,7 +15167,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function nvcLogPaint() {
     var el = $("nvcLog"); if (!el) return; var a = nvaS(); el.innerHTML = "";
     if (!a.log.length) { var e0 = document.createElement("p"); e0.className = "nvc-msg c"; e0.textContent = "Hey! Ask me anything: homework, friends, workouts, food, sleep or your day."; el.appendChild(e0); }
-    a.log.slice(-12).forEach(function (m) { var b = document.createElement("p"); b.className = "nvc-msg " + (m.r === "u" ? "u" : "c"); b.textContent = m.t; el.appendChild(b); });
+    a.log.slice(-12).forEach(function (m) { var b = document.createElement("p"); b.className = "nvc-msg " + (m.r === "u" ? "u" : "c"); b.textContent = m.t;
+      if (m.r !== "u" && nvsVoice(m.t)) { var sp = document.createElement("button"); sp.type = "button"; sp.className = "nvs-say"; sp.setAttribute("data-nvs-say", ""); sp.setAttribute("aria-label", "Read this aloud"); sp.innerHTML = nvcI("speak"); b.appendChild(sp); }
+      el.appendChild(b); });
     if (NVA_BUSY) { var w = document.createElement("p"); w.className = "nvc-msg c nvc-dots"; w.textContent = "Thinking. This can take up to 30 seconds"; el.appendChild(w); }
     el.scrollTop = el.scrollHeight;
   }
@@ -15212,7 +15244,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     a.log.push({ r: "u", t: q }); a.log = a.log.slice(-20); nvaSave(); NVA_BUSY = true; nvcLogPaint();
     var msgs = a.log.slice(-8).map(function (m) { return { role: m.r === "u" ? "user" : "assistant", content: m.t }; });
     if (window.__nvL) msgs[msgs.length - 1].content = window.__nvL.chat(q); // answer in the app's language
-    var done = function (txt, count) { NVA_BUSY = false; var s2 = nvaS(); if (count) s2.n++; s2.log.push({ r: "c", t: txt }); s2.log = s2.log.slice(-20); nvaSave(); nvcLogPaint(); var lb = document.querySelector(".nvc-chat .lab span"); if (lb) { var l = nvcLeft(); lb.textContent = l > 0 ? l + " of " + NVA_FREE + " AI chats left today" : "AI chats done for today"; } };
+    var done = function (txt, count) { NVA_BUSY = false; var hush = NVS.hush; NVS.hush = false; if (S.nvTalk && !hush) setTimeout(function () { nvsSay(txt); }, 60); var s2 = nvaS(); if (count) s2.n++; s2.log.push({ r: "c", t: txt }); s2.log = s2.log.slice(-20); nvaSave(); nvcLogPaint(); var lb = document.querySelector(".nvc-chat .lab span"); if (lb) { var l = nvcLeft(); lb.textContent = l > 0 ? l + " of " + NVA_FREE + " AI chats left today" : "AI chats done for today"; } };
     var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
     fetch(NVA_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs, device: a.dev }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); })
@@ -15220,8 +15252,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
         // Server 2.1 also says what the message MEANS (any wording or spelling): a second net after careKind/wantsThinner.
         var mn = d && d.means;
         if (mn === "thinner") { var sl2 = ""; try { sl2 = nvcSlim(q, true); } catch (er) {} if (sl2) { done(sl2, true); return; } }
-        if (mn === "crisis" || mn === "food" || mn === "low" || mn === "pain") { if (mn === "food") { S.fuelOff = 1; save(); } done(String(d.reply || ""), true); try { careShow(mn === "crisis" ? "urgent" : mn); } catch (er) {} return; }
-        if (d && d.care === "urgent") { done(String(d.reply || ""), false); nvcAsk(q); return; } done(String((d && d.reply) || "Hmm, I lost my words. Try again?"), !!(d && d.reply && !d.error && !d.limit)); })
+        if (mn === "crisis" || mn === "food" || mn === "low" || mn === "pain") { if (mn === "food") { S.fuelOff = 1; save(); } NVS.hush = true; done(String(d.reply || ""), true); try { careShow(mn === "crisis" ? "urgent" : mn); } catch (er) {} return; }
+        if (d && d.care === "urgent") { NVS.hush = true; done(String(d.reply || ""), false); nvcAsk(q); return; } done(String((d && d.reply) || "Hmm, I lost my words. Try again?"), !!(d && d.reply && !d.error && !d.limit)); })
       .catch(function () { clearTimeout(tm); done("The coach is slow to answer right now. Try again in a minute, or tap Checked answers in the Guide.", false); });
   }
   function nvcAsk(q) { q = String(q || "").trim(); if (q.length < 3 && !/[^\x00-\x7f]{2}/.test(q)) { toast("Type a question first"); return; } show("guide"); var i = $("ggQ"); if (i) i.value = q; try { ggAsk(q); } catch (er) {} }

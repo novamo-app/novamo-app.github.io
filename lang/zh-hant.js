@@ -7275,5 +7275,8 @@ __nvD({
 "I can't look at photos right now. Try again in a minute.":"我現在看不了照片，過一分鐘再試試。",
 "That's all my chats for today! Come back tomorrow. Your plan and the Novamo Guide still work.":"今天的聊天次數用完了，明天再來吧！你的計劃和 Novamo 指南照樣能用。",
 "Hmm, I lost my words. Try asking again?":"嗯，我一下子忘詞了。再問一次好嗎？",
-"I can't think right now. Try again in a minute.":"我現在腦子轉不過來，過一分鐘再試試。"
+"I can't think right now. Try again in a minute.":"我現在腦子轉不過來，過一分鐘再試試。",
+"Reading replies aloud: on":"正在朗讀回覆：開",
+"Read replies aloud":"朗讀回覆",
+"Read this aloud":"朗讀這條"
 });
