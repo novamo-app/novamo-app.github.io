@@ -432,6 +432,24 @@ body.nvf.nvo-focus #moveGoal #todayDate, body.nvf.nvo-focus #moveGoal #todayTitl
 #nvc .nvc-msg.c { position: relative; } #nvc .nvs-say { display: inline-flex; vertical-align: middle; margin-left: 6px; width: 28px; height: 28px; padding: 4px; border: 0; border-radius: 99px; background: transparent; color: #5B636E; cursor: pointer; }
 #nvc .nvs-say.on, #nvc .nvs-auto.on { background: #D4FF3A; color: #0B1220; } #nvc .nvs-say .nvc-svg { width: 18px; height: 18px; }
 #nvc .nvs-auto { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 8px; padding: 6px 12px; border: 1px solid #DDDDE3; border-radius: 99px; background: #fff; font: inherit; font-size: .85rem; cursor: pointer; } #nvc .nvs-auto .nvc-svg { width: 16px; height: 16px; }
+body.member #ciRows.ci-flow > .ci-row { display: none; } body.member #ciRows.ci-flow > .ci-row.cur { display: grid; animation: ciIn .28s ease-out; }
+body.member #ciRows.ci-flow.ci-all > .ci-row { display: none; }
+body.member #ciRows.ci-flow { grid-template-columns: minmax(0, 1fr) !important; } body.member #ciRows.ci-flow > * { grid-column: 1 / -1; }
+@keyframes ciIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { body.member #ciRows.ci-flow > .ci-row.cur { animation: none; } }
+body.member #ciRows .ci-q { grid-column: 1 / -1; margin: 0 0 2px; font-family: var(--display, inherit); font-weight: 800; font-size: 1.35rem; line-height: 1.2; color: #0B1220; }
+body.member #ciRows .ci-row > b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: #5B636E; }
+body.member #ciRows .ci-row .pick { min-height: 48px; padding: 10px 16px; font-size: 1rem; }
+body.member #ciRows .ci-x { grid-column: 1 / -1; } body.member #ciRows .ci-x:empty { display: none; }
+body.member #ciRows .ci-coach-ok { margin: 8px 0 6px; font-weight: 600; } body.member #ciRows .ci-go { display: flex; gap: 8px; flex-wrap: wrap; } body.member #ciRows .ci-go .btn { flex: 1; min-width: 140px; }
+body.member #ciRows .ci-fu .ctl { display: flex; flex-wrap: wrap; gap: 6px; }
+body.member #ciRows .ci-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; } body.member #ciRows.ci-all .ci-nav { justify-content: center; text-align: center; flex-direction: column; }
+body.member #ciRows .ci-nav .btn { min-width: 92px; } body.member #ciRows .ci-nav .btn[disabled] { visibility: hidden; }
+body.member #ciRows .ci-dots { display: flex; gap: 6px; } body.member #ciRows .ci-dots i { width: 8px; height: 8px; border-radius: 99px; background: #DDDDE3; transition: width .2s; } body.member #ciRows .ci-dots i.d { background: #0B1220; } body.member #ciRows .ci-dots i.c { width: 22px; background: #D4FF3A; outline: 1px solid #0B1220; }
+/* TOP BAR: full width on every page (the bar's background reaches both edges; its content stays lined up with the page) */
+html { overflow-x: clip; }
+body:not(.has-tabs) header.top.wrap { max-width: none; margin-inline: calc(50% - 50vw); padding-inline: max(16px, calc(50vw - 240px)); }
+@media (min-width: 900px) { body:not(.has-tabs) header.top.wrap { padding-inline: max(32px, calc(50vw - 580px)); } }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -9781,8 +9799,69 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       '<div class="ci-row"><b>Sweet treats today</b>' + ptsTag(sug, 15) + '<div class="ctl">' + sugBtns + '<small>Sweet drinks, candy, desserts, sweet snacks</small></div>' + (typeof c.sugar === "number" ? '<p class="ci-help' + (c.sugar <= 1 ? " good" : "") + '">' + TREAT_TAG[Math.min(3, c.sugar)] + '</p>' : '') + '</div>' +
       '<div class="ci-row"><b>Ate a smart swap or power plate?</b>' + ptsTag(c.food === true ? 20 : 0, 20) + '<div class="ctl">' + yn("food", "y", "lime") + yn("food", "n") + '</div></div>' +
       '<div class="ci-row"><b>Mood</b><span class="pts">just for you</span><div class="ctl">' + moodBtns + (c.mood === "tired" ? '<div class="ci-calm"><button class="cm-pill" type="button" data-calm-open="">' + calmIco("wind") + 'Stressed or worn out? Take a calm minute</button></div>' : '') + '</div></div>';
+    try { ciFlow(); } catch (er) {}
     ciHead();
   }
+
+  // 12-25 Yvonne: the check-in should feel easy, not like a test. One question at a time from the coach, big taps,
+  // it moves on by itself, and anything not done yet gets a kind "want to try?" that takes you there.
+  var CIF = { i: 0, d: "" }, CIF_Q = ["Did you move today?", "How many glasses of water so far?", "How did you sleep last night?", "Any sweet treats today?", "Did you try a smart swap or a power plate?", "Last one: how do you feel?"];
+  var CIF_TREATS = ["Bubble tea", "Cake or dessert", "Candy or chocolate", "Soft drink", "Ice cream", "Something else"];
+  function ciFlow() {
+    var box = $("ciRows"); if (!box || !document.body.classList.contains("member")) return;
+    var tk = todayKey(), c = ci(tk), rows = [].slice.call(box.querySelectorAll(":scope > .ci-row")); if (rows.length < 6) return;
+    if (CIF.d !== tk) { CIF.d = tk; CIF.i = c.saved ? rows.length : 0; }
+    box.classList.add("ci-flow");
+    var mv = moved(tk), extra = [
+      mv ? '<p class="ci-coach-ok">Nice, that\'s the biggest part of your day score. How did it feel?</p>' + ciChips("mfeel", [["easy", "Easy"], ["right", "Just right"], ["hard", "Hard"]]) + (c.mfeel ? '<p class="ci-help good">' + (c.mfeel === "easy" ? "Got it. I'll make the next one a little harder." : c.mfeel === "hard" ? "Thanks for telling me. I'll keep the next one gentle." : "Perfect. We keep this level.") + '</p>' : "") : '<p class="ci-coach-ok">Not yet? That\'s okay. Two easy minutes still counts.</p><div class="ci-go">' + '<button class="btn" type="button" data-ci-go="move">Do 2 easy minutes now</button><button class="btn ghost" type="button" data-ci-skip>Later</button></div>',
+      (c.water || 0) < 6 ? '<p class="ci-coach-ok">' + ((c.water || 0) ? "Good start. A glass with your next meal gets you closer to 6." : "Tap a cup for each glass. A glass now is a great start.") + '</p>' : '<p class="ci-coach-ok">6 cups. Your body thanks you.</p>',
+      ciSleepX(c),
+      typeof c.sugar === "number" && c.sugar >= 1 ? '<div class="ci-fu"><p class="ci-coach-ok">What did you have?</p><div class="ctl">' + CIF_TREATS.map(function (t) { return '<button class="pick" type="button" data-ci-treat="' + esc(t) + '" aria-pressed="' + (c.treat === t) + '">' + esc(t) + '</button>'; }).join("") + '</div>' +
+        (c.treat ? '<p class="ci-coach-ok">Did it make you feel good?</p><div class="ctl">' + [["good", "Yes, it was great"], ["okay", "It was okay"], ["meh", "Not really"]].map(function (x) { return '<button class="pick" type="button" data-ci-tfeel="' + x[0] + '" aria-pressed="' + (c.tfeel === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div>' : "") +
+        (c.tfeel ? '<p class="ci-help good">' + (c.tfeel === "meh" ? "Thanks for noticing how it felt. Next time, try it after a meal or a smaller one. No guilt, ever." : "Treats are part of life. Enjoy them!") + '</p>' : "") + '</div>' : "",
+      c.food === false ? '<p class="ci-coach-ok">Not yet? Want to try one today? I\'ll show you an easy swap.</p><div class="ci-go"><button class="btn" type="button" data-ci-go="food">Show me a swap</button></div>' : c.food === true ? '<p class="ci-coach-ok">Nice choice. Your body notices.</p>' : "",
+      ciMoodX(c)
+    ];
+    rows.forEach(function (r, k) {
+      r.classList.toggle("cur", k === CIF.i); r.setAttribute("data-ci-n", k);
+      var q = r.querySelector(".ci-q"); if (!q) { q = document.createElement("p"); q.className = "ci-q"; r.insertBefore(q, r.firstChild); } q.textContent = CIF_Q[k] || "";
+      var x = r.querySelector(".ci-x"); if (!x) { x = document.createElement("div"); x.className = "ci-x"; r.appendChild(x); } x.innerHTML = extra[k] || "";
+    });
+    var nav = box.querySelector(".ci-nav"); if (!nav) { nav = document.createElement("div"); nav.className = "ci-nav"; box.appendChild(nav); }
+    var done = CIF.i >= rows.length;
+    nav.innerHTML = done ? '<p class="ci-coach-ok">All done. Save it and see your score.</p><button class="btn ghost" type="button" data-ci-to="0">Change an answer</button>' :
+      '<button class="btn ghost" type="button" data-ci-to="' + Math.max(0, CIF.i - 1) + '"' + (CIF.i ? "" : " disabled") + '>Back</button><span class="ci-dots" aria-label="Question ' + (CIF.i + 1) + ' of ' + rows.length + '">' + rows.map(function (r, k) { return '<i class="' + (k < CIF.i ? "d" : k === CIF.i ? "c" : "") + '"></i>'; }).join("") + '</span><button class="btn ghost" type="button" data-ci-to="' + (CIF.i + 1) + '">' + (CIF.i === rows.length - 1 ? "Finish" : "Next") + '</button>';
+    box.classList.toggle("ci-all", done);
+  }
+  function ciChips(f, L) { var c = ci(todayKey()); return '<div class="ctl ci-chips">' + L.map(function (x) { return '<button class="pick" type="button" data-ci-f="' + f + '" data-ci-fv="' + x[0] + '" aria-pressed="' + (c[f] === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div>'; }
+  function ciSleepX(c) {
+    var sh = sleepHrs(c.bed, c.wake); if (sh == null) return "";
+    return sh < 8 ? '<p class="ci-coach-ok">A short night. Want me to set a bedtime for tonight?</p><div class="ci-go"><button class="btn" type="button" data-ci-go="sleep">Set my bedtime</button><button class="btn ghost" type="button" data-ci-skip>Not now</button></div>' : '<p class="ci-coach-ok">Good sleep. That\'s when your body gets stronger.</p>';
+  }
+  function ciMoodX(c) {
+    if (!c.mood) return "";
+    var Q = c.mood === "great" ? ["Love that! What made today good?", [["friends", "Friends"], ["school", "School went well"], ["sport", "Sport or moving"], ["sleep", "Good sleep"], ["other", "Something else"]]] :
+      c.mood === "okay" ? ["What would make today a bit better?", [["walk", "A short walk"], ["music", "Music"], ["friend", "Talk to a friend"], ["rest", "Rest"]]] :
+      ["Tired from what?", [["sleep", "Not enough sleep"], ["school", "School"], ["sport", "Sport"], ["stress", "Stress or worry"]]];
+    var A = { friends: "Good friends are the best.", school: "Proud of you.", sport: "Moving lifts your mood. You know it now.", sleep: "Sleep really is a superpower.", walk: "Great idea. Even 5 minutes outside helps.", music: "Put on one song you love.", friend: "Send them a message now.", rest: "Rest is part of getting stronger.", stress: "Thanks for telling me. A calm minute can help right now.", other: "Nice. Keep doing more of that." };
+    return '<p class="ci-coach-ok">' + Q[0] + '</p>' + ciChips("mwhy", Q[1]) + (c.mwhy ? '<p class="ci-help good">' + (c.mood === "tired" && c.mwhy === "sleep" ? "Then tonight, an early bedtime is your workout." : A[c.mwhy] || "") + '</p>' : "");
+  }
+  function ciNext(ms) { var at = CIF.i; setTimeout(function () { if (CIF.i === at) { CIF.i++; ciFlow(); } }, ms || 450); }
+  $("ciRows").addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-ci-f], [data-ci-to], [data-ci-go], [data-ci-skip], [data-ci-treat], [data-ci-tfeel], [data-sugar], [data-mood], [data-ci]"); if (!b || !$("ciRows").classList.contains("ci-flow")) return;
+    if (b.hasAttribute("data-ci-to")) { CIF.i = +b.getAttribute("data-ci-to"); ciFlow(); return; }
+    if (b.hasAttribute("data-ci-skip")) { CIF.i++; ciFlow(); return; }
+    if (b.hasAttribute("data-ci-go")) { var g = b.getAttribute("data-ci-go"); ciEdit(function () {}); show(CI_BACK || "welcome"); setTimeout(function () { try { nvcOpen(g); } catch (er) {} }, 120); return; }
+    if (b.hasAttribute("data-ci-treat")) { var t = b.getAttribute("data-ci-treat"); ciEdit(function (c) { c.treat = c.treat === t ? "" : t; c.tfeel = c.treat ? c.tfeel : ""; }); return; }
+    if (b.hasAttribute("data-ci-f")) { var cf = b.getAttribute("data-ci-f"), cv = b.getAttribute("data-ci-fv"); ciEdit(function (c) { c[cf] = c[cf] === cv ? "" : cv; }); if (cf !== "mfeel") ciNext(1100); else ciNext(1100); return; }
+    if (b.hasAttribute("data-ci-tfeel")) { var f = b.getAttribute("data-ci-tfeel"); ciEdit(function (c) { c.tfeel = f; }); ciNext(900); return; }
+    setTimeout(function () { // after the check-in's own click handler has saved the answer
+      var c = ci(todayKey());
+      if (b.hasAttribute("data-sugar")) { if (c.sugar === 0) ciNext(); return; }
+      if (b.hasAttribute("data-mood")) return; // the coach asks a follow-up first
+      if (b.getAttribute("data-ci") === "food" && c.food === true) ciNext();
+    }, 0);
+  });
   function ciHead() {
     var tk = todayKey(), c = ci(tk), sc = ciScore(tk);
     $("ciNum").textContent = sc;
