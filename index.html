@@ -413,7 +413,8 @@ body.nvf .mg-plan { background: repeating-linear-gradient(135deg, rgba(212,255,5
 #nvc .nvc-goc { margin: 4px 0 6px; } #nvc .nvc-goc .nvc-gob { width: 100%; justify-content: center; min-height: 52px; font-size: 1.02em; }
 body.nvf .res-coach { margin: 12px 0 4px; padding: 12px 14px; border-radius: 14px; background: #F6F7F1; box-shadow: inset 0 0 0 1px #DDDDE3; text-align: left; } body.nvf .res-coach b { display: block; font: 600 12px/1.2 "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #60646C; margin-bottom: 4px; } body.nvf .res-coach p { margin: 0; color: #1C2024; }
 @media (max-width: 899px) { #nvc.zoomed .nvc-say, #nvc.zoomed .nvc-goc { display: none; } }
-#nvc .nvc-t.nvc-meal { grid-column: 1 / -1; } #nvc .nvc-t.nvc-meal .name { font-size: 1.15em; line-height: 1.25; } #nvc .nvc-t.nvc-meal .nvc-row { flex-wrap: wrap; }
+#nvc .nvc-t.nvc-meal, #nvc .nvc-t.nvc-better { grid-column: 1 / -1; } #nvc .nvc-t.nvc-meal .name { font-size: 1.15em; line-height: 1.25; } #nvc .nvc-t.nvc-meal .nvc-row { flex-wrap: wrap; }
+#nvc .nvc-better .nvc-list li { display: block; } #nvc .nvc-better mark { display: inline; background: #fff; color: #0B1220; padding: 0 5px; border-radius: 6px; font-weight: 700; }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -14518,6 +14519,20 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var aim = gd && a.moved < gd ? ["Move on " + gd + " days", "Those are the days you picked in your quiz."] : a.moved < 3 ? ["Move on " + Math.min(3, a.moved + 1) + (a.moved === 0 ? " day" : " days"), "Small and steady beats big and rare."] : a.sl8 < 4 ? ["Sleep 8+ hours on 4 nights", "More sleep makes every workout easier."] : a.water < 4 ? ["Hit your water goal on 4 days", "Keep a bottle in your school bag."] : a.moved < 5 ? ["Move on " + (a.moved + 1) + " days", "One more day than this week."] : ["Keep this week's rhythm", "You're doing the hard part already."];
     return { a: a, b: b, wins: wins, ch: ch, aim: aim };
   }
+  // Step 6 (12-25): the coach tells you what got better. Habits vs last week, fitness test vs your first one, sleep.
+  // Never weight: body numbers stay in the body-goal part.
+  function nvcBetter() {
+    var W = nvwData(), F = S.fit || [], H = !W.b.moved && !W.b.ci && !W.b.sl.length ? [] : W.ch.slice(), L = H.splice(0, 2); // first week: nothing to compare yet
+    if (W.a.slAvg != null && W.b.slAvg != null && W.a.slAvg - W.b.slAvg >= 0.3) L.push("<mark>" + Math.round((W.a.slAvg - W.b.slAvg) * 10) / 10 + " h more</mark> sleep a night than last week.");
+    if (F.length > 1) { var f0 = F[0], f1 = F[F.length - 1]; [["pu", "push-ups"], ["sq", "squats"], ["pl", "seconds of plank"]].forEach(function (m) { if (f0[m[0]] != null && f1[m[0]] != null && +f1[m[0]] > +f0[m[0]]) L.push("<mark>" + (f1[m[0]] - f0[m[0]]) + " more</mark> " + m[1] + " than your first fitness test."); }); }
+    return { L: L.concat(H).slice(0, 4), W: W };
+  }
+  function nvcBetterTile() {
+    var B = nvcBetter(), W = B.W, first = !W.b.moved && !W.b.ci && !W.b.sl.length;
+    var body = B.L.length ? '<ul class="nvc-list">' + B.L.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>' :
+      '<p>' + (first ? "Your first week is still going. Next week I'll show you what got better." : "This week was quieter than last week, and that's okay. One small step: " + esc(W.aim[0].toLowerCase()) + ".") + '</p>';
+    return '<div class="nvc-t lime nvc-better"><div class="lab">What got better</div>' + body + '</div>';
+  }
   function nvwPanel() {
     var W = nvwData(), a = W.a, bars = "", D = ["S", "M", "T", "W", "T", "F", "S"];
     for (var i = 6; i >= 0; i--) { var dd = addDays(new Date(), -i), mn = Math.round((S.days[key(dd)] && S.days[key(dd)].mins) || 0); bars += '<div><span class="' + (moved(key(dd)) ? "hit" : mn ? "" : "no") + '" style="height:' + Math.max(4, Math.min(60, mn) / 60 * 56) + 'px"></span>' + D[dd.getDay()] + '</div>'; }
@@ -14697,11 +14712,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // Step 4 (12-25): at meal times the coach names one real meal from today's menu, and you tell it when you ate.
   // S.meal = { d: day, ate: { breakfast: 1, ... } } (device + sync like the rest of S; no photos, no calories sent anywhere).
   function nvcMealAte(m) { return !!(S.meal && S.meal.d === todayKey() && S.meal.ate && S.meal.ate[m]); }
-  function nvcMealIdea(m) {
+  function nvcMealIdea(m, plain) {
     var L = []; try { L = coMenu(); } catch (e) {}
     var want = { breakfast: "Breakfast", lunch: "Lunch", snack: "Snack", dinner: "Dinner" }[m], r = L.filter(function (x) { return x[1] === want; })[0];
     if (!r) return "";
-    var P = nvcNoEmo(r[2]).replace(/\s+/g, " ").trim().split(" + ").map(function (x, i) { return i ? x.charAt(0).toLowerCase() + x.slice(1) : x; });
+    var P = nvcNoEmo(r[2]).replace(plain ? /\s*\([^)]*\)/g : /$^/, "").replace(/\s+/g, " ").trim().split(" + ").map(function (x, i) { return i ? x.charAt(0).toLowerCase() + x.slice(1) : x; });
     return P.length > 1 ? P.slice(0, -1).join(", ") + " and " + P[P.length - 1] : P[0];
   }
   function nvcCtx(d) {
@@ -14765,12 +14780,13 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var x0 = nvcCtx(d);
     if (d.back && x0.late) return md + "Welcome back. <mark>No catching up needed.</mark> Tonight, just wind down. Tomorrow a 5-minute start counts as a full day.";
     if (d.back && !x0.meal) return md + "Welcome back. <mark>No catching up needed.</mark> A 5-minute start today counts as a full day.";
-    if (!d.next && nvcCtx(d).late) return md + "Good night" + (nm ? ", " + nm : "") + ". " + (d.n > 1 ? "You did " + d.n + " parts today. " : "") + "<mark>Phone away</mark>, and sleep well. Tomorrow we go again.";
-    if (!d.next) return md + "All six parts done today" + (nm ? ", " + nm : "") + ". <mark>That's a real win.</mark>";
+    var bt = ""; if (!d.next) { try { bt = nvcBetter().L[0] || ""; } catch (e) {} if (bt) bt = " This week: " + bt.charAt(0).toLowerCase() + bt.slice(1); bt = bt.replace("<mark>", "<mark>"); }
+    if (!d.next && nvcCtx(d).late) return md + "Good night" + (nm ? ", " + nm : "") + ". " + (d.n > 1 ? "You did " + d.n + " parts today." : "") + bt + " <mark>Phone away</mark>, and sleep well.";
+    if (!d.next) return md + "All six parts done today" + (nm ? ", " + nm : "") + ". <mark>That's a real win.</mark>" + bt;
     var easy = d.rd && d.rd.lv === "easy" ? " Easy day today, because " + esc(d.rd.why) + "." : "", x = nvcCtx(d);
-    if (x.short && d.next === "move") easy += " You slept under 7 hours, so keep it easy and go to bed early tonight.";
+    if (x.short && d.next === "move") easy += /slept/.test(easy) ? " Go to bed early tonight." : " You slept under 7 hours, so keep it easy and go to bed early tonight.";
     if (x.missed && d.next === "move") md += "You missed yesterday. No doubling up, just today's workout. ";
-    var L = { checkin: x.hm >= 1230 ? "Next up: <mark>check in</mark>. How was today? It takes 10 seconds." : "Next up: <mark>check in</mark>. It takes 10 seconds and sets today's workout.", sleep: "Next up: <mark>add last night's sleep</mark>, so I can plan your day.", food: x.meal ? (nvcMealIdea(x.meal) ? (x.meal === "snack" ? "Snack time. <mark>My pick</mark>: " : "It's " + x.meal + " time. <mark>My pick</mark>: ") + esc(nvcMealIdea(x.meal)).replace(/ \(/g, " (") + "." : "It's " + x.meal + " time. <mark>A good plate</mark>: half veg, a palm of protein, a fist of rice.") : "Next up: <mark>a good plate</mark>. Half veg, a palm of protein, a fist of rice.", water: (x.post ? "Nice workout. <mark>Drink a glass of water</mark> now to refill. " : x.morn ? "Good morning. <mark>Start with a glass of water</mark>, your body is dry after sleep. " : x.thirsty ? "You're behind on water today. <mark>Drink a glass now</mark>. " : "Next up: <mark>a glass of water</mark>. ") + d.cups + " of " + d.cupG + " so far.", move: "Next up: <mark>" + (d.td ? esc(d.wn.toLowerCase()) + "</mark>, " + d.g + " minutes" : "your " + d.g + "-minute workout</mark>") + ". Start the first move and the rest gets easier.", calm: x.late ? "It's nearly bedtime. <mark>Wind down</mark>: phone away, lights low, one calm minute." : x.tired ? "You said you're tired. <mark>One calm minute</mark> first, then an easy workout." : x.exam ? "Study break. <mark>One calm minute</mark> between study blocks helps you remember more." : "Next up: <mark>one calm minute</mark>. Slow breathing helps before tests and games." };
+    var L = { checkin: x.hm >= 1230 ? "Next up: <mark>check in</mark>. How was today? It takes 10 seconds." : "Next up: <mark>check in</mark>. It takes 10 seconds and sets today's workout.", sleep: "Next up: <mark>add last night's sleep</mark>, so I can plan your day.", food: x.meal ? (nvcMealIdea(x.meal) ? (x.meal === "snack" ? "Snack time. <mark>My pick</mark>: " : "It's " + x.meal + " time. <mark>My pick</mark>: ") + esc(nvcMealIdea(x.meal, true)) + "." : "It's " + x.meal + " time. <mark>A good plate</mark>: half veg, a palm of protein, a fist of rice.") : "Next up: <mark>a good plate</mark>. Half veg, a palm of protein, a fist of rice.", water: (x.post ? "Nice workout. <mark>Drink a glass of water</mark> now to refill. " : x.morn ? "Good morning. <mark>Start with a glass of water</mark>, your body is dry after sleep. " : x.thirsty ? "You're behind on water today. <mark>Drink a glass now</mark>. " : "Next up: <mark>a glass of water</mark>. ") + d.cups + " of " + d.cupG + " so far.", move: "Next up: <mark>" + (d.td ? esc(d.wn.toLowerCase()) + "</mark>, " + d.g + " minutes" : "your " + d.g + "-minute workout</mark>") + ". Start the first move and the rest gets easier.", calm: x.late ? "It's nearly bedtime. <mark>Wind down</mark>: phone away, lights low, one calm minute." : x.tired ? "You said you're tired. <mark>One calm minute</mark> first, then an easy workout." : x.exam ? "Study break. <mark>One calm minute</mark> between study blocks helps you remember more." : "Next up: <mark>one calm minute</mark>. Slow breathing helps before tests and games." };
     return md + (L[d.next] || "") + easy;
   }
   function nvcWeek() {
@@ -14842,7 +14858,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     }
     // all of today (laptop default + tap on the centre)
     var W7 = nvwSpan(6, 0);
-    return '<button class="nvc-t w nvc-wk" type="button" data-nvc-open="week"><div class="lab">Your week</div><div class="val">' + W7.moved + '<small>of 7 days moved</small></div><p>Wins, what changed, and next week\'s aim.</p></button>' + '<button class="nvc-t" type="button" data-nvc-open="progress"><div class="lab">Your progress</div><div class="val">' + d.st + '<small>' + (d.st === 1 ? "day" : "days") + ' streak</small></div><p>Who you\'re becoming, badges, friends, map.</p></button>' + '<button class="nvc-t" type="button" data-nvc-open="goals"><div class="lab">My goals</div><div class="val">' + Object.keys(nvgGet()).filter(function (x) { return ["sleep", "mood", "skill", "school"].indexOf(x) >= 0; }).length + '<small>/4 set</small></div><p>Sleep, mood, a skill, school.</p></button>' + NVC_P.map(function (x) { var pk = nvcPeek(x[0], d); return '<button class="nvc-t' + (x[0] === "coach" ? " w" : "") + '" type="button" data-nvc-open="' + x[0] + '"><div class="lab">' + x[1] + ' ' + tag(d.done[x[0]]) + '</div><div class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></div><p>' + esc(pk[2]) + '</p></button>'; }).join("") + '<div class="nvc-t w"><div class="lab">Help make Novamo better</div><p>Something wrong, or an idea? Tell the team.</p>' + nvcBtn("Send feedback", "fb", "gh") + '</div>';
+    return '<button class="nvc-t w nvc-wk" type="button" data-nvc-open="week"><div class="lab">Your week</div><div class="val">' + W7.moved + '<small>of 7 days moved</small></div><p>Wins, what changed, and next week\'s aim.</p></button>' + '<button class="nvc-t" type="button" data-nvc-open="progress"><div class="lab">Your progress</div><div class="val">' + d.st + '<small>' + (d.st === 1 ? "day" : "days") + ' streak</small></div><p>' + (function () { try { var b = nvcBetter().L[0]; return b ? b.replace(/<\/?mark>/g, "") + " " : ""; } catch (e) { return ""; } })() + 'Who you\'re becoming, badges, friends, map.</p></button>' + '<button class="nvc-t" type="button" data-nvc-open="goals"><div class="lab">My goals</div><div class="val">' + Object.keys(nvgGet()).filter(function (x) { return ["sleep", "mood", "skill", "school"].indexOf(x) >= 0; }).length + '<small>/4 set</small></div><p>Sleep, mood, a skill, school.</p></button>' + NVC_P.map(function (x) { var pk = nvcPeek(x[0], d); return '<button class="nvc-t' + (x[0] === "coach" ? " w" : "") + '" type="button" data-nvc-open="' + x[0] + '"><div class="lab">' + x[1] + ' ' + tag(d.done[x[0]]) + '</div><div class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></div><p>' + esc(pk[2]) + '</p></button>'; }).join("") + '<div class="nvc-t w"><div class="lab">Help make Novamo better</div><p>Something wrong, or an idea? Tell the team.</p>' + nvcBtn("Send feedback", "fb", "gh") + '</div>';
   }
   function nvcCore(k, d) {
     var pk = nvcPeek(k, d), all = !k;
@@ -15099,7 +15115,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function nvoPanel(k, d) {
     var L = NVO_P[k] || [], pk = nvoPick(k, d);
-    return '<div class="nvc-t w nvo-t"><div class="lab">Your coach suggests</div>' + nvoRow(pk, true) + '</div><div class="nvc-t w nvo-t"><div class="lab">Everything about your progress</div>' + L.filter(function (x) { return x !== pk; }).map(function (x) { return nvoRow(x); }).join("") + '</div>';
+    return (k === "progress" ? nvcBetterTile() : "") + '<div class="nvc-t w nvo-t"><div class="lab">Your coach suggests</div>' + nvoRow(pk, true) + '</div><div class="nvc-t w nvo-t"><div class="lab">Everything about your progress</div>' + L.filter(function (x) { return x !== pk; }).map(function (x) { return nvoRow(x); }).join("") + '</div>';
   }
   function nvoFind(view, q) {
     var root = $("v" + view.charAt(0).toUpperCase() + view.slice(1)); if (!root || !q) return null;
