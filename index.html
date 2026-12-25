@@ -15121,7 +15121,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // 12-25 Yvonne: "an AI that can talk, so you don't need to buy anything": the phone's own free voice
   // (speechSynthesis). Off by default; never reads a serious reply by itself; stops on tap, mic or leaving Ask.
   var NVS = { hush: false, el: null };
-  function nvsLang(t) { return /[\u3400-\u9fff]/.test(t) ? "zh" : /\b(saya|awak|kamu|tak|boleh|makan|tidur|sangat|dengan|untuk)\b/i.test(t) ? "ms" : "en"; }
+  function nvsLang(t) {
+    return /[\u3040-\u30ff]/.test(t) ? "ja" : /[\uac00-\ud7af]/.test(t) ? "ko" : /[\u3400-\u9fff]/.test(t) ? "zh" : /[\u0600-\u06ff]/.test(t) ? "ar" : /[\u0900-\u097f]/.test(t) ? "hi" : /[\u0e00-\u0e7f]/.test(t) ? "th" :
+      /\b(saya|awak|kamu|tak|boleh|makan|tidur|sangat|dengan|untuk)\b/i.test(t) ? "ms" : /\b(yang|tidak|bisa|aku|dan|ini|itu)\b/i.test(t) ? "id" :
+      /\b(el|los|las|para|pero|muy|tú|está|qué)\b/i.test(t) ? "es" : /\b(você|não|muito|para|uma|isso|está)\b/i.test(t) ? "pt" : /\b(le|les|des|est|pour|avec|très|vous|c'est)\b/i.test(t) ? "fr" : /\b(und|ist|nicht|ich|du|sehr|mit|für)\b/i.test(t) ? "de" : "en";
+  }
+  function nvsClean(t) { return String(t || "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/https?:\/\/\S+/g, "").replace(/[*_#`~>|]/g, "").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, "").replace(/\s+/g, " ").trim(); }
   function nvsVoice(t) {
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return null;
     var L = nvsLang(t), vs = speechSynthesis.getVoices().filter(function (v) { return String(v.lang).toLowerCase().indexOf(L) === 0; });
@@ -15131,7 +15136,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function nvsStop() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} if (NVS.el) NVS.el.classList.remove("on"); NVS.el = null; }
   function nvsSay(t, btn) {
     var v = nvsVoice(t); if (!v) return; nvsStop();
-    var u = new SpeechSynthesisUtterance(String(t).slice(0, 1200)); u.voice = v; u.lang = v.lang; u.rate = 1.02;
+    var u = new SpeechSynthesisUtterance(nvsClean(t).slice(0, 1200)); u.voice = v; u.lang = v.lang; u.rate = 1.02;
     if (btn) { NVS.el = btn; btn.classList.add("on"); }
     u.onend = u.onerror = function () { if (NVS.el) NVS.el.classList.remove("on"); NVS.el = null; };
     speechSynthesis.speak(u);
