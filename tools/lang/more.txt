@@ -451,3 +451,5 @@ healthier
 happier
 {} thing
 {} things
+second
+seconds
