@@ -16,7 +16,7 @@ export default [
   ["New here? This makes your account too.", "没有账号会自动注册。", "沒有帳號會自動註冊。"],
   ["Phone", "手机号", "手機號碼"], ["Email", "邮箱", "電子郵件"], ["Phone number", "手机号", "手機號碼"],
   ["Email (QQ, 163 and others)", "邮箱（QQ、163 等都可以）", "電子郵件（QQ、163 等都可以）"],
-  ["Outside mainland China: start with + and your country code, like +60 12 345 6789.", "非中国大陆号码：先输入 + 和国家或地区代码，例如 +60 12 345 6789。", "非中國大陸號碼：先輸入 + 和國家或地區代碼，例如 +60 12 345 6789。"],
+  ["Outside mainland China: change +86 to your country code, like +60.", "非中国大陆号码：把 +86 改成你的国家或地区代码，例如 +60。", "非中國大陸號碼：把 +86 改成你的國家或地區代碼，例如 +60。"], ["Country code", "国家或地区代码", "國家或地區代碼"],
   ["6-digit code", "6 位验证码", "6 位驗證碼"], ["Send code", "发送验证码", "傳送驗證碼"],
   ["I am 14 or older and I agree to the", "我已满 14 岁，并同意", "我已滿 14 歲，並同意"], ["privacy policy", "《隐私政策》", "《隱私政策》"], ["Privacy policy", "隐私政策", "隱私政策"],
   ["Tick the box first.", "请先勾选同意，才能继续。", "請先勾選同意，才能繼續。"],

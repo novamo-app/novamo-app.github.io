@@ -79,7 +79,7 @@ let n = 0; const check = (x, name) => { assert.ok(x, name); n++; console.log("ok
   const a2 = await open(null, "13800000001"); await a2.waitForTimeout(2500); check(((await state(a2)) || {}).days[today].mins === 12, "a second device gets the same progress");
 
   // someone with a Malaysian number
-  const my = await open(saved("MayRuns"), ""); await my.click("#gateIn"); await my.fill("#cnTo", "+60 12 345 6789"); await my.check("#cnOk"); await shot(my, "abroad"); await my.click(".cnx-send"); await my.waitForFunction(() => window.__sent.length === 1); await my.fill("#cnCode", "246810"); await my.click(".cnx-go"); await my.waitForSelector("#cnSign", { state: "detached" }); await my.waitForTimeout(400);
+  const my = await open(saved("MayRuns"), ""); await my.click("#gateIn"); check((await my.inputValue("#cnCc")) === "+86", "+86 is already filled in"); await my.fill("#cnCc", "+60"); await my.fill("#cnTo", "012 345 6789"); await my.check("#cnOk"); await shot(my, "abroad"); await my.click(".cnx-send"); await my.waitForFunction(() => window.__sent.length === 1); assert.equal(await my.evaluate(() => window.__sent[0].phone), "+60 123456789"); await my.fill("#cnCode", "246810"); await my.click(".cnx-go"); await my.waitForSelector("#cnSign", { state: "detached" }); await my.waitForTimeout(400);
   check((await my.evaluate(() => document.getElementById("acctWho").textContent)).includes("+60 ****6789"), "signed in with a phone number from another country"); await my.context().close();
 
   // friends: code, accept, both see each other; a stranger cannot

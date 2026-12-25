@@ -148,23 +148,23 @@
       box.innerHTML = '<form class="cnx-card" novalidate><button type="button" class="cnx-x" aria-label="Close">&times;</button>' +
         '<h3 id="cnT">Sign in to Novamo</h3><p class="cnx-n">New here? This makes your account too.</p>' +
         '<div class="cnx-tabs"><button type="button" data-by="phone" aria-pressed="true">Phone</button><button type="button" data-by="email" aria-pressed="false">Email</button></div>' +
-        '<label class="cnx-l" for="cnTo"></label><input id="cnTo"><p class="cnx-h" id="cnHint">Outside mainland China: start with + and your country code, like +60 12 345 6789.</p>' +
+        '<label class="cnx-l" for="cnTo"></label><div class="cnx-to"><input id="cnCc" type="tel" inputmode="tel" maxlength="5" autocomplete="tel-country-code" aria-label="Country code" value="+86"><input id="cnTo"></div><p class="cnx-h" id="cnHint">Outside mainland China: change +86 to your country code, like +60.</p>' +
         '<label class="cnx-l" for="cnCode">6-digit code</label><div class="cnx-row"><input id="cnCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button type="button" class="cnx-send"></button></div>' +
         '<label class="cnx-ok"><input type="checkbox" id="cnOk"><span>I am 14 or older and I agree to the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a></span></label>' +
         '<p class="cnx-e" role="alert" hidden></p><button class="cnx-go" type="submit">Sign in</button></form>';
       document.body.appendChild(box);
-      var q = function (s) { return box.querySelector(s); }, to = q("#cnTo"), code = q("#cnCode"), send = q(".cnx-send"), ok = q("#cnOk");
+      var q = function (s) { return box.querySelector(s); }, to = q("#cnTo"), cc = q("#cnCc"), code = q("#cnCode"), send = q(".cnx-send"), ok = q("#cnOk");
       function say(t) { var e = q(".cnx-e"); e.textContent = t || ""; e.hidden = !t; }
       function paint() {
         box.querySelectorAll("[data-by]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-by") === by)); });
         q('label[for="cnTo"]').textContent = by === "phone" ? "Phone number" : "Email (QQ, 163 and others)";
-        to.type = by === "phone" ? "tel" : "email"; to.autocomplete = by === "phone" ? "tel" : "email"; to.maxLength = by === "phone" ? 24 : 100;
-        q(".cnx-h").hidden = by !== "phone"; if (by === "phone") to.setAttribute("aria-describedby", "cnHint"); else to.removeAttribute("aria-describedby");
+        to.type = by === "phone" ? "tel" : "email"; to.autocomplete = by === "phone" ? "tel-national" : "email"; to.maxLength = by === "phone" ? 24 : 100;
+        q(".cnx-h").hidden = cc.hidden = by !== "phone"; if (by === "phone") to.setAttribute("aria-describedby", "cnHint"); else to.removeAttribute("aria-describedby");
         send.disabled = left > 0; send.textContent = left > 0 ? left + "s" : "Send code";
       }
       function address() {
         var v = to.value.trim();
-        if (by === "phone") { v = phoneOf(v); return v ? { phone: v } : null; }
+        if (by === "phone") { if (!/^\s*([+＋]|00)/.test(v)) { var c = cc.value.replace(/\D/g, "").replace(/^00/, ""); if (!c) return null; v = c === "86" ? v : "+" + c + v; } v = phoneOf(v); return v ? { phone: v } : null; }
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? { email: v } : null;
       }
       function close() { clearInterval(timer); box.remove(); document.removeEventListener("keydown", keys, true); try { last && last.focus(); } catch (e) {} }
@@ -190,7 +190,8 @@
           timer = setInterval(function () { left--; if (left <= 0) clearInterval(timer); paint(); }, 1000);
         }, function (e) { busy = false; paint(); say(/^\+/.test(a.phone || "") && !/network|too-many/.test(e && e.code) ? "We could not send a code to that number. Use your email instead." : MSG[e && e.code] || MSG["cn/other"]); });
       });
-      to.addEventListener("input", function () { verify = null; });
+      to.addEventListener("input", function () { verify = null; }); cc.addEventListener("input", function () { verify = null; });
+      cc.addEventListener("focus", function () { cc.select(); });
       q("form").addEventListener("submit", function (e) {
         e.preventDefault(); if (busy) return;
         if (!agreed()) return;
