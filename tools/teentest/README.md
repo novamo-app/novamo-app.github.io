@@ -18,4 +18,6 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 
 - `node tools/teentest/better.js .` "What got better" must match the saved days and never mention weight
 
+- `node tools/teentest/ask.js .` what happens to 43 things teens type in Ask: the app acts, the AI answers, or a help card opens
+
 A script ends with "all good" or lists what is wrong. Screenshots go to `/tmp/tt`. When a feature moves, add its new way to `paths.json`.

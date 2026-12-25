@@ -9,6 +9,7 @@ function careMore(txt) {
     new RegExp(" " + who + " .{0,30}?(hits?|hitting|slaps?|kicks?|punche[sd]|punch|chokes?|threatens?|threatened) me( |[.,!?])(?!(up|back|in the game|with (a|the) ball))"),
     new RegExp(" " + who + " .{0,30}?beats? me( up)? ?([.,!?]|with|when|if|every|because|$)"),
     new RegExp(" " + who + " .{0,30}?(touch(es|ed|ing)?|grab(s|bed)?) (me|my (body|chest|breasts?|butt|bum|private))"),
+    new RegExp(" (being |getting |got |get |was |been )(hit|beaten( up)?|slapped|kicked|punched|choked|hurt|touched|threatened|abused) by (my |a |the |some )?(step ?)?" + who),
     /raped?( |[.,!?])|molest|sexually|(not|dont feel|unsafe) (safe )?at home|(scared|afraid) (to go|of going|to be) home|(scared|afraid) of my (dad|mum|mom|father|mother|stepdad|uncle|brother|boyfriend)|blackmail|(my|send|sent) nudes/,
     /(took|swallowed|taken|take) (too many|a lot of|lots of|all (my|the)|a whole) .{0,14}(pills|tablets|medicine|panadol|paracetamol)/,
     /想死|不想活|自杀|自殺|自残|自殘|割腕|伤害自己|傷害自己|活着没意思|活著沒意思|性侵|(爸|妈|媽|他|她|有人|老师|老師|哥|同学|同學|叔).{0,6}(打我|摸我)/,
