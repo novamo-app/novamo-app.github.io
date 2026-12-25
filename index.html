@@ -450,6 +450,20 @@ body.member #ciRows .ci-dots { display: flex; gap: 6px; } body.member #ciRows .c
 html { overflow-x: clip; }
 body:not(.has-tabs) header.top.wrap { max-width: none; margin-inline: calc(50% - 50vw); padding-inline: max(16px, calc(50vw - 240px)); }
 @media (min-width: 900px) { body:not(.has-tabs) header.top.wrap { padding-inline: max(32px, calc(50vw - 580px)); } }
+/* MY DAY timetable (nvd-) */
+#nvc .nvd-l { list-style: none; margin: 8px 0 6px; padding: 0; display: grid; gap: 6px; }
+#nvc .nvd-r { display: grid; grid-template-columns: 124px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #E4E5DC; border-radius: 14px; background: #fff; }
+#nvc .nvd-r.now { border-color: #9AD800; background: #F6FFD9; }
+#nvc .nvd-r.past .nvd-tx { opacity: .6; } #nvc .nvd-r.off { opacity: .5; }
+#nvc .nvd-tm { font: 700 14px/1 var(--body, system-ui), system-ui, sans-serif; font-variant-numeric: tabular-nums; min-height: 40px; width: 124px; border: 1px solid #DDDDE3; border-radius: 10px; background: #F6F7F1; color: #0B1220; padding: 0 4px; font-size: 14px; text-align: center; }
+#nvc button.nvd-tm { cursor: pointer; }
+#nvc .nvd-tx b { display: block; font-size: 15px; } #nvc .nvd-tx small { display: block; color: #60646C; font-size: 13px; line-height: 1.3; }
+#nvc .nvd-sw { width: 44px; height: 28px; border-radius: 99px; border: 1px solid #C9CBC0; background: #E9EAE2; position: relative; padding: 0; cursor: pointer; }
+#nvc .nvd-sw i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .18s ease; }
+#nvc .nvd-sw[aria-checked="true"] { background: #D4FF3A; border-color: #9AD800; } #nvc .nvd-sw[aria-checked="true"] i { transform: translateX(16px); }
+#nvc .nvd-b { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } #nvc .nvd-fine { font-size: 12px; color: #60646C; }
+#nvc .nvd-v { font-size: 30px !important; }
+@media (prefers-reduced-motion: reduce) { #nvc .nvd-sw i { transition: none; } }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -1880,6 +1894,11 @@ body.touring header.top { z-index: 902; }
 .gate-x { position: sticky; top: 0; z-index: 2; align-self: flex-end; justify-self: end; flex: none; width: 44px; height: 44px; margin: -6px -6px -44px auto; border: 0; border-radius: 50%; background: #EEF1F5; color: var(--text); font-size: 1.05rem; font-weight: 800; cursor: pointer; }
 #gateRedo { align-self: flex-start; min-height: 32px; padding-top: 0; margin-right: 48px; }
 #gateMail, #gatePass { resize: none; min-height: 44px; }
+#phoneBox { z-index: 95; }
+.ph-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px; }
+.ph-row select, #phNum, #phCode { font: inherit; font-size: 16px; min-height: 48px; min-width: 0; width: 100%; box-sizing: border-box; }
+.ph-row select { padding: 10px 8px; border: 2px solid #B6FF00; border-radius: 12px; background: #fff; }
+#phCode { letter-spacing: .15em; }
 /* Novamo Guide (Night 8b, 2026-11-28) */
 .gg-ask .q-own-row { display: flex; gap: 8px; }
 .gg-ask input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(0,213,255,.45); background: #fff; color: var(--text, #0B1220); }
@@ -3803,10 +3822,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
         <p class="note" style="margin:0">Sign in with Google or your email and your streak, badges and plan follow you to your phone, iPad and laptop. We only save your Novamo progress. Never your weight, height or photos.</p>
         <button class="btn" id="acctIn" type="button">Sign in with Google</button>
         <button class="btn ghost" id="acctMail" type="button">Sign in with email</button>
+        <button class="btn" id="acctPhone" type="button" hidden>Sign in with phone number</button>
       </div>
       <div id="acctOn" class="stack" hidden>
         <h3 id="acctWho">Signed in</h3>
         <p class="note" id="acctSync" style="margin:0">Your progress is saved to your account.</p>
+        <button class="btn ghost" id="acctPhoneAdd" type="button" hidden>Add my phone number</button>
         <label class="news-opt"><input type="checkbox" id="acctNews"> <span>Email me Novamo news and workout tips (you can stop anytime)</span></label>
         <div class="qnav"><button class="btn ghost" id="acctOff" type="button">Sign out</button><button class="btn ghost" id="acctDel" type="button">Delete my account</button></div>
         <div id="acctDelConfirm" class="stack" hidden><p class="note" style="margin:0">This deletes your saved progress from our server for good. Your progress stays on this device.</p><div class="qnav"><button class="btn pink" id="acctDelYes" type="button">Yes, delete it</button><button class="btn ghost" id="acctDelNo" type="button">Keep it</button></div></div>
@@ -4033,6 +4054,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   <h3 id="gateTitle">Sign in to save your plan</h3>
   <p class="note" style="margin:0">Your account keeps your plan, streak and badges safe, and they follow you to your phone, iPad and laptop. We only save your Novamo progress. Never your weight, height or photos.</p>
   <button class="btn" id="gateIn" type="button">Sign in with Google</button>
+  <button class="btn" id="gatePhone" type="button" hidden>Use my phone number</button>
   <div class="gate-or"><span>or use your email</span></div>
   <div class="stack" id="gateMailBox" style="gap:8px">
     <input class="move-ta" id="gateMail" type="email" autocomplete="email" placeholder="Your email" aria-label="Your email">
@@ -4044,6 +4066,25 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   <p class="note" id="gateErr" style="margin:0;color:#B0145F" hidden>Could not reach sign-in. Check your internet, then tap the button again.</p>
   <button class="linkish" id="gateSkip" type="button">I don't have an email</button>
   <p class="note" style="margin:0">Novamo is for teens 13+. Tell a parent or guardian you are using it. <a href="https://novamo-app.github.io/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+</div></div>
+<div class="move-modal gate" id="phoneBox" hidden><div class="card stack move-card" role="dialog" aria-modal="true" aria-labelledby="phTitle">
+  <h3 id="phTitle"></h3>
+  <p class="note" id="phNote" style="margin:0"></p>
+  <form class="stack" id="phForm" style="gap:10px" novalidate>
+    <div class="ph-row"><select id="phCc" aria-label="Country" autocomplete="tel-country-code" data-nolang></select><input class="move-ta" id="phNum" type="tel" autocomplete="tel-national" maxlength="24" placeholder="Phone number" aria-label="Phone number"></div>
+    <p class="note" style="margin:0">Country not in the list? Type your number with + and the country code.</p>
+    <p class="note" id="phTo" style="margin:0" hidden><span>We will text</span> <b data-nolang></b></p>
+    <button class="btn" id="phSend" type="submit">Text me a code</button>
+    <p class="note" style="margin:0">Google sends the text and keeps your number to stop spam and fake accounts. Your phone company may charge for texts. Not your own phone? Ask its owner first.</p>
+  </form>
+  <form class="stack" id="phForm2" style="gap:10px" novalidate hidden>
+    <input class="move-ta" id="phCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="6-digit code" aria-label="6-digit code">
+    <button class="btn" id="phGo" type="submit">Continue</button>
+    <div class="qnav"><button class="linkish" id="phBack" type="button">Change number</button><button class="linkish" id="phAgain" type="button">Text me again</button></div>
+  </form>
+  <p class="note" id="phMsg" role="alert" style="margin:0;color:#B0145F" hidden></p>
+  <div id="phCap"></div>
+  <button class="linkish" id="phClose" type="button">Not now</button>
 </div></div>
 <div class="move-modal" id="ageUp" hidden><div class="card stack move-card" role="dialog" aria-modal="true" aria-labelledby="ageUpTitle">
   <div class="eyebrow">Birthday check 🎂</div>
@@ -4437,7 +4478,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // Save your plan (2026-11-27): sign-in invite on the Ready screen (only on our website, where accounts work)
   function readySaveHtml() {
     if (!CLOUD_OK) return "";
-    if (FB && FB.user) return '<div class="save-plan on">✅ Saved to your account (' + esc(FB.user.displayName || FB.user.email || "you") + ')</div>';
+    if (FB && FB.user) return '<div class="save-plan on">✅ Saved to your account (' + esc(acctName(FB.user)) + ')</div>';
     return '<div class="save-plan"><b>💾 Save your plan to your account</b><span>Sign in so your plan, streak and badges follow you to your phone, iPad and laptop.</span><button class="btn" id="readyIn" type="button">Sign in with Google</button></div>';
   }
   // Quiz icons (2026-12-16): Lucide line icons (ISC licence) instead of emojis.
@@ -8311,12 +8352,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     }, function () { FB.pulled = false; acctSync("Could not reach your account. Check your internet."); });
   }
   function acctPaint() {
-    gatePaint();
+    gatePaint(); phnPaint();
     if (ready && document.querySelector(".save-plan")) renderReady();
     var on = !!FB.user;
     $("acctOut").hidden = on || !CLOUD_OK; $("acctOn").hidden = !on; $("acctNo").hidden = CLOUD_OK;
     $("acctHome").hidden = on || !CLOUD_OK;
-    if (on) $("acctWho").textContent = "Signed in as " + (FB.user.displayName || FB.user.email || "you");
+    if (on) $("acctWho").textContent = "Signed in as " + acctName(FB.user);
     if (typeof STATS !== "undefined" && STATS) { newsPaint(); if (on) statsPush(); admRender(); } // PRIVACY + STATS
     if (FR) frRefresh();
   }
@@ -8351,7 +8392,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   $("acctDelYes").addEventListener("click", function () {
     if (!FB.user) return;
     var u = FB.user;
-    function killUser() { return u.delete().catch(function (e) { if (e && e.code === "auth/requires-recent-login") return u.reauthenticateWithPopup(new window.firebase.auth.GoogleAuthProvider()).then(function () { return u.delete(); }); throw e; }); }
+    function killUser() { return u.delete().catch(function (e) { if (e && e.code === "auth/requires-recent-login") return phnOnly(u) ? phnOpen("again").then(function () { return u.delete(); }) : u.reauthenticateWithPopup(new window.firebase.auth.GoogleAuthProvider()).then(function () { return u.delete(); }); throw e; }); }
     cloudRef().delete().then(killUser).then(function () { $("acctDelConfirm").hidden = true; toast("Account deleted. Your progress stays on this device only."); }, function () { toast("Could not delete right now. Try again."); });
   });
   // ---------- PRIVACY CLEANUP + ADMIN STATS + NEWS OPT-IN (2026-12-06 night run 4:37, BUILD ORDER v7 item 1b) ----------
@@ -8404,7 +8445,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   $("acctDelYes").addEventListener("click", function () { if (!FB.user || !FB.db) return; STATS.off = true; clearTimeout(STATS.t); statsRef().delete().catch(function () {}); });
   // News opt-in: default OFF. The app never sends emails; Yvonne emails opted-in people by hand, and every email says how to stop.
-  function newsPaint() { var c = $("acctNews"); if (c) c.checked = !!S.news; var a = $("newsAsk"); if (a) a.hidden = !(FB.user && S.answers && !S.newsAsked && !S.news && $("onb").hidden); }
+  function newsPaint() { var c = $("acctNews"); if (c) { c.checked = !!S.news; c.parentNode.hidden = !!FB.user && !FB.user.email; } var a = $("newsAsk"); if (a) a.hidden = !(FB.user && FB.user.email && S.answers && !S.newsAsked && !S.news && $("onb").hidden); }
   function newsSet(on) { S.news = !!on; S.newsAsked = 1; save(); newsPaint(); statsPush(true); toast(on ? "Done! We'll email you Novamo news. Untick it any time." : "OK! No news emails."); }
   $("acctNews").addEventListener("change", function () { newsSet(this.checked); });
   $("newsYes").addEventListener("click", function () { newsSet(true); });
@@ -8615,6 +8656,93 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
         if (create && cred && cred.user && cred.user.sendEmailVerification) cred.user.sendEmailVerification().catch(function () {});
       }, function (e) { gateMsg(MAIL_ERR[e && e.code] || "That did not work. Try again."); });
   }
+  // ---------- PHONE NUMBER SIGN-IN (2026-12-25, Yvonne) ----------
+  // OFF until a parent has switched on billing in Firebase (every text costs money, Malaysia about US$0.27).
+  // To switch on: Firebase > Authentication > Sign-in method > Phone, then Settings > SMS region policy > allow only the chosen countries, then PHONE_ON = true.
+  // Opening the site with ?phone=1 shows the buttons early, for testing. The China copy has its own phone sign-in, so this stays hidden there.
+  var PHONE_ON = false;
+  var PH = { mode: "in", num: "", conf: null, cap: null, left: 0, t: 0, busy: false, done: null, last: null };
+  var PH_CC = "MY60 SG65 ID62 TH66 PH63 VN84 BN673 IN91 PK92 BD880 LK94 NP977 HK852 MO853 TW886 CN86 JP81 KR82 AU61 NZ64 US1 CA1 MX52 BR55 AR54 CL56 CO57 PE51 GB44 IE353 FR33 DE49 ES34 PT351 IT39 NL31 BE32 CH41 AT43 SE46 NO47 DK45 FI358 PL48 CZ420 GR30 TR90 AE971 SA966 QA974 KW965 BH973 OM968 JO962 EG20 MA212 ZA27 NG234 KE254 GH233".split(" ").map(function (x) { return [x.slice(0, 2), x.slice(2)]; });
+  var PH_TZ = "MY:Kuala_Lumpur MY:Kuching SG:Singapore ID:Jakarta ID:Makassar ID:Jayapura ID:Pontianak TH:Bangkok PH:Manila VN:Ho_Chi_Minh VN:Saigon BN:Brunei IN:Kolkata IN:Calcutta PK:Karachi BD:Dhaka LK:Colombo NP:Kathmandu NP:Katmandu HK:Hong_Kong MO:Macau TW:Taipei CN:Shanghai CN:Urumqi CN:Chongqing CN:Harbin JP:Tokyo KR:Seoul NZ:Auckland GB:London IE:Dublin FR:Paris DE:Berlin ES:Madrid PT:Lisbon IT:Rome NL:Amsterdam BE:Brussels CH:Zurich AT:Vienna SE:Stockholm NO:Oslo DK:Copenhagen FI:Helsinki PL:Warsaw CZ:Prague GR:Athens TR:Istanbul AE:Dubai SA:Riyadh QA:Qatar KW:Kuwait BH:Bahrain OM:Muscat JO:Amman EG:Cairo MA:Casablanca ZA:Johannesburg NG:Lagos KE:Nairobi GH:Accra CA:Toronto CA:Vancouver MX:Mexico_City BR:Sao_Paulo AR:Buenos_Aires CL:Santiago CO:Bogota PE:Lima";
+  var PH_ERR = { "auth/invalid-phone-number": "That phone number does not look right. Check the country and the number.", "auth/missing-phone-number": "Type your phone number first.", "auth/invalid-verification-code": "That code is not right. Check the text and try again.", "auth/missing-verification-code": "Type the 6-digit code from the text.", "auth/code-expired": "That code is too old. Tap Text me again.", "auth/too-many-requests": "Too many tries. Wait a while, or use Google or your email.", "auth/quota-exceeded": "No more texts can be sent today. Use Google or your email.", "auth/operation-not-allowed": "Texts are not switched on for this country yet. Use Google or your email.", "auth/billing-not-enabled": "Phone sign-in is not switched on yet. Use Google or your email.", "auth/captcha-check-failed": "The robot check did not work. Try again.", "auth/network-request-failed": "No internet. Check your connection.", "auth/credential-already-in-use": "That number already has its own Novamo account.", "auth/account-exists-with-different-credential": "That number already has its own Novamo account.", "auth/provider-already-linked": "Your account already has a phone number.", "auth/user-mismatch": "That is not the number of this account.", "auth/user-disabled": "This account is switched off." };
+  function phnOk() { return CLOUD_OK && !window.NVCN && (PHONE_ON || /[?&]phone=1\b/.test(location.search)); }
+  function phnMask(n) { return n ? n.slice(0, 3) + " •••• " + n.slice(-4) : ""; }
+  function acctName(u) { return u.displayName || u.email || phnMask(u.phoneNumber) || "you"; }
+  function phnOnly(u) { var p = u.providerData || []; return p.length === 1 && p[0].providerId === "phone"; }
+  function phnPaint() { var on = phnOk(); $("gatePhone").hidden = $("acctPhone").hidden = !on; $("acctPhoneAdd").hidden = !(on && FB.user && !FB.user.phoneNumber); }
+  function phnSay(t) { var m = $("phMsg"); m.textContent = t || ""; m.hidden = !t; }
+  function phnFail(e) { phnSay(PH_ERR[e && e.code] || "That did not work. Try again."); }
+  function phnNumber() { // the full number, like +60123456789, or "" if it cannot be one
+    var v = $("phNum").value.trim(), d = v.replace(/\D/g, ""), cc = $("phCc").value.replace(/\D/g, "");
+    if (/^\+/.test(v)) v = "+" + d;
+    else if (/^00/.test(d)) v = "+" + d.slice(2);
+    else v = d ? "+" + cc + (cc === "39" ? d : d.replace(/^0/, "")) : ""; // people type 012..., the full number has no 0 (Italy keeps it)
+    return /^\+[1-9]\d{7,14}$/.test(v) ? v : "";
+  }
+  function phnShowTo() { var n = phnNumber(); $("phTo").hidden = !n; $("phTo").querySelector("b").textContent = n; }
+  function phnFill() {
+    var sel = $("phCc"), names = null, lang = document.documentElement.lang || "en", tz = "", guess = "MY"; if (sel.options.length) return;
+    try { names = new Intl.DisplayNames([lang], { type: "region" }); } catch (e) {}
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    // where the phone is (its clock) comes first, its language second: +86 only for people who are in China, not for everyone who reads Chinese
+    var reg = (/-([A-Z]{2})\b/.exec(navigator.language || "") || [])[1], at = PH_TZ.split(" ").filter(function (x) { return x.slice(3) === tz.split("/").pop(); })[0];
+    if (at) guess = at.slice(0, 2);
+    else if (reg !== "CN" && PH_CC.some(function (c) { return c[0] === reg; })) guess = reg;
+    else if (/^America\//.test(tz)) guess = "US";
+    else if (/^Australia\//.test(tz)) guess = "AU";
+    PH_CC.map(function (c) { return [c[0], c[1], (names && names.of(c[0])) || c[0]]; }).sort(function (a, b) { return a[2].localeCompare(b[2]); }).forEach(function (c) { var o = document.createElement("option"); o.value = c[0] + c[1]; o.textContent = "+" + c[1] + " " + c[2]; o.selected = c[0] === guess; sel.appendChild(o); });
+  }
+  function phnStep(two) {
+    $("phForm").hidden = two; $("phForm2").hidden = !two; phnSay("");
+    $("phTitle").textContent = two ? "Type the code" : PH.mode === "add" ? "Add your phone number" : PH.mode === "again" ? "Check it is you" : "Use your phone number";
+    $("phNote").textContent = two ? "We sent a text with a 6-digit code. It can take a minute." : PH.mode === "add" ? "Then you can sign in to this account with your phone number too." : PH.mode === "again" ? "Before we delete your account, we text you a code one more time." : "New here? This makes your account too. Already signed in with Google or email before? Use that again, so your progress stays in one account.";
+    setTimeout(function () { var f = $(two ? "phCode" : "phNum"); if (!$("phoneBox").hidden) f.focus(); }, 50);
+  }
+  function phnTick() { var b = $("phAgain"); clearTimeout(PH.t); b.disabled = PH.left > 0; b.textContent = PH.left > 0 ? "Text me again in " + PH.left + " s" : "Text me again"; if (PH.left > 0) PH.t = setTimeout(function () { PH.left--; phnTick(); }, 1000); }
+  function phnCapOff() { if (PH.cap) { try { PH.cap.clear(); } catch (e) {} PH.cap = null; } $("phCap").innerHTML = ""; }
+  function phnOpen(mode) { // "in" = sign in, "add" = put the number on this account, "again" = prove it is you before deleting
+    PH.mode = mode; PH.conf = null; PH.last = document.activeElement; $("phCode").value = ""; $("phSend").disabled = $("phGo").disabled = false; // a robot check that was left open must not lock the button
+    phnFill(); if (mode === "again" && FB.user) $("phNum").value = FB.user.phoneNumber || "";
+    $("phoneBox").hidden = false; phnStep(false); phnShowTo();
+    return new Promise(function (res, rej) { PH.done = { res: res, rej: rej }; });
+  }
+  function phnClose(ok) {
+    if ($("phoneBox").hidden) return;
+    $("phoneBox").hidden = true; phnCapOff(); PH.conf = null; PH.busy = false; $("phNum").value = $("phCode").value = "";
+    var d = PH.done; PH.done = null; if (d) { if (ok) d.res(); else d.rej({ code: "auth/popup-closed-by-user" }); }
+    try { PH.last && PH.last.focus(); } catch (e) {}
+  }
+  function phnSend() {
+    var n = phnNumber(), run = PH.done; if (PH.busy) return;
+    if (!n) { phnSay(PH_ERR[$("phNum").value.trim() ? "auth/invalid-phone-number" : "auth/missing-phone-number"]); return; }
+    if (PH.left > 0 && n === PH.num) { if (PH.conf) phnStep(true); else phnSay("Wait a little before the next text."); return; } // every text costs money: one a minute
+    PH.busy = true; phnSay(""); $("phSend").disabled = $("phAgain").disabled = true;
+    fbLoad().then(function () {
+      var A = window.firebase.auth, u = FB.user, box = document.createElement("div");
+      phnCapOff(); $("phCap").appendChild(box); // a robot check works once, so make a new one each time
+      PH.cap = new A.RecaptchaVerifier(box, { size: "invisible" });
+      return PH.mode === "add" ? u.linkWithPhoneNumber(n, PH.cap) : PH.mode === "again" ? u.reauthenticateWithPhoneNumber(n, PH.cap) : FB.auth.signInWithPhoneNumber(n, PH.cap);
+    }).then(function (conf) { if (PH.done !== run) return; PH.conf = conf; PH.num = n; PH.left = 60; $("phCode").value = ""; phnStep(true); }, function (e) { if (PH.done === run) phnFail(e); })
+      .then(function () { if (PH.done === run) PH.busy = false; $("phSend").disabled = false; phnTick(); });
+  }
+  function phnCheck() {
+    var c = $("phCode").value.replace(/\D/g, ""), run = PH.done, mode = PH.mode; if (PH.busy || !PH.conf) return;
+    if (c.length !== 6) { phnSay(PH_ERR["auth/missing-verification-code"]); return; }
+    PH.busy = true; phnSay(""); $("phGo").disabled = true;
+    PH.conf.confirm(c).then(function () {
+      if (PH.done === run) phnClose(true);
+      acctPaint(); if (mode !== "again") toast(mode === "add" ? "Phone number added! You can sign in with it now." : "Signed in! Your progress will follow you.");
+    }, function (e) { if (PH.done === run) phnFail(e); }).then(function () { if (PH.done === run) PH.busy = false; $("phGo").disabled = false; });
+  }
+  function phnStart(mode) { return function () { phnOpen(mode).catch(function () {}); }; }
+  $("gatePhone").addEventListener("click", phnStart("in")); $("acctPhone").addEventListener("click", phnStart("in")); $("acctPhoneAdd").addEventListener("click", phnStart("add"));
+  $("phForm").addEventListener("submit", function (e) { e.preventDefault(); phnSend(); });
+  $("phForm2").addEventListener("submit", function (e) { e.preventDefault(); phnCheck(); });
+  ["phNum", "phCc", "phCode"].forEach(function (id) { $(id).addEventListener("input", function () { phnSay(""); phnShowTo(); }); });
+  $("phBack").addEventListener("click", function () { phnStep(false); }); $("phAgain").addEventListener("click", phnSend);
+  $("phClose").addEventListener("click", function () { phnClose(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("phoneBox").hidden) { e.stopPropagation(); phnClose(false); } }, true);
+  phnPaint();
   // 2026-12-09 Yvonne: an eye button to see/check your password
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-pw-eye]"); if (!b) return; var i = $(b.getAttribute("data-pw-eye")); if (!i) return; var show = i.type === "password"; i.type = show ? "text" : "password"; b.setAttribute("aria-pressed", String(show)); b.setAttribute("aria-label", show ? "Hide password" : "Show password"); b.textContent = show ? "🙈" : "👁️"; i.focus(); });
   // ---------- APP TOUR (2026-12-09, Yvonne): after the quiz, a short skippable tour of the tabs, then Home with the Start button ----------
@@ -9798,16 +9926,19 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function hrsTxt(h) { var m = Math.round(h * 60), hh = Math.floor(m / 60), mm = m % 60; return hh + " h" + (mm ? " " + mm + " min" : ""); }
   function sleepPts(c) {
-    if (typeof c.sleepH === "number") return c.sleepH >= 8 && c.sleepH <= 13 ? 20 : c.sleepH >= 7 && c.sleepH < 8 ? 10 : 0;
+    if (typeof c.sleepH === "number") { var lo = sleepLo(); return c.sleepH >= lo && c.sleepH <= 13 ? 20 : c.sleepH >= lo - 1 && c.sleepH < lo ? 10 : 0; }
     return c.sleep === true ? 20 : 0;
   }
+  function sleepLo() { try { return wdAdult() ? 7 : 8; } catch (e) { return 8; } } // 13 to 17: 8 to 10 h, 18+: 7 to 9 h (same rule as the bedtime plan)
   function sleepTip(h) {
-    if (h == null) return "Teens need about 8 to 10 hours. Pick both times to see yours.";
+    var ad = sleepLo() === 7;
+    if (h == null) return ad ? "At 18 and up you need about 7 to 9 hours. Pick both times to see yours." : "Teens need about 8 to 10 hours. Pick both times to see yours.";
     var t = hrsTxt(h) + ". ";
     if (h > 13) return t + "Hmm, check the times? Bed time is last night, wake time is this morning.";
     if (h > 10) return t + "Lots of rest! Your growing body says thanks.";
+    if (ad && h >= 7) return t + "Right in the sweet spot (7 to 9 hours). Nice!";
     if (h >= 8) return t + "Right in the teen sweet spot (8 to 10 hours). Nice!";
-    if (h >= 7) return t + "So close! Going to bed 30 minutes earlier gets you to 8.";
+    if (h >= sleepLo() - 1) return t + "So close! Going to bed 30 minutes earlier gets you to " + sleepLo() + ".";
     if (h >= 5) return t + "A short night. Tonight, try putting your phone away a little earlier.";
     return t + "A really short night. Be kind to yourself today and try for an early night.";
   }
@@ -9851,7 +9982,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
         '<label class="tpick"><span>🌙 What time did you go to bed?</span><input type="time" id="ciBed" value="' + esc(c.bed || "") + '"></label>' +
         '<label class="tpick"><span>☀️ What time did you wake up?</span><input type="time" id="ciWake" value="' + esc(c.wake || "") + '"></label>' +
         (ls ? '<button class="pick" id="ciSame" type="button">Same as last time (' + esc(ls.bed) + ' to ' + esc(ls.wake) + ')</button>' : '') + slRowHtml() +
-      '</div><p class="ci-help' + (sh != null && sh >= 8 && sh <= 13 ? " good" : "") + '" id="ciSleepTip" aria-live="polite">' + esc(sleepTip(sh)) + '</p></div>' +
+      '</div><p class="ci-help' + (sh != null && sh >= sleepLo() && sh <= 13 ? " good" : "") + '" id="ciSleepTip" aria-live="polite">' + esc(sleepTip(sh)) + '</p></div>' +
       '<div class="ci-row"><b>Sweet treats today</b>' + ptsTag(sug, 15) + '<div class="ctl">' + sugBtns + '<small>Sweet drinks, candy, desserts, sweet snacks</small></div>' + (typeof c.sugar === "number" ? '<p class="ci-help' + (c.sugar <= 1 ? " good" : "") + '">' + TREAT_TAG[Math.min(3, c.sugar)] + '</p>' : '') + '</div>' +
       '<div class="ci-row"><b>Ate a smart swap or power plate?</b>' + ptsTag(c.food === true ? 20 : 0, 20) + '<div class="ctl">' + yn("food", "y", "lime") + yn("food", "n") + '</div></div>' +
       '<div class="ci-row"><b>Mood</b><span class="pts">just for you</span><div class="ctl">' + moodBtns + (c.mood === "tired" ? '<div class="ci-calm"><button class="cm-pill" type="button" data-calm-open="">' + calmIco("wind") + 'Stressed or worn out? Take a calm minute</button></div>' : '') + '</div></div>';
@@ -9869,7 +10000,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (CIF.d !== tk) { CIF.d = tk; CIF.i = c.saved ? rows.length : 0; }
     box.classList.add("ci-flow");
     var mv = moved(tk), extra = [
-      mv ? '<p class="ci-coach-ok">Nice, that\'s the biggest part of your day score. How did it feel?</p>' + ciChips("mfeel", [["easy", "Easy"], ["right", "Just right"], ["hard", "Hard"]]) + (c.mfeel ? '<p class="ci-help good">' + (c.mfeel === "easy" ? "Got it. I'll make the next one a little harder." : c.mfeel === "hard" ? "Thanks for telling me. I'll keep the next one gentle." : "Perfect. We keep this level.") + '</p>' : "") : '<p class="ci-coach-ok">Not yet? That\'s okay. Two easy minutes still counts.</p><div class="ci-go">' + '<button class="btn" type="button" data-ci-go="move">Do 2 easy minutes now</button><button class="btn ghost" type="button" data-ci-skip>Later</button></div>',
+      mv ? '<p class="ci-coach-ok">Nice, that\'s the biggest part of your day score. How did it feel?</p>' + ciChips("mfeel", [["easy", "Easy"], ["right", "Just right"], ["hard", "Hard"]]) + (c.mfeel ? '<p class="ci-help good">' + (c.mfeel === "easy" ? "Nice! Next time, try the harder version of one move, or add one more round." : c.mfeel === "hard" ? "Thanks for telling me. Next time it's okay to go slower and take more breaks." : "Perfect. That's the right level for you.") + '</p>' : "") : '<p class="ci-coach-ok">Not yet? That\'s okay. Two easy minutes still counts.</p><div class="ci-go">' + '<button class="btn" type="button" data-ci-go="move">Do 2 easy minutes now</button><button class="btn ghost" type="button" data-ci-skip>Later</button></div>',
       (c.water || 0) < 6 ? '<p class="ci-coach-ok">' + ((c.water || 0) ? "Good start. A glass with your next meal gets you closer to 6." : "Tap a cup for each glass. A glass now is a great start.") + '</p>' : '<p class="ci-coach-ok">6 cups. Your body thanks you.</p>',
       ciSleepX(c),
       typeof c.sugar === "number" && c.sugar >= 1 ? '<div class="ci-fu"><p class="ci-coach-ok">What did you have?</p><div class="ctl">' + CIF_TREATS.map(function (t) { return '<button class="pick" type="button" data-ci-treat="' + esc(t) + '" aria-pressed="' + (c.treat === t) + '">' + esc(t) + '</button>'; }).join("") + '</div>' +
@@ -9892,7 +10023,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function ciChips(f, L) { var c = ci(todayKey()); return '<div class="ctl ci-chips">' + L.map(function (x) { return '<button class="pick" type="button" data-ci-f="' + f + '" data-ci-fv="' + x[0] + '" aria-pressed="' + (c[f] === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div>'; }
   function ciSleepX(c) {
     var sh = sleepHrs(c.bed, c.wake); if (sh == null) return "";
-    return sh < 8 ? '<p class="ci-coach-ok">A short night. Want me to set a bedtime for tonight?</p><div class="ci-go"><button class="btn" type="button" data-ci-go="sleep">Set my bedtime</button><button class="btn ghost" type="button" data-ci-skip>Not now</button></div>' : '<p class="ci-coach-ok">Good sleep. That\'s when your body gets stronger.</p>';
+    return sh < sleepLo() ? '<p class="ci-coach-ok">A short night. Want me to set a bedtime for tonight?</p><div class="ci-go"><button class="btn" type="button" data-ci-go="sleep">Set my bedtime</button><button class="btn ghost" type="button" data-ci-skip>Not now</button></div>' : '<p class="ci-coach-ok">Good sleep. That\'s when your body gets stronger.</p>';
   }
   function ciMoodX(c) {
     if (!c.mood) return "";
@@ -9900,14 +10031,14 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       c.mood === "okay" ? ["What would make today a bit better?", [["walk", "A short walk"], ["music", "Music"], ["friend", "Talk to a friend"], ["rest", "Rest"]]] :
       ["Tired from what?", [["sleep", "Not enough sleep"], ["school", "School"], ["sport", "Sport"], ["stress", "Stress or worry"]]];
     var A = { friends: "Good friends are the best.", school: "Proud of you.", sport: "Moving lifts your mood. You know it now.", sleep: "Sleep really is a superpower.", walk: "Great idea. Even 5 minutes outside helps.", music: "Put on one song you love.", friend: "Send them a message now.", rest: "Rest is part of getting stronger.", stress: "Thanks for telling me. A calm minute can help right now.", other: "Nice. Keep doing more of that." };
-    return '<p class="ci-coach-ok">' + Q[0] + '</p>' + ciChips("mwhy", Q[1]) + (c.mwhy ? '<p class="ci-help good">' + (c.mood === "tired" && c.mwhy === "sleep" ? "Then tonight, an early bedtime is your workout." : A[c.mwhy] || "") + '</p>' : "");
+    return '<p class="ci-coach-ok">' + Q[0] + '</p>' + ciChips("mwhy", Q[1]) + (c.mwhy ? '<p class="ci-help good">' + (c.mood === "tired" ? { sleep: "Then tonight, an early bedtime is your workout.", school: "School can take a lot out of you. Take a short break before homework.", sport: "Your body worked hard. Water, food and an early night will help.", stress: A.stress }[c.mwhy] || "" : A[c.mwhy] || "") + '</p>' : "");
   }
   function ciNext(ms) { var at = CIF.i; setTimeout(function () { if (CIF.i === at) { CIF.i++; ciFlow(); } }, ms || 450); }
   $("ciRows").addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-ci-f], [data-ci-to], [data-ci-go], [data-ci-skip], [data-ci-treat], [data-ci-tfeel], [data-sugar], [data-mood], [data-ci]"); if (!b || !$("ciRows").classList.contains("ci-flow")) return;
     if (b.hasAttribute("data-ci-to")) { CIF.i = +b.getAttribute("data-ci-to"); ciFlow(); return; }
     if (b.hasAttribute("data-ci-skip")) { CIF.i++; ciFlow(); return; }
-    if (b.hasAttribute("data-ci-go")) { var g = b.getAttribute("data-ci-go"); ciEdit(function () {}); show(CI_BACK || "welcome"); setTimeout(function () { try { nvcOpen(g); } catch (er) {} }, 120); return; }
+    if (b.hasAttribute("data-ci-go")) { var g = b.getAttribute("data-ci-go"); ciEdit(function () {}); show(CI_BACK || "welcome"); setTimeout(function () { try { if (g === "sleep") calmOpen("wind"); else nvcOpen(g); } catch (er) {} }, 120); return; }
     if (b.hasAttribute("data-ci-treat")) { var t = b.getAttribute("data-ci-treat"); ciEdit(function (c) { c.treat = c.treat === t ? "" : t; c.tfeel = c.treat ? c.tfeel : ""; }); return; }
     if (b.hasAttribute("data-ci-f")) { var cf = b.getAttribute("data-ci-f"), cv = b.getAttribute("data-ci-fv"); ciEdit(function (c) { c[cf] = c[cf] === cv ? "" : cv; }); if (cf !== "mfeel") ciNext(1100); else ciNext(1100); return; }
     if (b.hasAttribute("data-ci-tfeel")) { var f = b.getAttribute("data-ci-tfeel"); ciEdit(function (c) { c.tfeel = f; }); ciNext(900); return; }
@@ -9943,9 +10074,10 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var c = S.checkins[tk], b = $("ciBed"), w = $("ciWake");
     c.bed = b ? b.value : ""; c.wake = w ? w.value : "";
     var h = sleepHrs(c.bed, c.wake);
-    if (h == null) { delete c.sleepH; c.sleep = null; } else { c.sleepH = h; c.sleep = h >= 8 && h <= 13; }
+    if (h == null) { delete c.sleepH; c.sleep = null; } else { c.sleepH = h; c.sleep = h >= sleepLo() && h <= 13; }
     c.score = ciScore(tk); save();
-    $("ciSleepTip").textContent = sleepTip(h); $("ciSleepTip").classList.toggle("good", !!(h != null && h >= 8 && h <= 13));
+    $("ciSleepTip").textContent = sleepTip(h); $("ciSleepTip").classList.toggle("good", !!(h != null && h >= sleepLo() && h <= 13));
+    var sx = document.querySelector("#ciRows.ci-flow .ci-sleep .ci-x"); if (sx) sx.innerHTML = ciSleepX(c); // the bedtime offer shows as soon as both times are in
     $("ciSleepPts").innerHTML = ptsTag(sleepPts(c), 20);
     var same = $("ciSame"); if (same && (c.bed || c.wake)) same.remove();
     ciHead();
@@ -9958,12 +10090,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function slStreak() {
     var d = new Date(), n = 0, c = S.checkins[key(d)];
     if (!(c && typeof c.sleepH === "number")) d = addDays(d, -1);
-    for (var i = 0; i < 400; i++) { c = S.checkins[key(d)]; if (c && typeof c.sleepH === "number" && c.sleepH >= 8 && c.sleepH <= 13) { n++; d = addDays(d, -1); } else break; }
+    for (var i = 0; i < 400; i++) { c = S.checkins[key(d)]; if (c && typeof c.sleepH === "number" && c.sleepH >= sleepLo() && c.sleepH <= 13) { n++; d = addDays(d, -1); } else break; }
     return n;
   }
   function slRowHtml() {
     var n = slStreak();
-    return '<div class="sl-row"><button class="btn sl-go" id="slGo" type="button">🌙 Going to sleep</button><span class="sl-streak">😴 Sleep streak: <b>' + n + '</b> ' + (n === 1 ? "night" : "nights") + ' of 8+ hours</span></div>' + (typeof wdPill === "function" ? wdPill() : '');
+    return '<div class="sl-row"><button class="btn sl-go" id="slGo" type="button">🌙 Going to sleep</button><span class="sl-streak">😴 Sleep streak: <b>' + n + '</b> ' + (n === 1 ? "night" : "nights") + ' of ' + sleepLo() + '+ hours</span></div>' + (typeof wdPill === "function" ? wdPill() : '');
   }
   function slHM(d) { var h = d.getHours(), m = d.getMinutes(); return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m; }
   function slNice(d) { try { return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); } catch (e) { return slHM(d); } }
@@ -9988,7 +10120,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (morning) {
       var n = slStreak();
       $("slTitle").textContent = "Good morning!";
-      $("slSub").innerHTML = "You slept <b>" + esc(hrsTxt(h)) + "</b>. Saved to today's check-in. " + (h >= 8 && h <= 13 ? "That's a full night. 💚" : h >= 7 ? "Almost there. Try going to bed 30 minutes earlier tonight." : "Short night. Try an earlier bedtime tonight.") + "<br>😴 Sleep streak: <b>" + n + "</b> " + (n === 1 ? "night" : "nights") + " of 8+ hours." + (typeof wdMorningList === "function" ? wdMorningList() : "");
+      $("slSub").innerHTML = "You slept <b>" + esc(hrsTxt(h)) + "</b>. Saved to today's check-in. " + (h >= sleepLo() && h <= 13 ? "That's a full night. 💚" : h >= sleepLo() - 1 ? "Almost there. Try going to bed 30 minutes earlier tonight." : "Short night. Try an earlier bedtime tonight.") + "<br>😴 Sleep streak: <b>" + n + "</b> " + (n === 1 ? "night" : "nights") + " of 8+ hours." + (typeof wdMorningList === "function" ? wdMorningList() : "");
       $("slWake").textContent = "Start my day";
     } else {
       $("slTitle").textContent = "Good night";
@@ -10012,9 +10144,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (ms > 16 * 3600000) { save(); slShow(false); renderCi(); toast("Sleep Mode was on too long, so nothing was logged. Add your times in the check-in."); return; }
     var tk = todayKey(); S.checkins[tk] = S.checkins[tk] || { water: 0, sleep: null, sugar: null, food: null, mood: "", saved: false, score: 0 };
     var c = S.checkins[tk]; c.bed = slHM(new Date(on)); c.wake = slHM(now);
-    var h = sleepHrs(c.bed, c.wake); c.sleepH = h; c.sleep = h >= 8 && h <= 13; c.score = ciScore(tk);
+    var h = sleepHrs(c.bed, c.wake); c.sleepH = h; c.sleep = h >= sleepLo() && h <= 13; c.score = ciScore(tk);
     save(); renderCi(); SL.morning = true; slPaint(true, h);
-    if (h >= 8 && h <= 13) confetti(120);
+    if (h >= sleepLo() && h <= 13) confetti(120);
   }
   function slCancel() { delete S.sleepOn; save(); slShow(false); toast("Sleep Mode off. Sleep well later!"); }
   $("ciRows").addEventListener("click", function (e) { if (e.target.closest("#slGo")) slGo(); });
@@ -10163,7 +10295,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var el = $("hdSleep"); if (!el || !S || !S.checkins) return;
     var now = new Date(), hs = [], bars = "";
     for (var i = 6; i >= 0; i--) { var c = S.checkins[key(addDays(now, -i))], h = c && typeof c.sleepH === "number" && c.sleepH > 0 && c.sleepH <= 16 ? c.sleepH : null; if (h !== null) hs.push(h);
-      bars += '<i class="' + (h === null ? 'no' : h >= 8 && h <= 10.5 ? 'ok' : '') + '" style="height:' + (h === null ? 6 : Math.max(5, Math.min(11, h) / 11 * 40)) + 'px"></i>'; }
+      bars += '<i class="' + (h === null ? 'no' : h >= sleepLo() && h <= 10.5 ? 'ok' : '') + '" style="height:' + (h === null ? 6 : Math.max(5, Math.min(11, h) / 11 * 40)) + 'px"></i>'; }
     var tc = S.checkins[todayKey()], last = tc && typeof tc.sleepH === "number" && tc.sleepH > 0 ? tc.sleepH : null, avg = hs.length ? hs.reduce(function (a, b) { return a + b; }, 0) / hs.length : 0;
     el.innerHTML = '<span class="ic" aria-hidden="true">😴</span><span class="tx"><b>' + (last !== null ? 'Last night: ' + hrsTxt(last) : '＋ Add last night\'s sleep') + '</b><small>' + (hs.length ? 'Week average ' + hrsTxt(avg) + ' (goal 8 to 10 h)' : 'Teens need 8 to 10 h a night') + '</small></span><span class="bars" aria-hidden="true">' + bars + '</span>';
     el.setAttribute("aria-label", "Your sleep week" + (hs.length ? ", average " + hrsTxt(avg) : "") + (last === null ? ". Add last night's sleep" : ""));
@@ -10430,7 +10562,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var avg = hrs.length ? hrs.reduce(function (a, b) { return a + b; }, 0) / hrs.length : 0, top = 11, H = 124;
     var h = '<div class="slw-top"><div class="stack" style="gap:2px"><div class="eyebrow">😴 Your sleep week</div><h3>' + (hrs.length ? hrsTxt(avg) + ' a night' : 'No nights saved yet') + '</h3></div><small>' + (hrs.length ? 'Average of ' + hrs.length + (hrs.length === 1 ? ' night' : ' nights') + '. Teens need 8 to 10 h.' : 'Tap a night to add your times, or use Going to sleep.') + '</small></div>';
     h += '<div class="slw-chart" role="group" aria-label="Sleep, last 7 nights. Tap a night to add or fix its times."><div class="slw-band" style="bottom:' + (8 / top * H) + 'px;height:' + (2 / top * H) + 'px"><span>8 to 10 h</span></div>' + nights.map(function (n) {
-      var ok = n.h !== null && n.h >= 8 && n.h <= 10.5, lab = SLW_DOW[n.d.getDay()] + " " + n.d.getDate();
+      var ok = n.h !== null && n.h >= sleepLo() && n.h <= 10.5, lab = SLW_DOW[n.d.getDay()] + " " + n.d.getDate();
       return '<button class="slw-b' + (n.h === null ? ' none' : ok ? ' ok' : '') + '" type="button" data-slw="' + n.k + '" aria-pressed="' + (SLW.ed === n.k) + '" aria-label="' + lab + ': ' + (n.h === null ? 'no time saved, tap to add' : hrsTxt(n.h) + ', tap to fix') + '"><i style="height:' + (n.h === null ? 22 : Math.max(6, Math.min(top, n.h) / top * H)) + 'px"></i></button>';
     }).join("") + '</div><div class="slw-days" aria-hidden="true">' + nights.map(function (n) { return '<span' + (n.today ? ' class="td"' : '') + '><b>' + (n.h === null ? '+' : (Math.round(n.h * 10) / 10) + ' h') + '</b>' + (n.today ? 'Today' : SLW_DOW[n.d.getDay()]) + '</span>'; }).join("") + '</div>';
     var bs = slwSpread(beds), ws = slwSpread(wakes), con = [];
@@ -10457,7 +10589,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (hh === null) { toast("Add both times first."); return; }
     if (hh > 16 || hh < 1) { toast("That looks off. Check the times again."); return; }
     var tk = SLW.ed; S.checkins[tk] = S.checkins[tk] || { water: 0, sleep: null, sugar: null, food: null, mood: "", saved: false, score: 0 };
-    var c = S.checkins[tk]; c.bed = bed; c.wake = wake; c.sleepH = hh; c.sleep = hh >= 8 && hh <= 13; c.score = ciScore(tk);
+    var c = S.checkins[tk]; c.bed = bed; c.wake = wake; c.sleepH = hh; c.sleep = hh >= sleepLo() && hh <= 13; c.score = ciScore(tk);
     SLW.ed = ""; save(); if (tk === todayKey() && typeof renderCi === "function") renderCi(); renderGlow(); hdSleepPaint(); toast("Saved: " + hrsTxt(hh) + " of sleep.");
   });
   $("gsGo").addEventListener("click", openCheckin);
@@ -15065,6 +15197,90 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (G.school) L.push([nvgLabel("school", G.school), "Your school balance goal", false]);
     return L;
   }
+  // MY DAY (12-25, Yvonne: "a clock for everything ... a schedule ... send notifications"): one daily timetable built from the wake-up time,
+  // the quiz workout days and the bedtime plan. Times can be changed (S.nvd.t), parts switched off (S.nvd.off). Reminders: one calendar file
+  // with every part (rings even when Novamo is closed, free), and alerts inside Novamo while it is open (S.nvd.rem; each part once a day, S.nvd.f).
+  var NVD = [
+    ["wake", "Wake up", "A glass of water first thing.", "part:water"],
+    ["breakfast", "Breakfast", "Eat something before school, even small.", "part:food"],
+    ["lunch", "Lunch", "Best plate at the canteen, or your packed lunch.", "part:food"],
+    ["snack", "After school", "A snack and a glass of water.", "part:water"],
+    ["move", "Move", "Your workout for today.", "move"],
+    ["dinner", "Dinner", "Half the plate veg, one protein.", "part:food"],
+    ["wind", "Wind down", "Phone away, lights low, 5 easy steps.", "wind"],
+    ["bed", "Sleep", "Lights out. Your body grows stronger tonight.", "wind"]
+  ];
+  NVC_IC.cal = '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>';
+  NVC_IC.bell = '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>';
+  NVC_IC.clock = '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>';
+  var NVD_BY = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
+  function nvdGet() { S.nvd = S.nvd || {}; S.nvd.t = S.nvd.t || {}; S.nvd.off = S.nvd.off || {}; return S.nvd; }
+  function nvdNice(m) { return wdNice(m); }
+  function nvdWorkDay(dt) { var d = S.answers && S.answers.days; if (!Array.isArray(d) || !d.length) return true; return d.indexOf(String(((dt || new Date()).getDay() + 6) % 7)) >= 0; }
+  function nvdDef(k) {
+    var p = null; try { p = wdPlan(); } catch (e) {}
+    var w = p ? p.wake : (wdMin((S.wind && S.wind.wake) || "") || 420);
+    return { wake: w, breakfast: w + 30, lunch: 750, snack: 960, move: 1050, dinner: 1140, wind: p ? p.start : 1290, bed: p ? p.bed : 1320 }[k];
+  }
+  function nvdT(k) { var v = nvdGet().t[k]; v = (k === "wake" || k === "wind" || k === "bed") ? null : wdMin(v); if (v === null || v === undefined) v = nvdDef(k); return ((v % 1440) + 1440) % 1440; }
+  function nvdList(dt) {
+    var o = nvdGet().off, work = nvdWorkDay(dt);
+    return NVD.filter(function (r) { return !o[r[0]] && (r[0] !== "move" || work); }).map(function (r) { return { k: r[0], t: nvdT(r[0]), name: r[1], tip: r[2], go: r[3] }; }).sort(function (a, b) { return a.t - b.t; });
+  }
+  function nvdNext() { var d = new Date(), n = d.getHours() * 60 + d.getMinutes(), L = nvdList(); return L.filter(function (x) { return x.t >= n; })[0] || null; }
+  function nvdPanel() {
+    var G = nvdGet(), d = new Date(), n = d.getHours() * 60 + d.getMinutes(), nx = nvdNext(), work = nvdWorkDay();
+    var rows = NVD.map(function (r) { return { k: r[0], t: nvdT(r[0]), name: r[1], tip: r[2] }; }).sort(function (a, b) { return a.t - b.t; }).map(function (x) {
+      var off = !!G.off[x.k] || (x.k === "move" && !work), fixed = x.k === "wake" || x.k === "wind" || x.k === "bed", now = nx && nx.k === x.k;
+      return '<li class="nvd-r' + (off ? " off" : "") + (now ? " now" : "") + (x.t < n && !off ? " past" : "") + '">' +
+        (fixed ? '<button class="nvd-tm" type="button" data-nvc-do="wind" aria-label="Change in your bedtime plan">' + nvdNice(x.t) + '</button>' : '<input class="nvd-tm" type="time" data-nvd-t="' + x.k + '" value="' + wdHM(x.t) + '" aria-label="' + x.name + ' time">') +
+        '<span class="nvd-tx"><b>' + x.name + (now ? ' <span class="nvc-tag">Next</span>' : "") + '</b><small>' + (x.k === "move" && !work ? "Day off you picked in your quiz." : x.tip) + '</small></span>' +
+        (x.k === "move" && !work ? "" : '<button class="nvd-sw" type="button" data-nvc-do="dsw:' + x.k + '" role="switch" aria-checked="' + !G.off[x.k] + '" aria-label="' + x.name + ' on or off"><i></i></button>') + '</li>';
+    }).join("");
+    return '<div class="nvc-t w"><div class="lab">Today' + (nx ? ' · next: ' + esc(nx.name) + ' at ' + nvdNice(nx.t) : "") + '</div><ul class="nvd-l">' + rows + '</ul>' +
+      '<p>Tap a time to change it. Wake up and bedtime come from your <button class="wd-link" type="button" data-nvc-do="wind">bedtime plan</button>' + (S.answers && Array.isArray(S.answers.days) && S.answers.days.length ? ", workouts go on the days you picked in your quiz." : ".") + '</p></div>' +
+      '<div class="nvc-t w"><div class="lab">Reminders</div><div class="name">Get a ping at each time</div>' +
+      '<p><b>Calendar:</b> rings on your phone or laptop even when Novamo is closed. <b>In the app:</b> only while Novamo is open in a tab.</p><div class="nvd-b">' +
+      nvcBtn("Add my day to my calendar", "dics", "", "cal") + nvcBtn(G.rem ? "In-app reminders on" : "Remind me in the app", "drem", "gh", G.rem ? "check" : "bell") + '</div>' +
+      '<p class="nvd-fine">The calendar file is made on your phone. Nothing is sent to us. If you change a time, add it again and delete the old one.</p></div>';
+  }
+  function nvdIcs() {
+    var L = NVD.filter(function (r) { return !nvdGet().off[r[0]]; }), now = new Date(), days = S.answers && Array.isArray(S.answers.days) && S.answers.days.length && S.answers.days.length < 7 ? S.answers.days.map(function (x) { return NVD_BY[+x]; }).filter(Boolean) : null;
+    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Novamo//My day//EN"];
+    L.forEach(function (r) {
+      var t = nvdT(r[0]), a = new Date(); a.setHours(0, 0, 0, 0); a.setMinutes(t); if (r[0] === "move" && days) for (var i = 0; i < 7 && days.indexOf(NVD_BY[(a.getDay() + 6) % 7]) < 0; i++) a.setDate(a.getDate() + 1); var b = new Date(a.getTime() + 15 * 60000);
+      ics.push("BEGIN:VEVENT", "UID:novamo-day-" + r[0] + "-" + now.getTime() + "@novamo-app.github.io", "DTSTAMP:" + wdStamp(now), "DTSTART:" + wdStamp(a), "DTEND:" + wdStamp(b),
+        (r[0] === "move" && days ? "RRULE:FREQ=WEEKLY;BYDAY=" + days.join(",") : "RRULE:FREQ=DAILY"), "SUMMARY:Novamo: " + r[1], "DESCRIPTION:" + r[2].replace(/,/g, "\\,") + " https://novamo-app.github.io/",
+        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + r[1], "TRIGGER:PT0M", "END:VALARM", "END:VEVENT");
+    });
+    ics.push("END:VCALENDAR");
+    try { var u = URL.createObjectURL(new Blob([ics.join("\r\n")], { type: "text/calendar" })), l = document.createElement("a"); l.href = u; l.download = "novamo-my-day.ics"; document.body.appendChild(l); l.click(); setTimeout(function () { URL.revokeObjectURL(u); l.remove(); }, 4000); toast("Open the file to add your day to your calendar"); } catch (er) { toast("Could not make the file here. Try on another browser."); }
+  }
+  function nvdRem() {
+    var G = nvdGet();
+    if (G.rem) { G.rem = 0; save(); toast("In-app reminders off"); nvcPaint(); return; }
+    G.rem = 1; save();
+    if (typeof Notification === "undefined" || Notification.permission === "granted") { toast("Done. I'll remind you while Novamo is open."); nvcPaint(); return; }
+    try { Promise.resolve(Notification.requestPermission()).then(function (r) { toast(r === "granted" ? "Done. I'll remind you while Novamo is open." : "Alerts are blocked, so I'll show a note in the app."); nvcPaint(); }); } catch (er) { nvcPaint(); }
+  }
+  function nvdCheck() {
+    if (!S || !S.nvd || !S.nvd.rem || typeof todayKey !== "function") return;
+    var G = S.nvd, d = new Date(), n = d.getHours() * 60 + d.getMinutes(), tk = todayKey(); G.f = G.f && G.f.d === tk ? G.f : { d: tk };
+    var due = nvdList().filter(function (x) { return n >= x.t && n - x.t <= 10 && !G.f[x.k] && !(x.k === "wind" && S.wind && S.wind.ntf); })[0]; // the wind-down plan has its own reminder
+    if (!due) return; G.f[due.k] = 1; save();
+    try { if (typeof Notification !== "undefined" && Notification.permission === "granted" && document.hidden) { var nt = new Notification("Novamo: " + due.name, { body: due.tip, tag: "novamo-day" }); nt.onclick = function () { window.focus(); nvdGo(due.go); nt.close(); }; return; } } catch (er) {}
+    nvdBan(due);
+  }
+  function nvdGo(g) { try { if (g.indexOf("part:") === 0) { show("welcome"); nvcOpen(g.slice(5)); } else if (g === "wind") calmOpen("wind"); else { show("welcome"); nvcOpen("move"); } } catch (er) {} }
+  function nvdBan(x) {
+    var b = $("nvdBan");
+    if (!b) { b = document.createElement("div"); b.id = "nvdBan"; b.className = "wd-ban"; b.setAttribute("role", "status"); document.body.appendChild(b);
+      b.addEventListener("click", function (e) { var g = e.target.closest("[data-nvd-go]"); if (g) { b.hidden = true; nvdGo(g.getAttribute("data-nvd-go")); return; } if (e.target.closest("[data-nvd-x]")) b.hidden = true; }); }
+    b.innerHTML = '<span class="ic">' + calmIco("clock") + '</span><span><b>' + esc(x.name) + ' · ' + nvdNice(x.t) + '</b><small>' + esc(x.tip) + '</small></span><button class="cm-btn" type="button" data-nvd-go="' + x.go + '">Go</button><button class="cm-x" type="button" data-nvd-x aria-label="Later">' + calmIco("x") + '</button>'; b.hidden = false;
+  }
+  setInterval(nvdCheck, 30000); setTimeout(nvdCheck, 3000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) nvdCheck(); });
+  document.addEventListener("change", function (e) { var t = e.target; if (!t || !t.hasAttribute || !t.hasAttribute("data-nvd-t")) return; var m = wdMin(t.value); if (m === null) return; nvdGet().t[t.getAttribute("data-nvd-t")] = wdHM(m); if (S.nvd.f) delete S.nvd.f[t.getAttribute("data-nvd-t")]; save(); toast("Time changed"); nvcPaint(); });
   // KIND SELF-TALK (plan step 10): swap a harsh thought for a kind, true one. Rotates with "Another one".
   var NVK = [["I'm so lazy.", "I'm tired today. A 5-minute start still counts."], ["I'll never be fit.", "Every workout makes me a little stronger than last week."], ["I ruined it, I ate junk.", "One meal doesn't undo my week. Next plate, back on track."], ["Everyone is better than me.", "I'm only racing the me from last month."], ["I missed 3 days, why bother.", "Coming back is the real skill. Today is day one again."], ["My body looks wrong.", "My body carries me all day. I'll treat it well."], ["I'm bad at sports.", "Skills are learned. I'm still learning."]], NVK_I = Math.floor(Math.random() * 7);
   function nvkTile() { var k = NVK[NVK_I % NVK.length]; return '<div class="nvc-t w"><div class="lab">Kind self-talk</div><p class="nvk-old">' + esc(k[0]) + '</p><div class="name">' + esc(k[1]) + '</div><p>Talk to yourself like you\'d talk to a friend.</p>' + nvcBtn("Another one", "kind", "gh") + '</div>'; }
@@ -15303,6 +15519,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       '<div class="nvc-t w"><div class="lab">How it works</div><p>Pick what kind of day it is. Your workout, food and sleep tips change to fit. Sick day and festival last today only; exam week and holiday last 7 days. This stays on your phone.</p></div>';
     if (k === "week") return nvwPanel();
     if (k === "goals") return nvgPanel();
+    if (k === "day") return nvdPanel();
     if (k === "month") return nvmoPanel();
     if (k === "measure") return nvmePanel();
     if (k === "ideas") return nviPanel();
@@ -15358,7 +15575,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     }
     // all of today (laptop default + tap on the centre)
     var W7 = nvwSpan(6, 0);
-    return '<button class="nvc-t w nvc-wk" type="button" data-nvc-open="week"><div class="lab">Your week</div><div class="val">' + W7.moved + '<small>of 7 days moved</small></div><p>Wins, what changed, and next week\'s aim.</p></button>' + '<button class="nvc-t" type="button" data-nvc-open="progress"><div class="lab">Your progress</div><div class="val">' + d.st + '<small>' + (d.st === 1 ? "day" : "days") + ' streak</small></div><p>' + ((function () { try { var b = nvcBetter().L[0]; return b ? b.replace(/<\/?mark>/g, "") : ""; } catch (e) { return ""; } })() || 'Who you\'re becoming, badges, friends, map.') + '</p></button>' + '<button class="nvc-t" type="button" data-nvc-open="goals"><div class="lab">My goals</div><div class="val">' + Object.keys(nvgGet()).filter(function (x) { return ["sleep", "mood", "skill", "school"].indexOf(x) >= 0; }).length + '<small>/4 set</small></div><p>Sleep, mood, a skill, school.</p></button>' + NVC_P.filter(function (x) { return x[0] !== "coach"; }).map(function (x) { var pk = nvcPeek(x[0], d); return '<button class="nvc-t' + (x[0] === "coach" ? " w" : "") + '" type="button" data-nvc-open="' + x[0] + '"><div class="lab">' + x[1] + ' ' + tag(d.done[x[0]]) + '</div><div class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></div><p>' + esc(pk[2]) + '</p></button>'; }).join("") + '<div class="nvc-t w"><div class="lab">Help make Novamo better</div><p>Something wrong, or an idea? Tell the team.</p>' + nvcBtn("Send feedback", "fb", "gh") + '</div>';
+    return '<button class="nvc-t w nvc-wk" type="button" data-nvc-open="week"><div class="lab">Your week</div><div class="val">' + W7.moved + '<small>of 7 days moved</small></div><p>Wins, what changed, and next week\'s aim.</p></button>' + '<button class="nvc-t" type="button" data-nvc-open="progress"><div class="lab">Your progress</div><div class="val">' + d.st + '<small>' + (d.st === 1 ? "day" : "days") + ' streak</small></div><p>' + ((function () { try { var b = nvcBetter().L[0]; return b ? b.replace(/<\/?mark>/g, "") : ""; } catch (e) { return ""; } })() || 'Who you\'re becoming, badges, friends, map.') + '</p></button>' + (function () { var nx = null; try { nx = nvdNext(); } catch (e) {} return '<button class="nvc-t" type="button" data-nvc-open="day"><div class="lab">My day</div><div class="val nvd-v">' + (nx ? esc(nvdNice(nx.t)) : "Done") + '</div><p>' + (nx ? "Next: " + esc(nx.name) + ". Your times and reminders." : "That's today. Your times and reminders.") + '</p></button>'; })() + '<button class="nvc-t" type="button" data-nvc-open="goals"><div class="lab">My goals</div><div class="val">' + Object.keys(nvgGet()).filter(function (x) { return ["sleep", "mood", "skill", "school"].indexOf(x) >= 0; }).length + '<small>/4 set</small></div><p>Sleep, mood, a skill, school.</p></button>' + NVC_P.filter(function (x) { return x[0] !== "coach"; }).map(function (x) { var pk = nvcPeek(x[0], d); return '<button class="nvc-t' + (x[0] === "coach" ? " w" : "") + '" type="button" data-nvc-open="' + x[0] + '"><div class="lab">' + x[1] + ' ' + tag(d.done[x[0]]) + '</div><div class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></div><p>' + esc(pk[2]) + '</p></button>'; }).join("") + '<div class="nvc-t w"><div class="lab">Help make Novamo better</div><p>Something wrong, or an idea? Tell the team.</p>' + nvcBtn("Send feedback", "fb", "gh") + '</div>';
   }
   function nvcCore(k, d) {
     var pk = nvcPeek(k, d), all = !k;
@@ -15366,7 +15583,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function nvcZoomHtml(k, d) {
     if (k === "all") k = "";
-    var nm = k === "mode" ? "What kind of day?" : k === "week" ? "Your week" : k === "goals" ? "My goals" : k === "month" ? "Your month" : k === "measure" ? "How to measure" : k === "ideas" ? "Food ideas" : k === "progress" ? "Your progress" : k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
+    var nm = k === "mode" ? "What kind of day?" : k === "week" ? "Your week" : k === "goals" ? "My goals" : k === "day" ? "My day" : k === "month" ? "Your month" : k === "measure" ? "How to measure" : k === "ideas" ? "Food ideas" : k === "progress" ? "Your progress" : k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
     return '<div class="nvc-zh"><button class="nvc-back' + (k ? "" : " nvc-ph") + '" type="button" data-nvc-back>' + nvcI("back") + (k ? "Ring" : "Back") + '</button><h3>' + nm + '</h3></div><div class="nvc-bento">' + nvcPanel(k, d) + '</div>';
   }
   function nvcBuild() {
@@ -15537,6 +15754,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     [/what (should|can|do) i eat|what'?s for (breakfast|lunch|dinner)|meal ideas?|food ideas?|吃什么|makan apa/i, "Here's today's menu, with a pick for right now.", "part:food"],
     [/how am i doing|my progress|what got better|am i improving|我的进步|进步了吗|kemajuan/i, "Here's what got better.", "part:progress"],
     [/^(let'?s |i want to |i wanna |start (a |my )?)?(work ?out|exercise|train)( now)?[.!]*$|start (my |a )?workout|开始运动|我要运动|我想运动|\bsenaman\b/i, "Let's go. Here's today's workout.", "do:move"],
+    [/\b(my (day|schedule|timetable|routine)|schedule|timetable|remind(er|ers)?|alarm|what time)\b|时间表|日程|提醒我|jadual|peringatan/i, "Here's your day, with times. I can remind you too.", "do:dopen"],
     [/^(check ?in|签到|打卡)[.!]*$/i, "Check-in time. 10 seconds.", "do:ci"]
   ];
   // Is this short message about how *I* feel right now (act on it), or a real question (AI)? From the teen-test thread.
@@ -15644,6 +15862,10 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a && a.indexOf("g:") === 0) { var gp = a.split(":"); S.nvg = S.nvg || {}; if (S.nvg[gp[1]] === gp[2]) delete S.nvg[gp[1]]; else { S.nvg[gp[1]] = gp[2]; if (gp[1] === "sleep") { try { if (wdRange().indexOf(+gp[2]) >= 0) { S.wind = S.wind || {}; S.wind.hrs = +gp[2]; } } catch (er) {} } } save(); nvcPaint(); }
     else if (a === "gdone") { S.nvg = S.nvg || {}; S.nvg.skillDone = S.nvg.skillDone || {}; S.nvg.skillDone[S.nvg.skill] = todayKey(); save(); toast("You did it! That's a real win."); nvcPaint(); }
     else if (a === "gopen") nvcOpen("goals");
+    else if (a === "dopen") nvcOpen("day");
+    else if (a === "dics") nvdIcs();
+    else if (a === "drem") nvdRem();
+    else if (a && a.indexOf("dsw:") === 0) { var dk = a.slice(4), dg = nvdGet(); if (dg.off[dk]) delete dg.off[dk]; else dg.off[dk] = 1; save(); nvcPaint(); }
     else if (a === "fsk") { S.fsk = S.fsk || {}; S.fsk[nvfSkill()[0]] = todayKey(); save(); toast("Nice. That's a real food skill."); nvcPaint(); }
     else if (a === "modeopen") nvcOpen("mode", $("nvcMode"));
     else if (a === "me") nvcOpen("progress");
