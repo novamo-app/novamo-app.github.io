@@ -421,6 +421,14 @@ body.nvf .res-coach { margin: 12px 0 4px; padding: 12px 14px; border-radius: 14p
 body.nvf.nvo-focus #moveGoal #todayDate, body.nvf.nvo-focus #moveGoal #todayTitle, body.nvf.nvo-focus #moveGoal .mis-pts, body.nvf.nvo-focus #moveGoal .goal-bolt, body.nvf.nvo-focus #moveGoal .mis-how, body.nvf.nvo-focus #moveGoal #mgSub { display: none !important; }
 @media (max-width: 480px) { #nvc .nvc-fold > summary span { display: none; } }
 #nvc .nvc-node { z-index: 3; } #nvc .nvc-node em { background: #fff; padding: 0 4px; border-radius: 4px; } /* label sits on top of the ring line (teen tests 12-25) */
+#nvc .nvc-ask .nvc-mic { background: #fff; color: #0B1220; box-shadow: inset 0 0 0 1px #DDDDE3; margin-right: 6px; } #nvc .nvc-ask .nvc-mic.on { background: #D4FF3A; animation: nvcMic 1s ease-in-out infinite; } @keyframes nvcMic { 50% { box-shadow: 0 0 0 6px rgba(212,255,58,.45); } } @media (prefers-reduced-motion: reduce) { #nvc .nvc-ask .nvc-mic.on { animation: none; } }
+#nvc .nvf-top { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; } #nvc .nvf-fuel { flex: 1; min-width: 180px; }
+#nvc .nvf-bar { height: 8px; border-radius: 99px; background: #E7E9E1; overflow: hidden; margin: 6px 0; } #nvc .nvf-bar i { display: block; height: 100%; background: #D4FF3A; border-radius: 99px; }
+#nvc .nvf-day .nvc-list li span { color: #5B636E; font-size: .85em; margin-left: auto; } #nvc .nvf-q { font-weight: 600; margin: 10px 0 6px; }
+#nvc .nvf-sm { font-size: .82rem; color: #5B636E; margin: 8px 0 0; } #nvc .nvf-link { background: none; border: 0; padding: 0; font: inherit; color: #0B1220; text-decoration: underline; cursor: pointer; }
+#nvc .nvf-add input { width: 100%; box-sizing: border-box; margin: 8px 0; padding: 12px 14px; border: 1px solid #DDDDE3; border-radius: 12px; font: inherit; font-size: 16px; background: #fff; }
+#nvc .nvf-res { margin-top: 10px; padding: 12px; border-radius: 14px; background: #F6F7F1; } #nvc .nvf-res p { margin: 4px 0 8px; }
+.care-tell h3 { margin-top: 0; } .care-tell .btn { width: 100%; margin-top: 6px; }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -12495,7 +12503,17 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function careKind(txt) { var m = ""; try { m = careMore(txt); } catch (e) {} if (m === "urgent" || ggHas(txt, GG_URGENT)) return "urgent"; return ggHas(txt, GG_CARE) ? "food" : ggHas(txt, CARE_LOW) ? "low" : ggHas(txt, CARE_PAIN) ? "pain" : m; }
   var CARE_PAIN_HTML = '<div class="card gg-care"><h3>Let\'s protect that 💛</h3><p>Stop any move that hurts. Rest the sore part, and a cold pack for 15 minutes can help. Tell a parent. If it is swollen, you can\'t put weight on it, or it still hurts after 2 to 3 days, see a doctor or physio.</p><p>You can still keep your streak: an Easy day gives you gentle moves that skip the hurt part.</p></div>';
   var CARE_LOW_HTML = '<div class="card gg-care"><h3>You matter 💛</h3><p>Feeling low for a long time is not your fault, and you don\'t have to carry it alone. Please talk to someone you trust today: a parent, teacher or school counselor.</p><p>You can also talk to someone right now. Malaysia: Talian HEAL 15555 or Befrienders 03-7627 2929. USA: call or text 988. Other countries: <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></p></div>';
-  function careHtml(k) { return k === "urgent" ? GG_HELP : k === "food" ? GG_CARE_HTML : k === "low" ? CARE_LOW_HTML : k === "pain" ? CARE_PAIN_HTML : ""; }
+  // 12-25 Yvonne picked "help them find a trusted adult": helplines first, then a button that opens the phone's share
+  // sheet with a short message the teen can change. The app sends nothing itself, and never puts what they typed in it.
+  var CARE_TELL_MSG = "Hi, I'm having a hard time and I'd like to talk to you. Can we talk today?";
+  var CARE_TELL = '<div class="card care-tell"><h3>Help me tell an adult I trust</h3><p>Pick someone you feel safe with: a teacher, school counsellor, relative or a friend\'s parent. I\'ll write a short message, and you choose who gets it. You can change the words first.</p><button class="btn" type="button" data-care-tell>Write the message</button></div>';
+  function careTell() {
+    var m = CARE_TELL_MSG;
+    if (navigator.share) { navigator.share({ text: m }).catch(function () {}); return; }
+    try { navigator.clipboard.writeText(m).then(function () { toast("Message copied. Paste it in a chat with someone you trust."); }, function () { prompt("Copy this message:", m); }); } catch (e) { prompt("Copy this message:", m); }
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-care-tell]")) careTell(); });
+  function careHtml(k) { return k === "urgent" ? GG_HELP + CARE_TELL : k === "food" ? GG_CARE_HTML + CARE_TELL : k === "low" ? CARE_LOW_HTML + CARE_TELL : k === "pain" ? CARE_PAIN_HTML : ""; }
   function careShow(k, extra) {
     if (!careHtml(k)) return;
     var o = $("careSheet");
@@ -12580,6 +12598,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var hits = ggSearch(txt, band), good = hits.length && (hits[0].s >= 4 || (hits[0].cov >= 0.5 && hits[0].s >= 3));
     ggF.last = txt; ggF.lastHits = hits;
     var h = careHtml(ck);
+    if (urgent) good = false; // never show "closest answers" (like toe touches) under a serious message
     if (good) {
       h += '<div class="eyebrow">Closest answers</div>' + hits.filter(function (x, i) { return i === 0 || x.s >= Math.max(2.5, hits[0].s * 0.6); }).map(function (x) { return ggCard(x.e, true); }).join("");
       if (!urgent) h += '<div class="card gg-miss"><span>Not quite what you asked?</span><button class="btn ghost" id="ggSend" type="button">Send my question to our researchers</button></div>';
@@ -13825,12 +13844,14 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // Teen safety (12-25): a teen who is already slim never gets a weight-loss plan. Below the middle of the
   // WHO BMI-for-age curve, or aiming under the -1 SD line, "Lose fat" becomes strong & toned (no target weight);
   // under the healthy range it becomes the gain plan, with a note to check with a parent or doctor.
+  var CO_SAFE_TONED = "I want to be honest with you, because I care about you. Your weight is already in the healthy range for your age and height, so you don't need to lose any. Your body is still growing and needs food to do it. What will help now is muscle: you'll feel stronger and look more toned. Let's build that together. If you often feel bad about your body, please talk to a parent or another adult you trust. You don't have to carry that alone.";
+  var CO_SAFE_GAIN = "I want to be honest with you, because I care about you. Your weight is a little under the healthy range for your age and height, so losing more could hurt you. Your body needs more fuel to grow, not less. Let's eat enough and build strength together, and please show this plan to a parent or a doctor. They can check it properly.";
   function coSafeGoal() {
     var g = CB.goal; if (!g || !coTeen()) return;
     var w = coNow("w"), rg = coRange(), h = +CB.h / 100; if (!w || !rg || !h) return;
     var z = coZ(coSex(), coAge(), w / (h * h)), t = +g.target || 0;
-    if (w < rg.lo && g.type !== "gain") { g.type = "gain"; g.target = null; g.safe = "gain"; coSave(); }
-    else if (g.type === "fat" && (z < 0 || (t && t < rg.soft))) { g.type = "muscle"; g.target = null; g.safe = "toned"; coSave(); }
+    if (w < rg.lo && g.type !== "gain") { g.type = "gain"; g.target = null; g.safe = "gain"; coSave(); try { toast("Your plan changed to grow strong. Open Goal coach to see why."); } catch (e) {} }
+    else if (g.type === "fat" && (z < 0 || (t && t < rg.soft))) { g.type = "muscle"; g.target = null; g.safe = "toned"; coSave(); try { toast("No weight to lose: your plan builds strength. Open Goal coach to see why."); } catch (e) {} }
   }
   function coWeek(now) {
     try { coSafeGoal(); } catch (e) {}
@@ -13987,8 +14008,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function coGoalCheck() {
     var g = CB.goal, rg = coRange(), w = coNow("w"); if (!g || !rg) return "";
     var t = +g.target, out = "";
-    if (g.safe === "toned" && g.type === "muscle") return '<div class="co-tip"><b>You\'re already in a great range, so we build strength.</b> No weight to lose: your plan works on getting stronger and more toned, with food that keeps your energy up while you grow.</div>';
-    if (g.safe === "gain" && g.type === "gain") return '<div class="co-tip"><b>Your weight is a little under the healthy range for your age and height, so your plan helps you grow strong.</b> Eat enough, build strength, and please check this plan with a parent or doctor.</div>';
+    if (g.safe === "toned" && g.type === "muscle") return '<div class="co-tip"><b>No weight to lose: we build strength.</b> ' + esc(CO_SAFE_TONED) + '</div>';
+    if (g.safe === "gain" && g.type === "gain") return '<div class="co-tip"><b>Your plan helps you grow strong.</b> ' + esc(CO_SAFE_GAIN) + '</div>';
     if (t && t < rg.lo) out = '<div class="co-tip">🌱 <b>' + t + ' kg is under the healthy range for your age and height</b> (starts at about ' + r1(rg.lo) + ' kg). Let\'s go for <b>strong & toned</b> instead: fat % down, muscle up. That changes how you look more than the scale does 💪<div class="co-row" style="margin-top:8px"><button class="btn" type="button" id="coToned">Make it a toned goal</button></div><p class="co-sub" style="margin:8px 0 0">👨‍👩‍👧 Show this plan to a parent or your doctor too.</p></div>';
     else if (t && t < rg.soft && g.type === "fat") out = '<div class="co-tip">💡 ' + t + ' kg is at the low end for your height. Great news: you can look leaner by building muscle and dropping fat %, without chasing the scale. Your plan focuses on <b>fat % and waist</b> first.</div>';
     if (w && t && Math.abs(t - w) >= 6) out += '<div class="co-tip">👨‍👩‍👧 Big goal! Show this plan to a parent or doctor so they can cheer you on.</div>';
@@ -14453,7 +14474,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // Members' Home opens with a short big-word story (once a day), then a ring of today's parts around your score.
   // Hover (laptop) or hold + slide (phone) peeks a part in the centre; tap opens its tiles, which start the real feature.
   // Uses existing data only (check-ins, days, water, calm log, goal coach). New key: S.nvcIntro (day the story last played).
-  var NVC_IC = {
+  var NVC_IC = { camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
     dumbbell: '<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
     utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
@@ -14811,7 +14832,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var easy = d.rd && d.rd.lv === "easy" ? " Easy day today, because " + esc(d.rd.why) + "." : "", x = nvcCtx(d);
     if (x.short && d.next === "move") easy += /slept/.test(easy) ? " Go to bed early tonight." : " You slept under 7 hours, so keep it easy and go to bed early tonight.";
     if (x.missed && d.next === "move") md += "You missed yesterday. No doubling up, just today's workout. ";
-    var L = { checkin: x.hm >= 1230 ? "Next up: <mark>check in</mark>. How was today? It takes 10 seconds." : "Next up: <mark>check in</mark>. It takes 10 seconds and sets today's workout.", sleep: "Next up: <mark>add last night's sleep</mark>, so I can plan your day.", food: x.meal ? (nvcMealIdea(x.meal) ? (x.meal === "snack" ? "Snack time. <mark>My pick</mark>: " : "It's " + x.meal + " time. <mark>My pick</mark>: ") + esc(nvcMealIdea(x.meal, true)) + "." : "It's " + x.meal + " time. <mark>A good plate</mark>: half veg, a palm of protein, a fist of rice.") : "Next up: <mark>a good plate</mark>. Half veg, a palm of protein, a fist of rice.", water: (x.post ? "Nice workout. <mark>Drink a glass of water</mark> now to refill. " : x.morn ? "Good morning. <mark>Start with a glass of water</mark>, your body is dry after sleep. " : x.thirsty ? "You're behind on water today. <mark>Drink a glass now</mark>. " : "Next up: <mark>a glass of water</mark>. ") + d.cups + " of " + d.cupG + " so far.", move: "Next up: <mark>" + (d.td ? esc(d.wn.toLowerCase()) + "</mark>, " + d.g + " minutes" : "your " + d.g + "-minute workout</mark>") + ". Start the first move and the rest gets easier.", calm: x.late ? "It's nearly bedtime. <mark>Wind down</mark>: phone away, lights low, one calm minute." : x.tired ? "You said you're tired. <mark>One calm minute</mark> first, then an easy workout." : x.exam ? "Study break. <mark>One calm minute</mark> between study blocks helps you remember more." : "Next up: <mark>one calm minute</mark>. Slow breathing helps before tests and games." };
+    // 12-25 (idea from 蚂蚁阿福): the coach remembers yesterday's check-in and follows up. Device only.
+    var yc = (S.checkins || {})[key(addDays(new Date(), -1))] || null, fu = "";
+    if (yc && !d.done.checkin) fu = yc.sore === "pain" ? "Yesterday something hurt. <mark>How is it today?</mark> Tell me in your check-in." : yc.mood === "tired" ? "You were tired yesterday. <mark>Better today?</mark> Check in and I'll set today's workout." : yc.sore === "very" ? "Your muscles were very sore yesterday. <mark>Feeling better?</mark> Check in and I'll pick the right workout." : yc.mood === "great" ? "You felt great yesterday. <mark>Let's keep it going.</mark> Check in, 10 seconds." : "";
+    if (yc && d.done.checkin && d.next && (yc.mood === "tired" || yc.sore === "very" || yc.sore === "pain") && d.c.mood !== "tired" && d.c.sore !== "pain" && d.c.sore !== "very") md = "Glad you feel better than yesterday. " + md;
+    var L = { checkin: fu ? fu : x.hm >= 1230 ? "Next up: <mark>check in</mark>. How was today? It takes 10 seconds." : "Next up: <mark>check in</mark>. It takes 10 seconds and sets today's workout.", sleep: "Next up: <mark>add last night's sleep</mark>, so I can plan your day.", food: x.meal ? (nvcMealIdea(x.meal) ? (x.meal === "snack" ? "Snack time. <mark>My pick</mark>: " : "It's " + x.meal + " time. <mark>My pick</mark>: ") + esc(nvcMealIdea(x.meal, true)) + "." : "It's " + x.meal + " time. <mark>A good plate</mark>: half veg, a palm of protein, a fist of rice.") : "Next up: <mark>a good plate</mark>. Half veg, a palm of protein, a fist of rice.", water: (x.post ? "Nice workout. <mark>Drink a glass of water</mark> now to refill. " : x.morn ? "Good morning. <mark>Start with a glass of water</mark>, your body is dry after sleep. " : x.thirsty ? "You're behind on water today. <mark>Drink a glass now</mark>. " : "Next up: <mark>a glass of water</mark>. ") + d.cups + " of " + d.cupG + " so far.", move: "Next up: <mark>" + (d.td ? esc(d.wn.toLowerCase()) + "</mark>, " + d.g + " minutes" : "your " + d.g + "-minute workout</mark>") + ". Start the first move and the rest gets easier.", calm: x.late ? "It's nearly bedtime. <mark>Wind down</mark>: phone away, lights low, one calm minute." : x.tired ? "You said you're tired. <mark>One calm minute</mark> first, then an easy workout." : x.exam ? "Study break. <mark>One calm minute</mark> between study blocks helps you remember more." : "Next up: <mark>one calm minute</mark>. Slow breathing helps before tests and games." };
     return md + (L[d.next] || "") + easy;
   }
   function nvcWeek() {
@@ -14825,6 +14850,102 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       h += '<div><span class="' + (v === null ? "no" : v >= 8 ? "hit" : "") + '" style="height:' + (v === null ? 4 : Math.max(6, Math.min(11, v) / 11 * 56)) + 'px"></span>' + D[dd.getDay()] + '</div>'; }
     return '<div class="nvc-bars" aria-hidden="true">' + h + '</div>';
   }
+  // 12-25 (Yvonne, after 蚂蚁阿福): log meals by plate photo or by typing; food score; calories still to eat.
+  // Calories are a target to reach, never below the teen minimum (coFuel), no red, no "over". Hidden after any
+  // food-worry message (S.fuelOff) or by the teen. Photos go to the coach server once and are never stored.
+  var NVF_MEALS = ["breakfast", "lunch", "snack", "dinner"], NVF_SHARE = { breakfast: 0.25, lunch: 0.35, snack: 0.1, dinner: 0.3 };
+  function nvfM() { if (!S.meal || S.meal.d !== todayKey()) S.meal = { d: todayKey(), ate: {} }; S.meal.ate = S.meal.ate || {}; S.meal.log = S.meal.log || []; return S.meal; }
+  function nvfTarget() {
+    var f = null; try { f = coFuel(); } catch (e) {}
+    if (f && f.kcal) return { k: f.kcal, own: true };
+    var a = 0, sx = ""; try { a = coAge(); sx = coSex(); } catch (e) {}
+    return { k: !a || a < 19 ? (sx === "boy" ? 2400 : 2000) : (sx === "boy" ? 2200 : 1800), own: false };
+  }
+  function nvfSize(m, sz) { return Math.round(nvfTarget().k * (NVF_SHARE[m] || 0.25) * ([0, 0.7, 1, 1.3][sz] || 1) / 50) * 50; }
+  function nvfName(m) { return m.charAt(0).toUpperCase() + m.slice(1); }
+  function nvfEaten() {
+    var M = nvfM(), t = 0; NVF_MEALS.forEach(function (m) { var l = M.log.filter(function (x) { return x.m === m; }); if (l.length) l.forEach(function (x) { t += +x.kc || 0; }); else if (M.ate[m]) t += nvfSize(m, 2); }); return t;
+  }
+  function nvfScore(d) {
+    var M = nvfM(), has = function (m) { return M.ate[m] || M.log.some(function (x) { return x.m === m; }); }, n = 0;
+    ["breakfast", "lunch", "dinner"].forEach(function (m) { if (has(m)) n += 25; });
+    if (d.done.water) n += 15;
+    if (has("snack") || M.log.some(function (x) { return x.pl === "good"; })) n += 10;
+    return Math.min(100, n);
+  }
+  function nvfAsk(hm) { // the kind question: a meal time has passed and nothing is logged
+    var M = nvfM(), due = { breakfast: 600, lunch: 840, dinner: 1170 };
+    var m = ["dinner", "lunch", "breakfast"].filter(function (x) { return hm >= due[x] && !M.ate[x] && !(M.no || {})[x]; })[0]; return m || "";
+  }
+  function nvfDay(d) {
+    var M = nvfM(), hm = nvcCtx(d).hm, T = nvfTarget(), eat = nvfEaten(), sc = nvfScore(d), q = nvfAsk(hm), h = '<div class="nvc-t w nvc-help nvf-day"><div class="lab">Your food today</div>';
+    h += '<div class="nvf-top"><div><div class="val">' + sc + '<small>food score</small></div></div>';
+    if (!S.fuelOff) { var left = Math.max(0, Math.round((T.k - eat) / 50) * 50), pc = Math.min(100, Math.round(eat / T.k * 100));
+      h += '<div class="nvf-fuel"><div class="val">' + (left ? "~" + left.toLocaleString() : "Done") + '<small>' + (left ? "kcal still to eat" : "fuel goal reached") + '</small></div><div class="nvf-bar"><i style="width:' + pc + '%"></i></div><p>' + (left ? "Goal about " + T.k.toLocaleString() + " kcal today, never below a teen's minimum." : "Still hungry? Eat. Your body is growing.") + (T.own ? "" : " Add your height and weight in Goal coach for your own number.") + '</p></div>'; }
+    h += '</div>';
+    var rows = NVF_MEALS.filter(function (m) { return M.ate[m] || M.log.some(function (x) { return x.m === m; }); }).map(function (m) {
+      var l = M.log.filter(function (x) { return x.m === m; }), what = l.map(function (x) { return x.t; }).filter(Boolean).join(", "), kc = l.length ? l.reduce(function (s2, x) { return s2 + (+x.kc || 0); }, 0) : nvfSize(m, 2);
+      return '<li><b>' + nvfName(m) + '</b>' + esc(what || "Logged") + (S.fuelOff ? "" : ' <span>~' + kc + ' kcal</span>') + '</li>';
+    });
+    if (rows.length) h += '<ul class="nvc-list">' + rows.join("") + '</ul>';
+    if (NVC.fres) { var r = NVC.fres;
+      h += '<div class="nvf-res"><b>' + esc(r.items.map(function (x) { return x.name; }).join(", ") || "Your meal") + '</b><p>' + (S.fuelOff ? "" : "About " + r.kcal[0] + " to " + r.kcal[1] + " kcal" + (r.protein ? ", " + r.protein[0] + " to " + r.protein[1] + " g protein" : "") + ". ") + (r.plate === "good" ? "Good plate!" : r.plate === "add" ? "Something is missing." : "Not bad.") + (r.tip ? " " + esc(r.tip) : "") + '</p><p class="nvf-sm">How much of it did you eat? Shared table: only count your part.</p><div class="nvc-row">' + [[1, "All of it"], [0.5, "About half"], [0.25, "A little"]].map(function (x) { return nvcBtn(x[1], "fsh-" + x[0], (NVC.fsh || 1) === x[0] ? "" : "gh"); }).join("") + '</div><div class="nvc-row">' + NVF_MEALS.map(function (m) { return nvcBtn(nvfName(m), "fres-" + m, m === (nvcCtx(d).meal || nvfLast(hm)) ? "" : "gh"); }).join("") + nvcBtn("Not mine", "fres-no", "gh") + '</div><p class="nvf-sm">Save it to which meal?</p></div>';
+    } else if (NVC.fbusy) h += '<p class="nvf-sm">Looking at your plate… about 15 seconds.</p>';
+    else if (NVC.fadd) { var fm = NVC.fadd, sz = NVC.fsz || 2;
+      h += '<form class="nvf-add" data-nvf-form><div class="nvc-row">' + NVF_MEALS.map(function (m) { return nvcBtn(nvfName(m), "fm-" + m, m === fm ? "" : "gh"); }).join("") + '</div>' +
+        '<input id="nvfWhat" maxlength="80" value="' + esc(NVC.fw || "") + '" placeholder="What did you eat? Like: chicken rice and tea" autocomplete="off">' +
+        '<div class="nvc-row">' + [[1, "Small"], [2, "Normal"], [3, "Big"]].map(function (x) { return nvcBtn(x[1], "fz-" + x[0], x[0] === sz ? "" : "gh"); }).join("") + '</div>' +
+        (S.fuelOff ? "" : '<input id="nvfKc" type="number" inputmode="numeric" min="0" max="3000" placeholder="Calories if you know them (or leave it: about ' + nvfSize(fm, sz) + ')">') +
+        '<div class="nvc-row"><button class="nvc-btn ok" type="submit">Save ' + fm + '</button>' + nvcBtn("Cancel", "fx", "gh") + '</div></form>';
+    } else {
+      if (q) h += '<p class="nvf-q">Did you have ' + q + ' today? It\'s fine either way, I just want to know you have enough energy.</p><div class="nvc-row">' + nvcBtn("Yes, log it", "fadd-" + q, "ok", "check") + nvcBtn("Not yet", "fno-" + q, "gh") + '</div>';
+      h += '<div class="nvc-row">' + nvcBtn("Plate photo", "fphoto", q ? "gh" : "", "camera") + nvcBtn("Type what I ate", "fadd", "gh") + '</div>';
+    }
+    h += '<p class="nvf-sm">' + (S.fuelOff ? 'Numbers are hidden. <button type="button" class="nvf-link" data-nvc-do="fshow">Show calories</button>' : 'Calories are a rough guide. <button type="button" class="nvf-link" data-nvc-do="fhide">Hide numbers</button>') + '</p>';
+    return h + '<input type="file" accept="image/*" capture="environment" id="nvfFile" hidden></div>';
+  }
+  function nvfLast(hm) { return hm < 690 ? "breakfast" : hm < 930 ? "lunch" : hm < 1050 ? "snack" : "dinner"; }
+  function nvfSave(m, e) { var M = nvfM(); M.ate[m] = 1; M.log.push(e); M.log = M.log.slice(-12); if (M.no) delete M.no[m]; save(); ciEdit(function (c) { c.food = true; }); try { hdPaint(); } catch (er) {} }
+  function nvfDo(a) {
+    var hm = nvcCtx(nvcData()).hm;
+    if (a === "fadd") NVC.fadd = nvcCtx(nvcData()).meal || nvfLast(hm), NVC.fsz = 2;
+    else if (a.indexOf("fadd-") === 0) NVC.fadd = a.slice(5), NVC.fsz = 2;
+    else if (a.indexOf("fno-") === 0) { var M = nvfM(); M.no = M.no || {}; M.no[a.slice(4)] = 1; save(); toast("Okay. Try to have something soon, even a small snack."); }
+    else if (a.indexOf("fm-") === 0) NVC.fadd = a.slice(3);
+    else if (a.indexOf("fz-") === 0) NVC.fsz = +a.slice(3);
+    else if (a.indexOf("fsh-") === 0) NVC.fsh = +a.slice(4);
+    else if (a === "fx") NVC.fadd = "", NVC.fw = "";
+    else if (a === "fhide") S.fuelOff = 1, save();
+    else if (a === "fshow") delete S.fuelOff, save();
+    else if (a === "fphoto") { var f = $("nvfFile"); if (f) f.click(); return; }
+    else if (a.indexOf("fres-") === 0) { var r = NVC.fres, m = a.slice(5); NVC.fres = null; var fsh = NVC.fsh || 1; NVC.fsh = 1;
+      if (r && m !== "no") { nvfSave(m, { m: m, t: r.items.map(function (x) { return x.name; }).join(", ").slice(0, 80), kc: Math.round((r.kcal[0] + r.kcal[1]) / 2 * fsh / 10) * 10, pl: r.plate, how: "photo" }); toast(nvfName(m) + " saved. Nice work."); } }
+    nvcPaint();
+  }
+  function nvfPhoto(file) {
+    if (!file) return; NVC.fbusy = true; NVC.fres = null; NVC.fadd = ""; nvcPaint();
+    var done = function (msg) { NVC.fbusy = false; if (msg) toast(msg); nvcPaint(); };
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onerror = function () { URL.revokeObjectURL(url); done("I couldn't open that photo."); };
+    img.onload = function () {
+      var k = Math.min(1, 640 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      var data = c.toDataURL("image/jpeg", 0.75), ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
+      fetch(NVA_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "plate", image: data, device: nvaS().dev }), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { clearTimeout(tm); if (j && j.plate && j.plate.food && j.plate.kcal) { NVC.fres = j.plate; done(""); } else done((j && j.reply) || "I couldn't see food in that photo. Try again from above, in good light."); })
+        .catch(function () { clearTimeout(tm); done("The plate check is slow right now. Try again, or type what you ate."); });
+    };
+    img.src = url;
+  }
+  document.addEventListener("input", function (e) { if (e.target && e.target.id === "nvfWhat") NVC.fw = e.target.value; });
+  document.addEventListener("change", function (e) { if (e.target && e.target.id === "nvfFile") { nvfPhoto(e.target.files && e.target.files[0]); e.target.value = ""; } });
+  document.addEventListener("submit", function (e) {
+    if (!e.target.closest || !e.target.closest("[data-nvf-form]")) return; e.preventDefault();
+    var m = NVC.fadd, w = ($("nvfWhat") || {}).value || "", kc = +(($("nvfKc") || {}).value || 0);
+    if (!m) return; if (!(kc > 0 && kc < 3000)) kc = nvfSize(m, NVC.fsz || 2);
+    nvfSave(m, { m: m, t: String(w).trim().slice(0, 80), kc: Math.round(kc), how: "typed" }); NVC.fadd = ""; NVC.fw = ""; toast(nvfName(m) + " saved. Nice work."); nvcPaint();
+  });
   function nvcBtn(t, act, cls, ic) { return '<button class="nvc-btn' + (cls ? " " + cls : "") + '" type="button" data-nvc-do="' + act + '">' + (ic ? nvcI(ic) : "") + t + '</button>'; }
   function nvcPanel(k, d) {
     if (k === "mode") return Object.keys(NVM).map(function (m) { var on = d.mode === m; return '<button class="nvc-t' + (on ? " on" : "") + '" type="button" data-nvc-do="mode:' + m + '" aria-pressed="' + on + '"><div class="lab">' + (on ? "On now" : NVM[m][2] > 1 ? "For " + NVM[m][2] + " days" : m === "normal" ? "Usual plan" : "Just today") + '</div><div class="name">' + NVM[m][0] + '</div><p>' + NVM[m][1] + '</p></button>'; }).join("") +
@@ -14859,7 +14980,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       var menu = '<ul class="nvc-list">' + m.map(function (x) { return '<li><b>' + esc(nvcNoEmo(x[1])) + '</b>' + esc(nvcNoEmo(x[2])) + '</li>'; }).join("") + '</ul>' + nvcBtn("Another menu idea", "menu", "gh");
       var plate = '<div class="nvc-t lime nvc-meal"><div class="lab">Good plate? ' + tag(d.done.food, "Logged") + '</div><div class="name">' + (d.done.food ? "Logged. Nice work." : "Half veg, a palm of protein, a fist of rice.") + '</div>' + (d.done.food ? "" : nvcBtn("I ate a good plate", "plate", "", "check")) + '</div>';
       // 12-25 polish: one tile for right now, the menu folded away, and the small food helpers merged into one tile
-      return (now || plate) +
+      var fck = nvfDay(d);
+      return (now || plate) + fck +
         '<details class="nvc-t w nvc-fold"' + (now ? "" : " open") + '><summary class="lab">Today\'s menu <span>Smart calories, no crash diets</span></summary>' + menu + '</details>' +
         '<div class="nvc-t w nvc-help"><div class="lab">Food help</div><p>' + (S.big === d.tk ? "Big meal logged. Enjoy it, and tomorrow is a normal day." : "Craving something, a big meal, or no idea what to eat? No guilt, I help.") + '</p><div class="nvc-row">' + nvcBtn("Craving", "crave", "gh") + (S.big === d.tk ? "" : nvcBtn("Big meal", "big", "gh")) + nvcBtn("Food ideas", "ideaopen", "gh", "arrow") + '</div></div>' +
         nvfTile();
@@ -14881,7 +15003,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     }
     if (k === "coach") {
       var Q = ["I'm tired today", "What should I eat before PE?", "I don't feel like moving", "How do I get stronger?"], left = nvcLeft();
-      return '<div class="nvc-t w nvc-chat"><div class="lab">Ask your coach <span>' + (left > 0 ? left + ' of ' + NVA_FREE + ' AI chats left today' : 'AI chats done for today') + '</span></div><div class="nvc-log" id="nvcLog" aria-live="polite"></div><form class="nvc-ask" data-nvc-ask><input id="nvcQ" maxlength="300" autocomplete="off" placeholder="Ask me anything" aria-label="Ask your coach"><button type="submit" aria-label="Send">' + nvcI("arrow") + '</button></form><div class="nvc-chips">' + Q.map(function (q) { return '<button class="nvc-chip" type="button" data-nvc-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join("") + '</div><p class="nvc-fine">AI coach: it can get things wrong. Don\'t share your name, school or address. Serious things go to a grown-up you trust. <button class="nvc-link" type="button" data-nvc-do="guide">Checked answers in the Guide</button></p></div>';
+      return '<div class="nvc-t w nvc-chat"><div class="lab">Ask your coach <span>' + (left > 0 ? left + ' of ' + NVA_FREE + ' AI chats left today' : 'AI chats done for today') + '</span></div><div class="nvc-log" id="nvcLog" aria-live="polite"></div><form class="nvc-ask" data-nvc-ask><input id="nvcQ" maxlength="300" autocomplete="off" placeholder="Ask me anything" aria-label="Ask your coach">' + (window.SpeechRecognition || window.webkitSpeechRecognition ? '<button type="button" class="nvc-mic" data-nvc-mic aria-label="Speak to your coach">' + nvcI("mic") + '</button>' : "") + '<button type="submit" aria-label="Send">' + nvcI("arrow") + '</button></form><div class="nvc-chips">' + Q.map(function (q) { return '<button class="nvc-chip" type="button" data-nvc-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join("") + '</div><p class="nvc-fine">AI coach: it can get things wrong. Don\'t share your name, school or address. Serious things go to a grown-up you trust. <button class="nvc-link" type="button" data-nvc-do="guide">Checked answers in the Guide</button></p></div>';
     }
     // all of today (laptop default + tap on the centre)
     var W7 = nvwSpan(6, 0);
@@ -14986,6 +15108,20 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   document.addEventListener("pointerup", function (e) { if (!NVC.drag) return; var k = NVC.hot, mv = NVC.moved; NVC.drag = null; if (mv) { NVC.skipClick = Date.now(); nvcOpen(k, k ? document.querySelector('#nvcRing [data-nvc="' + k + '"]') : null); } else nvcHot(""); });
   document.addEventListener("pointercancel", function () { if (NVC.drag) { NVC.drag = null; nvcHot(""); } });
   document.addEventListener("submit", function (e) { var f = e.target.closest && e.target.closest("[data-nvc-ask]"); if (!f) return; e.preventDefault(); nvcChat($("nvcQ").value); });
+  // 12-25: talk to the coach (idea from 蚂蚁阿福). Uses the browser's own speech-to-text; the words then go the
+  // same way as typed ones (serious-message check first, then shortcuts, then the AI).
+  var NVC_REC = null;
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-nvc-mic]"); if (!b) return;
+    var R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return;
+    if (NVC_REC) { try { NVC_REC.stop(); } catch (er) {} return; }
+    var r = new R(), lg = (navigator.language || "en").toLowerCase(); r.lang = /^zh/.test(lg) ? "zh-CN" : /^ms/.test(lg) ? "ms-MY" : "en-US"; r.interimResults = true; r.maxAlternatives = 1;
+    var inp = $("nvcQ"), fin = ""; NVC_REC = r; b.classList.add("on"); if (inp) inp.placeholder = "Listening...";
+    r.onresult = function (ev) { var t = ""; for (var i = 0; i < ev.results.length; i++) { t += ev.results[i][0].transcript; if (ev.results[i].isFinal) fin = t; } if (inp) inp.value = t; };
+    r.onerror = function (ev) { if (ev && ev.error === "not-allowed") toast("Allow the microphone to talk to your coach."); };
+    r.onend = function () { NVC_REC = null; b.classList.remove("on"); if (inp) inp.placeholder = "Ask me anything"; var q = (fin || (inp && inp.value) || "").trim(); if (q) nvcChat(q); };
+    try { r.start(); } catch (er) { NVC_REC = null; b.classList.remove("on"); }
+  });
   // AI COACH CHAT (2026-12-24 night build, plan step 18 + Pro plan: free 5 AI chats a day). Talks to the Novamo coach server
   // (red-flag check + daily limit there too). Sends only the chat text and a random device id: no name, email, photos or body numbers.
   // Chat stays on this device (localStorage "novamo.chat", last 20; not synced). Serious things and no-connection go to the Guide's checked answers.
@@ -15041,11 +15177,25 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (act.indexOf("part:") === 0) { nvcOpen(act.slice(5)); return; }
     var b = document.createElement("button"); b.type = "button"; b.hidden = true; b.setAttribute("data-nvc-do", act.slice(3)); $("nvc").appendChild(b); NVC.skipClick = 0; b.click(); b.remove();
   }
+  // 12-25 Yvonne: a slim teen who still wants to lose weight hears, kindly and seriously, that they are already
+  // in a healthy range and only need to build muscle. Under the range: no weight loss, gain plan + parent/doctor.
+  // Answered on the device from the goal coach numbers; nothing is sent to the AI.
+  function nvcSlim(q) {
+    if (!/\b(lose|losing|drop|cut)\b[^.?!]{0,12}(\bweight|\bfat|kgs?\b|kilos?\b|\bpounds|lbs\b)|\b(thinner|skinnier|slimmer)\b|减肥|减重|瘦一点|变瘦|想瘦|瘦下来|turun berat|kurus/i.test(q)) return "";
+    if (!CB || !coTeen()) return "";
+    var w = coNow("w"), rg = coRange(), h = +CB.h / 100; if (!w || !rg || !h) return "";
+    if (w < rg.lo) return CO_SAFE_GAIN;
+    if (coZ(coSex(), coAge(), w / (h * h)) < 0) return CO_SAFE_TONED;
+    return "";
+  }
   function nvcChat(q) {
     q = String(q || "").trim(); if (q.length < 2 || NVA_BUSY) return;
     var ck = ""; try { ck = careKind(q); } catch (e) {}
+    if (ck === "food") { S.fuelOff = 1; save(); }
     if (ck) { nvcAsk(q); return; } // pain, food worries, low mood, urgent: the Guide's care cards and helplines
     var a = nvaS(), inp = $("nvcQ"); if (inp) inp.value = "";
+    var sl = ""; try { sl = nvcSlim(q); } catch (e) {}
+    if (sl) { a.log.push({ r: "u", t: q }, { r: "c", t: sl }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); return; }
     var it = nvcIntent(q);
     if (it) { a.log.push({ r: "u", t: q }, { r: "c", t: it[1] }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); setTimeout(function () { nvcRun(it[2]); }, 700); return; }
     if (a.n >= NVA_FREE) { a.log.push({ r: "u", t: q }, { r: "c", t: "That's your " + NVA_FREE + " AI chats for today. They come back tomorrow. The Guide still has checked answers any time." }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); return; }
@@ -15056,7 +15206,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
     fetch(NVA_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs, device: a.dev }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); })
-      .then(function (d) { clearTimeout(tm); if (d && d.care === "urgent") { done(String(d.reply || ""), false); nvcAsk(q); return; } done(String((d && d.reply) || "Hmm, I lost my words. Try again?"), !!(d && d.reply && !d.error && !d.limit)); })
+      .then(function (d) { clearTimeout(tm); if (d && d.care === "food") { S.fuelOff = 1; save(); } if (d && d.care === "urgent") { done(String(d.reply || ""), false); nvcAsk(q); return; } done(String((d && d.reply) || "Hmm, I lost my words. Try again?"), !!(d && d.reply && !d.error && !d.limit)); })
       .catch(function () { clearTimeout(tm); done("The coach is slow to answer right now. Try again in a minute, or tap Checked answers in the Guide.", false); });
   }
   function nvcAsk(q) { q = String(q || "").trim(); if (q.length < 3 && !/[^\x00-\x7f]{2}/.test(q)) { toast("Type a question first"); return; } show("guide"); var i = $("ggQ"); if (i) i.value = q; try { ggAsk(q); } catch (er) {} }
@@ -15069,6 +15219,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (t.hasAttribute("data-nvc-q")) return nvcChat(t.getAttribute("data-nvc-q"));
     if (t.hasAttribute("data-nvc-replay")) { if (!NVC.intro) nvcIntro(nvcData(), true); return; }
     var a = t.getAttribute("data-nvc-do");
+    if (/^(fadd|fno-|fm-|fz-|fsh-|fx$|fhide$|fshow$|fphoto$|fres-)/.test(a)) return nvfDo(a);
     if (a === "ci") openCheckin();
     else if (a === "move") { nvoOpen("plan"); var fl = document.querySelector('#moveGoal [data-mis="fill"]'); if (fl && fl.offsetHeight && !(S.days[todayKey()] && S.days[todayKey()].cards && S.days[todayKey()].cards.length) && /empty/i.test($("moveGoal").innerText)) fl.click(); }
     else if (a === "meh") hpOpen("meh");
