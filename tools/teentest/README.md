@@ -16,4 +16,6 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 
 - `node tools/teentest/daytimes.js . checked` what the coach says at 9 times of the day (also `member` = not checked in yet, `back` = after days off)
 
+- `node tools/teentest/better.js .` "What got better" must match the saved days and never mention weight
+
 A script ends with "all good" or lists what is wrong. Screenshots go to `/tmp/tt`. When a feature moves, add its new way to `paths.json`.
