@@ -7533,5 +7533,22 @@ __nvD({
 "Getting sleepy...":"有点困了……",
 "I'm here":"我在这儿",
 "Hi {}! Now give me a name!":"嗨，{}！现在给我起个名字吧！",
-"{} here. I listened to your answers":"我是{}。你的回答我都认真听了"
+"{} here. I listened to your answers":"我是{}。你的回答我都认真听了",
+"=Your {} plan":"你的“|{}|”计划",
+"of {} cups · {} ml":"/ {} 杯 · {} 毫升",
+"of {} glasses · {} ml":"/ {} 杯 · {} 毫升",
+"By MadFit (Maddie Lymburner)":"来自 MadFit (Maddie Lymburner)",
+"By Pamela Reif":"来自 Pamela Reif",
+"By The Body Coach TV (Joe Wicks)":"来自 The Body Coach TV (Joe Wicks)",
+"By Yoga With Adriene":"来自 Yoga With Adriene",
+"optional":"可不填",
+"I ate my breakfast":"我吃了早餐",
+"I ate my lunch":"我吃了午餐",
+"I ate my dinner":"我吃了晚餐",
+"soy milk":"豆浆",
+"fruit":"水果",
+"2 eggs":"2 个鸡蛋",
+"Wholemeal toast":"全麦吐司",
+"Milk or yogurt":"牛奶或酸奶",
+"peanut butter toast":"花生酱吐司"
 });
