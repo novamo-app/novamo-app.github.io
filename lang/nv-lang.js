@@ -1,0 +1,175 @@
+/* Novamo languages. The app is written in English; this file swaps the words on screen for the chosen language as they appear.
+   English visitors: nothing here runs except the language list (and nv-care.js, the serious-message check for other languages).
+   Word lists: lang/<code>.js, made by tools/lang (see tools/lang/README.md). A phrase that is not in a list yet simply stays in English.
+   window.__nvLangs = the list, window.__nvL = the active language (missing in English). */
+(function () {
+  var LANGS = [ // code, own name, speech + date tag, [browser languages that pick it by themselves]
+    ["en", "English", "en-US"], ["zh", "简体中文", "zh-CN"], ["zh-hant", "繁體中文", "zh-TW"], ["es", "Español", "es-MX"], ["pt", "Português (Brasil)", "pt-BR"],
+    ["ja", "日本語", "ja-JP"], ["ko", "한국어", "ko-KR"], ["fr", "Français", "fr-FR"], ["de", "Deutsch", "de-DE"], ["id", "Bahasa Indonesia", "id-ID"],
+    ["hi", "हिन्दी", "hi-IN"], ["ar", "العربية", "ar"], ["ms", "Bahasa Melayu", "ms-MY"], ["th", "ไทย", "th-TH"]
+  ];
+  var READY = window.__nvReady || {}, AUTO = window.__nvAuto || []; // set by lang/ready.js: languages in the picker, and the ones a new visitor gets by their browser language
+  var KEY = "novamo.lang", q = (/[?&]lang=([\w-]+)/.exec(location.search) || [])[1], pick = "";
+  function known(c) { c = String(c || "").toLowerCase(); return LANGS.some(function (l) { return l[0] === c; }) && (c === "en" || READY[c]) ? c : ""; }
+  function fromBrowser() {
+    var L = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < L.length; i++) {
+      var c = String(L[i]).toLowerCase();
+      if (/^zh/.test(c)) c = /hant|tw|hk|mo/.test(c) ? "zh-hant" : "zh"; else if (/^in(-|$)/.test(c)) c = "id"; else c = c.split("-")[0];
+      if (c === "en") return c;
+      if (known(c) && AUTO.indexOf(c) >= 0) return c;
+    }
+    return "en";
+  }
+  pick = known(q); if (pick) try { localStorage.setItem(KEY, pick); } catch (e) {}
+  if (!pick) try { pick = known(localStorage.getItem(KEY)); } catch (e) {}
+  if (!pick) pick = fromBrowser();
+  window.__nvLangs = LANGS.filter(function (l) { return l[0] === "en" || READY[l[0]]; });
+  window.__nvLangCode = pick;
+
+  // ---------- the picker (top bar for guests, Settings for members) ----------
+  function setLang(c) { try { localStorage.setItem(KEY, c); } catch (e) {} var u = location.href.replace(/([?&])lang=[\w-]+&?/, "$1").replace(/[?&]($|#)/, "$1"); if (u !== location.href) location.replace(u); else location.reload(); }
+  function sel(cls) {
+    var s = document.createElement("select"); s.className = cls; s.setAttribute("aria-label", "Language"); s.setAttribute("data-nolang", ""); s.setAttribute("data-nv-lang", "");
+    window.__nvLangs.forEach(function (l) { var o = document.createElement("option"); o.value = l[0]; o.textContent = l[1]; o.selected = l[0] === pick; s.appendChild(o); });
+    s.addEventListener("change", function () { setLang(s.value); }); return s;
+  }
+  function picker() {
+    if (window.__nvLangs.length < 2) return;
+    var g = document.querySelector("header.top .top-guest"), c = document.getElementById("setCard");
+    if (g && !g.querySelector("[data-nv-lang]")) {
+      var w = document.createElement("span"); w.className = "nvl-top";
+      w.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9S15 18 12 21c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg>'; w.appendChild(sel("nvl-sel")); g.insertBefore(w, g.firstChild);
+    }
+    if (c && !c.querySelector("[data-nv-lang]")) {
+      var r = document.createElement("div"); r.className = "set-row"; r.innerHTML = "<b>🌐 Language</b>"; r.appendChild(sel("nvl-set")); var at = c.querySelector(".set-row"); c.insertBefore(r, at);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", picker);
+  var css = document.createElement("style");
+  css.textContent = ".nvl-top{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;flex:none}.nvl-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}.nvl-top:focus-within{outline:3px solid currentColor;outline-offset:1px}.nvl-sel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.nvl-set{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 12px;border:1px solid #1C2024;border-radius:12px;background:#fff;color:#1C2024;max-width:100%}" +
+    ":lang(zh) *,:lang(ja) *,:lang(ko) *,:lang(ar) *,:lang(hi) *,:lang(th) *{letter-spacing:0!important}:lang(ja) body,:lang(zh) body{line-break:strict}:lang(ko) body{word-break:keep-all}:lang(de) body{hyphens:auto}[dir=rtl] input[type=range],[dir=rtl] video,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] .nvs-frame,[dir=rtl] .nvc-ring,[dir=rtl] #nvcRing{direction:ltr}";
+  document.head.appendChild(css);
+  if (pick === "en") return;
+
+  // ---------- word lookup ----------
+  var L = LANGS.filter(function (l) { return l[0] === pick; })[0], D = {}, LOW = {}, PAT = [], PH = {}, OUT = new Set(), MEMO = new Map(), MISS = window.__nvMiss = new Set();
+  function n1(s) { return s.replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").trim(); }
+  window.__nvD = function (d) {
+    for (var k in d) {
+      var v = d[k]; if (!v) continue;
+      if (k.charAt(0) === "=") { PH[k.slice(1)] = v.split("|"); continue; }
+      var k1 = n1(k); D[k1] = v; LOW[k1.toLowerCase()] = v;
+      if (k1.indexOf("{}") >= 0) { var lit = k1.replace(/\{\}/g, "").replace(/[^A-Za-z]/g, ""); if (lit.length >= 3) PAT.push([k1, v, lit.length, null]); }
+    }
+    PAT.sort(function (a, b) { return b[2] - a[2]; });
+  };
+  function fill(v, a) { var i = 0; return v.replace(/\{(\d?)\}/g, function (_, n) { var x = a[n ? n - 1 : i++]; return x == null ? "" : x; }); }
+  function pat(s) {
+    for (var i = 0; i < PAT.length; i++) {
+      var p = PAT[i]; if (p[2] > s.length) continue;
+      if (!p[3]) p[3] = new RegExp("^" + p[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\{\\\}/g, "(.*?)") + "$");
+      var m = p[3].exec(s); if (m) return fill(p[1], m.slice(1).map(function (x) { return x && /[A-Za-z]{2}/.test(x) ? t(x) : x; }));
+    }
+    return "";
+  }
+  function look(s, deep) {
+    if (D[s]) return D[s];
+    var nums = [], z = s.replace(/\d+(?:[.,:]\d+)*/g, function (x) { nums.push(x); return "{}"; }), r;
+    if (nums.length && D[z]) return fill(D[z], nums);
+    if ((r = LOW[s.toLowerCase()])) return r;
+    if ((r = pat(s))) return r;
+    // symbols or emoji around the words: "🔥 Easy day:" -> look up "Easy day"
+    var m = /^([^\p{L}\p{N}]*)([\s\S]*?)([^\p{L}\p{N}]*)$/u.exec(s);
+    if (m && (m[1] || m[3]) && m[2] && m[2] !== s) { var tail = m[3]; for (var c = 0; c <= tail.length; c++) { r = D[m[2] + tail.slice(0, tail.length - c)] || LOW[(m[2] + tail.slice(0, tail.length - c)).toLowerCase()]; if (r) return m[1] + r + (c ? tail.slice(tail.length - c) : ""); } if (nums.length) { r = look(m[2], 9); if (r) return m[1] + r + tail; } }
+    if (deep === 9) return "";
+    // several sentences or parts: every part must be known
+    var cut = s.split(/(?<=[.!?…]["”']?)\s+(?=\S)/); if (cut.length < 2) cut = s.split(/ (?=[·|•])|(?<=[·|•]) |(?<=,) |(?<=:) /);
+    if (cut.length > 1 && cut.length < 40) { var o = cut.map(function (x) { return /[A-Za-z]{2}/.test(x) ? look(x, 1) : x; }); if (o.every(Boolean)) return o.join(/^(zh|ja)/.test(pick) ? "" : " "); }
+    return "";
+  }
+  var OWN = { zh: /\p{Script=Han}/u, "zh-hant": /\p{Script=Han}/u, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko: /\p{Script=Hangul}/u, hi: /\p{Script=Devanagari}/u, ar: /\p{Script=Arabic}/u, th: /\p{Script=Thai}/u }[pick]; // already in this language
+  function t(s) {
+    if (typeof s !== "string" || !/[A-Za-z]{2}/.test(s) || OWN && OWN.test(s)) return s;
+    var k = n1(s); if (window.__nvSeen) window.__nvSeen.add(k); if (MEMO.has(k)) { var h = MEMO.get(k); return h ? s.match(/^\s*/)[0] + h + s.match(/\s*$/)[0] : s; }
+    if (OUT.has(k)) return s;
+    var r = ""; try { r = look(k); } catch (e) {}
+    if (MEMO.size > 8000) MEMO.clear();
+    MEMO.set(k, r); if (!r) { MISS.add(k); return s; } OUT.add(n1(r));
+    return s.match(/^\s*/)[0] + r + s.match(/\s*$/)[0];
+  }
+
+  // ---------- the page ----------
+  var EN = new WeakMap(), ATT = ["placeholder", "aria-label", "title", "alt"], SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
+  function off(el) { return !el || SKIP[el.nodeName] || (el.closest && el.closest("[data-nolang],.nvc-msg.u,[contenteditable=true]")); }
+  function put(n, en, out) { EN.set(n, { en: en, out: out }); if (n.nodeValue !== out) n.nodeValue = out; }
+  function text(n) { var v = n.nodeValue, h = EN.get(n); if (h && h.out === v) return; if (h) EN.delete(n); if (!/[A-Za-z]{2}/.test(v)) return; var r = t(v); if (r !== v) put(n, v, r); }
+  function nodes(el) { var w = document.createTreeWalker(el, 4), a = [], n; while ((n = w.nextNode())) if (n.nodeValue.trim() && !SKIP[n.parentNode.nodeName]) a.push(n); return a; }
+  // Sentences cut into pieces by <em>, <b> or word-by-word motion are translated whole ("=" entries), then shared over the pieces with "|".
+  var WHOLE = "h1,h2,h3,p,li,.ln,.nvs-w h2,label,summary,button,.note,blockquote,small", SPLIT = ".nvc-big .ln, .nvs-w h2";
+  function whole(el) {
+    if (el.childElementCount === 0 || el.childElementCount > 40) return;
+    var ns = nodes(el); if (ns.length < 2 || ns.length > 60) return; if (ns.some(function (n) { return EN.has(n) && EN.get(n).out === n.nodeValue; })) return;
+    var raw = n1(ns.map(function (n) { return n.nodeValue; }).join(el.matches(SPLIT) ? " " : "")); if (raw.length > 400 || !/[A-Za-z]{2}/.test(raw)) return;
+    var p = PH[raw]; if (!p && el.matches(SPLIT)) { var r = t(raw); if (r !== raw) p = [r]; }
+    if (p) ns.forEach(function (n, i) { put(n, n.nodeValue, i < p.length ? (i === ns.length - 1 ? p.slice(i).join("") : p[i]) : ""); });
+  }
+  function attrs(el) { for (var i = 0; i < 4; i++) { var a = ATT[i], v = el.getAttribute(a); if (v && /[A-Za-z]{2}/.test(v)) { var r = t(v); if (r !== v) el.setAttribute(a, r); } } }
+  function tree(el) {
+    if (el.nodeType === 3) { if (!off(el.parentNode)) text(el); return; }
+    if (el.nodeType !== 1 || off(el)) return;
+    if (el.matches(WHOLE)) whole(el); el.querySelectorAll(WHOLE).forEach(function (x) { if (!off(x)) whole(x); });
+    if (el.hasAttributes()) attrs(el); el.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(function (x) { if (!x.closest("[data-nolang]")) attrs(x); });
+    var w = document.createTreeWalker(el, 5, function (n) { return n.nodeType === 1 && (SKIP[n.nodeName] || n.hasAttribute("data-nolang") || n.classList.contains("u") && n.classList.contains("nvc-msg")) ? 2 : n.nodeType === 3 ? 1 : 3; }), n, a = [];
+    while ((n = w.nextNode())) a.push(n); a.forEach(text);
+  }
+  var MO = new MutationObserver(function (L) {
+    var S = new Set();
+    L.forEach(function (m) { if (m.type === "childList") m.addedNodes.forEach(function (n) { S.add(n); }); else if (m.type === "characterData") S.add(m.target); else if (m.target.nodeType === 1 && !off(m.target)) attrs(m.target); });
+    S.forEach(function (n) { if (!n.isConnected) return; for (var p = n.parentNode; p; p = p.parentNode) if (S.has(p)) return; if (n.nodeType === 1 && n.parentNode && n.parentNode.matches && n.parentNode.matches(SPLIT)) n = n.parentNode; tree(n); });
+  });
+  MO.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATT });
+  document.addEventListener("DOMContentLoaded", function () { tree(document.body); var ti = t(document.title); if (ti !== document.title) document.title = ti; });
+
+  // App code that reads its own words back from the screen still gets the English ones.
+  function patch(proto, name) {
+    var d = Object.getOwnPropertyDescriptor(proto, name); if (!d || !d.get) return;
+    Object.defineProperty(proto, name, { configurable: true, enumerable: d.enumerable, set: d.set, get: function () {
+      if (this.nodeType !== 1) return d.get.call(this);
+      var ns = nodes(this), any = ns.some(function (n) { return EN.has(n); }); if (!any) return d.get.call(this);
+      if (name === "textContent") { var w = document.createTreeWalker(this, 4), o = "", n; while ((n = w.nextNode())) { var h = EN.get(n); o += h && h.out === n.nodeValue ? h.en : n.nodeValue; } return o; }
+      return ns.filter(function (n) { return n.parentNode.getClientRects().length; }).map(function (n) { var h = EN.get(n); return (h && h.out === n.nodeValue ? h.en : n.nodeValue).trim(); }).join("\n");
+    } });
+  }
+  patch(Node.prototype, "textContent"); patch(HTMLElement.prototype, "innerText");
+
+  // ---------- dates, voice, pop-ups, sharing, pictures ----------
+  ["toLocaleDateString", "toLocaleTimeString", "toLocaleString"].forEach(function (f) { var o = Date.prototype[f]; Date.prototype[f] = function (l, a) { return o.call(this, l === undefined || Array.isArray(l) && !l.length ? L[2] + (pick === "ar" ? "-u-nu-latn-ca-gregory" : pick === "th" ? "-u-ca-gregory" : "") : l, a); }; });
+  ["alert", "confirm", "prompt"].forEach(function (f) { var o = window[f]; if (o) window[f] = function (m) { var a = [].slice.call(arguments); a[0] = t(String(m == null ? "" : m)); return o.apply(window, a); }; });
+  try { if (navigator.share) { var sh = navigator.share.bind(navigator); navigator.share = function (d) { d = Object.assign({}, d); if (d.text) d.text = t(d.text); if (d.title) d.title = t(d.title); return sh(d); }; } } catch (e) {}
+  try { var ft = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s) { var a = [].slice.call(arguments); a[0] = t(String(s)); return ft.apply(this, a); }; } catch (e) {}
+  try {
+    var sp = window.speechSynthesis, sk = sp && sp.speak.bind(sp), pre = L[2].slice(0, 2);
+    var voice = function () { var V = sp.getVoices().filter(function (v) { return v.lang.replace("_", "-").toLowerCase().indexOf(pre) === 0; }), full = V.filter(function (v) { return v.lang.replace("_", "-").toLowerCase() === L[2].toLowerCase(); }), P = full.length ? full : V; return P.filter(function (v) { return /natural|neural|enhanced|premium|google/i.test(v.name); })[0] || P[0] || null; };
+    if (sp) sp.speak = function (u) { try { u.text = t(u.text); u.lang = L[2]; var v = voice(); if (v) u.voice = v; else u.voice = null; } catch (e) {} sk(u); };
+  } catch (e) {}
+
+  // ---------- small hooks used inside index.html ----------
+  function grams(s) { s = String(s).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim(); var o = new Set(); if (/^(zh|ja|th)/.test(pick)) { s = s.replace(/ /g, ""); for (var i = 0; i < s.length - 1; i++) o.add(s.slice(i, i + 2)); } else s.split(" ").forEach(function (w) { if (w.length > 2) o.add(w.length > 6 ? w.slice(0, 6) : w); }); return o; }
+  var DF = null;
+  window.__nvL = {
+    code: pick, name: L[1], tag: L[2], t: t,
+    // Guide search for questions typed in this language: compares with the translated questions and answers
+    find: function (txt, items) {
+      var Q = grams(txt); if (!Q.size) return [];
+      if (!DF) { DF = { q: items.map(function (x) { return grams(t(x[0])); }), a: items.map(function (x) { return grams(t(x[1])); }), n: {} }; DF.q.forEach(function (g, i) { new Set([].concat(Array.from(g), Array.from(DF.a[i]))).forEach(function (w) { DF.n[w] = (DF.n[w] || 0) + 1; }); }); }
+      var tot = 0; Q.forEach(function (w) { tot += Math.log(1 + items.length / (DF.n[w] || items.length)); });
+      return items.map(function (x, i) { var s = 0, hit = 0; Q.forEach(function (w) { var id = Math.log(1 + items.length / (DF.n[w] || items.length)); if (DF.q[i].has(w)) { s += 3 * id; hit += id; } else if (DF.a[i].has(w)) { s += id; hit += id * 0.6; } }); return { i: i, s: s, cov: tot ? hit / tot : 0 }; }).filter(function (r) { return r.cov > 0.3; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 3);
+    },
+    chat: function (m) { return m + "\n\n(Please answer in " + L[1] + ".)"; }
+  };
+  document.documentElement.lang = pick === "zh" ? "zh-Hans" : pick === "zh-hant" ? "zh-Hant" : pick;
+  if (pick === "ar") document.documentElement.dir = "rtl";
+  var src = (document.currentScript && document.currentScript.src || "lang/nv-lang.js").replace(/nv-lang\.js.*$/, "") + pick + ".js?v=" + READY[pick];
+  document.write('<script src="' + src + '"><\/script>');
+})();
