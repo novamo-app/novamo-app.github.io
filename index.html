@@ -15361,6 +15361,7 @@ function measure(){fit();var r=story.getBoundingClientRect();var vh=innerHeight;
 addEventListener("scroll",measure,{passive:true});addEventListener("resize",measure);
 function tick(){
   var R0=story.getBoundingClientRect(); if(!story.offsetParent||R0.bottom<-innerHeight||R0.top>2*innerHeight){requestAnimationFrame(tick);return}
+  if((R0.top>innerHeight*1.05||R0.bottom<-innerHeight*.05)&&tick.warm&&cur===target){requestAnimationFrame(tick);return} tick.warm=1; /* 2026-12-25: off screen and settled = no work (slow phones) */
   cur+=(target-cur)*.24; if(Math.abs(target-cur)<.0005)cur=target;
   var p=cur, now=performance.now();
   if(p>lastP&&lastP>-9){S.forEach(function(s,k){if(s.zoom&&s.w.indexOf("buzzed")>-1){var at=k+.3;if(lastP<at&&p>=at){buzz();s.pic.classList.remove("nvs-shake");void s.pic.offsetWidth;s.pic.classList.add("nvs-shake")}}
@@ -15474,6 +15475,7 @@ measure();requestAnimationFrame(tick);
     var narrowHide=!wide()&&best&&(best.el.id==="blEnd"||best.el.id==="waitlist");
     var show=!!best&&!hideFor()&&!narrowHide&&!(!wide()&&coversText());pin.classList.toggle("on",show);
     if(!best)return;
+    if(!show&&cur){pin.classList.toggle("nvp-left",best.side==="L");pin.dataset.want=best.side;load(layer(best.src));return} /* 2026-12-25: hidden = no drawing, but keep the next clip loading and the side ready so it never flashes empty */
     var wantL=best.side==="L";if(pin.classList.contains("nvp-left")!==wantL){if(!pin.dataset.sw){pin.dataset.sw=1;pin.classList.add("nvp-swap");setTimeout(function(){pin.classList.toggle("nvp-left",pin.dataset.want==="L");setTimeout(function(){pin.classList.remove("nvp-swap");delete pin.dataset.sw},120)},420)}}pin.dataset.want=best.side; /* fade out, jump sides, fade in: never slides across the text */
     var L=layer(best.src);load(L);
     if(cur!==L){if(cur)cur.el.classList.remove("on");L.el.classList.add("on");cur=L}
