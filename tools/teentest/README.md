@@ -1,0 +1,31 @@
+# teentest: use the app like real teens
+
+Offline browser checks for `index.html`. Nothing is sent anywhere and all people are made up. Each script takes the repo folder.
+
+- `node tools/teentest/newvisitor.js .` three new teens go from the welcome page through the quiz, sign-in box and tour to the coach
+- `tell.js .` types every serious sentence in Ask: help card, the "tell an adult I trust" button, and nothing sent to any server
+- `followup.js .` the coach remembers yesterday's check-in, and the mic in Ask with a pretend speech service
+- `means.js . <server file>` runs the coach server file with a pretend model, then the app against it: the hidden "means" line must work and never show
+- `speak.js .` the coach reads replies aloud, with a pretend phone voice; serious replies must stay silent
+- `checkin.js .` the check-in as a chat, answered by five different teens
+- `slim.js .` what Ask says when teens of different sizes want to lose weight; `slim-words.js` is the word check on its own
+- `foodlog.js .` typed meals, plate photo with a pretend server, no internet, food worries
+- `day1.js .`: that new teen's first day through the coach button (check in, workout, water, bedtime), then the next morning. Run `newvisitor.js` first.
+- `node tools/teentest/progress.js .` weeks of saved progress, 9 days off, a Streak Saver day and a first day; checks that streaks, minutes and settings survive
+- `node tools/teentest/workout.js .` a whole workout with a fast clock, and one that is quit
+- `node tools/teentest/reach.js . member phone` can every feature in `features.json` still be reached by tapping from the coach? `paths.json` holds the known ways and it searches when one is gone. The last word can be `phone`, `small`, `laptop`, `tablet` or `landscape`.
+
+- `node tools/teentest/pages.js . phone` opens every page: does it fit the screen, is there a way back
+- `node tools/teentest/days.js .` past midnight, sick day and other modes, serious messages in the chat, no internet, damaged saved data
+- `node tools/teentest/care-test.js .` serious sentences that must open a help card, and ordinary ones that must not (`care.js` is a wider check the app can use)
+
+- `node tools/teentest/bodygoal.js .` body goals of slim and bigger teens: no weight-loss plan for a slim teen, never under 1,800 kcal
+- `node tools/teentest/welcome.js .` scrolls the welcome page to the end, and checks that a 12-year-old is stopped
+
+- `node tools/teentest/daytimes.js . checked` what the coach says at 9 times of the day (also `member` = not checked in yet, `back` = after days off)
+
+- `node tools/teentest/better.js .` "What got better" must match the saved days and never mention weight
+
+- `node tools/teentest/ask.js .` what happens to 43 things teens type in Ask: the app acts, the AI answers, or a help card opens
+
+A script ends with "all good" or lists what is wrong. Screenshots go to `/tmp/tt`. When a feature moves, add its new way to `paths.json`.
