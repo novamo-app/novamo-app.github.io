@@ -534,3 +534,8 @@ UID:novamo-day-{}-{}@novamo-app.github.io
 RRULE:FREQ=WEEKLY;BYDAY={}
 DESCRIPTION:{}
 ft-msg{}
+Max
+Nova
+Kai
+Coach Z
+12px
