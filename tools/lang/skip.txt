@@ -1,0 +1,514 @@
+$1min
+(being |getting |got |get |was |been )(hit|beaten( up)?|slapped|kicked|punched|choked|hurt|touched|threatened|abused) by (my |a |the |some )?(step ?)?{}
+(pointer: fine)
+(prefers-reduced-motion: reduce)
+(someone|somebody|he|she|they|people|dad|daddy|mum|mom|mama|father|mother|stepdad|stepmom|uncle|aunt|auntie|cousin|brother|sister|grandpa|teacher|coach|boyfriend|girlfriend|bf|gf|parents?|stranger|family|man|guy|boy|kids|classmates?|bully|bullies)
+, claude.ai
+, site
+--fig-body
+--fig-head
+150% 0px
+1:749823401637:web:dba9d0a53dbedd4847374c
+20 Min Full Body Workout, Beginner Version
+:rest
+:sw
+<{} {} fill="{}"/>
+ABC123
+ABCDEFGHJKLMNPQRSTUVWXYZ23456789
+ACTION:DISPLAY
+AIzaSyD1bZclvYGZkW0YXo-QQ40rfUGbm2wwcRw
+Animal Moves Workout
+Arm Workout No Equipment
+Arm circles|Leg swings|Shoulder rolls|Cat and cow|Standing hip circles|Windmills|Inchworm|Plank to down dog|Wall angels|Overhead reaches|Arm openers|Arm scissors|Arm pulses
+BEGIN:VALARM
+BEGIN:VCALENDAR
+BEGIN:VEVENT
+BarcodeDetector
+Beginner Ab Workout
+Beginner Strength Workout
+Content-Type
+DTEND:{}
+DTSTAMP:{}
+DTSTART:{}
+Dead bug|Lying leg raises|Standing side crunch|Flutter kicks|Reverse crunch|Heel taps|Bicycle crunch|Wood chops|Standing cross crunch|Plank shoulder taps|Hanging knee raises|Bird dog|Prone swimmers|Prone Y-T-W raises|Superman|Glute bridge march
+END:VALARM
+END:VCALENDAR
+END:VEVENT
+IntersectionObserver
+Jump Rope Workout For Beginners
+Jumping jacks|Star jumps|Seal jacks|Cross jacks|Pogo hops|Butt kicks|High knees|Fast feet|Skater steps|Ski hops|Spider jump|Pretend jump rope|Skier swings|Mountain climbers|Beginner burpee|Squat jumps|Lunge jumps|Tuck jumps|Frog jumps|Short sprints|Knee strikes|Front kicks|Side kicks|Shadow boxing|Overhead punches|Uppercuts|Boxer shuffle|Side shuffles|Lunge knee drives
+LRLL
+Low Impact Beginner Workout
+Low Impact Core Workout
+March in place|Dance break|Fast walk|Tall walk|Skips|Bike warm up|Treadmill walk|Easy jog|Heel digs|Step touch|Grapevine|Step jacks|Hip sways|Rowing machine|Swim strokes|Breaststroke arms|Crab walk|Bear crawl|Toy soldiers
+NFD
+NOVAMO
+Novamo
+POST
+PRODID:-//Novamo//Wind-down//EN
+Pamela Reif 20 MIN FULL BODY WORKOUT Beginner Version No Equipment
+Plank hold|Wall sit|Hollow hold|Side plank (knees down)|Chair pose|Squat hold|Bar hang|Flexed-arm hang
+Power pose + breathe|Mirror check-in
+RIFF
+RR
+RRRLLR
+RRRLRLLLRRL
+RRULE:FREQ=DAILY
+Single-leg balance|Tree pose|Warrior 2
+TRIGGER:PT0M
+UID:novamo-winddown-{}@novamo-app.github.io
+VERSION:2.0
+WAVE
+Yoga With Adriene Yoga For Teens
+Yoga With Adriene yoga for balance
+Yoga With Adriene yoga for posture
+[Glow Guide question {}] {}
+[Report friend {}] What happened: {} [page: report{}]
+__camtry
+__coach
+__combo
+__custom
+__easy
+__help
+__lazy
+__prog
+__surprise
+_blank
+a an the i im i'm me my is it to do does can how what why when should be are am of for and or in on at with if you your get so too really much many all time
+abs core sixpack arm arms biceps triceps leg legs butt glutes glute booty chest shoulder shoulders back posture thighs calves
+abs six pack belly stomach flat crunches core
+acne pimples skin face spots
+after eating full stomach meal lunch dinner
+after school snack hungry
+after workout eat recovery post
+ageCard home
+always hungry all the time
+always sad
+always tired iron anemia exhausted
+angry anger mad calm
+answers.json?t={}
+anxiety exercise worry help
+application/json
+arms biceps triceps bigger arm curls
+asthma inhaler wheeze breathing
+audio/wav
+av sm
+away{}{}
+back lats pull row pulldown upper
+backpack bag heavy back pain school
+balance stable wobbly
+basketball shoot dribble
+beach garden park
+bedtime what time
+before after when stretch warm
+before pe workout eat snack pre game
+beginner start new never first time
+being hurt
+belt gloves straps gear equipment
+bl:{}
+blB{}
+blN{}
+blacked out
+body changing shape hips shoulders
+braces glasses contacts
+breakfast ideas school morning
+breakfast skip morning not hungry
+breath breathing hold breath lifting
+breathing calm down relax panic breath
+bring bag pack water towel shoes clothes
+broke my
+broken bone
+bubble tea boba soda soft drink sugar sweet drink teh tarik
+build muscle back bigger lats grow strong upper back rows pull pullup
+build muscle gain muscle bulk food
+bullied bully mean teasing cyberbullying
+busy no time school homework schedule
+c full
+caffeine coffee tea cola afternoon
+calc(-50% + {}vw) -50%
+calories count how much eat portion
+can't breathe
+can't move my
+can't stop crying
+can't walk
+cannot breathe
+cant breathe
+cant move my
+cant sleep insomnia awake
+cant stop crying
+cant walk
+canteen cafeteria school food buy
+carbs rice bread noodles bad
+card cn
+card co-home
+card:{}
+cardio sport
+cardio weights which better treadmill both
+chest hurts
+chest pain
+clip {}
+coach-plan.json?t={}
+coconut water
+coffee caffeine tea latte kopi
+cold rain weather winter
+cold water after exercise ice
+compare comparing jealous body others
+confidence confident self esteem shy
+confident confidence shy proud brave esteem myself glow pretty beautiful selflove
+contact rugby football safety helmet mouthguard
+cook cooking help kitchen
+cool down after stretch routine
+cool down cooldown after
+core abs six pack stomach tummy plank
+count activity chores walking dancing
+court park beach garden
+crack joints pop knuckles neck
+cramp muscle cramp calf
+cramps exercise help pain
+cramps period pain stomach
+cry every day
+crying every day
+custom-coach-{}
+custom:Dance to my song
+custom:{}
+cut myself
+cutting myself
+daily stretch every day
+dance dancing tiktok kpop
+dark room light night
+diet lose weight fast slim skinny cut
+diet soda zero sugar sweetener
+dizzy lightheaded workout head spinning
+dizzy stand up fast lightheaded
+doctor period pain heavy missed
+doms days last how long sore
+easy:{}
+eat eating eats food foods healthy healthier health junk sugar sugary sweets candy snack snacks cook cooking breakfast lunch dinner veggies vegetables vegetable fruit fruits water drink drinks soda bubbletea boba meal meals protein nutrition fastfood fried
+eating not hungry habit bored
+eggs daily egg
+email,signup_date {}
+end my life
+energy boost
+energy drink red bull monster caffeine
+energy energetic tired lazy active awake move moving exercise exercising workout workouts motivated
+enough water dehydration pee color urine
+everyday daily too much rest day overtraining
+exam food brain study test
+exam test stress study school
+exercise daily minutes enough active hour
+exercise more energy
+exercise sleep better deeper
+failure mistake fail lost
+fall asleep can't sleep insomnia bedtime trouble
+fast food junk mcdonalds burger fries
+faster speed sprint
+fats oil fat healthy nuts avocado
+fc-grade {}
+fc-learn {}{}
+fc-msg{}
+feel empty
+feel worthless
+fiber fibre poop constipation
+first time beginner start routine plan new
+fix sleep schedule reset routine
+flat feet arches shoes
+flexible flexibility splits split stretch stretching stretchy yoga bend toes balance mobility stiff
+flexible stretch splits touch toes bendy
+foam roller rolling massage
+focus concentrate study brain grades school
+focus study concentrate
+food period eat cravings
+football soccer
+friends drama fight argument
+frozen canned vegetables fruit
+fruit night evening
+fruit sugar too much banana
+full c
+full g
+full gb
+full r
+full s
+fun games bored ideas activities
+gain weight puberty normal heavier
+gain weight skinny thin underweight bulk
+game day match tournament eat sport
+garden living park beach
+garden park beach
+girl girls bulky big huge muscles female
+growing pains legs night ache
+growing teens sleep more puberty
+growth spurt height stop growing tall
+gym alone own teen allowed
+gym home equipment no equipment
+gym{}
+habit routine consistent every day stick streak
+hate my body
+hate my body ugly fat body image insecure
+hate myself
+healthy plate meal balanced suku separuh
+heavy max one rep 1rm maxing pr
+help support counselor hotline feel bad
+hidden>
+hiit interval tabata
+hold seconds long stretch
+home living garden park gym beach
+home living garden park gym beach court
+home living garden park gym beach school court
+home living garden park gym school court stairs beach street treadmill
+home living garden park gym travel
+home living garden park gym travel beach
+home living travel
+home living travel garden
+home no weights bodyweight calisthenics equipment
+homework too much overwhelmed
+hot weather heat sun summer sweat outside
+hours sleep need enough teen
+how long minutes session length hour
+hurt myself
+hurting myself
+hurts a lot
+hurts so much
+hypermobile double jointed bendy
+i'm worthless
+ice heat warm bath cold pack
+im worthless
+image/jpeg
+injury pain hurt sharp sprain hurts
+injury prevent hurt sprain sports
+injury return comeback back to sport
+instant noodles maggi ramen
+iron anemia red meat spinach
+irregular period late early
+juice orange apple fruit juice
+jump higher vertical basketball volleyball
+junk food treat sometimes cheat meal
+kill myself
+killing myself
+knee pain hurt growing pains sports osgood
+knees click crack squat pop
+lat pulldown machine cable back
+lat stretch lats armpit wall
+late bloomer behind friends puberty slow
+late night eating midnight snack dinner
+lazy no motivation dont feel like it
+leg day legs quads glutes thighs
+legs hurt sore after gym leg day doms aching
+living garden
+log:{}
+lonely alone no friends
+lost losing game defeat
+lunch box bekal packed lunch
+machine machines free weights dumbbells barbell
+make friends new friend shy talk
+make myself sick
+mamak hawker malaysia order eat out
+milk calcium bones dairy
+mindfulness meditation calm present
+mood happy sad exercise feel good
+mood swings moody emotions
+more pushups improve reps
+morning evening night when schedule workout exercise best
+motivation lazy quit give up stick habit consistent
+move-modal shop-modal
+nap daytime afternoon sleep
+neck shoulders tight tension phone
+nervous butterflies before game performance
+night exercise bedtime late workout sleep
+nightmare bad dreams
+no audio
+no one cares
+no period yet late first period
+nobody cares
+not eating
+not good bad at sports beginner
+nothing matters
+novamo-camtest-{}-{}.json
+nvc-msg c
+nvc-msg c nvc-dots
+nvc-msg {}
+nvh nvo-hd
+nvs-w{}
+o:food
+o:week
+one sport specialize many sports
+overthinking thoughts racing worry
+pad pads tampon tampons period underwear cup sport
+pain won't go
+pain wont go
+park garden
+pass out
+passed out
+period exercise best workout moves
+period menstruation workout exercise sport
+period performance sport strength
+period stopped exercise athlete missed period
+phase{}
+phone bed night notifications
+phone screen night bed scrolling blue light tiktok
+pimples acne chocolate oily skin spots
+pms mood before period bloating
+pool beach
+pool school travel home
+posture slouch hunch back straight
+prTx_{}
+prevent doms stretching soreness avoid
+procrastinate procrastination homework start
+prog-{}-{}
+progressive overload progress increase harder plateau stuck
+protein foods list sources high
+protein shake powder muscle grams
+protein workout gym muscles more
+pulled a muscle
+pullup chin up bar
+push up pushup arms chest stronger can't
+quick energy snack boost
+r:friedrice
+r:oats
+r:omelette
+r:pbtoast
+r:quesadilla
+r:roti
+r:sandwich
+r:shakshuka
+r:stirfry
+really hurts
+relax bedtime calm routine wind down
+rest day recovery between days off
+rest day sports training athlete
+results see gains fast weeks months grow
+rice white brown nasi
+rm:{}
+rotate({})
+rp-tag{}
+run every day daily running
+run faster running stamina endurance jog
+run running runner jog jogging walk walking steps stamina km mile miles marathon cardio endurance breath breathless hike fast speed faster sprint
+running stretch runners calves after run
+sad all the time
+sad down depressed unhappy lonely always
+sad every day
+scale({})
+scaleX(-1)
+school grade grades study studying studies exam exams test tests focus focused homework brain concentrate concentration class marks gpa smart smarter memory attention productive teacher
+school home living
+school travel home living street
+screen time games sitting gaming
+self harm
+self talk kind myself negative
+sets reps how many rounds times
+shaking trembling muscles shake wobbly
+sharp pain
+shoes sneakers running shoes
+short quick tiny small workout worth it
+shoulder press overhead press dumbbell
+shy embarrassed gym people watching
+sick cold flu fever cough ill
+skip meal busy
+skip meals
+skipping meals
+sleep sleeping asleep slept bed bedtime insomnia nap naps wake waking night earlier rested
+sleep workout performance
+sleepy after lunch food
+snack ideas hungry after school
+social media instagram tiktok compare edited
+someone hurts me
+sore muscles hurt pain next day aching doms
+sore workout again muscles rest
+sparkling fizzy soda water carbonated
+splits split flexible
+sport cardio
+sport sports team match tournament athlete basketball football soccer badminton netball volleyball swim swimming tennis hockey cycling karate taekwondo silat futsal rugby cricket climbing skating hiking cheer gymnastics boxing judo baseball softball golf surfing skateboarding
+sports day race prepare event
+sports drink gatorade 100plus isotonic
+spot belly fat arms thighs one area
+spotter help bench press partner
+sprain twisted ankle
+squat deadlift back safe hurt knees
+stamina endurance longer out of breath
+starving myself
+steps walking 10000 10k walk
+stiff back sitting desk chair
+still hurts
+stitch side pain cramp running ribs
+stop eating
+story/img/{}
+street park court beach
+street treadmill park court
+stress eating bored emotional eating snacking
+stress stressed overwhelmed anxious worry
+stress stressed stressful anxiety anxious calm calmer relax relaxed worry worried worries nervous mood sad angry anger chill peace peaceful mental overthink overthinking pressure happy happier panic
+stretch hurt pain painful
+stretch marks lines skin
+strong stronger strength muscle muscles muscular pushup pushups pullup pullups lift lifting weights power powerful tough fit fitter toned tone squat squats plank
+stunt growth height short weights
+sugar crash candy drink
+sugar sweets candy too much dessert
+sunlight outside morning light sun
+supplements creatine pills fat burner pre workout vitamins
+sweat smell body odor deodorant
+swim swimming pool period
+swimming swim better
+talk parent mom dad embarrassed period
+talk parents feelings
+taller height grow stretching basketball
+technique form proper correct posture lifting
+teeth fizzy soda tooth
+teh tarik milk tea kopi
+text/calendar
+text/csv
+there's
+thin skinny healthy size
+throw up after
+tight hips sitting hip flexor
+times per week often schedule frequency
+tired after school afternoon
+tired always sleepy no energy exhausted
+tired period energy low
+touch toes hamstrings tight reach
+travel home living
+travel{}
+treadmill gym
+twisted my
+url(#blGlow)
+use strict
+vegetables veggies greens hate
+vegetarian vegan plant meat
+viewform?usp=pp_url&{}={}&{}={}{}{}
+view{}
+voice cracking deep
+voice/
+wake up morning alarm
+waking up night middle
+walk steps walking enough
+walk:walk
+wanna die
+want to die
+want to disappear
+warm up cool down stretch before injury
+warm up match game before
+warmup warm up lifting before gym
+water boring taste flavor
+water drink how much cups hydrated thirsty
+water during workout drink sip
+water tired dehydrated thirsty
+weaker friends compare stronger than me
+weekend late stay up
+weekend sleep in catch up
+weekly schedule split routine plan week days
+weight bmi scale weigh height
+weight heavy light pick choose kg dumbbell size
+weights gym dumbbells strength training safe lifting
+what time sleep matter hours how much slept bedtime same time regular consistent schedule wake up timing both
+wk:{}
+yoga poses
+{} .{0,30}?(hits?|hitting|slaps?|kicks?|punche[sd]|punch|chokes?|threatens?|threatened) me( |[.,!?])(?!(up|back|in the game|with (a|the) ball))
+{} .{0,30}?(touch(es|ed|ing)?|grab(s|bed)?) (me|my (body|chest|breasts?|butt|bum|private))
+{} .{0,30}?beats? me( up)? ?([.,!?]|with|when|if|every|because|$)
+{} [page: {}{}]
+{}#friend={}
+{}18px
+{}24px
+{}formResponse
+{}ms
+{}vh
+{}viewform?usp=pp_url&{}={}
