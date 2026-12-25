@@ -21,7 +21,7 @@ const WANT = { member: { streak: 42 }, back: { streak: 0, best: 30 }, saver: { s
       await p.evaluate(() => document.querySelector('[data-nvc=water]').click()); await p.waitForTimeout(300);
       for (let i = 0; i < 3; i++) { await p.locator('[data-nvc-do=w250]:visible').first().click(); await p.waitForTimeout(80); }
       await p.locator('[data-nvc-do=wundo]:visible').first().click();
-      await p.evaluate(() => { document.querySelector('[data-nvc=food]').click(); document.querySelector('[data-nvc-do=plate]').click(); document.querySelector('[data-nvc=move]').click(); }); await p.waitForTimeout(300);
+      await p.evaluate(() => { document.querySelector('[data-nvc=food]').click(); document.querySelector('[data-nvc-do=plate],[data-nvc-do=mealok]').click(); document.querySelector('[data-nvc=move]').click(); }); await p.waitForTimeout(300);
       const opened = await p.evaluate(() => { const b = document.querySelector('[data-nvo=other]'); if (!b) return false; b.click(); return true; }); await p.waitForTimeout(500);
       if (!opened) fail('no way to "Moved another way?" from Workout');
       await p.locator('#logType button:visible').first().click(); await p.locator('#logMinsTxt').fill('30 min'); await p.locator('#logAdd').click(); await p.waitForTimeout(500);

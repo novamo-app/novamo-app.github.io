@@ -242,7 +242,7 @@
 "Food",
 "Craving something? helper",
 "Ring > Food > Help me",
-"text:Craving something?"
+"[data-nvc-do=crave], text:Craving something?"
 ],
 [
 "bigmeal",
