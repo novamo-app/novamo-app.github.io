@@ -434,6 +434,7 @@ body.nvf.nvo-focus #moveGoal #todayDate, body.nvf.nvo-focus #moveGoal #todayTitl
 #nvc .nvs-auto { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 8px; padding: 6px 12px; border: 1px solid #DDDDE3; border-radius: 99px; background: #fff; font: inherit; font-size: .85rem; cursor: pointer; } #nvc .nvs-auto .nvc-svg { width: 16px; height: 16px; }
 body.member #ciRows.ci-flow > .ci-row { display: none; } body.member #ciRows.ci-flow > .ci-row.cur { display: grid; animation: ciIn .28s ease-out; }
 body.member #ciRows.ci-flow.ci-all > .ci-row { display: none; }
+body.member #ciRows.ci-flow { grid-template-columns: minmax(0, 1fr) !important; } body.member #ciRows.ci-flow > * { grid-column: 1 / -1; }
 @keyframes ciIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { body.member #ciRows.ci-flow > .ci-row.cur { animation: none; } }
 body.member #ciRows .ci-q { grid-column: 1 / -1; margin: 0 0 2px; font-family: var(--display, inherit); font-weight: 800; font-size: 1.35rem; line-height: 1.2; color: #0B1220; }
@@ -445,6 +446,10 @@ body.member #ciRows .ci-fu .ctl { display: flex; flex-wrap: wrap; gap: 6px; }
 body.member #ciRows .ci-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; } body.member #ciRows.ci-all .ci-nav { justify-content: center; text-align: center; flex-direction: column; }
 body.member #ciRows .ci-nav .btn { min-width: 92px; } body.member #ciRows .ci-nav .btn[disabled] { visibility: hidden; }
 body.member #ciRows .ci-dots { display: flex; gap: 6px; } body.member #ciRows .ci-dots i { width: 8px; height: 8px; border-radius: 99px; background: #DDDDE3; transition: width .2s; } body.member #ciRows .ci-dots i.d { background: #0B1220; } body.member #ciRows .ci-dots i.c { width: 22px; background: #D4FF3A; outline: 1px solid #0B1220; }
+/* TOP BAR: full width on every page (the bar's background reaches both edges; its content stays lined up with the page) */
+html { overflow-x: clip; }
+body:not(.has-tabs) header.top.wrap { max-width: none; margin-inline: calc(50% - 50vw); padding-inline: max(16px, calc(50vw - 240px)); }
+@media (min-width: 900px) { body:not(.has-tabs) header.top.wrap { padding-inline: max(32px, calc(50vw - 580px)); } }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
