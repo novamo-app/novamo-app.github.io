@@ -327,38 +327,44 @@
 ],
 "becoming": [
 [
-"Sleep@1",
-"Add last night@1"
+"css:#nvcCore",
+"css:[data-nvc-open=progress]",
+"css:[data-nvo=you]"
 ]
 ],
 "stats": [
 [
-"Sleep@1",
-"Add last night@1"
+"css:#nvcCore",
+"css:[data-nvc-open=progress]",
+"css:[data-nvo=stats]"
 ]
 ],
 "feelings": [
 [
-"Sleep@1",
-"Add last night@1"
+"css:#nvcCore",
+"css:[data-nvc-open=progress]",
+"css:[data-nvo=feel]"
 ]
 ],
 "thisweek": [
 [
-"Sleep@1",
-"Add last night@1"
+"css:#nvcCore",
+"css:[data-nvc-open=progress]",
+"css:[data-nvo=minutes]"
 ]
 ],
 "friends": [
 [
-"Sleep@1",
-"Add last night@1"
+"css:#nvcCore",
+"css:[data-nvc-open=progress]",
+"css:[data-nvo=fstreak]"
 ]
 ],
 "ranking": [
 [
-"Sleep@1",
-"Add last night@1"
+"css:#nvcCore",
+"css:[data-nvc-open=progress]",
+"css:[data-nvo=league]"
 ]
 ],
 "guide": [
@@ -538,6 +544,13 @@
 [
 "css:#nvcCore",
 "css:[data-nvc-do=fb]"
+]
+],
+"watersettings": [
+[
+"css:[data-nvc=water]",
+"css:[data-nvo=waterset]",
+"css:#homeWater [data-wset]"
 ]
 ]
 }
