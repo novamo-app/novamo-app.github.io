@@ -200,7 +200,7 @@
         busy = true; say(""); q(".cnx-go").disabled = true;
         verify(c).then(function (p) { if (!p) throw err("cn/other"); close(); setUser(p); res({ user: user }); }, null).catch(function (x) { busy = false; if (!box.isConnected) return; q(".cnx-go").disabled = false; say(MSG[x && x.code] || MSG["cn/other"]); });
       });
-      document.addEventListener("keydown", keys, true); paint(); setTimeout(function () { to.focus(); }, 30);
+      document.addEventListener("keydown", keys, true); paint(); to.focus();
     });
   }
 
