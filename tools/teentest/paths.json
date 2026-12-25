@@ -426,7 +426,8 @@
 "css:[data-nvc=move]",
 "css:[data-nvo=plan]",
 "+ Add a workout@1",
-"css:#cbFocus button:nth-child(2)"
+"css:#lqBox [data-lq-type], #wLib [data-lq-ty]",
+"css:[data-lq-own]"
 ]
 ],
 "timer": [

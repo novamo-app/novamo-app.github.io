@@ -7,4 +7,8 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `node tools/teentest/workout.js .` a whole workout with a fast clock, and one that is quit
 - `node tools/teentest/reach.js . member phone` can every feature in `features.json` still be reached by tapping from the coach? `paths.json` holds the known ways and it searches when one is gone. The last word can be `phone`, `small` or `laptop`.
 
+- `node tools/teentest/pages.js . phone` opens every page: does it fit the screen, is there a way back
+- `node tools/teentest/days.js .` past midnight, sick day and other modes, serious messages in the chat, no internet, damaged saved data
+- `node tools/teentest/care-test.js .` serious sentences that must open a help card, and ordinary ones that must not (`care.js` is a wider check the app can use)
+
 A script ends with "all good" or lists what is wrong. Screenshots go to `/tmp/tt`. When a feature moves, add its new way to `paths.json`.
