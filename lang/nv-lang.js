@@ -51,7 +51,7 @@
   document.addEventListener("DOMContentLoaded", picker);
   var css = document.createElement("style");
   css.textContent = ".nvl-top{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;flex:none}.nvl-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}.nvl-top:focus-within{outline:3px solid currentColor;outline-offset:1px}.nvl-sel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.nvl-set{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 12px;border:1px solid #1C2024;border-radius:12px;background:#fff;color:#1C2024;max-width:100%}" +
-    ":lang(zh) *,:lang(ja) *,:lang(ko) *,:lang(ar) *,:lang(hi) *,:lang(th) *{letter-spacing:0!important}:lang(ja) body,:lang(zh) body{line-break:strict}:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(th),:lang(ar)):is(.nvc-big,.nvs-w h2,.bl-head,.bl-l2){line-height:1.22!important}:lang(ko) body{word-break:keep-all}:lang(de) p{hyphens:auto}[dir=rtl] input[type=range],[dir=rtl] video,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] .nvs-frame,[dir=rtl] .nvc-ring,[dir=rtl] #nvcRing{direction:ltr}";
+    ":lang(zh) *,:lang(ja) *,:lang(ko) *,:lang(ar) *,:lang(hi) *,:lang(th) *{letter-spacing:0!important}:lang(ja) body,:lang(zh) body{line-break:strict}:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(th),:lang(ar)):is(.nvc-big,.nvs-w h2,.bl-head,.bl-l2,.tour-say h3){line-height:1.22!important}:lang(ko) body{word-break:keep-all}:lang(de) p{hyphens:auto}[dir=rtl] input[type=range],[dir=rtl] video,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] .nvs-frame,[dir=rtl] .nvc-ring,[dir=rtl] #nvcRing{direction:ltr}";
   document.head.appendChild(css);
   if (pick === "en") return;
 
@@ -76,7 +76,7 @@
     }
     return "";
   }
-  var CUT = [/(?<=[.!?…]["”']?)\s+(?=\S)/, /(?<=:) /, / (?=[·|•→])|(?<=[·|•→]) /, /(?<=,) /];
+  var CUT = [/(?<=[.!?…]["”']?)\s+(?=\S)/, /(?<=:) /, / (?=[·|•→+])|(?<=[·|•→+]) /, /(?<=,) /];
   function known2(s) { var n = []; return D[s] || LOW[s.toLowerCase()] || (n = [], s = s.replace(/\d+(?:[.,:]\d+)*/g, function (x) { n.push(x); return "{}"; }), n.length && D[s] ? fill(D[s], n) : ""); }
   function look(s, deep) {
     if (D[s]) return D[s];
@@ -104,12 +104,12 @@
     }
     return pat(s, 1);
   }
-  var OWN = { zh: /\p{Script=Han}/u, "zh-hant": /\p{Script=Han}/u, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko: /\p{Script=Hangul}/u, hi: /\p{Script=Devanagari}/u, ar: /\p{Script=Arabic}/u, th: /\p{Script=Thai}/u }[pick]; // already in this language
+  var OWN = { zh: /\p{Script=Han}/u, "zh-hant": /\p{Script=Han}/u, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko: /\p{Script=Hangul}/u, hi: /\p{Script=Devanagari}/u, ar: /\p{Script=Arabic}/u, th: /\p{Script=Thai}/u }[pick]; // already in this language (a name typed in it can still sit in an English sentence: "小星, your coach")
   function t(s) {
-    if (typeof s !== "string" || !/[A-Za-z]{2}/.test(s) || OWN && OWN.test(s)) return s;
+    if (typeof s !== "string" || !/[A-Za-z]{2}/.test(s) || OWN && OWN.test(s) && !/[a-z]{3}/.test(s)) return s;
     var k = n1(s); if (window.__nvSeen) window.__nvSeen.add(k); if (MEMO.has(k)) { var h = MEMO.get(k); return h ? s.match(/^\s*/)[0] + h + s.match(/\s*$/)[0] : s; }
     if (OUT.has(k)) return s;
-    var r = ""; try { r = look(k); } catch (e) {}
+    var r = ""; try { r = OWN && OWN.test(k) ? pat(k) : look(k); } catch (e) {}
     if (MEMO.size > 8000) MEMO.clear();
     MEMO.set(k, r); if (!r) { MISS.add(k); return s; } OUT.add(n1(r));
     return s.match(/^\s*/)[0] + r + s.match(/\s*$/)[0];
