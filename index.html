@@ -15115,7 +15115,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var b = e.target.closest && e.target.closest("[data-nvc-mic]"); if (!b) return;
     var R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return;
     if (NVC_REC) { try { NVC_REC.stop(); } catch (er) {} return; }
-    var r = new R(), lg = (navigator.language || "en").toLowerCase(); r.lang = /^zh/.test(lg) ? "zh-CN" : /^ms/.test(lg) ? "ms-MY" : "en-US"; r.interimResults = true; r.maxAlternatives = 1;
+    var r = new R(), lg = (navigator.language || "en").toLowerCase(); r.lang = window.__nvL ? window.__nvL.tag : /^zh/.test(lg) ? "zh-CN" : /^ms/.test(lg) ? "ms-MY" : "en-US"; r.interimResults = true; r.maxAlternatives = 1;
     var inp = $("nvcQ"), fin = ""; NVC_REC = r; b.classList.add("on"); if (inp) inp.placeholder = "Listening...";
     r.onresult = function (ev) { var t = ""; for (var i = 0; i < ev.results.length; i++) { t += ev.results[i][0].transcript; if (ev.results[i].isFinal) fin = t; } if (inp) inp.value = t; };
     r.onerror = function (ev) { if (ev && ev.error === "not-allowed") toast("Allow the microphone to talk to your coach."); };

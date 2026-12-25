@@ -48,13 +48,13 @@
   document.addEventListener("DOMContentLoaded", picker);
   var css = document.createElement("style");
   css.textContent = ".nvl-top{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;flex:none}.nvl-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}.nvl-top:focus-within{outline:3px solid currentColor;outline-offset:1px}.nvl-sel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.nvl-set{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 12px;border:1px solid #1C2024;border-radius:12px;background:#fff;color:#1C2024;max-width:100%}" +
-    ":lang(zh) *,:lang(ja) *,:lang(ko) *,:lang(ar) *,:lang(hi) *,:lang(th) *{letter-spacing:0!important}:lang(ja) body,:lang(zh) body{line-break:strict}:lang(ko) body{word-break:keep-all}:lang(de) body{hyphens:auto}[dir=rtl] input[type=range],[dir=rtl] video,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] .nvs-frame,[dir=rtl] .nvc-ring,[dir=rtl] #nvcRing{direction:ltr}";
+    ":lang(zh) *,:lang(ja) *,:lang(ko) *,:lang(ar) *,:lang(hi) *,:lang(th) *{letter-spacing:0!important}:lang(ja) body,:lang(zh) body{line-break:strict}:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(th),:lang(ar)):is(.nvc-big,.nvs-w h2,.bl-head,.bl-l2){line-height:1.22!important}:lang(ko) body{word-break:keep-all}:lang(de) body{hyphens:auto}[dir=rtl] input[type=range],[dir=rtl] video,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] .nvs-frame,[dir=rtl] .nvc-ring,[dir=rtl] #nvcRing{direction:ltr}";
   document.head.appendChild(css);
   if (pick === "en") return;
 
   // ---------- word lookup ----------
   var L = LANGS.filter(function (l) { return l[0] === pick; })[0], D = {}, LOW = {}, PAT = [], PH = {}, OUT = new Set(), MEMO = new Map(), MISS = window.__nvMiss = new Set();
-  function n1(s) { return s.replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").trim(); }
+  function n1(s) { return s.replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").replace(/\b(cat) and cow\b/gi, "$1-cow").trim(); } // "cat and cow" is one move, not a list
   window.__nvD = function (d) {
     for (var k in d) {
       var v = d[k]; if (!v) continue;
@@ -67,12 +67,13 @@
   function fill(v, a) { var i = 0; return v.replace(/\{(\d?)\}/g, function (_, n) { var x = a[n ? n - 1 : i++]; return x == null ? "" : x; }); }
   function pat(s) {
     for (var i = 0; i < PAT.length; i++) {
-      var p = PAT[i]; if (p[2] > s.length) continue;
+      var p = PAT[i]; if (p[2] > s.length || p[2] < 8 && (s.length > 60 || /, |: /.test(s))) continue; // a short pattern ("{} min") is too weak for a long text or a list
       if (!p[3]) p[3] = new RegExp("^" + p[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\{\\\}/g, "(.*?)") + "$");
-      var m = p[3].exec(s); if (m) return fill(p[1], m.slice(1).map(function (x) { return x && /[A-Za-z]{2}/.test(x) ? t(x) : x; }));
+      var m = p[3].exec(s); if (m) return fill(p[1], m.slice(1).map(function (x) { return /^e?s$/.test(x || "") ? "" : /^\d+(st|nd|rd|th)$/.test(x || "") ? parseInt(x, 10) : x && /[A-Za-z]{2}/.test(x) ? t(x) : x; })); // English plural "s" and "50th" have no place in other languages
     }
     return "";
   }
+  var CUT = [/(?<=[.!?…]["”']?)\s+(?=\S)/, /(?<=:) /, / (?=[·|•→])|(?<=[·|•→]) /, /(?<=,) /];
   function look(s, deep) {
     if (D[s]) return D[s];
     var nums = [], z = s.replace(/\d+(?:[.,:]\d+)*/g, function (x) { nums.push(x); return "{}"; }), r;
@@ -81,11 +82,15 @@
     if ((r = pat(s))) return r;
     // symbols or emoji around the words: "🔥 Easy day:" -> look up "Easy day"
     var m = /^([^\p{L}\p{N}]*)([\s\S]*?)([^\p{L}\p{N}]*)$/u.exec(s);
-    if (m && (m[1] || m[3]) && m[2] && m[2] !== s) { var tail = m[3]; for (var c = 0; c <= tail.length; c++) { r = D[m[2] + tail.slice(0, tail.length - c)] || LOW[(m[2] + tail.slice(0, tail.length - c)).toLowerCase()]; if (r) return m[1] + r + (c ? tail.slice(tail.length - c) : ""); } if (nums.length) { r = look(m[2], 9); if (r) return m[1] + r + tail; } }
+    if (m && (m[1] || m[3]) && m[2] && m[2] !== s) { var tail = m[3]; for (var c = 0; c <= tail.length; c++) { r = D[m[2] + tail.slice(0, tail.length - c)] || LOW[(m[2] + tail.slice(0, tail.length - c)).toLowerCase()]; if (r) { var e = c ? tail.slice(tail.length - c) : ""; if (/^(zh|ja)/.test(pick) && c === 1) e = { ".": "。", ":": "：", "!": "！", "?": "？" }[e] || e; return m[1] + r + e; } } if (nums.length) { r = look(m[2], 9); if (r) return m[1] + r + tail; } }
     if (deep === 9) return "";
-    // several sentences or parts: every part must be known
-    var cut = s.split(/(?<=[.!?…]["”']?)\s+(?=\S)/); if (cut.length < 2) cut = s.split(/ (?=[·|•])|(?<=[·|•]) |(?<=,) |(?<=:) /);
-    if (cut.length > 1 && cut.length < 40) { var o = cut.map(function (x) { return /[A-Za-z]{2}/.test(x) ? look(x, 1) : x; }); if (o.every(Boolean)) return o.join(/^(zh|ja)/.test(pick) ? "" : " "); }
+    // several sentences, "Title: text", "a · b" or "a, b": every part must be known
+    var zj = /^(zh|ja)/.test(pick);
+    for (var q = 0; q < CUT.length; q++) {
+      var cut = s.split(CUT[q]); if (cut.length < 2 || cut.length > 40) continue;
+      var o = cut.map(function (x) { return /[A-Za-z]{2}/.test(x) ? look(x, 1) : x; }); if (!o.every(Boolean)) continue;
+      return zj ? o.join("").replace(/,(?=[^\d\s])/g, "、").replace(/([^\x00-\x7f]):(?=[^\d\s])/g, "$1：") : o.join(" ");
+    }
     return "";
   }
   var OWN = { zh: /\p{Script=Han}/u, "zh-hant": /\p{Script=Han}/u, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko: /\p{Script=Hangul}/u, hi: /\p{Script=Devanagari}/u, ar: /\p{Script=Arabic}/u, th: /\p{Script=Thai}/u }[pick]; // already in this language
