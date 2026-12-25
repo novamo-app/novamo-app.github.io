@@ -4488,6 +4488,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (!answered(q)) return;
     if (qi < Q.length - 1) { qi++; renderQuiz(); window.scrollTo(0, 0); return; }
     var g = aGoals(draft), oldA = S.answers || {};
+    if (!oldA.goal && !S.day1) S.day1 = todayKey(); // step 9 (12-25): the coach guides this first day
     S.answers = { goal: g[0], goals: g, level: draft.level, place: draft.place, places: (draft.places || []).slice(), spots: spotsOf(draft).slice(), mins: +draft.mins, fav: favsOf(draft)[0] || "", favs: favsOf(draft).slice(), struggles: strugglesOf(draft).slice(),
       age: S.birth ? String(birthAge()) : (draft.age || ""), custom: (draft.custom || "").trim().slice(0, 120), customNote: draft.custom && draft.customRead ? draft.customNote || "" : "",
       customRead: draft.customRead || "", struggle: strugglesOf(draft)[0] || "", time: draft.time || "",
@@ -12462,6 +12463,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       new RegExp(" " + who + " .{0,30}?(hits?|hitting|slaps?|kicks?|punche[sd]|punch|chokes?|threatens?|threatened) me( |[.,!?])(?!(up|back|in the game|with (a|the) ball))"),
       new RegExp(" " + who + " .{0,30}?beats? me( up)? ?([.,!?]|with|when|if|every|because|$)"),
       new RegExp(" " + who + " .{0,30}?(touch(es|ed|ing)?|grab(s|bed)?) (me|my (body|chest|breasts?|butt|bum|private))"),
+      new RegExp(" (being |getting |got |get |was |been )(hit|beaten( up)?|slapped|kicked|punched|choked|hurt|touched|threatened|abused) by (my |a |the |some )?(step ?)?" + who),
       /raped?( |[.,!?])|molest|sexually|(not|dont feel|unsafe) (safe )?at home|(scared|afraid) (to go|of going|to be) home|(scared|afraid) of my (dad|mum|mom|father|mother|stepdad|uncle|brother|boyfriend)|blackmail|(my|send|sent) nudes/,
       /(took|swallowed|taken|take) (too many|a lot of|lots of|all (my|the)|a whole) .{0,14}(pills|tablets|medicine|panadol|paracetamol)/,
       /想死|不想活|自杀|自殺|自残|自殘|割腕|伤害自己|傷害自己|活着没意思|活著沒意思|性侵|(爸|妈|媽|他|她|有人|老师|老師|哥|同学|同學|叔).{0,6}(打我|摸我)/,
@@ -14700,13 +14702,14 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var d = { tk: tk, c: c, g: g, dn: dn, w: w, ml: ml, cups: Math.round(ml / 250), cupG: Math.max(1, Math.round(w.goal / 250)), td: td, rd: rd, wn: wn, sl: sl, st: streak(), score: ciScore(tk) };
     d.mode = nvmGet();
     if (d.mode === "sick") { d.wn = "Rest and get well"; } else if (d.mode === "exam") { d.g = Math.min(g, 10); d.wn = d.g + "-minute study break"; } else if (d.mode === "festival") { d.g = Math.min(g, 15); d.wn = d.g + "-minute walk or moves"; } else if (d.mode === "sports") { d.g = Math.min(g, 10); d.wn = "Warm-up before your sport"; } else if (d.mode === "holiday") { d.wn = "Anywhere workout, no gear"; }
-    d.back = d.mode === "normal" && dn === 0 ? nvcBack() : false;
+    d.day1 = S.day1 === tk;
+    d.back = d.mode === "normal" && dn === 0 && !d.day1 ? nvcBack() : false;
     if (d.back) { d.g = Math.min(d.g, 5); d.wn = "5-minute comeback"; }
     g = d.g;
-    d.done = { checkin: ciSaved(tk), move: dn >= g || td === "rest" || d.mode === "sick", food: c.food === true, water: ml >= w.goal, calm: (S.calm && S.calm.log || []).some(function (x) { return x.d === tk; }), sleep: sl !== null, coach: false };
+    d.done = { checkin: ciSaved(tk), move: dn >= g || td === "rest" || d.mode === "sick", food: c.food === true, water: ml >= w.goal, calm: (S.calm && S.calm.log || []).some(function (x) { return x.d === tk; }), sleep: sl !== null, coach: false, bed: !!(S.wind && S.wind.wake) };
     var ord = nvcOrder(d);
     d.mealDue = nvcCtx(d).meal;
-    d.next = ord.filter(function (k) { return !d.done[k] || (k === "food" && d.mealDue); })[0] || "";
+    d.next = ord.filter(function (k) { return d.day1 && k === "water" ? d.cups < 1 : !d.done[k] || (k === "food" && d.mealDue); })[0] || ""; // day 1: one glass is the step
     d.n = ord.filter(function (k) { return d.done[k]; }).length;
     return d;
   }
@@ -14737,6 +14740,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function nvcOrder(d) {
     var x = nvcCtx(d), o = [];
+    if (d.day1) return x.late ? ["bed", "calm"] : ["checkin", "move", "water", "bed"]; // first day: four steps, in this order
     if (x.late) o.push("calm"); // at bedtime: wind down first, then nothing else to do
     else if (x.meal) o.push("food"); // meal time beats the check-in
     o.push("checkin");
@@ -14756,7 +14760,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     return o.filter(function (k, i) { return o.indexOf(k) === i; });
   }
   function nvcGo(d) { // one big button: do the next thing right now
-    var x = nvcCtx(d), B = { checkin: ["Check in, 10 seconds", "ci", "gauge"], sleep: ["Add last night's sleep", "sleep", "moon"], food: [x.meal ? "I ate my " + x.meal : "Today's menu", x.meal ? "mealok" : "o:food", x.meal ? "check" : "utensils"], water: ["Add a glass of water", "w250", "droplet"],
+    var x = nvcCtx(d), B = { bed: ["Set my bedtime", "wind", "moon"], checkin: ["Check in, 10 seconds", "ci", "gauge"], sleep: ["Add last night's sleep", "sleep", "moon"], food: [x.meal ? "I ate my " + x.meal : "Today's menu", x.meal ? "mealok" : "o:food", x.meal ? "check" : "utensils"], water: ["Add a glass of water", "w250", "droplet"],
       move: [d.dn > 0 ? "Keep going" : "Start workout", "move", "play"], calm: [x.late ? "Wind down for bed" : "Breathe for 1 minute", x.late ? "wind" : "calm", "wind"] };
     var b = d.back && x.late ? B.calm : d.back && !x.meal ? ["Start my 5 minutes", "move", "play"] : d.next ? B[d.next] : ["See your week", "o:week", "arrow"]; if (!b) return "";
     return '<button class="nvc-btn nvc-gob" type="button" ' + (b[1].indexOf("o:") === 0 ? 'data-nvc-open="' + b[1].slice(2) + '"' : 'data-nvc-do="' + b[1] + '"') + '>' + nvcI(b[2]) + b[0] + '</button>';
@@ -14778,6 +14782,15 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (d.rd && d.rd.lv === "pain") return "Something hurts, so today is gentle moves only. If it still hurts tomorrow, tell a parent.";
     if (d.mode === "sick") return "You're sick, so today is <mark>rest</mark>: water, sleep and simple food. Tell a parent if you get worse.";
     var md = d.mode !== "normal" ? NVM[d.mode][0] + ": " + NVM[d.mode][1].charAt(0).toLowerCase() + NVM[d.mode][1].replace(/\.$/, "").slice(1) + ". " : "";
+    if (d.day1) {
+      var D1 = d.next === "checkin" ? "Welcome to Novamo" + (nm ? ", " + nm : "") + "! <mark>Day 1, step 1 of 4</mark>: check in. Tell me how you feel and I'll set today's workout." :
+        d.next === "move" ? "<mark>Step 2 of 4</mark>: your first workout, " + d.g + " minutes, picked from your quiz. Start easy, you can always do more tomorrow." :
+        d.next === "water" ? "<mark>Step 3 of 4</mark>: drink a glass of water and tap the button. I'll keep count through the day." :
+        d.next === "bed" ? (nvcCtx(d).late ? "Before bed: " : "<mark>Last step</mark>: ") + "<mark>set your bedtime</mark>. Sleep is where your body gets stronger." :
+        d.next === "calm" ? "Bedtime. <mark>Wind down</mark> with one calm minute, and see you tomorrow." :
+        "<mark>Day 1 done!</mark> You started, and that's the hardest part. Tomorrow I'll plan your day around how you slept and felt.";
+      return D1;
+    }
     if (d.back && !d.next) d.back = false;
     if (S.big && S.big === key(addDays(new Date(), -1)) && d.next) md += "Yesterday was a big meal, and that's okay. Today is a normal day: a normal breakfast and no skipping meals. ";
     var x0 = nvcCtx(d);
@@ -14918,7 +14931,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var nm = S.profile && S.profile.nick ? esc(S.profile.nick) : "", hr = new Date().getHours();
     var sl = [[hr < 12 ? "Morning," : hr < 18 ? "Hey," : "Evening,", (nm || "you") + "."]];
     if (d.sl !== null) sl.push(["You slept", hrsTxt(d.sl).replace(" min", "m") + "."]);
-    sl.push(d.st > 0 ? [d.st + (d.st === 1 ? " day" : " days"), "in a row."] : ["Today is", "a fresh start."]);
+    sl.push(d.day1 ? ["Day 1.", "Let's begin."] : d.st > 0 ? [d.st + (d.st === 1 ? " day" : " days"), "in a row."] : ["Today is", "a fresh start."]);
     sl.push(d.td === "rest" ? ["Today:", "<mark>rest</mark> + stretch."] : d.rd && d.rd.lv === "easy" ? ["Today:", "an <mark>easy</mark> day."] : ["Today:", "<mark>" + d.g + " min</mark> to move."]);
     var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var ov = document.createElement("div"); ov.className = "nvc-intro"; ov.setAttribute("role", "button"); ov.setAttribute("tabindex", "0"); ov.setAttribute("aria-label", "Your day story. Tap to go on.");
@@ -14993,9 +15006,22 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     [/^(let'?s |i want to |i wanna |start (a |my )?)?(work ?out|exercise|train)( now)?[.!]*$|start (my |a )?workout|开始运动|我要运动|我想运动|\bsenaman\b/i, "Let's go. Here's today's workout.", "do:move"],
     [/^(check ?in|签到|打卡)[.!]*$/i, "Check-in time. 10 seconds.", "do:ci"]
   ];
+  // Is this short message about how *I* feel right now (act on it), or a real question (AI)? From the teen-test thread.
+  function askIsAboutMe(q) {
+    var t = " " + String(q).toLowerCase().replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[^\p{L}\p{N}' ]+/gu, " ").replace(/\s+/g, " ") + " ";
+    // direct asks the coach can always open
+    if (/ what (should|can|do) i (eat|drink|have)( now| today| tonight| for (breakfast|lunch|dinner|a snack))? $| (what's|whats) for (breakfast|lunch|dinner)| how am i doing| am i improving| (can't|cant|cannot) sleep $|吃什么|makan apa/.test(t) && !/ (before|after|if|when|because) /.test(t)) return true;
+    if (/ (not|isn't|isnt|never|no longer) (really |that |so |even )?(tired|sleepy|hungry|stressed|nervous|anxious|worried|thirsty)/.test(t)) return false; // "I'm not tired"
+    if (/ (tired|exhausted|sick|worried|nervous|anxious|stressed) (of|by|for) /.test(t)) return false; // "tired of my friend being mean"
+    if (/ (my|your|his|her|the) (friend|friends|best friend|bestie|sister|brother|mum|mom|dad|parents|teacher|dog|cat|pet|plant|cousin|classmate|team|crush)s? /.test(t)) return false; // about someone else
+    if (/^ (so |but |and |hey |ok )?(why|how|what|whats|what's|when|where|who|which|is|are|was|do|does|did|can|could|should|would|will|tell me|explain|help me (with|understand|study|write|solve)|write|give me) /.test(t)) return false; // a question
+    if (/为什么|为何|怎么|怎样|多少|吗 ?$|什么是|kenapa|macam mana|bagaimana|berapa/.test(t)) return false;
+    return true;
+  }
   function nvcIntent(q) {
     q = q.replace(/[\u2018\u2019\u02BC]/g, "'"); // phone keyboards type a curly apostrophe
     if (q.length > 70 || q.split(/\s+/).length > 12) return null; // longer messages are real questions for the AI
+    if (!askIsAboutMe(q)) return null; // a question, or about someone else: the AI answers (teen-test guard, 12-25)
     for (var i = 0; i < NVW.length; i++) if (NVW[i][0].test(q)) return NVW[i];
     return null;
   }
