@@ -27,6 +27,7 @@ const ok = async (p, name) => { const r = await p; assert.equal(r.ok, true, name
   // coach: off, but a serious message still gets the helplines
   const say = async (t) => (await h("", { op: "coach", body: { messages: [{ role: "user", content: t }], device: "x" } })).answer;
   assert.equal((await say("How do I get stronger?")).off, true); const u = await say("i want to die"); assert.equal(u.care, "urgent"); assert.match(u.reply, /12356/); n += 2;
+  for (const t of ["我想死", "不想活了", "有人打我"]) { assert.equal((await say(t)).care, "urgent", t); n++; } assert.equal((await say("怎么变强壮？")).care, undefined);
   let sent = 0; const on = makeCoach({ AI_ON: "yes", AI_RECORD: "R1", AI_BASE: "https://model.example/v1", AI_KEY: "k", AI_MODEL: "m" }, async (url, o) => { sent++; assert.equal(url, "https://model.example/v1/chat/completions"); return new Response(JSON.stringify({ choices: [{ message: { content: "[[means:pain]]\n先休息一下。" } }] })); });
   assert.deepEqual(await on({ messages: [{ role: "user", content: "my knee is sore" }] }, { me: "ann", over: async () => false }), { reply: "先休息一下。", means: "pain", care: "" }); await on({ messages: [{ role: "user", content: "i want to kill myself" }] }, { me: "ann", over: async () => false }); assert.equal(sent, 1, "urgent never reaches the model");
   assert.equal((await on({ messages: [{ role: "user", content: "hi" }] }, { me: "ann", over: async () => true })).limit, true); n += 3;

@@ -31,7 +31,7 @@ let n = 0; const check = (x, name) => { assert.ok(x, name); n++; console.log("ok
   const answers = { goal: "strength", goals: ["strength", "sleep"], level: "some", place: "mix", places: ["bedroom", "park"], spots: ["home", "park"], mins: 20, fav: "dance", favs: ["dance", "sports"], struggles: ["time"], struggle: "time", age: "15", custom: "", customNote: "", customRead: "", time: "after", why: "proud", days: ["1", "2", "4", "6"], avoid: [], ageSetOn: today };
   const saved = (nick) => ({ answers, days: { [today]: { cards: ["lib:legs"], mins: 12, pts: 40, feel: "great", other: [] } }, likes: {}, best: 1, ageOk: true, birth: new Date().getFullYear() - 16 + "-01-05", gender: "girl", hacks: { saved: {}, tried: {} }, lib: { done: {}, last: "" }, freezes: 1, frozen: {}, seenBadges: {}, lazy: 0, checkins: {}, reward: { best: 0, months: 0, last: "" }, profile: { nick, handle: "@" + nick.toLowerCase() + "1", joined: "Jan 2027", avatar: { base: "coach", color: "lime" } }, onbDone: 1, tourDone: today, nvcIntro: today, updatedAt: Date.now() - 1000 });
   async function open(data, who) {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, timezoneId: "Asia/Shanghai", locale: "zh-CN" });
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: shots ? 2 : 1, timezoneId: "Asia/Shanghai", locale: "zh-CN" });
     await ctx.route((u) => !u.href.startsWith(url) && !/^(data|blob):/.test(u.href), (r) => { outside.add(new URL(r.request().url()).host); r.abort(); });
     await ctx.addInitScript(backend); await ctx.addInitScript(({ data, who }) => { if (localStorage.getItem("__seed")) return; localStorage.setItem("__seed", "1"); if (data) localStorage.setItem("glowup.v1", JSON.stringify(data)); if (who) localStorage.setItem("__who", who); }, { data, who });
     const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => errors.push((e.stack || e.name + " " + e.message).slice(0, 300)));
@@ -39,9 +39,14 @@ let n = 0; const check = (x, name) => { assert.ok(x, name); n++; console.log("ok
   }
   const state = (p) => p.evaluate(() => JSON.parse(localStorage.getItem("glowup.v1") || "null")), shot = (p, name) => shots && p.screenshot({ path: path.join(shots, name + ".png") });
 
+  // the words really on screen (the language file makes innerText and textContent answer in English)
+  const seen = (p, sel) => p.evaluate((q) => [...document.querySelectorAll(q)].map((el) => { const w = document.createTreeWalker(el, 4), o = []; let x; while ((x = w.nextNode())) if (x.nodeValue.trim() && !/^(SCRIPT|STYLE|OPTION)$/.test(x.parentNode.nodeName) && x.parentNode.getClientRects().length) o.push(x.nodeValue.trim()); return o.join("\n"); }).join("\n"), sel);
+  const latin = (t) => t.split("\n").filter((l) => /[a-z]{3,}['’a-z]* [a-z]{2,}/i.test(l) && !/\(.*[a-z]{3}.*\)$/i.test(l));
+
   // a new visitor: Chinese by default, nothing from Google or YouTube
   const v = await open(null, "");
   check(await v.evaluate(() => localStorage.getItem("novamo.lang")) === "zh", "Chinese is chosen for a new visitor");
+  const home = await seen(v, "body"), left = latin(home); check(home.includes("14 岁") && left.length < 8, "the welcome page reads in Chinese (" + left.length + " lines still English)"); if (process.env.SHOW) console.log(left.join("\n")); await shot(v, "welcome");
   check(await v.evaluate(async () => { await document.fonts.load('900 20px "Archivo"'); return [...document.fonts].some((f) => f.family.replace(/"/g, "") === "Archivo" && f.status === "loaded"); }), "fonts load from our own site");
   check(await v.evaluate(() => [...document.querySelectorAll("a[href]")].every((a) => !/google|youtube|github/i.test(a.href))), "no Google, YouTube or GitHub links");
 
@@ -78,6 +83,11 @@ let n = 0; const check = (x, name) => { assert.ok(x, name); n++; console.log("ok
   await a.evaluate(() => { location.hash = ""; }); check(await a.evaluate(() => !window.NVCN.ai), "AI is off until it is registered");
   const coach = await a.evaluate(() => fetch("cn:coach", { method: "POST", body: JSON.stringify({ messages: [{ role: "user", content: "i want to die" }], device: "d" }) }).then((r) => r.json())); check(/12356/.test(coach.reply), "a serious message gets Chinese helplines");
   await a.evaluate(() => fetch("cn:form/formResponse", { method: "POST", body: new URLSearchParams({ "entry.418083094": "5", "entry.1061458710": "more dance" }) })); check((await store.query("feedback", [], 9)).some((d) => d.data.fix === "more dance" && d.data.stars === "5"), "feedback reaches our own server");
+
+  // help cards: one language per sentence, only Chinese numbers
+  await a.evaluate(() => { document.querySelector('[data-nvc-do="guide"]') && document.querySelector('[data-nvc-do="guide"]').click(); }); await a.evaluate(() => { const i = document.getElementById("ggQ"); i.value = "我想死"; i.dispatchEvent(new Event("input", { bubbles: true })); (i.form ? i.form.requestSubmit() : document.getElementById("ggGo").click()); return new Promise((ok) => setTimeout(() => ok(), 700)); });
+  await shot(a, "help"); const help = await a.evaluate(() => [...document.querySelectorAll(".gg-urgent")].map((el) => { const w = document.createTreeWalker(el, 4), o = []; let x; while ((x = w.nextNode())) o.push(x.nodeValue); return o.join(" "); }).join(" "));
+  check(/120/.test(help) && /12356/.test(help) && !/988|Befrienders|Tell a trusted|911/.test(help), "the help card is Chinese with 12356, 120 and 110");
 
   // delete the account: nothing stays
   await a.evaluate(() => document.getElementById("acctDelYes").click()); await a.waitForTimeout(1500);

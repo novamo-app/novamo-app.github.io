@@ -1,8 +1,10 @@
 // Every text that is different in the China copy: [exact text in index.html, new text, how many times (default 1)].
 // index.html itself is never edited. If a text changes there, the build stops and names it, so nothing Google-only slips through.
 // New wording is written in Chinese here, because the language files only know the app's own English sentences.
-const HELP_CN = "全国心理援助热线 12356（Mental health helpline: call 12356）。";
-const HELP_ABROAD = 'Malaysia: Talian HEAL 15555 or Befrienders 03-7627 2929. USA: call or text 988. Other countries: <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>';
+// A help text is always swapped as one whole paragraph: half a paragraph would lose its translation.
+const TALK = "Malaysia: Talian HEAL 15555 or Befrienders 03-7627 2929. USA: call or text 988.";
+const OTHER = ' Other countries: <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>';
+const LINE = "全国心理援助热线：12356。(Mental health helpline: call 12356.)";
 
 export default ({ site, host, adminUid }) => [
   // where the app lives, and who may open the team page
@@ -49,15 +51,17 @@ export default ({ site, host, adminUid }) => [
   ["<b>We keep:</b> your email, the day you signed up,", "<b>我们保存：</b>你的手机号或邮箱、注册日期、连续天数，以及你用过的训练和计划，用来把 Novamo 做得更好。</li><li hidden>"],
 
   // help numbers
-  ["Malaysia: Talian HEAL 15555 or Befrienders 03-7627 2929. USA: call or text 988.</div>", HELP_CN + "</div>"],
-  [HELP_ABROAD, HELP_CN, 2],
-  ["In Malaysia you can call Talian HEAL 15555 or Befrienders 03-7627 2929. In the US, call or text 988.", HELP_CN],
-  ["call your local emergency number (999 in Malaysia, 911 in the US, 112 in many countries).", "请马上拨打 120（急救）或 110（报警）。Call 120 (ambulance) or 110 (police)."],
+  ["Feeling unsafe, or low most days for 2 weeks? Please talk to a trusted adult: a parent, teacher or school counselor. " + TALK, "觉得不安全，或者连续两周大多数时候情绪低落？请告诉信任的大人：爸妈、老师或学校心理老师。" + LINE],
+  ["Tell a trusted adult right away: a parent, teacher or school nurse. If you are in danger or feel very unwell, call your local emergency number (999 in Malaysia, 911 in the US, 112 in many countries).", "马上告诉信任的大人：爸妈、老师或校医。如果你有危险，或者身体非常不舒服，请马上拨打 120（急救）或 110（报警）。(Call 120 for an ambulance or 110 for the police.)"],
+  ["If you are thinking about hurting yourself, you can talk to someone right now. " + TALK + OTHER, "如果你想伤害自己，现在就可以找人说说。" + LINE],
+  ["You can also talk to someone right now. " + TALK + OTHER, "你也可以现在就找人说说。" + LINE],
+  ["Talk to a parent, school counselor or doctor. In Malaysia you can call Talian HEAL 15555 or Befrienders 03-7627 2929. In the US, call or text 988. You are not alone.", "跟爸妈、学校心理老师或医生说。你不是一个人。" + LINE],
 
   // 14 and up in China: under 14 the law asks for a parent's consent and special rules
   ["if (age < 13) {", "if (age < 14) {"],
   ["(+p[0] + 13)", "(+p[0] + 14)"],
   [/"Come back on your 13th birthday, " \+ [^\n]*?p\[0\] \+ "[^"]*"/, '"等你 14 岁生日那天（" + p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日）再来吧，我们会和你一起庆祝！🎂💚"'],
+  ["Come back when you are 13!", "等你 14 岁再来吧！"],
   ["Novamo is made for teens 13 and up, so it's not ready for you yet. You can still have fun moving today:", "Novamo 是给 14 岁及以上的青少年用的，现在还不适合你。不过今天也可以动一动，玩得开心："],
   ["<i></i> Teens 13+ <i></i>", "<i></i> 14 岁及以上 <i></i>"],
   ["Free personal coach for teens 13+", "14 岁以上青少年的免费私人教练"],

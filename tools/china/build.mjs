@@ -60,6 +60,9 @@ put(path.join(out, "index.html"), html); put(path.join(out, "privacy.html"), pri
 put(path.join(out, "robots.txt"), "User-agent: *\nAllow: /\n");
 for (const f of ["favicon.svg", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png", "answers.json", "coach-plan.json", "story", "voice", "lang"]) if (fs.existsSync(path.join(root, f))) fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true });
 
+// the word lists look sentences up by their exact text, so our web address has to change there too
+if (fs.existsSync(lang)) for (const f of fs.readdirSync(lang)) if (f.endsWith(".js")) put(path.join(out, "lang", f), read(path.join(lang, f)).replaceAll("https://novamo-app.github.io/", site).replaceAll("novamo-app.github.io", host));
+
 await build({ entryPoints: [path.join(here, "client/sdk-entry.js")], outfile: path.join(out, "cn/cloudbase.js"), bundle: true, minify: true, target: "es2018", legalComments: "linked", logLevel: "error" });
 await build({ entryPoints: [path.join(here, "client/novamo-cn.js")], outfile: path.join(out, "cn/novamo-cn.js"), minify: true, target: "es2018", charset: "utf8", logLevel: "error" });
 fs.copyFileSync(path.join(here, "client/novamo-cn.css"), path.join(out, "cn/novamo-cn.css"));
@@ -76,6 +79,7 @@ for (const f of fs.readdirSync(path.join(mods, "@mediapipe/pose"))) if (/^pose/.
 const care = html.match(/\n {2}function careMore\([\s\S]*?\n {2}\}\n/);
 if (!care) { console.error("careMore() was not found in index.html"); process.exit(1); }
 for (const f of fs.readdirSync(path.join(here, "server"))) if (f !== "care.gen.js") { fs.mkdirSync(fn, { recursive: true }); fs.copyFileSync(path.join(here, "server", f), path.join(fn, f)); }
-put(path.join(fn, "care.gen.js"), `"use strict";\n${care[0]}\nmodule.exports = { careMore };\n`);
+const other = fs.existsSync(path.join(lang, "nv-care.js")) ? read(path.join(lang, "nv-care.js")) : ""; // the same check for Chinese and other languages
+put(path.join(fn, "care.gen.js"), `"use strict";\nconst window = {};\n${other}\n${care[0]}\nmodule.exports = { careMore };\n`);
 
 console.log("China copy built: tools/china/dist" + (missing.length ? "\nStill needed before it can go live (--release checks these):\n- " + missing.join("\n- ") : "\nReady to upload."));

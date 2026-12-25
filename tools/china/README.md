@@ -30,6 +30,7 @@ Out: `dist/site` (upload as the website) and `dist/functions/novamo` (upload as 
 When the build stops:
 - **"found 0 times instead of 1"**: that sentence changed in `index.html`. Change it in `swaps.mjs` too.
 - **"still in the China copy"**: a new Google, YouTube or other blocked address was added. Add a swap for it.
+- **English shows in a Chinese sentence**: a swap replaced half a paragraph. Swap the whole paragraph and write it in Chinese.
 - **"firestore.rules changed"**: copy the change to `server/rules.js`, test, then update `rulesHash`.
 
 ## Before it can go live (an adult does these)
