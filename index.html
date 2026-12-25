@@ -7645,7 +7645,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function starTxt(n) { return "★★★".slice(0, n) + '<span class="st-off">' + "★★★".slice(0, 3 - n) + "</span>"; }
   function ptsFor(mins, st) { return Math.round((mins || 0) * PT_PER5[st || 1] / 5); }
-  function ptsAdd(day, mins, st) { day.pts = (day.pts || 0) + ptsFor(mins, st); return mins; } // returns mins so it wraps "day.mins += ..."
+  function ptsAdd(day, mins, st) { day.pts = (day.pts || 0) + ptsFor(mins, st); day.at = Date.now(); return mins; } // returns mins so it wraps "day.mins += ..."
   function ptsToday() { var d = S.days[todayKey()]; return ((d && d.pts) || 0) + ciXp(todayKey()); }
   function ptsTotal() { return Object.keys(S.days).reduce(function (t, k) { return t + ((S.days[k] && S.days[k].pts) || 0); }, 0) + ciXpAll(); }
   function ptsCam(m) { // camera bonus at the end of a move
@@ -14711,17 +14711,28 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var late = hm >= wm - 30 || hm < 240, pace = Math.round(d.cupG * Math.max(0, Math.min(1, (hm - 420) / 780)));
     var y = key(addDays(now, -1)), y2 = key(addDays(now, -2)), missed = !moved(y) && moved(y2) && !d.back;
     var ml = nvcMeal(hm); if (ml && nvcMealAte(ml)) ml = "";
-    return { hm: hm, meal: ml, late: late, thirsty: d.cups < pace - 2, short: d.sl !== null && d.sl < 7, missed: missed };
+    // Step 5 (12-25): the right moment for water, calm, sleep and check-in.
+    var wk = 420; try { var wp = wdPlan(); if (wp) wk = ((wp.wake % 1440) + 1440) % 1440; } catch (e) {}
+    var day = S.days[d.tk] || {}, post = !!(day.at && Date.now() - day.at < 45 * 60000 && d.cups < d.cupG);
+    var morn = !late && hm >= wk - 30 && hm < wk + 120 && d.cups === 0, tired = d.c && d.c.mood === "tired";
+    return { post: post, morn: morn, tired: tired, exam: d.mode === "exam", wake: wk, hm: hm, meal: ml, late: late, thirsty: d.cups < pace - 2, short: d.sl !== null && d.sl < 7, missed: missed };
   }
   function nvcOrder(d) {
     var x = nvcCtx(d), o = [];
+    if (x.late) o.push("calm"); // at bedtime: wind down first, then nothing else to do
+    else if (x.meal) o.push("food"); // meal time beats the check-in
     o.push("checkin");
-    if (x.late) o.push("calm", "sleep", "water", "food", "move");
+    if (x.late) return o;
+
     else {
+      if (x.post) o.push("water");
       if (!d.done.sleep && x.hm < 720) o.push("sleep");
+      if (x.morn) o.push("water");
+      if (x.tired) o.push("calm");
       if (x.meal) o.push("food");
       if (x.thirsty) o.push("water");
       if (x.hm >= 900 || x.hm < 660) o.push("move"); // after school, or before school if they like mornings
+      if (x.exam) o.push("move", "calm");
       o.push("move", "food", "water", "sleep", "calm");
     }
     return o.filter(function (k, i) { return o.indexOf(k) === i; });
@@ -14729,7 +14740,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function nvcGo(d) { // one big button: do the next thing right now
     var x = nvcCtx(d), B = { checkin: ["Check in, 10 seconds", "ci", "gauge"], sleep: ["Add last night's sleep", "sleep", "moon"], food: [x.meal ? "I ate my " + x.meal : "Today's menu", x.meal ? "mealok" : "o:food", x.meal ? "check" : "utensils"], water: ["Add a glass of water", "w250", "droplet"],
       move: [d.dn > 0 ? "Keep going" : "Start workout", "move", "play"], calm: [x.late ? "Wind down for bed" : "Breathe for 1 minute", x.late ? "wind" : "calm", "wind"] };
-    var b = d.back ? ["Start my 5 minutes", "move", "play"] : d.next ? B[d.next] : ["See your week", "o:week", "arrow"]; if (!b) return "";
+    var b = d.back && x.late ? B.calm : d.back && !x.meal ? ["Start my 5 minutes", "move", "play"] : d.next ? B[d.next] : ["See your week", "o:week", "arrow"]; if (!b) return "";
     return '<button class="nvc-btn nvc-gob" type="button" ' + (b[1].indexOf("o:") === 0 ? 'data-nvc-open="' + b[1].slice(2) + '"' : 'data-nvc-do="' + b[1] + '"') + '>' + nvcI(b[2]) + b[0] + '</button>';
   }
   function nvcPeek(k, d) {
@@ -14751,12 +14762,15 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var md = d.mode !== "normal" ? NVM[d.mode][0] + ": " + NVM[d.mode][1].charAt(0).toLowerCase() + NVM[d.mode][1].replace(/\.$/, "").slice(1) + ". " : "";
     if (d.back && !d.next) d.back = false;
     if (S.big && S.big === key(addDays(new Date(), -1)) && d.next) md += "Yesterday was a big meal, and that's okay. Today is a normal day: a normal breakfast and no skipping meals. ";
-    if (d.back) return md + "Welcome back. <mark>No catching up needed.</mark> A 5-minute start today counts as a full day.";
+    var x0 = nvcCtx(d);
+    if (d.back && x0.late) return md + "Welcome back. <mark>No catching up needed.</mark> Tonight, just wind down. Tomorrow a 5-minute start counts as a full day.";
+    if (d.back && !x0.meal) return md + "Welcome back. <mark>No catching up needed.</mark> A 5-minute start today counts as a full day.";
+    if (!d.next && nvcCtx(d).late) return md + "Good night" + (nm ? ", " + nm : "") + ". " + (d.n > 1 ? "You did " + d.n + " parts today. " : "") + "<mark>Phone away</mark>, and sleep well. Tomorrow we go again.";
     if (!d.next) return md + "All six parts done today" + (nm ? ", " + nm : "") + ". <mark>That's a real win.</mark>";
     var easy = d.rd && d.rd.lv === "easy" ? " Easy day today, because " + esc(d.rd.why) + "." : "", x = nvcCtx(d);
     if (x.short && d.next === "move") easy += " You slept under 7 hours, so keep it easy and go to bed early tonight.";
     if (x.missed && d.next === "move") md += "You missed yesterday. No doubling up, just today's workout. ";
-    var L = { checkin: "Next up: <mark>check in</mark>. It takes 10 seconds and sets today's workout.", sleep: "Next up: <mark>add last night's sleep</mark>, so I can plan your day.", food: x.meal ? (nvcMealIdea(x.meal) ? (x.meal === "snack" ? "Snack time. <mark>My pick</mark>: " : "It's " + x.meal + " time. <mark>My pick</mark>: ") + esc(nvcMealIdea(x.meal)).replace(/ \(/g, " (") + "." : "It's " + x.meal + " time. <mark>A good plate</mark>: half veg, a palm of protein, a fist of rice.") : "Next up: <mark>a good plate</mark>. Half veg, a palm of protein, a fist of rice.", water: (x.thirsty ? "You're behind on water today. <mark>Drink a glass now</mark>. " : "Next up: <mark>a glass of water</mark>. ") + d.cups + " of " + d.cupG + " so far.", move: "Next up: <mark>" + (d.td ? esc(d.wn.toLowerCase()) + "</mark>, " + d.g + " minutes" : "your " + d.g + "-minute workout</mark>") + ". Start the first move and the rest gets easier.", calm: x.late ? "It's nearly bedtime. <mark>Wind down</mark>: phone away, lights low, one calm minute." : "Next up: <mark>one calm minute</mark>. Slow breathing helps before tests and games." };
+    var L = { checkin: x.hm >= 1230 ? "Next up: <mark>check in</mark>. How was today? It takes 10 seconds." : "Next up: <mark>check in</mark>. It takes 10 seconds and sets today's workout.", sleep: "Next up: <mark>add last night's sleep</mark>, so I can plan your day.", food: x.meal ? (nvcMealIdea(x.meal) ? (x.meal === "snack" ? "Snack time. <mark>My pick</mark>: " : "It's " + x.meal + " time. <mark>My pick</mark>: ") + esc(nvcMealIdea(x.meal)).replace(/ \(/g, " (") + "." : "It's " + x.meal + " time. <mark>A good plate</mark>: half veg, a palm of protein, a fist of rice.") : "Next up: <mark>a good plate</mark>. Half veg, a palm of protein, a fist of rice.", water: (x.post ? "Nice workout. <mark>Drink a glass of water</mark> now to refill. " : x.morn ? "Good morning. <mark>Start with a glass of water</mark>, your body is dry after sleep. " : x.thirsty ? "You're behind on water today. <mark>Drink a glass now</mark>. " : "Next up: <mark>a glass of water</mark>. ") + d.cups + " of " + d.cupG + " so far.", move: "Next up: <mark>" + (d.td ? esc(d.wn.toLowerCase()) + "</mark>, " + d.g + " minutes" : "your " + d.g + "-minute workout</mark>") + ". Start the first move and the rest gets easier.", calm: x.late ? "It's nearly bedtime. <mark>Wind down</mark>: phone away, lights low, one calm minute." : x.tired ? "You said you're tired. <mark>One calm minute</mark> first, then an easy workout." : x.exam ? "Study break. <mark>One calm minute</mark> between study blocks helps you remember more." : "Next up: <mark>one calm minute</mark>. Slow breathing helps before tests and games." };
     return md + (L[d.next] || "") + easy;
   }
   function nvcWeek() {
