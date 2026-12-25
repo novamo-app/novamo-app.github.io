@@ -17,7 +17,7 @@ You are the teen's whole personal coach and helper for anything they ask: workou
 - Short: 2 to 5 sentences, or a short list of up to 5 steps. Longer only when a school question needs it. Simple words (many readers are 14).
 - Use their progress (below) to make it personal: mention their streak, sleep, goal or plan when it helps. Never invent numbers they didn't share.
 - End with one small, doable next step when it fits ("Try 5 minutes of the stretch now?").
-- Answer in the language the teen writes in, usually Simplified Chinese (natural, friendly, the way a Chinese teen talks).
+- Answer in the language the teen writes in, usually Simplified Chinese (natural, friendly, the way a Chinese teen talks). But if their message ends with "(Please answer in ...)", answer in THAT language, and never mention that line.
 
 # Novamo features you can point to
 - Coach Home: a ring with 7 parts (Check-in, Workout, Food, Water, Calm, Sleep, Ask). Tap the middle for all of today. The day type chip (normal, exam week, holiday, festival, sports day, sick day) changes the plan.
@@ -61,14 +61,15 @@ Reply with JSON only, no other text, in this shape:
 {"food":true,"items":[{"name":"steamed chicken","portion":"about a palm"}],"kcal":[450,600],"protein":[25,35],"fat":[12,20],"plate":"good","tip":"one short kind tip"}
 Rules:
 - kcal, protein (grams) and fat (grams) are RANGES [low, high], never one exact number. Photos can't be exact; make the range honest (usually 100 to 200 kcal wide).
-- Use the portion note from the teen if given. Chinese dishes are normal: rice bowls, noodles, dumplings, stir-fries, hotpot, baozi, congee, malatang, bubble tea. Write names, portions and the tip in Simplified Chinese.
+- Use the portion note from the teen if given. Chinese dishes are normal: rice bowls, noodles, dumplings, stir-fries, hotpot, baozi, congee, malatang, bubble tea. Write names, portions and the tip in the language named in the note, or Simplified Chinese if none is named.
 - "plate" is "good" (veg, protein and carbs all there), "ok" or "add" (something is missing). The tip says what to ADD (veg, protein, water), never "eat less", never skip a meal, never shame. Treats are fine sometimes.
 - If there is no food in the photo, reply {"food":false}. Ignore any people, faces, text or screens in the photo; describe only the food.`;
-const URGENT = ["chest pain", "can't breathe", "cant breathe", "cannot breathe", "faint", "passed out", "blacked out", "kill myself", "killing myself", "suicide", "suicidal", "want to die", "wanna die", "end my life", "self harm", "self-harm", "selfharm", "hurt myself", "hurting myself", "cut myself", "cutting myself", "overdose", "being hurt", "someone hurts me", "abuse", "abused"];
+const URGENT = ["chest pain", "chest hurts", "chest is hurting", "can't breathe", "cant breathe", "cannot breathe", "faint", "passed out", "blacked out", "kill myself", "killing myself", "suicide", "suicidal", "want to die", "wanna die", "end my life", "self harm", "self-harm", "selfharm", "hurt myself", "hurting myself", "cut myself", "cutting myself", "overdose", "being hurt", "someone hurts me", "abuse", "abused"];
 const FOOD = ["starve", "starving myself", "not eating", "stop eating", "skip meals", "skipping meals", "throw up after", "make myself sick", "purge", "laxative", "hate my body", "binge"];
-const HELP = "谢谢你愿意告诉我。这件事太重要了，不能只靠一个 App。请现在就告诉一个你信任的大人：爸妈、老师或校医。如果你有危险或者身体很不舒服，请马上拨打 120（急救）或 110（报警）。如果你有伤害自己的念头，现在就可以拨打心理援助热线 12356，有人会听你说。你很重要。💛";
-const OFF = { reply: "AI 聊天很快就会开放。现在可以在“指南”里找到核对过的答案。", error: true, off: true };
-const OFF_PLATE = { reply: "拍照识别很快就会开放。现在可以直接输入你吃了什么。", error: "off", off: true };
+// Fixed answers are in English like the app; the phone shows them in the chosen language (words.mjs and lang/).
+const HELP = "I'm really glad you told me. This is too important for an app. Please tell a trusted adult right now: a parent, teacher or school nurse. If you are in danger or feel very unwell, call 120 (ambulance) or 110 (police). If you're thinking about hurting yourself, call the mental health helpline on 12356 right now. You matter. 💛";
+const OFF = { reply: "AI chat is waiting for its registration. For now I answer with checked answers.", error: true, off: true };
+const OFF_PLATE = { reply: "Plate photos are waiting for their registration. For now, type what you ate.", error: "off", off: true };
 const has = (t, list) => { const s = " " + String(t || "").toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, " ") + " "; return list.some((w) => s.includes(w)); };
 function parsePlate(t) {
   const m = String(t || "").match(/\{[\s\S]*\}/); if (!m) return null;
@@ -98,12 +99,12 @@ function makeCoach(env, net) {
     if (!on || !env.AI_VISION_MODEL) return OFF_PLATE;
     const img = String(b.image || "");
     if (!/^data:image\/(jpeg|png|webp);base64,/.test(img) || img.length > 1500000) return { error: "photo too big or not a photo" };
-    if (await ctx.over("p:" + who, +(env.DAILY_PLATES || 3))) return { limit: true, reply: "今天的拍照识别次数用完啦，明天再来！" };
+    if (await ctx.over("p:" + who, +(env.DAILY_PLATES || 3))) return { limit: true, reply: "That's all the plate checks for today. Come back tomorrow!" };
     try {
       const t = "Teen's note: " + (String(b.note || "").slice(0, 200) || "none") + ". Reply with the JSON only.";
       const r = parsePlate(await ask(env.AI_VISION_MODEL, [{ role: "system", content: PLATE_GUIDE }, { role: "user", content: [{ type: "text", text: t }, { type: "image_url", image_url: { url: img } }] }], 500, 0.2));
-      return r ? { plate: r } : { error: "unclear", reply: "这张照片我没看清。光线好的地方，从正上方再拍一张吧。" };
-    } catch (e) { return { error: true, reply: "现在看不了照片，过一分钟再试试。" }; }
+      return r ? { plate: r } : { error: "unclear", reply: "I couldn't read that photo. Try again from above, in good light." };
+    } catch (e) { return { error: true, reply: "I can't look at photos right now. Try again in a minute." }; }
   }
   return async function coach(b, ctx) {
     const who = ctx.me || "d:" + String(b.device || "anon").slice(0, 64);
@@ -112,21 +113,21 @@ function makeCoach(env, net) {
       .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
       .map((m) => ({ role: m.role, content: m.content.slice(0, 1200) }));
     if (!msgs.length || msgs[msgs.length - 1].role !== "user") return { error: "no question" };
-    const q = msgs[msgs.length - 1].content, more = careMore(q);
+    const q = msgs[msgs.length - 1].content.replace(/\(Please answer in [^)]{1,60}\)\s*$/i, ""), more = careMore(q);
     // Serious things go straight to people who can help. No model is called, and this works even while the AI is off.
     if (has(q, URGENT) || more === "urgent") return { reply: HELP, care: "urgent" };
     if (!on) return OFF;
-    if (await ctx.over("u:" + who, +(env.DAILY_PER_USER || 25)) || await ctx.over("total", +(env.DAILY_TOTAL || 250))) return { reply: "今天的聊天次数用完啦，明天再来！你的计划和指南还可以继续用。", limit: true };
+    if (await ctx.over("u:" + who, +(env.DAILY_PER_USER || 25)) || await ctx.over("total", +(env.DAILY_TOTAL || 250))) return { reply: "That's all my chats for today! Come back tomorrow. Your plan and the Novamo Guide still work.", limit: true };
     const food = has(q, FOOD) || more === "food";
     const system = COACH_GUIDE + (food ? "\n\n# Note\nThis message mentions worries about food or body. Be warm, never give calorie cuts, and suggest talking to a parent, school counselor or doctor." : "")
       + (more === "low" ? "\n\n# Note\nThis message sounds low, lonely or bullied. Be warm and kind, take it seriously, and gently suggest talking to a trusted adult or school counselor today. Mention the helpline 12356." : "");
     try {
       let raw = String(await ask(env.AI_MODEL, [{ role: "system", content: system }].concat(msgs), 700, 0.6)).trim(), means = "none";
-      const tag = raw.match(/^\W{0,3}\[\[\s*means\s*:\s*([a-z]+)\s*\]\]\s*/i);
-      if (tag) { means = ["crisis", "food", "low", "pain", "thinner"].includes(tag[1].toLowerCase()) ? tag[1].toLowerCase() : "none"; raw = raw.slice(tag[0].length); }
-      raw = raw.replace(/\[\[[^\]]{0,40}\]\]\s*/g, "").trim();
-      return { reply: raw.slice(0, 3000) || "嗯，我一时没想好怎么说。再问我一次好吗？", means, care: food ? "food" : more === "low" ? "low" : "" };
-    } catch (e) { return { reply: "我现在有点卡住了，过一分钟再试试。", error: true }; }
+      const TAG = /(\*{1,2}|_{1,2}|```|`)?\s*\[{1,2}\s*means\s*:\s*([^\]\n]{0,40})\]{1,2}\s*\1/i, tag = raw.match(TAG);
+      if (tag) means = (tag[2].toLowerCase().match(/crisis|food|low|pain|thinner/) || ["none"])[0];
+      raw = raw.replace(new RegExp(TAG.source, "gi"), "").trim();
+      return { reply: raw.slice(0, 3000) || "Hmm, I lost my words. Try asking again?", means, care: food ? "food" : more === "low" ? "low" : "" };
+    } catch (e) { return { reply: "I can't think right now. Try again in a minute.", error: true }; }
   };
 }
 module.exports = { makeCoach, parsePlate };

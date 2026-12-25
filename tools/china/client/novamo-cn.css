@@ -10,6 +10,7 @@
 #cnSign .cnx-tabs button[aria-pressed="true"] { background: #fff; color: #0B1220; }
 #cnSign .cnx-l { font-size: 14px; font-weight: 700; margin-top: 6px; }
 #cnSign input:not([type="checkbox"]) { width: 100%; min-width: 0; box-sizing: border-box; min-height: 48px; border: 1px solid #A8B0BB; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px; background: #fff; color: #0B1220; }
+#cnSign .cnx-h { margin: 0; color: #4B5563; font-size: 13px; }
 #cnSign .cnx-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 #cnSign .cnx-send { min-height: 48px; min-width: 112px; padding: 0 14px; border-radius: 12px; border: 1px solid #0B1220; background: #fff; color: #0B1220; font: inherit; font-weight: 700; cursor: pointer; }
 #cnSign .cnx-send:disabled { opacity: .55; cursor: default; }

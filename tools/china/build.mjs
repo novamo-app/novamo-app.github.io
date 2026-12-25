@@ -8,6 +8,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import swaps, { BLOCKED } from "./swaps.mjs";
+import words, { LANGS } from "./words.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, "../.."), release = process.argv.includes("--release");
 const out = path.join(here, "dist/site"), fn = path.join(here, "dist/functions/novamo"), mods = path.join(here, "node_modules");
@@ -19,6 +20,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 for (const k of ["site", "env", "key", "adminUid", "contact", "company", "icp"]) if (!cfg[k]) missing.push("config.json: " + k);
 if (cfg.ai.on && !(cfg.ai.name && cfg.ai.record)) problems.push("config.json: ai.on needs the model name and its registration number (ai.name, ai.record).");
 if (cfg.site && !/^https:\/\/[^/]+\/$/.test(cfg.site)) problems.push('config.json: site must look like "https://novamo.cn/".');
+const stamp = crypto.createHash("sha256").update(JSON.stringify(words) + cfg.site).digest("hex").slice(0, 6); // a new word list gets a new address, so phones do not keep the old one
 const site = cfg.site || "https://novamo.invalid/", host = new URL(site).host;
 
 // The server's rules are a copy of firestore.rules in another language. A change there must be copied by hand, then stamped here.
@@ -34,10 +36,10 @@ for (const [from, to, times = 1] of swaps({ site, host, adminUid: cfg.adminUid }
 
 // the China parts go in front of the app; the Chinese language file is used unless the person picks another language
 const settings = { env: cfg.env, key: cfg.key, ai: !!cfg.ai.on };
-const head = `<link rel="stylesheet" href="cn/novamo-cn.css">\n<script>window.NVCN=${JSON.stringify(settings).replace(/</g, "\\u003c")};try{localStorage.getItem("novamo.lang")||localStorage.setItem("novamo.lang","zh")}catch(e){}</script>\n<script src="cn/novamo-cn.js"></script>\n`;
+const head = `<link rel="stylesheet" href="cn/novamo-cn.css">\n<script>window.NVCN=${JSON.stringify(settings).replace(/</g, "\\u003c")};try{localStorage.getItem("novamo.lang")||localStorage.setItem("novamo.lang",/^zh-(hant|tw|hk|mo)/i.test(navigator.language)?"zh-hant":"zh")}catch(e){}</script>\n<script src="cn/novamo-cn.js"></script>\n`;
 if (html.split("</head><body>").length !== 2) problems.push("index.html: expected exactly one </head><body>."); else html = html.replace("</head><body>", () => "</head><body>\n" + head);
 html = html.replace("<html>", '<html lang="zh-CN">');
-const foot = [cfg.company && esc(cfg.company), cfg.icp && `<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">${esc(cfg.icp)}</a>`, cfg.ai.on && `AI 模型：${esc(cfg.ai.name)}（${esc(cfg.ai.record)}）`, '<a href="privacy.html">隐私政策</a>'].filter(Boolean).join(" · ");
+const foot = [cfg.company && esc(cfg.company), cfg.icp && `<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">${esc(cfg.icp)}</a>`, cfg.ai.on && `AI 模型：${esc(cfg.ai.name)}（${esc(cfg.ai.record)}）`, '<a href="privacy.html">Privacy policy</a>'].filter(Boolean).join(" · ");
 html = html.replace("<!--CN-FOOT-->", () => `<p class="cnx-foot">${foot}</p>`);
 
 // comments in the code may still name Google things; anything that runs or shows may not
@@ -60,8 +62,16 @@ put(path.join(out, "index.html"), html); put(path.join(out, "privacy.html"), pri
 put(path.join(out, "robots.txt"), "User-agent: *\nAllow: /\n");
 for (const f of ["favicon.svg", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png", "answers.json", "coach-plan.json", "story", "voice", "lang"]) if (fs.existsSync(path.join(root, f))) fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true });
 
-// the word lists look sentences up by their exact text, so our web address has to change there too
-if (fs.existsSync(lang)) for (const f of fs.readdirSync(lang)) if (f.endsWith(".js")) put(path.join(out, "lang", f), read(path.join(lang, f)).replaceAll("https://novamo-app.github.io/", site).replaceAll("novamo-app.github.io", host));
+// languages: only LANGS + English. The word lists look sentences up by their exact text, so our web address changes there too.
+if (fs.existsSync(lang)) {
+  for (const f of fs.readdirSync(path.join(out, "lang"))) if (/^[a-z]{2}(-[a-z]+)?\.js$/.test(f) && !LANGS.includes(f.slice(0, -3)) && f !== "nv-care.js" && f !== "nv-lang.js") fs.rmSync(path.join(out, "lang", f));
+  const ready = path.join(out, "lang/ready.js");
+  fs.appendFileSync(ready, `\nwindow.__nvReady = (function (r) { var o = {}; ${JSON.stringify(LANGS)}.forEach(function (c) { if (r[c]) o[c] = r[c] + ".${stamp}"; }); return o; })(window.__nvReady || {}); window.__nvAuto = [];\n`);
+  LANGS.forEach((code, i) => {
+    const f = path.join(out, "lang", code + ".js");
+    fs.writeFileSync(f, read(f).replaceAll("https://novamo-app.github.io/", site).replaceAll("novamo-app.github.io", host) + `\n__nvD(${JSON.stringify(Object.fromEntries(words.map((w) => [w[0], w[i + 1]])))});\n`);
+  });
+}
 
 await build({ entryPoints: [path.join(here, "client/sdk-entry.js")], outfile: path.join(out, "cn/cloudbase.js"), bundle: true, minify: true, target: "es2018", legalComments: "linked", logLevel: "error" });
 await build({ entryPoints: [path.join(here, "client/novamo-cn.js")], outfile: path.join(out, "cn/novamo-cn.js"), minify: true, target: "es2018", charset: "utf8", logLevel: "error" });

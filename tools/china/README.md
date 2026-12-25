@@ -13,6 +13,7 @@ One app, two websites. This folder reads the normal `index.html` and makes a Chi
 | Google Calendar button | "add to phone calendar" file |
 | 999 / 988 / Befrienders ... | 12356, 120, 110 |
 | 13+ | 14+ |
+| all languages | 简体中文, 繁體中文 and English only (`words.mjs`) |
 
 China and the normal app have separate accounts and separate databases. Friends and leagues do not cross between them.
 
@@ -30,7 +31,7 @@ Out: `dist/site` (upload as the website) and `dist/functions/novamo` (upload as 
 When the build stops:
 - **"found 0 times instead of 1"**: that sentence changed in `index.html`. Change it in `swaps.mjs` too.
 - **"still in the China copy"**: a new Google, YouTube or other blocked address was added. Add a swap for it.
-- **English shows in a Chinese sentence**: a swap replaced half a paragraph. Swap the whole paragraph and write it in Chinese.
+- **English shows in a Chinese sentence**: a swap replaced half a paragraph. Swap the whole paragraph in `swaps.mjs` (English) and add its Chinese to `words.mjs`.
 - **"firestore.rules changed"**: copy the change to `server/rules.js`, test, then update `rulesHash`.
 
 ## Before it can go live (an adult does these)
@@ -38,6 +39,8 @@ When the build stops:
 1. Company and business licence in mainland China; a Tencent Cloud account in the company's name.
 2. A domain name, then the ICP filing (备案) for it. The number goes in `config.json` as `icp`.
 3. In CloudBase: make an environment in **Shanghai**; switch on sign-in by SMS code and by email code; get the SMS signature approved; add the domain to the security domains.
+   - **Phone numbers from other countries** (+60, +1, +852 ...): the app accepts them, but one CloudBase text-message setting covers either mainland China (`TENCENT_CN`) or abroad (`TENCENT_INTL`), not both. To serve both, set the SMS type to `apis` with our own `SendVerificationCode` method, which picks the right Tencent SMS template by country code. That method is not written yet: it needs the real account to see the exact request. Until then, people abroad see a hint to use email.
+   - Buy the international SMS bundle first, open only the countries we need, and set a daily limit, because fake sign-ups can run up the bill.
 4. Fill in `config.json`: `site`, `env`, `key` (the *publishable* key; never a secret key), `contact`, `company`, `icp`. `adminUid` is the user id of the team account, after its first sign-in.
 5. Make the database collections `users profiles invites pairs blocks stats users_public requests feed reports paused leagueMeta leagues limits feedback deletions` and set each to **no direct access for users** (only the cloud function reads and writes them).
 6. Upload the function, set `ADMIN_UID`, give it a 60 second limit, and upload the site.

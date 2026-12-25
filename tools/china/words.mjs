@@ -1,0 +1,65 @@
+// Sentences that exist only in the China copy: [English, 简体, 繁體]. The app is written in English and lang/<code>.js translates it,
+// so build.mjs adds these to the two Chinese word lists. {} = a number or a word that changes.
+// When a swap adds an English sentence, add it here too. test/page.cjs fails if one of these shows in English on a Chinese page.
+export const LANGS = ["zh", "zh-hant"]; // plus English: the only languages in the China copy, however many the main app gets
+export default [
+  // sign-in
+  ["Sign in with phone or email", "手机号或邮箱登录", "手機號碼或電子郵件登入"],
+  ["Not now", "暂时不登录", "暫時不登入"],
+  ["Sign in with your phone number or email and your streak, badges and plan follow you to your phone, iPad and laptop. We only save your Novamo progress. Never your weight, height or photos.", "用手机号或邮箱登录，你的连续天数、徽章和计划就会同步到手机、平板和电脑。我们只保存你的 Novamo 进度，不保存体重、身高和照片。", "用手機號碼或電子郵件登入，你的連續天數、徽章和計畫就會同步到手機、平板和電腦。我們只儲存你的 Novamo 進度，不儲存體重、身高和照片。"],
+  ["Sign-in did not open. Tap it again.", "登录没有打开，请再点一次。", "登入沒有開啟，請再點一次。"],
+  ["Sign-in does not work in this browser. Try another browser.", "这个浏览器不能登录，请换一个浏览器打开。", "這個瀏覽器不能登入，請換一個瀏覽器開啟。"],
+  ["Sign-in did not work. Try again.", "登录没有成功，请再试一次。", "登入沒有成功，請再試一次。"],
+  ["Getting sign-in ready...", "正在准备登录…", "正在準備登入…"],
+  ["Close", "关闭", "關閉"],
+  ["Sign in to Novamo", "登录 Novamo", "登入 Novamo"],
+  ["New here? This makes your account too.", "没有账号会自动注册。", "沒有帳號會自動註冊。"],
+  ["Phone", "手机号", "手機號碼"], ["Email", "邮箱", "電子郵件"], ["Phone number", "手机号", "手機號碼"],
+  ["Email (QQ, 163 and others)", "邮箱（QQ、163 等都可以）", "電子郵件（QQ、163 等都可以）"],
+  ["Outside mainland China: start with + and your country code, like +60 12 345 6789.", "非中国大陆号码：先输入 + 和国家或地区代码，例如 +60 12 345 6789。", "非中國大陸號碼：先輸入 + 和國家或地區代碼，例如 +60 12 345 6789。"],
+  ["6-digit code", "6 位验证码", "6 位驗證碼"], ["Send code", "发送验证码", "傳送驗證碼"],
+  ["I am 14 or older and I agree to the", "我已满 14 岁，并同意", "我已滿 14 歲，並同意"], ["privacy policy", "《隐私政策》", "《隱私政策》"], ["Privacy policy", "隐私政策", "隱私政策"],
+  ["Tick the box first.", "请先勾选同意，才能继续。", "請先勾選同意，才能繼續。"],
+  ["Tap Send code first.", "先点“发送验证码”。", "先點「傳送驗證碼」。"],
+  ["Type the 6-digit code.", "请输入 6 位验证码。", "請輸入 6 位驗證碼。"],
+  ["Too many codes. Wait a little and try again.", "验证码发得太频繁了，请过一会儿再试。", "驗證碼傳得太頻繁了，請過一會兒再試。"],
+  ["That code is wrong or too old. Check it again.", "验证码不对或已过期，请再看一下。", "驗證碼不對或已過期，請再看一下。"],
+  ["The internet seems to be off. Check it and try again.", "网络好像断了，检查一下再试。", "網路好像斷了，檢查一下再試。"],
+  ["That phone number or email does not look right.", "这个手机号或邮箱好像不对。", "這個手機號碼或電子郵件好像不對。"],
+  ["Sign-in is not switched on yet.", "登录还没有开通，请过一阵再来。", "登入還沒有開通，請過一陣再來。"],
+  ["That did not work. Try again.", "没有成功，请再试一次。", "沒有成功，請再試一次。"],
+  ["We could not send a code to that number. Use your email instead.", "没能发送到这个号码，请改用邮箱登录。", "沒能傳送到這個號碼，請改用電子郵件登入。"],
+  // sending, videos, calendar, privacy
+  ["Could not send it. Check your internet and try again.", "没有发送成功，请检查网络后再试。", "沒有傳送成功，請檢查網路後再試。"],
+  ["Opens Bilibili. Videos belong to their creators.", "点击后会打开哔哩哔哩。视频版权归原作者所有。", "點擊後會開啟嗶哩嗶哩。影片版權歸原作者所有。"],
+  ["Watch on Bilibili: {}", "在哔哩哔哩观看：{}", "在嗶哩嗶哩觀看：{}"],
+  ["Watch a real video on Bilibili", "在哔哩哔哩看真人视频", "在嗶哩嗶哩看真人影片"],
+  ["Watch how on Bilibili", "在哔哩哔哩看做法", "在嗶哩嗶哩看做法"],
+  ["Opens a Bilibili search. Videos belong to their creators. Pick a cooking video, not a diet one.", "点击后会打开哔哩哔哩搜索。视频版权归原作者所有。请选做菜视频，不要选减肥视频。", "點擊後會開啟嗶哩嗶哩搜尋。影片版權歸原作者所有。請選做菜影片，不要選減肥影片。"],
+  ["Add to my phone calendar", "加到手机日历", "加到手機行事曆"],
+  ["your phone number or email, the day you signed up, your streaks, and which workouts and programs you use. This helps us make Novamo better.", "你的手机号或邮箱、注册日期、连续天数，以及你用过的训练和计划，用来把 Novamo 做得更好。", "你的手機號碼或電子郵件、註冊日期、連續天數，以及你用過的訓練和計畫，用來把 Novamo 做得更好。"],
+  // help numbers
+  ["Feeling unsafe, or low most days for 2 weeks? Please talk to a trusted adult: a parent, teacher or school counselor. Mental health helpline: call 12356.", "觉得不安全，或者连续两周大多数时候情绪低落？请告诉信任的大人：爸妈、老师或学校心理老师。全国心理援助热线：12356。", "覺得不安全，或者連續兩週大多數時候情緒低落？請告訴信任的大人：爸媽、老師或學校心理老師。中國大陸心理援助熱線：12356。"],
+  ["Tell a trusted adult right away: a parent, teacher or school nurse. If you are in danger or feel very unwell, call 120 (ambulance) or 110 (police).", "马上告诉信任的大人：爸妈、老师或校医。如果你有危险，或者身体非常不舒服，请马上拨打 120（急救）或 110（报警）。", "馬上告訴信任的大人：爸媽、老師或校醫。如果你有危險，或者身體非常不舒服，請馬上撥打 120（急救）或 110（報警）。"],
+  ["If you are thinking about hurting yourself, you can talk to someone right now. Mental health helpline: call 12356.", "如果你想伤害自己，现在就可以找人说说。全国心理援助热线：12356。", "如果你想傷害自己，現在就可以找人說說。中國大陸心理援助熱線：12356。"],
+  ["You can also talk to someone right now. Mental health helpline: call 12356.", "你也可以现在就找人说说。全国心理援助热线：12356。", "你也可以現在就找人說說。中國大陸心理援助熱線：12356。"],
+  ["Talk to a parent, school counselor or doctor. You can call the mental health helpline on 12356. You are not alone.", "跟爸妈、学校心理老师或医生说。你也可以拨打全国心理援助热线 12356。你不是一个人。", "跟爸媽、學校心理老師或醫生說。你也可以撥打中國大陸心理援助熱線 12356。你不是一個人。"],
+  // 14 and up
+  ["Come back on your 14th birthday, {}-{}-{}. We'll be here to celebrate with you! 🎂💚", "等你 14 岁生日那天（{1} 年 {2} 月 {3} 日）再来吧，我们会和你一起庆祝！🎂💚", "等你 14 歲生日那天（{1} 年 {2} 月 {3} 日）再來吧，我們會和你一起慶祝！🎂💚"],
+  ["Come back when you are 14!", "等你 14 岁再来吧！", "等你 14 歲再來吧！"],
+  ["Novamo is made for teens 14 and up, so it's not ready for you yet. You can still have fun moving today:", "Novamo 是给 14 岁及以上的青少年用的，现在还不适合你。不过今天也可以动一动，玩得开心：", "Novamo 是給 14 歲及以上的青少年用的，現在還不適合你。不過今天也可以動一動，玩得開心："],
+  ["Teens 14+", "14 岁及以上", "14 歲及以上"],
+  ["Free personal coach for teens 14+", "14 岁以上青少年的免费私人教练", "14 歲以上青少年的免費私人教練"],
+  ["Workouts, food, sleep and tracking in one free app for teens 14+. Scroll down to watch her story.", "训练、饮食、睡眠和记录，都在这个给 14 岁以上青少年的免费应用里。往下滑，看看她的故事。", "訓練、飲食、睡眠和記錄，都在這個給 14 歲以上青少年的免費應用程式裡。往下滑，看看她的故事。"],
+  ["Novamo · Made for teens 14+", "Novamo · 为 14 岁以上青少年打造", "Novamo · 為 14 歲以上青少年打造"],
+  ["Made for teens 14+. We never sell your data or show you ads. Friends only see your nickname.", "为 14 岁以上青少年打造。我们不卖你的数据，也没有广告。朋友只能看到你的昵称。", "為 14 歲以上青少年打造。我們不賣你的資料，也沒有廣告。朋友只能看到你的暱稱。"],
+  ["14+ only", "仅限 14 岁以上", "僅限 14 歲以上"],
+  ["Novamo is for teens 14+. This app is not medical advice. Talk to a parent and a doctor before starting a new workout, and stop if anything hurts.", "Novamo 适合 14 岁及以上的青少年。本应用不提供医疗建议。开始新的训练前，请先和家长、医生商量；如果哪里疼，请马上停下。", "Novamo 適合 14 歲及以上的青少年。本應用程式不提供醫療建議。開始新的訓練前，請先和家長、醫生商量；如果哪裡疼，請馬上停下。"],
+  ["Novamo is for teens 14+. Tell a parent or guardian you are using it.", "Novamo 适合 14 岁及以上的青少年。请告诉家长你在使用它。", "Novamo 適合 14 歲及以上的青少年。請告訴家長你在使用它。"],
+  // AI is waiting for its registration
+  ["checked answers", "核对过的答案", "核對過的答案"],
+  ["AI chat is waiting for its registration. For now I answer with checked answers.", "AI 聊天还在办理备案。现在先用核对过的答案回答你。", "AI 聊天還在辦理備案。現在先用核對過的答案回答你。"],
+  ["Plate photos are waiting for their registration. For now, type what you ate.", "拍照识别还在办理备案，现在可以直接输入你吃了什么。", "拍照辨識還在辦理備案，現在可以直接輸入你吃了什麼。"],
+  // our server (server/coach.js)
+  ["I'm really glad you told me. This is too important for an app. Please tell a trusted adult right now: a parent, teacher or school nurse. If you are in danger or feel very unwell, call 120 (ambulance) or 110 (police). If you're thinking about hurting yourself, call the mental health helpline on 12356 right now. You matter. 💛", "谢谢你愿意告诉我。这件事太重要了，不能只靠一个 App。请现在就告诉一个你信任的大人：爸妈、老师或校医。如果你有危险或者身体很不舒服，请马上拨打 120（急救）或 110（报警）。如果你有伤害自己的念头，现在就可以拨打心理援助热线 12356。你很重要。💛", "謝謝你願意告訴我。這件事太重要了，不能只靠一個 App。請現在就告訴一個你信任的大人：爸媽、老師或校醫。如果你有危險或者身體很不舒服，請馬上撥打 120（急救）或 110（報警）。如果你有傷害自己的念頭，現在就可以撥打心理援助熱線 12356。你很重要。💛"]
+];

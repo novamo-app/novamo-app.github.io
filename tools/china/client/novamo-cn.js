@@ -56,7 +56,17 @@
       return r;
     }, function (e) { throw e && /^(permission|not-found|aborted)/.test(e.code || "") ? e : err("unavailable"); });
   }
-  function mask(p) { p = String(p.phone || "").replace(/\D/g, "").replace(/^86(?=1\d{10}$)/, ""); return p ? p.slice(0, 3) + "****" + p.slice(-4) : ""; }
+  // Tencent needs a space after the country code ("+60 123456789"); without it, +1... numbers are read as +14 or +86.
+  var CODES = /^(1|7|2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58]|[2-9]\d\d)(\d+)$/;
+  function phoneOf(v) { // what a person typed -> "13800000001" (mainland), "+60 123456789" (anywhere else) or "" (not a phone number)
+    v = v.replace(/[\s().-]/g, "").replace(/^＋/, "+").replace(/^00/, "+");
+    if (v.charAt(0) !== "+") return /^(86)?1[3-9]\d{9}$/.test(v) ? v.slice(-11) : "";
+    var m = CODES.exec(v.slice(1)); if (!m) return "";
+    if (m[1] === "86") return /^1[3-9]\d{9}$/.test(m[2]) ? m[2] : "";
+    var n = m[1] === "39" ? m[2] : m[2].replace(/^0/, ""); // +60 012... is really +60 12...; Italy keeps its 0
+    return (m[1] === "1" ? /^[2-9]\d{9}$/ : /^\d{6,12}$/).test(n) && (m[1] + n).length <= 15 ? "+" + m[1] + " " + n : "";
+  }
+  function mask(p) { var v = phoneOf(String(p.phone || "")); return !v ? "" : v.charAt(0) === "+" ? v.split(" ")[0] + " ****" + v.slice(-4) : v.slice(0, 3) + "****" + v.slice(-4); }
   function setUser(p) {
     known = true;
     user = p ? {
@@ -121,40 +131,40 @@
   }
 
   // ---------- sign-in sheet ----------
-  var CN = !/^en/.test((function () { try { return localStorage.getItem("novamo.lang") || "zh"; } catch (e) { return "zh"; } })());
-  function T(zh, en) { return CN ? zh : en; }
+  // written in English like the app; lang/nv-lang.js shows it in Chinese (words.mjs)
   var MSG = {
-    "cn/too-many": T("验证码发得太频繁了，请过一会儿再试。", "Too many codes. Wait a little and try again."),
-    "cn/bad-code": T("验证码不对或已过期，请再看一下。", "That code is wrong or too old. Check it again."),
-    "cn/network": T("网络好像断了，检查一下再试。", "No internet. Check your connection."),
-    "cn/bad-address": T("这个手机号或邮箱好像不对。", "That phone number or email does not look right."),
-    "auth/operation-not-allowed": T("登录还没有开通，请过一阵再来。", "Sign-in is not switched on yet."),
-    "cn/other": T("没有成功，请再试一次。", "That did not work. Try again.")
+    "cn/too-many": "Too many codes. Wait a little and try again.",
+    "cn/bad-code": "That code is wrong or too old. Check it again.",
+    "cn/network": "The internet seems to be off. Check it and try again.",
+    "cn/bad-address": "That phone number or email does not look right.",
+    "auth/operation-not-allowed": "Sign-in is not switched on yet.",
+    "cn/other": "That did not work. Try again."
   };
   function sheet() {
     return new Promise(function (res, rej) {
       var old = document.getElementById("cnSign"); if (old) old.remove();
       var by = "phone", verify = null, left = 0, timer = 0, busy = false, last = document.activeElement, box = document.createElement("div");
       box.id = "cnSign"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "cnT");
-      box.innerHTML = '<form class="cnx-card" novalidate><button type="button" class="cnx-x" aria-label="' + T("关闭", "Close") + '">&times;</button>' +
-        '<h3 id="cnT">' + T("登录 Novamo", "Sign in to Novamo") + '</h3><p class="cnx-n">' + T("没有账号会自动注册。", "New here? This makes your account too.") + '</p>' +
-        '<div class="cnx-tabs"><button type="button" data-by="phone" aria-pressed="true">' + T("手机号", "Phone") + '</button><button type="button" data-by="email" aria-pressed="false">' + T("邮箱", "Email") + '</button></div>' +
-        '<label class="cnx-l" for="cnTo"></label><input id="cnTo">' +
-        '<label class="cnx-l" for="cnCode">' + T("6 位验证码", "6-digit code") + '</label><div class="cnx-row"><input id="cnCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button type="button" class="cnx-send"></button></div>' +
-        '<label class="cnx-ok"><input type="checkbox" id="cnOk"><span>' + T("我已满 14 岁，并同意", "I am 14 or older and I agree to the ") + '<a href="privacy.html" target="_blank" rel="noopener">' + T("《隐私政策》", "privacy policy") + '</a></span></label>' +
-        '<p class="cnx-e" role="alert" hidden></p><button class="cnx-go" type="submit">' + T("登录", "Sign in") + '</button></form>';
+      box.innerHTML = '<form class="cnx-card" novalidate><button type="button" class="cnx-x" aria-label="Close">&times;</button>' +
+        '<h3 id="cnT">Sign in to Novamo</h3><p class="cnx-n">New here? This makes your account too.</p>' +
+        '<div class="cnx-tabs"><button type="button" data-by="phone" aria-pressed="true">Phone</button><button type="button" data-by="email" aria-pressed="false">Email</button></div>' +
+        '<label class="cnx-l" for="cnTo"></label><input id="cnTo"><p class="cnx-h" id="cnHint">Outside mainland China: start with + and your country code, like +60 12 345 6789.</p>' +
+        '<label class="cnx-l" for="cnCode">6-digit code</label><div class="cnx-row"><input id="cnCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button type="button" class="cnx-send"></button></div>' +
+        '<label class="cnx-ok"><input type="checkbox" id="cnOk"><span>I am 14 or older and I agree to the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a></span></label>' +
+        '<p class="cnx-e" role="alert" hidden></p><button class="cnx-go" type="submit">Sign in</button></form>';
       document.body.appendChild(box);
       var q = function (s) { return box.querySelector(s); }, to = q("#cnTo"), code = q("#cnCode"), send = q(".cnx-send"), ok = q("#cnOk");
       function say(t) { var e = q(".cnx-e"); e.textContent = t || ""; e.hidden = !t; }
       function paint() {
         box.querySelectorAll("[data-by]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-by") === by)); });
-        q('label[for="cnTo"]').textContent = by === "phone" ? T("手机号（中国大陆）", "Phone number (mainland China)") : T("邮箱（QQ、163 等都可以）", "Email (QQ, 163 and others)");
-        to.type = by === "phone" ? "tel" : "email"; to.autocomplete = by === "phone" ? "tel" : "email"; to.maxLength = by === "phone" ? 16 : 100;
-        send.disabled = left > 0; send.textContent = left > 0 ? left + "s" : T("发送验证码", "Send code");
+        q('label[for="cnTo"]').textContent = by === "phone" ? "Phone number" : "Email (QQ, 163 and others)";
+        to.type = by === "phone" ? "tel" : "email"; to.autocomplete = by === "phone" ? "tel" : "email"; to.maxLength = by === "phone" ? 24 : 100;
+        q(".cnx-h").hidden = by !== "phone"; if (by === "phone") to.setAttribute("aria-describedby", "cnHint"); else to.removeAttribute("aria-describedby");
+        send.disabled = left > 0; send.textContent = left > 0 ? left + "s" : "Send code";
       }
       function address() {
         var v = to.value.trim();
-        if (by === "phone") { v = v.replace(/[\s-]/g, "").replace(/^(\+?86)(?=1\d{10}$)/, ""); return /^1[3-9]\d{9}$/.test(v) ? { phone: v } : null; }
+        if (by === "phone") { v = phoneOf(v); return v ? { phone: v } : null; }
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? { email: v } : null;
       }
       function close() { clearInterval(timer); box.remove(); document.removeEventListener("keydown", keys, true); try { last && last.focus(); } catch (e) {} }
@@ -165,7 +175,7 @@
         var f = [].filter.call(box.querySelectorAll("button,input,a"), function (x) { return !x.disabled; }), a = f[0], z = f[f.length - 1];
         if (!box.contains(document.activeElement)) { e.preventDefault(); a.focus(); } else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
       }
-      function agreed() { if (ok.checked) return true; say(T("请先勾选同意，才能继续。", "Tick the box first.")); return false; }
+      function agreed() { if (ok.checked) return true; say("Tick the box first."); return false; }
       box.addEventListener("click", function (e) {
         var b = e.target.closest("[data-by]"); if (b) { if (by !== b.getAttribute("data-by")) { by = b.getAttribute("data-by"); to.value = ""; code.value = ""; verify = null; say(""); paint(); } to.focus(); return; }
         if (e.target.closest(".cnx-x") || e.target === box) cancel();
@@ -178,14 +188,14 @@
         be.send(a).then(function (v) {
           busy = false; verify = v; left = 60; paint(); code.focus();
           timer = setInterval(function () { left--; if (left <= 0) clearInterval(timer); paint(); }, 1000);
-        }, function (e) { busy = false; paint(); say(MSG[e && e.code] || MSG["cn/other"]); });
+        }, function (e) { busy = false; paint(); say(/^\+/.test(a.phone || "") && !/network|too-many/.test(e && e.code) ? "We could not send a code to that number. Use your email instead." : MSG[e && e.code] || MSG["cn/other"]); });
       });
       to.addEventListener("input", function () { verify = null; });
       q("form").addEventListener("submit", function (e) {
         e.preventDefault(); if (busy) return;
         if (!agreed()) return;
-        if (!verify) { say(T("先点“发送验证码”。", "Tap Send code first.")); return; }
-        var c = code.value.replace(/\D/g, ""); if (c.length !== 6) { say(T("请输入 6 位验证码。", "Type the 6-digit code.")); code.focus(); return; }
+        if (!verify) { say("Tap Send code first."); return; }
+        var c = code.value.replace(/\D/g, ""); if (c.length !== 6) { say("Type the 6-digit code."); code.focus(); return; }
         busy = true; say(""); q(".cnx-go").disabled = true;
         verify(c).then(function (p) { if (!p) throw err("cn/other"); close(); setUser(p); res({ user: user }); }, null).catch(function (x) { busy = false; if (!box.isConnected) return; q(".cnx-go").disabled = false; say(MSG[x && x.code] || MSG["cn/other"]); });
       });
