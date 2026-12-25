@@ -2742,5 +2742,8 @@ __nvD({
 "=Proud of who she sees .":"Fière|de|celle|qu'elle|voit|.",
 "=You did it .":"Tu|l'as|fait|.",
 "=You did it.":"Tu|l'as|fait.",
-"=The easy plate":"L'assiette|facile"
+"=The easy plate":"L'assiette|facile",
+"fitter":"en énergie",
+"healthier":"en santé",
+"happier":"en bonheur"
 });

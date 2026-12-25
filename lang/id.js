@@ -2742,5 +2742,8 @@ __nvD({
 "=Proud of who she sees .":"Bangga|pada|sosok|yang|dilihatnya|.",
 "=You did it .":"Kamu|berhasil|.",
 "=You did it.":"Kamu|berhasil.",
-"=The easy plate":"Piring|mudah"
+"=The easy plate":"Piring|mudah",
+"fitter":"lebih bugar",
+"healthier":"lebih sehat",
+"happier":"lebih bahagia"
 });

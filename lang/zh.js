@@ -7278,5 +7278,10 @@ __nvD({
 "I can't think right now. Try again in a minute.":"我现在脑子转不过来，过一分钟再试试。",
 "Reading replies aloud: on":"正在朗读回复：开",
 "Read replies aloud":"朗读回复",
-"Read this aloud":"朗读这条"
+"Read this aloud":"朗读这条",
+"fitter":"更健美",
+"healthier":"更健康",
+"happier":"更开心",
+"If you might hurt yourself, or don't want to be here anymore, get help right now: call your emergency number or a helpline below.":"如果你可能会伤害自己，或者不想活下去了，现在就求助：拨打当地急救或报警电话，或者下面的求助热线。",
+"Thank you for telling me. You matter, and you don't have to handle this alone.":"谢谢你告诉我。你很重要，这件事不用你一个人扛。"
 });

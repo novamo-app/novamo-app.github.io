@@ -2742,5 +2742,8 @@ __nvD({
 "=Proud of who she sees .":"鏡の|中の|自分が|とても|誇らしい|。",
 "=You did it .":"ほら、|ちゃんと|できた|。",
 "=You did it.":"ほら、できた。",
-"=The easy plate":"かんたんプレート"
+"=The easy plate":"かんたんプレート",
+"fitter":"たくましく",
+"healthier":"健康に",
+"happier":"ハッピーに"
 });

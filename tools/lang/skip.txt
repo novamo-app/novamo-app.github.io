@@ -512,3 +512,6 @@ yoga poses
 {}ms
 {}vh
 {}viewform?usp=pp_url&{}={}
+want to
+be here
+{} .{0,30}?(hits?|hurts?|hitting|slaps?|kicks?|punche[sd]|punch|chokes?|threatens?|threatened) me( |[.,!?])(?!(up|back|in the game|with (a|the) ball))

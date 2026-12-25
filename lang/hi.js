@@ -2742,5 +2742,8 @@ __nvD({
 "=Proud of who she sees .":"जो | दिखा, | उस पर | उसे | गर्व है | ।",
 "=You did it .":"तुमने | कर | दिखाया | ।",
 "=You did it.":"तुमने कर दिखाया।",
-"=The easy plate":"आसान प्लेट"
+"=The easy plate":"आसान प्लेट",
+"fitter":"और फ़िट",
+"healthier":"और सेहतमंद",
+"happier":"और खुश"
 });

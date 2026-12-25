@@ -2742,5 +2742,8 @@ __nvD({
 "=Proud of who she sees .":"Orgullosa|de|quien|ve|.",
 "=You did it .":"Lo|lograste|.",
 "=You did it.":"Lo|lograste|.",
-"=The easy plate":"El plato|fácil"
+"=The easy plate":"El plato|fácil",
+"fitter":"mejor forma",
+"healthier":"más salud",
+"happier":"más alegría"
 });

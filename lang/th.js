@@ -2742,5 +2742,8 @@ __nvD({
 "=Proud of who she sees .":"ภูมิใจ|ในคนที่|เธอเห็น",
 "=You did it .":"คุณ|ทำได้แล้ว",
 "=You did it.":"คุณ|ทำได้แล้ว",
-"=The easy plate":"จาน|ง่ายๆ"
+"=The easy plate":"จาน|ง่ายๆ",
+"fitter":"ฟิตขึ้น",
+"healthier":"สุขภาพดีขึ้น",
+"happier":"มีความสุขขึ้น"
 });

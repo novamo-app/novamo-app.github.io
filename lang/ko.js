@@ -2742,5 +2742,8 @@ __nvD({
 "=Proud of who she sees .":"거울 |속 |내 |모습이 |자랑스러워요|.",
 "=You did it .":"결국 |내가 |해냈어요|.",
 "=You did it.":"결국 해냈어요.",
-"=The easy plate":"쉬운 한 접시"
+"=The easy plate":"쉬운 한 접시",
+"fitter":"탄탄하게",
+"healthier":"건강하게",
+"happier":"행복하게"
 });

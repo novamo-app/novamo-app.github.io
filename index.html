@@ -2864,7 +2864,6 @@ body:not(.member) #vWelcome .trust svg { stroke: var(--bl-ink); }
 .bl-badge.bl-pop { animation: blPop .5s cubic-bezier(.2,.8,.2,1); }
 .bl-signin { display: inline; border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--bl-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .bl-endp { font-size: 17px; color: var(--bl-ink2); margin: 0 0 14px; max-width: 30em; }
-#blQuizSpot .age-card { max-width: 520px; }
 body:not(.member) #vWelcome .goal.card { display: none; }
 body:not(.member) #vWelcome .why3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 body:not(.member) #vWelcome .why b { font-size: clamp(30px, 8vw, 52px); }
@@ -3249,7 +3248,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     <div id="blEnd">
       <h2>Now it's your Day 1.</h2>
       <p class="bl-endp">Start here. Your birthday, then a few quick questions, and Novamo makes your plan.</p>
-      <div id="blQuizSpot"></div>
+      <button class="btn" type="button" data-bl-start>Start my plan</button>
     </div>
 
     <div class="hd-foot" id="hdFoot"><button class="btn ghost" type="button" id="homeMore" aria-expanded="false">More about Novamo ▾</button><button class="linkish" type="button" id="hdFb">💬 Feedback</button></div>
@@ -15714,7 +15713,6 @@ measure();requestAnimationFrame(tick);
    Two faceless side-view bodies (one with belly fat, one too slim): back bent forward and head down on Day 0, then fat (grey) turns into muscle (lime) and they stand tall. Tweened as you scroll (guests only). */
 (function () {
   var path = document.getElementById("blPath"), stage = document.getElementById("blStage");
-  if (!path || !stage) return;
   var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   // [icon, day label, title, text, streak, minutes, strength, energy, confidence]
   var chaps = [
@@ -15725,23 +15723,17 @@ measure();requestAnimationFrame(tick);
     ["bl-medal", "Day 30", "Earn Novamo 30", "30 days of showing up, and a badge to prove it.", 30, 330, 74, 78, 80],
     ["bl-target", "Your goal", "You made it", "Standing tall. Fat turned into muscle.", 30, 330, 90, 92, 96]
   ];
-  path.insertAdjacentHTML("beforeend", chaps.map(function (c, i) {
+  if (path) path.insertAdjacentHTML("beforeend", chaps.map(function (c, i) {
     return '<div class="bl-chap"><div class="bl-box" data-i="' + i + '"><div class="bl-k"><i><svg class="bl-ico"><use href="#' + c[0] + '"/></svg></i>' + c[1] + ' · ' + (i + 1) + ' of 6</div><h3>' + c[2] + '</h3><p>' + c[3] + '</p><div class="bl-meter"><i data-w="' + Math.round((i + 1) / 6 * 100) + '%"></i></div></div></div>';
   }).join(""));
-  // ONE quiz (2026-12-16, Yvonne): for guests the birthday + quiz card lives at the end of the story; members get it back in its old place
-  var card = document.getElementById("ageCard"), spot = document.getElementById("blQuizSpot"), home = card && document.createComment("ageCard home");
-  if (card && spot) {
-    card.parentNode.insertBefore(home, card);
-    var place = function () { var m = document.body.classList.contains("member"); if (!m && card.parentNode !== spot) spot.appendChild(card); else if (m && card.previousSibling !== home) home.parentNode.insertBefore(card, home.nextSibling); };
-    place(); new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  }
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-bl-signin]")) { var b = document.getElementById("acctHome"); if (b) b.click(); }
-    if (e.target.closest("[data-bl-start]")) { var a = document.getElementById("ageCard"), m = document.getElementById("bdM"); if (a) a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); if (m) setTimeout(function () { try { m.focus({ preventScroll: true }); } catch (x) {} }, reduce ? 0 : 500); }
+    if (e.target.closest("[data-bl-start]")) { var a = document.getElementById("ageCard"), m = document.getElementById("bdM"); var far = reduce || a && Math.abs(a.getBoundingClientRect().top) > innerHeight * 2; if (a) a.scrollIntoView({ behavior: far ? "instant" : "smooth", block: "center" }); if (m) setTimeout(function () { try { m.focus({ preventScroll: true }); } catch (x) {} }, far ? 0 : 500); } // far away (end of the story): jump, do not scroll back through all of it
   });
   // rotating word in the hero
   var rw = document.getElementById("blRot"), words = ["stronger", "fitter", "healthier", "happier"], wi = 0;
   if (rw && !reduce) setInterval(function () { if (document.hidden) return; wi = (wi + 1) % words.length; rw.classList.remove("in"); void rw.offsetWidth; rw.textContent = words[wi]; rw.classList.add("in"); }, 2200);
+  if (!path || !stage) return; // the old scroll story is gone since PR 16; everything above (top bar buttons, changing word) must still run
 
   // ---------- the two bodies (2026-12-17, Yvonne): side-view silhouettes, no face. Day 0: back bent forward, head down.
   // Then fat (grey) turns into muscle (lime) and they stand tall. One starts with belly fat, one starts too slim.
