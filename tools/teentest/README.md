@@ -6,7 +6,7 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `day1.js .`: that new teen's first day through the coach button (check in, workout, water, bedtime), then the next morning. Run `newvisitor.js` first.
 - `node tools/teentest/progress.js .` weeks of saved progress, 9 days off, a Streak Saver day and a first day; checks that streaks, minutes and settings survive
 - `node tools/teentest/workout.js .` a whole workout with a fast clock, and one that is quit
-- `node tools/teentest/reach.js . member phone` can every feature in `features.json` still be reached by tapping from the coach? `paths.json` holds the known ways and it searches when one is gone. The last word can be `phone`, `small` or `laptop`.
+- `node tools/teentest/reach.js . member phone` can every feature in `features.json` still be reached by tapping from the coach? `paths.json` holds the known ways and it searches when one is gone. The last word can be `phone`, `small`, `laptop`, `tablet` or `landscape`.
 
 - `node tools/teentest/pages.js . phone` opens every page: does it fit the screen, is there a way back
 - `node tools/teentest/days.js .` past midnight, sick day and other modes, serious messages in the chat, no internet, damaged saved data

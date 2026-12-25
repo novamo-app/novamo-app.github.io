@@ -2,7 +2,7 @@
 require('fs').mkdirSync('/tmp/tt', { recursive: true });
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const T = { html: 'text/html; charset=utf-8', js: 'text/javascript', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', mp3: 'audio/mpeg', mp4: 'video/mp4', css: 'text/css' };
-const SIZES = { phone: { width: 390, height: 844 }, small: { width: 360, height: 640 }, laptop: { width: 1366, height: 768 } };
+const SIZES = { phone: { width: 390, height: 844 }, small: { width: 360, height: 640 }, laptop: { width: 1366, height: 768 }, tablet: { width: 820, height: 1180 }, landscape: { width: 844, height: 390 } };
 async function serve(root) {
   root = path.resolve(root);
   const s = http.createServer((q, r) => {
