@@ -471,6 +471,27 @@ body:not(.has-tabs) header.top.wrap { max-width: none; margin-inline: calc(50% -
 @keyframes nvpIn { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
 @media (min-width: 900px) { #nvc .nvc-t.nvp { height: 210px; } }
 @media (prefers-reduced-motion: reduce) { #nvc .nvp img { animation: none; } }
+/* COACH TOUR: the little figure waves hello and talks you through the app (12-25) */
+.tour-card .tour-me { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: center; }
+.tour-card .tour-coach { width: 76px; height: 114px; overflow: visible; }
+.tour-card .tour-say { position: relative; background: #F6F7F1; border: 1px solid #DDDDE3; border-radius: 16px; padding: 12px 14px; }
+.tour-card .tour-say::before { content: ""; position: absolute; left: -7px; top: 34px; width: 12px; height: 12px; background: #F6F7F1; border-left: 1px solid #DDDDE3; border-bottom: 1px solid #DDDDE3; transform: rotate(45deg); }
+.tour-card .tour-say h3 { margin: 0 0 4px; font-size: 1.15rem; } .tour-card .tour-say p { margin: 0; }
+.tour-coach .tc-arm { transform-origin: 32px 31px; transform-box: view-box; }
+.tour-coach.wave .tc-arm { animation: tcWave .9s ease-in-out 3; }
+.tour-coach.point .tc-arm { animation: tcPoint 1.4s ease-in-out infinite; }
+.tour-coach { animation: tcIn .5s cubic-bezier(.22,1,.36,1) both; }
+@keyframes tcWave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-22deg); } 75% { transform: rotate(14deg); } }
+@keyframes tcPoint { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-8deg); } }
+@keyframes tcIn { from { opacity: 0; transform: translateY(10px) scale(.9); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tour-coach, .tour-coach .tc-arm { animation: none !important; } }
+.tour-card .tour-coach.move { width: 76px; height: 114px; display: grid; place-items: center; background: radial-gradient(circle, rgba(212,255,58,.45) 60%, transparent 62%); border-radius: 50%; }
+.tour-card .tour-coach.move svg { width: 92px; height: 112px; max-width: none; }
+.tour-card .tour-go { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; } .tour-card .tour-go .btn { flex: 1; }
+.tour-card .tour-time { font: 700 18px/1 var(--body, system-ui), system-ui, sans-serif; min-height: 48px; border: 1px solid #DDDDE3; border-radius: 12px; padding: 0 10px; background: #F6F7F1; }
+.tour-card .tour-t { margin-top: 12px; text-align: center; font: 900 44px/1 var(--display, inherit); color: #0B1220; } .tour-card .tour-t.win { color: #4B7A00; font-size: 34px; }
+.tour-card .tour-in { flex: 1; min-height: 48px; font: 600 17px/1 var(--body, system-ui), system-ui, sans-serif; border: 1px solid #C9CBC0; border-radius: 12px; padding: 0 14px; background: #fff; }
+.tour-card .tour-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .tour-card .tour-chips .pick { min-height: 36px; padding: 0 12px; }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -8228,6 +8249,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   $("resetNo").addEventListener("click", function () { $("resetConfirm").hidden = true; $("resetBtn").hidden = false; });
   $("resetYes").addEventListener("click", function () {
     S = { answers: null, days: {}, likes: {}, best: 0, ageOk: S.ageOk, birth: S.birth, hacks: { saved: {}, tried: {} }, lib: { done: {}, last: "" }, freezes: 1, frozen: {}, seenBadges: {}, lazy: 0, checkins: {}, reward: { best: 0, months: 0, last: "" }, resetAt: Date.now() }; save(); libSel = null;
+    try { localStorage.removeItem("novamo.me"); } catch (er) {} // the private name and coach name start over too
     $("resetConfirm").hidden = true; $("resetBtn").hidden = false; draft = {}; qi = 0; show("quiz");
   });
 
@@ -8753,11 +8775,52 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-pw-eye]"); if (!b) return; var i = $(b.getAttribute("data-pw-eye")); if (!i) return; var show = i.type === "password"; i.type = show ? "text" : "password"; b.setAttribute("aria-pressed", String(show)); b.setAttribute("aria-label", show ? "Hide password" : "Show password"); b.textContent = show ? "🙈" : "👁️"; i.focus(); });
   // ---------- APP TOUR (2026-12-09, Yvonne): after the quiz, a short skippable tour of the tabs, then Home with the Start button ----------
   var TOUR_IC = { bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>', home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>', food: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>', guide: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>', up: '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>', user: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>' };
+  // 12-25 Yvonne: a new account should get a hello from the coach, and the coach gives the tour itself: the little workout
+  // figure is their coach and waves hello. Each step is the coach talking (figure + speech), then Day 1 starts.
+  // 12-25 Yvonne: the coach asks "What's your name?" (real or made up) and you give the coach a name. Both stay on this
+  // device only (localStorage "novamo.me", not synced, never in leagues or friends, never sent to the AI). Nicknames stay for leagues.
+  function nvMe() { try { return JSON.parse(localStorage.getItem("novamo.me") || "{}") || {}; } catch (e) { return {}; } }
+  function nvMeSet(k, v) { var m = nvMe(); v = String(v || "").replace(/[<>]/g, "").trim().slice(0, 24); if (v) m[k] = v; else delete m[k]; try { localStorage.setItem("novamo.me", JSON.stringify(m)); } catch (e) {}
+    var w = document.querySelector(".nvc-who"); if (w && k === "coach" && w.childNodes[1] && w.childNodes[1].nodeType === 3) w.childNodes[1].nodeValue = m.coach ? m.coach + ", your coach" : "Your coach"; }
+  window.__nvMe = nvMe;
+  function nvMeName() { var m = nvMe(); return m.name || (S.profile && S.profile.nick) || ""; }
   var TOUR = [
-    { ic: "bolt", h: "Welcome to Novamo!", p: "Quick tour? 3 taps, about 10 seconds." },
-    { q: "#nvcRing", ic: "home", h: "This is your coach", p: "Everything is here: check-in, workout, food, water, calm, sleep and Ask. Tap a part and I tell you what to do. Tap the middle for all of today and your progress." },
-    { q: "[data-me-btn]", ic: "user", h: "Your profile", p: "Tap your picture at the top right for your profile, account and Settings." }
-  ], tourI = -1;
+    { coach: "wave", h: "Hi! I'm your new coach.", p: "Can I have your name, please?", ask: "name", nx: "Nice to meet you" },
+    { coach: "wave", h: function () { var n = nvMe().name; return (n ? "Hi " + esc(n) + "! " : "") + "Now give me a name!"; }, p: "What do you want to call me?", ask: "coach", nx: "That's me" },
+    { coach: "point", h: function () { var c = nvMe().coach; return (c ? esc(c) + " here. " : "") + "I listened to your answers"; }, p: function () { var a = S.answers || {}, g = "", m = +a.mins || 0; try { g = goalsLabel(a); } catch (e) {} return (g ? "You picked <b>" + esc(g) + "</b>" : "You want to feel better") + (m ? ", and you have <b>" + m + " minutes</b> a day" : "") + ". We can do that, together."; }, nx: "Let's do it" },
+    { coach: "move", h: "Copy me for 20 seconds", p: "March on the spot and swing your arms. Easy. Your first win before anything else.", nx: "Not now" },
+    { q: "#nvcRing", coach: "point", h: "This is your day", p: "Check-in, workout, food, water, calm, sleep and Ask. Tap a part and I'll tell you what to do." },
+    { q: '#nvcRing [data-nvc="food"]', coach: "point", h: "Snap your lunch here", p: "Take a photo of your plate or type what you ate. I'll tell you how it looks, no judging." },
+    { q: '#nvcRing [data-nvc="coach"]', coach: "point", h: "Ask me anything here", p: "Type or speak. Workouts, food, sleep, even school stress." },
+    { q: "[data-me-btn]", coach: "point", h: "That's me up there", p: "Tap my picture for your profile, my colors, your account and Settings." },
+    { coach: "wave", h: "Same time tomorrow?", p: "Pick a time to move. I'll put it in My day and remind you.", nx: "Maybe later", time: 1 }
+  ], tourI = -1, TOUR_T = 0;
+  function tourAskHtml(k) {
+    var v = nvMe()[k] || "", ph = k === "name" ? "Your name" : "My name";
+    return '<div class="tour-go"><input class="tour-in" id="tourAsk" data-ask="' + k + '" maxlength="24" autocomplete="off" placeholder="' + ph + '" value="' + esc(v) + '" aria-label="' + ph + '"></div>' +
+      (k === "coach" ? '<div class="tour-chips">' + ["Max", "Nova", "Kai", "Coach Z"].map(function (n) { return '<button class="pick" type="button" data-tour-name="' + n + '">' + n + '</button>'; }).join("") + '</div>' : '');
+  }
+  function tourMoveHtml() { return '<div class="tour-go"><button class="btn" type="button" data-tour="go">Start 20 seconds</button></div><div class="tour-t" id="tourT" hidden></div>'; }
+  function tourTimeHtml() { var d = new Date(), m = Math.round((d.getHours() * 60 + d.getMinutes()) / 5) * 5 % 1440, v = (m < 600 ? "0" : "") + Math.floor(m / 60) + ":" + (m % 60 < 10 ? "0" : "") + (m % 60); return '<div class="tour-go"><input class="tour-time" type="time" id="tourTime" value="' + v + '" aria-label="Time to move"><button class="btn" type="button" data-tour="time">Save my time</button></div>'; }
+  function tourGo() {
+    var b = document.querySelector('[data-tour="go"]'), t = $("tourT"), n = 20; if (!t) return; if (b) b.parentNode.hidden = true; t.hidden = false;
+    clearInterval(TOUR_T); t.textContent = n;
+    TOUR_T = setInterval(function () { n--; var tt = $("tourT"); if (!tt) { clearInterval(TOUR_T); return; } if (n > 0) { tt.textContent = n; return; }
+      clearInterval(TOUR_T); S.firstWin = todayKey(); save(); tt.textContent = "Done!"; tt.classList.add("win");
+      var c = $("tourCard"), h = c && c.querySelector(".tour-say h3"), p = c && c.querySelector(".tour-say p"), nb = c && c.querySelector('[data-tour="next"]');
+      if (h) h.textContent = "First win!"; if (p) p.textContent = "That's how it starts. Small moves, every day. Now let me show you around."; if (nb) { nb.textContent = "Show me"; nb.focus(); }
+      try { if (typeof confetti === "function") confetti(80); } catch (er) {}
+    }, 1000);
+  }
+  function tourTime() {
+    var i = $("tourTime"), v = i && i.value; if (v && /^\d{2}:\d{2}$/.test(v)) { S.nvd = S.nvd || {}; S.nvd.t = S.nvd.t || {}; S.nvd.off = S.nvd.off || {}; S.nvd.t.move = v; delete S.nvd.off.move; save(); toast("Saved. See you tomorrow!"); }
+    tourEnd(false);
+  }
+  function tourCoach(kind) { // the same little figure as the profile picture, waving or pointing
+    if (kind === "move") return '<div class="tour-coach move">' + figSvg("march") + '</div>';
+    var arm = kind === "wave" ? '<g class="tc-arm"><path d="M32 31 L47 15"/><path d="M47 15 L50 8"/></g>' : '<g class="tc-arm tc-pt"><path d="M32 31 L52 27"/></g>';
+    return '<svg class="tour-coach ' + kind + '" viewBox="0 0 64 96" aria-hidden="true"><circle cx="32" cy="48" r="44" fill="#D4FF3A" fill-opacity=".35"/><g fill="none" stroke="#1C2024" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 24 V58"/><path d="M32 58 L23 86 L18 87"/><path d="M32 58 L41 86 L46 87"/><path d="M32 31 L19 48 L17 55"/>' + arm + '</g><circle cx="32" cy="14" r="9" fill="#D4FF3A" stroke="#1C2024" stroke-width="4"/></svg>';
+  }
   function tourBlocked() { return !!document.querySelector(".move-modal:not([hidden])") || document.documentElement.classList.contains("gated") || !(S.ageOk && S.answers); }
   function tourMaybe() {
     if (!S.tourPending || S.tourDone || tourI >= 0) return;
@@ -8765,11 +8828,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     tourI = 0; tourPaint();
   }
   function tourEnd(skip) {
-    tourI = -1; S.tourDone = todayKey(); delete S.tourPending; save();
+    tourI = -1; S.tourDone = todayKey(); delete S.tourPending; save(); setTimeout(function () { try { onbCheck(); } catch (er) {} }, 9000); // profile colours after the Day 1 story
     document.body.classList.remove("touring");
     document.querySelectorAll(".tour-hi").forEach(function (x) { x.classList.remove("tour-hi"); });
     ["tourDim", "tourCard"].forEach(function (id) { var x = $(id); if (x) x.remove(); });
-    show("welcome"); toast(skip ? "No problem! Tap Workout on the ring whenever you're ready." : "You're all set! Tap Workout on the ring whenever you're ready.");
+    show("welcome"); if (skip) toast("No problem! I'm on the ring whenever you need me.");
   }
   function tourPaint() {
     var st = TOUR[tourI]; if (!st) { tourEnd(false); return; }
@@ -8779,24 +8842,32 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     document.querySelectorAll(".tour-hi").forEach(function (x) { x.classList.remove("tour-hi"); });
     var tg = st.t ? $(st.t) : st.q ? Array.prototype.filter.call(document.querySelectorAll(st.q), function (x) { return x.getBoundingClientRect().width > 0; })[0] : null, last = tourI === TOUR.length - 1;
     if (tg) tg.classList.add("tour-hi");
-    c.innerHTML = '<div class="tour-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (TOUR_IC[st.ic] || "") + '</svg></div><h3>' + st.h + '</h3><p>' + st.p + '</p>' +
+    var sh = typeof st.h === "function" ? st.h() : st.h, sp = typeof st.p === "function" ? st.p() : st.p;
+    c.innerHTML = (st.coach ? '<div class="tour-me">' + tourCoach(st.coach) + '<div class="tour-say"><h3>' + sh + '</h3><p>' + sp + '</p></div></div>' + (st.coach === "move" ? tourMoveHtml() : st.time ? tourTimeHtml() : st.ask ? tourAskHtml(st.ask) : "") : '<div class="tour-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (TOUR_IC[st.ic] || "") + '</svg></div><h3>' + sh + '</h3><p>' + sp + '</p>') +
       '<div class="tour-acts"><div class="tour-dots">' + TOUR.map(function (_, k) { return '<i class="' + (k === tourI ? "on" : "") + '"></i>'; }).join("") + '</div>' +
-      '<div class="qnav" style="margin:0"><button class="linkish" type="button" data-tour="skip">Skip</button><button class="btn" type="button" data-tour="next">' + (tourI === 0 ? "Show me" : last ? "Done" : "Next") + '</button></div></div>';
+      '<div class="qnav" style="margin:0"><button class="linkish" type="button" data-tour="skip">Skip</button><button class="btn' + (st.time ? ' ghost' : '') + '" type="button" data-tour="next">' + (st.nx || (last ? "Let's go" : "Next")) + '</button></div></div>';
     var r = tg ? tg.getBoundingClientRect() : null, H = window.innerHeight;
     c.style.top = c.style.bottom = c.style.left = c.style.transform = "";
     if (!r) { c.style.top = "50%"; c.style.transform = "translate(-50%,-50%)"; }
     else if (r.top > H / 2) c.style.bottom = (H - r.top + 18) + "px"; // tab bar at the bottom (phone)
-    else if (r.right < window.innerWidth / 3) { c.style.left = (r.right + 24) + "px"; c.style.top = Math.max(16, r.top - 20) + "px"; c.style.transform = "none"; } // side bar (tablet)
+    else if (r.right < window.innerWidth / 3 && window.innerWidth - r.right > 440) { c.style.left = (r.right + 24) + "px"; c.style.top = Math.max(16, r.top - 20) + "px"; c.style.transform = "none"; } // side bar (tablet)
     else c.style.top = (r.bottom + 18) + "px"; // top bar (laptop)
-    var cr = c.getBoundingClientRect(); if (cr.bottom > H - 12 || cr.top < 12) { c.style.bottom = ""; c.style.top = "50%"; c.style.left = ""; c.style.transform = "translate(-50%,-50%)"; } // keep the card on screen (small phones)
-    var nb = c.querySelector('[data-tour="next"]'); if (nb) nb.focus();
+    var cr = c.getBoundingClientRect(); if ((cr.bottom > H - 12 || cr.top < 12) && r && window.innerWidth - r.right > 440) { c.style.bottom = ""; c.style.left = (r.right + 24) + "px"; c.style.top = Math.max(16, Math.min(H - cr.height - 16, r.top + r.height / 2 - cr.height / 2)) + "px"; c.style.transform = "none"; cr = c.getBoundingClientRect(); } // laptop: beside the big ring
+    if (cr.bottom > H - 12 || cr.top < 12 || cr.right > window.innerWidth - 4) { c.style.bottom = ""; c.style.top = "50%"; c.style.left = ""; c.style.transform = "translate(-50%,-50%)"; } // keep the card on screen (small phones)
+    var nb = c.querySelector("#tourAsk") || c.querySelector('[data-tour="next"]'); if (nb) try { nb.focus({ preventScroll: true }); } catch (er) { nb.focus(); }
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-tour]"); if (!b || tourI < 0) return;
-    if (b.getAttribute("data-tour") === "skip") { tourEnd(true); return; }
+    if (b.getAttribute("data-tour") === "skip") { clearInterval(TOUR_T); tourEnd(true); return; }
+    if (b.getAttribute("data-tour") === "go") { tourGo(); return; }
+    var ai = $("tourAsk"); if (ai) nvMeSet(ai.getAttribute("data-ask"), ai.value);
+    if (b.getAttribute("data-tour") === "time") { tourTime(); return; }
+    clearInterval(TOUR_T);
     tourI++; if (tourI >= TOUR.length) tourEnd(false); else tourPaint();
   });
-  window.addEventListener("resize", function () { if (tourI >= 0) tourPaint(); });
+  window.addEventListener("resize", function () { if (tourI >= 0 && !(document.activeElement && document.activeElement.id === "tourAsk")) tourPaint(); }); // phone keyboards resize the page
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-tour-name]"); if (!b) return; var i = $("tourAsk"); if (i) { i.value = b.getAttribute("data-tour-name"); i.focus(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target && e.target.id === "tourAsk") { e.preventDefault(); var n = document.querySelector('[data-tour="next"]'); if (n) n.click(); } });
   setTimeout(tourMaybe, 800);
   $("gateMailIn").addEventListener("click", function () { mailDo(false); });
   $("gateMailNew").addEventListener("click", function () { mailDo(true); });
@@ -13455,6 +13526,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function onbWanted() {
     if (!S.ageOk || !S.answers || S.onbDone || (S.profile && S.profile.nick && !S.nickQ) || T) return false;
     if ($("vQuiz") && !$("vQuiz").hidden) return false;
+    if (S.tourPending || document.body.classList.contains("touring") || document.querySelector(".nvc-intro")) return false; // the coach says hello and shows around first
     var g = $("gate"); if (g && !g.hidden) return false;
     var skipped = S.skipAcct && daysSince(S.skipAcct) < 7;
     return !CLOUD_OK || !GATE_ON || !!(FB && FB.user) || !!skipped;
@@ -15381,7 +15453,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     return [d.n, "/6", "Done today"];
   }
   function nvcSay(d) {
-    var nm = S.profile && S.profile.nick ? esc(S.profile.nick) : "";
+    var nm = (window.__nvMe && window.__nvMe().name) || (S.profile && S.profile.nick) || ""; nm = nm ? esc(nm) : ""; // the name told to the coach, on this device only
     if (d.rd && d.rd.lv === "pain") return "Something hurts, so today is gentle moves only. If it still hurts tomorrow, tell a parent.";
     if (d.mode === "sick") return "You're sick, so today is <mark>rest</mark>: water, sleep and simple food. Tell a parent if you get worse.";
     var md = d.mode !== "normal" ? NVM[d.mode][0] + ": " + NVM[d.mode][1].charAt(0).toLowerCase() + NVM[d.mode][1].replace(/\.$/, "").slice(1) + ". " : "";
@@ -15604,7 +15676,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var el = document.createElement("section"); el.id = "nvc"; el.setAttribute("aria-label", "Your coach today");
     var nodes = NVC_P.map(function (x, i) { var a = (i / NVC_P.length) * 2 * Math.PI - Math.PI / 2, l = 50 + 46 * Math.cos(a), t = 50 + 46 * Math.sin(a);
       return '<button class="nvc-node" type="button" data-nvc="' + x[0] + '" style="left:' + l.toFixed(2) + '%;top:' + t.toFixed(2) + '%;--i:' + i + '" aria-label="' + x[1] + '">' + nvcI(x[2]) + '<em>' + x[1] + '</em></button>'; }).join("");
-    el.innerHTML = '<div class="nvc-wrap"><div class="nvc-left"><div class="nvc-who"><i></i>Your coach<button class="nvc-mode" type="button" data-nvc-open="mode" id="nvcMode">Normal day</button><button class="nvc-re" type="button" data-nvc-replay>Replay</button></div><p class="nvc-say" id="nvcSay" aria-live="polite"></p><div class="nvc-goc" id="nvcGoBox"></div>' +
+    el.innerHTML = '<div class="nvc-wrap"><div class="nvc-left"><div class="nvc-who"><i></i>' + ((window.__nvMe && window.__nvMe().coach) ? esc(window.__nvMe().coach) + ", your coach" : "Your coach") + '<button class="nvc-mode" type="button" data-nvc-open="mode" id="nvcMode">Normal day</button><button class="nvc-re" type="button" data-nvc-replay>Replay</button></div><p class="nvc-say" id="nvcSay" aria-live="polite"></p><div class="nvc-goc" id="nvcGoBox"></div>' +
       '<div class="nvc-hud"><div class="nvc-ring" id="nvcRing"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#DDDDE3" stroke-width=".6"/><circle id="nvcArc" cx="50" cy="50" r="46" fill="none" stroke="#1C2024" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .6s cubic-bezier(.22,1,.36,1)"/></svg>' + nodes + '<button class="nvc-core" type="button" id="nvcCore" data-nvc-open="" aria-label="All of today"></button></div></div>' +
       '<p class="nvc-hint">Tap a part to open it. Hold and slide to peek.</p></div><div class="nvc-zoom" id="nvcZoom"></div></div>';
     return el;
@@ -15645,7 +15717,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // story intro: 3 or 4 big-word slides, tap to go on, then the ring parts fly out from the centre
   function nvcIntro(d, replay) {
     var el = $("nvc"); if (!el) return;
-    var nm = S.profile && S.profile.nick ? esc(S.profile.nick) : "", hr = new Date().getHours();
+    var nm = (window.__nvMe && window.__nvMe().name) || (S.profile && S.profile.nick) || "", hr = new Date().getHours(); nm = nm ? esc(nm) : "";
     var sl = [[hr < 12 ? "Morning," : hr < 18 ? "Hey," : "Evening,", (nm || "you") + "."]];
     if (d.sl !== null) sl.push(["You slept", hrsTxt(d.sl).replace(" min", "m") + "."]);
     sl.push(d.day1 ? ["Day 1.", "Let's begin."] : d.st > 0 ? [d.st + (d.st === 1 ? " day" : " days"), "in a row."] : ["Today is", "a fresh start."]);
