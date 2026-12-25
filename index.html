@@ -16263,6 +16263,7 @@ measure();requestAnimationFrame(tick);
 // ONE FRAME FOR THE WHOLE PAGE (idea 1, 2026-12-22): outside the story, her frame stays beside the page (laptop: right side; phone: small window)
 // and scroll-plays the clip that fits the part you're reading. Uses only the clips the story already has.
 (function(){
+  return; // 2026-12-25 Yvonne: page parts stay as they were, no clips beside them; the story is only the story
   var W=document.getElementById("vWelcome"); if(!W) return;
   var MAP=[["#blLib .bll-bento","squat","Day 5","Squats in the sun"],["#blLib .bll-coach","tired","Day 11","An easy day still counts"],[".bll-trust","@dinner.jpg","Day 18","Dinner, together"],
     ["#vWelcome>.home-hero","plank","Day 2","Her first plank"],["#blEnd","day1","Day 1","Now it's yours"],["#vWelcome>.calc","jacks","Day 14","She kept going"],
