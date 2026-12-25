@@ -3021,6 +3021,28 @@ body #vQuiz .q-count b { font: 900 28px "Archivo", "Arial Black", sans-serif; fo
 body #vQuiz .q-fit-row { border: 1px solid var(--qz-line); border-radius: 16px; padding: 12px 14px; }
 body #vQuiz .q-fit-row b { font: 700 16px Inter, sans-serif; }
 body #vQuiz .q-fit-row small { color: var(--qz-ink2); font-size: 13px; }
+/* FITNESS TEST CAMERA (2026-12-25): full-screen camera that counts only correct push-ups and squats and times the plank */
+body #vQuiz .q-fit-cam { display: grid; gap: 6px; } body #vQuiz .q-fit-cam .note { margin: 0; }
+.ft { position: fixed; inset: 0; z-index: 85; background: #0B1220; color: #0B1220; }
+.ft[hidden], .ft [hidden] { display: none !important; }
+.ft video, .ft canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: scaleX(-1); }
+.ft-top { position: absolute; z-index: 5; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top)); display: flex; align-items: center; gap: 8px; }
+.ft-top b { margin-right: auto; background: rgba(255,255,255,.94); border-radius: 12px; padding: 10px 14px; font: 700 15px Inter, sans-serif; }
+.ft-top button { min-height: 44px; min-width: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,.94); color: inherit; font: 700 15px Inter, sans-serif; padding: 0 14px; cursor: pointer; }
+.ft-nums { position: absolute; z-index: 2; left: 12px; right: 12px; top: calc(68px + env(safe-area-inset-top)); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; pointer-events: none; }
+.ft-nums > div { background: rgba(255,255,255,.94); border-radius: 18px; padding: 8px 16px 10px; text-align: center; min-width: 104px; }
+.ft-nums b { display: block; font: 900 64px/1 "Archivo", "Arial Black", sans-serif; font-variant-numeric: tabular-nums; }
+.ft-nums small { font: 600 13px Inter, sans-serif; color: #4A5160; }
+.ft-nums .hit b { animation: fcBump .5s ease-out; }
+.ft-msg { position: absolute; z-index: 2; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; background: #fff; border-radius: 16px; padding: 12px 18px; font: 700 18px/1.35 Inter, sans-serif; text-align: center; }
+.ft-msg.good { background: #D4FF3A; } .ft-msg.fix { background: #FFE2BF; }
+.ft-cd { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: rgba(11,18,32,.35); color: #fff; font: 900 clamp(120px, 40vw, 260px)/1 "Archivo", "Arial Black", sans-serif; pointer-events: none; }
+.ft-panel { position: absolute; inset: 0; z-index: 4; overflow-y: auto; background: #F6F6F1; display: grid; place-items: center; padding: calc(72px + env(safe-area-inset-top)) 16px 20px; }
+.ft-card { width: 100%; max-width: 440px; box-sizing: border-box; background: #fff; border-radius: 24px; padding: 22px 20px; display: grid; gap: 12px; }
+.ft-card h3 { margin: 0; font-size: 1.4rem; } .ft-card p, .ft-card ul { margin: 0; } .ft-card ul { padding-left: 20px; display: grid; gap: 6px; }
+.ft-card .ft-res { font: 900 88px/1 "Archivo", "Arial Black", sans-serif; font-variant-numeric: tabular-nums; }
+.ft-card .btn { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .ft-nums .hit b { animation: none; } }
 body #vQuiz .q-fit-n { margin: 0; text-align: center; font: 900 72px/1.1 "Archivo", "Arial Black", sans-serif; font-variant-numeric: tabular-nums; color: var(--qz-ink); }
 body #vQuiz .q-fit .prof-in { border: 1px solid var(--qz-line); border-radius: 12px; min-height: 48px; }
 body #vQuiz .ready-list li { border-color: var(--qz-line); }
@@ -3973,6 +3995,15 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     <small class="rp-note">This replay is only in your phone's memory. It is never saved or sent, and it's deleted when you tap Done.</small>
   </div>
 </div>
+<div class="ft" id="ft" hidden role="dialog" aria-modal="true" aria-labelledby="ftName">
+  <video id="ftVid" playsinline muted aria-label="Your camera, mirrored. It stays on your device."></video>
+  <canvas id="ftCan" aria-hidden="true"></canvas>
+  <div class="ft-nums" id="ftNums"><div id="ftA"><b id="ftNum">0</b><small id="ftNumL"></small></div><div><b id="ftTime">30</b><small id="ftTimeL"></small></div></div>
+  <div class="ft-cd" id="ftCd" aria-live="assertive" hidden></div>
+  <div class="ft-msg" id="ftMsg" aria-live="polite"></div>
+  <div class="ft-panel" id="ftPanel" hidden></div>
+  <div class="ft-top" id="ftTop"><b id="ftName"></b><button id="ftSkip" type="button">Skip</button><button id="ftX" type="button" aria-label="Close">✕</button></div>
+</div>
 <div class="overlay" id="timer" hidden role="dialog" aria-label="Workout timer">
   <div id="fc" class="fc" hidden>
     <video id="fcVid" playsinline muted aria-label="Your camera, mirrored. It stays on your device."></video>
@@ -4494,6 +4525,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (q.type === "fit") {
       var F = draft.fit || {};
       h += '<div class="q-fit">' + FIT_T.map(function (t) { return '<label class="q-fit-row"><span><b>' + t[1] + '</b><small>' + t[2] + '</small></span><input class="prof-in" type="number" inputmode="numeric" min="0" max="' + t[3] + '" data-fit="' + t[0] + '" value="' + (F[t[0]] != null ? F[t[0]] : "") + '" placeholder="0" aria-label="' + t[1] + '"></label>'; }).join("") +
+        '<div class="q-fit-cam"><button class="btn" type="button" id="qFitCam">Count with the camera</button><p class="note">Only correct push-ups and squats count. The plank timer starts by itself. The video stays on your device.</p></div>' +
         '<button class="btn ghost" type="button" id="qFitClock">Start a 30-second timer</button><p class="note" id="qFitT" aria-live="polite"></p></div>';
     }
     if (SKIP_Q[q.id] && !answered(q)) h += '<button class="linkish q-skip" id="qSkip" type="button">' + SKIP_Q[q.id][1] + '</button>';
@@ -10912,6 +10944,19 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     });
   }
   function fcTimeout(p, ms) { return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, ms); })]); }
+  // Loads the body model once. The workout camera and the quiz's fitness test share it.
+  function fcModel() {
+    return fcTimeout(fcLoadLib().then(function () {
+      if (!FC.pose) {
+        FC.pose = new window.Pose({ locateFile: function (f) { return MP_BASE + f; } });
+        var slow = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+        FC.mc = S.camLite || slow ? 0 : 1; FC.inf = 0; FC.infN = 0;
+        FC.pose.setOptions({ modelComplexity: FC.mc, smoothLandmarks: true, enableSegmentation: false, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+        FC.pose.onResults(fcOnResults);
+        return FC.pose.initialize ? FC.pose.initialize() : null;
+      }
+    }), 30000);
+  }
   function fcTurnOn() {
     $("fcPanel").hidden = true; FC.starting = true; fcBtn(); fcMsg("Starting the camera...");
     $("fcPts").textContent = String(FC.m ? FC.m.pts : 0);
@@ -10922,16 +10967,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       if (!FC.starting) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
       FC.stream = stream; v.srcObject = stream; v.play().catch(function () {});
       fcMsg("Camera on! Loading the form coach...");
-      return fcTimeout(fcLoadLib().then(function () {
-        if (!FC.pose) {
-          FC.pose = new window.Pose({ locateFile: function (f) { return MP_BASE + f; } });
-          var slow = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
-          FC.mc = S.camLite || slow ? 0 : 1; FC.inf = 0; FC.infN = 0;
-          FC.pose.setOptions({ modelComplexity: FC.mc, smoothLandmarks: true, enableSegmentation: false, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
-          FC.pose.onResults(fcOnResults);
-          return FC.pose.initialize ? FC.pose.initialize() : null;
-        }
-      }), 30000).then(function () {
+      return fcModel().then(function () {
         if (!FC.starting) return;
         FC.starting = false; FC.on = true; FC.errs = 0; FC.hist = []; fcBtn();
         fcMsg("Ready! Step back so your whole body fits in the box.");
@@ -10957,6 +10993,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     x.globalCompositeOperation = "lighter"; while (g > 1.01) { x.globalAlpha = Math.min(1, g - 1); x.drawImage(v, 0, 0, w, h); g -= 1; }
     x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; return c;
   }
+  function fcPace(dt) {
+    FC.infN++; if (FC.infN > 5) FC.inf = FC.inf ? FC.inf * 0.9 + dt * 0.1 : dt;
+    // Too slow for the full model (fewer than about 7 checks a second): switch to the light model and remember it on this device.
+    if (FC.mc === 1 && FC.infN > 40 && FC.inf > 140) { FC.mc = 0; S.camLite = true; save(); try { FC.pose.setOptions({ modelComplexity: 0 }); } catch (e) {} }
+  }
   function fcLoop() {
     if (!FC.on) return;
     FC.raf = requestAnimationFrame(fcLoop);
@@ -10966,10 +11007,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     FC.busy = true; FC.lastSend = now;
     if (v.videoWidth && v.videoHeight) FC.ar = v.videoWidth / v.videoHeight;
     Promise.resolve(FC.pose.send({ image: fcBright(v) })).then(function () {
-      FC.busy = false; var dt = Date.now() - now; FC.infN++;
-      if (FC.infN > 5) FC.inf = FC.inf ? FC.inf * 0.9 + dt * 0.1 : dt;
-      // Too slow for the full model (fewer than about 7 checks a second): switch to the light model and remember it on this device.
-      if (FC.mc === 1 && FC.infN > 40 && FC.inf > 140) { FC.mc = 0; S.camLite = true; save(); try { FC.pose.setOptions({ modelComplexity: 0 }); } catch (e) {} }
+      FC.busy = false; fcPace(Date.now() - now);
     }, function () { FC.busy = false; if (++FC.errs > 8) fcFail("The form coach stopped working on this device."); });
   }
   // Smooth the landmarks over the last 5 frames (spec). Detection v2 (2026-11-29): newer frames count more, low-confidence points
@@ -10979,7 +11017,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function fcFast() { var st = T && T.steps[T.s], k = st && !st.rest && CAM_MOVES[st.name], R = k && FC_RULES[k]; return !!(R && R.fast); }
   function fcSmooth(lm) {
     var fast = fcFast(), cut = fast ? 0.1 : 0.5;
-    FC.hist.push(lm); while (FC.hist.length > (fast ? 2 : 5)) FC.hist.shift();
+    FC.hist.push(lm); while (FC.hist.length > (FTC.on ? 3 : fast ? 2 : 5)) FC.hist.shift(); // the fitness test is fast reps: less smoothing, so the lowest point is not averaged away
     var n = FC.hist.length; FC.last = FC.last || [];
     return lm.map(function (_, i) {
       var x = 0, y = 0, w = 0, vs = 0;
@@ -10993,7 +11031,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var ax = (a.x - b.x) * FC.ar, ay = a.y - b.y, cx = (c.x - b.x) * FC.ar, cy = c.y - b.y;
     var d = Math.atan2(ay, ax) - Math.atan2(cy, cx), deg = Math.abs(d * 180 / Math.PI); return deg > 180 ? 360 - deg : deg;
   }
-  function fcOnResults(r) { crecPush(r && r.poseLandmarks); fcProcess(r && r.poseLandmarks ? fcSmooth(r.poseLandmarks) : null); }
+  function fcOnResults(r) { if (FTC.on) { ftPoints(r && r.poseLandmarks ? fcSmooth(r.poseLandmarks) : null); return; } crecPush(r && r.poseLandmarks); fcProcess(r && r.poseLandmarks ? fcSmooth(r.poseLandmarks) : null); }
   function fcProcess(P) {
     if (!P) { FC.hist = []; FC.last = []; }
     fcScore(P); fcDraw(P);
@@ -12318,6 +12356,203 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     $("fcTotal").textContent = f.total; $("fcBest").textContent = best; $("fcSess").textContent = f.sessions;
     if (f.sessions) $("fcNote").textContent = "Points come from good form, not speed. 3 stars = every check good (like deep squat + chest up). Holds: 1 point for every 2 good seconds. Dance, kick and swim moves: 1 point for every 2 seconds you keep moving. The video stays on your device.";
   }
+  // ---------- FITNESS TEST WITH THE CAMERA (2026-12-25, Yvonne): the quiz's test counts for you ----------
+  // Push-ups and squats: 30 seconds, and only correct ones count. A wrong one doesn't, and the coach says why.
+  // Plank: the clock starts by itself when you are in position, waits while your form is off, and ends when you come down.
+  // Same body model and points as the camera coach. No pictures, video or body points are saved or sent.
+  var FTC = { on: false, list: [], i: 0, phase: "", m: null };
+  var FT_INFO = {
+    pu: { name: "Push-ups", unit: "push-ups", how: "Put your phone low, 2 to 3 big steps away. Get into your push-up position, side-on to the camera.", go: "Lower your chest, then push up." },
+    sq: { name: "Squats", unit: "squats", how: "Stand side-on to the camera, 2 to 3 big steps away, so I can see all of you.", go: "Sit back and down, then stand up tall." },
+    pl: { name: "Plank", unit: "seconds", how: "Get into your plank, side-on to the camera. The timer starts by itself.", go: "Strong plank! Keep breathing." }
+  };
+  var FT_SIDE = "Turn side-on to the camera so I can see your shape.", FT_PL_GOAL = 60, FT_SECS = 30;
+  function ftKey() { return FTC.list[FTC.i]; }
+  function ftMsg(t, kind) { var el = $("ftMsg"); if (el.textContent !== t) el.textContent = t; el.className = "ft-msg" + (kind ? " " + kind : ""); el.hidden = !t; }
+  // Say a hint out loud (they stand far from the screen): never the same one twice in 6 seconds, never two in 2.5 seconds.
+  function ftSay(t) { var now = Date.now(); if (now - (FTC.sayT || 0) < 2500 || (FTC.sayW === t && now - FTC.sayT < 6000)) return; FTC.sayT = now; FTC.sayW = t; say(t, true); }
+  function ftHint(t) { ftMsg(t, "fix"); ftSay(t); }
+  function ftPanel(html) { $("ftPanel").innerHTML = '<div class="ft-card">' + html + '</div>'; $("ftPanel").hidden = false; $("ftSkip").hidden = true; var b = $("ftPanel").querySelector(".btn"); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }
+  function ftOpen() {
+    FTC.list = ["pu", "sq", "pl"]; FTC.i = 0; FTC.phase = "ask"; $("ft").hidden = false; $("ftNums").hidden = true; ftMsg(""); $("ftName").textContent = "Fitness test";
+    ftPanel('<h3>The camera counts for you</h3><ul><li>Push-ups and squats: 30 seconds each. Only correct ones count, and I tell you what to fix.</li><li>Plank: get into position and the timer starts by itself.</li><li>The video stays on your device. It is never saved or sent.</li><li>Tell a parent or guardian you are using the camera. Stop if anything hurts.</li></ul>' +
+      '<div class="fc-setup">' + FC_PIC + '<small>Put your phone, iPad or laptop 2 to 3 big steps away and stand side-on, so your whole body is in the picture. A bright room helps.</small></div>' +
+      '<button class="btn" type="button" data-ft="on">Turn on camera</button><button class="btn ghost" type="button" data-ft="x">Not now</button>');
+  }
+  function ftFail(why, blocked) {
+    ftCamOff(); FTC.phase = "fail"; $("ftNums").hidden = true;
+    var frame = blocked && fcFrameBlocks();
+    ftPanel('<h3>The camera can\'t start yet</h3><p>' + (frame ? "This page can't use the camera here. Open Novamo in Safari or Chrome." : blocked ? "Your browser said no to the camera. Let's fix it in 20 seconds." : why) + '</p>' + (blocked && !frame ? fcHowTo() : "") +
+      '<p>You can also use the 30-second timer and type your numbers.</p>' + (frame ? "" : '<button class="btn" type="button" data-ft="on">Try again</button>') + '<button class="btn ghost" type="button" data-ft="x">Back to the quiz</button>');
+  }
+  function ftCamOff() {
+    FTC.on = false; cancelAnimationFrame(FTC.raf); clearInterval(FTC.iv); clearTimeout(FTC.ct); $("ftCd").hidden = true;
+    try { if (FTC.stream) FTC.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    try { if (FTC.lock) FTC.lock.release(); } catch (e) {}
+    FTC.stream = FTC.lock = null; $("ftVid").srcObject = null; FC.hist = []; FC.last = [];
+    var c = $("ftCan"); c.getContext("2d").clearRect(0, 0, c.width, c.height);
+  }
+  function ftClose() { var was = !$("ft").hidden; FTC.run = (FTC.run || 0) + 1; ftCamOff(); FTC.phase = ""; $("ft").hidden = true; $("ftPanel").hidden = true; vcStop(); if (was && !ready && Q[qi] && Q[qi].type === "fit" && !$("vQuiz").hidden) renderQuiz(); }
+  function ftStart() {
+    var run = FTC.run = (FTC.run || 0) + 1, live = function () { return FTC.run === run; };
+    $("ftPanel").hidden = true; $("ftNums").hidden = true; FTC.phase = "load"; audioWake(); ftMsg("Starting the camera...");
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { ftFail("This browser or page does not allow the camera."); return; }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }, audio: false }).then(function (st) {
+      if (!live()) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
+      FTC.stream = st; var v = $("ftVid"); v.srcObject = st; v.play().catch(function () {}); ftMsg("Camera on! Loading the coach...");
+      return fcModel().then(function () {
+        if (!live()) return;
+        FC.hist = []; FC.last = []; FC.dark = false; FC.darkSaid = false; FTC.on = true; FTC.busy = false; FTC.errs = 0;
+        try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { if (FTC.on) FTC.lock = l; else l.release(); }).catch(function () {}); } catch (e) {}
+        ftTest(); FTC.raf = requestAnimationFrame(ftLoop);
+      }, function () { if (live()) ftFail("The camera coach could not load. Check your internet, then try again."); });
+    }, function (err) {
+      if (!live()) return; var n = err && err.name;
+      if (n === "NotAllowedError" || n === "SecurityError") ftFail("", true);
+      else ftFail(n === "NotFoundError" ? "No camera was found on this device." : n === "NotReadableError" ? "Another app is using your camera. Close it (like Zoom or Meet), then try again." : "The camera did not start on this page.");
+    });
+  }
+  function ftLoop() {
+    if (!FTC.on) return; FTC.raf = requestAnimationFrame(ftLoop);
+    var v = $("ftVid"), now = Date.now(); if (v.readyState >= 2) fcLightCheck(v);
+    if (FTC.busy || v.readyState < 2 || now - (FTC.sent || 0) < 60) return;
+    FTC.busy = true; FTC.sent = now; if (v.videoWidth) FC.ar = v.videoWidth / v.videoHeight;
+    Promise.resolve(FC.pose.send({ image: fcBright(v) })).then(function () { FTC.busy = false; FTC.errs = 0; fcPace(Date.now() - now); }, function () { FTC.busy = false; if (++FTC.errs > 8 && FTC.on) ftFail("The camera coach stopped working on this device."); });
+  }
+  // Begin one test: first find the person in the right position, then 3-2-1 (or straight away for the plank).
+  function ftTest() {
+    var k = ftKey(), I = FT_INFO[k]; clearInterval(FTC.iv); clearTimeout(FTC.ct); $("ftCd").hidden = true; $("ftPanel").hidden = true; $("ftSkip").hidden = false;
+    FTC.phase = "find"; FTC.m = { n: 0, bad: {}, badN: 0, okMs: 0, held: 0, off: 0, st: "up", last: 0 };
+    $("ftName").textContent = I.name; $("ftNums").hidden = false; $("ftNumL").textContent = k === "pl" ? "seconds held" : I.unit; $("ftNum").textContent = "0";
+    $("ftTime").textContent = k === "pl" ? FT_PL_GOAL : FT_SECS; $("ftTimeL").textContent = "seconds left";
+    ftMsg(I.how); FTC.sayT = Date.now() + 3500; FTC.sayW = ""; say(I.how, true);
+  }
+  function ftCount() {
+    FTC.phase = "count"; var n = 3, el = $("ftCd"); ftMsg("Get ready...");
+    (function step() {
+      if (!FTC.on || FTC.phase !== "count") return;
+      el.hidden = false; el.textContent = n || "Go!"; cdStep(n || "Go");
+      if (n--) { FTC.ct = setTimeout(step, 1000); return; }
+      FTC.ct = setTimeout(function () { el.hidden = true; }, 600);
+      var m = FTC.m; FTC.phase = "run"; m.st = "up"; m.top = null; m.t0 = Date.now(); FTC.sayT = Date.now(); ftMsg(FT_INFO[ftKey()].go);
+      FTC.iv = setInterval(function () {
+        var left = Math.max(0, FT_SECS - Math.floor((Date.now() - m.t0) / 1000)); $("ftTime").textContent = left;
+        if (left === 10 && !m.said10) { m.said10 = true; ftSay("10 seconds left!"); }
+        if (!left) ftDone();
+      }, 100);
+    })();
+  }
+  // Body points come in here, about 10 to 15 times a second.
+  function ftPoints(P) {
+    if (!FTC.on || !P && FTC.phase === "") return;
+    var k = ftKey(), m = FTC.m, now = Date.now(), dt = m.last ? Math.min(now - m.last, 400) : 0; m.last = now;
+    if (FTC.phase !== "find" && FTC.phase !== "run") { ftDraw(P, true); return; }
+    var sd = P ? fcSide(P, k === "pu" ? ["sh", "el", "wr", "hip", "kn"] : k === "sq" ? ["sh", "hip", "kn", "an"] : ["sh", "el", "hip", "kn"]) : null;
+    var seen = !!sd && sd.v >= (m.vis ? 0.4 : 0.55);
+    if (!seen) {
+      m.lost = m.lost || now; ftDraw(P, false);
+      if (now - m.lost < 700) return; // points flicker for a moment
+      m.vis = false; m.st = "up"; m.top = null; m.okMs = 0;
+      if (now - m.lost > 1500) ftHint(FC.dark ? "It's a bit dark. Turn on a light so I can see you." : !P ? "I can't see you yet. Step into the picture." : fcFrameHint(P));
+      if (k === "pl" && FTC.phase === "run") ftPlankOff(m, dt);
+      return;
+    }
+    m.vis = true; m.lost = 0;
+    if (fcViewOf(P) === "front") { m.front = m.front || now; if (now - m.front > 1000) { m.okMs = 0; m.st = "up"; ftHint(FT_SIDE); ftDraw(P, false); if (k === "pl" && FTC.phase === "run") ftPlankOff(m, dt); return; } } else m.front = 0;
+    var d = FT_READ[k](P, sd.S);
+    ftDraw(P, d.ok);
+    if (k === "pl") { ftPlank(m, d, dt); return; }
+    if (FTC.phase === "find") {
+      m.okMs = d.ready ? m.okMs + dt : 0;
+      if (m.okMs >= 900) ftCount(); else if (d.ready) ftMsg("I can see you! Hold still.", "good"); else if (!m.okMs && now - (m.howT || (m.howT = now)) > 7000) ftHint(FT_INFO[k].how);
+      return;
+    }
+    ftRep(k, m, d, dt, now);
+  }
+  var FT_READ = {
+    pu: function (P, S) {
+      var sh = P[S.sh], el = P[S.el], wr = P[S.wr], hip = P[S.hip], kn = P[S.kn], an = P[S.an], torso = fcDist(sh, hip) || 0.01;
+      var line = fcAngle(sh, hip, kn), tilt = fcFromVert(sh, hip), full = tilt > 50 && an.v >= 0.5 && fcAngle(hip, kn, an) >= 150, arm = fcAngle(wr, sh, hip);
+      // Position: arms reach to the floor or wall and the body leans (so standing and bending your arms is not a push-up).
+      return { v: fcAngle(sh, el, wr), bad: line < 158, ok: line >= 158, ready: fcAngle(sh, el, wr) > 145 && line >= 150 && tilt >= 8 && arm > 40 && arm < 135, deep: full ? 95 : 100, mv: sh, still: wr, torso: torso, down: 130, up: 150, need: 0.2,
+        fix: ["Go lower. Bend your elbows more.", "Keep your body in one straight line.", "Keep your hands still and lower your chest.", "Straighten your arms at the top."] };
+    },
+    sq: function (P, S) {
+      var sh = P[S.sh], hip = P[S.hip], kn = P[S.kn], an = P[S.an], knee = fcAngle(hip, kn, an), lean = fcFromVert(sh, hip);
+      return { v: knee, bad: lean > 50, ok: lean <= 50, ready: knee > 155 && lean < 25 && sh.y < hip.y && hip.y < kn.y, deep: 100, mv: hip, still: an, torso: fcDist(sh, hip) || 0.01, down: 140, up: 155, need: 0.25,
+        fix: ["Go lower. Sit back like there's a chair.", "Keep your chest up.", "Keep your feet still and sit down.", "Stand up tall between squats."] };
+    },
+    pl: function (P, S) {
+      var sh = P[S.sh], hip = P[S.hip], kn = P[S.kn], el = P[S.el], wr = P[S.wr], dx = kn.x - sh.x, lineY = Math.abs(dx) > 0.01 ? sh.y + (kn.y - sh.y) * (hip.x - sh.x) / dx : hip.y;
+      // Shoulders must be held up above the arms: lying flat on the floor is not a plank.
+      var hold = Math.max(el.y, wr.v >= 0.5 ? wr.y : 0) - sh.y >= 0.35 * (fcDist(sh, hip) || 0.01), pos = fcFromFlat(sh, kn) < 35 && hold, good = fcAngle(sh, hip, kn) >= 158;
+      return { ok: pos && good, pos: pos, fix: hip.y < lineY ? "Lower your hips a little." : "Lift your hips, squeeze your tummy." };
+    }
+  };
+  // One push-up or squat = down far enough, good form on the way, all the way up. Anything else is shown but not counted.
+  function ftRep(k, m, d, dt, now) {
+    if (m.st === "up") {
+      if (d.v > d.up || !m.top) m.top = { mv: d.mv, still: d.still };
+      if (d.v < d.down) { m.st = "down"; m.r = { min: d.v, hi: d.v, badMs: 0, mv: 0, still: 0 }; }
+      return;
+    }
+    var r = m.r; if (d.v < r.min) { r.min = r.hi = d.v; } r.hi = Math.max(r.hi, d.v); if (d.bad) r.badMs += dt;
+    r.mv = Math.max(r.mv, fcDist(d.mv, m.top.mv)); r.still = Math.max(r.still, fcDist(d.still, m.top.still));
+    var half = r.hi - r.min > 30 && d.v < r.hi - 25; // went down again before finishing
+    if (d.v <= d.up && !half) return;
+    var why = r.min > d.deep ? 0 : r.mv < d.need * d.torso || r.still > 0.6 * r.mv ? 2 : r.badMs > 250 ? 1 : half ? 3 : -1;
+    if (half) m.r = { min: d.v, hi: d.v, badMs: 0, mv: r.mv, still: r.still }; else m.st = "up";
+    if (now - (m.repT || 0) < 350) return; // a wobble, not a rep
+    m.repT = now;
+    if (why < 0) {
+      m.n++; $("ftNum").textContent = m.n; var a = $("ftA"); a.classList.remove("hit"); void a.offsetWidth; a.classList.add("hit"); fcChime(2);
+      ftMsg(fcPick(["Good one!", "Nice!", "Strong!", "Great!"]), "good"); return;
+    }
+    var t = d.fix[why]; m.badN++; m.bad[t] = (m.bad[t] || 0) + 1; beep(false); ftMsg("Not counted. " + t, "fix"); ftSay(t);
+  }
+  function ftPlank(m, d, dt) {
+    if (FTC.phase === "find") {
+      m.okMs = d.ok ? m.okMs + dt : 0;
+      if (m.okMs >= 700) { FTC.phase = "run"; m.held = m.okMs; m.off = 0; cdStep("Go"); FTC.sayT = Date.now(); ftMsg(FT_INFO.pl.go, "good"); }
+      else if (d.pos && !d.ok) ftHint(d.fix); else if (!d.pos && Date.now() - (m.howT || (m.howT = Date.now())) > 7000) ftHint(FT_INFO.pl.how);
+      return;
+    }
+    if (!d.ok) { if (d.pos && m.off > 300) ftHint(d.fix); ftPlankOff(m, dt); return; }
+    m.off = 0; m.held = Math.min(m.held + dt, 600000);
+    var s = Math.floor(m.held / 1000), left = FT_PL_GOAL - s; if (s === m.n) return;
+    m.n = s; $("ftNum").textContent = s; $("ftTime").textContent = left >= 0 ? left : "+" + -left; $("ftTimeL").textContent = left >= 0 ? "seconds left" : "extra seconds";
+    ftMsg(FT_INFO.pl.go, "good");
+    if (left === 30) ftSay("Halfway there!"); else if (!left) { beep(true); ftSay("60 seconds! Keep going if you can."); } else if (s >= 600) ftDone();
+  }
+  // Out of position: the clock waits. Down for 3 seconds = the end (or, if it had barely started, look for the plank again).
+  function ftPlankOff(m, dt) { m.off += dt; if (m.off < 3000) return; if (m.held < 2000) { ftTest(); return; } ftDone(); }
+  function ftDone() {
+    var k = ftKey(), m = FTC.m, I = FT_INFO[k], n = m.n; clearInterval(FTC.iv); FTC.phase = "done"; beep(true);
+    draft.fit = draft.fit || {}; draft.fit[k] = n; draft.fitDone = true; draft.fitSkip = false;
+    var one = n === 1 ? I.unit.slice(0, -1) : I.unit, line = k === "pl" ? "You held your plank for " + n + " " + one + "." : "You did " + n + " good " + one + ".";
+    var nx = FTC.list[FTC.i + 1], why = Object.keys(m.bad).sort(function (a, b) { return m.bad[b] - m.bad[a]; });
+    say((k === "pl" ? "" : "Time! ") + line, true);
+    ftPanel('<div class="ft-res">' + n + '</div><h3>' + line + '</h3>' + (m.badN ? '<p>Not counted: ' + m.badN + '</p><ul>' + why.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul>' : "") +
+      (nx ? '<button class="btn" type="button" data-ft="next">' + (nx === "sq" ? "Next: squats" : "Next: plank") + '</button><button class="btn ghost" type="button" data-ft="again">Try again</button>' : '<button class="btn" type="button" data-ft="x">Done</button><button class="btn ghost" type="button" data-ft="again">Try again</button>') +
+      '<p class="note">Did the camera miss one? You can change the number in the quiz.</p>');
+  }
+  function ftDraw(P, ok) {
+    var c = $("ftCan"), v = $("ftVid"), w = v.videoWidth || 640, h = v.videoHeight || 480; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    var x = c.getContext("2d"); x.clearRect(0, 0, w, h); if (!P) return;
+    x.lineCap = "round"; x.lineWidth = Math.max(4, w / 110); x.strokeStyle = x.fillStyle = ok ? "#B6FF00" : "#FF8A00";
+    FC_BONES.forEach(function (b) { var p = P[b[0]], q = P[b[1]]; if (p.v < 0.5 || q.v < 0.5) return; x.beginPath(); x.moveTo(p.x * w, p.y * h); x.lineTo(q.x * w, q.y * h); x.stroke(); });
+    FC_DOTS.forEach(function (i) { var p = P[i]; if (p.v < 0.5) return; x.beginPath(); x.arc(p.x * w, p.y * h, Math.max(5, w / 90), 0, 6.283); x.fill(); });
+  }
+  $("qCard").addEventListener("click", function (e) { if (e.target.closest("#qFitCam")) { clearInterval(fitIv); fitIv = 0; ftOpen(); } });
+  $("ftX").addEventListener("click", ftClose);
+  $("ftSkip").addEventListener("click", function () { if (!FTC.on) { ftClose(); return; } if (FTC.i < FTC.list.length - 1) { FTC.i++; ftTest(); } else ftClose(); });
+  $("ftPanel").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ft]"); if (!b) return; var a = b.getAttribute("data-ft");
+    if (a === "on") ftStart(); else if (a === "next") { FTC.i++; ftTest(); } else if (a === "again") ftTest(); else ftClose();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("ft").hidden) ftClose(); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden && FTC.stream) ftClose(); }); // left the app: camera off
+  if (/fctest/.test(location.hash)) window.__ftTest = { on: function (k) { ftOpen(); FTC.i = FTC.list.indexOf(k); FC.ar = 4 / 3; FC.hist = []; FC.last = []; FTC.on = true; ftTest(); }, feed: function (lm) { ftPoints(lm ? fcSmooth(lm) : null); }, state: function () { var m = FTC.m; return { phase: FTC.phase, n: m.n, bad: m.bad, msg: $("ftMsg").textContent, time: $("ftTime").textContent }; } };
   // Test hook for the build robot (only when the page address ends with #fctest): feeds fake body points into the scorer.
   if (/mintest/.test(location.hash)) window.__minTest = { combo: function () { misFill(); var ks = comboKeys(), blk = ks.length ? comboBlock(ks) : null; return { list: misList().map(function (k) { var x = misInfo(k); return k + " " + x.mins + "m"; }), keys: ks, mins: blk ? runMins(blk, "__combo") : 0, moves: blk ? blk.moves.map(function (m) { return (m.role ? m.role[0] + ":" : "") + m.name; }) : [], rests: blk ? timerSteps(blk, "__combo").steps.filter(function (x) { return x.rest; }).map(function (x) { return x.secs; }).join(",") : "" }; }, noCam: function () { return Object.keys(BODY).filter(function (n) { return !CAM_MOVES[n]; }).join("|"); }, holds: function () { var o = []; Object.keys(MOVE_FIG).forEach(function (n) { if (moveHold(n)) o.push([n, moveKind(n), figSvg(MOVE_FIG[n], 1, true, true), figSvg(MOVE_FIG[n], 1, true)]); }); return o; }, start: function (b, id) { startTimer(-1, b, id); }, tick: function () { tick(); }, T: function () { return T; }, keys: function () { return lqKeys().map(function (o) { return o.k; }).concat(LIB.map(function (q) { return "lib:" + q.id; })).filter(function (k, i, a) { return a.indexOf(k) === i; }); }, info: misInfo, run: function (k) { var a = k.split(":"); if (a[0] === "card") { var x = misInfo0(k); return x ? runSecs(plan[x.i]) : 0; } var b = misMoves(k); return b ? runSecs(b, a[0] === "lib" ? a[1] : "__" + a[0]) : 0; }, lib: function () { return LIB.map(function (p) { return { id: p.id, mins: libMins(p) }; }); }, cb: function (f, m) { var c = cbData(); c.focus = f; c.mins = m; var b = cbBuild(); return [b.moves.length, Math.round(runSecs(b, "__custom") / 6) / 10]; }, cards: function () { if (!plan || !plan.length) plan = buildPlan(); return plan.map(function (b) { return [b.name, runMins(b), runSecs(b), b.moves.length, b.work, b.rest]; }); } };
   if (/fctest/.test(location.hash)) window.__fcTest = { on: function (ar) { FC.on = true; FC.ar = ar || 4 / 3; $("fc").hidden = false; $("timer").classList.add("cam-on"); fcBtn(); if (T) paint(); }, feed: function (P) { fcProcess(P); }, state: function () { return { m: FC.m, form: fcData(), msg: $("fcMsg").textContent }; }, step: function (name) { T.steps[T.s] = Object.assign({}, T.steps[T.s], { name: name, rest: false }); FC.m = null; FC.lastSay = 0; }, end: function () { fcEndMove(); }, ready: function (b) { FC.noReady = !b; }, light: function (l) { FC.lightT = Date.now(); fcLight(l); }, guide: function () { return !!FC.guide; }, view: function (P) { return fcViewOf(P); }, learn: function (why, fix) { fcLearnCheck(FC.m, why, fix); }, lrn: function () { return LRN && { phase: LRN.phase, i: LRN.i, need: LRN.need, n: LRN.steps.length }; }, rec: function () { return CREC.segs.map(function (c) { return { move: c.move, n: c.frames.length, res: c.res }; }); }, recFile: function () { return crecFile(); } };
