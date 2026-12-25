@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-24",
  "doc": "https://claude.ai/artifact/TXsFGfWyiUJwDRq4Vg44d8",
  "parts": [
   {
@@ -43,12 +43,12 @@
     {
      "n": 7,
      "title": "Goals for every area: sleep, food habit, mood, skill, school balance",
-     "status": "later"
+     "status": "done"
     },
     {
      "n": 8,
      "title": "Auto week plan that balances body parts, cardio, strength and rest",
-     "status": "later"
+     "status": "done"
     }
    ]
   },
@@ -58,22 +58,22 @@
     {
      "n": 9,
      "title": "Calm corner (breathing, worry dump, 5-4-3-2-1) + mood pattern on Progress",
-     "status": "later"
+     "status": "done"
     },
     {
      "n": 10,
      "title": "Mindset: my why card, wins list, kind self-talk, \"I don't feel like it\" 2-minute start",
-     "status": "later"
+     "status": "done"
     },
     {
      "n": 11,
      "title": "Life balance: routine builder, exam week mode, screen time goal",
-     "status": "later"
+     "status": "done"
     },
     {
      "n": 12,
      "title": "Event mode: holidays, festivals, sports day, sick days",
-     "status": "later"
+     "status": "done"
     }
    ]
   },
@@ -83,42 +83,112 @@
     {
      "n": 13,
      "title": "Whole-coach weekly report + monthly look back and look forward",
-     "status": "later"
+     "status": "done"
     },
     {
      "n": 14,
      "title": "Coach adjusts the plan by itself (sleep, mood, soreness, missed days, plateaus)",
-     "status": "later"
+     "status": "done"
     },
     {
      "n": 15,
      "title": "Food skills one at a time, canteen and eating-out picks, workout snacks",
-     "status": "later"
+     "status": "done"
     },
     {
      "n": 16,
      "title": "Wind-down coach at bedtime",
-     "status": "later"
+     "status": "done"
     },
     {
      "n": 17,
      "title": "Kind comeback plan after missed days; install as an app for phone notifications",
-     "status": "later"
+     "status": "building"
     },
     {
      "n": 18,
      "title": "Ask the coach from any page, answers use your own data",
-     "status": "later"
+     "status": "done"
     },
     {
      "n": 19,
      "title": "Parent corner (share your weekly report only if you choose) + workout buddy",
-     "status": "later"
+     "status": "building"
     },
     {
      "n": 20,
      "title": "Wins from every area on the results screen and Progress",
+     "status": "done"
+    }
+   ]
+  },
+  {
+   "name": "Part 5: See your food and your change",
+   "steps": [
+    {
+     "n": 21,
+     "title": "Plate scan: photo calories as a range",
      "status": "later"
+    },
+    {
+     "n": 22,
+     "title": "Daily target from the goal coach, never below teen minimums",
+     "status": "done"
+    },
+    {
+     "n": 23,
+     "title": "Weekly report: weight trend, waist, strength and energy",
+     "status": "done"
+    },
+    {
+     "n": 24,
+     "title": "Measuring guide (waist, weigh-in, rough fat guide)",
+     "status": "done"
+    },
+    {
+     "n": 25,
+     "title": "Meals through the day (plate scan slots)",
+     "status": "later"
+    },
+    {
+     "n": 26,
+     "title": "Body numbers explained with teen ranges",
+     "status": "done"
+    },
+    {
+     "n": 27,
+     "title": "Food ideas: eat, make, bake, order; school lunch picks",
+     "status": "done"
+    }
+   ]
+  },
+  {
+   "name": "Part 6: A warm AI food coach",
+   "steps": [
+    {
+     "n": 30,
+     "title": "Photo meal log with calories and fat",
+     "status": "later"
+    },
+    {
+     "n": 31,
+     "title": "Kind words that are true",
+     "status": "done"
+    },
+    {
+     "n": 32,
+     "title": "Big meals still count, no guilt",
+     "status": "done"
+    },
+    {
+     "n": 33,
+     "title": "What changed because of you",
+     "status": "done"
+    },
+    {
+     "n": 34,
+     "title": "Weight is your choice",
+     "status": "done"
     }
    ]
   }
