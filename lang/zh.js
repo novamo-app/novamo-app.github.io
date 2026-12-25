@@ -7267,5 +7267,13 @@ __nvD({
 "plan":"计划",
 "{} missions":"{} 次训练",
 "{} mission":"{} 次训练",
-"missions":"次训练"
+"missions":"次训练",
+"Your photo goes to our AI to read the food. We don't keep it. Only photograph the food, not people.":"照片会发给我们的 AI 来识别食物，我们不会保存。请只拍食物，不要拍到人。",
+"I'm really glad you told me. This is too important for an app. Please tell a trusted adult right now: a parent, teacher or school nurse. If you are in danger or feel very unwell, call your local emergency number (999 in Malaysia, 911 in the US, 112 in many countries). If you're thinking about hurting yourself, you can talk to someone right now: Malaysia Talian HEAL 15555 or Befrienders 03-7627 2929, USA call or text 988, other countries findahelpline.com. You matter. 💛":"谢谢你愿意告诉我。这件事太重要了，不能只靠一个 App。请现在就告诉信任的大人：爸妈、老师或校医。如果你有危险或身体非常不舒服，请拨打当地急救或报警电话（中国大陆 120、110；台湾 119、110；香港 999；马来西亚 999；新加坡 995、999；美国 911；很多国家是 112）。如果你想伤害自己，现在就可以找人说说：中国大陆 12356，台湾 1925，香港 18111，新加坡 1767，马来西亚 Talian HEAL 15555 或 Befrienders 03-7627 2929，美国拨打或发短信到 988，其他国家 findahelpline.com。你很重要。💛",
+"That's all the plate checks for today. Come back tomorrow!":"今天的餐盘识别次数用完了，明天再来吧！",
+"I couldn't read that photo. Try again from above, in good light.":"这张照片看不清。换个亮一点的地方，从上往下再拍一次。",
+"I can't look at photos right now. Try again in a minute.":"我现在看不了照片，过一分钟再试试。",
+"That's all my chats for today! Come back tomorrow. Your plan and the Novamo Guide still work.":"今天的聊天次数用完了，明天再来吧！你的计划和 Novamo 指南照样能用。",
+"Hmm, I lost my words. Try asking again?":"嗯，我一下子忘词了。再问一次好吗？",
+"I can't think right now. Try again in a minute.":"我现在脑子转不过来，过一分钟再试试。"
 });
