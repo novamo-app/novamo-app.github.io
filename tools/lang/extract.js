@@ -20,7 +20,7 @@ let base=0;
 function walk(n,par){ if(!n||typeof n!='object')return; if(Array.isArray(n)){n.forEach(c=>walk(c,par));return}
  if(!n.type)return;
  const ln=()=>base+n.loc.start.line-1;
- if(n.type=='BinaryExpression'&&n.operator=='+'){const parts=[];(function f(x){if(x.type=='BinaryExpression'&&x.operator=='+'){f(x.left);f(x.right)}else parts.push(x)})(n);
+ if(n.type=='BinaryExpression'&&n.operator=='+'){const parts=[],str=x=>x.type=='Literal'?typeof x.value=='string':x.type=='BinaryExpression'&&x.operator=='+'&&(str(x.left)||str(x.right));(function f(x){if(x.type=='BinaryExpression'&&x.operator=='+'&&str(x)){f(x.left);f(x.right)}else parts.push(x)})(n); // (i + 1) is one value
   if(parts.some(p=>p.type=='Literal'&&typeof p.value=='string')){look(parts.map(p=>p.type=='Literal'?String(p.value):'{}').join(''),ln());parts.forEach(p=>{if(p.type!='Literal')walk(p,n)});return}}
  if(n.type=='TemplateLiteral'){look(n.quasis.map((q,i)=>q.value.cooked+(i<n.expressions.length?'{}':'')).join(''),ln());n.expressions.forEach(e=>walk(e,n));return}
  if(n.type=='Literal'){if(typeof n.value=='string')look(n.value,ln());return}

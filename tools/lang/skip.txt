@@ -506,9 +506,30 @@ yoga poses
 {} .{0,30}?beats? me( up)? ?([.,!?]|with|when|if|every|because|$)
 {} [page: {}{}]
 {}#friend={}
-{}18px
+{}8px
 {}24px
 {}formResponse
 {}ms
 {}vh
 {}viewform?usp=pp_url&{}={}
+want to
+be here
+{} .{0,30}?(hits?|hurts?|hitting|slaps?|kicks?|punche[sd]|punch|chokes?|threatens?|threatened) me( |[.,!?])(?!(up|back|in the game|with (a|the) ball))
+MY:Kuala_Lumpur MY:Kuching SG:Singapore ID:Jakarta ID:Makassar ID:Jayapura ID:Pontianak TH:Bangkok PH:Manila VN:Ho_Chi_Minh VN:Saigon BN:Brunei IN:Kolkata IN:Calcutta PK:Karachi BD:Dhaka LK:Colombo NP:Kathmandu NP:Katmandu HK:Hong_Kong MO:Macau TW:Taipei CN:Shanghai CN:Urumqi CN:Chongqing CN:Harbin JP:Tokyo KR:Seoul NZ:Auckland GB:London IE:Dublin FR:Paris DE:Berlin ES:Madrid PT:Lisbon IT:Rome NL:Amsterdam BE:Brussels CH:Zurich AT:Vienna SE:Stockholm NO:Oslo DK:Copenhagen FI:Helsinki PL:Warsaw CZ:Prague GR:Athens TR:Istanbul AE:Dubai SA:Riyadh QA:Qatar KW:Kuwait BH:Bahrain OM:Muscat JO:Amman EG:Cairo MA:Casablanca ZA:Johannesburg NG:Lagos KE:Nairobi GH:Accra CA:Toronto CA:Vancouver MX:Mexico_City BR:Sao_Paulo AR:Buenos_Aires CL:Santiago CO:Bogota PE:Lima
+MY
+US
+AU
+auth/popup-closed-by-user
+auth/invalid-phone-number
+auth/missing-phone-number
+MO
+TU
+WE
+TH
+FR
+SA
+SU
+PRODID:-//Novamo//My day//EN
+UID:novamo-day-{}-{}@novamo-app.github.io
+RRULE:FREQ=WEEKLY;BYDAY={}
+DESCRIPTION:{}
