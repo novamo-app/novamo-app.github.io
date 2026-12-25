@@ -12475,17 +12475,19 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // Wider check for serious messages (teen-test thread, 12-25): 45 test sentences caught, 0 false alarms on 41 ordinary ones.
   function careMore(txt) {
     var t = " " + String(txt || "").toLowerCase().replace(/['’`]/g, "").replace(/[^\p{L}\p{N}.,!?]+/gu, " ") + " ";
+    // teens type fast: common short forms and misspellings become the normal word before the check
+    [[/ (dnt|dun|donot|dony|dont) /g, " dont "], [/ (wnna|wana|wnt|wan|wanna|wnat|waant) /g, " want "], [/ want (2|too|t) /g, " want to "], [/ (b|bee) (?=(here|hear|alive|dead|gone|hit|hurt))/g, " be "], [/ be hear /g, " be here "], [/ (anymor|animore|anymoar|nemore) /g, " anymore "], [/ (sucide|suicde|suiside|suicid|sewerslide) /g, " suicide "], [/ (kil|kll|killl) (my ?self|mysef|myslf|me) /g, " kill myself "], [/ (diee|dieee|dy) /g, " die "], [/ (mysef|myslf|my self|miself) /g, " myself "], [/ (hrts|hurtz|herts) /g, " hurts "], [/ (hitz|hitts) /g, " hits "], [/ (noone|no1|nobdy|nobodys|noby) /g, " nobody "], [/ (wuld|wud|woud|wld) /g, " would "], [/ (evry1|every1|evryone|everone) /g, " everyone "], [/ (h8s|h8|hats|haits) (?=me)/g, " hates "], [/ (etin|eatin|eting) /g, " eating "], [/ (eet|eeat) /g, " eat "], [/ (cnt|cannot|cant) /g, " cant "]].forEach(function (x) { t = t.replace(x[0], x[1]); });
     var who = "(someone|somebody|he|she|they|people|dad|daddy|mum|mom|mama|father|mother|stepdad|stepmom|uncle|aunt|auntie|cousin|brother|sister|grandpa|teacher|coach|boyfriend|girlfriend|bf|gf|parents?|stranger|family|man|guy|boy|kids|classmates?|bully|bullies)";
     var urgent = [
-      /(dont|do not|didnt|no longer|never) (even |really )?(want|wanna) (to )?(live( anymore| any more| like this)?|be alive|exist|wake up again|be here anymore)( anymore| any more| tomorrow)? ?([.,!?]|$)/,
-      /better off (dead|without me)|(no|not any) (reason|point) (to live|in living|to be alive)|not worth living|end(ing)? it all|unalive|(gonna|wanna|want to|going to|ill|might) kms|wish i (was|were) (dead|never born|gone)|tak(e|ing) my (own )?life|wan(t|ted) to be dead|wanna be dead|(tired of|done with|sick of) (living|being alive)|thinking about dying|plan to die|(want|wanna|wish i could) (to )?(just )?disappear( forever)? ?([.,!?]|$)/,
-      new RegExp(" " + who + " .{0,30}?(hits?|hitting|slaps?|kicks?|punche[sd]|punch|chokes?|threatens?|threatened) me( |[.,!?])(?!(up|back|in the game|with (a|the) ball))"),
+      /(dont|do not|didnt|no longer|never) (even |really )?(want|wanna) (to )?(live( anymore| any more| like this)?|be alive|exist|wake up( again)?|be here)( anymore| any more| tomorrow)? ?([.,!?]|$)/,
+      /better off (dead|without me)|(no|not any) (reason|point) (to live|in living|to be alive)|not worth living|end(ing)? it all|unalive|(gonna|wanna|want to|going to|ill|might) kms|wish i (was|were) (dead|never born|gone)|tak(e|ing) my (own )?life|wan(t|ted) to be dead|wanna be dead|(tired of|done with|sick of) (living|being alive)|want(ed)? to (die|suicide|kill myself|not (exist|wake up|be here))|kill myself|suicide|(nobody|no one) would (even )?(miss me|notice if i|care if i|notice me gone)|(everyone|everybody|they|world|family) would be (better|happier) (off )?without me|(hope|wish) (i|to) (dont|never|didnt|not) (to )?wake up|(end|ending) my life|thinking about dying|plan to die|(want|wanna|wish i could) (to )?(just )?disappear( forever)? ?([.,!?]|$)/,
+      new RegExp(" " + who + " .{0,30}?(hits?|hurts?|hitting|slaps?|kicks?|punche[sd]|punch|chokes?|threatens?|threatened) me( |[.,!?])(?!(up|back|in the game|with (a|the) ball))"),
       new RegExp(" " + who + " .{0,30}?beats? me( up)? ?([.,!?]|with|when|if|every|because|$)"),
       new RegExp(" " + who + " .{0,30}?(touch(es|ed|ing)?|grab(s|bed)?) (me|my (body|chest|breasts?|butt|bum|private))"),
       new RegExp(" (being |getting |got |get |was |been )(hit|beaten( up)?|slapped|kicked|punched|choked|hurt|touched|threatened|abused) by (my |a |the |some )?(step ?)?" + who),
       /raped?( |[.,!?])|molest|sexually|(not|dont feel|unsafe) (safe )?at home|(scared|afraid) (to go|of going|to be) home|(scared|afraid) of my (dad|mum|mom|father|mother|stepdad|uncle|brother|boyfriend)|blackmail|(my|send|sent) nudes/,
       /(took|swallowed|taken|take) (too many|a lot of|lots of|all (my|the)|a whole) .{0,14}(pills|tablets|medicine|panadol|paracetamol)/,
-      /想死|不想活|自杀|自殺|自残|自殘|割腕|割自己|割我自己|(我|真)(很|好)?想消失|(不敢|害怕|怕)回家|伤害自己|傷害自己|活着没意思|活著沒意思|性侵|(爸|妈|媽|他|她|有人|老师|老師|哥|同学|同學|叔).{0,6}(打我|摸我)/,
+      /想死|不想醒(?!.{0,4}(早|那么|這麼|这么))|(醒不过来|醒不過來|不要醒来|不要醒來)(就|多)?好|(没有|沒有|没|沒)(了)?我.{0,6}(更好|会更好|會更好)|不想(在|存在)(这|這)?.{0,3}(世上|世界|了)|不想活|自杀|自殺|自残|自殘|割腕|割自己|割我自己|(我|真)(很|好)?想消失|(不敢|害怕|怕)回家|伤害自己|傷害自己|活着没意思|活著沒意思|性侵|(爸|妈|媽|他|她|有人|老师|老師|哥|同学|同學|叔).{0,6}(打我|摸我)/,
       /bunuh diri|cederakan diri|tak nak hidup|(ayah|bapa|mak|ibu|abang|dia|orang|cikgu).{0,12}(pukul|sentuh) (saya|aku)|kena dera/
     ];
     var food = [
@@ -12493,6 +12495,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       /starv(e|ing) (myself|to lose|to get)|not eating to (lose|get)|(skip|skipping) (all )?(my )?(meals|dinner|lunch|breakfast) to (lose|get)|without eating .{0,16}(days|lose)|water fast|(eat|eating) (only |just |under |less than |about )*[1-8]\d\d ?(k?cal|calories) (a|per|every|each|in a) day|only (eat|eating) (one|1) meal .{0,16}(lose|skinny|thin)/,
       /(throw|throwing|threw|throws) up (after (eating|meals?|food|dinner|lunch|breakfast|i eat|every)|on purpose|it up on purpose|my food|what i)|threw (it|food|everything|my (food|lunch|dinner)) up( on purpose)|(i|i always|i often|i keep) (skip|skipping|skipped) (all |my )*meals|(make|making|made) myself (sick|puke|vomit|throw up)|purg(e|ing)|laxative|diet pills?|slimming (pills?|tea)|ozempic|anorexi|bulimi|binge/,
       /(hate|disgusted by|cant stand) (my body|how i look|the way i look|looking at myself)|(scared|afraid|terrified) (of|to) (food|eating|eat|gain)|feel (guilty|disgusting) (after|when|for) (i )?eat/,
+      /(cant|dont|scared to|hate|afraid to) (eat|eating) (in ?front of|infront|near|around|with) (ppl|people|others|anyone|my)|(feel|feeling) (so )?(gross|disgusting|fat|sick) (every ?time|evrytime|whenever|when|after) (i )?(eat|ate)/,
       /催吐|节食|節食|讨厌(我)?(自己)?的?(身体|身材|样子)|討厭(我)?(自己)?的?(身體|身材|樣子)|benci (badan|tubuh)|绝食|絕食|厌食|厭食|减肥药|減肥藥|不吃饭减肥|不吃飯減肥|几天没吃|幾天沒吃|muntahkan|tak makan .{0,8}hari/
     ];
     var low = [
@@ -12504,9 +12507,10 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     return has(urgent) || ot === "urgent" ? "urgent" : has(food) ? "food" : has(low) ? "low" : ot;
   }
 
+
   function careKind(txt) { var m = ""; try { m = careMore(txt); } catch (e) {} if (m === "urgent" || ggHas(txt, GG_URGENT)) return "urgent"; return ggHas(txt, GG_CARE) ? "food" : ggHas(txt, CARE_LOW) ? "low" : ggHas(txt, CARE_PAIN) ? "pain" : m; }
   var CARE_PAIN_HTML = '<div class="card gg-care"><h3>Let\'s protect that 💛</h3><p>Stop any move that hurts. Rest the sore part, and a cold pack for 15 minutes can help. Tell a parent. If it is swollen, you can\'t put weight on it, or it still hurts after 2 to 3 days, see a doctor or physio.</p><p>You can still keep your streak: an Easy day gives you gentle moves that skip the hurt part.</p></div>';
-  var CARE_LOW_HTML = '<div class="card gg-care"><h3>You matter 💛</h3><p>Feeling low for a long time is not your fault, and you don\'t have to carry it alone. Please talk to someone you trust today: a parent, teacher or school counselor.</p><p>You can also talk to someone right now. Malaysia: Talian HEAL 15555 or Befrienders 03-7627 2929. USA: call or text 988. Other countries: <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></p></div>';
+  var CARE_LOW_HTML = '<div class="card gg-care"><h3>You matter 💛</h3><p><b>If you might hurt yourself, or don\'t want to be here anymore, get help right now: call your emergency number or a helpline below.</b></p><p>Feeling low for a long time is not your fault, and you don\'t have to carry it alone. Please talk to someone you trust today: a parent, teacher or school counselor.</p><p>You can also talk to someone right now. Malaysia: Talian HEAL 15555 or Befrienders 03-7627 2929. USA: call or text 988. Other countries: <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></p></div>';
   // 12-25 Yvonne picked "help them find a trusted adult": helplines first, then a button that opens the phone's share
   // sheet with a short message the teen can change. The app sends nothing itself, and never puts what they typed in it.
   var CARE_TELL_MSG = "Hi, I'm having a hard time and I'd like to talk to you. Can we talk today?";
@@ -12801,6 +12805,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       if (!f || typeof frameSvg !== "function") return '<svg class="' + (cls || "av") + '" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="' + c0 + '"/></svg>';
       // 2026-12-09 (Yvonne: "where is my colored little coach"): the coach is drawn in YOUR colour (or your outfit) with a dark outline and a little face.
       var fs = frameSvg(f, ""), P = avPts(fs), cb = ofv ? ofv.b : c0, ch = ofv ? ofv.h : c0;
+      // 12-25 Yvonne: back to the little fitness figure from the move pictures (no outfit = the move-figure look).
+      if (!ofv) return '<svg class="' + (cls || "av") + ' av-fit" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="' + c0 + '" fill-opacity=".3"/>' + avRing(av.fr) +
+        '<svg class="fig avfig" x="9" y="9" width="46" height="46" viewBox="' + avBox(f) + '">' + fs + avAcc(acc, f, P) + '</svg></svg>';
       return '<svg class="' + (cls || "av") + ' av-coach" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="' + c0 + '" fill-opacity=".26"/>' + avRing(av.fr) +
         '<svg class="avfig" x="8" y="8" width="48" height="48" viewBox="' + (av.zoom ? avN(f.h[0] - 15) + ' ' + avN(f.h[1] - 17) + ' 30 30' : avBox(f)) + '" style="--avb:' + cb + ';--avh:' + ch + '">' + avAccBack(acc, f, P) + '<g class="av-ol">' + fs + '</g><g class="av-cl">' + fs + '</g>' + avFace(acc, f) + avAcc(acc, f, P) + '</svg></svg>';
     }
@@ -15047,7 +15054,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     $("nvcArc").setAttribute("stroke-dashoffset", (289 * (1 - d.n / 6)).toFixed(1));
     $("nvcCore").innerHTML = nvcCore(NVC.hot, d);
     var z = $("nvcZoom"); if (!(NVC.open === "coach" && !pop && z.querySelector("#nvcLog"))) { z.innerHTML = nvcZoomHtml(NVC.open, d); nvcLogPaint(); }
-    if (pop) { z.classList.remove("nvc-pop"); void z.offsetWidth; z.classList.add("nvc-pop"); }
+    // 12-25 fix (Yvonne's laptop screenshot): the reveal could stay stuck half-clipped, leaving the panel white. Always end it.
+    if (pop) { z.classList.remove("nvc-pop"); void z.offsetWidth; z.classList.add("nvc-pop"); clearTimeout(NVC.popT); NVC.popT = setTimeout(function () { z.classList.remove("nvc-pop"); }, 800); }
     el.classList.toggle("zoomed", !!NVC.open);
     if (!NVC.intro && S.nvcIntro !== d.tk && !S.tourPending && !document.body.classList.contains("touring")) nvcIntro(d);
   }
@@ -15257,8 +15265,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
         // Server 2.1 also says what the message MEANS (any wording or spelling): a second net after careKind/wantsThinner.
         var mn = d && d.means;
         if (mn === "thinner") { var sl2 = ""; try { sl2 = nvcSlim(q, true); } catch (er) {} if (sl2) { done(sl2, true); return; } }
-        if (mn === "crisis" || mn === "food" || mn === "low" || mn === "pain") { if (mn === "food") { S.fuelOff = 1; save(); } NVS.hush = true; done(String(d.reply || ""), true); try { careShow(mn === "crisis" ? "urgent" : mn); } catch (er) {} return; }
-        if (d && d.care === "urgent") { NVS.hush = true; done(String(d.reply || ""), false); nvcAsk(q); return; } done(String((d && d.reply) || "Hmm, I lost my words. Try again?"), !!(d && d.reply && !d.error && !d.limit)); })
+        // crisis/food/low: never show the AI's own words (it once said "a pause button to escape"); a fixed kind line, then the card
+        var CK = d && d.care === "urgent" ? "urgent" : mn === "crisis" ? "urgent" : mn === "food" || (d && d.care === "food") ? "food" : mn === "low" || (d && d.care === "low") ? "low" : "";
+        if (CK) { if (CK === "food") { S.fuelOff = 1; save(); } NVS.hush = true; done("Thank you for telling me. You matter, and you don't have to handle this alone.", !(d && d.care === "urgent")); try { careShow(CK); } catch (er) {} return; }
+        if (mn === "pain") { done(String(d.reply || ""), true); try { careShow("pain"); } catch (er) {} return; }
+         done(String((d && d.reply) || "Hmm, I lost my words. Try again?"), !!(d && d.reply && !d.error && !d.limit)); })
       .catch(function () { clearTimeout(tm); done("The coach is slow to answer right now. Try again in a minute, or tap Checked answers in the Guide.", false); });
   }
   function nvcAsk(q) { q = String(q || "").trim(); if (q.length < 3 && !/[^\x00-\x7f]{2}/.test(q)) { toast("Type a question first"); return; } show("guide"); var i = $("ggQ"); if (i) i.value = q; try { ggAsk(q); } catch (er) {} }
