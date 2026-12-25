@@ -7541,5 +7541,14 @@ __nvD({
 "By Pamela Reif":"來自 Pamela Reif",
 "By The Body Coach TV (Joe Wicks)":"來自 The Body Coach TV (Joe Wicks)",
 "By Yoga With Adriene":"來自 Yoga With Adriene",
-"optional":"可不填"
+"optional":"可不填",
+"I ate my breakfast":"我吃了早餐",
+"I ate my lunch":"我吃了午餐",
+"I ate my dinner":"我吃了晚餐",
+"soy milk":"豆漿",
+"fruit":"水果",
+"2 eggs":"2 個雞蛋",
+"Wholemeal toast":"全麥吐司",
+"Milk or yogurt":"牛奶或優格",
+"peanut butter toast":"花生醬吐司"
 });

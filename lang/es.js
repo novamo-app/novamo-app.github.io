@@ -2657,7 +2657,7 @@ __nvD({
 "Water, next up":"Agua, a continuación",
 "Sleep, done":"Sueño, hecho",
 "now":"ahora",
-"I ate my snack":"Comí mi snack",
+"I ate my snack":"Ya comí mi snack",
 "Snack time.":"Hora del snack.",
 "My pick":"Mi sugerencia",
 "Banana, cheese and crackers.":"Banana, queso y galletas saladas.",
@@ -7501,5 +7501,15 @@ __nvD({
 "By Pamela Reif":"De Pamela Reif",
 "By The Body Coach TV (Joe Wicks)":"De The Body Coach TV (Joe Wicks)",
 "By Yoga With Adriene":"De Yoga With Adriene",
-"optional":"opcional"
+"optional":"opcional",
+"I ate my breakfast":"Ya comí mi desayuno",
+"I ate my lunch":"Ya comí mi almuerzo",
+"I ate my dinner":"Ya comí mi cena",
+"soy milk":"leche de soya",
+"fruit":"fruta",
+"crackers":"galletas saladas",
+"2 eggs":"2 huevos",
+"Wholemeal toast":"Pan integral tostado",
+"Milk or yogurt":"Leche o yogur",
+"peanut butter toast":"pan tostado con crema de maní"
 });
