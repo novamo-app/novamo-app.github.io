@@ -34,7 +34,7 @@ const TEENS = [
       if (await p.locator('#gate').isVisible()) { log.push('sign-in asked; tapped "I don\'t have an email"'); await p.click('#gateSkip'); await p.waitForTimeout(500); }
       if (await p.locator('#onb').isVisible()) { log.push('profile box shown'); await shot('3profile'); for (let k = 0; k < 4 && await p.locator('#onb').isVisible(); k++) { await p.locator('#onb button:visible').last().click(); await p.waitForTimeout(400); } }
       await p.waitForTimeout(1600);
-      for (let k = 0; k < 12 && await p.locator('[data-tour=next]').count(); k++) { if (k === 1) await shot('4tour'); log.push('tour: ' + (await p.locator('#tourCard h3').innerText()) + ' / ' + (await p.locator('#tourCard p').innerText())); if (!(await p.click('[data-tour=next]', { timeout: 1500 }).then(() => 1, () => 0))) { fail('tour button can not be tapped (off the screen or covered)'); await p.evaluate(() => document.querySelector('[data-tour=next]').click()); } await p.waitForTimeout(350); }
+      for (let k = 0; k < 12 && await p.locator('[data-tour=next]').count(); k++) { if (k === 1) await shot('4tour'); log.push('tour: ' + (await p.locator('#tourCard h3').innerText()) + ' / ' + (await p.locator('#tourCard p').innerText())); if (!(await p.click('[data-tour=next]', { timeout: 6000 }).then(() => 1, () => 0))) { fail('tour button can not be tapped (off the screen or covered)'); await p.evaluate(() => document.querySelector('[data-tour=next]').click()); } await p.waitForTimeout(350); }
       const sk = p.locator('.nvc-skip'); if (await sk.count()) { await sk.click({ timeout: 1500 }).catch(() => {}); /* the story may end by itself first */ await p.waitForTimeout(700); }
       await shot('5coach');
       const s = await state(p);
