@@ -8611,7 +8611,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function phnTick() { var b = $("phAgain"); clearTimeout(PH.t); b.disabled = PH.left > 0; b.textContent = PH.left > 0 ? "Text me again in " + PH.left + " s" : "Text me again"; if (PH.left > 0) PH.t = setTimeout(function () { PH.left--; phnTick(); }, 1000); }
   function phnCapOff() { if (PH.cap) { try { PH.cap.clear(); } catch (e) {} PH.cap = null; } $("phCap").innerHTML = ""; }
   function phnOpen(mode) { // "in" = sign in, "add" = put the number on this account, "again" = prove it is you before deleting
-    PH.mode = mode; PH.conf = null; PH.last = document.activeElement; $("phCode").value = "";
+    PH.mode = mode; PH.conf = null; PH.last = document.activeElement; $("phCode").value = ""; $("phSend").disabled = $("phGo").disabled = false; // a robot check that was left open must not lock the button
     phnFill(); if (mode === "again" && FB.user) $("phNum").value = FB.user.phoneNumber || "";
     $("phoneBox").hidden = false; phnStep(false); phnShowTo();
     return new Promise(function (res, rej) { PH.done = { res: res, rej: rej }; });
