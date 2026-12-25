@@ -7350,5 +7350,7 @@ __nvD({
 "{} with a mood":"{}记录了心情",
 "{}. Keep going!":"{}。继续加油！",
 "{} {} so far.":"目前 {} {}。",
-"{} of {} so far.":"目前 {} / {}。"
+"{} of {} so far.":"目前 {} / {}。",
+"Stop the timer":"停止计时",
+"Back to my answers":"返回我的答案"
 });
