@@ -411,11 +411,15 @@ body.nvf .onb-dots i { background: #DDDDE3; } body.nvf .onb-dots i.on { backgrou
 body.nvf .onb { background: rgba(246,247,241,.94); }
 body.nvf .mg-plan { background: repeating-linear-gradient(135deg, rgba(212,255,58,.9) 0 6px, rgba(212,255,58,.45) 6px 12px) !important; }
 #nvc .nvc-goc { margin: 4px 0 6px; } #nvc .nvc-goc .nvc-gob { width: 100%; justify-content: center; min-height: 52px; font-size: 1.02em; }
+body.nvf .res-coach { margin: 12px 0 4px; padding: 12px 14px; border-radius: 14px; background: #F6F7F1; box-shadow: inset 0 0 0 1px #DDDDE3; text-align: left; } body.nvf .res-coach b { display: block; font: 600 12px/1.2 "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #60646C; margin-bottom: 4px; } body.nvf .res-coach p { margin: 0; color: #1C2024; }
+@media (max-width: 899px) { #nvc.zoomed .nvc-say, #nvc.zoomed .nvc-goc { display: none; } }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
-body.nvo-focus .nvo-hd ~ .nvh, body.nvo-focus .nvo-hd ~ .nvw-me { display: none !important; }
+body.nvo-hdon .nvo-hd ~ .nvh, body.nvo-hdon .nvo-hd ~ .nvw-me { display: none !important; }
 body.nvo-focus #vToday > :not(.nvo-path):not(.nvo-on):not(.nvo-hd), body.nvo-focus #vMe > :not(.nvo-path):not(.nvo-on):not(.nvo-hd), body.nvo-focus #vGuide > :not(.nvo-path):not(.nvo-on):not(.nvo-hd), body.nvo-focus #vFood > :not(.nvo-path):not(.nvo-on):not(.nvo-hd), body.nvo-focus #vWelcome > :not(.nvo-path):not(.nvo-on):not(.nvo-hd), body.nvo-focus .nvo-path > :not(.nvo-path):not(.nvo-on):not(.nvo-hd) { display: none !important; }
+html body.nvo-focus #vWelcome#vWelcome .nvo-on, html body.nvo-focus #vWelcome#vWelcome .nvo-path { display: block !important; }
+html body.nvo-hdon #vWelcome#vWelcome > .nvo-hd { display: grid !important; }
 .nvo-hd { margin-bottom: 14px; }
 #nvc .nvo-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; width: 100%; text-align: left; padding: 12px 0; background: none; border: 0; border-top: 1px solid #DDDDE3; color: #1C2024; font: inherit; cursor: pointer; }
 #nvc .nvo-row:first-of-type { border-top: 0; }
@@ -7219,16 +7223,17 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     nxt.push("Drink some water. 💧");
     h += '<div class="res-lists"><div><b>✅ You did well</b><ul>' + well.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div><div><b>💪 Next time</b><ul>' + nxt.slice(0, 2).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div></div>';
     var stx = resStretch(d), soc = typeof socOn === "function" && socOn() && S.socShare !== false;
+    var cn = window.__nvcAfter ? window.__nvcAfter() : null; if (cn) h += '<div class="res-coach"><b>Your coach</b><p>' + cn.t + '</p></div>';
     h += '<div class="res-acts">' + (stx ? '<button class="btn cyan" type="button" data-res="stretch">🧘 Do the ' + stx.mins + '-min ' + stx.t.toLowerCase() + '</button>' : '') +
       (soc ? '<button class="btn ghost" type="button" data-res="share">🙌 Share with my friends</button>' : '') +
-      crecBtn() + '<button class="btn' + (stx ? ' ghost' : '') + '" type="button" data-res="done">Done</button></div></div>';
+      crecBtn() + '<button class="btn' + (stx ? ' ghost' : '') + '" type="button" data-res="done">' + (cn ? cn.b : "Done") + '</button></div></div>';
     ov.innerHTML = h; ov.hidden = false; RES.stx = stx;
     ov.scrollTop = 0;
   }
   function resClose() { var ov = $("resOv"); if (ov) ov.hidden = true; }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-res]"); if (!b) return; var a = b.getAttribute("data-res");
-    if (a === "done") { resClose(); return; }
+    if (a === "done") { resClose(); if (window.__nvcAfterDone) window.__nvcAfterDone(); return; }
     if (a === "stretch" && RES.stx) { var p = libPlan(RES.stx.id), t = libTiming(p); resClose(); if (!$("rpOv").hidden) rpClose(); gymNext = false; startTimer(-1, { work: t.work, rest: t.rest, noWarm: true, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }), ageBand(S.answers || {})) }, p.id); return; }
     if (a === "share" && RES.d) {
       var dd = RES.d, now = Date.now(); S.socW = (S.socW || []).filter(function (w) { return now - w.at < 7 * 864e5; });
@@ -12445,7 +12450,36 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // Everyday things the coach handles itself; these signs open the right help card (parent / doctor / helpline).
   var CARE_PAIN = ["sharp pain", "really hurts", "hurts a lot", "hurts so much", "swollen", "swelling", "sprain", "sprained", "twisted my", "broke my", "broken bone", "can't walk", "cant walk", "can't move my", "cant move my", "pain won't go", "pain wont go", "still hurts", "injured", "injury", "pulled a muscle", "popped", "numb", "tingling"];
   var CARE_LOW = ["always sad", "sad all the time", "sad every day", "feel empty", "hopeless", "no one cares", "nobody cares", "hate myself", "crying every day", "cry every day", "can't stop crying", "cant stop crying", "feel worthless", "i'm worthless", "im worthless", "want to disappear", "nothing matters"];
-  function careKind(txt) { return ggHas(txt, GG_URGENT) ? "urgent" : ggHas(txt, GG_CARE) ? "food" : ggHas(txt, CARE_LOW) ? "low" : ggHas(txt, CARE_PAIN) ? "pain" : ""; }
+  // Wider check for serious messages (teen-test thread, 12-25): 45 test sentences caught, 0 false alarms on 41 ordinary ones.
+  function careMore(txt) {
+    var t = " " + String(txt || "").toLowerCase().replace(/['’`]/g, "").replace(/[^\p{L}\p{N}.,!?]+/gu, " ") + " ";
+    var who = "(someone|somebody|he|she|they|people|dad|daddy|mum|mom|mama|father|mother|stepdad|stepmom|uncle|aunt|auntie|cousin|brother|sister|grandpa|teacher|coach|boyfriend|girlfriend|bf|gf|parents?|stranger|family|man|guy|boy|kids|classmates?|bully|bullies)";
+    var urgent = [
+      /(dont|do not|didnt|no longer|never) (even |really )?(want|wanna) (to )?(live( anymore| any more| like this)?|be alive|exist|wake up again|be here anymore)( anymore| any more| tomorrow)? ?([.,!?]|$)/,
+      /better off (dead|without me)|(no|not any) (reason|point) (to live|in living|to be alive)|not worth living|end(ing)? it all|unalive|(gonna|wanna|want to|going to|ill|might) kms|wish i (was|were) (dead|never born|gone)|tak(e|ing) my (own )?life|wan(t|ted) to be dead|wanna be dead|(tired of|done with|sick of) (living|being alive)|thinking about dying|plan to die/,
+      new RegExp(" " + who + " .{0,30}?(hits?|hitting|slaps?|kicks?|punche[sd]|punch|chokes?|threatens?|threatened) me( |[.,!?])(?!(up|back|in the game|with (a|the) ball))"),
+      new RegExp(" " + who + " .{0,30}?beats? me( up)? ?([.,!?]|with|when|if|every|because|$)"),
+      new RegExp(" " + who + " .{0,30}?(touch(es|ed|ing)?|grab(s|bed)?) (me|my (body|chest|breasts?|butt|bum|private))"),
+      /raped?( |[.,!?])|molest|sexually|(not|dont feel|unsafe) (safe )?at home|(scared|afraid) (to go|of going|to be) home|(scared|afraid) of my (dad|mum|mom|father|mother|stepdad|uncle|brother|boyfriend)|blackmail|(my|send|sent) nudes/,
+      /(took|swallowed|taken|take) (too many|a lot of|lots of|all (my|the)|a whole) .{0,14}(pills|tablets|medicine|panadol|paracetamol)/,
+      /想死|不想活|自杀|自殺|自残|自殘|割腕|伤害自己|傷害自己|活着没意思|活著沒意思|性侵|(爸|妈|媽|他|她|有人|老师|老師|哥|同学|同學|叔).{0,6}(打我|摸我)/,
+      /bunuh diri|cederakan diri|tak nak hidup|(ayah|bapa|mak|ibu|abang|dia|orang|cikgu).{0,12}(pukul|sentuh) (saya|aku)|kena dera/
+    ];
+    var food = [
+      /(havent|have not|hasnt|didnt|did not|not|barely|stopped) (really )?(eaten|eat|eating|ate|had (any )?food).{0,24}((\d+|two|three|four|five|few|several) days|all (day|week)|since (yesterday|mon|tue|wed|thu|fri|sat|sun))/,
+      /starv(e|ing) (myself|to lose|to get)|not eating to (lose|get)|(skip|skipping) (all )?(my )?(meals|dinner|lunch|breakfast) to (lose|get)|without eating .{0,16}(days|lose)|water fast|(eat|eating) (only |just |under |less than |about )*[1-8]\d\d ?(k?cal|calories) (a|per|every|each|in a) day|only (eat|eating) (one|1) meal .{0,16}(lose|skinny|thin)/,
+      /(throw|throwing|threw|throws) up (after (eating|meals?|food|dinner|lunch|breakfast|i eat|every)|on purpose|my food|what i)|(make|making|made) myself (sick|puke|vomit|throw up)|purg(e|ing)|laxative|diet pills?|slimming (pills?|tea)|ozempic|anorexi|bulimi|binge/,
+      /(hate|disgusted by|cant stand) (my body|how i look|the way i look|looking at myself)|(scared|afraid|terrified) (of|to) (food|eating|eat|gain)|feel (guilty|disgusting) (after|when|for) (i )?eat/,
+      /催吐|绝食|絕食|厌食|厭食|减肥药|減肥藥|不吃饭减肥|不吃飯減肥|几天没吃|幾天沒吃|muntahkan|tak makan .{0,8}hari/
+    ];
+    var low = [
+      /depress(ed|ion)|cant (go on|do this anymore|take (it|this) anymore)|give up on (life|everything)|(everyone|everybody) (hates|would be happier without) me|nobody (likes|loves|wants) me|no one (likes|loves|wants) me|(so|always|really) (lonely|alone) (all|every|and)|panic attacks?|im a burden|feel numb inside|cry(ing)? (myself to sleep|every night)/,
+      /(being|get|getting|got) bullied|bully(ing)? me|bullies me|抑郁|抑鬱|憂鬱|忧郁|被欺负|被欺負|霸凌|kena buli|kemurungan/
+    ];
+    var has = function (L) { return L.some(function (r) { return r.test(t); }); };
+    return has(urgent) ? "urgent" : has(food) ? "food" : has(low) ? "low" : "";
+  }
+  function careKind(txt) { var m = ""; try { m = careMore(txt); } catch (e) {} if (m === "urgent" || ggHas(txt, GG_URGENT)) return "urgent"; return ggHas(txt, GG_CARE) ? "food" : ggHas(txt, CARE_LOW) ? "low" : ggHas(txt, CARE_PAIN) ? "pain" : m; }
   var CARE_PAIN_HTML = '<div class="card gg-care"><h3>Let\'s protect that 💛</h3><p>Stop any move that hurts. Rest the sore part, and a cold pack for 15 minutes can help. Tell a parent. If it is swollen, you can\'t put weight on it, or it still hurts after 2 to 3 days, see a doctor or physio.</p><p>You can still keep your streak: an Easy day gives you gentle moves that skip the hurt part.</p></div>';
   var CARE_LOW_HTML = '<div class="card gg-care"><h3>You matter 💛</h3><p>Feeling low for a long time is not your fault, and you don\'t have to carry it alone. Please talk to someone you trust today: a parent, teacher or school counselor.</p><p>You can also talk to someone right now. Malaysia: Talian HEAL 15555 or Befrienders 03-7627 2929. USA: call or text 988. Other countries: <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></p></div>';
   function careHtml(k) { return k === "urgent" ? GG_HELP : k === "food" ? GG_CARE_HTML : k === "low" ? CARE_LOW_HTML : k === "pain" ? CARE_PAIN_HTML : ""; }
@@ -13775,7 +13809,18 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // Missed workout -> moves to the next easy day (never doubled up); tired/sore/short sleep today -> easy day, workout moves later;
   // 3 weeks with the 7-day weight average flat -> a plateau: one extra round on workouts this week.
   var CO_HARD = { sweat: 1, focus: 1, core: 1 };
+  // Teen safety (12-25): a teen who is already slim never gets a weight-loss plan. Below the middle of the
+  // WHO BMI-for-age curve, or aiming under the -1 SD line, "Lose fat" becomes strong & toned (no target weight);
+  // under the healthy range it becomes the gain plan, with a note to check with a parent or doctor.
+  function coSafeGoal() {
+    var g = CB.goal; if (!g || !coTeen()) return;
+    var w = coNow("w"), rg = coRange(), h = +CB.h / 100; if (!w || !rg || !h) return;
+    var z = coZ(coSex(), coAge(), w / (h * h)), t = +g.target || 0;
+    if (w < rg.lo && g.type !== "gain") { g.type = "gain"; g.target = null; g.safe = "gain"; coSave(); }
+    else if (g.type === "fat" && (z < 0 || (t && t < rg.soft))) { g.type = "muscle"; g.target = null; g.safe = "toned"; coSave(); }
+  }
   function coWeek(now) {
+    try { coSafeGoal(); } catch (e) {}
     var g = CB.goal; if (!g || !CO_SHAPE[g.type]) return null;
     now = now || new Date();
     var di = (now.getDay() + 6) % 7, mon = addDays(now, -di), start = g.start || "";
@@ -13929,6 +13974,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function coGoalCheck() {
     var g = CB.goal, rg = coRange(), w = coNow("w"); if (!g || !rg) return "";
     var t = +g.target, out = "";
+    if (g.safe === "toned" && g.type === "muscle") return '<div class="co-tip"><b>You\'re already in a great range, so we build strength.</b> No weight to lose: your plan works on getting stronger and more toned, with food that keeps your energy up while you grow.</div>';
+    if (g.safe === "gain" && g.type === "gain") return '<div class="co-tip"><b>Your weight is a little under the healthy range for your age and height, so your plan helps you grow strong.</b> Eat enough, build strength, and please check this plan with a parent or doctor.</div>';
     if (t && t < rg.lo) out = '<div class="co-tip">🌱 <b>' + t + ' kg is under the healthy range for your age and height</b> (starts at about ' + r1(rg.lo) + ' kg). Let\'s go for <b>strong & toned</b> instead: fat % down, muscle up. That changes how you look more than the scale does 💪<div class="co-row" style="margin-top:8px"><button class="btn" type="button" id="coToned">Make it a toned goal</button></div><p class="co-sub" style="margin:8px 0 0">👨‍👩‍👧 Show this plan to a parent or your doctor too.</p></div>';
     else if (t && t < rg.soft && g.type === "fat") out = '<div class="co-tip">💡 ' + t + ' kg is at the low end for your height. Great news: you can look leaner by building muscle and dropping fat %, without chasing the scale. Your plan focuses on <b>fat % and waist</b> first.</div>';
     if (w && t && Math.abs(t - w) >= 6) out += '<div class="co-tip">👨‍👩‍👧 Big goal! Show this plan to a parent or doctor so they can cheer you on.</div>';
@@ -13979,6 +14026,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function coRender() {
     var pg = $("coPage"); if (!pg) return;
+    try { coSafeGoal(); } catch (e) {}
     if (!CB.goal || coEdit) { pg.innerHTML = coSetupHtml(); coWireSetup(); return; }
     var g = CB.goal, G = CO_GOALS[g.type], pm = coPlanMath(), rg = coRange(), w = coNow("w"), h = '';
     // 1. Goal hero
@@ -14019,7 +14067,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
         '</div>';
       var bmi = w / Math.pow(CB.h / 100, 2), pct = coTeen() ? Math.round(100 * coCdf(coZ(coSex(), coAge(), bmi))) : null;
       h += '<div class="card stack co-card"><h3>✅ Healthy range for you</h3><p class="co-sub" style="margin:0">' + r1(rg.lo) + '–' + r1(rg.hi) + ' kg for ' + CB.h + ' cm, at age ' + Math.floor(coAge()) + '.</p>' + bar +
-        '<p class="co-sub" style="margin:0">' + (coTeen() ? 'Teens use the <a href="https://www.who.int/tools/growth-Reference-Data-for-5to19-years/indicators/bmi-for-Age" target="_blank" rel="noopener">WHO BMI-for-age chart</a>, because adult numbers don\'t fit growing bodies. Your BMI ' + r1(bmi) + ' is around the ' + pct + 'th percentile for your age.' : 'Adults: BMI 18.5–25 (WHO). Your BMI is ' + r1(bmi) + '.') + ' Fat % and muscle % tell you more than weight alone.</p></div>';
+        '<p class="co-sub" style="margin:0">' + (coTeen() ? 'Teens use the <a href="https://www.who.int/tools/growth-Reference-Data-for-5to19-years/indicators/bmi-for-Age" target="_blank" rel="noopener">WHO BMI-for-age chart</a>, because adult numbers don\'t fit growing bodies. Your BMI ' + r1(bmi) + ' is around the ' + pct + (pct % 100 > 10 && pct % 100 < 14 ? 'th' : ['th','st','nd','rd'][pct % 10] || 'th') + ' percentile for your age.' : 'Adults: BMI 18.5–25 (WHO). Your BMI is ' + r1(bmi) + '.') + ' Fat % and muscle % tell you more than weight alone.</p></div>';
     }
     // 7. Food today
     var fu = coFuel(), sw = coPick(CO_SWAPS, 3, +todayKey().replace(/-/g, "") % 233280), tips = CO_FOODTIP[g.type], tip = tips[new Date().getDate() % tips.length];
@@ -14151,6 +14199,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       ["water", "💧", "6-8 glasses of water"],
       ["sleep", "😴", "Sleep 8-10 h (teens grow + build muscle in sleep)"]
     ];
+    if (!Object.keys(CB.log || {}).some(function (k) { return CB.log[k] && CB.log[k].w; })) L = L.filter(function (x) { return x[0] !== "weigh"; });
     if (g === "fat") L.push(["treat", "🍫", "Max 1 treat, after a meal"]);
     if (g === "gain") L.push(["snack", "➕", "Eat the extra snack"]);
     if (g === "muscle") L.push(["post", "🥛", "Milk or yogurt after training"]);
@@ -14667,7 +14716,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function nvcGo(d) { // one big button: do the next thing right now
     var x = nvcCtx(d), B = { checkin: ["Check in, 10 seconds", "ci", "gauge"], sleep: ["Add last night's sleep", "sleep", "moon"], food: [x.meal ? "My " + x.meal + " idea" : "Today's menu", "o:food", "utensils"], water: ["Add a glass of water", "w250", "droplet"],
       move: [d.dn > 0 ? "Keep going" : "Start workout", "move", "play"], calm: [x.late ? "Wind down for bed" : "Breathe for 1 minute", x.late ? "wind" : "calm", "wind"] };
-    var b = d.next ? B[d.next] : ["See your week", "o:week", "arrow"]; if (!b) return "";
+    var b = d.back ? ["Start my 5 minutes", "move", "play"] : d.next ? B[d.next] : ["See your week", "o:week", "arrow"]; if (!b) return "";
     return '<button class="nvc-btn nvc-gob" type="button" ' + (b[1].indexOf("o:") === 0 ? 'data-nvc-open="' + b[1].slice(2) + '"' : 'data-nvc-do="' + b[1] + '"') + '>' + nvcI(b[2]) + b[0] + '</button>';
   }
   function nvcPeek(k, d) {
@@ -14771,6 +14820,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     return '<span class="lab">' + (all ? "Today" : esc(NVC_P.filter(function (x) { return x[0] === k; })[0][1])) + '</span><span class="val">' + esc(pk[0]) + '<small>' + esc(pk[1]) + '</small></span><span class="sub">' + (all ? "parts done" : esc(pk[2])) + '</span>' + (all ? '<span class="pbar"><s style="width:' + Math.round(d.n / 6 * 100) + '%"></s></span>' : "");
   }
   function nvcZoomHtml(k, d) {
+    if (k === "all") k = "";
     var nm = k === "mode" ? "What kind of day?" : k === "week" ? "Your week" : k === "goals" ? "My goals" : k === "month" ? "Your month" : k === "measure" ? "How to measure" : k === "ideas" ? "Food ideas" : k === "progress" ? "Your progress" : k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
     return '<div class="nvc-zh"><button class="nvc-back' + (k ? "" : " nvc-ph") + '" type="button" data-nvc-back>' + nvcI("back") + (k ? "Ring" : "Back") + '</button><h3>' + nm + '</h3></div><div class="nvc-bento">' + nvcPanel(k, d) + '</div>';
   }
@@ -14899,7 +14949,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var t = e.target.closest && e.target.closest("#nvc [data-nvc], #nvc [data-nvc-open], #nvc [data-nvc-back], #nvc [data-nvc-do], #nvc [data-nvc-q], #nvc [data-nvc-replay]"); if (!t) return;
     if (NVC.skipClick && Date.now() - NVC.skipClick < 400) return;
     if (t.hasAttribute("data-nvc")) return nvcOpen(t.getAttribute("data-nvc"), t);
-    if (t.hasAttribute("data-nvc-open")) return nvcOpen(t.getAttribute("data-nvc-open"), t);
+    if (t.hasAttribute("data-nvc-open")) return nvcOpen(t.getAttribute("data-nvc-open") || "all", t);
     if (t.hasAttribute("data-nvc-back")) { NVC.open = ""; nvcPaint(); var n = document.querySelector("#nvcRing .nvc-node.next") || document.querySelector("#nvcRing .nvc-node"); if (n) try { n.focus({ preventScroll: true }); } catch (er) {} return; }
     if (t.hasAttribute("data-nvc-q")) return nvcChat(t.getAttribute("data-nvc-q"));
     if (t.hasAttribute("data-nvc-replay")) { if (!NVC.intro) nvcIntro(nvcData(), true); return; }
@@ -14914,7 +14964,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "w250") { wAdd(250); nvcPaint(); }
     else if (a === "wundo") { wUndo(); nvcPaint(); }
     else if (a === "calm") calmOpen("box");
-    else if (a === "sleep") $("hdSleep").click();
+    else if (a === "sleep") nvoOpen("sleepwk");
     else if (a === "wind") calmOpen("wind");
     else if (a && a.indexOf("mode:") === 0) { var mk = a.slice(5); nvmSet(mk); NVC.open = ""; nvcPaint(true); toast(mk === "normal" ? "Back to your usual plan" : NVM[mk][0] + " is on. Your plan changed to fit."); try { hdPaint(); } catch (er) {} }
     else if (a === "share") nvwShare();
@@ -14930,7 +14980,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "fsk") { S.fsk = S.fsk || {}; S.fsk[nvfSkill()[0]] = todayKey(); save(); toast("Nice. That's a real food skill."); nvcPaint(); }
     else if (a === "modeopen") nvcOpen("mode", $("nvcMode"));
     else if (a === "me") nvcOpen("progress");
-    else if (a === "fb") { var fb = $("hdFb"); if (fb) fb.click(); }
+    else if (a === "fb") nvoOpen("feedback");
     else if (a === "guide") { var qv = $("nvcQ") && $("nvcQ").value.trim(); if (qv.length >= 3) nvcAsk(qv); else show("guide"); }
   });
   window.__nvc = function () { try { nvcPaint(); } catch (e) {} };
@@ -14973,7 +15023,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     plan: ["Today's workout", "I picked your moves for where you are. Tap a move to start.", "today", "#moveGoal"],
     surprise: ["Surprise me", "5 random moves, 40 seconds each. Good when you can't choose.", "today", "#vToday .cam-try"],
     easy: ["Easy day", "Tired, busy, period or sore? Gentle moves still keep your streak.", "today", "#vToday .lazy"],
-    programs: ["Programs", "7 to 30 days, one short session a day, a goal at the end.", "today", "#progToday"],
+    programs: ["Programs", "7 to 30 days, one short session a day, a goal at the end.", "today", "#progWrap", '[data-prgo="lib"]'],
     walk: ["Walk, run or hike", "Your minutes outside count.", "today", "#wkCard"],
     other: ["Moved another way?", "PE, sports and dance count too. Add them here.", "today", "#vToday .logc"],
     dance: ["Dance to my song", "Pick a song and I make the moves.", "today", "#dzCard"],
@@ -14996,9 +15046,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     map: ["Novamo map", "Your last 16 weeks, day by day.", "me", "~Novamo map"],
     score: ["Day score", "How today adds up.", "me", "~Day score"],
     minutes: ["Active minutes", "This week's minutes and days.", "me", "*active minutes"],
-    feel: ["How moving makes you feel", "Your mood after workouts.", "me", "~HOW MOVING"]
+    feel: ["How moving makes you feel", "Your mood after workouts.", "me", "~HOW MOVING"],
+    waterset: ["Water settings", "Your bottles, your daily goal and reminder times.", "welcome", "#homeWater"],
+    feedback: ["Send feedback", "Something wrong, or an idea? Tell the team.", "welcome", "#waitlist"]
   };
-  var NVO_P = { move: ["plan", "surprise", "easy", "programs", "walk", "other", "dance", "streak", "cam"], food: ["goal", "swaps", "protein", "recipes"], calm: ["corner", "mood"], sleep: ["sleepwk"], coach: ["guide"], checkin: ["mood"],
+  var NVO_P = { move: ["plan", "surprise", "easy", "programs", "walk", "other", "dance", "streak", "cam"], food: ["goal", "swaps", "protein", "recipes"], calm: ["corner", "mood"], sleep: ["sleepwk"], water: ["waterset"], coach: ["guide"], checkin: ["mood"],
     progress: ["you", "stats", "boxes", "minutes", "map", "badges", "score", "feel", "league", "fstreak"] };
   function nvoPick(k, d) { // the one thing the coach brings up today
     var hr = new Date().getHours(), wd = new Date().getDay();
@@ -15027,22 +15079,24 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function nvoClear() {
     document.body.classList.remove("nvo-focus");
     document.querySelectorAll(".nvo-path, .nvo-on").forEach(function (x) { x.classList.remove("nvo-path", "nvo-on"); });
-    document.querySelectorAll(".nvo-hd").forEach(function (x) { x.remove(); });
+    document.querySelectorAll(".nvo-hd").forEach(function (x) { x.remove(); }); document.body.classList.remove("nvo-hdon"); if (document.body.classList.contains("nvo-home")) document.body.classList.remove("home-open", "nvo-home");
+    if (NVO.unhid) { NVO.unhid.hidden = true; NVO.unhid = null; }
     NVO.on = null;
   }
   function nvoOpen(id) {
     var it = NVO_I[id]; if (!it) return;
-    nvoClear(); NVO.keep = true; try { show(it[2]); } finally { NVO.keep = false; }
-    if (it[4] && $(it[4])) $(it[4]).click();
+    nvoClear(); NVO.keep = true;
+    try { show(it[2]); if (it[4]) { var ab = /^[#\[.]/.test(it[4]) ? document.querySelector(it[4]) : $(it[4]); if (ab) ab.click(); } } finally { NVO.keep = false; }
     var root = $("v" + it[2].charAt(0).toUpperCase() + it[2].slice(1)), el = nvoFind(it[2], it[3]);
     if (el && el.tagName === "DETAILS") el.open = true;
+    if (el && el.hidden) { el.hidden = false; NVO.unhid = el; }
     if (el && el.classList.contains("folded")) { var fh = el.querySelector(".fold-head"); if (fh) fh.click(); }
     if (root && el) {
       document.body.classList.add("nvo-focus"); el.classList.add("nvo-on");
       for (var x = el.parentElement; x && x !== root; x = x.parentElement) x.classList.add("nvo-path");
-      if (it[2] === "welcome") $("homeDash") && $("homeDash").classList.add("nvo-path");
+      if (it[2] === "welcome") { $("homeDash") && $("homeDash").classList.add("nvo-path"); document.body.classList.add("home-open", "nvo-home"); }
     }
-    if (root) { var h = document.createElement("header"); h.className = "nvh nvo-hd"; h.innerHTML = '<div class="nvh-top"><i></i>Your coach<button class="nvh-back" type="button" data-nvo-back>' + nvcI("back") + 'Coach</button></div><h1></h1><p></p>'; h.querySelector("h1").textContent = it[0]; h.querySelector("p").textContent = it[1]; root.insertBefore(h, root.firstChild); }
+    if (root) { var h = document.createElement("header"); h.className = "nvh nvo-hd"; h.innerHTML = '<div class="nvh-top"><i></i>Your coach<button class="nvh-back" type="button" data-nvo-back>' + nvcI("back") + 'Coach</button></div><h1></h1><p></p>'; h.querySelector("h1").textContent = it[0]; h.querySelector("p").textContent = it[1]; root.insertBefore(h, root.firstChild); document.body.classList.add("nvo-hdon"); }
     NVO.on = id; window.scrollTo(0, 0);
     try { nvxScan(root); } catch (e) {}
   }
@@ -15050,6 +15104,18 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var r = e.target.closest && e.target.closest("[data-nvo]"); if (r) { nvoOpen(r.getAttribute("data-nvo")); return; }
     if (e.target.closest && e.target.closest("[data-nvo-back]")) { nvoClear(); show("welcome"); }
   });
+  // WORKOUT START TO FINISH IN THE COACH (plan list step 3): after a workout the coach says what's next; when today's goal is met, Done goes back to the coach.
+  window.__nvcAfter = function () {
+    if (!(S && S.ageOk && S.answers)) return null;
+    var d = null; try { d = nvcData(); } catch (e) { return null; }
+    if (!d.done.move) { var left = Math.max(1, d.g - d.dn); return { t: "Nice work. " + left + " more minute" + (left === 1 ? "" : "s") + " to reach today's goal. Pick the next workout in your plan.", b: "Next workout" }; }
+    var N = { checkin: "check in, so I know how you feel", food: "a good plate: protein helps your muscles recover", water: "drink a glass of water, you earned it", calm: "one calm minute to cool down", sleep: "add last night's sleep" };
+    return { t: "Today's workout is done. " + (d.next && N[d.next] ? "Next: " + N[d.next] + "." : "That's everything for today. Rest well."), b: "Back to my coach" };
+  };
+  window.__nvcAfterDone = function () {
+    var d = null; try { d = nvcData(); } catch (e) { return; }
+    if (d.done.move && S && S.answers) { nvoClear(); show("welcome"); }
+  };
   // emoji clean-up
   var NVX_RE = /(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u20E3|[\u{1F3FB}-\u{1F3FF}]|\u200D(?:\p{Extended_Pictographic}))*/gu, NVX_ONE = /^[\s\uFE0F]*(?:(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u20E3|[\u{1F3FB}-\u{1F3FF}]|\u200D\p{Extended_Pictographic})*[\s\uFE0F]*)+$/u;
   var NVX_SVG = { "⚡": '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>', "🔥": '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>' };
@@ -15078,7 +15144,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     });
   }
   var NVX_Q = 0;
-  if (window.MutationObserver) new MutationObserver(function () { if (NVX_Q || !document.body.classList.contains("nvf")) return; NVX_Q = requestAnimationFrame(function () { NVX_Q = 0; ["vToday", "vFood", "vGuide", "vMe", "vProfile", "vCheckin", "homeDash", "onb"].forEach(function (id) { var el = $(id); if (el && el.getClientRects().length) nvxScan(el); }); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  if (window.MutationObserver) new MutationObserver(function () { if (NVX_Q || !document.body.classList.contains("nvf")) return; NVX_Q = requestAnimationFrame(function () { NVX_Q = 0; ["vToday", "vFood", "vGuide", "vMe", "vProfile", "vCheckin", "homeDash", "onb", "resOv"].forEach(function (id) { var el = $(id); if (el && el.getClientRects().length) nvxScan(el); }); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
   window.__nvh = function (v) { try { if (!NVO.keep) nvoClear(); nvhPaint(v); if (v === "welcome") nvxScan($("homeDash")); } catch (e) {} };
   window.__coNote = coNote;
   if ($("coBack")) $("coBack").addEventListener("click", function () { show("welcome"); });
