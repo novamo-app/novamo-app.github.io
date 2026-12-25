@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://novamo-app.github.io/favicon-192.png">
 <link rel="canonical" href="https://novamo-app.github.io/">
 </head><body>
+<script src="lang/ready.js"></script><script src="lang/nv-care.js"></script><script src="lang/nv-lang.js"></script><!-- other languages: see tools/lang/README.md -->
 <style id="nvStoryCss">
 /* Welcome "their story" (2026-12-22, Yvonne): her Tap Now pictures + 4 scroll-scrubbed clips, real app screens on the phone. Guests only. */
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) *{box-sizing:border-box;margin:0;padding:0}
@@ -5354,7 +5355,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   var VC = { ctx: null, buf: {}, load: {}, q: [], busy: false, src: null, gen: 0, base: "voice/", keys: {}, pre: false };
   function vcNorm(t) { return String(t).toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim(); }
   Object.keys(VC_TXT).forEach(function (id) { var k = vcNorm(VC_TXT[id]); if (k && !VC.keys[k]) VC.keys[k] = id; });
-  function vcMode() { return S.voiceMode !== "phone" && !!(window.AudioContext || window.webkitAudioContext) && !!window.fetch; }
+  function vcMode() { return !window.__nvL && S.voiceMode !== "phone" && !!(window.AudioContext || window.webkitAudioContext) && !!window.fetch; }
   function vcCtx() {
     try { if (!VC.ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; VC.ctx = new C(); } if (VC.ctx.state === "suspended") VC.ctx.resume(); } catch (e) { return null; }
     return VC.ctx;
@@ -5412,6 +5413,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function say(t, cut) {
     if (!coachOn()) return;
+    if (window.__nvL) t = window.__nvL.t(String(t)); // other languages: whole line first, then sentence by sentence
     if (vcMode() && vcSay(t, cut)) return; // COACH VOICE CLIPS
     if (cut) vcStop();
     try {
@@ -12443,6 +12445,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function ggBandOk(e, band) { return !band || !e[6] || e[6].indexOf(band) >= 0; }
   function ggSearch(txt, band) {
+    if (window.__nvL && /[^\x00-\x7f]/.test(txt) || window.__nvL && !/^(zh|ja|ko|hi|ar|th)/.test(window.__nvL.code)) { var fl = window.__nvL.find(txt, GG.map(function (e) { return [e[2], e[4]]; })).map(function (r) { return { e: GG[r.i], s: r.s, cov: r.cov }; }); if (fl.length) return fl; }
     var qt = ggToks(txt); if (!qt.length) return [];
     var seen = {}; qt = qt.filter(function (w) { if (seen[w]) return false; seen[w] = 1; return true; });
     return GG.map(function (e, i) {
@@ -12497,7 +12500,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       /(being|get|getting|got) bullied|bully(ing)? me|bullies me|抑郁|抑鬱|憂鬱|忧郁|被欺负|被欺負|霸凌|(kena|di) ?buli|(tiada|tak ada) (siapa|orang) (yang )?suka (saya|aku)|kemurungan|(没人|沒人|没有人|沒有人)(喜欢|喜歡|爱|愛|在乎)我|讨厌自己|討厭自己|我(很|好|太|一直|每天都?)(难过|難過|伤心|傷心)|想哭|撑不下去|撐不下去/
     ];
     var has = function (L) { return L.some(function (r) { return r.test(t); }); };
-    return has(urgent) ? "urgent" : has(food) ? "food" : has(low) ? "low" : "";
+    var ot = window.__nvCare ? window.__nvCare(txt) : ""; // other languages (lang/nv-care.js)
+    return has(urgent) || ot === "urgent" ? "urgent" : has(food) ? "food" : has(low) ? "low" : ot;
   }
 
   function careKind(txt) { var m = ""; try { m = careMore(txt); } catch (e) {} if (m === "urgent" || ggHas(txt, GG_URGENT)) return "urgent"; return ggHas(txt, GG_CARE) ? "food" : ggHas(txt, CARE_LOW) ? "low" : ggHas(txt, CARE_PAIN) ? "pain" : m; }
@@ -12591,7 +12595,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
 
   function ggAsk(txt) {
     txt = String(txt || "").trim().slice(0, 160);
-    if (txt.length < 3) { toast("Type a question first"); return; }
+    if (txt.length < 3 && !/[^\x00-\x7f]{2}/.test(txt)) { toast("Type a question first"); return; } // 2 characters can be a whole message in Chinese
     var band = ggF.band, ck = careKind(txt), urgent = ck === "urgent", care = !urgent && !!ck;
     if (!ck && /crav|can'?t stop eating|keep eating|junk food|want (some )?(chips|candy|sweets|chocolate|snacks?|bubble tea|ice cream)/i.test(txt)) { hpOpen("crave"); }
     else if (!ck && /(don'?t|do not) (really )?(feel like|want to) (work(ing)? ?out|exercis|mov|train)|no motivation|not motivated|too lazy|can'?t be bothered/i.test(txt)) { hpOpen("meh"); }
@@ -15150,7 +15154,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return;
     if (NVC_REC) { try { NVC_REC.stop(); } catch (er) {} return; }
     nvsStop();
-    var r = new R(), lg = (navigator.language || "en").toLowerCase(); r.lang = /^zh/.test(lg) ? "zh-CN" : /^ms/.test(lg) ? "ms-MY" : "en-US"; r.interimResults = true; r.maxAlternatives = 1;
+    var r = new R(), lg = (navigator.language || "en").toLowerCase(); r.lang = window.__nvL ? window.__nvL.tag : /^zh/.test(lg) ? "zh-CN" : /^ms/.test(lg) ? "ms-MY" : "en-US"; r.interimResults = true; r.maxAlternatives = 1;
     var inp = $("nvcQ"), fin = ""; NVC_REC = r; b.classList.add("on"); if (inp) inp.placeholder = "Listening...";
     r.onresult = function (ev) { var t = ""; for (var i = 0; i < ev.results.length; i++) { t += ev.results[i][0].transcript; if (ev.results[i].isFinal) fin = t; } if (inp) inp.value = t; };
     r.onerror = function (ev) { if (ev && ev.error === "not-allowed") toast("Allow the microphone to talk to your coach."); };
@@ -15244,6 +15248,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (a.n >= NVA_FREE) { a.log.push({ r: "u", t: q }, { r: "c", t: "That's your " + NVA_FREE + " AI chats for today. They come back tomorrow. The Guide still has checked answers any time." }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); return; }
     a.log.push({ r: "u", t: q }); a.log = a.log.slice(-20); nvaSave(); NVA_BUSY = true; nvcLogPaint();
     var msgs = a.log.slice(-8).map(function (m) { return { role: m.r === "u" ? "user" : "assistant", content: m.t }; });
+    if (window.__nvL) msgs[msgs.length - 1].content = window.__nvL.chat(q); // answer in the app's language
     var done = function (txt, count) { NVA_BUSY = false; var hush = NVS.hush; NVS.hush = false; if (S.nvTalk && !hush) setTimeout(function () { nvsSay(txt); }, 60); var s2 = nvaS(); if (count) s2.n++; s2.log.push({ r: "c", t: txt }); s2.log = s2.log.slice(-20); nvaSave(); nvcLogPaint(); var lb = document.querySelector(".nvc-chat .lab span"); if (lb) { var l = nvcLeft(); lb.textContent = l > 0 ? l + " of " + NVA_FREE + " AI chats left today" : "AI chats done for today"; } };
     var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
     fetch(NVA_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs, device: a.dev }), signal: ctl ? ctl.signal : undefined })
@@ -15256,7 +15261,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
         if (d && d.care === "urgent") { NVS.hush = true; done(String(d.reply || ""), false); nvcAsk(q); return; } done(String((d && d.reply) || "Hmm, I lost my words. Try again?"), !!(d && d.reply && !d.error && !d.limit)); })
       .catch(function () { clearTimeout(tm); done("The coach is slow to answer right now. Try again in a minute, or tap Checked answers in the Guide.", false); });
   }
-  function nvcAsk(q) { q = String(q || "").trim(); if (q.length < 3) { toast("Type a question first"); return; } show("guide"); var i = $("ggQ"); if (i) i.value = q; try { ggAsk(q); } catch (er) {} }
+  function nvcAsk(q) { q = String(q || "").trim(); if (q.length < 3 && !/[^\x00-\x7f]{2}/.test(q)) { toast("Type a question first"); return; } show("guide"); var i = $("ggQ"); if (i) i.value = q; try { ggAsk(q); } catch (er) {} }
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("#nvc [data-nvc], #nvc [data-nvc-open], #nvc [data-nvc-back], #nvc [data-nvc-do], #nvc [data-nvc-q], #nvc [data-nvc-replay]"); if (!t) return;
     if (NVC.skipClick && Date.now() - NVC.skipClick < 400) return;
