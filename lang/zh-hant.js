@@ -7427,5 +7427,14 @@ __nvD({
 "Text me a code":"給我發驗證碼",
 "Google sends the text and keeps your number to stop spam and fake accounts. Your phone company may charge for texts. Not your own phone? Ask its owner first.":"簡訊由 Google 傳送，它會儲存你的號碼來防止垃圾資訊和假帳號。運營商可能會收簡訊費。不是你自己的手機？請先問問機主。",
 "Continue":"繼續",
-"Change number":"更換號碼"
+"Change number":"更換號碼",
+"At 18 and up you need about 7 to 9 hours. Pick both times to see yours.":"18 歲以上每晚大約需要 7 到 9 小時。選好兩個時間，看看你睡了多久。",
+"{}Right in the sweet spot (7 to 9 hours). Nice!":"{}正好在最佳範圍（7 到 9 小時）。真棒！",
+"{}So close! Going to bed 30 minutes earlier gets you to {}.":"{}就差一點！早睡 30 分鐘就能睡到 {}。",
+"Nice! Next time, try the harder version of one move, or add one more round.":"真棒！下次試試某個動作的進階版，或者多做一輪。",
+"Thanks for telling me. Next time it's okay to go slower and take more breaks.":"謝謝你告訴我。下次可以慢一點，多休息幾次。",
+"Perfect. That's the right level for you.":"太好了，這個強度正適合你。",
+"School can take a lot out of you. Take a short break before homework.":"上學真的很耗精力。寫作業前先休息一下。",
+"Your body worked hard. Water, food and an early night will help.":"你的身體今天很努力。喝水、吃東西、早點睡，都會有幫助。",
+"{} of {}+ hours":"{} / {} 小時以上"
 });
