@@ -8868,7 +8868,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var r = tg ? tg.getBoundingClientRect() : null, H = window.innerHeight;
     c.style.top = c.style.bottom = c.style.left = c.style.transform = "";
     if (!r) { c.style.top = "50%"; c.style.transform = "translate(-50%,-50%)"; }
-    else if (r.height > H * 0.3 && window.innerWidth - r.right <= 440) { try { tg.scrollIntoView({ block: "start" }); } catch (er) {} r = tg.getBoundingClientRect(); c.style.bottom = "12px"; } // big ring on a phone: ring at the top, card below it
+    else if (r.height > H * 0.3 && window.innerWidth - r.right <= 440 && H > window.innerWidth) { try { tg.scrollIntoView({ block: "start" }); } catch (er) {} r = tg.getBoundingClientRect(); c.style.bottom = "12px"; } // big ring on a phone: ring at the top, card below it
     else if (r.top > H / 2) c.style.bottom = (H - r.top + 18) + "px"; // tab bar at the bottom (phone)
     else if (r.right < window.innerWidth / 3 && window.innerWidth - r.right > 440) { c.style.left = (r.right + 24) + "px"; c.style.top = Math.max(16, r.top - 20) + "px"; c.style.transform = "none"; } // side bar (tablet)
     else c.style.top = (r.bottom + 18) + "px"; // top bar (laptop)
