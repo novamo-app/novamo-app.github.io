@@ -18,7 +18,7 @@
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5vw;padding:0 6vw}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-words{position:relative;height:60%;align-self:center}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w{position:absolute;inset:auto 0 0 0;top:50%;transform:translateY(-50%)}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w .nvs-day{font:700 14px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:#5b6168;margin-bottom:14px}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w .nvs-day{font:700 14px "Space Grotesk",Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#5b6168;margin-bottom:14px}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w h2{font-size:clamp(40px,5.6vw,92px);line-height:.95;letter-spacing:-.05em;font-weight:900}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w h2 span{display:inline-block;opacity:0;transform:translateY(.5em);transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w h2 em{font-style:normal;background:linear-gradient(transparent 58%,#D4FF3A 58%)}
@@ -48,55 +48,55 @@
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-cw img{position:absolute;transform-origin:50% 100%;will-change:transform;filter:brightness(1.08) contrast(.94) drop-shadow(0 10px 14px rgba(28,32,36,.28))}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-scr{position:absolute;left:18.6%;top:9.05%;width:62.7%;height:80.5%;border-radius:8.5% / 4.8%;overflow:hidden;background:#F6F7F1;font-family:Archivo,sans-serif;color:#1C2024;container-type:inline-size}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-scr .nvs-pill{position:absolute;left:50%;top:1.6%;width:21%;height:2.7%;transform:translateX(-50%);background:#14171a;border-radius:99px;z-index:5}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-scr .nvs-sb{position:absolute;top:1.7%;left:7%;right:7%;display:flex;justify-content:space-between;font:700 4.4cqi "Space Grotesk";z-index:4}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-scr .nvs-sb{position:absolute;top:1.7%;left:7%;right:7%;display:flex;justify-content:space-between;font:700 4.4cqi "Space Grotesk",Inter,Arial,sans-serif;z-index:4}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg{position:absolute;inset:0;padding:16cqi 7cqi 8cqi;opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);transform:translateY(4%)}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg.nvs-on{opacity:1;transform:none}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg h3{font-size:9.5cqi;line-height:.98;letter-spacing:-.045em;font-weight:900}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg h3 em{font-style:normal;color:#1C2024;background:#D4FF3A;padding:0 .1em;border-radius:.1em}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg .nvs-k{font:700 3.6cqi "Space Grotesk";letter-spacing:.14em;text-transform:uppercase;color:#5b6168;margin-bottom:3cqi}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-btn{display:block;margin-top:7cqi;background:#D4FF3A;border:2px solid #1C2024;border-radius:99px;padding:4cqi;text-align:center;font:800 4.8cqi Archivo}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-chip{display:inline-block;margin:0 1.6cqi 2.4cqi 0;padding:2.6cqi 4cqi;border:2px solid #1C2024;border-radius:99px;font:700 4.3cqi Archivo;background:#fff;transition:background .25s,transform .25s}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg .nvs-k{font:700 3.6cqi "Space Grotesk",Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5b6168;margin-bottom:3cqi}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-btn{display:block;margin-top:7cqi;background:#D4FF3A;border:2px solid #1C2024;border-radius:99px;padding:4cqi;text-align:center;font:800 4.8cqi Archivo,Inter,Arial,sans-serif}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-chip{display:inline-block;margin:0 1.6cqi 2.4cqi 0;padding:2.6cqi 4cqi;border:2px solid #1C2024;border-radius:99px;font:700 4.3cqi Archivo,Inter,Arial,sans-serif;background:#fff;transition:background .25s,transform .25s}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-chip.nvs-sel{background:#D4FF3A;transform:scale(1.04)}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-wheel{margin-top:8cqi;display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:2cqi;height:40cqi;position:relative;overflow:hidden;border-radius:4cqi;background:#fff;border:2px solid #1C2024}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-wheel:before{content:"";position:absolute;left:0;right:0;top:50%;height:10cqi;transform:translateY(-50%);background:#D4FF3A;opacity:.9}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-col{position:relative;overflow:hidden}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-col div{position:absolute;left:0;right:0;top:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-col span{display:block;height:10cqi;line-height:10cqi;text-align:center;font:800 5cqi Archivo}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-col span{display:block;height:10cqi;line-height:10cqi;text-align:center;font:800 5cqi Archivo,Inter,Arial,sans-serif}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-tap{position:absolute;width:12cqi;height:12cqi;border-radius:50%;background:rgba(28,32,36,.25);border:2px solid rgba(28,32,36,.5);transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:9}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-tap.nvs-go{animation:nvs-tap .7s ease-out}
 @keyframes nvs-tap{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-lock{background:linear-gradient(170deg,#2a3036,#14171a);color:#f6f7f1;text-align:center;padding-top:12cqi}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-lock .nvs-t{font:800 15cqi Archivo;letter-spacing:-.04em;line-height:1}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-lock .nvs-d{font:600 4.4cqi "Space Grotesk";opacity:.8;margin-top:2cqi}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-lock .nvs-t{font:800 15cqi Archivo,Inter,Arial,sans-serif;letter-spacing:-.04em;line-height:1}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-lock .nvs-d{font:600 4.4cqi "Space Grotesk",Inter,Arial,sans-serif;opacity:.8;margin-top:2cqi}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-note{position:absolute;left:5cqi;right:5cqi;top:46%;padding:3cqi!important;background:rgba(246,247,241,.96);color:#1C2024;border-radius:5cqi;padding:4cqi;text-align:left;display:flex;gap:3.4cqi;transform:translateY(-30cqi);opacity:0;transition:transform .7s cubic-bezier(.2,1.3,.3,1),opacity .4s}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-note.nvs-on{transform:none;opacity:1}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-ico{flex:none;width:8.5cqi;height:8.5cqi;border-radius:2.6cqi;background:#D4FF3A;display:grid;place-items:center}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-note b{font:800 3.8cqi "Space Grotesk";letter-spacing:.06em;display:flex;justify-content:space-between}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-note b{font:800 3.8cqi "Space Grotesk",Inter,Arial,sans-serif;letter-spacing:.06em;display:flex;justify-content:space-between}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-note b small{font-weight:500;opacity:.6;letter-spacing:0}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-note p{font:600 3.9cqi/1.22 Archivo;margin-top:1cqi}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-note p{font:600 3.9cqi/1.22 Archivo,Inter,Arial,sans-serif;margin-top:1cqi}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-ring{width:46cqi;height:46cqi;margin:6cqi auto 0;position:relative}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-ring .nvs-num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:900 12cqi Archivo;letter-spacing:-.04em;line-height:.9}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-ring .nvs-num small{display:block;font:700 3.6cqi "Space Grotesk";letter-spacing:.1em;color:#5b6168}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-ring .nvs-num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:900 12cqi Archivo,Inter,Arial,sans-serif;letter-spacing:-.04em;line-height:.9}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-ring .nvs-num small{display:block;font:700 3.6cqi "Space Grotesk",Inter,Arial,sans-serif;letter-spacing:.1em;color:#5b6168}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-week{display:flex;justify-content:space-between;margin-top:7cqi}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-week i{width:9cqi;height:9cqi;border-radius:50%;border:2px solid #1C2024;display:grid;place-items:center;font:700 3.4cqi "Space Grotesk";font-style:normal;transition:background .3s}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-week i{width:9cqi;height:9cqi;border-radius:50%;border:2px solid #1C2024;display:grid;place-items:center;font:700 3.4cqi "Space Grotesk",Inter,Arial,sans-serif;font-style:normal;transition:background .3s}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-week i.nvs-on{background:#D4FF3A}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stat{display:flex;gap:3cqi;margin-top:6cqi}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stat div{flex:1;background:#fff;border:2px solid #1C2024;border-radius:4cqi;padding:3cqi}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stat b{display:block;font:900 7cqi Archivo;letter-spacing:-.03em}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stat span{font:700 3.2cqi "Space Grotesk";color:#5b6168}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stat b{display:block;font:900 7cqi Archivo,Inter,Arial,sans-serif;letter-spacing:-.03em}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stat span{font:700 3.2cqi "Space Grotesk",Inter,Arial,sans-serif;color:#5b6168}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-plate{margin-top:5cqi;border-radius:5cqi;overflow:hidden;border:2px solid #1C2024;height:44cqi;background:#ddd center/cover}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-row{display:flex;justify-content:space-between;align-items:center;padding:3cqi 0;border-bottom:1.5px solid rgba(28,32,36,.15);font:700 4.4cqi Archivo;opacity:0;transform:translateX(-6%);transition:.4s}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-row{display:flex;justify-content:space-between;align-items:center;padding:3cqi 0;border-bottom:1.5px solid rgba(28,32,36,.15);font:700 4.4cqi Archivo,Inter,Arial,sans-serif;opacity:0;transform:translateX(-6%);transition:.4s}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-row.nvs-on{opacity:1;transform:none}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-row span{font:700 4cqi "Space Grotesk";background:#D4FF3A;padding:1cqi 2.4cqi;border-radius:99px}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-row span{font:700 4cqi "Space Grotesk",Inter,Arial,sans-serif;background:#D4FF3A;padding:1cqi 2.4cqi;border-radius:99px}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-conf{position:absolute;inset:0;pointer-events:none}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-conf i{position:absolute;width:2.2cqi;height:4.4cqi;background:#1C2024;top:-5%;border-radius:1px}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg.nvs-on .nvs-conf i{animation:nvs-fall 2.6s linear infinite}
 @keyframes nvs-fall{to{transform:translateY(120cqi) rotate(540deg)}}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-coach{position:absolute;right:6%;top:10%;background:#F6F7F1;border:2px solid #1C2024;border-radius:16px;padding:10px 14px;display:flex;gap:10px;align-items:center;font:800 15px Archivo;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);opacity:0;transform:translateY(-10px);transition:.5s}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-coach{position:absolute;right:6%;top:10%;background:#F6F7F1;border:2px solid #1C2024;border-radius:16px;padding:10px 14px;display:flex;gap:10px;align-items:center;font:800 15px Archivo,Inter,Arial,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);opacity:0;transform:translateY(-10px);transition:.5s}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-coach.nvs-on{opacity:1;transform:none}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-coach .nvs-cr{width:34px;height:34px}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-coach small{display:block;font:700 11px "Space Grotesk";color:#5b6168;letter-spacing:.08em}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-coach small{display:block;font:700 11px "Space Grotesk",Inter,Arial,sans-serif;color:#5b6168;letter-spacing:.08em}
 @media (max-width:760px){:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-stage{grid-template-columns:1fr;padding:0}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-frame{position:absolute;inset:0;height:auto;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-words{position:absolute;left:0;right:0;bottom:0;height:auto;min-height:28%;z-index:60;padding:0 22px 28px;background:linear-gradient(transparent,rgba(246,247,241,.92) 38%);pointer-events:none}
@@ -156,7 +156,7 @@ body.member :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD),body.member .nvs-intro{d
  #nvPin.nvp-left{left:var(--edge)}
  body.nvp .nvp-sr{margin-right:calc(min(72vh,680px)*9/16 + 48px)!important}body.nvp .nvp-sl{margin-left:calc(min(72vh,680px)*9/16 + 48px)!important}
  body.nvp .bll-num{font-size:clamp(84px,10.5vw,150px)}body.nvp .bll-word{font-size:clamp(28px,3.3vw,46px)}body.nvp .bll-coach h2,body.nvp .bll-trust>h2{font-size:clamp(32px,4.2vw,58px)}}
-@media (max-width:1099px){#nvPin{width:min(26vw,120px);right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));border-radius:14px;box-shadow:0 14px 34px -10px rgba(28,32,36,.5)}#nvPin .nvp-cap{display:none}}
+@media (max-width:1099px){#nvPin{width:min(22vw,96px);right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));border-radius:14px;box-shadow:0 14px 34px -10px rgba(28,32,36,.5)}#nvPin .nvp-cap{display:none}}
 @media (prefers-reduced-motion:reduce){#nvPin{transition:none}}
 body.member #nvPin{display:none!important}
 
@@ -15308,7 +15308,7 @@ function phoneScreen(kind){
   if(kind==="quiz"){h+=["q0","q2","q3","q6"].map(function(n,i){return '<div class="nvs-pg nvs-app" data-a="'+(i*.25)+'" data-b="'+(i===3?1.01:(i+1)*.25)+'"><img src="story/img/app/'+n+'.webp" alt=""></div>'}).join("");}
   if(kind==="done"){h+=[0,1,2,3,4,5].map(function(n){return '<div class="nvs-pg nvs-app" data-a="'+(n*.16)+'" data-b="'+(n===5?1.01:(n+1)*.16)+'"><img src="story/img/app/t'+n+'.webp" alt=""></div>'}).join("");}
   if(kind==="plate"){h+='<div class="nvs-pg nvs-on" style="transform:none"><div class="nvs-k">Food</div><h3>The easy <em>plate</em></h3><div class="nvs-plate" style="background-image:url(story/img/plate.jpg)"></div>'+'<div style="margin-top:3cqi">'+[["Half: veggies","done"],["A quarter: protein","done"],["A quarter: rice","done"],["Treats are still fine","yes"]].map(function(r,i){return '<div class="nvs-row" data-on="'+(.2+i*.14)+'">'+r[0]+'<span>'+r[1]+'</span></div>'}).join("")+'</div></div>';}
-  if(kind==="win"){h+='<div class="nvs-pg nvs-on" style="transform:none;text-align:center;padding-top:26cqi"><div class="nvs-conf">'+confetti()+'</div><div class="nvs-k">Day 90</div><h3 style="font-size:13cqi">You did <em>it</em>.</h3><p style="margin-top:5cqi;font:600 4.6cqi/1.4 Archivo">You changed so much.<br>Look how far you came.</p><div class="nvs-stat"><div><b class="nvs-cnt" data-to="72">0</b><span>WORKOUTS</span></div><div><b class="nvs-cnt" data-to="90">0</b><span>DAYS</span></div></div><span class="nvs-btn">See my journey</span></div>';}
+  if(kind==="win"){h+='<div class="nvs-pg nvs-on" style="transform:none;text-align:center;padding-top:26cqi"><div class="nvs-conf">'+confetti()+'</div><div class="nvs-k">Day 90</div><h3 style="font-size:13cqi">You did <em>it</em>.</h3><p style="margin-top:5cqi;font:600 4.6cqi/1.4 Archivo,Inter,Arial,sans-serif">You changed so much.<br>Look how far you came.</p><div class="nvs-stat"><div><b class="nvs-cnt" data-to="72">0</b><span>WORKOUTS</span></div><div><b class="nvs-cnt" data-to="90">0</b><span>DAYS</span></div></div><span class="nvs-btn">See my journey</span></div>';}
   return h+'</div></div>';
 }
 function col(a,k){return '<div class="nvs-col"><div data-col="'+k+'">'+a.map(function(x){return '<span>'+x+'</span>'}).join("")+'</div></div>'}
@@ -15361,6 +15361,7 @@ function measure(){fit();var r=story.getBoundingClientRect();var vh=innerHeight;
 addEventListener("scroll",measure,{passive:true});addEventListener("resize",measure);
 function tick(){
   var R0=story.getBoundingClientRect(); if(!story.offsetParent||R0.bottom<-innerHeight||R0.top>2*innerHeight){requestAnimationFrame(tick);return}
+  if((R0.top>innerHeight*1.05||R0.bottom<-innerHeight*.05)&&tick.warm&&cur===target){requestAnimationFrame(tick);return} tick.warm=1; /* 2026-12-25: off screen and settled = no work (slow phones) */
   cur+=(target-cur)*.24; if(Math.abs(target-cur)<.0005)cur=target;
   var p=cur, now=performance.now();
   if(p>lastP&&lastP>-9){S.forEach(function(s,k){if(s.zoom&&s.w.indexOf("buzzed")>-1){var at=k+.3;if(lastP<at&&p>=at){buzz();s.pic.classList.remove("nvs-shake");void s.pic.offsetWidth;s.pic.classList.add("nvs-shake")}}
@@ -15456,6 +15457,15 @@ measure();requestAnimationFrame(tick);
     if(it){var ir=it.getBoundingClientRect();if(ir.top<vh*.85&&ir.bottom>0)return true}
     var on=false;document.querySelectorAll(".nvs-story").forEach(function(st){var sr=st.getBoundingClientRect();if(sr.top<vh*.45&&sr.bottom>vh*.55)on=true});if(on)return true;
     return false}
+  /* phones (2026-12-25): the small picture hides while text, a picture or a button is under it, so it never covers what you read */
+  var ctN=0,ctV=false;
+  function coversText(){if(ctN++%6)return ctV;var r=pin.getBoundingClientRect();if(!r.width){var vw=innerWidth,vh=innerHeight,w=Math.min(vw*.22,96);r={left:vw-12-w,right:vw-12,top:vh-14-w*16/9,bottom:vh-14,width:w}}
+    var hit=false;[[.15,.1],[.85,.1],[.5,.5],[.15,.9],[.85,.9],[.5,.15],[.5,.85]].forEach(function(f){if(hit)return;var x=r.left+(r.right-r.left)*f[0],y=r.top+(r.bottom-r.top)*f[1];
+      var els=document.elementsFromPoint(x,y);for(var i=0;i<els.length;i++){var e=els[i];if(e===pin||pin.contains(e))continue;
+        if(/^(IMG|SVG|CANVAS|BUTTON|INPUT|TEXTAREA|SELECT|A|LABEL|path|circle|rect|line|polyline)$/i.test(e.tagName)){hit=true;break}
+        for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.textContent.trim()){hit=true;break}
+        break}});
+    ctV=hit;return hit}
   function tick(){requestAnimationFrame(tick);
     var guest=!document.body.classList.contains("member")&&W.offsetParent;document.body.classList.toggle("nvp",!!guest&&wide());
     if(!guest){pin.classList.remove("on");return}
@@ -15463,8 +15473,9 @@ measure();requestAnimationFrame(tick);
     var vh=innerHeight,mid=vh*.5,best=null,bp=0;
     var bo=0;items.forEach(function(x){var r=x.el.getBoundingClientRect(),ov=Math.min(r.bottom,mid+vh*.15)-Math.max(r.top,mid-vh*.15);if(ov>bo){bo=ov;best=x;bp=Math.max(0,Math.min(1,(mid-r.top+vh*.25)/(r.height+vh*.5)))}}); /* the part that fills the middle of the screen most (2026-12-24: the first match in the list could be the wrong part, so the frame sat on the wrong side over the text) */
     var narrowHide=!wide()&&best&&(best.el.id==="blEnd"||best.el.id==="waitlist");
-    var show=!!best&&!hideFor()&&!narrowHide;pin.classList.toggle("on",show);
+    var show=!!best&&!hideFor()&&!narrowHide&&!(!wide()&&coversText());pin.classList.toggle("on",show);
     if(!best)return;
+    if(!show&&cur){pin.classList.toggle("nvp-left",best.side==="L");pin.dataset.want=best.side;load(layer(best.src));return} /* 2026-12-25: hidden = no drawing, but keep the next clip loading and the side ready so it never flashes empty */
     var wantL=best.side==="L";if(pin.classList.contains("nvp-left")!==wantL){if(!pin.dataset.sw){pin.dataset.sw=1;pin.classList.add("nvp-swap");setTimeout(function(){pin.classList.toggle("nvp-left",pin.dataset.want==="L");setTimeout(function(){pin.classList.remove("nvp-swap");delete pin.dataset.sw},120)},420)}}pin.dataset.want=best.side; /* fade out, jump sides, fade in: never slides across the text */
     var L=layer(best.src);load(L);
     if(cur!==L){if(cur)cur.el.classList.remove("on");L.el.classList.add("on");cur=L}
