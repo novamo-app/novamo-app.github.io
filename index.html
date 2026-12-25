@@ -413,6 +413,7 @@ body.nvf .mg-plan { background: repeating-linear-gradient(135deg, rgba(212,255,5
 #nvc .nvc-goc { margin: 4px 0 6px; } #nvc .nvc-goc .nvc-gob { width: 100%; justify-content: center; min-height: 52px; font-size: 1.02em; }
 body.nvf .res-coach { margin: 12px 0 4px; padding: 12px 14px; border-radius: 14px; background: #F6F7F1; box-shadow: inset 0 0 0 1px #DDDDE3; text-align: left; } body.nvf .res-coach b { display: block; font: 600 12px/1.2 "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #60646C; margin-bottom: 4px; } body.nvf .res-coach p { margin: 0; color: #1C2024; }
 @media (max-width: 899px) { #nvc.zoomed .nvc-say, #nvc.zoomed .nvc-goc { display: none; } }
+#nvc .nvc-t.nvc-meal { grid-column: 1 / -1; } #nvc .nvc-t.nvc-meal .name { font-size: 1.15em; line-height: 1.25; } #nvc .nvc-t.nvc-meal .nvc-row { flex-wrap: wrap; }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -14686,19 +14687,31 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     g = d.g;
     d.done = { checkin: ciSaved(tk), move: dn >= g || td === "rest" || d.mode === "sick", food: c.food === true, water: ml >= w.goal, calm: (S.calm && S.calm.log || []).some(function (x) { return x.d === tk; }), sleep: sl !== null, coach: false };
     var ord = nvcOrder(d);
-    d.next = ord.filter(function (k) { return !d.done[k]; })[0] || "";
+    d.mealDue = nvcCtx(d).meal;
+    d.next = ord.filter(function (k) { return !d.done[k] || (k === "food" && d.mealDue); })[0] || "";
     d.n = ord.filter(function (k) { return d.done[k]; }).length;
     return d;
   }
   // THE COACH DECIDES WHAT'S NEXT (plan list step 2): time of day, meal times, bedtime, water pace, sleep, missed days, kind of day.
-  function nvcMeal(hm) { return hm >= 360 && hm < 570 ? "breakfast" : hm >= 690 && hm < 840 ? "lunch" : hm >= 1050 && hm < 1170 ? "dinner" : ""; }
+  function nvcMeal(hm) { return hm >= 360 && hm < 570 ? "breakfast" : hm >= 690 && hm < 840 ? "lunch" : hm >= 930 && hm < 1020 ? "snack" : hm >= 1050 && hm < 1170 ? "dinner" : ""; }
+  // Step 4 (12-25): at meal times the coach names one real meal from today's menu, and you tell it when you ate.
+  // S.meal = { d: day, ate: { breakfast: 1, ... } } (device + sync like the rest of S; no photos, no calories sent anywhere).
+  function nvcMealAte(m) { return !!(S.meal && S.meal.d === todayKey() && S.meal.ate && S.meal.ate[m]); }
+  function nvcMealIdea(m) {
+    var L = []; try { L = coMenu(); } catch (e) {}
+    var want = { breakfast: "Breakfast", lunch: "Lunch", snack: "Snack", dinner: "Dinner" }[m], r = L.filter(function (x) { return x[1] === want; })[0];
+    if (!r) return "";
+    var P = nvcNoEmo(r[2]).replace(/\s+/g, " ").trim().split(" + ").map(function (x, i) { return i ? x.charAt(0).toLowerCase() + x.slice(1) : x; });
+    return P.length > 1 ? P.slice(0, -1).join(", ") + " and " + P[P.length - 1] : P[0];
+  }
   function nvcCtx(d) {
     var now = new Date(), hm = now.getHours() * 60 + now.getMinutes(), bd = null, wm = null;
     try { var w = wdPlan(); if (w) wm = ((w.start % 1440) + 1440) % 1440; } catch (e) {}
     if (wm === null) wm = 21 * 60 + 30;
     var late = hm >= wm - 30 || hm < 240, pace = Math.round(d.cupG * Math.max(0, Math.min(1, (hm - 420) / 780)));
     var y = key(addDays(now, -1)), y2 = key(addDays(now, -2)), missed = !moved(y) && moved(y2) && !d.back;
-    return { hm: hm, meal: nvcMeal(hm), late: late, thirsty: d.cups < pace - 2, short: d.sl !== null && d.sl < 7, missed: missed };
+    var ml = nvcMeal(hm); if (ml && nvcMealAte(ml)) ml = "";
+    return { hm: hm, meal: ml, late: late, thirsty: d.cups < pace - 2, short: d.sl !== null && d.sl < 7, missed: missed };
   }
   function nvcOrder(d) {
     var x = nvcCtx(d), o = [];
@@ -14714,7 +14727,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     return o.filter(function (k, i) { return o.indexOf(k) === i; });
   }
   function nvcGo(d) { // one big button: do the next thing right now
-    var x = nvcCtx(d), B = { checkin: ["Check in, 10 seconds", "ci", "gauge"], sleep: ["Add last night's sleep", "sleep", "moon"], food: [x.meal ? "My " + x.meal + " idea" : "Today's menu", "o:food", "utensils"], water: ["Add a glass of water", "w250", "droplet"],
+    var x = nvcCtx(d), B = { checkin: ["Check in, 10 seconds", "ci", "gauge"], sleep: ["Add last night's sleep", "sleep", "moon"], food: [x.meal ? "I ate my " + x.meal : "Today's menu", x.meal ? "mealok" : "o:food", x.meal ? "check" : "utensils"], water: ["Add a glass of water", "w250", "droplet"],
       move: [d.dn > 0 ? "Keep going" : "Start workout", "move", "play"], calm: [x.late ? "Wind down for bed" : "Breathe for 1 minute", x.late ? "wind" : "calm", "wind"] };
     var b = d.back ? ["Start my 5 minutes", "move", "play"] : d.next ? B[d.next] : ["See your week", "o:week", "arrow"]; if (!b) return "";
     return '<button class="nvc-btn nvc-gob" type="button" ' + (b[1].indexOf("o:") === 0 ? 'data-nvc-open="' + b[1].slice(2) + '"' : 'data-nvc-do="' + b[1] + '"') + '>' + nvcI(b[2]) + b[0] + '</button>';
@@ -14735,7 +14748,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var nm = S.profile && S.profile.nick ? esc(S.profile.nick) : "";
     if (d.rd && d.rd.lv === "pain") return "Something hurts, so today is gentle moves only. If it still hurts tomorrow, tell a parent.";
     if (d.mode === "sick") return "You're sick, so today is <mark>rest</mark>: water, sleep and simple food. Tell a parent if you get worse.";
-    var md = d.mode !== "normal" ? NVM[d.mode][0] + ": " + NVM[d.mode][1].replace(/\.$/, "").toLowerCase() + ". " : "";
+    var md = d.mode !== "normal" ? NVM[d.mode][0] + ": " + NVM[d.mode][1].charAt(0).toLowerCase() + NVM[d.mode][1].replace(/\.$/, "").slice(1) + ". " : "";
     if (d.back && !d.next) d.back = false;
     if (S.big && S.big === key(addDays(new Date(), -1)) && d.next) md += "Yesterday was a big meal, and that's okay. Today is a normal day: a normal breakfast and no skipping meals. ";
     if (d.back) return md + "Welcome back. <mark>No catching up needed.</mark> A 5-minute start today counts as a full day.";
@@ -14743,7 +14756,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var easy = d.rd && d.rd.lv === "easy" ? " Easy day today, because " + esc(d.rd.why) + "." : "", x = nvcCtx(d);
     if (x.short && d.next === "move") easy += " You slept under 7 hours, so keep it easy and go to bed early tonight.";
     if (x.missed && d.next === "move") md += "You missed yesterday. No doubling up, just today's workout. ";
-    var L = { checkin: "Next up: <mark>check in</mark>. It takes 10 seconds and sets today's workout.", sleep: "Next up: <mark>add last night's sleep</mark>, so I can plan your day.", food: x.meal ? "It's " + x.meal + " time. <mark>A good plate</mark>: half veg, a palm of protein, a fist of rice." : "Next up: <mark>a good plate</mark>. Half veg, a palm of protein, a fist of rice.", water: (x.thirsty ? "You're behind on water today. <mark>Drink a glass now</mark>. " : "Next up: <mark>a glass of water</mark>. ") + d.cups + " of " + d.cupG + " so far.", move: "Next up: <mark>" + (d.td ? esc(d.wn.toLowerCase()) + "</mark>, " + d.g + " minutes" : "your " + d.g + "-minute workout</mark>") + ". Start the first move and the rest gets easier.", calm: x.late ? "It's nearly bedtime. <mark>Wind down</mark>: phone away, lights low, one calm minute." : "Next up: <mark>one calm minute</mark>. Slow breathing helps before tests and games." };
+    var L = { checkin: "Next up: <mark>check in</mark>. It takes 10 seconds and sets today's workout.", sleep: "Next up: <mark>add last night's sleep</mark>, so I can plan your day.", food: x.meal ? (nvcMealIdea(x.meal) ? (x.meal === "snack" ? "Snack time. <mark>My pick</mark>: " : "It's " + x.meal + " time. <mark>My pick</mark>: ") + esc(nvcMealIdea(x.meal)).replace(/ \(/g, " (") + "." : "It's " + x.meal + " time. <mark>A good plate</mark>: half veg, a palm of protein, a fist of rice.") : "Next up: <mark>a good plate</mark>. Half veg, a palm of protein, a fist of rice.", water: (x.thirsty ? "You're behind on water today. <mark>Drink a glass now</mark>. " : "Next up: <mark>a glass of water</mark>. ") + d.cups + " of " + d.cupG + " so far.", move: "Next up: <mark>" + (d.td ? esc(d.wn.toLowerCase()) + "</mark>, " + d.g + " minutes" : "your " + d.g + "-minute workout</mark>") + ". Start the first move and the rest gets easier.", calm: x.late ? "It's nearly bedtime. <mark>Wind down</mark>: phone away, lights low, one calm minute." : "Next up: <mark>one calm minute</mark>. Slow breathing helps before tests and games." };
     return md + (L[d.next] || "") + easy;
   }
   function nvcWeek() {
@@ -14786,7 +14799,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     }
     if (k === "food") {
       var m = []; try { m = coMenu(); } catch (e) {}
-      return '<div class="nvc-t w"><div class="lab">Today\'s menu <span>Smart calories, no crash diets</span></div><ul class="nvc-list">' + m.map(function (x) { return '<li><b>' + esc(nvcNoEmo(x[1])) + '</b>' + esc(nvcNoEmo(x[2])) + '</li>'; }).join("") + '</ul>' + nvcBtn("Another menu idea", "menu", "gh") + '</div>' +
+      var ml = nvcCtx(d).meal, mi = ml ? nvcMealIdea(ml) : "";
+      var now = ml && mi ? '<div class="nvc-t lime nvc-meal"><div class="lab">' + (ml === "snack" ? "Snack" : ml.charAt(0).toUpperCase() + ml.slice(1)) + ' now</div><div class="name">' + esc(mi) + '</div><p>Not what you have? Any plate with half veg, a palm of protein and a fist of rice is great.</p><div class="nvc-row">' + nvcBtn("I ate my " + ml, "mealok", "", "check") + nvcBtn("Another idea", "menu", "gh") + '</div>' + (ml === "lunch" ? nvcBtn("Eating at school? Canteen picks", "ideaopen", "gh", "arrow") : "") + '</div>' : "";
+      return now + '<div class="nvc-t w"><div class="lab">Today\'s menu <span>Smart calories, no crash diets</span></div><ul class="nvc-list">' + m.map(function (x) { return '<li><b>' + esc(nvcNoEmo(x[1])) + '</b>' + esc(nvcNoEmo(x[2])) + '</li>'; }).join("") + '</ul>' + nvcBtn("Another menu idea", "menu", "gh") + '</div>' +
         '<div class="nvc-t lime"><div class="lab">Good plate? ' + tag(d.done.food, "Logged") + '</div><div class="name">' + (d.done.food ? "Logged. Nice work." : "Half veg, a palm of protein, a fist of rice.") + '</div>' + (d.done.food ? "" : nvcBtn("I ate a good plate", "plate", "", "check")) + '</div>' +
         '<div class="nvc-t"><div class="lab">Craving something?</div><p>Tell me why, and get a 10-minute plan. No guilt.</p>' + nvcBtn("Help me", "crave", "gh") + '</div>' + nvfTile() +
         '<div class="nvc-t w"><div class="lab">Big meal or party today? ' + (S.big === d.tk ? '<span class="nvc-tag">Logged</span>' : "") + '</div><p>' + (S.big === d.tk ? "Enjoy it. Tomorrow is a normal day: normal breakfast, no skipping meals." : "Buffets, birthdays and festivals happen. One big meal doesn't undo your week. No guilt, and no skipping meals tomorrow.") + '</p>' + (S.big === d.tk ? "" : nvcBtn("I had a big meal", "big", "gh")) + '</div>' +
@@ -14961,6 +14976,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "food") show("food");
     else if (a === "menu") { coMenuShift++; nvcPaint(); }
     else if (a === "plate") { ciEdit(function (c) { c.food = true; }); toast("Good plate logged. Nice work."); nvcPaint(); try { hdPaint(); } catch (er) {} }
+    else if (a === "mealok") { var mm = nvcCtx(nvcData()).meal || "meal"; if (!S.meal || S.meal.d !== todayKey()) S.meal = { d: todayKey(), ate: {} }; S.meal.ate[mm] = 1; save(); ciEdit(function (c) { c.food = true; }); toast((mm === "meal" ? "Meal" : mm.charAt(0).toUpperCase() + mm.slice(1)) + " logged. Nice work."); nvcPaint(); try { hdPaint(); } catch (er) {} }
     else if (a === "w250") { wAdd(250); nvcPaint(); }
     else if (a === "wundo") { wUndo(); nvcPaint(); }
     else if (a === "calm") calmOpen("box");
