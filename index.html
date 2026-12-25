@@ -15163,7 +15163,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     $("nvcArc").setAttribute("stroke-dashoffset", (289 * (1 - d.n / 6)).toFixed(1));
     $("nvcCore").innerHTML = nvcCore(NVC.hot, d);
     var z = $("nvcZoom"); if (!(NVC.open === "coach" && !pop && z.querySelector("#nvcLog"))) { z.innerHTML = nvcZoomHtml(NVC.open, d); nvcLogPaint(); }
-    if (pop) { z.classList.remove("nvc-pop"); void z.offsetWidth; z.classList.add("nvc-pop"); }
+    // 12-25 fix (Yvonne's laptop screenshot): the reveal could stay stuck half-clipped, leaving the panel white. Always end it.
+    if (pop) { z.classList.remove("nvc-pop"); void z.offsetWidth; z.classList.add("nvc-pop"); clearTimeout(NVC.popT); NVC.popT = setTimeout(function () { z.classList.remove("nvc-pop"); }, 800); }
     el.classList.toggle("zoomed", !!NVC.open);
     if (!NVC.intro && S.nvcIntro !== d.tk && !S.tourPending && !document.body.classList.contains("touring")) nvcIntro(d);
   }
