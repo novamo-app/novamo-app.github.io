@@ -81,6 +81,7 @@
   }
   var CUT = [/(?<=[.!?…]["”']?)\s+(?=\S)/, /(?<=:) /, / (?=[·|•→+])|(?<=[·|•→+]) /, /(?<=,) /];
   function known2(s) { var n = []; return D[s] || LOW[s.toLowerCase()] || (n = [], s = s.replace(/\d+(?:[.,:]\d+)*/g, function (x) { n.push(x); return "{}"; }), n.length && D[s] ? fill(D[s], n) : ""); }
+  function end(e) { return /^(zh|ja)/.test(pick) && { ".": "。", ":": "：", "!": "！", "?": "？" }[e] || e; }
   function look(s, deep) {
     if (D[s]) return D[s];
     var nums = [], z = s.replace(/\d+(?:[.,:]\d+)*/g, function (x) { nums.push(x); return "{}"; }), r;
@@ -88,9 +89,9 @@
     if ((r = LOW[s.toLowerCase()])) return r;
     // symbols or emoji around the words: "🔥 Easy day:" -> look up "Easy day"
     var m = /^([^\p{L}\p{N}]*)([\s\S]*?)([^\p{L}\p{N}]*)$/u.exec(s);
-    if (m && (m[1] || m[3]) && m[2] && m[2] !== s) { var tail = m[3]; for (var c = 0; c <= tail.length; c++) { r = D[m[2] + tail.slice(0, tail.length - c)] || LOW[(m[2] + tail.slice(0, tail.length - c)).toLowerCase()]; if (r) { var e = c ? tail.slice(tail.length - c) : ""; if (/^(zh|ja)/.test(pick) && c === 1) e = { ".": "。", ":": "：", "!": "！", "?": "？" }[e] || e; return m[1] + r + e; } } } // exact words first, patterns after
+    if (m && (m[1] || m[3]) && m[2] && m[2] !== s) { var tail = m[3]; for (var c = 0; c <= tail.length; c++) { r = D[m[2] + tail.slice(0, tail.length - c)] || LOW[(m[2] + tail.slice(0, tail.length - c)).toLowerCase()]; if (r) { var e = c ? tail.slice(tail.length - c) : ""; return m[1] + r + end(e); } } } // exact words first, patterns after
     if ((r = pat(s))) return r;
-    if (m && (m[1] || m[3]) && m[2] && m[2] !== s && nums.length) { r = look(m[2], 9); if (r) return m[1] + r + m[3]; }
+    if (m && (m[1] || m[3]) && m[2] && m[2] !== s && nums.length) { r = look(m[2], 9); if (r) return m[1] + r + end(m[3]); }
     if (deep === 9) return pat(s, 1);
     // several sentences, "Title: text", "a · b" or "a, b": every part must be known
     var zj = /^(zh|ja)/.test(pick);
@@ -165,6 +166,7 @@
 
   // ---------- dates, voice, pop-ups, sharing, pictures ----------
   ["toLocaleDateString", "toLocaleTimeString", "toLocaleString"].forEach(function (f) { var o = Date.prototype[f]; Date.prototype[f] = function (l, a) { return o.call(this, l === undefined || Array.isArray(l) && !l.length ? L[2] + (pick === "ar" ? "-u-nu-latn-ca-gregory" : pick === "th" ? "-u-ca-gregory" : "") : l, a); }; });
+  if (pick !== "fr") { var nl = Number.prototype.toLocaleString; Number.prototype.toLocaleString = function (l, a) { return nl.call(this, l === undefined ? L[2] + "-u-nu-latn" : l, a); }; } // 2.050 kcal in Brazil; French puts a space in numbers, which would split them in two
   ["alert", "confirm", "prompt"].forEach(function (f) { var o = window[f]; if (o) window[f] = function (m) { var a = [].slice.call(arguments); a[0] = t(String(m == null ? "" : m)); return o.apply(window, a); }; });
   try { if (navigator.share) { var sh = navigator.share.bind(navigator); navigator.share = function (d) { d = Object.assign({}, d); if (d.text) d.text = t(d.text); if (d.title) d.title = t(d.title); return sh(d); }; } } catch (e) {}
   try { var ft = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s) { var a = [].slice.call(arguments); a[0] = t(String(s)); return ft.apply(this, a); }; } catch (e) {}
