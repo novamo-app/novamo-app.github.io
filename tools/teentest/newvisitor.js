@@ -20,7 +20,7 @@ const TEENS = [
       for (let i = 0; i < 25; i++) {
         if (await p.locator('#vQuiz').isHidden()) break;
         const h = (await p.locator('#qCard h2').first().innerText().catch(() => '')).trim(), txt = await p.locator('#qNext').innerText();
-        const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (wide > 1) fail(`quiz "${h}" is ${wide}px wider than the screen`);
+        const wide = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (wide > 1) fail(`quiz "${h}" is ${wide}px wider than the screen`);
         log.push(`${i + 1}. ${h}`);
         if (/Let.s go/i.test(txt)) { await p.waitForTimeout(600); if (await p.locator('#gate').isVisible()) { log.push('sign-in asked on top of the plan'); await shot('1gate'); await p.click('#gateSkip'); await p.waitForTimeout(500); } await shot('1ready'); await p.click('#qNext'); break; }
         if (await p.locator('#qNick').count()) { await p.fill('#qNick', 'Tester' + t.bd[2]); await p.waitForTimeout(200); }

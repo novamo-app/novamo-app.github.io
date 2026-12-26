@@ -13,7 +13,7 @@ const { chromium, serve, open, state } = require('./lib'), { PEOPLE, key } = req
   await Promise.all([
     ...['phone', 'small', 'laptop', 'landscape'].map(size => go('changes the day', size, '16:20', null, async (p, tick, fail, say) => {
       await p.panel(); const r0 = await p.rows(); say(r0.join(' | ')); if (r0.length !== 8) fail(r0.length + ' parts, not 8'); await p.screenshot({ path: `/tmp/tt/md-${size}.png` });
-      const w = await p.evaluate(() => [document.documentElement.scrollWidth - innerWidth, [...document.querySelectorAll('.nvd-sw,.nvd-tm')].filter(e => { const b = e.getBoundingClientRect(); return b.left < 0 || b.right > innerWidth; }).length]); if (w[0] > 1 || w[1]) fail('does not fit: ' + w);
+      const w = await p.evaluate(() => [document.documentElement.scrollWidth - document.documentElement.clientWidth, [...document.querySelectorAll('.nvd-sw,.nvd-tm')].filter(e => { const b = e.getBoundingClientRect(); return b.left < 0 || b.right > document.documentElement.clientWidth; }).length]); if (w[0] > 1 || w[1]) fail('does not fit: ' + w);
       const t = p.locator('[data-nvd-t=dinner]'); await t.scrollIntoViewIfNeeded(); const b = await t.boundingBox(); await p.mouse.click(b.x + 22, b.y + b.height / 2); await p.keyboard.type('0645PM', { delay: 30 }); await tick(300);
       const S1 = await state(p); say('typed 06:45 PM for dinner, saved as ' + JSON.stringify((S1.nvd || {}).t)); if (((S1.nvd || {}).t || {}).dinner !== '18:45') fail('typing a new time with the keyboard does not work');
       await p.locator('[data-nvc-do="dsw:snack"]').click(); await tick(300); if (!(await p.rows()).some(x => /After school OFF/.test(x))) fail('switch does not turn After school off');

@@ -9,7 +9,7 @@ const MSG = "Hi, I'm having a hard time and I'd like to talk to you. Can we talk
     await p.locator('#nvcQ').fill(q); await p.locator('[data-nvc-ask] button[type=submit]').click(); await p.waitForTimeout(700);
     const b = p.locator('[data-care-tell]').filter({ visible: true }), n = await b.count();
     if (n !== 1) F.push(n + ' buttons');
-    const o = await p.evaluate(() => { const t = document.querySelector('.care-tell'), h = [...document.querySelectorAll('.gg-urgent,.gg-care')].find(e => e.getClientRects().length); return { help: !!h, first: !t || !h || !!(h.compareDocumentPosition(t) & 4), wide: document.documentElement.scrollWidth - innerWidth }; });
+    const o = await p.evaluate(() => { const t = document.querySelector('.care-tell'), h = [...document.querySelectorAll('.gg-urgent,.gg-care')].find(e => e.getClientRects().length); return { help: !!h, first: !t || !h || !!(h.compareDocumentPosition(t) & 4), wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
     if (!o.help) F.push('no help card'); if (!o.first) F.push('button comes before the helplines'); if (o.wide > 1) F.push('too wide');
     if (n === 1) { await b.click(); await p.waitForTimeout(150); const s = await p.evaluate(() => window.shared); if (s.length !== 1 || s[0].text !== MSG) F.push('message is ' + JSON.stringify(s)); }
     if (sent) F.push('sent to a server'); if (p.errs.length) F.push(p.errs[0]); if (i < 3) await p.screenshot({ path: `/tmp/tt/tell-${size}.png` });

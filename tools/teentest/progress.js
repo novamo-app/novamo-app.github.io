@@ -15,7 +15,7 @@ const WANT = { member: { streak: 42 }, back: { streak: 0, best: 30 }, saver: { s
       const top = +(await p.evaluate(() => document.getElementById('topStreakNum').textContent)); if (top !== w.streak) fail(`streak shows ${top} (progress ${st0}), should be ${w.streak}`);
       if (w.frozen && !one.frozen[key(1)]) fail('Streak Saver was not used for yesterday');
       out.push('  coach says: ' + (await p.locator('#nvcSay').innerText()).replace(/\s+/g, ' '));
-      const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (wide > 1) fail(`home is ${wide}px wider than the screen`);
+      const wide = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (wide > 1) fail(`home is ${wide}px wider than the screen`);
       await p.screenshot({ path: `/tmp/tt/home-${who}-${size}.png` });
       // a real day: water, plate, easy log of PE, check-in saved
       await p.evaluate(() => document.querySelector('[data-nvc=water]').click()); await p.waitForTimeout(300);

@@ -21,7 +21,7 @@ const span = (S, a, b) => { const o = { moved: 0, sl8: 0, water: 0, plate: 0 }; 
     if (/\bkg\b|weight/i.test(t + tile)) fail('weight is shown'); if (/NaN|undefined|null/.test(t)) fail('broken text');
     for (const [k, r] of [['moved', /(\d+) more days? moved/i], ['sl8', /(\d+) more nights?/i], ['water', /(\d+) more water/i], ['plate', /(\d+) more good.plate/i]]) { const x = t.match(r), d = a[k] - b[k]; if (x && +x[1] !== d) fail(`${k}: says ${x[1]} more, really ${d}`); }
     const y = span(m.S, 7, 1), z = span(m.S, 14, 8); if (/quieter/i.test(t) && y.moved >= z.moved && y.sl8 >= z.sl8 && y.water >= z.water) fail(`says the week was quieter, but the last 7 full days are as good: moved ${y.moved} vs ${z.moved}`);
-    const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (wide > 1) fail('too wide'); if (p.errs.length) fail(p.errs[0]);
+    const wide = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (wide > 1) fail('too wide'); if (p.errs.length) fail(p.errs[0]);
     await p.screenshot({ path: `/tmp/tt/better-${n.replace(/ /g, '-')}.png` }); console.log(out.join('\n')); await p.context().close();
   }));
   await br.close(); srv.close(); console.log(bad ? bad + ' problems' : 'all good'); process.exit(bad ? 1 : 0);

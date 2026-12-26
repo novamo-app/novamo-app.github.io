@@ -7,7 +7,7 @@ const PLATE = { plate: { food: true, items: [{ name: 'Chicken rice' }, { name: '
   const run = async (name, size, t, who, fn) => {
     const out = [name + ' (' + size + ' ' + t + ')'], fail = m => { bad++; out.push('  FAIL ' + m); }, p = await open(br, srv.url, size, store(who), at(t)), sk = p.locator('.nvc-skip'); if (await sk.count()) await sk.click().catch(() => {});
     const X = { p, fail, say: m => out.push('  ' + m), open: async () => { await p.evaluate(() => document.querySelector('[data-nvc=food]').click()); await p.waitForTimeout(400); }, tap: async d => { await p.locator(`[data-nvc-do="${d}"]`).filter({ visible: true }).first().click(); await p.waitForTimeout(300); }, day: async () => (await p.locator('.nvf-day').innerText()).replace(/\s+/g, ' '), meal: async () => (await state(p)).meal || {} };
-    try { await X.open(); await fn(X); if (p.errs.length) fail(p.errs[0]); const w = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (w > 1) fail(`page ${w}px too wide`); } catch (e) { fail(String(e).split('\n')[0]); }
+    try { await X.open(); await fn(X); if (p.errs.length) fail(p.errs[0]); const w = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (w > 1) fail(`page ${w}px too wide`); } catch (e) { fail(String(e).split('\n')[0]); }
     await p.screenshot({ path: `/tmp/tt/food-${name.replace(/\W+/g, '-')}.png`, fullPage: true }); console.log(out.join('\n')); await p.context().close();
   };
   const type = async (X, words, kc) => { await X.tap('fadd'); await X.p.fill('#nvfWhat', words); if (kc) await X.p.fill('#nvfKc', kc); await X.p.locator('.nvf-add button[type=submit]').click(); await X.p.waitForTimeout(400); };

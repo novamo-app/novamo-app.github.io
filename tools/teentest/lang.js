@@ -14,7 +14,7 @@ const inPage = () => {
     },
     tap(p) { const e = document.querySelector(p); if (!e) return false; const d = e.closest('details:not([open])'); if (d) d.open = true; e.click(); return true; },
     look() {
-      const W = innerWidth, T = [], C = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const W = document.documentElement.clientWidth, T = [], C = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       for (let n; (n = w.nextNode());) { const s = n.nodeValue.replace(/\s+/g, ' ').trim(), e = n.parentElement; if (s && e && vis(e) && !/^(SCRIPT|STYLE|OPTION)$/.test(e.tagName) && !e.closest('[data-nolang]')) T.push(s); }
       for (const e of document.querySelectorAll('input[placeholder],[aria-label],img[alt]')) if (vis(e)) for (const a of ['placeholder', 'aria-label', 'alt']) { const s = e.getAttribute(a); if (s && !e.closest('[data-nolang]')) T.push('(' + a + ') ' + s.trim()); }
       for (const e of document.querySelectorAll('body *')) { if (!vis(e) || !e.innerText || !e.innerText.trim() || /^(SELECT|TEXTAREA|SVG)$/i.test(e.tagName)) continue; const c = getComputedStyle(e), b = e.getBoundingClientRect(), own = [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim()); if (!own && e.tagName !== 'BUTTON') continue;
