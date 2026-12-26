@@ -243,7 +243,7 @@
     var mirror = function () { [].forEach.call(document.styleSheets, function (s) { if (seen.has(s) || s.ownerNode === css) return; try { var R = s.cssRules; seen.add(s); flip(R); } catch (e) {} }); };
     mirror(); new MutationObserver(function (M) { if (M.some(function (m) { return [].some.call(m.addedNodes, function (n) { return n.nodeName === "STYLE" || n.nodeName === "LINK"; }); })) mirror(); }).observe(document.documentElement, { childList: true, subtree: true });
     document.addEventListener("DOMContentLoaded", mirror);
-    css.textContent += '[style*="text-align:left"]{text-align:right!important}:has(>.bll-track),#feed{direction:ltr}#feed>*,.bll-mini{direction:rtl}.heat-days{font-size:.5rem}.heat-row{gap:4px}svg:has(> path:is([d^="m15 18-6-6"],[d^="m9 18 6-6"],[d^="M9 6l6 6"],[d^="M15 6l-6 6"],[d^="m12 5 7 7"],[d^="M12 5l7 7"],[d^="m12 19-7-7"])){transform:scaleX(-1)}body #vQuiz .opts-days .opt b{font-size:10.5px!important}'; // arrows and chevrons
+    css.textContent += '[style*="text-align:left"]{text-align:right!important}:has(>.bll-track),#feed{direction:ltr}#feed>*,.bll-mini,.nvs-scr .nvs-pg:not(.nvs-app){direction:rtl}[dir=rtl] *{font-style:normal!important}.heat-days{font-size:.5rem}.heat-row{gap:4px}svg:has(> path:is([d^="m15 18-6-6"],[d^="m9 18 6-6"],[d^="M9 6l6 6"],[d^="M15 6l-6 6"],[d^="m12 5 7 7"],[d^="M12 5l7 7"],[d^="m12 19-7-7"])){transform:scaleX(-1)}body #vQuiz .opts-days .opt b{font-size:10.5px!important}'; // arrows and chevrons
   }
   var src = (document.currentScript && document.currentScript.src || "lang/nv-lang.js").replace(/nv-lang\.js.*$/, "") + pick + ".js?v=" + READY[pick];
   // slow or broken connection: try again without holding the page, then translate what is already on screen
