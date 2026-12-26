@@ -7646,5 +7646,10 @@ __nvD({
 "Check in · {} of 5":"チェックイン · {}/5",
 "Check in · {} of 5{}":"チェックイン · {}/5{}",
 "Time for bed":"寝る時間です",
-"lights out soon":"もうすぐ消灯"
+"lights out soon":"もうすぐ消灯",
+"Rest + breathe":"休む + 深呼吸",
+"Gentle moves":"やさしい動き",
+"You did it anyway. Proud of you. Next time it's okay to go slower and take more breaks.":"それでもやりきりましたね。すごいです。次はゆっくりやって、休けいを増やしても大丈夫です。",
+"Rest the part that hurts. Only gentle moves that don't hurt.":"痛いところは休ませましょう。痛くないやさしい動きだけにします。",
+"Normal workout":"いつものワークアウト"
 });

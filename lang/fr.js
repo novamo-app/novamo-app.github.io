@@ -7634,5 +7634,20 @@ __nvD({
 "Check in · {} of 5":"Bilan · {} sur 5",
 "Check in · {} of 5{}":"Bilan · {} sur 5{}",
 "Time for bed":"C'est l'heure de dormir",
-"lights out soon":"bientôt extinction des feux"
+"lights out soon":"bientôt extinction des feux",
+"Rest + breathe":"Repos + respiration",
+"Gentle moves":"Mouvements doux",
+"You did it anyway. Proud of you. Next time it's okay to go slower and take more breaks.":"Tu l'as fait quand même, chapeau ! La prochaine fois, tu peux aller plus lentement et faire plus de pauses.",
+"Rest the part that hurts. Only gentle moves that don't hurt.":"Laisse reposer la partie qui fait mal. Seulement des mouvements doux qui ne font pas mal.",
+"Normal workout":"Séance normale",
+"No shirt colour":"Sans couleur de t-shirt",
+"Pick my outfit colour":"Choisis la couleur de ma tenue",
+"New look! Thanks.":"Nouveau look ! Merci.",
+"Back to my usual look.":"Retour à mon look habituel.",
+"nights of 8+ hours":"nuits de 8 h ou plus",
+"night of 8+ hours":"nuit de 8 h ou plus",
+"Hey, {}!":"Salut, {} !",
+"Good morning, {}!":"Bonjour, {} !",
+"Hi, {}!":"Salut, {} !",
+"Good evening, {}!":"Bonsoir, {} !"
 });

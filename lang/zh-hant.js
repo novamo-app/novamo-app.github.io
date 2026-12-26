@@ -7672,5 +7672,10 @@ __nvD({
 "Check in · {} of 5":"簽到 · {}/5",
 "Check in · {} of 5{}":"簽到 · {}/5{}",
 "Time for bed":"該睡覺了",
-"lights out soon":"快要關燈了"
+"lights out soon":"快要關燈了",
+"Rest + breathe":"休息 + 呼吸",
+"Gentle moves":"輕柔動作",
+"You did it anyway. Proud of you. Next time it's okay to go slower and take more breaks.":"你還是做到了，為你驕傲。下次可以慢一點，多休息幾次。",
+"Rest the part that hurts. Only gentle moves that don't hurt.":"讓疼的地方休息。只做不會疼的輕柔動作。",
+"Normal workout":"正常鍛鍊"
 });

@@ -7633,5 +7633,10 @@ __nvD({
 "Check in · {} of 5":"Check-in · {} de 5",
 "Check in · {} of 5{}":"Check-in · {} de 5{}",
 "Time for bed":"Hora de dormir",
-"lights out soon":"pronto a apagar la luz"
+"lights out soon":"pronto a apagar la luz",
+"Rest + breathe":"Descansar + respirar",
+"Gentle moves":"Movimientos suaves",
+"You did it anyway. Proud of you. Next time it's okay to go slower and take more breaks.":"Lo hiciste igual. ¡Qué orgullo! La próxima vez puedes ir más lento y hacer más pausas.",
+"Rest the part that hurts. Only gentle moves that don't hurt.":"Descansa la parte que duele. Solo movimientos suaves que no duelan.",
+"Normal workout":"Entrenamiento normal"
 });

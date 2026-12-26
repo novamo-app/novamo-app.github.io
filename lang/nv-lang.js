@@ -73,7 +73,7 @@
   function fill(v, a) { var i = 0; return v.replace(/\{(\d?)\}/g, function (_, n) { var x = a[n ? n - 1 : i++]; return x == null ? "" : x; }); }
   function pat(s, weak) {
     for (var i = 0; i < PAT.length; i++) {
-      var p = PAT[i]; if (p[2] > s.length || p[2] < 8 && (!weak || s.length > 60 || /, |: /.test(s) && !/, |: /.test(p[0]))) continue; // a short pattern ("{} min") is too weak for a long text or a list
+      var p = PAT[i]; if (p[2] > s.length || p[2] < 8 && (!weak || s.length > 60 || /, |: |[.!?] /.test(s) && !/, |: |[.!?] /.test(p[0]))) continue; // a short pattern ("{} min") is too weak for a long text, a list or two sentences
       if (!p[3]) p[3] = new RegExp("^" + esc(p[0]).replace(/\\\{\\\}/g, "(.*?)") + "$");
       var m = p[3].exec(s); if (m) return fill(p[1], m.slice(1).map(function (x) { return /^e?s$/.test(x || "") ? "" : /^\d+(st|nd|rd|th)$/.test(x || "") ? parseInt(x, 10) : x && /[A-Za-z]{2}/.test(x) ? t(x) : x; })); // English plural "s" and "50th" have no place in other languages
     }
