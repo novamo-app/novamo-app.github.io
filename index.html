@@ -570,6 +570,12 @@ body.nvf .nvc-intro.nvh2, .nvc-intro.nvh2 { background: rgba(230,252,240,.78) !i
 .nvh2 .nvc-btn.gh { background: #fff; }
 @media (max-height: 700px) and (max-width: 760px) { .nvh2-fig { width: min(46vw, 22vh); } .nvh2-t { font-size: 24px; margin-bottom: 6px; } .nvh2-l { gap: 5px; } .nvh2-l li { padding: 4px 10px 4px 4px; grid-template-columns: 30px minmax(0, 1fr) auto; } .nvh2-l li i { width: 30px; height: 30px; } .nvh2-l li b { font-size: 15px; } .nvh2-l li span { font-size: 12px; } .nvh2-say { padding: 14px 14px 10px; } .nvh2-foot { margin-top: 8px; } }
 @media (max-height: 500px) { .nvh2-in { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 12px; align-items: start; } .nvh2-fig { width: min(30vw, 60vh); } .nvh2-t { font-size: 22px; } .nvh2-l { grid-template-columns: 1fr 1fr; gap: 5px; } .nvh2-l li { padding: 4px 8px 4px 4px; grid-template-columns: 28px minmax(0, 1fr); } .nvh2-l li span { display: none; } .nvh2-l li i { width: 28px; height: 28px; } .nvh2-l li b { font-size: 14px; } .nvh2-say { padding: 12px 14px 8px; min-height: 0; } .nvh2-go .nvc-btn { min-height: 44px; } }
+#nvc .nvst { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 10px 2px -2px; font: 800 15px/1.2 var(--display, inherit); color: #1C2024; }
+#nvc .nvst:first-child { margin-top: 0; }
+#nvc .nvst b { width: 26px; height: 26px; border-radius: 50%; background: #1C2024; color: #D4FF3A; display: grid; place-items: center; font-size: 13px; flex: none; }
+#nvc .nvst i { font-style: normal; font-weight: 600; font-size: 12px; color: #5B6270; margin-left: auto; }
+#nvc .nvst-tip .name { font-size: 18px; }
+#nvc .nvst-tip .nvc-btn { width: auto; align-self: flex-start; padding: 0 18px; }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -15746,7 +15752,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       else { q = (nm ? nm + ", no" : "No") + " moves yet today. How's your body?"; a = '<div class="nvg-row">' + [["fresh", "Ready to move"], ["bit", "A bit sore"], ["very", "Very sore"], ["pain", "Something hurts"]].map(function (x) { return nvpcChip("sore", x[0], x[1], c.sore === x[0]); }).join("") + '</div>';
         if (c.sore) say = c.sore === "fresh" ? "Let's go! Your " + esc(d.wn) + " is below." : c.sore === "bit" ? "A bit sore is normal. Warm up well and go easy on that part." : c.sore === "very" ? "Then today is gentle: stretch and an easy walk. Your muscles grow while they heal." : "Pain is a stop sign. Skip moves that hurt and rest it. If it's sharp, swollen or still there in a few days, tell a parent and see a doctor."; }
     }
-    return '<div class="nvc-t w nvpc' + (say ? " ans" : "") + '"><div class="lab">Check in · ' + n + ' of 5' + (c.saved ? ' <span class="nvc-tag">Saved</span>' : "") + '</div><p class="nvpc-q">' + q + '</p>' + a + (say ? '<p class="nvg-said">' + say + '</p>' : "") + '</div>';
+    return '<div class="nvc-t w nvpc' + (say ? " ans" : "") + '"><div class="lab">' + n + ' of 5 parts checked in' + (c.saved ? ' <span class="nvc-tag">Saved</span>' : "") + '</div><p class="nvpc-q">' + q + '</p>' + a + (say ? '<p class="nvg-said">' + say + '</p>' : "") + '</div>';
   }
   function nvpcDo(a) {
     var p = a.split(":"), f = p[1], v = p[2];
@@ -15761,7 +15767,29 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (all && !c.saved && $("ciSave")) $("ciSave").click();
     nvcPaint();
   }
-  function nvcPanel(k, d) { return nvpcCard(k, d) + nvcPanel1(k, d); }
+  function nvcPanel(k, d) { return NVST_K.indexOf(k) < 0 ? nvpcCard(k, d) + nvcPanel1(k, d) : nvstWrap(k, d, nvpcCard(k, d), nvcPanel1(k, d)); }
+  // SIMPLE STEPS (12-26 Yvonne: "simple but easy to follow, with many stuff inside"): every part reads 1 Check in, 2 Do it now, 3 More inside, plus a tip of the day.
+  var NVST_K = ["move", "food", "water", "calm", "sleep"];
+  var NVST_TIP = {
+    move: [["Warm up first", "3 minutes of marching or arm circles gets your body ready and helps stop injuries."], ["Sore is normal, pain is not", "Muscles can feel sore 1 to 2 days after new moves. Sharp or swollen pain means stop and tell a parent."], ["Form before speed", "Slow, clean moves build more strength than fast, messy ones."], ["60 minutes counts all day", "Teens need about an hour of movement a day. Walking to school, sport and play all count."], ["Rest days build muscle", "Muscles grow while they rest. One or two easy days a week is part of the plan."], ["Sip water while you move", "A few sips between moves keeps your energy up."]],
+    water: [["Check your colour", "Pale yellow pee means you're drinking enough. Dark yellow means drink a glass now."], ["Easy times to drink", "One glass when you wake up, one with each meal and one after you move."], ["Hot day or sport?", "Drink more when it's hot or you sweat. Your body loses water fast."], ["Sweet drinks are not water", "Plain water, milk or water with fruit slices are best. Bubble tea and soda are treats."], ["Bring a bottle", "A bottle on your desk at school makes drinking easy without thinking."], ["Tired or a headache?", "Sometimes it's just thirst. Try a glass of water first."]],
+    food: [["Build a good plate", "Half veg, a palm of protein, a fist of rice or noodles. Works at home, school or a hawker stall."], ["Don't skip breakfast", "Even a banana and milk helps you focus in class."], ["Protein at every meal", "Egg, tofu, fish, chicken, beans or milk help muscles grow."], ["Treats are okay", "No food is banned. Enjoy treats slowly, and drink water with them."], ["Eat when you're hungry", "Growing bodies need enough food. Never skip meals to lose weight."], ["Colours matter", "Different coloured fruit and veg give you different vitamins."]],
+    calm: [["Name the feeling", "Saying \"I feel stressed\" out loud makes the feeling smaller."], ["Move to feel better", "A 10-minute walk can lift your mood for hours."], ["Talk to someone", "A friend, parent or teacher you trust can help carry a worry."], ["One thing at a time", "Feeling busy? Write 3 things down and start with the smallest."], ["Screens off before bed", "Worries feel bigger at night. A calm routine helps."], ["When it's a lot", "If you feel sad or worried most days for 2 weeks, tell a parent or doctor. You deserve help."]],
+    sleep: [["Same wake-up time", "Waking at the same time every day, even weekends, makes falling asleep easier."], ["Screens off 30 minutes", "Phone light tells your brain it's daytime. Put it away before bed."], ["Dark, cool and quiet", "A dark, cool room helps you fall asleep faster."], ["No caffeine after lunch", "Cola, coffee, energy drinks and some teas can keep you awake for hours."], ["Short naps only", "If you nap, keep it under 20 minutes and before 4 pm."], ["Your clock moves later", "Teens feel sleepy later at night. That's normal, so plan your bedtime early."]]
+  };
+  function nvstTip(k) { var L = NVST_TIP[k]; if (!L) return ""; var i = (Math.floor(Date.now() / 864e5) + NVST_K.indexOf(k) + (NVC.tip && NVC.tip[k] || 0)) % L.length, t = L[i];
+    return '<div class="nvc-t w nvst-tip"><div class="lab">Tip of the day · ' + (i + 1) + ' of ' + L.length + '</div><div class="name">' + t[0] + '</div><p>' + t[1] + '</p>' + nvcBtn("Another tip", "tip:" + k, "gh") + '</div>'; }
+  function nvstH(n, t, sub) { return '<div class="nvst"><b>' + n + '</b><span>' + t + '</span>' + (sub ? '<i>' + sub + '</i>' : "") + '</div>'; }
+  function nvstWrap(k, d, one, rest) {
+    var box = document.createElement("div"); box.innerHTML = rest;
+    var kids = Array.prototype.slice.call(box.children), two = [], i = 0;
+    while (i < kids.length && kids[i].classList.contains("nvc-mtip")) two.push(kids[i++]);
+    if (i < kids.length) two.push(kids[i++]);
+    while (i < kids.length && !kids[i].classList.contains("w")) two.push(kids[i++]);
+    var three = kids.slice(i), html = function (L) { return L.map(function (e) { return e.outerHTML; }).join(""); };
+    var dn = nvpcDone(d.c)[k];
+    return nvstH(1, "Check in", dn ? "done" : "10 seconds") + one + nvstH(2, "Do it now", "") + html(two) + nvstH(3, "More inside", (three.length + 1) + " things") + html(three) + nvstTip(k);
+  }
   function nvcPanel1(k, d) {
     if (k === "mode") return Object.keys(NVM).map(function (m) { var on = d.mode === m; return '<button class="nvc-t' + (on ? " on" : "") + '" type="button" data-nvc-do="mode:' + m + '" aria-pressed="' + on + '"><div class="lab">' + (on ? "On now" : NVM[m][2] > 1 ? "For " + NVM[m][2] + " days" : m === "normal" ? "Usual plan" : "Just today") + '</div><div class="name">' + NVM[m][0] + '</div><p>' + NVM[m][1] + '</p></button>'; }).join("") +
       '<div class="nvc-t w"><div class="lab">How it works</div><p>Pick what kind of day it is. Your workout, food and sleep tips change to fit. Sick day and festival last today only; exam week and holiday last 7 days. This stays on your phone.</p></div>';
@@ -16157,6 +16185,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "move") { nvoOpen("plan"); var fl = document.querySelector('#moveGoal [data-mis="fill"]'); if (fl && fl.offsetHeight && !(S.days[todayKey()] && S.days[todayKey()].cards && S.days[todayKey()].cards.length) && /empty/i.test($("moveGoal").innerText)) fl.click(); }
     else if (a === "meh") hpOpen("meh");
     else if (a === "easymv") nvoOpen("easy");
+    else if (a.indexOf("tip:") === 0) { NVC.tip = NVC.tip || {}; var tk2 = a.slice(4); NVC.tip[tk2] = (NVC.tip[tk2] || 0) + 1; nvcPaint(); }
     else if (a === "crave") hpOpen("crave");
     else if (a === "food") show("food");
     else if (a === "menu") { coMenuShift++; nvcPaint(); }
