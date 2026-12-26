@@ -7703,5 +7703,9 @@ __nvD({
 "Another tip":"Otro consejo",
 "Do it now":"Hazlo ahora",
 "More inside":"Más aquí dentro",
-"{} (1 palm), {}, {} (2 fists) and {} ({})":"{} (1 palma), {}, {} (2 puños) y {} ({})"
+"{} (1 palm), {}, {} (2 fists) and {} ({})":"{} (1 palma), {}, {} (2 puños) y {} ({})",
+"lunch":"almuerzo",
+"breakfast":"desayuno",
+"dinner":"cena",
+"snack":"snack"
 });
