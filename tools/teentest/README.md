@@ -12,6 +12,7 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `private.js .` the names told to the coach never leave the device (pretend cloud that records every save)
 - `lang.js . zh|zh-hant|es [size] [1/2]` every known page in another language next to English: words still in English, cut-off text, taps that open another page
 - `langquiz.js . zh|zh-hant|es [size]` welcome page, quiz, plan and hello in another language
+- `goals.js .` My goals as a chat: pick, skip, change, reload
 - `slim.js .` what Ask says when teens of different sizes want to lose weight; `slim-words.js` is the word check on its own
 - `foodlog.js .` typed meals, plate photo with a pretend server, no internet, food worries
 - `day1.js .`: that new teen's first day through the coach button (check in, workout, water, bedtime), then the next morning. Run `newvisitor.js` first.
