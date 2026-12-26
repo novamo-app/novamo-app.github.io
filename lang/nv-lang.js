@@ -81,7 +81,7 @@
   }
   var CUT = [/(?<=[.!?…]["”']?)\s+(?=\S)/, /(?<=:) /, / (?=[·|•→+])|(?<=[·|•→+]) /, /(?<=,) /];
   function known2(s) { var n = []; return D[s] || LOW[s.toLowerCase()] || (n = [], s = s.replace(/\d+(?:[.,:]\d+)*/g, function (x) { n.push(x); return "{}"; }), n.length && D[s] ? fill(D[s], n) : ""); }
-  function end(e) { return /^(zh|ja)/.test(pick) && { ".": "。", ":": "：", "!": "！", "?": "？" }[e] || e; }
+  function end(e) { return pick === "hi" && e === "." ? "।" : /^(zh|ja)/.test(pick) && { ".": "。", ":": "：", "!": "！", "?": "？" }[e] || e; }
   function look(s, deep) {
     if (D[s]) return D[s];
     var nums = [], z = s.replace(/\d+(?:[.,:]\d+)*/g, function (x) { nums.push(x); return "{}"; }), r;

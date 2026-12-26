@@ -7703,5 +7703,7 @@ __nvD({
 "Another tip":"Anderer Tipp",
 "Do it now":"Mach es jetzt",
 "More inside":"Mehr hier drin",
-"{} (1 palm), {}, {} (2 fists) and {} ({})":"{} (1 Handfläche), {}, {} (2 Fäuste) und {} ({})"
+"{} (1 palm), {}, {} (2 fists) and {} ({})":"{} (1 Handfläche), {}, {} (2 Fäuste) und {} ({})",
+"of {} cups · {} L":"von {} Gläsern · {} L",
+"of {} glasses · {} L":"von {} Gläsern · {} L"
 });

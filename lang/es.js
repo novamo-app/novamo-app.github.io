@@ -7707,5 +7707,7 @@ __nvD({
 "lunch":"almuerzo",
 "breakfast":"desayuno",
 "dinner":"cena",
-"snack":"snack"
+"snack":"snack",
+"of {} cups · {} L":"de {} vasos · {} L",
+"of {} glasses · {} L":"de {} vasos · {} L"
 });
