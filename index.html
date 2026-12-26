@@ -14966,8 +14966,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   var RD_E = [["great", "⚡ Great"], ["okay", "🙂 Okay"], ["tired", "😴 Tired"]], RD_B = [["fresh", "💪 Fresh"], ["bit", "🙂 A bit sore"], ["very", "😣 Very sore"], ["pain", "🩹 Pain"]];
   function coReady(c) {
     var sh = typeof c.sleepH === "number" ? c.sleepH : null;
-    if (!c.mood || !c.sore) return sh != null && sh < 7 ? { lv: "easy", why: "you slept " + hrsTxt(sh) } : null;
     if (c.sore === "pain") return { lv: "pain" };
+    if (!c.mood && c.sore === "very") return { lv: "easy", why: "your muscles need to heal" };
+    if (!c.mood || !c.sore) return sh != null && sh < 7 ? { lv: "easy", why: "you slept " + hrsTxt(sh) } : null;
     if (sh != null && sh < 7) return { lv: "easy", why: "you slept " + hrsTxt(sh) };
     if (c.mood === "tired") return { lv: "easy", why: "you're tired" };
     if (c.sore === "very") return { lv: "easy", why: "your muscles need to heal" };
@@ -15541,7 +15542,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function nvcGo(d) { // one big button: do the next thing right now
     var x = nvcCtx(d), B = { bed: ["Set my bedtime", "wind", "moon"], checkin: ["Check in, 10 seconds", "ci", "gauge"], sleep: ["Add last night's sleep", "sleep", "moon"], food: [x.meal ? "I ate my " + x.meal : "Today's menu", x.meal ? "mealok" : "o:food", x.meal ? "check" : "utensils"], water: ["Add a glass of water", "w250", "droplet"],
-      move: [d.dn > 0 ? "Keep going" : "Start workout", "move", "play"], calm: [x.late ? "Wind down for bed" : "Breathe for 1 minute", x.late ? "wind" : "calm", "wind"] };
+      move: d.rd && d.rd.lv === "pain" ? ["Rest + breathe", "calm", "wind"] : d.rd && d.rd.lv === "easy" ? ["Gentle moves", "easymv", "play"] : [d.dn > 0 ? "Keep going" : "Start workout", "move", "play"], calm: [x.late ? "Wind down for bed" : "Breathe for 1 minute", x.late ? "wind" : "calm", "wind"] };
     var b = d.back && x.late ? B.calm : d.back && !x.meal ? ["Start my 5 minutes", "move", "play"] : d.next ? B[d.next] : ["See your week", "o:week", "arrow"]; if (!b) return "";
     return '<button class="nvc-btn nvc-gob" type="button" ' + (b[1].indexOf("o:") === 0 ? 'data-nvc-open="' + b[1].slice(2) + '"' : 'data-nvc-do="' + b[1] + '"') + '>' + nvcI(b[2]) + b[0] + '</button>';
   }
@@ -15739,7 +15740,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     } else if (k === "move") {
       var mv = moved(todayKey()), mins = Math.round((S.days[todayKey()] && S.days[todayKey()].mins) || 0);
       if (mv) { q = "You moved " + mins + " min today" + (nm ? ", " + nm : "") + "! How did it feel?"; a = '<div class="nvg-row">' + [["easy", "Easy"], ["right", "Just right"], ["hard", "Hard"]].map(function (x) { return nvpcChip("mfeel", x[0], x[1], c.mfeel === x[0]); }).join("") + '</div>';
-        if (c.mfeel) say = c.mfeel === "easy" ? "Nice! Next time I'll add one more round." : c.mfeel === "right" ? "Perfect. That's the sweet spot." : "You did it anyway. Proud of you. Tomorrow we go a bit easier."; }
+        if (c.mfeel) say = c.mfeel === "easy" ? "Nice! Next time, try the harder version of one move, or add one more round." : c.mfeel === "right" ? "Perfect. That's the right level for you." : "You did it anyway. Proud of you. Next time it's okay to go slower and take more breaks."; }
       else { q = (nm ? nm + ", no" : "No") + " moves yet today. How's your body?"; a = '<div class="nvg-row">' + [["fresh", "Ready to move"], ["bit", "A bit sore"], ["very", "Very sore"], ["pain", "Something hurts"]].map(function (x) { return nvpcChip("sore", x[0], x[1], c.sore === x[0]); }).join("") + '</div>';
         if (c.sore) say = c.sore === "fresh" ? "Let's go! Your " + esc(d.wn) + " is below." : c.sore === "bit" ? "A bit sore is normal. Warm up well and go easy on that part." : c.sore === "very" ? "Then today is gentle: stretch and an easy walk. Your muscles grow while they heal." : "Pain is a stop sign. Skip moves that hurt and rest it. If it's sharp, swollen or still there in a few days, tell a parent and see a doctor."; }
     }
@@ -15749,7 +15750,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var p = a.split(":"), f = p[1], v = p[2];
     ciEdit(function (c) {
       if (f === "sleep") { var b = $("pcBed"), w = $("pcWake"); c.bed = b ? b.value : ""; c.wake = w ? w.value : ""; var h = sleepHrs(c.bed, c.wake); if (h == null) { delete c.sleepH; c.sleep = null; } else { c.sleepH = h; c.sleep = h >= sleepLo() && h <= 13; } }
-      else if (f === "water") { c.water = +v; c.pcw = 1; }
+      else if (f === "water") { c.water = +v; c.pcw = 1; c.ml = c.water * 250; c.wlog = []; }
       else if (f === "food") c.food = v === "y";
       else if (f === "sugar") c.sugar = +v;
       else if (f === "mood" || f === "mfeel" || f === "sore") c[f] = v;
@@ -15782,7 +15783,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     }
     if (k === "move") {
       var p = Math.min(100, Math.round(d.dn / d.g * 100)), easy = d.rd && (d.rd.lv === "easy" || d.rd.lv === "pain");
-      return '<div class="nvc-t w dark"><div class="lab">Today\'s workout ' + tag(d.done.move) + '</div><div class="name">' + esc(d.wn) + '</div><p>' + (easy ? (d.rd.lv === "pain" ? "Gentle moves only today." : "Easy day, because " + esc(d.rd.why) + ".") : d.dn + " of " + d.g + " minutes done.") + '</p><div class="nvc-bar"><s style="width:' + p + '%"></s></div><div class="nvc-row">' + nvcBtn(d.dn > 0 ? "Keep going" : "Start workout", "move", "", "play") + nvcBtn("Not feeling it?", "meh", "gh") + '</div></div>' +
+      return '<div class="nvc-t w dark"><div class="lab">Today\'s workout ' + tag(d.done.move) + '</div><div class="name">' + esc(d.wn) + '</div><p>' + (easy ? (d.rd.lv === "pain" ? "Rest the part that hurts. Only gentle moves that don't hurt." : "Easy day, because " + esc(d.rd.why) + ".") : d.dn + " of " + d.g + " minutes done.") + '</p><div class="nvc-bar"><s style="width:' + p + '%"></s></div><div class="nvc-row">' + (d.rd && d.rd.lv === "pain" ? nvcBtn("Rest + breathe", "calm", "", "wind") + nvcBtn("Gentle moves", "easymv", "gh") : easy ? nvcBtn("Gentle moves", "easymv", "", "play") + nvcBtn("Normal workout", "move", "gh") : nvcBtn(d.dn > 0 ? "Keep going" : "Start workout", "move", "", "play") + nvcBtn("Not feeling it?", "meh", "gh")) + '</div></div>' +
         '<div class="nvc-t"><div class="lab">Streak</div><div class="val">' + d.st + '<small>' + (d.st === 1 ? "day" : "days") + '</small></div><p>Best ' + Math.max(S.best || 0, d.st) + '</p></div>' +
         '<div class="nvc-t"><div class="lab">This week</div>' + nvcWeek() + '<p>Days you moved.</p></div>';
     }
@@ -16153,6 +16154,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (a === "ci") openCheckin();
     else if (a === "move") { nvoOpen("plan"); var fl = document.querySelector('#moveGoal [data-mis="fill"]'); if (fl && fl.offsetHeight && !(S.days[todayKey()] && S.days[todayKey()].cards && S.days[todayKey()].cards.length) && /empty/i.test($("moveGoal").innerText)) fl.click(); }
     else if (a === "meh") hpOpen("meh");
+    else if (a === "easymv") nvoOpen("easy");
     else if (a === "crave") hpOpen("crave");
     else if (a === "food") show("food");
     else if (a === "menu") { coMenuShift++; nvcPaint(); }
