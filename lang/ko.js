@@ -7714,5 +7714,6 @@ __nvD({
 "Tip of the day · {} of {}":"오늘의 팁 · {} / {}",
 "Another tip":"다른 팁",
 "Do it now":"지금 해 봐요",
-"More inside":"더 보기"
+"More inside":"더 보기",
+"{} (1 palm), {}, {} (2 fists) and {} ({})":"{} (손바닥 1개), {}, {} (주먹 2개), {} ({})"
 });
