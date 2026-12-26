@@ -7707,5 +7707,7 @@ __nvD({
 "lunch":"makan tengah hari",
 "breakfast":"sarapan",
 "dinner":"makan malam",
-"snack":"snek"
+"snack":"snek",
+"of {} cups · {} L":"daripada {} cawan · {} L",
+"of {} glasses · {} L":"daripada {} gelas · {} L"
 });
