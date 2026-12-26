@@ -7715,5 +7715,9 @@ __nvD({
 "Do it now":"Fais-le maintenant",
 "More inside":"Encore plus ici",
 "+ stretch.":"+ étirement.",
-"{} (1 palm), {}, {} (2 fists) and {} ({})":"{} (1 paume), {}, {} (2 poings) et {} ({})"
+"{} (1 palm), {}, {} (2 fists) and {} ({})":"{} (1 paume), {}, {} (2 poings) et {} ({})",
+"lunch":"déjeuner",
+"breakfast":"petit-déjeuner",
+"dinner":"dîner",
+"snack":"collation"
 });

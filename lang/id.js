@@ -7703,5 +7703,9 @@ __nvD({
 "You did it anyway. Proud of you. Tomorrow we go a bit easier.":"Kamu tetap melakukannya. Aku bangga padamu. Besok kita sedikit lebih santai.",
 "Check in · {} of 5":"Cek harian · {} dari 5",
 "Check in · {} of 5{}":"Cek harian · {} dari 5{}",
-"{} (1 palm), {}, {} (2 fists) and {} ({})":"{} (1 telapak), {}, {} (2 kepalan) dan {} ({})"
+"{} (1 palm), {}, {} (2 fists) and {} ({})":"{} (1 telapak), {}, {} (2 kepalan) dan {} ({})",
+"lunch":"makan siang",
+"breakfast":"sarapan",
+"dinner":"makan malam",
+"snack":"camilan"
 });

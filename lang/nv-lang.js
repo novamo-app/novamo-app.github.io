@@ -109,13 +109,14 @@
     return pat(s, 1);
   }
   var OWN = { zh: /\p{Script=Han}/u, "zh-hant": /\p{Script=Han}/u, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko: /\p{Script=Hangul}/u, hi: /\p{Script=Devanagari}/u, ar: /\p{Script=Arabic}/u, th: /\p{Script=Thai}/u }[pick]; // already in this language (a name typed in it can still sit in an English sentence: "小星, your coach")
-  var H24 = /^(de|fr|pt|id)$/.test(pick); // countries that write 22:00, not 10:00 pm
+  var H24 = /^(de|fr|pt|id|ms)$/.test(pick); // countries that write 22:00, not 10:00 pm (Malay turns it back below: 10:00 malam)
+  function dayPart(r) { return pick !== "ms" ? r : r.replace(/\b(\d\d?)(:\d\d)\b/g, function (_, h, m) { return (h % 12 || 12) + m + (h < 12 ? " pagi" : h < 14 ? " tengah hari" : h < 19 ? " petang" : " malam"); }); }
   function h24(s) { return s.replace(/\b(1[0-2]|[1-9])(:\d\d)? ?([ap])m\b/gi, function (_, h, m, x) { h = h % 12 + (/p/i.test(x) ? 12 : 0); return h + (m || ":00"); }); }
   function t(s) {
     if (typeof s !== "string" || !/[A-Za-z]{2}/.test(s) || OWN && OWN.test(s) && !/[a-z]{3}/.test(s)) return s;
     var k = n1(s); if (window.__nvSeen) window.__nvSeen.add(k); if (MEMO.has(k)) { var h = MEMO.get(k); return h ? s.match(/^\s*/)[0] + h + s.match(/\s*$/)[0] : s; }
     if (OUT.has(k)) return s;
-    var r = ""; try { if (H24 && !D[k]) { var k2 = h24(k); if (k2 !== k) r = /[A-Za-z]{2}/.test(k2) ? look(k2) : k2; } } catch (e) {}
+    var r = ""; try { if (H24 && !D[k]) { var k2 = h24(k); if (k2 !== k) r = dayPart(/[A-Za-z]{2}/.test(k2) ? look(k2) : k2); } } catch (e) {}
     try { r = r || (OWN && OWN.test(k) ? pat(k) : look(k)); } catch (e) {}
     if (MEMO.size > 8000) MEMO.clear();
     MEMO.set(k, r); if (!r) { MISS.add(k); return s; } OUT.add(n1(r)); REV.set(n1(r), k);
