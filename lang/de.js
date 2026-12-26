@@ -7705,5 +7705,6 @@ __nvD({
 "More inside":"Mehr hier drin",
 "{} (1 palm), {}, {} (2 fists) and {} ({})":"{} (1 Handfläche), {}, {} (2 Fäuste) und {} ({})",
 "of {} cups · {} L":"von {} Gläsern · {} L",
-"of {} glasses · {} L":"von {} Gläsern · {} L"
+"of {} glasses · {} L":"von {} Gläsern · {} L",
+"or":"oder"
 });

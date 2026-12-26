@@ -7709,5 +7709,6 @@ __nvD({
 "dinner":"makan malam",
 "snack":"camilan",
 "of {} cups · {} L":"dari {} gelas · {} L",
-"of {} glasses · {} L":"dari {} gelas · {} L"
+"of {} glasses · {} L":"dari {} gelas · {} L",
+"or":"atau"
 });

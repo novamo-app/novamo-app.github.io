@@ -498,3 +498,4 @@ You moved {} min today! How did it feel?
 You moved {} min today, {}! How did it feel?
 No moves yet today. How's your body?
 {}, no moves yet today. How's your body?
+or
