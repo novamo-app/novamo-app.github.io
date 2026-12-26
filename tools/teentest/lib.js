@@ -22,7 +22,7 @@ async function open(browser, url, size, store, fakeClock) {
   const page = await ctx.newPage(); page.setDefaultTimeout(5000); page.errs = [];
   page.on('pageerror', e => page.errs.push(String(e.stack || e).split('\n').slice(0, 3).join(' | ')));
   if (fakeClock) await page.clock.install(fakeClock === true ? undefined : { time: fakeClock });
-  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(700);
+  await page.goto(url, { waitUntil: 'load', timeout: 20000 }); await page.waitForTimeout(700);
   return page;
 }
 const state = p => p.evaluate(() => JSON.parse(localStorage.getItem('glowup.v1') || 'null'));
