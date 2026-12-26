@@ -569,3 +569,5 @@ kacang merah
 kacang tanah
 PE With Joe Wicks
 bawang putih
+gq:skip
+gq:again
