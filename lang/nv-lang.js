@@ -109,7 +109,7 @@
     return pat(s, 1);
   }
   var OWN = { zh: /\p{Script=Han}/u, "zh-hant": /\p{Script=Han}/u, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko: /\p{Script=Hangul}/u, hi: /\p{Script=Devanagari}/u, ar: /\p{Script=Arabic}/u, th: /\p{Script=Thai}/u }[pick]; // already in this language (a name typed in it can still sit in an English sentence: "小星, your coach")
-  var H24 = /^(de|fr|pt|id|ms)$/.test(pick); // countries that write 22:00, not 10:00 pm (Malay turns it back below: 10:00 malam)
+  var H24 = /^(de|fr|pt|id|ms|th)$/.test(pick); // countries that write 22:00, not 10:00 pm (Malay turns it back below: 10:00 malam)
   function dayPart(r) { return pick !== "ms" ? r : r.replace(/\b(\d\d?)(:\d\d)\b/g, function (_, h, m) { return (h % 12 || 12) + m + (h < 12 ? " pagi" : h < 14 ? " tengah hari" : h < 19 ? " petang" : " malam"); }); }
   function h24(s) { return s.replace(/\b(1[0-2]|[1-9])(:\d\d)? ?([ap])m\b/gi, function (_, h, m, x) { h = h % 12 + (/p/i.test(x) ? 12 : 0); return h + (m || ":00"); }); }
   function t(s) {
