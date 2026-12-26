@@ -509,6 +509,15 @@ body:not(.has-tabs) header.top.wrap { max-width: none; margin-inline: calc(50% -
 @keyframes nvbZ { 0% { opacity: 0; transform: translate(0, 4px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translate(4px, -6px); } }
 @keyframes nvbIdle { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(2deg); } }
 @media (prefers-reduced-motion: reduce) { .nvb-s *, .nvb-s .nvb-b { animation: none !important; } }
+/* coach outfit colour picker (tap the little coach) */
+#nvc button.nvb { padding: 0; border-radius: 14px; }
+.nvb-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px 0 4px; padding: 10px 12px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px #DDDDE3; }
+.nvb-pick[hidden] { display: none; }
+.nvb-pl { font: 600 13px/1.2 "Space Grotesk", system-ui, sans-serif; color: #1C2024; }
+.nvb-dots { display: flex; flex-wrap: wrap; gap: 7px; }
+#nvc .nvb-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #1C2024; padding: 0; }
+#nvc .nvb-dot.on { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #1C2024; }
+#nvc .nvb-dot.none { background: repeating-linear-gradient(45deg, #fff 0 4px, #DDDDE3 4px 8px); }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -8838,7 +8847,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function tourCoach(kind) { // the same little figure as the profile picture, waving or pointing
     if (kind === "move") return '<div class="tour-coach move">' + figSvg("march") + '</div>';
     var arm = kind === "wave" ? '<g class="tc-arm"><path d="M32 31 L47 15"/><path d="M47 15 L50 8"/></g>' : '<g class="tc-arm tc-pt"><path d="M32 31 L52 27"/></g>';
-    return '<svg class="tour-coach ' + kind + '" viewBox="0 0 64 96" aria-hidden="true"><circle cx="32" cy="48" r="44" fill="#D4FF3A" fill-opacity=".35"/><g fill="none" stroke="#1C2024" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 24 V58"/><path d="M32 58 L23 86 L18 87"/><path d="M32 58 L41 86 L46 87"/><path d="M32 31 L19 48 L17 55"/>' + arm + '</g><circle cx="32" cy="14" r="9" fill="' + (function () { try { return avColor(S.profile && S.profile.avatar && S.profile.avatar.color); } catch (e) { return "#D4FF3A"; } })() + '" stroke="#1C2024" stroke-width="4"/></svg>';
+    return '<svg class="tour-coach ' + kind + '" viewBox="0 0 64 96" aria-hidden="true"><circle cx="32" cy="48" r="44" fill="#D4FF3A" fill-opacity=".35"/><g fill="none" stroke="#1C2024" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 24 V58"/><path d="M32 58 L23 86 L18 87"/><path d="M32 58 L41 86 L46 87"/><path d="M32 31 L19 48 L17 55"/>' + arm + '</g>' + nvbTeeSvg() + '<circle cx="32" cy="14" r="9" fill="' + (function () { try { return avColor(S.profile && S.profile.avatar && S.profile.avatar.color); } catch (e) { return "#D4FF3A"; } })() + '" stroke="#1C2024" stroke-width="4"/></svg>';
   }
   function tourBlocked() { return !!document.querySelector(".move-modal:not([hidden])") || document.documentElement.classList.contains("gated") || !(S.ageOk && S.answers); }
   function tourMaybe() {
@@ -15696,7 +15705,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var el = document.createElement("section"); el.id = "nvc"; el.setAttribute("aria-label", "Your coach today");
     var nodes = NVC_P.map(function (x, i) { var a = (i / NVC_P.length) * 2 * Math.PI - Math.PI / 2, l = 50 + 46 * Math.cos(a), t = 50 + 46 * Math.sin(a);
       return '<button class="nvc-node" type="button" data-nvc="' + x[0] + '" style="left:' + l.toFixed(2) + '%;top:' + t.toFixed(2) + '%;--i:' + i + '" aria-label="' + x[1] + '">' + nvcI(x[2]) + '<em>' + x[1] + '</em></button>'; }).join("");
-    el.innerHTML = '<div class="nvc-wrap"><div class="nvc-left"><div class="nvc-who"><i></i>' + ((window.__nvMe && window.__nvMe().coach) ? esc(window.__nvMe().coach) + ", your coach" : "Your coach") + '<button class="nvc-mode" type="button" data-nvc-open="mode" id="nvcMode">Normal day</button><button class="nvc-re" type="button" data-nvc-replay>Replay</button></div><div class="nvb-row"><span class="nvb" id="nvcBud" aria-hidden="true"></span><p class="nvc-say" id="nvcSay" aria-live="polite"></p></div><div class="nvc-goc" id="nvcGoBox"></div>' +
+    el.innerHTML = '<div class="nvc-wrap"><div class="nvc-left"><div class="nvc-who"><i></i>' + ((window.__nvMe && window.__nvMe().coach) ? esc(window.__nvMe().coach) + ", your coach" : "Your coach") + '<button class="nvc-mode" type="button" data-nvc-open="mode" id="nvcMode">Normal day</button><button class="nvc-re" type="button" data-nvc-replay>Replay</button></div><div class="nvb-row"><button class="nvb" id="nvcBud" type="button" data-nvc-do="outfit" aria-label="Pick your coach&#39;s outfit colour" aria-expanded="false"></button><p class="nvc-say" id="nvcSay" aria-live="polite"></p></div><div class="nvb-pick" id="nvbPick" hidden></div><div class="nvc-goc" id="nvcGoBox"></div>' +
       '<div class="nvc-hud"><div class="nvc-ring" id="nvcRing"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#DDDDE3" stroke-width=".6"/><circle id="nvcArc" cx="50" cy="50" r="46" fill="none" stroke="#1C2024" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .6s cubic-bezier(.22,1,.36,1)"/></svg>' + nodes + '<button class="nvc-core" type="button" id="nvcCore" data-nvc-open="" aria-label="All of today"></button></div></div>' +
       '<p class="nvc-hint">Tap a part to open it. Hold and slide to peek.</p></div><div class="nvc-zoom" id="nvcZoom"></div></div>';
     return el;
@@ -15711,6 +15720,24 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (h >= 5 && h < 11) return "morning";
     return "idle";
   }
+  // 12-25 Yvonne said yes: the teen picks the coach's outfit colour (tap the little coach on Home). Saved in S.coachTee.
+  var NVB_TEE = [["lime", "#D4FF3A"], ["coral", "#FF8A65"], ["sky", "#5CC8FF"], ["pink", "#FF8FC7"], ["gold", "#FFD23F"], ["lavender", "#B9A6FF"], ["mint", "#5EE0B5"], ["black", "#2B3036"]];
+  function nvbTee() { var t = S.coachTee; for (var i = 0; i < NVB_TEE.length; i++) if (NVB_TEE[i][0] === t) return NVB_TEE[i][1]; return ""; }
+  function nvbTeeSvg() { var c = nvbTee(); return c ? '<path class="nvb-tee" d="M22 31 Q32 24 42 31 L40 56 L24 56 Z" fill="' + c + '" stroke="#1C2024" stroke-width="3.5" stroke-linejoin="round"/>' : ""; }
+  function nvbPick(open) {
+    var b = $("nvbPick"), bud = $("nvcBud"); if (!b) return;
+    if (open === undefined) open = b.hidden;
+    b.hidden = !open; if (bud) bud.setAttribute("aria-expanded", open ? "true" : "false");
+    if (!open) return;
+    var cur = S.coachTee || "";
+    b.innerHTML = '<span class="nvb-pl">Pick my outfit colour</span><span class="nvb-dots">' + NVB_TEE.map(function (c) { return '<button type="button" class="nvb-dot' + (cur === c[0] ? " on" : "") + '" data-nvc-do="tee:' + c[0] + '" style="background:' + c[1] + '" aria-label="' + c[0] + '" aria-pressed="' + (cur === c[0]) + '"></button>'; }).join("") +
+      '<button type="button" class="nvb-dot none' + (cur ? "" : " on") + '" data-nvc-do="tee:" aria-label="No shirt colour" aria-pressed="' + !cur + '"></button></span>';
+  }
+  function nvbSetTee(c) {
+    S.coachTee = c; save();
+    var bud = $("nvcBud"); if (bud) { bud.removeAttribute("data-m"); try { nvbPaint(nvcData()); } catch (e) {} }
+    nvbPick(true); toast(c ? "New look! Thanks." : "Back to my usual look.");
+  }
   function nvbSvg(m) {
     var col = "#D4FF3A"; try { col = avColor(S.profile && S.profile.avatar && S.profile.avatar.color); } catch (e) {}
     var A = { morning: '<path d="M32 31 L19 48 L17 55"/><g class="nvb-a1"><path d="M32 31 L47 15 L50 8"/></g>',
@@ -15719,7 +15746,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       night: '<g class="nvb-st"><path d="M32 31 L20 12 L22 5"/><path d="M32 31 L44 12 L42 5"/></g>',
       idle: '<path d="M32 31 L19 48 L17 55"/><path d="M32 31 L45 48 L47 55"/>' }[m];
     var face = m === "night" ? '<ellipse cx="32" cy="16.5" rx="2.4" ry="3" fill="#1C2024"/>' : '<path d="M28 15.5 Q32 19.5 36 15.5" fill="none" stroke="#1C2024" stroke-width="2" stroke-linecap="round"/>';
-    return '<svg class="nvb-s ' + m + '" viewBox="0 0 64 96"><circle cx="32" cy="50" r="40" fill="' + col + '" fill-opacity=".28"/><g class="nvb-b"><g fill="none" stroke="#1C2024" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 24 V58"/><path d="M32 58 L23 86 L18 87"/><path d="M32 58 L41 86 L46 87"/>' + A + '</g><circle cx="32" cy="14" r="9" fill="' + col + '" stroke="#1C2024" stroke-width="4"/>' + face + '</g>' +
+    return '<svg class="nvb-s ' + m + '" viewBox="0 0 64 96"><circle cx="32" cy="50" r="40" fill="' + col + '" fill-opacity=".28"/><g class="nvb-b"><g fill="none" stroke="#1C2024" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 24 V58"/><path d="M32 58 L23 86 L18 87"/><path d="M32 58 L41 86 L46 87"/>' + A + '</g>' + nvbTeeSvg() + '<circle cx="32" cy="14" r="9" fill="' + col + '" stroke="#1C2024" stroke-width="4"/>' + face + '</g>' +
       (m === "night" ? '<text class="nvb-z" x="48" y="12" font-size="11" font-weight="800" fill="#1C2024">z</text>' : m === "yay" ? '<g class="nvb-cf"><rect x="6" y="20" width="4" height="4" fill="#1C2024"/><rect x="54" y="16" width="4" height="4" fill="' + col + '" stroke="#1C2024"/><rect x="10" y="4" width="4" height="4" fill="' + col + '" stroke="#1C2024"/><rect x="50" y="34" width="4" height="4" fill="#1C2024"/></g>' : '') + '</svg>';
   }
   function nvbPaint(d) {
@@ -15971,6 +15998,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (t.hasAttribute("data-nvc-replay")) { if (!NVC.intro) nvcIntro(nvcData(), true); return; }
     var a = t.getAttribute("data-nvc-do");
     if (/^(fadd|fno-|fm-|fz-|fsh-|fx$|fhide$|fshow$|fphoto$|fres-)/.test(a)) return nvfDo(a);
+    if (a === "outfit") return nvbPick();
+    if (a.indexOf("tee:") === 0) return nvbSetTee(a.slice(4));
     if (a === "ci") openCheckin();
     else if (a === "move") { nvoOpen("plan"); var fl = document.querySelector('#moveGoal [data-mis="fill"]'); if (fl && fl.offsetHeight && !(S.days[todayKey()] && S.days[todayKey()].cards && S.days[todayKey()].cards.length) && /empty/i.test($("moveGoal").innerText)) fl.click(); }
     else if (a === "meh") hpOpen("meh");
