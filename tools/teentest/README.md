@@ -14,6 +14,7 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `langquiz.js . zh|zh-hant|es [size]` welcome page, quiz, plan and hello in another language
 - `goals.js .` My goals as a chat: pick, skip, change, reload
 - `coachlook.js .` the coach, profile picture and figures share one look and colour
+- `hello.js .` the big coach hello once a day: fits the screen, buttons, once a day only
 - `slim.js .` what Ask says when teens of different sizes want to lose weight; `slim-words.js` is the word check on its own
 - `foodlog.js .` typed meals, plate photo with a pretend server, no internet, food worries
 - `day1.js .`: that new teen's first day through the coach button (check in, workout, water, bedtime), then the next morning. Run `newvisitor.js` first.
