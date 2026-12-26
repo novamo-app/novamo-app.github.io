@@ -7668,7 +7668,7 @@ __nvD({
 "Let's go! Your {} is below.":"开始吧！你的“{}”就在下面。",
 "A bit sore is normal. Warm up well and go easy on that part.":"有点酸痛很正常。好好热身，那个部位轻一点。",
 "Then today is gentle: stretch and an easy walk. Your muscles grow while they heal.":"那今天就轻柔一点：拉伸加轻松散步。肌肉在恢复时会变强。",
-"Pain is a stop sign. Skip moves that hurt and rest it. If it's sharp, swollen or still there in a few days, tell a parent and see a doctor.":"疼痛就是停止信号。会疼的动作先不做，让它休息。如果是刺疼、肿起来，或过几天还疼，告诉爸妈并去看医生。",
+"Pain is a stop sign. Skip moves that hurt and rest it. If it's sharp, swollen or still there in a few days, tell a parent and see a doctor.":"疼痛就是停止信号。会疼的动作先不做，让它休息。如果是刺痛、肿起来，或过几天还疼，告诉爸妈并去看医生。",
 "Check in · {} of 5":"签到 · {}/5",
 "Check in · {} of 5{}":"签到 · {}/5{}",
 "Time for bed":"该睡觉了",
