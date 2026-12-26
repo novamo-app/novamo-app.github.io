@@ -7550,5 +7550,9 @@ __nvD({
 "Oct {}":"{}年10月",
 "Nov {}":"{}年11月",
 "Dec {}":"{}年12月",
-"Food skill this week":"今週の食事スキル"
+"Food skill this week":"今週の食事スキル",
+"Pick my colour":"色を選んでね",
+"New colour! It changes me everywhere.":"新しい色！どこでもこの色になります。",
+"nights of 8+ hours":"晩、8時間以上眠れた",
+"night of 8+ hours":"晩、8時間以上眠れた"
 });
