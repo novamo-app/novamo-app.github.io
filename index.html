@@ -16837,4 +16837,39 @@ measure();requestAnimationFrame(tick);
   read(); draw(0);
 })();
 </script>
+<style id="nvEnergy">
+/* 12-26 Yvonne: "Energy" look from her W Shanghai photos: neon orange + red glass with LIME kept for buttons and the brand, bold sporty type, makes you want to move */
+body.nvf { --nk: #121212; --en1: #FF8A00; --en2: #FF2D55; --eng: linear-gradient(120deg, #FFB000 0%, #FF6A13 45%, #FF2D55 100%); }
+html:has(body.nvf), html body.nvf { background: radial-gradient(60vw 50vh at 100% 0%, rgba(255,106,19,.30), transparent 70%), radial-gradient(50vw 50vh at 0% 100%, rgba(255,45,85,.22), transparent 70%), linear-gradient(180deg, #FFF7F0, #FFEFE4) fixed !important; }
+html body.nvf::before { background: transparent !important; }
+body.nvf header.top { background: rgba(255,248,242,.6) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-color: rgba(255,106,19,.18) !important; }
+html body.nvf #nvc, html body.nvf .nvh { background: rgba(255,255,255,.55) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 0 0 1px rgba(255,255,255,.9), 0 30px 60px -30px rgba(255,70,20,.45) !important; border-color: transparent !important; }
+body.nvf #nvc .nvc-wrap, body.nvf #nvc .nvc-left, body.nvf #nvc .nvc-zoom { background: transparent !important; }
+body.nvf #nvc .nvc-t { background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 0 0 1px rgba(255,140,80,.22), 0 14px 30px -22px rgba(255,70,20,.55); border-radius: 22px; }
+body.nvf #nvc .nvc-t.dark { background: #121212; box-shadow: 0 0 0 1px rgba(255,106,19,.5), 0 18px 40px -18px rgba(255,60,20,.7); }
+body.nvf #nvc .nvc-t.dark .name { color: #FF8A3D !important; }
+body.nvf #nvc .nvc-t.lime { background: linear-gradient(135deg, rgba(255,176,0,.95), rgba(255,106,19,.95) 55%, rgba(255,45,85,.92)) !important; color: #fff !important; }
+body.nvf #nvc .nvc-t.lime :is(.lab, p, .name, b, span) { color: #fff !important; }
+body.nvf .nvc-btn, body.nvf .nvh2 .nvc-btn { background: #D4FF3A !important; color: #121212 !important; border: 0 !important; letter-spacing: .01em; font-style: italic; font-weight: 900 !important; box-shadow: 0 0 0 2px #121212, 6px 6px 0 0 #FF5A1F; }
+body.nvf .nvc-btn.gh, body.nvf .nvh2 .nvc-btn.gh { background: rgba(255,255,255,.85) !important; color: #121212 !important; box-shadow: 0 0 0 2px #121212 !important; }
+body.nvf #nvc .nvc-t.dark .nvc-btn.gh { background: transparent !important; color: #fff !important; box-shadow: 0 0 0 2px rgba(255,255,255,.7) !important; }
+body.nvf #nvc :is(h3, .nvc-zh h3), body.nvf #nvc .nvc-all h3, body.nvf .nvh2-t { font-style: italic; letter-spacing: -.01em; }
+body.nvf #nvc mark, body.nvf .nvh2 mark { background: linear-gradient(transparent 55%, rgba(255,106,19,.45) 55%) !important; color: inherit; }
+body.nvf #nvcRing .nvc-node.next { background: var(--eng) !important; color: #fff !important; box-shadow: 0 0 22px rgba(255,80,20,.7) !important; }
+body.nvf #nvcRing .nvc-node.done { background: #D4FF3A !important; }
+body.nvf #nvcRing .nvc-node.next::after { box-shadow: 0 0 0 2px #FF5A1F; opacity: .6; }
+body.nvf #nvc .nvc-bar s, body.nvf #nvc .nvc-prog s { background: var(--eng) !important; }
+body.nvf #nvc .nvst b { background: var(--eng); color: #fff; }
+body.nvf #nvc .nvg-chip.on, body.nvf #nvc [data-nvc-do^="pc:"][aria-pressed="true"] { background: #121212 !important; color: #fff !important; }
+html body.nvf .nvc-intro.nvh2 { background: radial-gradient(70vw 60vh at 85% 10%, rgba(255,106,19,.35), transparent 70%), radial-gradient(60vw 60vh at 10% 95%, rgba(255,45,85,.28), transparent 70%), rgba(255,246,238,.9) !important; }
+body.nvf .nvh2-l li { background: rgba(255,255,255,.75) !important; box-shadow: 0 0 0 1px rgba(255,106,19,.25); }
+body.nvf .nvh2-l li i { background: #121212 !important; color: #D4FF3A !important; }
+body.nvf #nvc .nvc-t.dark .nvc-btn:not(.gh) { box-shadow: 0 0 18px rgba(212,255,58,.35); }
+body.nvf #nvc .nvc-t.lime .nvc-btn:not(.gh) { box-shadow: 0 0 0 2px #121212; }
+body.nvf #nvc .nvc-coach .nvb-svg, body.nvf #nvc .nvc-me { box-shadow: 0 0 0 3px #FF5A1F, 0 0 26px rgba(255,90,31,.55); border-radius: 50%; }
+html body.nvf .nvc-intro.nvh2 .nvh2-fig { box-shadow: 0 0 0 6px #FF5A1F, 0 0 80px rgba(255,70,20,.55); }
+html body.nvf .nvc-intro.nvh2 .nvh2-say { box-shadow: 0 0 0 2px #121212, 10px 10px 0 0 #FF5A1F !important; }
+body.nvf #nvc .nvo-row.pick { box-shadow: 0 0 0 2px #121212, 5px 5px 0 0 #FF5A1F !important; }
+body.nvf #nvc .nvc-t.dark .nvc-bar { background: rgba(255,255,255,.18); }
+</style>
 </body></html>
