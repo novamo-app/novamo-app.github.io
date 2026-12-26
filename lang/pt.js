@@ -630,7 +630,7 @@ __nvD({
 "Gym Starter":"Começo na academia",
 "Gym Strength A":"Força na academia A",
 "Gym Strength B":"Força na academia B",
-"Stretch":"Alongamento",
+"Stretch":"Alongar",
 "Core Power":"Core potente",
 "Core":"Core",
 "Floor + a mat or towel.":"Chão + colchonete ou toalha.",
@@ -2079,7 +2079,7 @@ __nvD({
 "always free":"sempre grátis",
 "days to Novamo 30":"dias até a Novamo 30",
 "Hi 👋":"Oi 👋",
-"Best streak":"Melhor sequência",
+"Best streak":"Recorde",
 "Menu Hacks":"Truques de Cardápio",
 "Novamo · Made for teens 13+":"Novamo · Feito para adolescentes 13+",
 "Confidence is the":"Confiança é o",
@@ -7537,5 +7537,9 @@ __nvD({
 "Today · next: {} at {}":"Hoje · a seguir: {} às {}",
 "night of 8+ hours.":"noite de 8+ horas.",
 "nights of 8+ hours.":"noites de 8+ horas.",
-"butt":"bumbum"
+"butt":"bumbum",
+"Pick my colour":"Escolha minha cor",
+"New colour! It changes me everywhere.":"Cor nova! Ela muda em todo lugar.",
+"nights of 8+ hours":"noites de 8+ horas",
+"night of 8+ hours":"noite de 8+ horas"
 });

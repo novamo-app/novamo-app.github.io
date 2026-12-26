@@ -7576,5 +7576,9 @@ __nvD({
 "Today · next: {} at {}":"今天 · 下一个：{}，{}",
 "night of 8+ hours.":"晚睡够 8 小时以上。",
 "nights of 8+ hours.":"晚睡够 8 小时以上。",
-"butt":"臀部"
+"butt":"臀部",
+"Pick my colour":"给我选个颜色",
+"New colour! It changes me everywhere.":"新颜色！哪里的我都会一起变。",
+"nights of 8+ hours":"晚睡够 8 小时以上",
+"night of 8+ hours":"晚睡够 8 小时以上"
 });

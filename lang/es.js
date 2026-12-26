@@ -7537,5 +7537,9 @@ __nvD({
 "Today · next: {} at {}":"Hoy · sigue: {} a las {}",
 "night of 8+ hours.":"noche de 8+ horas.",
 "nights of 8+ hours.":"noches de 8+ horas.",
-"butt":"glúteos"
+"butt":"glúteos",
+"Pick my colour":"Elige mi color",
+"New colour! It changes me everywhere.":"¡Color nuevo! Me cambia en todas partes.",
+"nights of 8+ hours":"noches de 8+ horas",
+"night of 8+ hours":"noche de 8+ horas"
 });
