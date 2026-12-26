@@ -534,3 +534,43 @@ UID:novamo-day-{}-{}@novamo-app.github.io
 RRULE:FREQ=WEEKLY;BYDAY={}
 DESCRIPTION:{}
 ft-msg{}
+Max
+Nova
+Kai
+Coach Z
+12px
+XP
+MadFit fun cardio workout
+Grow With Jo walking workout
+MadFit beginner strength workout
+FitnessBlender low impact beginner workout
+MadFit (Maddie Lymburner)
+lobak merah
+Fitness Blender jump rope workout beginners
+FitnessBlender low impact core workout
+Grow With Jo low impact cardio
+Grow With Jo
+Pamela Reif warm up
+Yoga With Adriene
+MadFit dance workout
+MadFit beginner ab workout
+bawang merah
+Joe Wicks animal workout
+FitnessBlender
+PE With Joe
+Fitness Blender kickboxing workout beginner
+MadFit arm workout no equipment
+kacang pis
+The Body Coach TV (Joe Wicks)
+Fitness Blender
+Pamela Reif
+Pamela Reif posture back stretch
+kacang merah
+kacang tanah
+PE With Joe Wicks
+bawang putih
+gq:skip
+gq:again
+nvc-intro nvh2
+pc:sleep
+tip:{}

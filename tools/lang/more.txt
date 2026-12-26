@@ -453,3 +453,49 @@ happier
 {} things
 second
 seconds
+Hi {}! Now give me a name!
+{} here. I listened to your answers
+=Your {} plan
+of {} cups · {} ml
+of {} glasses · {} ml
+By MadFit (Maddie Lymburner)
+By Pamela Reif
+By The Body Coach TV (Joe Wicks)
+By Yoga With Adriene
+optional
+legs + butt
+I ate my breakfast
+I ate my lunch
+I ate my snack
+I ate my dinner
+soy milk
+fruit
+crackers
+2 eggs
+Wholemeal toast
+Milk or yogurt
+peanut butter toast
+{} min to move.
+an easy day.
+rest + stretch.
+1 workout
+Today · next: {} at {}
+night of 8+ hours.
+nights of 8+ hours.
+butt
+Morning! How did you sleep last night?
+Morning, {}! How did you sleep last night?
+{}, how did you sleep last night?
+How many cups of water so far today?
+{}, how many cups of water so far today?
+Did you have a good plate today?
+{}, did you have a good plate today?
+Did you have breakfast?
+Did you have breakfast, {}?
+How are you feeling right now?
+{}, how are you feeling right now?
+You moved {} min today! How did it feel?
+You moved {} min today, {}! How did it feel?
+No moves yet today. How's your body?
+{}, no moves yet today. How's your body?
+or

@@ -51,33 +51,37 @@
   document.addEventListener("DOMContentLoaded", picker);
   var css = document.createElement("style");
   css.textContent = ".nvl-top{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;flex:none}.nvl-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}.nvl-top:focus-within{outline:3px solid currentColor;outline-offset:1px}.nvl-sel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.nvl-set{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 12px;border:1px solid #1C2024;border-radius:12px;background:#fff;color:#1C2024;max-width:100%}" +
-    ":lang(zh) *,:lang(ja) *,:lang(ko) *,:lang(ar) *,:lang(hi) *,:lang(th) *{letter-spacing:0!important}:lang(ja) body,:lang(zh) body{line-break:strict}:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(th),:lang(ar)):is(.nvc-big,.nvs-w h2,.bl-head,.bl-l2){line-height:1.22!important}:lang(ko) body{word-break:keep-all}:lang(de) p{hyphens:auto}[dir=rtl] input[type=range],[dir=rtl] video,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] .nvs-frame,[dir=rtl] .nvc-ring,[dir=rtl] #nvcRing{direction:ltr}";
+    ":lang(zh) *,:lang(ja) *,:lang(ko) *,:lang(ar) *,:lang(hi) *,:lang(th) *{letter-spacing:0!important}:lang(ja) body,:lang(zh) body{line-break:strict}:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(th),:lang(ar)):is(.nvc-big,.nvs-w h2,.bl-head,.bl-l2,.tour-say h3){line-height:1.22!important}:lang(ar):is(h2,h3){line-height:1.35!important}:lang(ko) body{word-break:keep-all}:lang(de) p{hyphens:auto}html[lang]:not(:lang(en)) .nvh2-l li{grid-template-columns:38px minmax(0,1.15fr) minmax(0,1fr)}html[lang]:not(:lang(en)) .nvh2-l li b{font-size:16px;line-height:1.2}html[lang]:not(:lang(en)) .nvh2-l li span{font-size:13px;line-height:1.2}@media(max-width:760px){html[lang]:not(:lang(en)) .nvh2-l{gap:6px}html[lang]:not(:lang(en)) .nvh2-l li{padding:6px 10px 6px 6px}html[lang]:not(:lang(en)) .nvh2:has(.nvh2-l) .nvh2-fig{width:min(56vw,26vh)}}[dir=rtl] input[type=range],[dir=rtl] video,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] .nvs-frame,[dir=rtl] .nvc-ring,[dir=rtl] #nvcRing{direction:ltr}";
   document.head.appendChild(css);
   if (pick === "en") return;
 
   // ---------- word lookup ----------
-  var L = LANGS.filter(function (l) { return l[0] === pick; })[0], D = {}, LOW = {}, PAT = [], PH = {}, OUT = new Set(), MEMO = new Map(), MISS = window.__nvMiss = new Set();
+  var L = LANGS.filter(function (l) { return l[0] === pick; })[0], D = {}, LOW = {}, PAT = [], PH = {}, PHP = [], OUT = new Set(), REV = new Map(), MEMO = new Map(), MISS = window.__nvMiss = new Set();
   function n1(s) { return s.replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").replace(/\b(cat) and cow\b/gi, "$1-cow").trim(); } // "cat and cow" is one move, not a list
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function bare(s) { return s.replace(/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D]+ ?/gu, "").trim(); } // the app takes emoji out of some texts, so every phrase is also known without them
   window.__nvD = function (d) {
     for (var k in d) {
       var v = d[k]; if (!v) continue;
-      if (k.charAt(0) === "=") { PH[k.slice(1)] = v.split("|"); continue; }
+      if (k.charAt(0) === "=") { PH[k.slice(1)] = v.split("|"); if (k.indexOf("{}") > 0 && v.indexOf("|") > 0) PHP.push([new RegExp("^" + esc(n1(k.slice(1))).replace(/\\\{\\\}/g, "(.+?)") + "$"), v]); continue; }
       var k1 = n1(k); D[k1] = v; LOW[k1.toLowerCase()] = v;
-      if (k1.indexOf("{}") >= 0) { var lit = k1.replace(/\{\}/g, "").replace(/[^A-Za-z]/g, ""); if (lit.length >= 3) PAT.push([k1, v, lit.length, null]); }
+      if (k1.indexOf("{}") >= 0) { var lit = k1.replace(/\{\}/g, "").replace(/[^A-Za-z]/g, ""); if (lit.length >= 3 || k1 === "Hi, {}!") PAT.push([k1, v, lit.length, null]); }
     }
+    for (k in d) if (k.charAt(0) !== "=" && d[k] && (v = bare(k1 = n1(k))) !== k1 && /[A-Za-z]{2}/.test(v) && !D[v]) { D[v] = bare(d[k]); if (!LOW[v.toLowerCase()]) LOW[v.toLowerCase()] = D[v]; }
     PAT.sort(function (a, b) { return b[2] - a[2]; });
   };
   function fill(v, a) { var i = 0; return v.replace(/\{(\d?)\}/g, function (_, n) { var x = a[n ? n - 1 : i++]; return x == null ? "" : x; }); }
   function pat(s, weak) {
     for (var i = 0; i < PAT.length; i++) {
-      var p = PAT[i]; if (p[2] > s.length || p[2] < 8 && (!weak || s.length > 60 || /, |: /.test(s) && !/, |: /.test(p[0]))) continue; // a short pattern ("{} min") is too weak for a long text or a list
-      if (!p[3]) p[3] = new RegExp("^" + p[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\{\\\}/g, "(.*?)") + "$");
+      var p = PAT[i]; if (p[2] > s.length || p[2] < 8 && (!weak || s.length > 60 || /, |: |[.!?] /.test(s) && !/, |: |[.!?] /.test(p[0]))) continue; // a short pattern ("{} min") is too weak for a long text, a list or two sentences
+      if (!p[3]) p[3] = new RegExp("^" + esc(p[0]).replace(/\\\{\\\}/g, "(.*?)") + "$");
       var m = p[3].exec(s); if (m) return fill(p[1], m.slice(1).map(function (x) { return /^e?s$/.test(x || "") ? "" : /^\d+(st|nd|rd|th)$/.test(x || "") ? parseInt(x, 10) : x && /[A-Za-z]{2}/.test(x) ? t(x) : x; })); // English plural "s" and "50th" have no place in other languages
     }
     return "";
   }
-  var CUT = [/(?<=[.!?…]["”']?)\s+(?=\S)/, /(?<=:) /, / (?=[·|•→])|(?<=[·|•→]) /, /(?<=,) /];
+  var CUT = [/(?<=[.!?…]["”']?)\s+(?=\S)/, /(?<=:) /, / (?=[·|•→+])|(?<=[·|•→+]) /, /(?<=,) /];
   function known2(s) { var n = []; return D[s] || LOW[s.toLowerCase()] || (n = [], s = s.replace(/\d+(?:[.,:]\d+)*/g, function (x) { n.push(x); return "{}"; }), n.length && D[s] ? fill(D[s], n) : ""); }
+  function end(e) { return pick === "hi" && e === "." ? "।" : pick === "ar" && { ",": "،", ";": "؛", "?": "؟" }[e] ||  /^(zh|ja)/.test(pick) && { ".": "。", ":": "：", "!": "！", "?": "？" }[e] || e; }
   function look(s, deep) {
     if (D[s]) return D[s];
     var nums = [], z = s.replace(/\d+(?:[.,:]\d+)*/g, function (x) { nums.push(x); return "{}"; }), r;
@@ -85,9 +89,9 @@
     if ((r = LOW[s.toLowerCase()])) return r;
     // symbols or emoji around the words: "🔥 Easy day:" -> look up "Easy day"
     var m = /^([^\p{L}\p{N}]*)([\s\S]*?)([^\p{L}\p{N}]*)$/u.exec(s);
-    if (m && (m[1] || m[3]) && m[2] && m[2] !== s) { var tail = m[3]; for (var c = 0; c <= tail.length; c++) { r = D[m[2] + tail.slice(0, tail.length - c)] || LOW[(m[2] + tail.slice(0, tail.length - c)).toLowerCase()]; if (r) { var e = c ? tail.slice(tail.length - c) : ""; if (/^(zh|ja)/.test(pick) && c === 1) e = { ".": "。", ":": "：", "!": "！", "?": "？" }[e] || e; return m[1] + r + e; } } } // exact words first, patterns after
+    if (m && (m[1] || m[3]) && m[2] && m[2] !== s) { var tail = m[3]; for (var c = 0; c <= tail.length; c++) { r = D[m[2] + tail.slice(0, tail.length - c)] || LOW[(m[2] + tail.slice(0, tail.length - c)).toLowerCase()]; if (r) { var e = c ? tail.slice(tail.length - c) : ""; return m[1] + r + end(e); } } } // exact words first, patterns after
     if ((r = pat(s))) return r;
-    if (m && (m[1] || m[3]) && m[2] && m[2] !== s && nums.length) { r = look(m[2], 9); if (r) return m[1] + r + m[3]; }
+    if (m && (m[1] || m[3]) && m[2] && m[2] !== s && nums.length) { r = look(m[2], 9); if (r) return m[1] + r + end(m[3]); }
     if (deep === 9) return pat(s, 1);
     // several sentences, "Title: text", "a · b" or "a, b": every part must be known
     var zj = /^(zh|ja)/.test(pick);
@@ -104,14 +108,31 @@
     }
     return pat(s, 1);
   }
-  var OWN = { zh: /\p{Script=Han}/u, "zh-hant": /\p{Script=Han}/u, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko: /\p{Script=Hangul}/u, hi: /\p{Script=Devanagari}/u, ar: /\p{Script=Arabic}/u, th: /\p{Script=Thai}/u }[pick]; // already in this language
+  var OWN = { zh: /\p{Script=Han}/u, "zh-hant": /\p{Script=Han}/u, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko: /\p{Script=Hangul}/u, hi: /\p{Script=Devanagari}/u, ar: /\p{Script=Arabic}/u, th: /\p{Script=Thai}/u }[pick]; // already in this language (a name typed in it can still sit in an English sentence: "小星, your coach")
+  var H24 = /^(de|fr|pt|id|ms|th|ar)$/.test(pick); // countries that write 22:00, not 10:00 pm (Malay and Arabic turn it back below: 10:00 malam, 10:00 م)
+  function dayPart(r) { return !/^(ms|ar)$/.test(pick) ? r : r.replace(/\b(\d\d?)(:\d\d)\b/g, function (_, h, m) { return (h % 12 || 12) + m + (pick === "ar" ? h < 12 ? " ص" : " م" : h < 12 ? " pagi" : h < 14 ? " tengah hari" : h < 19 ? " petang" : " malam"); }); }
+  function h24(s) { return s.replace(/\b(1[0-2]|[1-9])(:\d\d)? ?([ap])m\b/gi, function (_, h, m, x) { h = h % 12 + (/p/i.test(x) ? 12 : 0); return h + (m || ":00"); }); }
+  // Arabic: the noun after a number changes with the number (5 أيام, 12 يومًا, 100 يوم), and arrows point the other way
+  var NOUN = {}, NRE = null;
+  if (pick === "ar") {
+    "دقيقة,,دقائق|ثانية,,ثوانٍ|ساعة,,ساعات|يوم,يومًا,أيام|ليلة,,ليالٍ|أسبوع,أسبوعًا,أسابيع|شهر,شهرًا,أشهر|سنة,,سنوات|كوب,كوبًا,أكواب|خطوة,,خطوات|حركة,,حركات|تمرين,تمرينًا,تمارين|جولة,,جولات|مرة,,مرات|نقطة,,نقاط|صديق,صديقًا,أصدقاء|سؤال,سؤالًا,أسئلة|طبق,طبقًا,أطباق|قفزة,,قفزات|عدّة,,عدّات|مجموعة,,مجموعات|شارة,,شارات|مهمة,,مهمات|إجابة,,إجابات|سعرة,,سعرات|بديل,بديلًا,بدائل|جلسة,,جلسات|شيء,شيئًا,أشياء|نصيحة,,نصائح|درجة,,درجات|قبضة,,قبضات|جزء,جزءًا,أجزاء|حرف,حرفًا,أحرف|برنامج,برنامجًا,برامج".split("|").forEach(function (l) { var f = l.split(","); f[1] = f[1] || f[0]; f.forEach(function (w) { NOUN[w] = f; }); });
+    NRE = new RegExp("(\\d+(?:[.,:]\\d+)*)( )(" + Object.keys(NOUN).sort(function (a, b) { return b.length - a.length; }).join("|") + ")(?:( )(متتالٍ|متتالية|متتاليًا))?(?![\\p{L}\\p{M}])", "gu");
+  }
+  function arab(s) {
+    return s.replace(NRE, function (_, n, g, w, g2, adj) {
+      var f = NOUN[w], x = n.replace(/,/g, ""), m = x % 100, i = /[.:]/.test(x) ? 0 : m >= 3 && m <= 10 || +x === 2 ? 2 : m > 10 ? 1 : 0;
+      return n + g + f[i] + (adj ? g2 + (i === 2 || /ة$/.test(f[i]) ? "متتالية" : i === 1 ? "متتاليًا" : "متتالٍ") : "");
+    }).replace(/([^\d\s]),(?=\s|$)/g, "$1،").replace(/[→←➜▸]/g, function (c) { return c === "←" ? "→" : c === "▸" ? "◂" : "←"; });
+  }
   function t(s) {
-    if (typeof s !== "string" || !/[A-Za-z]{2}/.test(s) || OWN && OWN.test(s)) return s;
+    if (typeof s !== "string" || !/[A-Za-z]{2}/.test(s) || OWN && OWN.test(s) && !/[a-z]{3}/.test(s)) return s;
     var k = n1(s); if (window.__nvSeen) window.__nvSeen.add(k); if (MEMO.has(k)) { var h = MEMO.get(k); return h ? s.match(/^\s*/)[0] + h + s.match(/\s*$/)[0] : s; }
     if (OUT.has(k)) return s;
-    var r = ""; try { r = look(k); } catch (e) {}
+    var r = ""; try { if (H24 && !D[k]) { var k2 = h24(k); if (k2 !== k) r = dayPart(/[A-Za-z]{2}/.test(k2) ? look(k2) : k2); } } catch (e) {}
+    try { r = r || (OWN && OWN.test(k) ? pat(k) : look(k)); } catch (e) {}
+    if (r && NRE) r = arab(r);
     if (MEMO.size > 8000) MEMO.clear();
-    MEMO.set(k, r); if (!r) { MISS.add(k); return s; } OUT.add(n1(r));
+    MEMO.set(k, r); if (!r) { MISS.add(k); return s; } OUT.add(n1(r)); REV.set(n1(r), k);
     return s.match(/^\s*/)[0] + r + s.match(/\s*$/)[0];
   }
 
@@ -119,15 +140,21 @@
   var EN = new WeakMap(), ATT = ["placeholder", "aria-label", "title", "alt"], SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
   function off(el) { return !el || SKIP[el.nodeName] || (el.closest && el.closest("[data-nolang],.nvc-msg.u,[contenteditable=true]")); }
   function put(n, en, out) { EN.set(n, { en: en, out: out }); if (n.nodeValue !== out) n.nodeValue = out; }
-  function text(n) { var v = n.nodeValue, h = EN.get(n); if (h && h.out === v) return; if (h) EN.delete(n); if (!/[A-Za-z]{2}/.test(v)) return; var r = t(v); if (r !== v) put(n, v, r); }
+  function text(n) { var v = n.nodeValue, h = EN.get(n); if (h && h.out === v) return; if (h) EN.delete(n); if (NRE && /^[\s→←➜]+$/.test(v)) return put(n, v, arab(v)); if (NRE && /^[\d.,:\s\/+()]*\d ?[hdmL](?![A-Za-z])/i.test(v)) return put(n, v, v.replace(/(\d) ?([hdmL])(?![A-Za-z])/gi, function (_, x, u) { return x + " " + { h: "س", d: "ي", m: "د", l: "لتر" }[u.toLowerCase()]; })); if (!/[A-Za-z]{2}/.test(v)) return; var r = t(v); if (r !== v) put(n, v, NRE ? after(n, r) : r); }
+  function after(n, r) { // "42" and "days" in two boxes: the word still has to fit the number
+    var w = /^\s*([\p{L}\p{M}]+)/u.exec(r); if (!w || !NOUN[w[1]]) return r;
+    var b = n.previousSibling || n.parentNode.previousSibling, m = b && /(?:^|\D)(\d[\d.,]*)\s*$/.exec(b.textContent || ""); if (!m) return r;
+    var o = arab(m[1] + " " + r.trim()); return r.replace(r.trim(), o.slice(m[1].length + 1));
+  }
   function nodes(el) { var w = document.createTreeWalker(el, 4), a = [], n; while ((n = w.nextNode())) if (n.nodeValue.trim() && !SKIP[n.parentNode.nodeName]) a.push(n); return a; }
   // Sentences cut into pieces by <em>, <b> or word-by-word motion are translated whole ("=" entries), then shared over the pieces with "|".
-  var WHOLE = "h1,h2,h3,p,li,.ln,.nvs-w h2,label,summary,button,.note,blockquote,small", SPLIT = ".nvc-big .ln, .nvs-w h2";
+  var WHOLE = "h1,h2,h3,p,li,.ln,.nvs-w h2,label,summary,button,.note,blockquote,small", SPLIT = ".nvc-big .ln, .nvs-w h2, .nvh2-t, .nvh2-s";
   function whole(el) {
     if (el.childElementCount === 0 || el.childElementCount > 40) return;
     var ns = nodes(el); if (ns.length < 2 || ns.length > 60) return; if (ns.some(function (n) { return EN.has(n) && EN.get(n).out === n.nodeValue; })) return;
     var raw = n1(ns.map(function (n) { return n.nodeValue; }).join(el.matches(SPLIT) ? " " : "")); if (raw.length > 400 || !/[A-Za-z]{2}/.test(raw)) return;
-    var p = PH[raw]; if (!p && el.matches(SPLIT)) { var r = t(raw); if (r !== raw) p = [r]; }
+    var p = PH[raw]; PHP.some(function (x) { var m = !p && x[0].exec(raw); if (m) p = fill(x[1], m.slice(1).map(t)).split("|"); return p; }); // "Your <b>Get stronger</b> plan"
+    if (!p && el.matches(SPLIT)) { var r = t(raw); if (r !== raw) p = [r]; }
     if (p) ns.forEach(function (n, i) { put(n, n.nodeValue, i < p.length ? (i === ns.length - 1 ? p.slice(i).join("") : p[i]) : ""); });
   }
   function attrs(el) { for (var i = 0; i < 4; i++) { var a = ATT[i], v = el.getAttribute(a); if (v && /[A-Za-z]{2}/.test(v)) { var r = t(v); if (r !== v) el.setAttribute(a, r); } } }
@@ -154,13 +181,14 @@
       if (this.nodeType !== 1) return d.get.call(this);
       var ns = nodes(this), any = ns.some(function (n) { return EN.has(n); }); if (!any) return d.get.call(this);
       if (name === "textContent") { var w = document.createTreeWalker(this, 4), o = "", n; while ((n = w.nextNode())) { var h = EN.get(n); o += h && h.out === n.nodeValue ? h.en : n.nodeValue; } return o; }
-      return ns.filter(function (n) { return n.parentNode.getClientRects().length; }).map(function (n) { var h = EN.get(n); return (h && h.out === n.nodeValue ? h.en : n.nodeValue).trim(); }).join("\n");
+      return ns.filter(function (n) { return n.parentNode.getClientRects().length; }).map(function (n) { var h = EN.get(n); return (h && h.out === n.nodeValue ? h.en : REV.get(n1(n.nodeValue)) || n.nodeValue).trim(); }).join("\n"); // REV: a title that lost its emoji after it was translated
     } });
   }
   patch(Node.prototype, "textContent"); patch(HTMLElement.prototype, "innerText");
 
   // ---------- dates, voice, pop-ups, sharing, pictures ----------
-  ["toLocaleDateString", "toLocaleTimeString", "toLocaleString"].forEach(function (f) { var o = Date.prototype[f]; Date.prototype[f] = function (l, a) { return o.call(this, l === undefined || Array.isArray(l) && !l.length ? L[2] + (pick === "ar" ? "-u-nu-latn-ca-gregory" : pick === "th" ? "-u-ca-gregory" : "") : l, a); }; });
+  ["toLocaleDateString", "toLocaleTimeString", "toLocaleString"].forEach(function (f) { var o = Date.prototype[f]; Date.prototype[f] = function (l, a) { var r = o.call(this, l === undefined || Array.isArray(l) && !l.length ? L[2] + (pick === "ar" ? "-u-nu-latn-ca-gregory" : pick === "th" ? "-u-ca-gregory" : "") : l, a); return pick === "ar" && a && a.weekday === "short" ? r.replace(/^ال/, "") : r; }; });
+  if (pick !== "fr") { var nl = Number.prototype.toLocaleString; Number.prototype.toLocaleString = function (l, a) { return nl.call(this, l === undefined ? L[2] + "-u-nu-latn" : l, a); }; } // 2.050 kcal in Brazil; French puts a space in numbers, which would split them in two
   ["alert", "confirm", "prompt"].forEach(function (f) { var o = window[f]; if (o) window[f] = function (m) { var a = [].slice.call(arguments); a[0] = t(String(m == null ? "" : m)); return o.apply(window, a); }; });
   try { if (navigator.share) { var sh = navigator.share.bind(navigator); navigator.share = function (d) { d = Object.assign({}, d); if (d.text) d.text = t(d.text); if (d.title) d.title = t(d.title); return sh(d); }; } } catch (e) {}
   try { var ft = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (s) { var a = [].slice.call(arguments); a[0] = t(String(s)); return ft.apply(this, a); }; } catch (e) {}
@@ -193,7 +221,30 @@
   window.addEventListener("load", function () { fit(); setTimeout(fit, 1200); var r = document.getElementById("blRot"); if (r) new MutationObserver(function () { requestAnimationFrame(fit); }).observe(r, { childList: true, characterData: true, subtree: true }); });
   window.addEventListener("resize", fit);
   document.documentElement.lang = pick === "zh" ? "zh-Hans" : pick === "zh-hant" ? "zh-Hant" : pick;
-  if (pick === "ar") document.documentElement.dir = "rtl";
+  // ---------- right to left ----------
+  // Arabic reads from the right. The app's own styles say left and right, so every rule is mirrored here when the page loads; new rules in an app update are mirrored too.
+  if (pick === "ar") {
+    document.documentElement.dir = "rtl";
+    var LTR = /svg|canvas|video|input\[type|\.nvs-(frame|words|w\b|pic|cw|xw)|nvc-ring|#nvcRing|\[dir=/i, PAIR = [["margin-left", "margin-right"], ["padding-left", "padding-right"], ["border-left-width", "border-right-width"], ["border-left-style", "border-right-style"], ["border-left-color", "border-right-color"], ["border-top-left-radius", "border-top-right-radius"], ["border-bottom-left-radius", "border-bottom-right-radius"]], seen = new WeakSet();
+    var swap = function (st, a, b) { var x = st.getPropertyValue(a), y = st.getPropertyValue(b), p = st.getPropertyPriority(a), q = st.getPropertyPriority(b); if (x === y || (!x && !y)) return; if (y) st.setProperty(a, y, q); else st.removeProperty(a); if (x) st.setProperty(b, x, p); else st.removeProperty(b); };
+    var flip = function (rules, inKey) {
+      for (var i = 0; i < rules.length; i++) {
+        var r = rules[i], st = r.style;
+        if (r.cssRules && r.cssRules.length) flip(r.cssRules, r.type === 7);
+        if (!st || inKey || r.selectorText && LTR.test(r.selectorText) || !/left|right|margin|padding|border|inset/.test(r.cssText)) continue;
+        PAIR.forEach(function (p) { swap(st, p[0], p[1]); });
+        var l = st.left, rt = st.right, al = st.textAlign, fl = st.cssFloat;
+        if (l !== rt && !(/^50%$/.test(l) || /translate(X|3d)?\(-50%/.test(st.transform))) swap(st, "left", "right");
+        if (al === "left" || al === "right") st.setProperty("text-align", al === "left" ? "right" : "left", st.getPropertyPriority("text-align"));
+        if (fl === "left" || fl === "right") st.cssFloat = fl === "left" ? "right" : "left";
+        if (/^(left|0(%|px)?)\b/.test(st.transformOrigin)) st.transformOrigin = st.transformOrigin.replace(/^(left|0(%|px)?)/, "right");
+      }
+    };
+    var mirror = function () { [].forEach.call(document.styleSheets, function (s) { if (seen.has(s) || s.ownerNode === css) return; try { var R = s.cssRules; seen.add(s); flip(R); } catch (e) {} }); };
+    mirror(); new MutationObserver(function (M) { if (M.some(function (m) { return [].some.call(m.addedNodes, function (n) { return n.nodeName === "STYLE" || n.nodeName === "LINK"; }); })) mirror(); }).observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener("DOMContentLoaded", mirror);
+    css.textContent += '[style*="text-align:left"]{text-align:right!important}:has(>.bll-track),#feed{direction:ltr}#feed>*,.bll-mini{direction:rtl}.heat-days{font-size:.5rem}.heat-row{gap:4px}svg:has(> path:is([d^="m15 18-6-6"],[d^="m9 18 6-6"],[d^="M9 6l6 6"],[d^="M15 6l-6 6"],[d^="m12 5 7 7"],[d^="M12 5l7 7"],[d^="m12 19-7-7"])){transform:scaleX(-1)}body #vQuiz .opts-days .opt b{font-size:10.5px!important}'; // arrows and chevrons
+  }
   var src = (document.currentScript && document.currentScript.src || "lang/nv-lang.js").replace(/nv-lang\.js.*$/, "") + pick + ".js?v=" + READY[pick];
   // slow or broken connection: try again without holding the page, then translate what is already on screen
   window.__nvRetry = function () { var n = 0; (function go() { if (n++ > 4) return; setTimeout(function () { var x = document.createElement("script"); x.src = src + "&r=" + n; x.onload = function () { MEMO.clear(); OUT.clear(); tree(document.body); }; x.onerror = go; document.head.appendChild(x); }, n * 1500); })(); };
