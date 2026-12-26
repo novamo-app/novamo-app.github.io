@@ -7714,5 +7714,6 @@ __nvD({
 "Another tip":"Une autre astuce",
 "Do it now":"Fais-le maintenant",
 "More inside":"Encore plus ici",
-"+ stretch.":"+ étirement."
+"+ stretch.":"+ étirement.",
+"{} (1 palm), {}, {} (2 fists) and {} ({})":"{} (1 paume), {}, {} (2 poings) et {} ({})"
 });

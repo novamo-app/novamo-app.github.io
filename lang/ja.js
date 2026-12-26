@@ -7715,5 +7715,6 @@ __nvD({
 "Tip of the day · {} of {}":"今日のヒント · {}/{}",
 "Another tip":"別のヒント",
 "Do it now":"今やろう",
-"More inside":"もっと見る"
+"More inside":"もっと見る",
+"{} (1 palm), {}, {} (2 fists) and {} ({})":"{}（手のひら1つ分）、{}、{}（こぶし2つ分）、{}（{}）"
 });

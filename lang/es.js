@@ -7702,5 +7702,6 @@ __nvD({
 "Tip of the day · {} of {}":"Consejo del día · {} de {}",
 "Another tip":"Otro consejo",
 "Do it now":"Hazlo ahora",
-"More inside":"Más aquí dentro"
+"More inside":"Más aquí dentro",
+"{} (1 palm), {}, {} (2 fists) and {} ({})":"{} (1 palma), {}, {} (2 puños) y {} ({})"
 });

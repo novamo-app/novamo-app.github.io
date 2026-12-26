@@ -7741,5 +7741,6 @@ __nvD({
 "Tip of the day · {} of {}":"今日小贴士 · {}/{}",
 "Another tip":"换一个小贴士",
 "Do it now":"现在就做",
-"More inside":"里面还有更多"
+"More inside":"里面还有更多",
+"{} (1 palm), {}, {} (2 fists) and {} ({})":"{}（1 个手掌）、{}、{}（2 个拳头）和{}（{}）"
 });
