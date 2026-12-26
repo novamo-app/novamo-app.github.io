@@ -51,7 +51,7 @@
   document.addEventListener("DOMContentLoaded", picker);
   var css = document.createElement("style");
   css.textContent = ".nvl-top{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;flex:none}.nvl-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}.nvl-top:focus-within{outline:3px solid currentColor;outline-offset:1px}.nvl-sel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.nvl-set{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 12px;border:1px solid #1C2024;border-radius:12px;background:#fff;color:#1C2024;max-width:100%}" +
-    ":lang(zh) *,:lang(ja) *,:lang(ko) *,:lang(ar) *,:lang(hi) *,:lang(th) *{letter-spacing:0!important}:lang(ja) body,:lang(zh) body{line-break:strict}:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(th),:lang(ar)):is(.nvc-big,.nvs-w h2,.bl-head,.bl-l2,.tour-say h3){line-height:1.22!important}:lang(ko) body{word-break:keep-all}:lang(de) p{hyphens:auto}[dir=rtl] input[type=range],[dir=rtl] video,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] .nvs-frame,[dir=rtl] .nvc-ring,[dir=rtl] #nvcRing{direction:ltr}";
+    ":lang(zh) *,:lang(ja) *,:lang(ko) *,:lang(ar) *,:lang(hi) *,:lang(th) *{letter-spacing:0!important}:lang(ja) body,:lang(zh) body{line-break:strict}:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(th),:lang(ar)):is(.nvc-big,.nvs-w h2,.bl-head,.bl-l2,.tour-say h3){line-height:1.22!important}:lang(ko) body{word-break:keep-all}:lang(de) p{hyphens:auto}html[lang]:not(:lang(en)) .nvh2-l li{grid-template-columns:38px minmax(0,1.15fr) minmax(0,1fr)}html[lang]:not(:lang(en)) .nvh2-l li b{font-size:16px;line-height:1.2}html[lang]:not(:lang(en)) .nvh2-l li span{font-size:13px;line-height:1.2}@media(max-width:760px){html[lang]:not(:lang(en)) .nvh2-l{gap:6px}html[lang]:not(:lang(en)) .nvh2-l li{padding:6px 10px 6px 6px}html[lang]:not(:lang(en)) .nvh2:has(.nvh2-l) .nvh2-fig{width:min(56vw,26vh)}}[dir=rtl] input[type=range],[dir=rtl] video,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] .nvs-frame,[dir=rtl] .nvc-ring,[dir=rtl] #nvcRing{direction:ltr}";
   document.head.appendChild(css);
   if (pick === "en") return;
 
@@ -65,7 +65,7 @@
       var v = d[k]; if (!v) continue;
       if (k.charAt(0) === "=") { PH[k.slice(1)] = v.split("|"); if (k.indexOf("{}") > 0 && v.indexOf("|") > 0) PHP.push([new RegExp("^" + esc(n1(k.slice(1))).replace(/\\\{\\\}/g, "(.+?)") + "$"), v]); continue; }
       var k1 = n1(k); D[k1] = v; LOW[k1.toLowerCase()] = v;
-      if (k1.indexOf("{}") >= 0) { var lit = k1.replace(/\{\}/g, "").replace(/[^A-Za-z]/g, ""); if (lit.length >= 3) PAT.push([k1, v, lit.length, null]); }
+      if (k1.indexOf("{}") >= 0) { var lit = k1.replace(/\{\}/g, "").replace(/[^A-Za-z]/g, ""); if (lit.length >= 3 || k1 === "Hi, {}!") PAT.push([k1, v, lit.length, null]); }
     }
     for (k in d) if (k.charAt(0) !== "=" && d[k] && (v = bare(k1 = n1(k))) !== k1 && /[A-Za-z]{2}/.test(v) && !D[v]) { D[v] = bare(d[k]); if (!LOW[v.toLowerCase()]) LOW[v.toLowerCase()] = D[v]; }
     PAT.sort(function (a, b) { return b[2] - a[2]; });
@@ -126,7 +126,7 @@
   function text(n) { var v = n.nodeValue, h = EN.get(n); if (h && h.out === v) return; if (h) EN.delete(n); if (!/[A-Za-z]{2}/.test(v)) return; var r = t(v); if (r !== v) put(n, v, r); }
   function nodes(el) { var w = document.createTreeWalker(el, 4), a = [], n; while ((n = w.nextNode())) if (n.nodeValue.trim() && !SKIP[n.parentNode.nodeName]) a.push(n); return a; }
   // Sentences cut into pieces by <em>, <b> or word-by-word motion are translated whole ("=" entries), then shared over the pieces with "|".
-  var WHOLE = "h1,h2,h3,p,li,.ln,.nvs-w h2,label,summary,button,.note,blockquote,small", SPLIT = ".nvc-big .ln, .nvs-w h2";
+  var WHOLE = "h1,h2,h3,p,li,.ln,.nvs-w h2,label,summary,button,.note,blockquote,small", SPLIT = ".nvc-big .ln, .nvs-w h2, .nvh2-t, .nvh2-s";
   function whole(el) {
     if (el.childElementCount === 0 || el.childElementCount > 40) return;
     var ns = nodes(el); if (ns.length < 2 || ns.length > 60) return; if (ns.some(function (n) { return EN.has(n) && EN.get(n).out === n.nodeValue; })) return;
