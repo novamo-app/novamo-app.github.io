@@ -15829,7 +15829,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     // 12-25 fix (Yvonne's laptop screenshot): the reveal could stay stuck half-clipped, leaving the panel white. Always end it.
     if (pop) { z.classList.remove("nvc-pop"); void z.offsetWidth; z.classList.add("nvc-pop"); clearTimeout(NVC.popT); NVC.popT = setTimeout(function () { z.classList.remove("nvc-pop"); }, 800); }
     el.classList.toggle("zoomed", !!NVC.open);
-    if (!NVC.intro && S.nvcIntro !== d.tk && !S.tourPending && !document.body.classList.contains("touring") && !tourBlocked() && document.body.classList.contains("nvc-on") && !$("nvc").closest("[hidden]")) nvcIntro(d);
+    if (!NVC.intro && S.nvcIntro !== d.tk && !S.tourPending && !document.body.classList.contains("touring") && !document.documentElement.classList.contains("gated") && !document.querySelector(".move-modal:not([hidden])") && document.body.classList.contains("nvc-on")) nvcIntro(d);
   }
   function nvcOpen(k, node) {
     NVC.open = k || ""; NVC.hot = "";
@@ -15871,6 +15871,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var ov = document.createElement("div"); ov.className = "nvc-intro nvh2"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Hello from your coach"); ov.tabIndex = -1;
     ov.innerHTML = '<div class="nvc-prog">' + steps.map(function () { return '<i><s></s></i>'; }).join("") + '</div><div class="nvh2-in"><div class="nvh2-fig" aria-hidden="true"></div><div class="nvh2-say"><div class="nvh2-b" aria-live="polite"></div><div class="nvh2-foot"><span>Tap to go on</span><button class="nvc-skip" type="button">Skip</button></div></div></div>';
     document.body.appendChild(ov); NVC.intro = ov; var i = -1, T = 0, fk = "";
+    var W = setInterval(function () { if (!NVC.intro) return clearInterval(W); if (document.querySelector(".move-modal:not([hidden])") || S.tourPending || document.body.classList.contains("touring")) { replay = true; end(); } }, 300); // a sign-in box, a pop-up or the tour wins: the hello waits for later
     try { ov.focus({ preventScroll: true }); } catch (e) {}
     function words(s) { return s.split(/(<b>.*?<\/b>|\s+)/).filter(function (w) { return w && !/^\s+$/.test(w); }).map(function (w, j) { return '<span class="wd" style="transition-delay:' + (j * 60) + 'ms">' + w + '</span>'; }).join(" "); }
     function step() {
@@ -15886,7 +15887,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       if (!st.go) T = setTimeout(step, (RM ? 3400 : 2600) + (st.list ? list.length * 450 : 0));
     }
     function end(open) {
-      clearTimeout(T); if (!NVC.intro) return; NVC.intro = null;
+      clearTimeout(T); clearInterval(W); if (!NVC.intro) return; NVC.intro = null;
       if (!replay) { S.nvcIntro = d.tk; save(); }
       ov.classList.add("out"); setTimeout(function () { ov.remove(); }, 420);
       if (open && d.next) { try { nvcOpen(d.next); } catch (e) {} } else if (!RM) nvcShoot();
