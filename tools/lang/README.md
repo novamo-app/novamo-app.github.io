@@ -32,3 +32,9 @@ New words in a phrase that is put together on screen and not found by `todo.js` 
 - Food: keep Malaysian dishes (nasi lemak, roti, dhal, mee goreng) as names. Units stay metric.
 - Never add diet talk, shame or medical claims that the English doesn't have.
 - Lines about suicide, self-harm, danger or help phone numbers: translate with great care. Keep the numbers in the English and ADD the official, currently working helplines and emergency numbers for the main countries of your language. Check each on an official page with WebSearch first; if you cannot confirm a number, leave it out. Findahelpline.com follows the "Other countries:" text.
+
+## Arabic
+
+- Arabic reads from right to left. `nv-lang.js` sets `dir="rtl"` and mirrors every style rule of the app when the page loads, so write new CSS as usual with left and right. New sliders that use `scrollLeft` need `direction:ltr` on their container (see the end of the Arabic part), and new arrow or chevron icons their path in the same list.
+- Numbers change the noun: write the plural in the list ("{} دقائق") and `NOUN` in `nv-lang.js` picks the right form (5 دقائق, 20 دقيقة). A noun that is not in `NOUN` stays as written.
+- Digits stay 0-9, times are 12-hour with ص and م. Talk to the reader with the general masculine form.
