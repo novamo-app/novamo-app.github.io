@@ -523,6 +523,9 @@ body:not(.has-tabs) header.top.wrap { max-width: none; margin-inline: calc(50% -
 .nvg-chat { animation: ciIn .28s ease-out; } @media (prefers-reduced-motion: reduce) { .nvg-chat { animation: none; } }
 /* quiz Q4: the own-goal input may shrink so the card fits phones (tester 12-26) */
 #qCustom, .q-own-row > input { flex: 1 1 auto; min-width: 0; } .quiz-main, .quiz-main > .qcard, #qCard .q-own, #qCard .q-own-row { min-width: 0; max-width: 100%; }
+/* walk/run card: longer words (Spanish, German) wrap instead of pushing the card wider than a phone (tester 12-26) */
+.wk-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } @media (max-width: 760px) { .wk-card { grid-template-columns: minmax(0, 1fr); } }
+.wk-card > * { min-width: 0; } #wkPick { flex-wrap: wrap; overflow: visible; }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
