@@ -413,7 +413,7 @@ body.nvf .onb { background: rgba(246,247,241,.94); }
 body.nvf .mg-plan { background: repeating-linear-gradient(135deg, rgba(212,255,58,.9) 0 6px, rgba(212,255,58,.45) 6px 12px) !important; }
 #nvc .nvc-goc { margin: 4px 0 6px; } #nvc .nvc-goc .nvc-gob { width: 100%; justify-content: center; min-height: 52px; font-size: 1.02em; }
 body.nvf .res-coach { margin: 12px 0 4px; padding: 12px 14px; border-radius: 14px; background: #F6F7F1; box-shadow: inset 0 0 0 1px #DDDDE3; text-align: left; } body.nvf .res-coach b { display: block; font: 600 12px/1.2 "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #60646C; margin-bottom: 4px; } body.nvf .res-coach p { margin: 0; color: #1C2024; }
-@media (max-width: 899px) { #nvc.zoomed .nvc-say, #nvc.zoomed .nvc-goc { display: none; } }
+@media (max-width: 899px) { #nvc.zoomed .nvc-say, #nvc.zoomed .nvc-goc, #nvc.zoomed .nvb-row, #nvc.zoomed .nvb-pick { display: none; } }
 #nvc .nvc-t.nvc-meal, #nvc .nvc-t.nvc-better { grid-column: 1 / -1; } #nvc .nvc-t.nvc-meal .name { font-size: 1.15em; line-height: 1.25; } #nvc .nvc-t.nvc-meal .nvc-row { flex-wrap: wrap; }
 #nvc .nvc-better .nvc-list li { display: block; } #nvc .nvc-better mark { display: inline; background: #fff; color: #0B1220; padding: 0 5px; border-radius: 6px; font-weight: 700; }
 #nvc .nvc-t.nvc-fold, #nvc .nvc-t.nvc-help { grid-column: 1 / -1; } #nvc .nvc-t.nvc-fold { min-height: 0; display: block; } #nvc .nvc-fold > summary { cursor: pointer; align-items: center; list-style: none; display: flex; justify-content: space-between; } #nvc .nvc-fold > summary::-webkit-details-marker { display: none; } #nvc .nvc-fold > summary::after { content: "+"; font-size: 16px; } #nvc .nvc-fold[open] > summary::after { content: "–"; } #nvc .nvc-fold[open] > summary { margin-bottom: 8px; } #nvc .nvc-help .nvc-row { flex-wrap: wrap; gap: 8px; } #nvc .nvc-help .nvc-row .nvc-btn { flex: 1 1 auto; width: auto; }
@@ -494,13 +494,13 @@ body:not(.has-tabs) header.top.wrap { max-width: none; margin-inline: calc(50% -
 .tour-card .tour-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .tour-card .tour-chips .pick { min-height: 36px; padding: 0 12px; }
 /* the little coach on Home (nvb-) */
 .nvb-row { display: flex; align-items: center; gap: 12px; }
-.nvb { flex: 0 0 auto; width: 52px; height: 78px; } .nvb-s { width: 52px; height: 78px; overflow: visible; display: block; }
-.nvb-s .nvb-a1 { transform-origin: 32px 31px; transform-box: view-box; } .nvb-s .nvb-a2 { transform-origin: 32px 31px; transform-box: view-box; }
-.nvb-s.morning .nvb-a1 { animation: nvbWave 1s ease-in-out 3; }
-.nvb-s.back .nvb-b { animation: nvbHop .6s ease-in-out 4; } .nvb-s.back .nvb-a1 { animation: nvbWave .6s ease-in-out 4; } .nvb-s.back .nvb-a2 { animation: nvbWave2 .6s ease-in-out 4; }
-.nvb-s.yay .nvb-b { animation: nvbHop .5s ease-in-out 6; } .nvb-s.yay .nvb-cf { animation: nvbCf 1.2s ease-out 3; }
-.nvb-s.night .nvb-st { transform-origin: 32px 31px; transform-box: view-box; animation: nvbStretch 3.2s ease-in-out infinite; } .nvb-s.night .nvb-z { animation: nvbZ 2.4s ease-in-out infinite; }
-.nvb-s.idle .nvb-b { transform-origin: 32px 86px; transform-box: view-box; animation: nvbIdle 3.6s ease-in-out infinite; }
+.nvb { flex: 0 0 auto; width: 52px; height: 78px; } .nvb-svg { width: 52px; height: 78px; overflow: visible; display: block; }
+.nvb-svg .nvb-a1 { transform-origin: 32px 31px; transform-box: view-box; } .nvb-svg .nvb-a2 { transform-origin: 32px 31px; transform-box: view-box; }
+.nvb-svg.morning .nvb-a1 { animation: nvbWave 1s ease-in-out 3; }
+.nvb-svg.back .nvb-b { animation: nvbHop .6s ease-in-out 4; } .nvb-svg.back .nvb-a1 { animation: nvbWave .6s ease-in-out 4; } .nvb-svg.back .nvb-a2 { animation: nvbWave2 .6s ease-in-out 4; }
+.nvb-svg.yay .nvb-b { animation: nvbHop .5s ease-in-out 6; } .nvb-svg.yay .nvb-cf { animation: nvbCf 1.2s ease-out 3; }
+.nvb-svg.night .nvb-st { transform-origin: 32px 31px; transform-box: view-box; animation: nvbStretch 3.2s ease-in-out infinite; } .nvb-svg.night .nvb-z { animation: nvbZ 2.4s ease-in-out infinite; }
+.nvb-svg.idle .nvb-b { transform-origin: 32px 86px; transform-box: view-box; animation: nvbIdle 3.6s ease-in-out infinite; }
 @keyframes nvbWave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-22deg); } 75% { transform: rotate(14deg); } }
 @keyframes nvbWave2 { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(22deg); } 75% { transform: rotate(-14deg); } }
 @keyframes nvbHop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
@@ -508,16 +508,19 @@ body:not(.has-tabs) header.top.wrap { max-width: none; margin-inline: calc(50% -
 @keyframes nvbStretch { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.12) rotate(-4deg); } }
 @keyframes nvbZ { 0% { opacity: 0; transform: translate(0, 4px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translate(4px, -6px); } }
 @keyframes nvbIdle { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(2deg); } }
-@media (prefers-reduced-motion: reduce) { .nvb-s *, .nvb-s .nvb-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .nvb-svg *, .nvb-svg .nvb-b { animation: none !important; } }
 /* coach outfit colour picker (tap the little coach) */
 #nvc button.nvb { padding: 0; border-radius: 14px; }
 .nvb-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px 0 4px; padding: 10px 12px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px #DDDDE3; }
 .nvb-pick[hidden] { display: none; }
 .nvb-pl { font: 600 13px/1.2 "Space Grotesk", system-ui, sans-serif; color: #1C2024; }
-.nvb-dots { display: flex; flex-wrap: wrap; gap: 7px; }
-#nvc .nvb-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #1C2024; padding: 0; }
+.nvb-dots { display: grid; grid-template-columns: repeat(5, 38px); gap: 10px; }
+#nvc .nvb-dot { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #1C2024; padding: 0; }
 #nvc .nvb-dot.on { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #1C2024; }
 #nvc .nvb-dot.none { background: repeating-linear-gradient(45deg, #fff 0 4px, #DDDDE3 4px 8px); }
+.nvg-chat .nvg-q { font-size: 19px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; margin: 4px 0 12px; }
+.nvg-chat .nvg-said { margin: 2px 0 8px; padding: 8px 12px; border-radius: 14px 14px 14px 4px; background: rgba(212,255,58,.35); width: fit-content; max-width: 100%; }
+.nvg-chat { animation: ciIn .28s ease-out; } @media (prefers-reduced-motion: reduce) { .nvg-chat { animation: none; } }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -15286,12 +15289,27 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // routine (plan step 11): wake-up time + sleep goal = bedtime; 30 minutes before it, phone away and wind down
   function nvgBed() { var w = null; try { w = wdPlan(); } catch (e) {} if (!w) return null; var f = function (m) { m = ((m % 1440) + 1440) % 1440; var h = Math.floor(m / 60), mi = m % 60, ap = h >= 12 ? "pm" : "am"; return (h % 12 || 12) + ":" + (mi < 10 ? "0" : "") + mi + " " + ap; }; return { bed: f(w.bed), wind: f(w.start), sl: w.hrs }; } // one bedtime plan: the Wind down plan (S.wind)
   function nvgLabel(a, v) { var r = NVG.filter(function (x) { return x[0] === a; })[0]; if (!r) return ""; var o = r[2].filter(function (x) { return x[0] === v; })[0]; return o ? o[1] : ""; }
+  // 12-25 Yvonne: "apply the same logic (as the check-in chat) to many things". With no goal set yet, My goals is a chat:
+  // the coach asks one area at a time, the teen taps an answer or skips, and the coach says it back. NVC.gq = question number or "done".
+  var NVG_Q = { sleep: "Let's start with sleep. How many hours do you want each night?", mood: "Now your mind. Which one sounds easy to do?", skill: "Fun one! Pick a skill to work towards.", school: "Last one. What would help your school days?" };
+  var NVG_SAY = { sleep: "Sleep is when your muscles grow. Good pick.", mood: "Small and daily works best.", skill: "Love it. We'll get there step by step.", school: "Smart. Your brain likes breaks too." };
+  function nvgHas(G) { return !!(G.sleep || G.mood || G.skill || G.school); }
+  function nvgChat(G) {
+    var i = NVC.gq, r = NVG[i], prev = i > 0 ? NVG[i - 1] : null, said = "";
+    if (prev && G[prev[0]]) said = '<p class="nvg-said">' + esc(nvgLabel(prev[0], G[prev[0]])) + '. ' + NVG_SAY[prev[0]] + '</p>';
+    return '<div class="nvc-t w nvg-chat"><div class="lab">My goals · ' + (i + 1) + ' of ' + NVG.length + '</div>' + said + '<p class="nvg-q">' + NVG_Q[r[0]] + '</p><div class="nvg-row">' +
+      r[2].map(function (o) { var on = G[r[0]] === o[0]; return '<button type="button" class="nvg-ch' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-nvc-do="gq:' + r[0] + ':' + o[0] + '">' + o[1] + '</button>'; }).join("") +
+      '</div>' + nvcBtn(i ? "Skip this one" : "Not now", "gq:skip", "gh") + '</div>';
+  }
   function nvgPanel() {
     var G = nvgGet();
-    return NVG.map(function (r) { return '<div class="nvc-t w"><div class="lab">' + r[1] + (G[r[0]] ? ' <span class="nvc-tag">Set</span>' : "") + '</div><div class="nvg-row">' + r[2].map(function (o) { var on = G[r[0]] === o[0]; return '<button type="button" class="nvg-ch' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-nvc-do="g:' + r[0] + ':' + o[0] + '">' + o[1] + '</button>'; }).join("") + '</div>' +
+    if (typeof NVC.gq !== "number" && NVC.gq !== "done" && !nvgHas(G)) NVC.gq = 0;
+    if (typeof NVC.gq === "number" && NVC.gq < NVG.length) return nvgChat(G);
+    var top = NVC.gq === "done" ? '<div class="nvc-t w nvg-chat"><div class="lab">All set</div><p class="nvg-q">' + (nvgHas(G) ? "Done! I'll check on these with you in Your week. Tap any goal below to change it." : "No problem. Come back any time and we'll pick one together.") + '</p></div>' : "";
+    return top + NVG.map(function (r) { return '<div class="nvc-t w"><div class="lab">' + r[1] + (G[r[0]] ? ' <span class="nvc-tag">Set</span>' : "") + '</div><div class="nvg-row">' + r[2].map(function (o) { var on = G[r[0]] === o[0]; return '<button type="button" class="nvg-ch' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-nvc-do="g:' + r[0] + ':' + o[0] + '">' + o[1] + '</button>'; }).join("") + '</div>' +
       (r[0] === "sleep" ? (nvgBed() ? '<p>Bedtime plan: in bed by <b>' + nvgBed().bed + '</b>, wind down at ' + nvgBed().wind + '.</p>' : "") + nvcBtn(nvgBed() ? "Change bedtime plan" : "Set my bedtime plan", "wind", "gh", "moon") : "") +
       (r[0] === "skill" && G.skill ? (G.skillDone && G.skillDone[G.skill] ? '<p>You did it on ' + new Date(G.skillDone[G.skill] + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" }) + '. Pick the next one when you\'re ready.</p>' : nvcBtn("I did it!", "gdone", "gh", "check")) : "") + '</div>'; }).join("") +
-      '<div class="nvc-t w"><div class="lab">How it works</div><p>Pick one small goal for each part of your life, or just one. Tap again to clear it. Your workout days come from your quiz. Your week shows how you did.</p></div>';
+      '<div class="nvc-t w"><div class="lab">How it works</div><p>Pick one small goal for each part of your life, or just one. Tap again to clear it. Your workout days come from your quiz. Your week shows how you did.</p>' + nvcBtn("Pick them with me again", "gq:again", "gh") + '</div>';
   }
   function nvgWeek(a) { // lines for the week panel
     var G = nvgGet(), L = [];
@@ -15746,7 +15764,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       night: '<g class="nvb-st"><path d="M32 31 L20 12 L22 5"/><path d="M32 31 L44 12 L42 5"/></g>',
       idle: '<path d="M32 31 L19 48 L17 55"/><path d="M32 31 L45 48 L47 55"/>' }[m];
     var face = m === "night" ? '<ellipse cx="32" cy="16.5" rx="2.4" ry="3" fill="#1C2024"/>' : '<path d="M28 15.5 Q32 19.5 36 15.5" fill="none" stroke="#1C2024" stroke-width="2" stroke-linecap="round"/>';
-    return '<svg class="nvb-s ' + m + '" viewBox="0 0 64 96"><circle cx="32" cy="50" r="40" fill="' + col + '" fill-opacity=".28"/><g class="nvb-b"><g fill="none" stroke="#1C2024" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 24 V58"/><path d="M32 58 L23 86 L18 87"/><path d="M32 58 L41 86 L46 87"/>' + A + '</g>' + nvbTeeSvg() + '<circle cx="32" cy="14" r="9" fill="' + col + '" stroke="#1C2024" stroke-width="4"/>' + face + '</g>' +
+    return '<svg class="nvb-svg ' + m + '" viewBox="0 0 64 96"><circle cx="32" cy="50" r="40" fill="' + col + '" fill-opacity=".28"/><g class="nvb-b"><g fill="none" stroke="#1C2024" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 24 V58"/><path d="M32 58 L23 86 L18 87"/><path d="M32 58 L41 86 L46 87"/>' + A + '</g>' + nvbTeeSvg() + '<circle cx="32" cy="14" r="9" fill="' + col + '" stroke="#1C2024" stroke-width="4"/>' + face + '</g>' +
       (m === "night" ? '<text class="nvb-z" x="48" y="12" font-size="11" font-weight="800" fill="#1C2024">z</text>' : m === "yay" ? '<g class="nvb-cf"><rect x="6" y="20" width="4" height="4" fill="#1C2024"/><rect x="54" y="16" width="4" height="4" fill="' + col + '" stroke="#1C2024"/><rect x="10" y="4" width="4" height="4" fill="' + col + '" stroke="#1C2024"/><rect x="50" y="34" width="4" height="4" fill="#1C2024"/></g>' : '') + '</svg>';
   }
   function nvbPaint(d) {
@@ -15993,7 +16011,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (NVC.skipClick && Date.now() - NVC.skipClick < 400) return;
     if (t.hasAttribute("data-nvc")) return nvcOpen(t.getAttribute("data-nvc"), t);
     if (t.hasAttribute("data-nvc-open")) return nvcOpen(t.getAttribute("data-nvc-open") || "all", t);
-    if (t.hasAttribute("data-nvc-back")) { NVC.open = ""; nvcPaint(); var n = document.querySelector("#nvcRing .nvc-node.next") || document.querySelector("#nvcRing .nvc-node"); if (n) try { n.focus({ preventScroll: true }); } catch (er) {} return; }
+    if (t.hasAttribute("data-nvc-back")) { NVC.open = ""; if (NVC.gq === "done") NVC.gq = undefined; nvcPaint(); var n = document.querySelector("#nvcRing .nvc-node.next") || document.querySelector("#nvcRing .nvc-node"); if (n) try { n.focus({ preventScroll: true }); } catch (er) {} return; }
     if (t.hasAttribute("data-nvc-q")) return nvcChat(t.getAttribute("data-nvc-q"));
     if (t.hasAttribute("data-nvc-replay")) { if (!NVC.intro) nvcIntro(nvcData(), true); return; }
     var a = t.getAttribute("data-nvc-do");
@@ -16022,6 +16040,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "big") { S.big = todayKey(); save(); toast("Logged. One big meal doesn't undo your week."); nvcPaint(); }
     else if (a === "kind") { NVK_I++; nvcPaint(); }
     else if (a && a.indexOf("g:") === 0) { var gp = a.split(":"); S.nvg = S.nvg || {}; if (S.nvg[gp[1]] === gp[2]) delete S.nvg[gp[1]]; else { S.nvg[gp[1]] = gp[2]; if (gp[1] === "sleep") { try { if (wdRange().indexOf(+gp[2]) >= 0) { S.wind = S.wind || {}; S.wind.hrs = +gp[2]; } } catch (er) {} } } save(); nvcPaint(); }
+    else if (a && a.indexOf("gq:") === 0) { var gq = a.split(":");
+      if (gq[1] === "again") NVC.gq = 0;
+      else if (gq[1] === "skip") NVC.gq = (typeof NVC.gq === "number" && NVC.gq > 0) ? NVC.gq + 1 : "done";
+      else { S.nvg = S.nvg || {}; S.nvg[gq[1]] = gq[2]; if (gq[1] === "sleep") { try { if (wdRange().indexOf(+gq[2]) >= 0) { S.wind = S.wind || {}; S.wind.hrs = +gq[2]; } } catch (er) {} } save(); NVC.gq = (+NVC.gq || 0) + 1; }
+      if (typeof NVC.gq === "number" && NVC.gq >= NVG.length) NVC.gq = "done";
+      nvcPaint(); var q = document.querySelector("#nvc .nvg-chat"); if (q) try { q.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (er) {} }
     else if (a === "gdone") { S.nvg = S.nvg || {}; S.nvg.skillDone = S.nvg.skillDone || {}; S.nvg.skillDone[S.nvg.skill] = todayKey(); save(); toast("You did it! That's a real win."); nvcPaint(); }
     else if (a === "gopen") nvcOpen("goals");
     else if (a === "dopen") nvcOpen("day");
