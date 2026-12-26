@@ -453,3 +453,25 @@ happier
 {} things
 second
 seconds
+Hi {}! Now give me a name!
+{} here. I listened to your answers
+=Your {} plan
+of {} cups · {} ml
+of {} glasses · {} ml
+By MadFit (Maddie Lymburner)
+By Pamela Reif
+By The Body Coach TV (Joe Wicks)
+By Yoga With Adriene
+optional
+legs + butt
+I ate my breakfast
+I ate my lunch
+I ate my snack
+I ate my dinner
+soy milk
+fruit
+crackers
+2 eggs
+Wholemeal toast
+Milk or yogurt
+peanut butter toast

@@ -51,32 +51,35 @@
   document.addEventListener("DOMContentLoaded", picker);
   var css = document.createElement("style");
   css.textContent = ".nvl-top{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;flex:none}.nvl-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}.nvl-top:focus-within{outline:3px solid currentColor;outline-offset:1px}.nvl-sel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.nvl-set{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 12px;border:1px solid #1C2024;border-radius:12px;background:#fff;color:#1C2024;max-width:100%}" +
-    ":lang(zh) *,:lang(ja) *,:lang(ko) *,:lang(ar) *,:lang(hi) *,:lang(th) *{letter-spacing:0!important}:lang(ja) body,:lang(zh) body{line-break:strict}:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(th),:lang(ar)):is(.nvc-big,.nvs-w h2,.bl-head,.bl-l2){line-height:1.22!important}:lang(ko) body{word-break:keep-all}:lang(de) p{hyphens:auto}[dir=rtl] input[type=range],[dir=rtl] video,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] .nvs-frame,[dir=rtl] .nvc-ring,[dir=rtl] #nvcRing{direction:ltr}";
+    ":lang(zh) *,:lang(ja) *,:lang(ko) *,:lang(ar) *,:lang(hi) *,:lang(th) *{letter-spacing:0!important}:lang(ja) body,:lang(zh) body{line-break:strict}:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(th),:lang(ar)):is(.nvc-big,.nvs-w h2,.bl-head,.bl-l2,.tour-say h3){line-height:1.22!important}:lang(ko) body{word-break:keep-all}:lang(de) p{hyphens:auto}[dir=rtl] input[type=range],[dir=rtl] video,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] .nvs-frame,[dir=rtl] .nvc-ring,[dir=rtl] #nvcRing{direction:ltr}";
   document.head.appendChild(css);
   if (pick === "en") return;
 
   // ---------- word lookup ----------
-  var L = LANGS.filter(function (l) { return l[0] === pick; })[0], D = {}, LOW = {}, PAT = [], PH = {}, OUT = new Set(), MEMO = new Map(), MISS = window.__nvMiss = new Set();
+  var L = LANGS.filter(function (l) { return l[0] === pick; })[0], D = {}, LOW = {}, PAT = [], PH = {}, PHP = [], OUT = new Set(), REV = new Map(), MEMO = new Map(), MISS = window.__nvMiss = new Set();
   function n1(s) { return s.replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").replace(/\b(cat) and cow\b/gi, "$1-cow").trim(); } // "cat and cow" is one move, not a list
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function bare(s) { return s.replace(/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D]+ ?/gu, "").trim(); } // the app takes emoji out of some texts, so every phrase is also known without them
   window.__nvD = function (d) {
     for (var k in d) {
       var v = d[k]; if (!v) continue;
-      if (k.charAt(0) === "=") { PH[k.slice(1)] = v.split("|"); continue; }
+      if (k.charAt(0) === "=") { PH[k.slice(1)] = v.split("|"); if (k.indexOf("{}") > 0 && v.indexOf("|") > 0) PHP.push([new RegExp("^" + esc(n1(k.slice(1))).replace(/\\\{\\\}/g, "(.+?)") + "$"), v]); continue; }
       var k1 = n1(k); D[k1] = v; LOW[k1.toLowerCase()] = v;
       if (k1.indexOf("{}") >= 0) { var lit = k1.replace(/\{\}/g, "").replace(/[^A-Za-z]/g, ""); if (lit.length >= 3) PAT.push([k1, v, lit.length, null]); }
     }
+    for (k in d) if (k.charAt(0) !== "=" && d[k] && (v = bare(k1 = n1(k))) !== k1 && /[A-Za-z]{2}/.test(v) && !D[v]) { D[v] = bare(d[k]); if (!LOW[v.toLowerCase()]) LOW[v.toLowerCase()] = D[v]; }
     PAT.sort(function (a, b) { return b[2] - a[2]; });
   };
   function fill(v, a) { var i = 0; return v.replace(/\{(\d?)\}/g, function (_, n) { var x = a[n ? n - 1 : i++]; return x == null ? "" : x; }); }
   function pat(s, weak) {
     for (var i = 0; i < PAT.length; i++) {
       var p = PAT[i]; if (p[2] > s.length || p[2] < 8 && (!weak || s.length > 60 || /, |: /.test(s) && !/, |: /.test(p[0]))) continue; // a short pattern ("{} min") is too weak for a long text or a list
-      if (!p[3]) p[3] = new RegExp("^" + p[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\{\\\}/g, "(.*?)") + "$");
+      if (!p[3]) p[3] = new RegExp("^" + esc(p[0]).replace(/\\\{\\\}/g, "(.*?)") + "$");
       var m = p[3].exec(s); if (m) return fill(p[1], m.slice(1).map(function (x) { return /^e?s$/.test(x || "") ? "" : /^\d+(st|nd|rd|th)$/.test(x || "") ? parseInt(x, 10) : x && /[A-Za-z]{2}/.test(x) ? t(x) : x; })); // English plural "s" and "50th" have no place in other languages
     }
     return "";
   }
-  var CUT = [/(?<=[.!?…]["”']?)\s+(?=\S)/, /(?<=:) /, / (?=[·|•→])|(?<=[·|•→]) /, /(?<=,) /];
+  var CUT = [/(?<=[.!?…]["”']?)\s+(?=\S)/, /(?<=:) /, / (?=[·|•→+])|(?<=[·|•→+]) /, /(?<=,) /];
   function known2(s) { var n = []; return D[s] || LOW[s.toLowerCase()] || (n = [], s = s.replace(/\d+(?:[.,:]\d+)*/g, function (x) { n.push(x); return "{}"; }), n.length && D[s] ? fill(D[s], n) : ""); }
   function look(s, deep) {
     if (D[s]) return D[s];
@@ -104,14 +107,14 @@
     }
     return pat(s, 1);
   }
-  var OWN = { zh: /\p{Script=Han}/u, "zh-hant": /\p{Script=Han}/u, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko: /\p{Script=Hangul}/u, hi: /\p{Script=Devanagari}/u, ar: /\p{Script=Arabic}/u, th: /\p{Script=Thai}/u }[pick]; // already in this language
+  var OWN = { zh: /\p{Script=Han}/u, "zh-hant": /\p{Script=Han}/u, ja: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko: /\p{Script=Hangul}/u, hi: /\p{Script=Devanagari}/u, ar: /\p{Script=Arabic}/u, th: /\p{Script=Thai}/u }[pick]; // already in this language (a name typed in it can still sit in an English sentence: "小星, your coach")
   function t(s) {
-    if (typeof s !== "string" || !/[A-Za-z]{2}/.test(s) || OWN && OWN.test(s)) return s;
+    if (typeof s !== "string" || !/[A-Za-z]{2}/.test(s) || OWN && OWN.test(s) && !/[a-z]{3}/.test(s)) return s;
     var k = n1(s); if (window.__nvSeen) window.__nvSeen.add(k); if (MEMO.has(k)) { var h = MEMO.get(k); return h ? s.match(/^\s*/)[0] + h + s.match(/\s*$/)[0] : s; }
     if (OUT.has(k)) return s;
-    var r = ""; try { r = look(k); } catch (e) {}
+    var r = ""; try { r = OWN && OWN.test(k) ? pat(k) : look(k); } catch (e) {}
     if (MEMO.size > 8000) MEMO.clear();
-    MEMO.set(k, r); if (!r) { MISS.add(k); return s; } OUT.add(n1(r));
+    MEMO.set(k, r); if (!r) { MISS.add(k); return s; } OUT.add(n1(r)); REV.set(n1(r), k);
     return s.match(/^\s*/)[0] + r + s.match(/\s*$/)[0];
   }
 
@@ -127,7 +130,8 @@
     if (el.childElementCount === 0 || el.childElementCount > 40) return;
     var ns = nodes(el); if (ns.length < 2 || ns.length > 60) return; if (ns.some(function (n) { return EN.has(n) && EN.get(n).out === n.nodeValue; })) return;
     var raw = n1(ns.map(function (n) { return n.nodeValue; }).join(el.matches(SPLIT) ? " " : "")); if (raw.length > 400 || !/[A-Za-z]{2}/.test(raw)) return;
-    var p = PH[raw]; if (!p && el.matches(SPLIT)) { var r = t(raw); if (r !== raw) p = [r]; }
+    var p = PH[raw]; PHP.some(function (x) { var m = !p && x[0].exec(raw); if (m) p = fill(x[1], m.slice(1).map(t)).split("|"); return p; }); // "Your <b>Get stronger</b> plan"
+    if (!p && el.matches(SPLIT)) { var r = t(raw); if (r !== raw) p = [r]; }
     if (p) ns.forEach(function (n, i) { put(n, n.nodeValue, i < p.length ? (i === ns.length - 1 ? p.slice(i).join("") : p[i]) : ""); });
   }
   function attrs(el) { for (var i = 0; i < 4; i++) { var a = ATT[i], v = el.getAttribute(a); if (v && /[A-Za-z]{2}/.test(v)) { var r = t(v); if (r !== v) el.setAttribute(a, r); } } }
@@ -154,7 +158,7 @@
       if (this.nodeType !== 1) return d.get.call(this);
       var ns = nodes(this), any = ns.some(function (n) { return EN.has(n); }); if (!any) return d.get.call(this);
       if (name === "textContent") { var w = document.createTreeWalker(this, 4), o = "", n; while ((n = w.nextNode())) { var h = EN.get(n); o += h && h.out === n.nodeValue ? h.en : n.nodeValue; } return o; }
-      return ns.filter(function (n) { return n.parentNode.getClientRects().length; }).map(function (n) { var h = EN.get(n); return (h && h.out === n.nodeValue ? h.en : n.nodeValue).trim(); }).join("\n");
+      return ns.filter(function (n) { return n.parentNode.getClientRects().length; }).map(function (n) { var h = EN.get(n); return (h && h.out === n.nodeValue ? h.en : REV.get(n1(n.nodeValue)) || n.nodeValue).trim(); }).join("\n"); // REV: a title that lost its emoji after it was translated
     } });
   }
   patch(Node.prototype, "textContent"); patch(HTMLElement.prototype, "innerText");
