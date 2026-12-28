@@ -16952,5 +16952,19 @@ body.nvf #nvc [data-nvc="water"], body.nvf #nvc [data-part="water"] { --rt: #121
 body.nvf #nvc [data-nvc="calm"], body.nvf #nvc [data-part="calm"] { --rt: #121212; }
 body.nvf #nvc [data-nvc="sleep"], body.nvf #nvc [data-part="sleep"] { --rt: #fff; }
 body.nvf #nvc [data-nvc="coach"], body.nvf #nvc [data-part="coach"] { --rt: #fff; }
+/* 12-28 palette rules (Yvonne's article): 1 primary (lime #D4FF3A, buttons), 1 secondary (coral #FF5E5B, accents and glow), part colours only as small accents,
+   a dark link colour, two SOLID greys (never see-through text), a soft black, pure white. */
+body.nvf { --nk: #16181D; --nk2: #5B6270; --ng3: #8A909B; --nlink: #4B2FC9; }
+body.nvf #nvc, body.nvf .nvh2 { color: #16181D; }
+body.nvf #nvc .lab, body.nvf #nvc .nvc-t .lab, body.nvf #nvc .nvc-t p, body.nvf #nvc .nvc-t small, body.nvf #nvc .nvc-hint, body.nvf #nvc .nvc-who, body.nvf #nvc .nvst i, body.nvf #nvcRing .nvc-node em { opacity: 1 !important; }
+body.nvf #nvc .nvc-t .lab, body.nvf #nvc .nvst i, body.nvf #nvc .nvdf-l b { color: #5B6270 !important; }
+body.nvf #nvc .nvc-t p, body.nvf #nvc .nvc-t .sub { color: #3A3F47; }
+body.nvf #nvc .nvc-t small, body.nvf #nvc .nvc-hint { color: #6B7280; }
+body.nvf #nvc .nvc-t.dark .lab, body.nvf #nvc .nvc-t.dark small { color: #B4BAC4 !important; }
+body.nvf #nvc .nvc-t.dark p { color: #D7DBE0; }
+body.nvf #nvc a, body.nvf #nvc .linkish, body.nvf #nvc button.lnk, body.nvf .nvh2 a { color: var(--nlink) !important; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+body.nvf #nvc .nvc-btn:not(.gh) { background: #D4FF3A !important; color: #16181D !important; }
+body.nvf #nvc .nvc-t.dark .nvc-btn.gh { color: #FFFFFF !important; }
+html body.nvf #nvc #nvcHQ, html body.nvf #nvc #nvcHQ:focus { border: 0 !important; box-shadow: none !important; background: transparent !important; outline: 0 !important; padding: 8px 0 !important; }
 </style>
 </body></html>
