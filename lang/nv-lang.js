@@ -67,6 +67,7 @@
       if (k1.indexOf("{}") >= 0) { var lit = k1.replace(/\{\}/g, "").replace(/[^A-Za-z]/g, ""); if (lit.length >= 3 || k1 === "Hi, {}!") PAT.push([k1, v, lit.length, null]); }
     }
     for (k in d) if (k.charAt(0) !== "=" && d[k] && (v = bare(k1 = n1(k))) !== k1 && /[A-Za-z]{2}/.test(v) && !D[v]) { D[v] = bare(d[k]); if (!LOW[v.toLowerCase()]) LOW[v.toLowerCase()] = D[v]; }
+    if (d["Back (body)"]) { NAVBACK = d.Back; D.Back = LOW.back = d["Back (body)"]; }
     PAT.sort(function (a, b) { return b[2] - a[2]; });
   };
   function fill(v, a) { var i = 0; return v.replace(/\{(\d?)\}/g, function (_, n) { var x = a[n ? n - 1 : i++]; return x == null ? "" : x; }); }
@@ -139,7 +140,13 @@
   var EN = new WeakMap(), ATT = ["placeholder", "aria-label", "title", "alt"], SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
   function off(el) { return !el || SKIP[el.nodeName] || (el.closest && el.closest("[data-nolang],.nvc-msg.u,[contenteditable=true]")); }
   function put(n, en, out) { EN.set(n, { en: en, out: out }); if (n.nodeValue !== out) n.nodeValue = out; }
-  function text(n) { var v = n.nodeValue, h = EN.get(n); if (h && h.out === v) return; if (h) EN.delete(n); if (NRE && /^[\s→←➜]+$/.test(v)) return put(n, v, arab(v)); if (NRE && /^[\d.,:\s\/+()]*\d ?[hdmL](?![A-Za-z])/i.test(v)) return put(n, v, v.replace(/(\d) ?([hdmL])(?![A-Za-z])/gi, function (_, x, u) { return x + " " + { h: "س", d: "ي", m: "د", l: "لتر" }[u.toLowerCase()]; })); if (!/[A-Za-z]{2}/.test(v)) return; var r = t(v); if (r !== v) put(n, v, NRE ? after(n, r) : r); }
+  // One English word, two meanings: "Back" is the go-back button only in a plain button, everywhere else (body part chips, "Back day") it is the body part. "Set" in a small tag means "already set".
+  var NAVBACK = "", BODY = "[data-pt],[data-lq-pt],[data-mis-p],[data-ez-p],[data-care-ez]";
+  function two(n, v) {
+    var m = /^(\s*[‹←<]?\s*)(Back|Set)(\s*)$/.exec(v), e = n.parentNode; if (!m || !e || !e.closest) return "";
+    var r = m[2] === "Set" ? e.matches(".nvc-tag") && D["Set (done)"] : e.closest("button,a") && !e.closest(BODY) && NAVBACK; return r ? m[1] + r + m[3] : "";
+  }
+  function text(n) { var v = n.nodeValue, h = EN.get(n); if (h && h.out === v) return; if (h) EN.delete(n); if (NRE && /^[\s→←➜]+$/.test(v)) return put(n, v, arab(v)); if (NRE && /^[\d.,:\s\/+()]*\d ?[hdmL](?![A-Za-z])/i.test(v)) return put(n, v, v.replace(/(\d) ?([hdmL])(?![A-Za-z])/gi, function (_, x, u) { return x + " " + { h: "س", d: "ي", m: "د", l: "لتر" }[u.toLowerCase()]; })); if (!/[A-Za-z]{2}/.test(v)) return; var r = two(n, v) || t(v); if (r !== v) put(n, v, NRE ? after(n, r) : r); }
   function after(n, r) { // "42" and "days" in two boxes: the word still has to fit the number
     var w = /^\s*([\p{L}\p{M}]+)/u.exec(r); if (!w || !NOUN[w[1]]) return r;
     var b = n.previousSibling || n.parentNode.previousSibling, m = b && /(?:^|\D)(\d[\d.,]*)\s*$/.exec(b.textContent || ""); if (!m) return r;
@@ -156,7 +163,7 @@
     if (!p && el.matches(SPLIT)) { var r = t(raw); if (r !== raw) p = [r]; }
     if (p) ns.forEach(function (n, i) { put(n, n.nodeValue, i < p.length ? (i === ns.length - 1 ? p.slice(i).join("") : p[i]) : ""); });
   }
-  function attrs(el) { for (var i = 0; i < 4; i++) { var a = ATT[i], v = el.getAttribute(a); if (v && /[A-Za-z]{2}/.test(v)) { var r = t(v); if (r !== v) el.setAttribute(a, r); } } }
+  function attrs(el) { for (var i = 0; i < 4; i++) { var a = ATT[i], v = el.getAttribute(a); if (v && /[A-Za-z]{2}/.test(v)) { var r = v === "Back" && NAVBACK || t(v); if (r !== v) el.setAttribute(a, r); } } }
   function tree(el) {
     if (el.nodeType === 3) { if (!off(el.parentNode)) text(el); return; }
     if (el.nodeType !== 1 || off(el)) return;

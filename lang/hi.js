@@ -7763,5 +7763,15 @@ __nvD({
 "=Now she passes it on .":"अब|वह|इसे||आगे बढ़ाती है|।",
 "=Hi. No judging, just you.":"हाय। |कोई जज नहीं करेगा|, बस तुम।",
 "=Don't feel like moving?":"|मूव करने| का मन नहीं?",
-"=One girl. One phone. One year.":"एक लड़की। एक फ़ोन। |एक साल।"
+"=One girl. One phone. One year.":"एक लड़की। एक फ़ोन। |एक साल।",
+"Chat":"चैट",
+"Chat with your coach...":"अपने कोच से बात करो...",
+"Chat with your coach":"अपने कोच से बात करो",
+"Back (body)":"पीठ",
+"Set (done)":"सेट है",
+"Back day":"पीठ का दिन",
+"Glutes day":"ग्लूट्स का दिन",
+"Arms day":"बाँहों का दिन",
+"Shoulders day":"कंधों का दिन",
+"Legs day":"पैरों का दिन"
 });

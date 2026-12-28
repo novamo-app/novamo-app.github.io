@@ -7786,5 +7786,10 @@ __nvD({
 "=Now she passes it on .":"現在，|她把它|||傳下去|。",
 "=Hi. No judging, just you.":"嗨。|沒有評判|，只有你。",
 "=Don't feel like moving?":"不想|動|？",
-"=One girl. One phone. One year.":"一個女孩，一部手機，|一年時間。"
+"=One girl. One phone. One year.":"一個女孩，一部手機，|一年時間。",
+"Chat":"聊天",
+"Chat with your coach...":"和教練聊聊...",
+"Chat with your coach":"和教練聊聊",
+"Back (body)":"背部",
+"Set (done)":"已設定"
 });

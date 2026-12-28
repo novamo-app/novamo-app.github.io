@@ -7751,5 +7751,10 @@ __nvD({
 "=Now she passes it on .":"Kini|ia|||meneruskannya|.",
 "=Hi. No judging, just you.":"Hai. |Nggak ada yang menghakimi|, cuma kamu.",
 "=Don't feel like moving?":"Lagi nggak mood |bergerak|?",
-"=One girl. One phone. One year.":"Satu gadis. Satu HP. |Satu tahun."
+"=One girl. One phone. One year.":"Satu gadis. Satu HP. |Satu tahun.",
+"Chat":"Chat",
+"Chat with your coach...":"Ngobrol dengan pelatihmu...",
+"Chat with your coach":"Ngobrol dengan pelatihmu",
+"Back (body)":"Punggung",
+"Set (done)":"Sudah diatur"
 });

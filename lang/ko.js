@@ -7759,5 +7759,10 @@ __nvD({
 "=Now she passes it on .":"이제|다른|친구에게||전해요|.",
 "=Hi. No judging, just you.":"안녕하세요. |평가는 없어요|. 나만 있으면 돼요.",
 "=Don't feel like moving?":"|움직일| 기분이 아니에요?",
-"=One girl. One phone. One year.":"한 소녀. 휴대폰 하나. |1년."
+"=One girl. One phone. One year.":"한 소녀. 휴대폰 하나. |1년.",
+"Chat":"채팅",
+"Chat with your coach...":"코치와 대화하기...",
+"Chat with your coach":"코치와 대화하기",
+"Back (body)":"등",
+"Set (done)":"설정됨"
 });
