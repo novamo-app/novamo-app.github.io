@@ -605,6 +605,13 @@ body.nvf .nvc-intro.nvh2, .nvc-intro.nvh2 { background: rgba(230,252,240,.78) !i
 #nvc .nvdf-l { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 6px; }
 #nvc .nvdf-l li { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.35; }
 #nvc .nvdf-l b { font-size: 12px; text-transform: none; letter-spacing: .02em; color: #5B6270; padding-top: 1px; }
+#nvc .nvfb { list-style: none; margin: 6px 0 8px; padding: 0; display: grid; gap: 8px; }
+#nvc .nvfb-i { background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 0 0 1px #E6E7EB; }
+#nvc .nvfb-i b { font-size: 15px; } #nvc .nvfb-p { margin-left: 8px; font-size: 13px; color: #5B6270; }
+#nvc .nvfb-g { margin: 3px 0 0 !important; font-size: 13.5px; color: #3A3F47; } #nvc .nvfb-n { margin: 3px 0 0 !important; font-size: 12.5px; color: #5B6270; }
+#nvc .nvfb-bal { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+#nvc .nvfb-b { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: #FFF1E6; color: #8A3B00; } #nvc .nvfb-b.ok { background: #EAFBC2; color: #2F4A00; }
+#nvc .nvfb-t { font-weight: 700; margin: 2px 0 !important; }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -1820,6 +1827,13 @@ body.touring header.top { z-index: 902; }
 .fc-demo .fig { width: min(70%, 300px); height: auto; aspect-ratio: 1; max-height: 70%; }
 .fc-demo b { font-size: 1.1rem; color: var(--text); }
 .fc-demo small { font-size: .9rem; color: var(--muted); font-weight: 700; }
+.fc-breath { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); position: relative; height: 48px; width: 150px; flex: none; }
+.fc-breath i { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #B6FF00 0%, rgba(61,245,255,.55) 70%, rgba(61,245,255,0) 100%); animation: fcBreathe 8s ease-in-out infinite; }
+.fc-breath span { position: absolute; left: 50px; white-space: nowrap; animation: fcBreatheT 8s linear infinite; }
+.fc-breath .bo { animation-delay: -4s; }
+@keyframes fcBreathe { 0%, 100% { transform: scale(.55); } 50% { transform: scale(1.1); } }
+@keyframes fcBreatheT { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fc-breath i { animation: none; } .fc-breath .bo { display: none; } .fc-breath .bi { animation: none; } }
 .fc-demo .fc-demo-bar { width: min(60%, 240px); height: 6px; border-radius: 3px; background: #E3EAF2; overflow: hidden; }
 .fc-demo .fc-demo-bar i { display: block; height: 100%; background: var(--li); transform-origin: left; animation: fcDemoBar linear forwards; }
 @keyframes fcDemoBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -6060,11 +6074,17 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       // 2026-12-21 (Yvonne: by the time it says what to do, we've already started): the coach explains the NEXT move during
       // the rest, then counts 3-2-1 once, and on the move itself only says "Go!". Like Pamela Reif's videos.
       var nxS = T.steps[T.s + 1], how = nxS && !nxS.rest ? (nxS.extra && nxS.ph === "Warm-up" ? "Warm-up. " : nxS.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(nxS) : "";
+      // 2026-12-28 (Yvonne): a new move is explained here in the rest (not after "Go!"), so the rest gets a little longer for it,
+      // and with the camera on the coach says which way to stand, because reps are only counted from the right side.
+      var newL = nxS && !nxS.rest && !nxS.extra ? newMoveLine(nxS.name) : "";
+      if (newL) { how = spokenName(nxS.name) + ". " + newL; if (st.secs < 20) { T.left = st.secs = 20; } }
+      var vw = FC.on && nxS && !nxS.rest ? camViewOf(nxS.name) : "";
+      if (vw) how += vw === "front" ? " Face the camera for this one." : vw === "side" ? " Stand side-on to the camera for this one." : "";
       var nm = how ? " " + how : " " + spokenName(nx) + "."; // the cue starts with the move's name, so it follows "Next up," (recorded clips A21-A24)
       if (T.rests % 2 === 0) { st.tip = "Water break! Take a sip if you're thirsty. Next: " + nx; say("Great job. Water break! Take a sip if you're thirsty. Next up," + nm, true); }
       else say(["Great job. Take a slow breath in. Next up,", "Well done. Catch your breath. Coming up,"][Math.floor(Math.random() * 2)] + nm, true);
     }
-    else { beep(true); var afterRest = T.s && T.steps[T.s - 1].rest; if (afterRest) T.cdGo = Date.now(); say(afterRest ? "Go!" : (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); var sN = T.s; setTimeout(function () { if (T && T.s === sN) newMoveTalk(st); }, 900); }
+    else { beep(true); var afterRest = T.s && T.steps[T.s - 1].rest; if (afterRest) T.cdGo = Date.now(); say(afterRest ? "Go!" : (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); var sN = T.s; if (!afterRest) setTimeout(function () { if (T && T.s === sN) newMoveTalk(st); }, 900); }
     // Camera on + the next move changes between standing and the floor: tell them where to put the phone (it can't move itself).
     if (st.rest && FC.on && T.steps[T.s + 1] && T.steps[T.s - 1] && moveFloor(nx) !== moveFloor(T.steps[T.s - 1].name || "")) {
       var ph = moveFloor(nx) ? "Floor move next. Put your phone low, on the floor or a chair, about 2 steps away, side-on, so I can see all of you." : "Standing move next. Lift your phone back up to about waist height.";
@@ -10930,7 +10950,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function fcDemoPaint(st) {
     if (!FC.on || !T || !st) { fcDemo(""); fcMini(null); return; }
     var now = Date.now(), nx = T.steps[T.s + 1];
-    if (st.rest) { fcMini(null); if (nx && !nx.rest && nx.fig) fcDemo("r" + T.s + nx.name, nx.fig, "Next up: " + nx.name, "Breathe. Watch the move.", 0); else fcDemo(""); return; }
+    if (st.rest) { fcMini(null); if (nx && !nx.rest && nx.fig) { var vw = camViewOf(nx.name); fcDemo("r" + T.s + nx.name, nx.fig, "Next up: " + nx.name, vw === "front" ? "Face the camera for this one" : vw === "side" ? "Stand side-on to the camera for this one" : "Watch the move", 0);
+      var de = $("fcDemo"); if (de && !de.querySelector(".fc-breath")) de.insertAdjacentHTML("afterbegin", '<div class="fc-breath" aria-hidden="true"><i></i><span class="bi">Breathe in</span><span class="bo">Breathe out</span></div>'); } else fcDemo(""); return; }
     if (!CAM_MOVES[st.name]) { fcDemo(""); fcMini(st); return; } // the camera can't judge this one: you on camera, the figure in the corner
     // 2026-12-21 (Yvonne: one 3-2-1 only, like Pamela Reif): the rest already shows the next move big, so a camera move
     // starts right away on "Go!". No extra 4 s "watch first" figure and no second countdown.
@@ -11057,15 +11078,24 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   });
   // First time you meet a move (2026-12-21, Yvonne: "we could teach them if it is a new move"): the coach talks you
   // through its steps while you start. Moves from workouts you've already done count as known.
-  function newMoveTalk(st) {
-    if (!st || st.rest || st.extra || !coachOn() || (T && T.teach)) return;
+  // Which way to stand for a camera move: "front", "side" or "any" ("" = no camera count).
+  function camViewOf(name) { var k = CAM_MOVES[name]; if (!k) return ""; if (k === "squat") return "side"; var R = FC_RULES[k]; return R ? (R.move ? "any" : R.view || "any") : ""; }
+  function newMoveLine(name) {
+    if (!coachOn() || (T && T.teach)) return "";
+    var K = movesSeenMap(); if (K[name]) return ""; var info = moveSteps(name); if (!info) return "";
+    K[name] = 1; save();
+    return "It's new, so here's how. " + info.steps.slice(0, 3).map(plainTxt).join(" "); // whole step sentences, so other languages can speak them
+  }
+  function movesSeenMap() {
     var K = S.movesSeen;
     if (!K) { K = S.movesSeen = {}; Object.keys((S.lib && S.lib.done) || {}).forEach(function (id) { var p = libPlan(id); if (p && p.id === id) p.moves.forEach(function (m) { K[m[0]] = 1; }); });
-      if (Object.keys(S.days || {}).length) (plan || []).forEach(function (b) { (b.moves || []).forEach(function (m) { K[m.name] = 1; }); }); } // your usual plan's moves are known too
-    if (K[st.name]) return; K[st.name] = 1; save();
-    var info = moveSteps(st.name); if (!info) return;
-    say("This one's new for you, so here's how. " + info.steps.slice(0, 3).map(function (s, i) { return (i ? "Then, " : "First, ") + plainTxt(s).replace(/^./, function (c) { return c.toLowerCase(); }); }).join(" "));
+      if (Object.keys(S.days || {}).length) (plan || []).forEach(function (b) { (b.moves || []).forEach(function (m) { K[m.name] = 1; }); }); }
+    return K;
   }
+  function newMoveTalk(st) { // first move of a workout (no rest before it): explain it as it starts
+    if (!st || st.rest || st.extra) return; var l = newMoveLine(st.name); if (l) say(l);
+  }
+
   // Practice one move with the camera from Learn the moves: the lesson opens as soon as the camera sees you.
   function learnPractice(name) {
     var info = moveSteps(name); if (!info || !CAM_MOVES[name]) return;
@@ -11472,7 +11502,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function fcHipW(P) { return Math.max(fcDist(P[23], P[24]), 0.25 * fcTorso(P)); }
   var FC_ALL = [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28], FC_TRUNK = [11, 12, 23, 24];
   FC_RULES.lunge.lean = 30;
-  FC_RULES.jack = { type: "rep", view: "front", keys: ["sh", "hip", "an"], word: ["jack", "jacks"], start: "in", arms: "nose", wide: 1.5,
+  // 2026-12-28 (Yvonne: star jumps counted late, a point only came after many jumps): jumps get light smoothing (fast), a short
+  // gap between reps (fast jumpers were dropped every other rep by the 650 ms gap) and count the MOMENT you're in the big star.
+  FC_RULES.jack = { type: "rep", fast: true, minGap: 330, view: "front", keys: ["sh", "hip", "an"], word: ["jack", "jacks"], start: "in", arms: "nose", wide: 1.5,
     ready: "Jump out wide, arms up high!",
     good: ["Big jack!", "Arms up, yes!", "So bouncy!", "Great rhythm!", "Star power!"],
     pink: [FC_ARMS, FC_LEGS],
@@ -11484,9 +11516,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     },
     step: function (m, d) {
       var R = FC_RULES[m.kind], wide = Math.max(R.wide, (m.minSp || 1) * 1.4);
-      if (m.phase === "in") { if (!d.low || d.sp > wide * 0.85) { m.phase = "out"; m.r = { arms: d.up, legs: d.sp >= wide }; } return null; }
+      var fx = ["Arms all the way up.", "Jump your feet a little wider."];
+      if (m.phase === "in") { if (!d.low || d.sp > wide * 0.85) { m.phase = "out"; m.r = { arms: d.up, legs: d.sp >= wide, done: false }; } else return null; }
       m.r.arms = m.r.arms || d.up; m.r.legs = m.r.legs || d.sp >= wide;
-      if (d.low && d.sp < Math.max(1.2, (m.minSp || 1) * 1.25)) { m.phase = "in"; return { ok: [m.r.arms, m.r.legs], fix: ["Arms all the way up.", "Jump your feet a little wider."] }; }
+      if (!m.r.done && m.r.arms && m.r.legs) { m.r.done = true; return { ok: [true, true], fix: fx }; } // full star: count now
+      if (d.low && d.sp < Math.max(1.2, (m.minSp || 1) * 1.25)) { m.phase = "in"; if (!m.r.done) return { ok: [m.r.arms, m.r.legs], fix: fx }; }
       return null;
     },
     live: function (m, d) { return m.phase === "out" && d.up ? ["Arms up, nice! Now back in.", "good"] : null; } };
@@ -12239,9 +12273,96 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     check: function (d) { return !d.arms ? ["Lift your arms a little, thumbs up.", FC_ARMS] : null; } });
   [["Light dumbbell rows", "row"], ["Reverse crunch", "revcrunch"], ["Calf raises", "calf"], ["Child's pose", "childpose"], ["Cobra stretch", "cobra"], ["Standing quad stretch", "quad"],
    ["Downward dog", "downdog"], ["Cross-body shoulder stretch", "crossarm"], ["Chest opener stretch", "chest"], ["Prone Y-T-W raises", "ytw"], ["Bear crawl", "move"], ["Inchworm", "move"]].forEach(function (x) { CAM_MOVES[x[0]] = x[1]; });
+  // 2026-12-28 (Yvonne: jump rope and burpees only got a point "after a while"): they were "keep moving" moves (a point per
+  // 2 seconds). Now each hop and each burpee counts the moment it happens.
+  // Jump rope: one hop = the hips rise above where you landed (lowest point in the last 1.5 s). Any way you face.
+  FC_RULES.hop = { type: "count", fast: true, view: "any", keys: ["sh", "hip"], minGap: 220, word: ["hop", "hops"], ready: "Small, light hops on your toes!",
+    good: ["Light feet!", "Nice rhythm!", "Bouncy!", "Keep skipping!", "So smooth!"], pink: [23, 24, 27, 28],
+    on: 0.06, off: 0.025, win: 1500,
+    read: function (P, S, m) {
+      var R = FC_RULES[m.kind], now = Date.now(), t = fcTorso(P), y = (P[23].y + P[24].y) / 2;
+      m.hy = (m.hy || []).filter(function (q) { return now - q.t < R.win; }); m.hy.push({ t: now, y: y });
+      var base = Math.max.apply(null, m.hy.map(function (q) { return q.y; })), h = (base - y) / t;
+      return { v: 100 * h, h: h };
+    },
+    step: function (m, d) {
+      var R = FC_RULES[m.kind];
+      if (!m.up && d.h > R.on) { m.up = true; return { count: true, ok: true, fix: "" }; }
+      if (m.up && d.h < R.off) m.up = false;
+      return null;
+    } };
+  // 2026-12-28 (Yvonne: "please also give this to other movements"): more "keep moving" moves now count each rep the moment it's done.
+  FC_RULES.tuck = Object.assign({}, FC_RULES.hop, { on: 0.13, off: 0.04, minGap: 450, word: ["tuck jump", "tuck jumps"], ready: "Jump up and pull your knees in!", good: ["Big jump!", "Knees up!", "So much power!", "Soft landing!", "Strong!"] });
+  // Step-ups: the hips rise a lot as you step up onto the bench or box.
+  FC_RULES.stepup = Object.assign({}, FC_RULES.hop, { fast: false, on: 0.3, off: 0.1, win: 3000, minGap: 900, word: ["step-up", "step-ups"], ready: "Whole foot on the step, then stand up tall!", good: ["Strong step!", "Nice and tall!", "Great control!", "Keep going!", "Steady!"] });
+  // Side to side (ski hops, skater steps, step touch, shuffles, grapevine, hip sways): each time the hips reach the other side = 1.
+  // Leg swings: the same with the swinging foot, side-on. pt() = how far out (in hip widths or leg lengths), 0 = the middle.
+  FC_RULES.shift = { type: "count", fast: true, view: "front", keys: ["sh", "hip"], minGap: 300, far: 0.45, word: ["side", "sides"], ready: "Face the camera and go side to side!",
+    good: ["Nice rhythm!", "Great moves!", "Light feet!", "Keep it going!", "So smooth!"], pink: [23, 24],
+    pt: function (P) { return (P[23].x + P[24].x) / 2 * FC.ar / fcHipW(P); },
+    read: function (P, S, m) {
+      var R = FC_RULES[m.kind], now = Date.now(), x = R.pt(P, S);
+      m.sx = (m.sx || []).filter(function (q) { return now - q.t < 2500; }); m.sx.push({ t: now, x: x });
+      var c = m.sx.reduce(function (a, q) { return a + q.x; }, 0) / m.sx.length;
+      return { v: 50 * (x - c), dx: x - c };
+    },
+    step: function (m, d) {
+      var R = FC_RULES[m.kind], sd = d.dx > R.far ? 1 : d.dx < -R.far ? -1 : 0;
+      if (sd && sd !== m.lastSd) { var first = m.lastSd == null; m.lastSd = sd; if (!first) return { count: true, ok: true, fix: "" }; }
+      return null;
+    } };
+  FC_RULES.sway = Object.assign({}, FC_RULES.shift, { fast: false, far: 0.22, minGap: 450, word: ["sway", "sways"], ready: "Face the camera, hands on your hips, and sway!" });
+  FC_RULES.legswing = Object.assign({}, FC_RULES.shift, { view: "side", keys: ["hip", "kn", "an"], far: 0.3, minGap: 350, word: ["swing", "swings"], ready: "Side-on to me. Hold a wall and swing your leg!",
+    pt: function (P, S) { var L = Math.max(fcDist(P[23], P[27]), fcDist(P[24], P[28]), 0.05), a = Math.abs(P[27].x - P[23].x) > Math.abs(P[28].x - P[24].x) ? 27 : 28, h = a === 27 ? 23 : 24; return (P[a].x - P[h].x) * FC.ar / L; } });
+  // Feet jump wide (seal jacks, cross jacks): counts the moment the feet land wide.
+  FC_RULES.legwide = Object.assign({}, FC_RULES.jack, { word: ["jack", "jacks"], ready: "Face the camera and jump your feet wide!",
+    step: function (m, d) {
+      var R = FC_RULES[m.kind], wide = Math.max(R.wide, (m.minSp || 1) * 1.4);
+      if (m.phase === "in" && d.sp >= wide) { m.phase = "out"; return { ok: [true, true], fix: ["", ""] }; }
+      if (m.phase === "out" && d.sp < Math.max(1.2, (m.minSp || 1) * 1.25)) m.phase = "in";
+      return null;
+    }, live: null });
+  // Punches (shadow boxing, overhead punches): each arm counts when it goes straight after being pulled in.
+  FC_RULES.punch = { type: "count", fast: true, view: "any", keys: ["sh", "el", "wr"], seeKeys: ["sh", "wr"], minGap: 200, word: ["punch", "punches"], ready: "Fists up, and punch!",
+    good: ["Pow!", "Strong punch!", "Fast hands!", "Keep punching!", "Great power!"], pink: [13, 14, 15, 16],
+    read: function (P) {
+      var e = FC_SIDES.map(function (X) { if (P[X.wr].v < 0.3 || P[X.el].v < 0.3) return null; var arm = fcDist(P[X.sh], P[X.el]) + fcDist(P[X.el], P[X.wr]); return arm > 0 ? fcDist(P[X.sh], P[X.wr]) / arm : null; });
+      return { v: 100 * Math.max(e[0] || 0, e[1] || 0), e: e };
+    },
+    step: function (m, d) {
+      m.pa = m.pa || [false, false];
+      for (var i = 0; i < 2; i++) { var e = d.e[i]; if (e == null) continue; if (!m.pa[i] && e > 0.9) { m.pa[i] = true; return { count: true, ok: true, fix: "" }; } if (m.pa[i] && e < 0.7) m.pa[i] = false; }
+      return null;
+    } };
+  // Side kicks: the kicking foot lifts away from the floor, each leg counts on its own.
+  FC_RULES.kick = { type: "count", fast: true, view: "front", keys: ["hip", "kn", "an"], minGap: 300, word: ["kick", "kicks"], ready: "Face the camera, kick out to the side!",
+    good: ["Strong kick!", "High kick!", "Great balance!", "Keep kicking!", "Power!"], pink: [25, 26, 27, 28],
+    read: function (P) { var L = Math.max(fcDist(P[23], P[27]), fcDist(P[24], P[28]), 0.05); return { v: 100 * Math.abs(P[27].y - P[28].y) / L, l: [(P[28].y - P[27].y) / L, (P[27].y - P[28].y) / L] }; },
+    step: function (m, d) {
+      m.ka = m.ka || [false, false];
+      for (var i = 0; i < 2; i++) { if (!m.ka[i] && d.l[i] > 0.3) { m.ka[i] = true; return { count: true, ok: true, fix: "" }; } if (m.ka[i] && d.l[i] < 0.1) m.ka[i] = false; }
+      return null;
+    } };
+  // Beginner burpee (no jump), side-on: the body goes from standing to a plank (body near flat) and back up. Counts as you stand up.
+  FC_RULES.burpee = { type: "rep", view: "side", keys: ["sh", "hip"], word: ["burpee", "burpees"], start: "up", minGap: 1500, ready: "Side-on to me. Squat, hands down, step back!",
+    good: ["Strong burpee!", "Nice and smooth!", "Great control!", "You've got this!", "Beautiful!"], pink: [[11, 12, 23, 24], [11, 12, 23, 24]],
+    read: function (P, S, m) { var a = fcFromUp(P[S.sh], P[S.hip]); return { v: a, a: a }; },
+    step: function (m, d) {
+      if (m.phase === "up") { if (d.a > 50) { m.phase = "down"; m.maxA = d.a; } return null; }
+      m.maxA = Math.max(m.maxA, d.a);
+      if (d.a < 20) { m.phase = "up"; return { ok: [m.maxA >= 65, true], fix: ["Step your feet all the way back into a plank.", "Stand up tall at the end."] }; }
+      return null;
+    },
+    live: function (m, d) { return m.phase === "down" && d.a >= 65 ? ["Plank! Now step back in and stand up.", "good"] : null; } };
   // Not judged by one camera yet (see roadmap): Cat and cow (spine curve has no body points), Dead bug + Heel taps (arms and legs overlap from the side), Mat stretch (mixed poses).
   ["Dance break", "Grapevine", "Pretend jump rope", "Side shuffles", "Skater steps", "Leg swings", "Bench step-ups", "Step-ups on a box", "Swim strokes", "Breaststroke arms",
    "Arm circles", "Shadow boxing", "Spider jump", "Side kicks", "Beginner burpee", "Crab walk", "Step touch", "Ski hops", "Fast feet", "Flutter kicks", "Overhead punches", "Seal jacks"].forEach(function (n) { CAM_MOVES[n] = "move"; });
+  CAM_MOVES["Pretend jump rope"] = "hop"; CAM_MOVES["Pogo hops"] = "hop"; CAM_MOVES["Beginner burpee"] = "burpee";
+  [["Tuck jumps", "tuck"], ["Bench step-ups", "stepup"], ["Step-ups on a box", "stepup"], ["Ski hops", "shift"], ["Skater steps", "shift"], ["Step touch", "shift"], ["Side shuffles", "shift"],
+   ["Grapevine", "shift"], ["Spider jump", "shift"], ["Hip sways", "sway"], ["Leg swings", "legswing"], ["Seal jacks", "legwide"], ["Cross jacks", "legwide"],
+   ["Shadow boxing", "punch"], ["Overhead punches", "punch"], ["Side kicks", "kick"]].forEach(function (x) { CAM_MOVES[x[0]] = x[1]; });
+  // Still "keep moving" (a point for every 2 s you move), because there's no single rep one camera can see: Dance break, Fast feet,
+  // arm circles/pulses/openers/scissors, swim moves, flutter kicks, heel digs/taps, bicycle crunch, boxer shuffle, skier swings, windmills, crawls.
   // Timer-only moves (done outside or on a machine): no camera, the timer counts them. Outdoor mode comes later.
   var FC_TIMER_ONLY = { "Fast walk": 1, "Tall walk": 1, "Short sprints": 1, "Skips": 1, "Treadmill walk": 1, "Bike warm up": 1, "Rowing machine": 1, "Easy jog": 1 };
   // Detection v2 helpers: which way the body faces, the "fit in the box" guide, and a low-light check.
@@ -15721,7 +15842,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     });
     if (rows.length) h += '<ul class="nvc-list">' + rows.join("") + '</ul>';
     if (NVC.fres) { var r = NVC.fres;
-      h += '<div class="nvf-res"><b>' + esc(r.items.map(function (x) { return x.name; }).join(", ") || "Your meal") + '</b><p>' + (S.fuelOff ? "" : "About " + r.kcal[0] + " to " + r.kcal[1] + " kcal" + (r.protein ? ", " + r.protein[0] + " to " + r.protein[1] + " g protein" : "") + ". ") + (r.plate === "good" ? "Good plate!" : r.plate === "add" ? "Something is missing." : "Not bad.") + (r.tip ? " " + esc(r.tip) : "") + '</p><p class="nvf-sm">How much of it did you eat? Shared table: only count your part.</p><div class="nvc-row">' + [[1, "All of it"], [0.5, "About half"], [0.25, "A little"]].map(function (x) { return nvcBtn(x[1], "fsh-" + x[0], (NVC.fsh || 1) === x[0] ? "" : "gh"); }).join("") + '</div><div class="nvc-row">' + NVF_MEALS.map(function (m) { return nvcBtn(nvfName(m), "fres-" + m, m === (nvcCtx(d).meal || nvfLast(hm)) ? "" : "gh"); }).join("") + nvcBtn("Not mine", "fres-no", "gh") + '</div><p class="nvf-sm">Save it to which meal?</p></div>';
+      h += '<div class="nvf-res">' + nvfBreak(r) + '<p class="nvf-sm">How much of it did you eat? Shared table: only count your part.</p><div class="nvc-row">' + [[1, "All of it"], [0.5, "About half"], [0.25, "A little"]].map(function (x) { return nvcBtn(x[1], "fsh-" + x[0], (NVC.fsh || 1) === x[0] ? "" : "gh"); }).join("") + '</div><div class="nvc-row">' + NVF_MEALS.map(function (m) { return nvcBtn(nvfName(m), "fres-" + m, m === (nvcCtx(d).meal || nvfLast(hm)) ? "" : "gh"); }).join("") + nvcBtn("Not mine", "fres-no", "gh") + '</div><p class="nvf-sm">Save it to which meal?</p></div>';
     } else if (NVC.fbusy) h += '<p class="nvf-sm">Looking at your plate… about 15 seconds.</p>';
     else if (NVC.fadd) { var fm = NVC.fadd, sz = NVC.fsz || 2;
       h += '<form class="nvf-add" data-nvf-form><div class="nvc-row">' + NVF_MEALS.map(function (m) { return nvcBtn(nvfName(m), "fm-" + m, m === fm ? "" : "gh"); }).join("") + '</div>' +
@@ -15753,6 +15874,48 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a.indexOf("fres-") === 0) { var r = NVC.fres, m = a.slice(5); NVC.fres = null; var fsh = NVC.fsh || 1; NVC.fsh = 1;
       if (r && m !== "no") { nvfSave(m, { m: m, t: r.items.map(function (x) { return x.name; }).join(", ").slice(0, 80), kc: Math.round((r.kcal[0] + r.kcal[1]) / 2 * fsh / 10) * 10, pl: r.plate, how: "photo" }); toast(nvfName(m) + " saved. Nice work."); } }
     nvcPaint();
+  }
+  // PLATE BREAKDOWN (12-28 Yvonne: the photo "only gave the calories, it doesn't say what each food has"). Each food the AI names gets
+  // its own row: portion, what it mostly gives (from this on-device food list, or the server's own numbers when it sends them),
+  // and what that does for you. Then the plate balance: protein, carbs, veg/fruit, with one thing to add. Never "too much".
+  var NVFK = [
+    [/bubble tea|boba|soda|cola|juice|milk tea|sweet tea/i, "t", "Sugar", "a treat drink: water with it helps"],
+    [/chicken|turkey|duck/i, "p", "Protein", "builds and repairs muscle"], [/beef|steak|lamb|mutton|pork|ham|bacon|sausage|meatball/i, "p", "Protein + iron", "muscle and energy (iron carries oxygen)"],
+    [/fish|salmon|tuna|cod|sardine|mackerel|prawn|shrimp|seafood|squid|crab/i, "p", "Protein + omega-3", "muscle, heart and brain"], [/egg/i, "p", "Protein + vitamin D", "muscle and strong bones"],
+    [/tofu|tempeh|bean curd|edamame|soy/i, "p", "Plant protein + calcium", "muscle and bones"], [/bean|lentil|chickpea|dhal|dal\b|hummus/i, "p", "Protein + fibre", "muscle and steady energy"],
+    [/milk|yogurt|yoghurt|cheese|paneer/i, "d", "Calcium + protein", "strong bones while you grow"],
+    [/brown rice|oat|quinoa|wholemeal|whole wheat|whole-grain|wholegrain/i, "c", "Slow carbs + fibre", "energy that lasts"], [/rice|nasi|fried rice|congee|porridge|biryani/i, "c", "Carbs", "energy for your brain and muscles"],
+    [/noodle|pasta|spaghetti|ramen|udon|mee|kway teow|laksa|pho/i, "c", "Carbs", "energy for moving"], [/bread|toast|bun|bagel|roti|naan|chapati|tortilla|wrap|pita|sandwich|burger/i, "c", "Carbs", "quick energy"],
+    [/potato|sweet potato|corn|yam|taro/i, "c", "Carbs + vitamin C", "energy and a strong immune system"],
+    [/broccoli|kale|spinach|bok choy|kailan|choy|lettuce|cabbage|salad|greens|leaf|leaves|kangkung/i, "v", "Fibre + vitamins A, C, K", "healthy gut, skin and immune system"],
+    [/carrot|pumpkin|capsicum|pepper|tomato|cucumber|bean sprout|mushroom|eggplant|aubergine|zucchini|okra|onion|veg|vegetable/i, "v", "Fibre + vitamins", "healthy gut and skin"],
+    [/apple|banana|orange|mango|berry|berries|grape|kiwi|pear|papaya|watermelon|melon|pineapple|fruit/i, "f", "Fibre + vitamin C", "immune system and quick energy"],
+    [/avocado|nut|almond|peanut|cashew|seed|olive/i, "h", "Healthy fats", "brain, skin and feeling full"],
+    [/fries|chips|crisps|fried|nugget|tempura|curry puff|samosa/i, "t", "Energy + fat", "a fun food, fine sometimes"], [/cake|cookie|biscuit|donut|doughnut|ice cream|chocolate|candy|sweet|dessert|kuih/i, "t", "Sugar", "a treat, enjoy it slowly"],
+    [/water|plain tea|green tea/i, "w", "Water", "keeps you fresh and focused"]
+  ];
+  function nvfKnow(n) { var L = []; for (var i = 0; i < NVFK.length; i++) if (NVFK[i][0].test(n) && !(L.length && L[0][1] === "t" && NVFK[i][1] === "d")) L.push(NVFK[i]); return L; }
+  function nvfBreak(r) {
+    var items = r.items && r.items.length ? r.items : [{ name: "Your meal", portion: "" }], has = {}, off = !!S.fuelOff;
+    var rows = items.map(function (x) {
+      var K = nvfKnow(x.name || ""), k = K[0]; K.forEach(function (q) { has[q[1]] = 1; });
+      var nums = [], rg = function (v, u) { return Array.isArray(v) ? v[0] + (v[1] !== v[0] ? "-" + v[1] : "") + u : isFinite(+v) && v !== "" && v != null ? Math.round(+v) + u : ""; };
+      if (!off && x.kcal != null) nums.push(rg(x.kcal, " kcal")); if (x.protein != null) nums.push(rg(x.protein, " g protein")); if (x.carbs != null) nums.push(rg(x.carbs, " g carbs")); if (x.fat != null && !off) nums.push(rg(x.fat, " g fat"));
+      nums = nums.filter(Boolean);
+      var gives = x.gives ? esc(String(x.gives).slice(0, 80)) : K.length ? K.slice(0, 2).map(function (q) { return q[2] + ": " + q[3]; }).join(". ") : "";
+      return '<li class="nvfb-i"><div><b>' + esc(x.name) + '</b>' + (x.portion ? '<span class="nvfb-p">' + esc(x.portion) + '</span>' : "") + '</div>' + (gives ? '<p class="nvfb-g">' + gives + '</p>' : "") + (nums.length ? '<p class="nvfb-n">' + nums.join(" · ") + '</p>' : "") + '</li>';
+    }).join("");
+    var tot = [];
+    if (!off && r.kcal) tot.push("About " + r.kcal[0] + " to " + r.kcal[1] + " kcal");
+    if (r.protein) tot.push(r.protein[0] + " to " + r.protein[1] + " g protein");
+    if (r.carbs) tot.push(r.carbs[0] + " to " + r.carbs[1] + " g carbs");
+    if (r.fat && !off) tot.push(r.fat[0] + " to " + r.fat[1] + " g fat");
+    var bal = [["p", "Protein"], ["c", "Carbs"], ["v", "Veg or fruit"]].map(function (g) { var ok = has[g[0]] || (g[0] === "v" && has.f) || (g[0] === "p" && has.d); return '<span class="nvfb-b' + (ok ? " ok" : "") + '">' + (ok ? "✓ " : "+ ") + g[1] + '</span>'; }).join("");
+    var miss = !(has.v || has.f) ? "Add some veg or fruit next time, like cucumber, broccoli or an apple." : !(has.p || has.d) ? "Add some protein next time: an egg, tofu, chicken or milk." : !has.c ? "Add some rice, bread or noodles so you have energy for moving." : "";
+    return '<div class="lab">What\'s on your plate</div><ul class="nvfb">' + rows + '</ul>' +
+      '<div class="nvfb-bal">' + bal + '</div>' +
+      (tot.length ? '<p class="nvfb-t">' + tot.join(" · ") + '</p>' : "") +
+      '<p>' + (r.plate === "good" ? "Good plate!" : r.plate === "add" ? "Nice start." : "Not bad.") + (miss ? " " + miss : "") + (r.tip ? " " + esc(r.tip) : "") + '</p>';
   }
   function nvfPhoto(file) {
     if (!file) return; NVC.fbusy = true; NVC.fres = null; NVC.fadd = ""; nvcPaint();
