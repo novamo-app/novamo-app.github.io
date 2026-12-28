@@ -15832,7 +15832,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "fshow") delete S.fuelOff, save();
     else if (a === "fphoto") { var f = $("nvfFile"); if (f) f.click(); return; }
     else if (a.indexOf("fres-") === 0) { var r = NVC.fres, m = a.slice(5); NVC.fres = null; var fsh = NVC.fsh || 1; NVC.fsh = 1;
-      if (r && m !== "no") { nvfSave(m, { m: m, t: r.items.map(function (x) { return x.name; }).join(", ").slice(0, 80), kc: Math.round((r.kcal[0] + r.kcal[1]) / 2 * fsh / 10) * 10, pl: r.plate, how: "photo" }); toast(nvfName(m) + " saved. Nice work."); } }
+      if (r && m !== "no") { nvfSave(m, { m: m, t: r.items.map(function (x) { return x.label || x.name; }).join(", ").slice(0, 80), kc: Math.round((r.kcal[0] + r.kcal[1]) / 2 * fsh / 10) * 10, pl: r.plate, how: "photo" }); toast(nvfName(m) + " saved. Nice work."); } }
     nvcPaint();
   }
   // PLATE BREAKDOWN (12-28 Yvonne: the photo "only gave the calories, it doesn't say what each food has"). Each food the AI names gets
@@ -15866,7 +15866,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     }
     return L;
   }
-  function nvfNoNum(x) { return S.fuelOff && /\d[\d,.\s-]*(k?cal|kcal|calorie|kj|g fat|grams? of fat)/i.test(String(x || "")) ? "" : String(x || ""); }
+  // Numbers hidden: drop any AI text with a digit in it, in any script (0-9, Arabic, Hindi, Thai), so no calories slip through in any language.
+  function nvfNoNum(x) { return S.fuelOff && /[0-9\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u0E50-\u0E59]/.test(String(x || "")) ? "" : String(x || ""); }
   function nvfBreak(r) {
     var items = r.items && r.items.length ? r.items : [{ name: "Your meal", portion: "" }], has = {}, off = !!S.fuelOff, unknown = 0;
     var rows = items.map(function (x) {
@@ -15888,7 +15889,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     return '<div class="lab">What\'s on your plate</div><ul class="nvfb">' + rows + '</ul>' +
       '<div class="nvfb-bal">' + bal + '</div>' +
       (tot.length ? '<p class="nvfb-t">' + tot.join(" · ") + '</p>' : "") +
-      '<p>' + (r.plate === "good" ? "Good plate!" : r.plate === "add" ? "Nice start." : "Not bad.") + (miss ? " " + miss : "") + (nvfNoNum(r.tip) ? " " + esc(nvfNoNum(r.tip)) : "") + '</p>';
+      '<p><span>' + (r.plate === "good" ? "Good plate!" : r.plate === "add" ? "Nice start." : "Not bad.") + '</span>' + (miss ? ' <span>' + miss + '</span>' : "") + (nvfNoNum(r.tip) ? ' <span>' + esc(nvfNoNum(r.tip)) + '</span>' : "") + '</p>';
   }
   function nvfPhoto(file) {
     if (!file) return; NVC.fbusy = true; NVC.fres = null; NVC.fadd = ""; nvcPaint();
