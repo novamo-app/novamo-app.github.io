@@ -6029,6 +6029,174 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     T.ri = (T.ri == null ? Math.floor(Math.random() * L.length) : T.ri + 1);
     return L[T.ri % L.length];
   }
+  // WHAT YOU SHOULD FEEL (2026-12-28, Yvonne: "not only say well done, also say what you should feel", e.g. dead bug: back flat
+  // on the floor, core still). One line per move, said once a little way into the move. Whole sentences, so every language can say them.
+  var FEEL = {
+    "March in place": "Feel your thighs lift and your heart rate go up. Stand tall, tummy tight.",
+    "Jumping jacks": "Feel your calves bounce and your shoulders work. Land softly on the balls of your feet.",
+    "Squats": "Feel it in the front of your thighs and your bottom. Your weight stays in your heels.",
+    "Bodyweight squats": "Feel it in the front of your thighs and your bottom. Your weight stays in your heels.",
+    "Prisoner squats": "Feel your thighs and bottom work, and your upper back squeeze. Elbows stay wide.",
+    "Pulse squats": "Feel the burn in your thighs. Stay low and keep your chest up.",
+    "Squat hold": "Feel your thighs burn and your tummy hold you still. Breathe slowly.",
+    "Sumo squats": "Feel your inner thighs and bottom. Knees push out over your toes.",
+    "Goblet squat": "Feel your thighs and bottom, and your tummy holding you tall.",
+    "Pop squats": "Feel your thighs and bottom fire up as you jump wide and narrow.",
+    "Squat jumps": "Feel the power in your legs. Land softly and bend your knees.",
+    "Squat to calf raise": "Feel your thighs on the way down and your calves at the top.",
+    "Squat and reach": "Feel your legs push you up and your whole side stretch as you reach.",
+    "Side step squats": "Feel your thighs and the sides of your bottom. Keep your chest up.",
+    "Wall sit": "Feel the burn in the front of your thighs. Your back stays flat on the wall.",
+    "Chair pose": "Feel your thighs work and your arms reach long. Sit back like on a chair.",
+    "Knee push-ups": "Feel your chest and the back of your arms. Your body is one straight line from head to knees.",
+    "Wall push-ups": "Feel your chest and arms push the wall away. Keep your body straight.",
+    "Bench push-ups": "Feel your chest and the back of your arms. Tummy tight, body straight.",
+    "Incline push-ups": "Feel your chest and arms. Keep your hips in line, not up or down.",
+    "Push-ups": "Feel your chest, shoulders and the back of your arms. Squeeze your tummy so your hips don't sag.",
+    "Pike push-ups": "Feel your shoulders do the work. Hips stay high.",
+    "Glute bridge": "Feel your bottom squeeze at the top, not your lower back. Push through your heels.",
+    "Glute bridge march": "Feel your bottom hold your hips up. Don't let your hips drop when one foot lifts.",
+    "Plank hold": "Feel your tummy hold you like a board. Squeeze your bottom so your back stays flat.",
+    "Plank shoulder taps": "Feel your tummy stop your hips from rocking. Move slowly.",
+    "Plank up-downs": "Feel your arms and tummy. Keep your hips as still as you can.",
+    "Plank to down dog": "Feel your shoulders and tummy, then a stretch in the back of your legs.",
+    "Side plank (knees down)": "Feel the side of your tummy hold you up. Hips lifted, body in a line.",
+    "Superman": "Feel your lower back and bottom lift you. Look at the floor so your neck stays long.",
+    "Prone swimmers": "Feel your upper back and shoulders. Keep your neck long and look down.",
+    "Prone Y-T-W raises": "Feel the muscles between your shoulder blades squeeze.",
+    "Bird dog": "Feel your tummy keep your back flat, like a table. Reach long, don't twist.",
+    "Dead bug": "Press your lower back into the floor, so there's no gap. Feel your tummy stay tight and still while your arm and leg move.",
+    "Hollow hold": "Press your lower back into the floor. Feel your whole tummy work.",
+    "Lying leg raises": "Keep your lower back pressed down. Feel the lower part of your tummy lift your legs.",
+    "Reverse crunch": "Feel the lower part of your tummy roll your hips up. Go slowly.",
+    "Heel taps": "Feel the sides of your tummy as you reach for each heel.",
+    "Flutter kicks": "Keep your lower back pressed into the floor. Feel the lower part of your tummy.",
+    "Bicycle crunch": "Feel the sides of your tummy twist. Elbow to the opposite knee, slowly.",
+    "Standing cross crunch": "Feel the sides of your tummy squeeze as elbow meets knee.",
+    "Standing side crunch": "Feel the side of your tummy squeeze as your elbow and knee meet.",
+    "Mountain climbers": "Feel your tummy and shoulders. Keep your hips low and steady.",
+    "Cat and cow": "Feel your back slowly round up, then gently arch. Move with your breath.",
+    "Toe touch stretch": "Feel a gentle stretch in the back of your legs. No bouncing.",
+    "Hamstring stretch": "Feel a gentle pull in the back of your thigh. Keep your back long.",
+    "Hip flexor stretch": "Feel a stretch in the front of your hip. Squeeze your bottom a little.",
+    "Mat stretch": "Feel your body relax. Breathe out and let each stretch get a little deeper.",
+    "Seated forward fold": "Feel the back of your legs and your back stretch. Breathe out as you fold.",
+    "Butterfly stretch": "Feel your inner thighs open. Sit tall and let your knees drop gently.",
+    "Figure-4 glute stretch": "Feel a deep stretch in your bottom. Keep breathing slowly.",
+    "Wall calf stretch": "Feel a stretch in your calf. Keep the back heel on the floor.",
+    "Wall lat stretch": "Feel a stretch down the side of your back.",
+    "Knee hug": "Feel your lower back relax and your hips loosen.",
+    "Standing knee hug": "Feel the stretch in your hip and your balance in your standing leg.",
+    "Standing quad stretch": "Feel a stretch in the front of your thigh. Knees close together, stand tall.",
+    "Child's pose": "Feel your back and hips relax. Breathe into your back.",
+    "Cobra stretch": "Feel your tummy stretch and your lower back gently arch. Shoulders down.",
+    "Downward dog": "Feel a stretch in the back of your legs and your shoulders. Push the floor away.",
+    "Cross-body shoulder stretch": "Feel a stretch in the back of your shoulder.",
+    "Chest opener stretch": "Feel your chest open and your shoulders relax back.",
+    "Neck side stretch": "Feel a gentle stretch on the side of your neck. Shoulders stay down.",
+    "Self hug stretch": "Feel the stretch between your shoulder blades.",
+    "Star stretch": "Feel your whole body get longer, from fingers to toes.",
+    "Standing side bend": "Feel a stretch all along your side.",
+    "Triangle pose": "Feel a stretch along your side and the back of your front leg.",
+    "Warrior 2": "Feel your front thigh work and your arms reach long. Shoulders relaxed.",
+    "Tree pose": "Feel your standing leg and your tummy keep you steady. Look at one spot.",
+    "Single-leg balance": "Feel the small muscles in your foot and ankle keep you steady.",
+    "Power pose + breathe": "Feel your chest lift and your body calm down with each slow breath.",
+    "Side lunges": "Feel the inside of your thighs stretch and your bent leg work.",
+    "Walking lunges": "Feel your front thigh and bottom. Your front knee stays over your ankle.",
+    "Reverse lunges": "Feel your front thigh and bottom. Back knee lowers gently toward the floor.",
+    "Curtsy lunges": "Feel the side of your bottom work. Keep your chest up.",
+    "Split squats": "Feel your front thigh and bottom. Go straight down and up.",
+    "Lunge jumps": "Feel the power in your legs. Land softly with both knees bent.",
+    "Lunge knee drives": "Feel your front leg and bottom, then your tummy as the knee drives up.",
+    "Single-leg deadlift": "Feel the back of your standing leg stretch and your bottom work. Back flat.",
+    "Romanian deadlift": "Feel the back of your thighs stretch as you hinge. Back stays flat.",
+    "Good mornings": "Feel the back of your thighs stretch as you bow. Keep your back flat.",
+    "Donkey kicks": "Feel your bottom squeeze as your foot pushes up to the ceiling.",
+    "Standing kickbacks": "Feel your bottom squeeze as your leg goes back. Stand tall.",
+    "Side leg raises": "Feel the side of your hip and bottom lift the leg.",
+    "Standing hip circles": "Feel your hip loosen and your standing leg keep you steady.",
+    "Leg swings": "Feel your hips loosen up. Start small, then swing bigger.",
+    "Calf raises": "Feel your calves squeeze at the top. Lower slowly.",
+    "Bench step-ups": "Feel your front thigh and bottom push you up. Press through the whole foot.",
+    "Step-ups on a box": "Feel your front thigh and bottom push you up. Press through the whole foot.",
+    "Light dumbbell rows": "Feel your back pull the weight, not your arm. Squeeze your shoulder blade.",
+    "Inverted row": "Feel your back pull your chest up. Squeeze your shoulder blades together.",
+    "Scapular pulls": "Feel your shoulder blades pull down and back. Arms stay straight.",
+    "Lat pulldown": "Feel the sides of your back pull the bar down to your chest.",
+    "Seated cable row": "Feel your back squeeze as you pull. Sit tall.",
+    "Bar hang": "Feel your shoulders and grip. Breathe and let your body hang long.",
+    "Flexed-arm hang": "Feel your arms and back hold you up. Chin over the bar.",
+    "Negative pull-up": "Feel your back and arms work as you lower slowly.",
+    "Pull-up": "Feel your back pull you up. Chest toward the bar.",
+    "Hanging knee raises": "Feel the lower part of your tummy lift your knees. No swinging.",
+    "Dumbbell shoulder press": "Feel your shoulders push up. Tummy tight, don't arch your back.",
+    "Dumbbell floor press": "Feel your chest and the back of your arms push up.",
+    "Leg press": "Feel your thighs and bottom push. Don't lock your knees.",
+    "Lateral raises": "Feel the sides of your shoulders lift. Lift slowly to shoulder height.",
+    "Side arm raises": "Feel the sides of your shoulders. Lift slowly, lower slowly.",
+    "Overhead reaches": "Feel your sides stretch long as you reach up.",
+    "Arm openers": "Feel your chest open and your upper back squeeze.",
+    "Arm circles": "Feel your shoulders warm up and loosen.",
+    "Arm pulses": "Feel the burn in your shoulders. Small, fast pulses.",
+    "Arm scissors": "Feel your shoulders and chest work. Arms stay straight.",
+    "Shoulder rolls": "Feel your shoulders loosen. Big, slow circles.",
+    "Wall angels": "Feel your upper back and shoulders work. Keep your back on the wall.",
+    "Reverse tabletop": "Feel your bottom and the back of your shoulders lift you. Hips high.",
+    "Chair dips": "Feel the back of your arms work. Keep your back close to the chair.",
+    "Windmills": "Feel the twist through your waist and a stretch in your legs.",
+    "Wood chops": "Feel the sides of your tummy twist as you chop across.",
+    "Skier swings": "Feel your bottom and the back of your legs as you swing.",
+    "Hip sways": "Feel your hips loosen as they sway side to side.",
+    "High knees": "Feel your thighs and the lower part of your tummy. Knees up to hip height.",
+    "Butt kicks": "Feel the back of your thighs as your heels kick up.",
+    "Knee strikes": "Feel your tummy and thighs drive each knee up.",
+    "Front kicks": "Feel your thighs and tummy. Stand tall as you kick.",
+    "Side kicks": "Feel the side of your hip and your standing leg keep you steady.",
+    "Fast feet": "Feel your calves and your heart rate. Stay light on your toes.",
+    "Pogo hops": "Feel your calves bounce you like springs. Legs almost straight.",
+    "Pretend jump rope": "Feel your calves bounce. Stay light on the balls of your feet.",
+    "Tuck jumps": "Feel the power in your legs and your tummy pull your knees up.",
+    "Frog jumps": "Feel the power in your thighs and bottom. Land softly.",
+    "Star jumps": "Feel your whole body explode out. Land softly with bent knees.",
+    "Step jacks": "Feel your shoulders and legs warm up, nice and quiet.",
+    "Seal jacks": "Feel your chest and shoulders as your arms clap. Land softly.",
+    "Cross jacks": "Feel your inner thighs and shoulders work as you cross.",
+    "Ski hops": "Feel your legs and ankles push you side to side. Land softly.",
+    "Skater steps": "Feel the side of your bottom as you land on one leg.",
+    "Spider jump": "Feel your legs and tummy work together.",
+    "Side shuffles": "Feel your thighs stay low and the sides of your hips work.",
+    "Grapevine": "Feel your feet and legs stay light and quick.",
+    "Step touch": "Feel your legs warm up and your heart rate rise. Stay light.",
+    "Boxer shuffle": "Feel your calves and stay bouncy on your toes.",
+    "Heel digs": "Feel your legs warm up and your arms swing with the rhythm.",
+    "Dance break": "Feel your heart rate go up and just enjoy the music.",
+    "Shake it out": "Feel your body loosen up and relax.",
+    "Shadow boxing": "Feel your shoulders and the twist in your tummy with each punch.",
+    "Cross punches": "Feel your tummy twist as you punch across.",
+    "Hook punches": "Feel your tummy twist and your shoulders work.",
+    "Uppercuts": "Feel your legs and tummy drive each punch up.",
+    "Overhead punches": "Feel your shoulders burn. Keep your tummy tight.",
+    "Toy soldiers": "Feel the back of your legs stretch with each kick.",
+    "Breaststroke arms": "Feel your chest and upper back as your arms sweep around.",
+    "Swim strokes": "Feel your shoulders loosen as your arms circle.",
+    "Inchworm": "Feel a stretch in the back of your legs, then your arms and tummy in the plank.",
+    "Bear crawl": "Feel your tummy and shoulders. Knees just above the floor, back flat.",
+    "Crab walk": "Feel the back of your arms and your bottom keep your hips up.",
+    "Hero landing": "Feel your thighs and bottom catch you softly.",
+    "Beginner burpee": "Feel your whole body work, legs, arms and tummy. Go at your own speed.",
+    "Fast walk": "Feel your heart rate go up. Swing your arms.",
+    "Tall walk": "Feel yourself stand tall, shoulders back, eyes up.",
+    "Easy jog": "Feel your breathing settle into a steady rhythm.",
+    "Skips": "Feel your calves and your heart rate. Stay light and bouncy.",
+    "Short sprints": "Feel your legs drive you forward. Pump your arms.",
+    "Bike warm up": "Feel your legs warm up. Keep an easy, steady pace.",
+    "Treadmill walk": "Feel your legs warm up. Stand tall and don't hold the rails.",
+    "Rowing machine": "Feel your legs push first, then your back pulls.",
+    "Mirror check-in": "Feel your body stand tall. Notice one thing you like."
+  };
+  // Said once, about a third of the way into a move (not for warm-ups, cool-downs, or very short moves).
+  function feelLine(st) { return st && !st.rest && !st.extra && st.secs >= 15 ? FEEL[st.name] || "" : ""; }
   function tick() {
     if (!T || T.paused) return;
     // Real-time tracking (2026-11-26): only seconds that actually pass count. Skipping does not add time.
@@ -6041,6 +6209,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       if (el % 10 === 6 && T.left > 4) { var q = reflectLine(st); $("tTip").textContent = q; st.tip = q; say(q); }
       paint(); return;
     }
+    var fl = !st.feelSaid && feelLine(st); if (fl && st.secs - T.left === Math.max(6, Math.round(st.secs * 0.3))) { st.feelSaid = true; say(fl); paint(); return; }
     if (!st.rest && SIDES[st.name] && st.secs >= 10 && !st.sw && T.left === Math.floor(st.secs / 2)) sideSwitch(st); // SWITCH SIDES replaces the halfway line
     else if (st.rest && T.left <= 3 && T.steps[T.s + 1]) { paint(); cdStep(T.left); return; } // COUNTDOWN SYNC: number + beep + word in one tick
     else if (!st.rest && st.secs >= 20 && T.left === Math.floor(st.secs / 2) && !(FC.on && CAM_MOVES[st.name])) say(["You're halfway there. Keep it up!", "Halfway done. You're doing so well.", "That's half. Stay with it!"][Math.floor(Math.random() * 3)]);
@@ -6409,6 +6578,14 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     // reachup: straight front view; one arm reaches high above the head while the body lifts a little, then the other arm
     FIGS.reachup = Object.assign({ prop: (FIGS.reachup || {}).prop }, {"poses":[{"h":[50,20],"p":["50,28 50,54","50,54 45.4,72 44.7,90","50,54 54.6,72 55.3,90","50,28 44.5,31 42.7,43.9 41.1,55.4","50,28 55.5,31 57.3,43.9 58.9,55.4"]},{"h":[47.6,18.1],"p":["48.2,26.1 50,52","50,52 45.4,70 44.7,88","50,52 54.6,70 55.3,88","48.2,26.1 42.9,29.5 42,42.5 41.2,54","48.2,26.1 53.9,28.7 55.6,40.2 57,49.3"]},{"h":[47.6,18.1],"p":["48.2,26.1 50,52","50,52 45.4,70 44.7,88","50,52 54.6,70 55.3,88","48.2,26.1 42.9,29.5 42,42.5 41.2,54","48.2,26.1 53.9,28.7 53.9,29.6 53.9,28.9"]},{"h":[47.6,18.1],"p":["48.2,26.1 50,52","50,52 45.4,70 44.7,88","50,52 54.6,70 55.3,88","48.2,26.1 42.9,29.5 42,42.5 41.2,54","48.2,26.1 53.9,28.7 55.1,18.1 56.3,8.1"]},{"h":[47.6,18.1],"p":["48.2,26.1 50,52","50,52 45.4,70 44.7,88","50,52 54.6,70 55.3,88","48.2,26.1 42.9,29.5 42,42.5 41.2,54","48.2,26.1 53.9,28.7 56.1,16 58.2,4.3"]},{"h":[47.6,18.1],"p":["48.2,26.1 50,52","50,52 45.4,70 44.7,88","50,52 54.6,70 55.3,88","48.2,26.1 42.9,29.5 42,42.5 41.2,54","48.2,26.1 53.9,28.7 55.1,18.1 56.3,8.1"]},{"h":[47.6,18.1],"p":["48.2,26.1 50,52","50,52 45.4,70 44.7,88","50,52 54.6,70 55.3,88","48.2,26.1 42.9,29.5 42,42.5 41.2,54","48.2,26.1 53.9,28.7 53.9,29.6 53.9,28.9"]},{"h":[47.6,18.1],"p":["48.2,26.1 50,52","50,52 45.4,70 44.7,88","50,52 54.6,70 55.3,88","48.2,26.1 42.9,29.5 42,42.5 41.2,54","48.2,26.1 53.9,28.7 55.6,40.2 57,49.3"]},{"h":[50,20],"p":["50,28 50,54","50,54 45.4,72 44.7,90","50,54 54.6,72 55.3,90","50,28 44.5,31 42.7,43.9 41.1,55.4","50,28 55.5,31 57.3,43.9 58.9,55.4"]},{"h":[52.4,18.1],"p":["51.8,26.1 50,52","50,52 45.4,70 44.7,88","50,52 54.6,70 55.3,88","51.8,26.1 46.1,28.7 44.4,40.2 43,49.3","51.8,26.1 57.1,29.5 58,42.5 58.8,54"]},{"h":[52.4,18.1],"p":["51.8,26.1 50,52","50,52 45.4,70 44.7,88","50,52 54.6,70 55.3,88","51.8,26.1 46.1,28.7 46.1,29.6 46.1,28.9","51.8,26.1 57.1,29.5 58,42.5 58.8,54"]},{"h":[52.4,18.1],"p":["51.8,26.1 50,52","50,52 45.4,70 44.7,88","50,52 54.6,70 55.3,88","51.8,26.1 46.1,28.7 44.9,18.1 43.7,8.1","51.8,26.1 57.1,29.5 58,42.5 58.8,54"]},{"h":[52.4,18.1],"p":["51.8,26.1 50,52","50,52 45.4,70 44.7,88","50,52 54.6,70 55.3,88","51.8,26.1 46.1,28.7 43.9,16 41.8,4.3","51.8,26.1 57.1,29.5 58,42.5 58.8,54"]},{"h":[52.4,18.1],"p":["51.8,26.1 50,52","50,52 45.4,70 44.7,88","50,52 54.6,70 55.3,88","51.8,26.1 46.1,28.7 44.9,18.1 43.7,8.1","51.8,26.1 57.1,29.5 58,42.5 58.8,54"]},{"h":[52.4,18.1],"p":["51.8,26.1 50,52","50,52 45.4,70 44.7,88","50,52 54.6,70 55.3,88","51.8,26.1 46.1,28.7 46.1,29.6 46.1,28.9","51.8,26.1 57.1,29.5 58,42.5 58.8,54"]},{"h":[52.4,18.1],"p":["51.8,26.1 50,52","50,52 45.4,70 44.7,88","50,52 54.6,70 55.3,88","51.8,26.1 46.1,28.7 44.4,40.2 43,49.3","51.8,26.1 57.1,29.5 58,42.5 58.8,54"]}],"smooth":true,"cycle":3.2,"styles":{}});
   })();
+  // 2026-12-28 (Yvonne: lunges should go one leg, then the other): walking and reverse lunges step with the other leg in the
+  // second half of the loop (legs and arms swapped), and the loop is twice as long so each lunge keeps its speed.
+  ["lunge", "revlunge"].forEach(function (k) {
+    var F = FIGS[k]; if (!F || !F.poses || F.alt) return;
+    var P = F.poses.map(function (q) { return typeof q === "number" ? F.poses[q] : q; });
+    F.poses = P.concat(P.map(function (q) { var c = JSON.parse(JSON.stringify(q)), t = c.p[1]; c.p[1] = c.p[2]; c.p[2] = t; if (c.p.length > 4) { t = c.p[3]; c.p[3] = c.p[4]; c.p[4] = t; } return c; }));
+    F.alt = 2;
+  });
   function midFrame(a, b) {
     if (!a || !b || a.p.length !== b.p.length) return null;
     var out = [];
@@ -6610,7 +6787,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       body = framesSvg(fr, fr.length > 1 ? 0.35 * pk.i + 0.6 : 0, f.styles, true);
     }
     else if (hold && f.a && f.b && !f.poses) body = frameSvg(f.b, "");
-    else if (f.poses) body = multiSvg(f, (dur || 1.8) * (f.linear ? 1 : 1.9), still);
+    else if (f.poses) body = multiSvg(f, (dur || 1.8) * (f.linear ? 1 : 1.9) * (f.alt || 1), still);
     else if (still) body = frameSvg(f.a, "");
     else body = midFrame(f.a, f.b) ? moveSvg(f.a, f.b, dur || 1.8) : frameSvg(f.a, "fa") + frameSvg(f.b, "fb");
     return '<svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><line class="ground" x1="0" y1="92" x2="100" y2="92"/>' + (f.prop || "") + body + '</svg>';
