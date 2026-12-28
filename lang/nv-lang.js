@@ -136,6 +136,40 @@
     return s.match(/^\s*/)[0] + r + s.match(/\s*$/)[0];
   }
 
+  // ---------- the coach's voice ----------
+  // Spoken lines are put together from pieces ("Well done. Catch your breath. Coming up, " + move + tip). talk() finds the longest pieces it knows.
+  // A piece with no translation yet is left out: silence is better than sudden English.
+  var LEAD = /^(Next up,|Coming up,|First up,|First,|Then,)\s+(?=\S)/, UNIT = /\b(kcal|kg|cm|km|ml|min|Novamo|YouTube)\b/g, ENG = /\b(the|your|you|you're|and|with|then|this|that|of|is|it|it's|let's|keep|slowly|down|for)\b/i;
+  function clean(k) { // the translation of k, or "" when any of it would still be English
+    var r = known2(k) || /\.$/.test(k) && (r = known2(k.slice(0, -1))) && r + end("."), z; if (r) return NRE ? arab(r) : r;
+    r = t(k); if (r === k && /[A-Za-z]{2}/.test(k) && !D[k] && !OUT.has(k)) return "";
+    z = r.replace(UNIT, ""); return (OWN ? /[A-Za-z][a-z]/ : ENG).test(z) ? "" : r;
+  }
+  function slots(c) { // "Okay! {} instead.": every slot is a short piece that is known too
+    for (var i = 0; i < PAT.length; i++) {
+      var p = PAT[i], m; if (p[2] < 8 || p[2] > c.length || /[,.!?:]\s?\{\}$/.test(p[0])) continue; // "Next up,{}" would swallow the move and lose its tip
+      if (!p[3]) p[3] = new RegExp("^" + esc(p[0]).replace(/\\\{\\\}/g, "(.*?)") + "$");
+      if (!(m = p[3].exec(c))) continue;
+      var a = m.slice(1).map(function (x) { return !/[A-Za-z]{2}/.test(x) ? x : /[.!?] /.test(x) ? "" : clean(x); });
+      if (a.every(function (x, j) { return x || !m[j + 1]; })) return fill(p[1], a);
+    }
+    return "";
+  }
+  function talk(s) {
+    var k = n1(String(s)), P = [], o = [], r; if (!/[A-Za-z]{2}/.test(k)) return k;
+    if (D[k]) return clean(k);
+    k.split(CUT[0]).forEach(function (x) { for (var m; (m = LEAD.exec(x)); x = x.slice(m[0].length)) P.push(m[1]); P.push(x); });
+    for (var i = 0; i < P.length;) {
+      for (var e = Math.min(P.length, i + 8), r = ""; e > i; e--) {
+        var c = P.slice(i, e).join(" "); if (/^(First|Then),$/.test(P[i - 1])) c = c.charAt(0).toUpperCase() + c.slice(1);
+        r = known2(c) ? clean(c) : fill(known2(c + " {}"), []).trim() || slots(c) || (e - i === 1 ? clean(c) : ""); // "Step 3." and "… so here's how." are only known with their text behind them
+        if (r) break;
+      }
+      if (r) o.push(r); i = Math.max(e, i + 1);
+    }
+    return o.join(/^(zh|ja)/.test(pick) ? "" : " ");
+  }
+
   // ---------- the page ----------
   var EN = new WeakMap(), ATT = ["placeholder", "aria-label", "title", "alt"], SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
   function off(el) { return !el || SKIP[el.nodeName] || (el.closest && el.closest("[data-nolang],.nvc-msg.u,[contenteditable=true]")); }
@@ -201,14 +235,19 @@
   try {
     var sp = window.speechSynthesis, sk = sp && sp.speak.bind(sp), pre = L[2].slice(0, 2);
     var voice = function () { var V = sp.getVoices().filter(function (v) { return v.lang.replace("_", "-").toLowerCase().indexOf(pre) === 0; }), full = V.filter(function (v) { return v.lang.replace("_", "-").toLowerCase() === L[2].toLowerCase(); }), P = full.length ? full : V; return P.filter(function (v) { return /natural|neural|enhanced|premium|google/i.test(v.name); })[0] || P[0] || null; };
-    if (sp) sp.speak = function (u) { try { u.text = t(u.text); u.lang = L[2]; var v = voice(); if (v) u.voice = v; else u.voice = null; } catch (e) {} sk(u); };
+    if (sp) sp.speak = function (u) {
+      var x = String(u.text), r = u.nv ? x : u.nvOwn ? t(x) : talk(x); // nv: say() translated it already; nvOwn: a chat reply, which can be in any language
+      if (!r) { if (u.onend) setTimeout(function () { u.onend(); }, 0); return; }
+      if (u.nvOwn && r === x && !(OWN && OWN.test(x))) return sk(u);
+      u.text = r; u.lang = L[2]; u.voice = voice(); sk(u);
+    };
   } catch (e) {}
 
   // ---------- small hooks used inside index.html ----------
   function grams(s) { s = String(s).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim(); var o = new Set(); if (/^(zh|ja|th)/.test(pick)) { s = s.replace(/ /g, ""); for (var i = 0; i < s.length - 1; i++) o.add(s.slice(i, i + 2)); } else s.split(" ").forEach(function (w) { if (w.length > 2) o.add(w.length > 6 ? w.slice(0, 6) : w); }); return o; }
   var DF = null;
   window.__nvL = {
-    code: pick, name: L[1], tag: L[2], t: t,
+    code: pick, name: L[1], tag: L[2], t: t, say: talk,
     // Guide search for questions typed in this language: compares with the translated questions and answers
     find: function (txt, items) {
       var Q = grams(txt); if (!Q.size) return [];

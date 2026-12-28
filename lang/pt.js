@@ -7761,5 +7761,7 @@ __nvD({
 "Glutes day":"Dia de glúteos",
 "Arms day":"Dia de braços",
 "Shoulders day":"Dia de ombros",
-"Legs day":"Dia de pernas"
+"Legs day":"Dia de pernas",
+"Let's pause and learn this one together.":"Vamos pausar e aprender este juntos.",
+"Watch the figure.":"Observe o bonequinho."
 });

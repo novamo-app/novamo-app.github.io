@@ -7768,5 +7768,7 @@ __nvD({
 "Chat with your coach...":"تحدث مع مدربك...",
 "Chat with your coach":"تحدث مع مدربك",
 "Back (body)":"الظهر",
-"Set (done)":"تم التحديد"
+"Set (done)":"تم التحديد",
+"Let's pause and learn this one together.":"لنتوقف قليلًا ونتعلم هذه الحركة معًا.",
+"Watch the figure.":"شاهد الرسم."
 });
