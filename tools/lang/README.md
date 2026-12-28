@@ -42,3 +42,7 @@ New words in a phrase that is put together on screen and not found by `todo.js` 
 ## Words with two meanings
 
 `"Back"` in the lists is the go-back button, `"Back (body)"` the body part; `"Set"` is the button, `"Set (done)"` the small tag. `two()` in `nv-lang.js` picks by the place on screen: a plain button goes back, body part chips are listed in `BODY`. Add a new word with two meanings the same way (and its second key to `more.txt`).
+
+## The coach's voice
+
+`say()` in index.html sends every spoken line through `talk()` in nv-lang.js. It cuts the line into the longest pieces the word list knows ("Well done. Catch your breath. Coming up," + move + tip). A piece with no translation is left out, so English is never read aloud in another language. When you write new spoken lines: use complete sentences, keep a number or a move name as the only changing part of a sentence, and always go through `say()`. Then run `node tools/lang/voice-test.js zh,es,ar`: it says every line of every move and lists what is left out. Add those pieces to more.txt.
