@@ -1,5 +1,5 @@
 // The name a teen tells the coach, and the name they give the coach, stay on the device: a signed-in teen uses the app with a pretend cloud that writes down everything it is sent. Usage: node private.js <repo folder>
-const { chromium, serve, open, state } = require('./lib'), { PEOPLE } = require('./people');
+const { chromium, serve, open, state } = require('./lib'), { PEOPLE, key } = require('./people');
 const ME = { name: 'Zebraqua', coach: 'Quokkabot' }, SECRET = /zebraqua|quokkabot/i;
 function cloud(signedIn) { // a pretend Firebase that answers "empty" and records every write and query
   const rec = JSON.parse(sessionStorage.getItem('cloudlog') || '[]'), put = (op, path, d) => { rec.push(op + ' ' + path + ' ' + JSON.stringify(d === undefined ? null : d)); sessionStorage.setItem('cloudlog', JSON.stringify(rec)); }; window.cloudLog = rec;
@@ -14,7 +14,8 @@ function cloud(signedIn) { // a pretend Firebase that answers "empty" and record
 (async () => {
   const srv = await serve(process.argv[2]), br = await chromium.launch(); let bad = 0;
   await Promise.all(['phone', 'laptop'].map(async size => {
-    const out = ['== ' + size], fail = m => { bad++; out.push('  FAIL ' + m); }, net = [], S = PEOPLE.member().S; S.news = true;
+    const out = ['== ' + size], fail = m => { bad++; out.push('  FAIL ' + m); }, net = [], S = PEOPLE.member().S; S.news = true; S.days[key(0)] = { ...(S.days[key(0)] || {}), pts: 60 }; // points today, or on a Monday there is no league yet
+   
     const p = await open(br, srv.url, size, { 'glowup.v1': JSON.stringify(S), 'novamo.me': JSON.stringify(ME) }), seen = async s => (await p.evaluate(() => document.body.innerText)).match(s);
     p.context().on('request', r => { if (!r.url().startsWith(srv.url) && !/^(data|blob):/.test(r.url())) net.push(r.url() + ' ' + (r.postData() || '')); });
     try {
