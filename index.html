@@ -16392,7 +16392,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (d.mode === "sick" || (d.rd && d.rd.lv === "pain")) return '<div class="nvc-t w"><div class="name">Rest first</div><p>' + (d.mode === "sick" ? "Come back to this when you feel better." : "Something hurts today, so no workout. If it still hurts tomorrow, tell a parent.") + '</p></div>';
     var P = nvpkGet(d), B = nvpkBlock(P), ch = function (k, v, t) { var on = String(P[k]) === String(v); return '<button class="nvpk-c' + (on ? " on" : "") + '" type="button" aria-pressed="' + on + '" data-nvc-do="pk:' + k + ':' + v + '">' + t + '</button>'; };
     return '<div class="nvc-t w nvpk"><div class="lab">Body part</div><div class="nvpk-r">' + NVPK_B.map(function (x) { return ch("b", x[0], x[1]); }).join("") + '</div>' +
-      '<div class="lab">Time</div><div class="nvpk-r">' + NVPK_T.map(function (x) { return ch("t", x, x + " min"); }).join("") + '</div>' +
+      '<div class="lab">How long</div><div class="nvpk-r">' + NVPK_T.map(function (x) { return ch("t", x, x + " min"); }).join("") + '</div>' +
       '<div class="lab">How hard</div><div class="nvpk-r">' + NVPK_H.map(function (x) { return ch("h", x[0], x[1]); }).join("") + '</div></div>' +
       '<div class="nvc-t w"><div class="lab">Your workout</div><div class="name">About ' + B.mins + ' minutes</div><ul class="nvc-list">' + B.one.map(function (m) { return '<li>' + esc(m.name) + '</li>'; }).join("") + '</ul>' + (B.rounds > 1 ? '<p>' + B.rounds + ' rounds</p>' : "") + '<div class="nvc-row">' + nvcBtn("Start", "pkgo", "", "play") + nvcBtn("Other moves", "pknew", "gh") + '</div></div>';
   }
