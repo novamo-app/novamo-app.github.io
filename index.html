@@ -17279,5 +17279,60 @@ body.nvf #nvc a, body.nvf #nvc .linkish, body.nvf #nvc button.lnk, body.nvf .nvh
 body.nvf #nvc .nvc-btn:not(.gh) { background: #D4FF3A !important; color: #16181D !important; }
 body.nvf #nvc .nvc-t.dark .nvc-btn.gh { color: #FFFFFF !important; }
 html body.nvf #nvc #nvcHQ, html body.nvf #nvc #nvcHQ:focus { border: 0 !important; box-shadow: none !important; background: transparent !important; outline: 0 !important; padding: 8px 0 !important; }
+/* 12-28 Yvonne picked "5 Volt x Hot Pink" (colour clash, like sports ads): black base, lime + hot pink fighting, slanted blocks, bold italic. Overrides Sunset Neon above. */
+body.nvf { --vp-l: #D4FF3A; --vp-p: #FF2E93; --vp-k: #111214; --vp-k2: #1E2025; --eng: linear-gradient(120deg, #D4FF3A, #FF2E93);
+  --c-checkin: #D4FF3A; --rc-checkin: #D4FF3A; --c-move: #FF2E93; --rc-move: #FF2E93; --c-food: #D4FF3A; --rc-food: #D4FF3A; --c-water: #FFFFFF; --rc-water: #FFFFFF; --c-calm: #FF2E93; --rc-calm: #FF2E93; --c-sleep: #FFFFFF; --rc-sleep: #FFFFFF; --c-coach: #FF2E93; --rc-coach: #FF2E93; }
+html:has(body.nvf), html body.nvf { background: linear-gradient(200deg, #111214 0 58%, #FF2E93 58% 79%, #D4FF3A 79%) fixed !important; }
+body.nvf header.top { background: rgba(17,18,20,.92) !important; border-color: #2A2C31 !important; color: #fff; }
+body.nvf header.top :is(.logo, .logo *, .brand, b, span) { color: #fff; }
+html body.nvf #nvc, html body.nvf .nvh { background: #111214 !important; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 2px #2A2C31, 10px 10px 0 0 #FF2E93 !important; border-radius: 26px !important; color: #fff; }
+body.nvf #nvc .nvc-left > :is(.nvc-who, .nvb-row, .nvc-hint), body.nvf #nvc #nvcSay, body.nvf #nvc .nvc-who, body.nvf #nvc .nvc-hint { color: #fff !important; }
+body.nvf #nvc #nvcSay { font-weight: 900; font-style: italic; letter-spacing: -.02em; }
+body.nvf #nvc #nvcSay mark { background: none !important; color: #D4FF3A !important; }
+body.nvf #nvc .nvc-who i { background: #FF2E93 !important; }
+body.nvf #nvc :is(.nvc-mode, .nvc-re) { background: #1E2025 !important; color: #fff !important; border-color: #3A3D44 !important; }
+body.nvf #nvc .nvc-brk { color: #fff !important; text-decoration-color: #FF2E93 !important; }
+body.nvf #nvc .nvc-hint { color: #B4BAC4 !important; }
+body.nvf #nvc .nvc-hchat { background: #fff !important; box-shadow: 5px 5px 0 0 #FF2E93 !important; border: 0 !important; }
+body.nvf #nvc .nvc-hchat button { background: #FF2E93 !important; color: #111 !important; }
+body.nvf .nvc-btn, body.nvf .nvh2 .nvc-btn, body.nvf #nvc .nvc-btn:not(.gh) { background: #D4FF3A !important; color: #111214 !important; box-shadow: 0 0 0 2px #111214, 6px 6px 0 0 #FF2E93 !important; border-radius: 10px !important; }
+body.nvf .nvc-btn.gh, body.nvf .nvh2 .nvc-btn.gh { background: #fff !important; color: #111214 !important; box-shadow: 0 0 0 2px #111214 !important; }
+body.nvf #nvcRing > svg circle { stroke: #2A2C31 !important; }
+body.nvf #nvcRing #nvcArc { stroke: #D4FF3A !important; }
+body.nvf #nvcRing .nvc-node em { color: #fff !important; font-weight: 800; }
+body.nvf #nvc [data-nvc], body.nvf #nvc [data-part], body.nvf #nvc [data-nvc-open] { --rt: #111214 !important; }
+body.nvf #nvcRing .nvc-node[data-nvc] { box-shadow: 0 0 0 2px #111214, 0 0 0 4px var(--rc) !important; }
+body.nvf #nvcRing .nvc-node.next { box-shadow: 0 0 0 3px #111214, 0 0 0 7px var(--rc), 0 0 34px var(--rc) !important; }
+body.nvf #nvc .nvc-core { background: #1E2025 !important; color: #fff !important; box-shadow: 0 0 0 2px #2A2C31 !important; }
+body.nvf #nvc .nvc-core :is(.lab, .val, .sub) { color: #fff !important; }
+body.nvf #nvc .nvc-core .val { font-style: italic; }
+body.nvf #nvc .nvc-core .pbar { background: #2A2C31 !important; }
+body.nvf #nvc .nvc-t { background: #fff; box-shadow: 0 0 0 2px #111214; border-radius: 14px; color: #16181D; }
+body.nvf #nvc .nvc-t.dark { background: #1E2025; box-shadow: 0 0 0 2px #FF2E93, 8px 8px 0 0 #D4FF3A; color: #fff; }
+body.nvf #nvc .nvc-t.dark .name, body.nvf #nvc .nvc-bento[data-part] > .nvc-t.dark .name { color: #D4FF3A !important; }
+body.nvf #nvc .nvc-t.lime { background: #D4FF3A !important; color: #111214 !important; box-shadow: 0 0 0 2px #111214, 8px 8px 0 0 #FF2E93; }
+body.nvf #nvc .nvc-t.lime :is(.lab, p, .name, b, span) { color: #111214 !important; }
+body.nvf #nvc .nvc-bento > .nvc-t[data-nvc-open] { background: #fff; box-shadow: 0 0 0 2px #111214, 5px 5px 0 0 var(--rc); }
+body.nvf #nvc .nvc-bento[data-part] > .nvc-t.nvpc { box-shadow: 0 0 0 2px #111214, 6px 6px 0 0 var(--rc); }
+body.nvf #nvc .nvc-zh, body.nvf #nvc .nvc-zh :is(h3, p, small, span:not(.nvc-btn *)) { color: #fff; }
+body.nvf #nvc .nvc-zh h3 { font-style: italic; font-weight: 900; letter-spacing: -.03em; }
+body.nvf #nvc .nvc-zh[data-part] h3 { background: linear-gradient(transparent 60%, #FF2E93 60%); color: #fff; }
+body.nvf #nvc .nvst { color: #fff; }
+body.nvf #nvc .nvst i { color: #B4BAC4 !important; }
+body.nvf #nvc .nvst b, body.nvf #nvc .nvc-bento[data-part] .nvst b { background: var(--rc, #D4FF3A); color: #111214; box-shadow: none; }
+body.nvf #nvc .nvc-bar s, body.nvf #nvc .nvc-prog s { background: linear-gradient(90deg, #D4FF3A, #FF2E93) !important; }
+html body.nvf .nvc-intro.nvh2 { background: linear-gradient(200deg, #111214 0 60%, #FF2E93 60% 80%, #D4FF3A 80%) !important; color: #fff; }
+html body.nvf .nvc-intro.nvh2 .nvh2-t { font-style: italic; }
+html body.nvf .nvc-intro.nvh2 .nvh2-say, html body.nvf .nvc-intro.nvh2 .nvh2-say * { color: #111214 !important; }
+html body.nvf .nvc-intro.nvh2 .nvh2-say { background: #fff !important; color: #111214 !important; box-shadow: 0 0 0 2px #111214, 10px 10px 0 0 #FF2E93 !important; }
+body.nvf .nvh2-l li { background: #1E2025 !important; color: #fff !important; box-shadow: 0 0 0 2px var(--rc) !important; }
+html body.nvf .nvc-intro.nvh2 .nvh2-fig { box-shadow: 0 0 0 6px #FF2E93, 0 0 80px rgba(255,46,147,.55); }
+body.nvf #nvc .nvc-coach .nvb-svg, body.nvf #nvc .nvc-me { box-shadow: 0 0 0 3px #FF2E93, 0 0 26px rgba(255,46,147,.5); }
+body.nvf #nvc mark, body.nvf .nvh2 mark { background: linear-gradient(transparent 55%, rgba(255,46,147,.55) 55%) !important; }
+body.nvf #nvc .nvc-t mark { color: inherit !important; }
+body.nvf footer.legal { color: #D7DBE0 !important; background: #111214; border-radius: 14px; padding: 12px 14px !important; border: 0 !important; }
+body.nvf #nvcRing .nvc-node em { background: transparent !important; box-shadow: none !important; text-shadow: 0 1px 2px #000; }
+body.nvf #nvc .nvc-back { background: #fff !important; color: #111214 !important; box-shadow: 0 0 0 2px #111214, 4px 4px 0 0 #FF2E93 !important; font-weight: 900; }
+body.nvf #nvc .nvc-back svg { color: #111214; stroke: currentColor; }
 </style>
 </body></html>
