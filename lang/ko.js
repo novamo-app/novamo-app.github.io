@@ -7918,5 +7918,11 @@ __nvD({
 "{} slice":"{}쪽",
 "{} slices":"{}쪽",
 "about a palm":"손바닥만큼",
-"about a fist":"주먹만큼"
+"about a fist":"주먹만큼",
+"Carbs + vitamin A":"탄수화물 + 비타민 A",
+"energy and healthy eyes":"에너지와 건강한 눈",
+"Water + vitamin C":"수분 + 비타민 C",
+"keeps you fresh":"상쾌하게 해줘요",
+"Fats + fibre":"지방 + 식이섬유",
+"energy, a tropical treat":"에너지, 열대의 간식"
 });

@@ -7925,5 +7925,11 @@ __nvD({
 "{} slice":"{} स्लाइस",
 "{} slices":"{} स्लाइस",
 "about a palm":"करीब एक हथेली",
-"about a fist":"करीब एक मुट्ठी"
+"about a fist":"करीब एक मुट्ठी",
+"Carbs + vitamin A":"कार्ब्स + विटामिन A",
+"energy and healthy eyes":"एनर्जी और सेहतमंद आंखें",
+"Water + vitamin C":"पानी + विटामिन C",
+"keeps you fresh":"तुम्हें ताज़ा रखता है",
+"Fats + fibre":"फ़ैट + फ़ाइबर",
+"energy, a tropical treat":"एनर्जी, एक ट्रॉपिकल ट्रीट"
 });

@@ -7925,5 +7925,11 @@ __nvD({
 "{} slice":"{} แผ่น",
 "{} slices":"{} แผ่น",
 "about a palm":"ประมาณหนึ่งฝ่ามือ",
-"about a fist":"ประมาณหนึ่งกำปั้น"
+"about a fist":"ประมาณหนึ่งกำปั้น",
+"Carbs + vitamin A":"คาร์บ + วิตามินเอ",
+"energy and healthy eyes":"พลังงานและดวงตาแข็งแรง",
+"Water + vitamin C":"น้ำ + วิตามินซี",
+"keeps you fresh":"ช่วยให้สดชื่น",
+"Fats + fibre":"ไขมัน + ใยอาหาร",
+"energy, a tropical treat":"พลังงาน ของว่างเมืองร้อน"
 });

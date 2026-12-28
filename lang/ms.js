@@ -7910,5 +7910,11 @@ __nvD({
 "{} slice":"{} keping",
 "{} slices":"{} keping",
 "about a palm":"lebih kurang setapak tangan",
-"about a fist":"lebih kurang segenggam tangan"
+"about a fist":"lebih kurang segenggam tangan",
+"Carbs + vitamin A":"Karbo + vitamin A",
+"energy and healthy eyes":"tenaga dan mata yang sihat",
+"Water + vitamin C":"Air + vitamin C",
+"keeps you fresh":"buat awak segar",
+"Fats + fibre":"Lemak + serat",
+"energy, a tropical treat":"tenaga, snek tropika"
 });

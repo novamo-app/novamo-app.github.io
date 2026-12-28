@@ -7922,5 +7922,11 @@ __nvD({
 "{} slice":"{} شريحة",
 "{} slices":"{} شرائح",
 "about a palm":"بحجم راحة اليد تقريبًا",
-"about a fist":"بحجم قبضة اليد تقريبًا"
+"about a fist":"بحجم قبضة اليد تقريبًا",
+"Carbs + vitamin A":"كربوهيدرات + فيتامين A",
+"energy and healthy eyes":"طاقة وعيون سليمة",
+"Water + vitamin C":"ماء + فيتامين C",
+"keeps you fresh":"يبقيك منتعشًا",
+"Fats + fibre":"دهون + ألياف",
+"energy, a tropical treat":"طاقة، حلوى استوائية"
 });

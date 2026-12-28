@@ -7913,5 +7913,11 @@ __nvD({
 "{} slice":"{} fatia",
 "{} slices":"{} fatias",
 "about a palm":"mais ou menos uma palma",
-"about a fist":"mais ou menos um punho"
+"about a fist":"mais ou menos um punho",
+"Carbs + vitamin A":"Carboidratos + vitamina A",
+"energy and healthy eyes":"energia e olhos saudáveis",
+"Water + vitamin C":"Água + vitamina C",
+"keeps you fresh":"refresca você",
+"Fats + fibre":"Gorduras + fibra",
+"energy, a tropical treat":"energia, um agrado tropical"
 });
