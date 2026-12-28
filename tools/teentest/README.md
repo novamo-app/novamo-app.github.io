@@ -10,6 +10,7 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `checkin.js .` the check-in as a chat, answered by five different teens
 - `slim.js .` what Ask says when teens of different sizes want to lose weight; `slim-words.js` is the word check on its own
 - `foodlog.js .` typed meals, plate photo with a pretend server, no internet, food worries
+- `pick.js .` "Pick a workout" (every body part, time and level) and "What this did for you" after a workout
 - `medals.js .` private medals: earned for quiet wins, one note on Home, never in what friends see
 - `break.js .` "I need a break": time off, the streak waits, nothing nags, coming back early or on time
 - `day1.js .`: that new teen's first day through the coach button (check in, workout, water, bedtime), then the next morning. Run `newvisitor.js` first.
