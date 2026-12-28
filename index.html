@@ -606,7 +606,8 @@ body.nvf .nvc-intro.nvh2, .nvc-intro.nvh2 { background: rgba(230,252,240,.78) !i
 #nvc .nvdf-l li { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.35; }
 #nvc .nvdf-l b { font-size: 12px; text-transform: none; letter-spacing: .02em; color: #5B6270; padding-top: 1px; }
 #nvc .nvfb { list-style: none; margin: 6px 0 8px; padding: 0; display: grid; gap: 8px; }
-#nvc .nvfb-i { background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 0 0 1px #E6E7EB; }
+#nvc .nvf-res .nvc-row + .nvc-row, #nvc .nvf-res .nvfb-q + .nvc-row { margin-top: 8px; } #nvc .nvfb-q { margin: 12px 0 0 !important; font-weight: 700; color: #3A3F47 !important; }
+#nvc .nvfb-i { overflow-wrap: anywhere; background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 0 0 1px #E6E7EB; }
 #nvc .nvfb-i b { font-size: 15px; } #nvc .nvfb-p { margin-left: 8px; font-size: 13px; color: #5B6270; }
 #nvc .nvfb-g { margin: 3px 0 0 !important; font-size: 13.5px; color: #3A3F47; } #nvc .nvfb-n { margin: 3px 0 0 !important; font-size: 12.5px; color: #5B6270; }
 #nvc .nvfb-bal { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
@@ -11079,6 +11080,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // First time you meet a move (2026-12-21, Yvonne: "we could teach them if it is a new move"): the coach talks you
   // through its steps while you start. Moves from workouts you've already done count as known.
   // Which way to stand for a camera move: "front", "side" or "any" ("" = no camera count).
+  // Other languages: one counting word for every move ("5 reps"), because each move's own word would need its own grammar.
+  if (window.__nvL) setTimeout(function () { for (var k in FC_RULES) if (FC_RULES[k].word && FC_RULES[k].word[1] !== "points") FC_RULES[k].word = ["rep", "reps"]; }, 0);
   function camViewOf(name) { var k = CAM_MOVES[name]; if (!k) return ""; if (k === "squat") return "side"; var R = FC_RULES[k]; return R ? (R.move ? "any" : R.view || "any") : ""; }
   function newMoveLine(name) {
     if (!coachOn() || (T && T.teach)) return "";
@@ -15799,7 +15802,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     });
     if (rows.length) h += '<ul class="nvc-list">' + rows.join("") + '</ul>';
     if (NVC.fres) { var r = NVC.fres;
-      h += '<div class="nvf-res">' + nvfBreak(r) + '<p class="nvf-sm">How much of it did you eat? Shared table: only count your part.</p><div class="nvc-row">' + [[1, "All of it"], [0.5, "About half"], [0.25, "A little"]].map(function (x) { return nvcBtn(x[1], "fsh-" + x[0], (NVC.fsh || 1) === x[0] ? "" : "gh"); }).join("") + '</div><div class="nvc-row">' + NVF_MEALS.map(function (m) { return nvcBtn(nvfName(m), "fres-" + m, m === (nvcCtx(d).meal || nvfLast(hm)) ? "" : "gh"); }).join("") + nvcBtn("Not mine", "fres-no", "gh") + '</div><p class="nvf-sm">Save it to which meal?</p></div>';
+      h += '<div class="nvf-res">' + nvfBreak(r) + '<p class="nvf-sm">How much of it did you eat? Shared table: only count your part.</p><div class="nvc-row">' + [[1, "All of it"], [0.5, "About half"], [0.25, "A little"]].map(function (x) { return nvcBtn(x[1], "fsh-" + x[0], (NVC.fsh || 1) === x[0] ? "" : "gh"); }).join("") + '</div><p class="nvf-sm nvfb-q">Save it to which meal?</p><div class="nvc-row">' + NVF_MEALS.map(function (m) { return nvcBtn(nvfName(m), "fres-" + m, m === (nvcCtx(d).meal || nvfLast(hm)) ? "" : "gh"); }).join("") + nvcBtn("Not mine", "fres-no", "gh") + '</div></div>';
     } else if (NVC.fbusy) h += '<p class="nvf-sm">Looking at your plate… about 15 seconds.</p>';
     else if (NVC.fadd) { var fm = NVC.fadd, sz = NVC.fsz || 2;
       h += '<form class="nvf-add" data-nvf-form><div class="nvc-row">' + NVF_MEALS.map(function (m) { return nvcBtn(nvfName(m), "fm-" + m, m === fm ? "" : "gh"); }).join("") + '</div>' +
@@ -15838,7 +15841,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   var NVFK = [
     [/bubble tea|boba|soda|cola|juice|milk tea|sweet tea/i, "t", "Sugar", "a treat drink: water with it helps"],
     [/chicken|turkey|duck/i, "p", "Protein", "builds and repairs muscle"], [/beef|steak|lamb|mutton|pork|ham|bacon|sausage|meatball/i, "p", "Protein + iron", "muscle and energy (iron carries oxygen)"],
-    [/fish|salmon|tuna|cod|sardine|mackerel|prawn|shrimp|seafood|squid|crab/i, "p", "Protein + omega-3", "muscle, heart and brain"], [/egg/i, "p", "Protein + vitamin D", "muscle and strong bones"],
+    [/fish|salmon|tuna|cod|sardine|mackerel|prawn|shrimp|seafood|squid|crab/i, "p", "Protein + omega-3", "muscle, heart and brain"], [/eggs?\b|omelet/i, "p", "Protein + vitamin D", "muscle and strong bones"],
     [/tofu|tempeh|bean curd|edamame|soy/i, "p", "Plant protein + calcium", "muscle and bones"], [/bean|lentil|chickpea|dhal|dal\b|hummus/i, "p", "Protein + fibre", "muscle and steady energy"],
     [/milk|yogurt|yoghurt|cheese|paneer/i, "d", "Calcium + protein", "strong bones while you grow"],
     [/brown rice|oat|quinoa|wholemeal|whole wheat|whole-grain|wholegrain/i, "c", "Slow carbs + fibre", "energy that lasts"], [/rice|nasi|fried rice|congee|porridge|biryani/i, "c", "Carbs", "energy for your brain and muscles"],
@@ -15851,15 +15854,28 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     [/fries|chips|crisps|fried|nugget|tempura|curry puff|samosa/i, "t", "Energy + fat", "a fun food, fine sometimes"], [/cake|cookie|biscuit|donut|doughnut|ice cream|chocolate|candy|sweet|dessert|kuih/i, "t", "Sugar", "a treat, enjoy it slowly"],
     [/water|plain tea|green tea/i, "w", "Water", "keeps you fresh and focused"]
   ];
-  function nvfKnow(n) { var L = []; for (var i = 0; i < NVFK.length; i++) if (NVFK[i][0].test(n) && !(L.length && L[0][1] === "t" && NVFK[i][1] === "d")) L.push(NVFK[i]); return L; }
+  // Words match from their start (no "nut" in donut or coconut), and each piece of the name is used once (watermelon is fruit, not water; sweet potato is not sugar; eggplant is not egg).
+  var NVFK_X = [[/eggplant|aubergine|brinjal/i, "v", "Fibre + vitamins", "healthy gut and skin"], [/sweet potato/i, "c", "Carbs + vitamin A", "energy and healthy eyes"], [/watermelon/i, "f", "Water + vitamin C", "keeps you fresh"], [/coconut/i, "h", "Fats + fibre", "energy, a tropical treat"], [/donut|doughnut/i, "t", "Sugar", "a treat, enjoy it slowly"]];
+  function nvfKnow(n) {
+    var t = " " + String(n || "").toLowerCase() + " ", L = [], A = NVFK_X.concat(NVFK);
+    for (var i = 0; i < A.length; i++) {
+      var re = A[i].re || (A[i].re = new RegExp("\\b(?:" + A[i][0].source + ")", "gi"));
+      re.lastIndex = 0; if (!re.test(t)) continue; re.lastIndex = 0;
+      if (!(L.length && L[0][1] === "t" && A[i][1] === "d")) L.push(A[i]);
+      t = t.replace(re, " # ");
+    }
+    return L;
+  }
+  function nvfNoNum(x) { return S.fuelOff && /\d[\d,.\s-]*(k?cal|kcal|calorie|kj|g fat|grams? of fat)/i.test(String(x || "")) ? "" : String(x || ""); }
   function nvfBreak(r) {
-    var items = r.items && r.items.length ? r.items : [{ name: "Your meal", portion: "" }], has = {}, off = !!S.fuelOff;
+    var items = r.items && r.items.length ? r.items : [{ name: "Your meal", portion: "" }], has = {}, off = !!S.fuelOff, unknown = 0;
     var rows = items.map(function (x) {
       var K = nvfKnow(x.name || ""), k = K[0]; K.forEach(function (q) { has[q[1]] = 1; });
       var nums = [], rg = function (v, u) { return Array.isArray(v) ? v[0] + (v[1] !== v[0] ? "-" + v[1] : "") + u : isFinite(+v) && v !== "" && v != null ? Math.round(+v) + u : ""; };
       if (!off && x.kcal != null) nums.push(rg(x.kcal, " kcal")); if (x.protein != null) nums.push(rg(x.protein, " g protein")); if (x.carbs != null) nums.push(rg(x.carbs, " g carbs")); if (x.fat != null && !off) nums.push(rg(x.fat, " g fat"));
       nums = nums.filter(Boolean);
-      var gives = x.gives ? esc(String(x.gives).slice(0, 80)) : K.length ? K.slice(0, 2).map(function (q) { return q[2] + ": " + q[3]; }).join(". ") : "";
+      if (!K.length) unknown = 1;
+      var gv = nvfNoNum(x.gives), gives = gv ? esc(gv.slice(0, 80)) : K.length ? K.slice(0, 2).map(function (q) { return q[2] + ": " + q[3]; }).join(". ") : "";
       return '<li class="nvfb-i"><div><b>' + esc(x.name) + '</b>' + (x.portion ? '<span class="nvfb-p">' + esc(x.portion) + '</span>' : "") + '</div>' + (gives ? '<p class="nvfb-g">' + gives + '</p>' : "") + (nums.length ? '<p class="nvfb-n">' + nums.join(" · ") + '</p>' : "") + '</li>';
     }).join("");
     var tot = [];
@@ -15868,11 +15884,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (r.carbs) tot.push(r.carbs[0] + " to " + r.carbs[1] + " g carbs");
     if (r.fat && !off) tot.push(r.fat[0] + " to " + r.fat[1] + " g fat");
     var bal = [["p", "Protein"], ["c", "Carbs"], ["v", "Veg or fruit"]].map(function (g) { var ok = has[g[0]] || (g[0] === "v" && has.f) || (g[0] === "p" && has.d); return '<span class="nvfb-b' + (ok ? " ok" : "") + '">' + (ok ? "✓ " : "+ ") + g[1] + '</span>'; }).join("");
-    var miss = !(has.v || has.f) ? "Add some veg or fruit next time, like cucumber, broccoli or an apple." : !(has.p || has.d) ? "Add some protein next time: an egg, tofu, chicken or milk." : !has.c ? "Add some rice, bread or noodles so you have energy for moving." : "";
+    var miss = r.plate === "good" || unknown ? "" : !(has.v || has.f) ? "Add some veg or fruit next time, like cucumber, broccoli or an apple." : !(has.p || has.d) ? "Add some protein next time: an egg, tofu, chicken or milk." : !has.c ? "Add some rice, bread or noodles so you have energy for moving." : "";
     return '<div class="lab">What\'s on your plate</div><ul class="nvfb">' + rows + '</ul>' +
       '<div class="nvfb-bal">' + bal + '</div>' +
       (tot.length ? '<p class="nvfb-t">' + tot.join(" · ") + '</p>' : "") +
-      '<p>' + (r.plate === "good" ? "Good plate!" : r.plate === "add" ? "Nice start." : "Not bad.") + (miss ? " " + miss : "") + (r.tip ? " " + esc(r.tip) : "") + '</p>';
+      '<p>' + (r.plate === "good" ? "Good plate!" : r.plate === "add" ? "Nice start." : "Not bad.") + (miss ? " " + miss : "") + (nvfNoNum(r.tip) ? " " + esc(nvfNoNum(r.tip)) : "") + '</p>';
   }
   function nvfPhoto(file) {
     if (!file) return; NVC.fbusy = true; NVC.fres = null; NVC.fadd = ""; nvcPaint();
