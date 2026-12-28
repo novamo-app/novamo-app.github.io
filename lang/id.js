@@ -7791,7 +7791,7 @@ __nvD({
 "Blood flow to tired muscles, so they heal faster.":"Aliran darah ke otot yang lelah supaya pulih lebih cepat.",
 "Feel loose, move better and sleep better.":"Badan terasa lentur, gerak lebih enak, tidur lebih nyenyak.",
 "Trains":"Melatih",
-"Wakes up":"Membangunkan",
+"Wakes up":"Aktifkan",
 "Helps you":"Manfaatnya",
 "Start {} workout":"Mulai latihan {}",
 "Start legs workout":"Mulai latihan kaki",
@@ -7910,5 +7910,11 @@ __nvD({
 "{} slice":"{} iris",
 "{} slices":"{} iris",
 "about a palm":"kira-kira setelapak tangan",
-"about a fist":"kira-kira sekepal tangan"
+"about a fist":"kira-kira sekepal tangan",
+"Carbs + vitamin A":"Karbo + vitamin A",
+"energy and healthy eyes":"energi dan mata sehat",
+"Water + vitamin C":"Air + vitamin C",
+"keeps you fresh":"membuatmu segar",
+"Fats + fibre":"Lemak + serat",
+"energy, a tropical treat":"energi, camilan tropis"
 });

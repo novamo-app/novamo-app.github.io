@@ -7906,5 +7906,11 @@ __nvD({
 "{} slice":"{} Scheibe",
 "{} slices":"{} Scheiben",
 "about a palm":"etwa eine Handfläche",
-"about a fist":"etwa eine Faust"
+"about a fist":"etwa eine Faust",
+"Carbs + vitamin A":"Kohlenhydrate + Vitamin A",
+"energy and healthy eyes":"Energie und gesunde Augen",
+"Water + vitamin C":"Wasser + Vitamin C",
+"keeps you fresh":"hält dich frisch",
+"Fats + fibre":"Fette + Ballaststoffe",
+"energy, a tropical treat":"Energie, ein tropischer Genuss"
 });

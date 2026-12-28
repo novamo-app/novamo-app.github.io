@@ -7919,5 +7919,11 @@ __nvD({
 "{} slice":"{}切れ",
 "{} slices":"{}切れ",
 "about a palm":"手のひらくらい",
-"about a fist":"こぶしくらい"
+"about a fist":"こぶしくらい",
+"Carbs + vitamin A":"炭水化物 + ビタミンA",
+"energy and healthy eyes":"エネルギーと健康な目に",
+"Water + vitamin C":"水分 + ビタミンC",
+"keeps you fresh":"体をすっきり",
+"Fats + fibre":"脂質 + 食物繊維",
+"energy, a tropical treat":"エネルギー。南国のごほうび"
 });

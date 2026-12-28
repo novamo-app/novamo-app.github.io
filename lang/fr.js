@@ -7922,5 +7922,11 @@ __nvD({
 "{} slice":"{} tranche",
 "{} slices":"{} tranches",
 "about a palm":"environ une paume",
-"about a fist":"environ un poing"
+"about a fist":"environ un poing",
+"Carbs + vitamin A":"Glucides + vitamine A",
+"energy and healthy eyes":"énergie et bonne vue",
+"Water + vitamin C":"Eau + vitamine C",
+"keeps you fresh":"te garde bien frais",
+"Fats + fibre":"Lipides + fibres",
+"energy, a tropical treat":"énergie, une douceur tropicale"
 });

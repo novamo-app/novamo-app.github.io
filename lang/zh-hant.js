@@ -7945,5 +7945,11 @@ __nvD({
 "{} slice":"{} 片",
 "{} slices":"{} 片",
 "about a palm":"約一個手掌大",
-"about a fist":"約一個拳頭大"
+"about a fist":"約一個拳頭大",
+"Carbs + vitamin A":"碳水 + 維生素 A",
+"energy and healthy eyes":"能量和健康的眼睛",
+"Water + vitamin C":"水分 + 維生素 C",
+"keeps you fresh":"讓你清爽",
+"Fats + fibre":"脂肪 + 膳食纖維",
+"energy, a tropical treat":"能量，熱帶小點心"
 });
