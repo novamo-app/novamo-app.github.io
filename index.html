@@ -602,6 +602,9 @@ body.nvf .nvc-intro.nvh2, .nvc-intro.nvh2 { background: rgba(230,252,240,.78) !i
 #nvc .nvc-hchat input { flex: 1 1 auto; min-width: 0; border: 0 !important; outline: 0; box-shadow: none !important; background: transparent !important; min-height: 0 !important; font: inherit; font-size: 16px; padding: 8px 0; color: #121212; }
 #nvc .nvc-hchat button { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: #121212; color: #D4FF3A; cursor: pointer; }
 @media (max-width: 899px) { #nvc.zoomed .nvc-hchat { display: none; } }
+#nvc .nvdf-l { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 6px; }
+#nvc .nvdf-l li { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.35; }
+#nvc .nvdf-l b { font-size: 12px; text-transform: none; letter-spacing: .02em; color: #5B6270; padding-top: 1px; }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -14581,14 +14584,14 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function coToday() { var w = coWeek(); return w ? w.days[w.di].k : null; }
   function coPick(list, n, seed) { var a = list.slice(), out = []; var x = seed; while (a.length && out.length < n) { x = (x * 9301 + 49297) % 233280; out.push(a.splice(x % a.length, 1)[0]); } return out; }
-  function coBlock(kind) {
+  function coBlock(kind, part0) {
     var lean = coParts("lean"), noLeg = lean.indexOf("legs") >= 0, seed = +todayKey().replace(/-/g, "") % 233280;
     var mins = Math.max(15, Math.min(45, +S.goal || 20)), names, work = 40, rest = 15, rounds;
     if (kind === "sweat") { names = coPick(CO_SWEAT.filter(function (m) { return !noLeg || m !== "Squat jumps"; }), 6, seed); var lv = coSweatLvl(); work = lv[0]; rest = lv[1]; }
     else {
-      var part = kind === "core" ? "core" : coFocus();
+      var part = part0 && CO_MOVES[part0] ? part0 : kind === "core" ? "core" : coFocus();
       names = coPick(CO_MOVES[part].filter(function (m) { return !(noLeg && part !== "legs" && CO_LEG_HEAVY[m]); }), 5, seed);
-      if (part !== "core") names.push(coPick(CO_MOVES.core, 1, seed + 7)[0]);
+      if (part !== "core" && part !== "full") names.push(coPick(CO_MOVES.core, 1, seed + 7)[0]);
       work = 45; rest = 15;
     }
     names = names.filter(function (m) { return MOVE_FIG[m]; });
@@ -15794,6 +15797,33 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (all && !c.saved && $("ciSave")) $("ciSave").click();
     nvcPaint();
   }
+  // TODAY'S FOCUS (12-28 Yvonne: every day one body area, and the coach says what it trains and what it wakes up)
+  var NVDF = {
+    legs: ["Legs day", "Thighs (front and back) and calves.", "Your biggest muscles, so your heart and energy switch on fast.", "Run faster, jump higher, climb stairs without getting tired."],
+    core: ["Core day", "Belly, sides and lower back.", "The deep tummy muscles that hold your spine like a belt.", "Better posture, less back pain, stronger kicks and throws."],
+    arms: ["Arms + chest day", "Chest, back of the arms and shoulders.", "Your pushing muscles.", "Push-ups, carrying your school bag, ball sports."],
+    glutes: ["Glutes + hips day", "Bum muscles and hips.", "Hip muscles that fall asleep when you sit all day at school.", "Stronger legs, safer knees, better balance."],
+    back: ["Back + posture day", "Upper back, lower back and the back of your shoulders.", "The muscles that pull your shoulders back after phone and desk time.", "Stand tall and feel less stiff."],
+    shoulders: ["Shoulders day", "Shoulders and upper back.", "The small muscles that keep your shoulders stable.", "Throwing, swimming and lifting things overhead."],
+    full: ["Full-body day", "Legs, arms, back and core together.", "Lots of muscles at once, so your heart works too.", "All-round strength and fitness."],
+    stretch: ["Stretch + recover day", "Hips, hamstrings, back and shoulders.", "Blood flow to tired muscles, so they heal faster.", "Feel loose, move better and sleep better."]
+  };
+  var NVDF_WEEK = ["stretch", "legs", "core", "arms", "glutes", "back", "full"]; // Sunday first
+  function nvdfPart(d) {
+    if (d.mode === "sick" || (d.rd && d.rd.lv === "pain")) return "";
+    if (d.td === "rest" || d.td === "easy" || (d.rd && d.rd.lv === "easy")) return "stretch";
+    if (d.td === "core") return "core";
+    if (d.td === "focus") { try { return coFocus(); } catch (e) {} }
+    if (d.td === "sweat") return "full";
+    return NVDF_WEEK[new Date().getDay()];
+  }
+  function nvdfCard(d) {
+    var k = nvdfPart(d), f = NVDF[k]; if (!f) return "";
+    var mv = k === "stretch" ? "" : (CO_MOVES[k] || []).slice(0, 4).join(", ");
+    return '<div class="nvc-t w nvdf"><div class="lab">Today\'s focus</div><div class="name">' + f[0] + '</div>' +
+      '<ul class="nvdf-l"><li><b>Trains</b><span>' + f[1] + '</span></li><li><b>Wakes up</b><span>' + f[2] + '</span></li><li><b>Helps you</b><span>' + f[3] + '</span></li>' + (mv ? '<li><b>Moves</b><span>' + mv + '</span></li>' : "") + '</ul>' +
+      nvcBtn(k === "stretch" ? "Gentle moves" : "Start " + f[0].replace(" day", "").toLowerCase() + " workout", k === "stretch" ? "easymv" : "dfgo:" + k, "gh", "play") + '</div>';
+  }
   function nvcPanel(k, d) { return NVST_K.indexOf(k) < 0 ? nvpcCard(k, d) + nvcPanel1(k, d) : nvstWrap(k, d, nvpcCard(k, d), nvcPanel1(k, d)); }
   // SIMPLE STEPS (12-26 Yvonne: "simple but easy to follow, with many stuff inside"): every part reads 1 Check in, 2 Do it now, 3 More inside, plus a tip of the day.
   var NVST_K = ["move", "food", "water", "calm", "sleep"];
@@ -15812,7 +15842,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var kids = Array.prototype.slice.call(box.children), two = [], i = 0;
     while (i < kids.length && kids[i].classList.contains("nvc-mtip")) two.push(kids[i++]);
     if (i < kids.length) two.push(kids[i++]);
-    while (i < kids.length && !kids[i].classList.contains("w")) two.push(kids[i++]);
+    while (i < kids.length && (!kids[i].classList.contains("w") || kids[i].classList.contains("nvdf"))) two.push(kids[i++]);
     var three = kids.slice(i), html = function (L) { return L.map(function (e) { return e.outerHTML; }).join(""); };
     var dn = nvpcDone(d.c)[k];
     return nvstH(1, "Check in", dn ? "done" : "10 seconds") + one + nvstH(2, "Do it now", "") + html(two) + nvstH(3, "More inside", (three.length + 1) + " things") + html(three) + nvstTip(k);
@@ -15841,7 +15871,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (k === "move") {
       var p = Math.min(100, Math.round(d.dn / d.g * 100)), easy = d.rd && (d.rd.lv === "easy" || d.rd.lv === "pain");
       return '<div class="nvc-t w dark"><div class="lab">Today\'s workout ' + tag(d.done.move) + '</div><div class="name">' + esc(d.wn) + '</div><p>' + (easy ? (d.rd.lv === "pain" ? "Rest the part that hurts. Only gentle moves that don't hurt." : "Easy day, because " + esc(d.rd.why) + ".") : d.dn + " of " + d.g + " minutes done.") + '</p><div class="nvc-bar"><s style="width:' + p + '%"></s></div><div class="nvc-row">' + (d.rd && d.rd.lv === "pain" ? nvcBtn("Rest + breathe", "calm", "", "wind") + nvcBtn("Gentle moves", "easymv", "gh") : easy ? nvcBtn("Gentle moves", "easymv", "", "play") + nvcBtn("Normal workout", "move", "gh") : nvcBtn(d.dn > 0 ? "Keep going" : "Start workout", "move", "", "play") + nvcBtn("Not feeling it?", "meh", "gh")) + '</div></div>' +
-        '<div class="nvc-t"><div class="lab">Streak</div><div class="val">' + d.st + '<small>' + (d.st === 1 ? "day" : "days") + '</small></div><p>Best ' + Math.max(S.best || 0, d.st) + '</p></div>' +
+        nvdfCard(d) + '<div class="nvc-t"><div class="lab">Streak</div><div class="val">' + d.st + '<small>' + (d.st === 1 ? "day" : "days") + '</small></div><p>Best ' + Math.max(S.best || 0, d.st) + '</p></div>' +
         '<div class="nvc-t"><div class="lab">This week</div>' + nvcWeek() + '<p>Days you moved.</p></div>';
     }
     if (k === "food") {
@@ -15979,7 +16009,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var me = (window.__nvMe && window.__nvMe()) || {}, nm = me.name || (S.profile && S.profile.nick) || "", cn = me.coach || "", hr = new Date().getHours();
     var hi = (hr < 5 || hr >= 21 ? "Hey" : hr < 12 ? "Good morning" : hr < 18 ? "Hi" : "Good evening") + (nm ? ", " + esc(nm) : "") + "!";
     var bed = null; try { bed = nvgBed(); } catch (e) {}
-    var IT = { checkin: ["checkin", "Check in", "10 seconds"], move: ["move", d.td === "rest" ? "Rest + stretch" : "Move", d.td === "rest" ? "easy today" : d.wn], food: ["food", "Eat a good plate", d.mealDue ? "it's " + d.mealDue + " time" : "half veg, one protein"],
+    var IT = { checkin: ["checkin", "Check in", "10 seconds"], move: ["move", d.td === "rest" ? "Rest + stretch" : "Move", d.td === "rest" ? "easy today" : (function () { var f = NVDF[nvdfPart(d)]; return f ? f[0] : d.wn; })()], food: ["food", "Eat a good plate", d.mealDue ? "it's " + d.mealDue + " time" : "half veg, one protein"],
       water: ["water", "Drink water", d.cupG + " cups"], calm: ["calm", "One calm minute", "breathe"], sleep: ["sleep", "Sleep well", "8 to 10 hours"] };
     var hm = hr * 60 + new Date().getMinutes(), late = hr < 5 || (bed && bed.wm != null && hm >= bed.wm);
     if (d.done && d.done.sleep) IT.sleep = ["sleep", "Last night's sleep", "logged"];
@@ -16213,6 +16243,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "move") { nvoOpen("plan"); var fl = document.querySelector('#moveGoal [data-mis="fill"]'); if (fl && fl.offsetHeight && !(S.days[todayKey()] && S.days[todayKey()].cards && S.days[todayKey()].cards.length) && /empty/i.test($("moveGoal").innerText)) fl.click(); }
     else if (a === "meh") hpOpen("meh");
     else if (a === "easymv") nvoOpen("easy");
+    else if (a.indexOf("dfgo:") === 0) { var dp = a.slice(5), bk = coBlock("focus", dp); CO_RUN = "focus"; startTimer(-1, { work: bk.work, rest: bk.rest, moves: bk.moves }, "__coach"); }
     else if (a.indexOf("tip:") === 0) { NVC.tip = NVC.tip || {}; var tk2 = a.slice(4); NVC.tip[tk2] = (NVC.tip[tk2] || 0) + 1; nvcPaint(); }
     else if (a === "crave") hpOpen("crave");
     else if (a === "food") show("food");
@@ -16910,5 +16941,16 @@ body.nvf #nvc .nvc-bento[data-part] > .nvc-t.dark { box-shadow: 0 0 0 2px var(--
 body.nvf #nvc .nvc-bento[data-part] > .nvc-t.dark .name { color: var(--rc) !important; }
 body.nvf #nvc .nvc-bento[data-part] > .nvc-t.nvpc { box-shadow: 0 0 0 2px var(--rc), 0 12px 26px -18px var(--rc); }
 html body.nvf .nvc-intro.nvh2 { background: radial-gradient(50vw 50vh at 90% 5%, rgba(255,46,147,.35), transparent 70%), radial-gradient(50vw 50vh at 5% 10%, rgba(255,212,0,.35), transparent 70%), radial-gradient(50vw 50vh at 95% 95%, rgba(0,178,255,.30), transparent 70%), radial-gradient(50vw 50vh at 5% 95%, rgba(139,92,255,.30), transparent 70%), rgba(255,253,248,.9) !important; }
+/* 12-28 Yvonne picked Sunset Neon: coral, orange, lilac + lime (overrides the per-part colours above) */
+body.nvf { --c-checkin: #FF9F1C; --rc-checkin: #FF9F1C; --c-move: #FF5E5B; --rc-move: #FF5E5B; --c-food: #D4FF3A; --rc-food: #D4FF3A; --c-water: #FFB4A2; --rc-water: #FFB4A2; --c-calm: #C3A6FF; --rc-calm: #C3A6FF; --c-sleep: #9B7BFF; --rc-sleep: #9B7BFF; --c-coach: #FF5E5B; --rc-coach: #FF5E5B; }
+html:has(body.nvf), html body.nvf { background: radial-gradient(60vw 55vh at 100% 0%, rgba(255,94,91,.35), transparent 70%), radial-gradient(60vw 55vh at 0% 100%, rgba(255,159,28,.35), transparent 70%), radial-gradient(40vw 40vh at 0% 0%, rgba(195,166,255,.35), transparent 70%), #FFF8F1 fixed !important; }
+html body.nvf .nvc-intro.nvh2 { background: radial-gradient(60vw 55vh at 100% 0%, rgba(255,94,91,.35), transparent 70%), radial-gradient(60vw 55vh at 0% 100%, rgba(255,159,28,.35), transparent 70%), radial-gradient(40vw 40vh at 0% 0%, rgba(195,166,255,.35), transparent 70%), #FFF8F1 !important; }
+body.nvf #nvc [data-nvc="checkin"], body.nvf #nvc [data-part="checkin"] { --rt: #121212; }
+body.nvf #nvc [data-nvc="move"], body.nvf #nvc [data-part="move"] { --rt: #fff; }
+body.nvf #nvc [data-nvc="food"], body.nvf #nvc [data-part="food"] { --rt: #121212; }
+body.nvf #nvc [data-nvc="water"], body.nvf #nvc [data-part="water"] { --rt: #121212; }
+body.nvf #nvc [data-nvc="calm"], body.nvf #nvc [data-part="calm"] { --rt: #121212; }
+body.nvf #nvc [data-nvc="sleep"], body.nvf #nvc [data-part="sleep"] { --rt: #fff; }
+body.nvf #nvc [data-nvc="coach"], body.nvf #nvc [data-part="coach"] { --rt: #fff; }
 </style>
 </body></html>
