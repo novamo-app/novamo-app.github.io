@@ -406,6 +406,7 @@ body.nvf #homeDash > :is(#coNote, #hdSleep) { display: none !important; }
 .nvc-msg { margin: 0; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.4; max-width: 85%; white-space: pre-wrap; overflow-wrap: anywhere; }
 .nvc-msg.c { background: #F6F7F1; color: #1C2024; align-self: flex-start; border-bottom-left-radius: 6px; }
 .nvc-msg.u { background: #1C2024; color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; }
+#nvc .nvwk { flex: none; height: auto; box-sizing: border-box; } #nvc .nvwk summary { cursor: pointer; padding: 10px 0 2px; font-weight: 600; } #nvc .nvwk details p { margin: 8px 0 0; } #nvc .nvwk details b { display: block; } #nvc .nvwk details span:not(:last-child)::after { content: ", "; }
 .nvc-dots::after { content: "..."; animation: nvcDots 1.2s steps(4) infinite; display: inline-block; width: 1.2em; overflow: hidden; vertical-align: bottom; }
 @keyframes nvcDots { from { width: 0; } to { width: 1.2em; } }
 .nvc-fine { font-size: 12px !important; color: #60646C; }
@@ -3685,7 +3686,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     </div>
 
     <div class="card cam-try">
-      <div><div class="eyebrow">Surprise me</div><h3>Random 5-minute workout</h3><p class="note" style="margin:4px 0 0">🎲 5 moves · 40 sec each</p></div>
+      <div><div class="eyebrow">Surprise me</div><h3>Random 7-minute workout</h3><p class="note" style="margin:4px 0 0">🎲 5 moves · 40 sec each</p></div>
       <button class="btn pink" id="surpriseGo">Surprise me</button>
     </div>
     <div class="mission-head" hidden><div class="eyebrow">Quick 5-minute workouts</div><div class="swipe-hint"><span class="m-only">Swipe</span><span class="d-only">Pick one</span> &rarr;</div></div>
@@ -5273,7 +5274,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   FAV_MOVES.sports.push("Fast feet"); FAV_MOVES.running.push("Fast feet"); FAV_MOVES.martial.push("Fast feet"); FAV_MOVES.yoga.push("Triangle pose"); FAV_MOVES.home.push("Triangle pose", "Flutter kicks"); FAV_MOVES.swimming.push("Flutter kicks"); // 2026-11-29 night run 3
   FAV_MOVES.martial.push("Front kicks"); FAV_MOVES.sports.push("Front kicks", "Tree pose"); FAV_MOVES.swimming.push("Swim strokes"); FAV_MOVES.yoga.push("Warrior 2", "Tree pose"); FAV_MOVES.home.push("Warrior 2");
   FAV_MOVES.dance.push("Grapevine", "Pretend jump rope"); FAV_MOVES.running.push("Pretend jump rope"); FAV_MOVES.sports.push("Pretend jump rope"); FAV_MOVES.martial.push("Pretend jump rope", "Sumo squats"); FAV_MOVES.home.push("Sumo squats", "Grapevine"); FAV_MOVES.gymfav.push("Sumo squats"); FAV_MOVES.cycling.push("Sumo squats");
-  var NO_MAT_ALT = { "Plank up-downs": ["Wall push-ups", "Standing cross crunch", "Arm circles"], "Prone swimmers": ["Wall angels", "Good mornings", "Arm circles"], "Glute bridge march": ["Squats", "Standing knee hug", "Wall sit"], "Pike push-ups": ["Wall push-ups", "Arm circles", "Overhead punches"], "Plank to down dog": ["Wall push-ups", "Toe touch stretch", "March in place"], "Lying leg raises": ["Standing cross crunch", "Toy soldiers", "High knees"], "Bicycle crunch": ["Standing cross crunch", "Knee strikes", "Standing side bend"], "Hollow hold": ["Standing cross crunch", "Standing side bend", "Wall sit"], "Donkey kicks": ["Side leg raises", "Reverse lunges", "Good mornings"], "Reverse tabletop": ["Good mornings", "Wall sit", "Chest opener stretch"], "Butterfly stretch": ["Side lunges", "Standing quad stretch", "Toe touch stretch"], "Push-ups": ["Wall push-ups", "Incline push-ups", "Bench push-ups"], "Seated forward fold": ["Toe touch stretch", "Hamstring stretch", "Standing quad stretch"], "Dumbbell floor press": ["Dumbbell shoulder press", "Bench push-ups", "Wall push-ups"], "Plank shoulder taps": ["Wall push-ups", "Standing cross crunch", "Overhead punches"], "Flutter kicks": ["High knees", "Knee strikes", "March in place"], "Downward dog": ["Toe touch stretch", "Hamstring stretch", "Wall angels"], "Inchworm": ["Toe touch stretch", "Wall push-ups", "March in place"], "Knee push-ups": ["Wall push-ups", "Jumping jacks"], "Hip flexor stretch": ["Leg swings", "Toe touch stretch", "Side lunges"], "Cat and cow": ["Toe touch stretch", "Side lunges", "Leg swings"],
+  var NO_MAT_ALT = { "Mountain climbers": ["Knee strikes", "High knees", "Standing cross crunch"], "Plank up-downs": ["Wall push-ups", "Standing cross crunch", "Arm circles"], "Prone swimmers": ["Wall angels", "Good mornings", "Arm circles"], "Glute bridge march": ["Squats", "Standing knee hug", "Wall sit"], "Pike push-ups": ["Wall push-ups", "Arm circles", "Overhead punches"], "Plank to down dog": ["Wall push-ups", "Toe touch stretch", "March in place"], "Lying leg raises": ["Standing cross crunch", "Toy soldiers", "High knees"], "Bicycle crunch": ["Standing cross crunch", "Knee strikes", "Standing side bend"], "Hollow hold": ["Standing cross crunch", "Standing side bend", "Wall sit"], "Donkey kicks": ["Side leg raises", "Reverse lunges", "Good mornings"], "Reverse tabletop": ["Good mornings", "Wall sit", "Chest opener stretch"], "Butterfly stretch": ["Side lunges", "Standing quad stretch", "Toe touch stretch"], "Push-ups": ["Wall push-ups", "Incline push-ups", "Bench push-ups"], "Seated forward fold": ["Toe touch stretch", "Hamstring stretch", "Standing quad stretch"], "Dumbbell floor press": ["Dumbbell shoulder press", "Bench push-ups", "Wall push-ups"], "Plank shoulder taps": ["Wall push-ups", "Standing cross crunch", "Overhead punches"], "Flutter kicks": ["High knees", "Knee strikes", "March in place"], "Downward dog": ["Toe touch stretch", "Hamstring stretch", "Wall angels"], "Inchworm": ["Toe touch stretch", "Wall push-ups", "March in place"], "Knee push-ups": ["Wall push-ups", "Jumping jacks"], "Hip flexor stretch": ["Leg swings", "Toe touch stretch", "Side lunges"], "Cat and cow": ["Toe touch stretch", "Side lunges", "Leg swings"],
     "Glute bridge": ["Squats", "Side lunges", "Wall sit"], "Plank hold": ["Wall push-ups", "March in place", "Wall sit"], "Superman": ["Power pose + breathe", "March in place", "Jumping jacks"],
     "Dead bug": ["March in place", "Jumping jacks", "Side shuffles"], "Mat stretch": ["Toe touch stretch", "Leg swings", "Side lunges"], "Bear crawl": ["March in place", "Jumping jacks", "Squat jumps"],
     "Bird dog": ["Wall angels", "Good mornings", "March in place"], "Prone Y-T-W raises": ["Wall angels", "Good mornings", "Arm circles"], "Side plank (knees down)": ["Mountain climbers", "Wall sit", "High knees"],
@@ -5285,12 +5286,26 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // LEVEL LADDERS (2026-12-11 night run 4:37): Beginner gets the easier version of a move, Strong the harder one. Never linked to gender.
   var LVL_OPTS = [["new", "🌱 Beginner", "Easier moves, 30 s on and 30 s rest."], ["some", "🚶 Medium", "Normal moves, 40 s on and 20 s rest."], ["lots", "🔥 Strong", "Harder moves, 45 s on and 15 s rest."]];
   var LVL_LADDERS = [["Wall push-ups", "Incline push-ups", "Knee push-ups", "Push-ups"], ["Glute bridge", "Glute bridge march"]];
+  // Too hard for a beginner: an easier move for the same muscles (first one that isn't in the workout yet).
+  var LVL_SOFT = { "Tuck jumps": ["Squat to calf raise", "Squats", "Step touch"], "Lunge jumps": ["Reverse lunges", "Side lunges", "Squats"], "Pike push-ups": ["Side arm raises", "Wall push-ups", "Arm pulses"], "Plank up-downs": ["Plank hold", "Wall push-ups", "Dead bug"], "Hollow hold": ["Dead bug", "Heel taps", "Bird dog"],
+    "Lying leg raises": ["Heel taps", "Dead bug", "Reverse crunch"], "Hanging knee raises": ["Standing cross crunch", "Standing side crunch", "Knee strikes"], "Flexed-arm hang": ["Bar hang", "Scapular pulls", "Wall angels"], "Negative pull-up": ["Scapular pulls", "Inverted row", "Bar hang"], "Pull-up": ["Inverted row", "Bar hang", "Scapular pulls"] };
+  // Ages 13-14 train with body weight only (AGE_NO_YOUNG), in the ready gym plans too.
+  var YOUNG_ALT = { "Goblet squat": ["Bodyweight squats", "Sumo squats", "Squats"], "Light dumbbell rows": ["Inverted row", "Superman", "Wall angels"], "Romanian deadlift": ["Good mornings", "Glute bridge", "Single-leg deadlift"], "Dumbbell shoulder press": ["Side arm raises", "Arm pulses", "Wall push-ups"], "Dumbbell floor press": ["Incline push-ups", "Knee push-ups", "Wall push-ups"], "Lat pulldown": ["Scapular pulls", "Prone Y-T-W raises", "Superman"], "Seated cable row": ["Prone swimmers", "Inverted row", "Superman"], "Leg press": ["Wall sit", "Squats", "Reverse lunges"] };
+  function lvlHard(n) { return !!LVL_SOFT[n] && ((S.answers && S.answers.level) || "some") === "new"; }
+  // One move out, another in. The same move always gets the same replacement (rounds stay rounds); a double that can't be avoided is marked, and coachOrder drops it.
+  function moveSwap(out, i, list, band, memo) {
+    var from = out[i].name, has = function (n) { return out.some(function (x) { return x && x.name === n; }); }, pick = memo[from] || list.filter(function (n) { return !has(n); })[0], dup = !pick;
+    if (!pick) pick = list[0]; if (!pick) return; if (!dup) memo[from] = pick;
+    var o = moveObj(pick, band); if (out[i].role) o.role = out[i].role; if (dup || out[i].dup) o.dup = 1; out[i] = o;
+  }
   function lvlSwap(moves, band) {
-    var lv = (S.answers && S.answers.level) || "some", step = lv === "new" ? -1 : lv === "lots" ? 1 : 0; if (!step) return moves;
-    var out = moves.slice();
+    var lv = (S.answers && S.answers.level) || "some", step = lv === "new" ? -1 : lv === "lots" ? 1 : 0; if (!step && band !== "young") return moves;
+    var out = moves.slice(), memo = {};
     out.forEach(function (m, i) {
+      if (band === "young" && AGE_NO_YOUNG[m.name]) { moveSwap(out, i, YOUNG_ALT[m.name].filter(function (n) { return !spotNo(n); }), band, memo); return; }
+      if (lvlHard(m.name)) { moveSwap(out, i, LVL_SOFT[m.name].filter(function (n) { return !spotNo(n); }), band, memo); return; }
       LVL_LADDERS.forEach(function (l) {
-        var at = l.indexOf(m.name), to = l[at + step]; if (at < 0 || !to || !MOVE_FIG[to]) return;
+        var at = l.indexOf(m.name), to = l[at + step]; if (!step || at < 0 || !to || !MOVE_FIG[to] || spotNo(to)) return;
         if (out.some(function (x) { return x.name === to; })) return;
         if (band === "young" && typeof AGE_NO_YOUNG !== "undefined" && AGE_NO_YOUNG[to]) return;
         out[i] = moveObj(to, band);
@@ -5312,23 +5327,23 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function careBad(n, av) { return av.some(function (k) { return CARE_BAD[k] && CARE_BAD[k](n); }); }
   function careSwap(moves, band) {
     var av = (S.answers && S.answers.avoid) || []; if (!av.length) return moves;
-    var out = moves.slice();
+    var out = moves.slice(), memo = {};
     out.forEach(function (m, i) {
       if (!m || !careBad(m.name, av)) return;
       var tag = (BODY[m.name] || "c").charAt(0) || "c", list = (CARE_SAFE[tag] || []).concat(CARE_SAFE.c, CARE_SAFE.s);
-      var pick = list.filter(function (nm) { return MOVE_FIG[nm] && !careBad(nm, av) && !out.some(function (x) { return x && x.name === nm; }); })[0] || list.filter(function (nm) { return MOVE_FIG[nm] && !careBad(nm, av); })[0];
-      if (pick) { var o = moveObj(pick, band); if (m.role) o.role = m.role; out[i] = o; }
+      moveSwap(out, i, list.filter(function (nm) { return MOVE_FIG[nm] && !careBad(nm, av) && !spotNo(nm); }), band, memo);
     });
     return out;
   }
-  function applyNoMat(moves, band) {
-    moves = careSwap(lvlSwap(moves, band), band);
-    if (!S.noMat) return moves;
-    var out = moves.slice();
+  // skill = a path that trains one hard move on purpose (push-ups, pull-ups): its steps stay as they are.
+  function applyNoMat(moves, band, skill) {
+    moves = careSwap(skill ? moves : lvlSwap(moves, band), band);
+    var stand = spotNo("Plank hold"); if (!S.noMat && !stand) return moves; // no lying on the floor at school, on the street...
+    var out = moves.slice(), memo = {}, av = (S.answers && S.answers.avoid) || [];
     out.forEach(function (m, i) {
-      var alts = NO_MAT_ALT[m.name]; if (!alts) return;
-      var pick = alts.filter(function (nm) { return !out.some(function (x) { return x.name === nm; }); })[0] || alts[0];
-      out[i] = moveObj(pick, band);
+      var alts = NO_MAT_ALT[m.name]; if (!alts || (!S.noMat && !spotNo(m.name))) return;
+      if (crStretch(m.name)) alts = ["Toe touch stretch", "Standing side bend", "Standing quad stretch", "Cross-body shoulder stretch", "Chest opener stretch", "Wall calf stretch"]; // a stretch stays a stretch
+      moveSwap(out, i, alts.concat(["March in place", "Standing side bend", "Arm circles"]).filter(function (nm) { return !careBad(nm, av) && !lvlHard(nm) && !spotNo(nm) && !crFloor(nm); }), band, memo);
     });
     return out;
   }
@@ -5336,11 +5351,13 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function swapOptions(blockMoves, idx, place) {
     var cur = blockMoves[idx].name, tags = (BODY[cur] || "c"), band = ageBand(S.answers || {});
     var pool = MOVES.bedroom.concat(MOVES.park, MOVES.gym).filter(function (m, i, arr) {
-      return arr.findIndex(function (x) { return x[0] === m[0]; }) === i && okAt(m[0], place) && BODY[m[0]] !== "" && !(band === "young" && AGE_NO_YOUNG[m[0]]) && !(S.noMat && NO_MAT_ALT[m[0]]) &&
+      return arr.findIndex(function (x) { return x[0] === m[0]; }) === i && okAt(m[0], place) && BODY[m[0]] !== "" && !(band === "young" && AGE_NO_YOUNG[m[0]]) && !(S.noMat && NO_MAT_ALT[m[0]]) && !lvlHard(m[0]) && !spotNo(m[0]) && !careBad(m[0], (S.answers && S.answers.avoid) || []) &&
         !blockMoves.some(function (b) { return b.name === m[0]; });
     });
     var same = pool.filter(function (m) { return (BODY[m[0]] || "").split("").some(function (t) { return tags.indexOf(t) >= 0; }); });
-    return (same.length ? same : pool).map(function (m) { return m[0]; });
+    if (!same.length) same = pool;
+    var near = same.filter(function (m) { return crFloor(m[0]) === crFloor(cur); }); // standing for standing, floor for floor
+    return (near.length ? near : same).map(function (m) { return m[0]; });
   }
   function buildPlan() {
     var a = S.answers, place = placeFor(a), pool = MOVES[place], goals = aGoals(a), band = ageBand(a);
@@ -5356,7 +5373,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (+a.mins >= 15) Object.keys(ANYWHERE).forEach(function (nm) { if (!pool.some(function (m) { return m[0] === nm; })) { var am = findMove(nm); if (am && BODY[nm] !== "") pool.push(am); } }); // more variety for long plans
     (SF.pick || []).forEach(function (nm) { if (favNames.indexOf(nm) < 0 && findMove(nm) && !(band === "young" && AGE_NO_YOUNG[nm]) && !(SF.no && SF.no(nm))) favNames.push(nm); });
     favNames.forEach(function (nm) { if (!pool.some(function (m) { return m[0] === nm; })) { var fmv = findMove(nm); if (fmv) pool.push(fmv); } });
-    var spNo = function (nm) { return (SF.no && SF.no(nm)) || (place === "park" && spot !== "park" && /hang|inverted row|scapular|pull-up|^Bench /i.test(nm)); }; // no playground bar or park bench away from the park
+    var spNo = function (nm) { return spotNo(nm) || lvlHard(nm); };
     var pNo = pool.filter(function (m) { return !spNo(m[0]); }); if (pNo.length >= 8) pool = pNo; favNames = favNames.filter(function (nm) { return pool.some(function (m) { return m[0] === nm; }); });
     function hit(m) { if (SF.pick) return SF.pick.indexOf(m[0]) >= 0; return favNames.indexOf(m[0]) >= 0 || goals.some(function (g) { return goalHit(m, g); }); } // a place with its own moves: those lead every block
     var fav = pool.filter(hit);
@@ -5391,7 +5408,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       mv = applyNoMat(mv, band);
       var sw = (S.swaps && S.swaps[todayKey()] && S.swaps[todayKey()][place + ":b" + b]) || {};
       Object.keys(sw).forEach(function (k) { if (mv[+k] && findMove(sw[k])) mv[+k] = moveObj(sw[k], band); });
-      var bn = BLOCK_NAMES[goals[b % goals.length]]; blocks.push({ id: "b" + b, name: bn[b % bn.length] + (b >= bn.length ? " " + (Math.floor(b / bn.length) + 1) : ""), work: t[0], rest: t[1], moves: mv });
+      var bn = BLOCK_NAMES[goals[b % goals.length]]; blocks.push({ id: "b" + b, name: bn[b % bn.length] + (b >= bn.length ? " " + (Math.floor(b / bn.length) + 1) : ""), work: t[0], rest: t[1], moves: coachOrder(mv) });
     }
     return blocks;
   }
@@ -5420,8 +5437,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   // 2026-12-09 Yvonne: "Where are you today?" uses all 13 quiz places. Your quiz places first, the rest under "Somewhere else".
   // Each place changes the plan: pick = moves that fit there (boosted), no = moves to leave out there.
-  function spFloor(n) { return /plank|bridge|superman|crunch|cat and cow|child|cobra|dead bug|bird dog|mountain|leg raises|hollow|flutter|heel taps|donkey|butterfly|seated|downward|down dog|inchworm|bear crawl|crab|mat stretch|y-t-w|tabletop|side leg raises|lying|reverse crunch|floor press|figure-4|swim strokes|seal jacks|burpee|hip flexor|^knee hug$/i.test(n) || (/push-ups/i.test(n) && !/^(Wall|Incline|Bench) push-ups$/.test(n)); }
-  function spJump(n) { return /jump|jacks|hops|burpee|skips|hero landing|fast feet|sprints|high knees|butt kicks|skater|spider|star jumps|frog/i.test(n); }
+  function spFloor(n) { return crFloor(n) || n === "Beginner burpee"; } // down on the mat (see COACH RULEBOOK)
+  function spotNo(n) { var a = S.answers || {}, sp = spotFor(a), f = SPOT_FIT[sp] || {}; return !!(f.no && f.no(n)) || (placeFor(a) === "park" && sp !== "park" && /hang|inverted row|scapular|pull-up|^Bench /i.test(n)); } // leave out here; no playground bar or park bench away from the park
+  function spJump(n) { return !/^(Step jacks|Hero landing|Beginner burpee|Wood chops)$/.test(n) && /jump|jacks|hops|skips|pop squats|fast feet|sprints|high knees|butt kicks|skater|spider|frog/i.test(n); }
   var SPOT_FIT = {
     home: { l: "Home", e: "🛏️", tip: "Small space, no gear. Every move here fits next to your bed." },
     living: { l: "Living room", e: "🛋️", tip: "More space! Bigger moves like lunges and bear crawls fit here.", pick: ["Bear crawl", "Walking lunges", "Side lunges", "Inchworm", "Skater steps", "Dance break"] },
@@ -5466,7 +5484,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       return '<article class="wcard' + (done ? " done" : "") + '" data-i="' + i + '">' +
         '<div class="cover c' + (i % 4) + '"><div><div class="idx">Mission 0' + (i + 1) + ' / 0' + plan.length + '</div><h3>' + b.name + '</h3></div><div class="mins">' + runMins(b) + '<small> min</small></div>' +
         '<button class="like" data-like="' + b.id + '" aria-pressed="' + lk + '" aria-label="Like this card"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></button></div>' +
-        '<ul class="moves">' + b.moves.map(function (m, mi) { return '<li><i class="mini-fig">' + figSvg(m.fig) + '</i><b>' + m.name + '</b><span>' + moveLbl(m, b) + '</span><em>' + m.tip + '</em>' + (done ? '' : '<button class="swap" data-swap="' + i + ':' + mi + '" aria-label="Swap ' + m.name + ' for another move">&#8635; Swap</button>') + '</li>'; }).join("") + '</ul>' +
+        '<ul class="moves">' + b.moves.map(function (m, mi) { return '<li><i class="mini-fig">' + figSvg(m.fig) + '</i><b>' + m.name + '</b><span>' + moveLbl(m, b) + '</span><em>' + m.tip + '</em>' + (done ? '' : '<button class="swap" data-swap="' + i + ':' + m.ix + '" aria-label="Swap ' + m.name + ' for another move">&#8635; Swap</button>') + '</li>'; }).join("") + '</ul>' +
         '<div class="note" style="padding:0 18px">Each move has its own time, with short rests that fit. One round.</div>' + wcLine(b.moves) + gearHtml(b.moves.map(function (m) { return m.name; })) +
         '<div class="acts"><button class="btn cyan" data-start="' + i + '">Start timer</button>' + (done ? '<span class="done-badge">Done!</span>' : '') + '</div>' +
         '</article>';
@@ -5522,13 +5540,13 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   $("feed").addEventListener("click", function (e) {
     var sw = e.target.closest("[data-swap]");
     if (sw) {
-      var pr = sw.getAttribute("data-swap").split(":"), bi = +pr[0], mi = +pr[1], blk = plan[bi], place = placeFor(S.answers);
-      var opts = swapOptions(blk.moves, mi, place);
+      var pr = sw.getAttribute("data-swap").split(":"), bi = +pr[0], mi = +pr[1], blk = plan[bi], place = placeFor(S.answers), at = crAt(blk.moves, mi);
+      var opts = swapOptions(blk.moves, at, place);
       if (!opts.length) { toast("No other moves for this spot yet. More are coming!"); return; }
       var nm = opts[Math.floor(Math.random() * opts.length)], tk = todayKey(), key2 = place + ":" + blk.id;
       S.swaps = S.swaps || {}; Object.keys(S.swaps).forEach(function (d) { if (d !== tk) delete S.swaps[d]; });
       S.swaps[tk] = S.swaps[tk] || {}; S.swaps[tk][key2] = S.swaps[tk][key2] || {}; S.swaps[tk][key2][mi] = nm; save();
-      var old = blk.moves[mi].name; renderToday(); toast("Swapped " + old + " for " + nm + ".");
+      var old = blk.moves[at].name; renderToday(); toast("Swapped " + old + " for " + nm + ".");
       return;
     }
     var lk = e.target.closest("[data-like]");
@@ -5874,22 +5892,91 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // warm-up = light cardio + DYNAMIC moves for the body parts you are about to use (no held stretches before);
   // cool-down = slow, held STATIC stretches (about 30 s) for the body parts you just used.
   // Body parts come from BODY tags: g legs+butt, a abs+core, r arms+chest, b back+posture, c cardio. Add new warm/cool moves here as they get figures.
-  var WARM_FOR = { g: ["Leg swings", "March in place"], a: ["Cat and cow", "March in place"], r: ["Arm circles", "Jumping jacks"], b: ["Arm circles", "Cat and cow"], c: ["March in place", "Jumping jacks"], any: ["March in place", "Arm circles"] };
-  var COOL_FOR = { g: ["Standing quad stretch", "Toe touch stretch", "Hip flexor stretch"], a: ["Cobra stretch", "Child's pose", "Mat stretch"], r: ["Chest opener stretch", "Cross-body shoulder stretch"], b: ["Child's pose", "Cross-body shoulder stretch", "Mat stretch"], c: ["Standing quad stretch", "Toe touch stretch"], any: ["Toe touch stretch", "Cross-body shoulder stretch"] };
   var WARM_TIP = { "Leg swings": "Hold a chair or wall. Small swings first, then bigger. This wakes up your hips and legs.", "March in place": "Easy pace. Lift your knees and swing your arms to warm up.", "Jumping jacks": "Soft and easy. Get your heart and shoulders going.", "Cat and cow": "Move slowly with your breath. This wakes up your back and core.", "Arm circles": "Small circles, then bigger. Switch direction halfway. Wakes up your shoulders." };
   var COOL_TIP = { "Toe touch stretch": "Slow and gentle. Hold it, no bouncing. Stretches the back of your legs.", "Hip flexor stretch": "Half kneel, push your hips forward gently and hold. Switch sides halfway.", "Mat stretch": "Lie back, hug your knees, and breathe slowly. Relaxes your back and hips.", "Cat and cow": "Slow and gentle. Breathe out as you round, breathe in as you arch.",
     "Standing quad stretch": "Hold a wall, heel to your butt, knees together. Switch legs halfway.", "Cobra stretch": "Hips stay down. Lift your chest only as high as feels good.", "Child's pose": "Sit back to your heels, arms long, slow breaths.",
     "Chest opener stretch": "Hands together behind your back, lift your chest gently.", "Cross-body shoulder stretch": "One arm across your chest, hold gently. Switch sides halfway." };
   function bodyParts(moves) { var c = {}; moves.forEach(function (m) { (BODY[m.name] || "").split("").forEach(function (t) { if (t !== "s") c[t] = (c[t] || 0) + 1; }); }); return Object.keys(c).sort(function (x, y) { return c[y] - c[x]; }); }
-  function warmCool(moves) {
-    var parts = bodyParts(moves), band = ageBand(S.answers || {}), names = moves.map(function (m) { return m.name; });
-    function pick(map, k) { var out = []; (parts.length ? parts : ["any"]).concat(["any"]).forEach(function (p) { (map[p] || []).forEach(function (nm) { if (out.length < k && out.indexOf(nm) < 0 && names.indexOf(nm) < 0) out.push(nm); }); }); return out; }
-    var w = pick(WARM_FOR, 2), c = pick(COOL_FOR, 2);
-    if (S.noMat) { w = w.map(function (n) { return NO_MAT_ALT[n] ? NO_MAT_ALT[n][0] : n; }); c = c.map(function (n) { return NO_MAT_ALT[n] ? "Toe touch stretch" : n; }).filter(function (n, i, a) { return a.indexOf(n) === i; }); }
-    return { parts: parts, warm: w.map(function (n) { var o = moveObj(n, band); o.tip = WARM_TIP[n] || o.tip; o.role = "warm"; return o; }), cool: c.map(function (n) { var o = moveObj(n, band); o.tip = COOL_TIP[n] || o.tip; o.role = "cool"; return o; }) };
+  // ---------- COACH RULEBOOK (2026-12-28, Yvonne: "copy their AI", Keepace.ai's report) ----------
+  // The rules every workout follows, in our own words: tools/coachcheck/README.md. node tools/coachcheck/run.js . checks every workout the app can make.
+  // Jumps never warm you up; a warm-up move must be gentle, standing (unless you start on the floor) and wake up what you train.
+  var CR_WAKE = { g: ["Leg swings", "Standing hip circles", "Toy soldiers", "Step touch", "Heel digs", "Dance break"], a: ["Windmills", "Hip sways", "Toy soldiers", "Dance break", "March in place"], r: ["Arm circles", "Arm openers", "Shoulder rolls"], b: ["Arm openers", "Arm circles", "Shoulder rolls"], c: ["Step touch", "Heel digs", "Grapevine", "March in place", "Dance break", "Toy soldiers"] };
+  var CR_PULSE = ["March in place", "Step touch", "Heel digs", "Hip sways"];
+  // Stretches and the muscle groups they reach. The first ones win when two are equally good.
+  var CR_REACH = { "Toe touch stretch": "backleg calves", "Standing quad stretch": "quads", "Chest opener stretch": "chest shoulders", "Standing side bend": "core back", "Cross-body shoulder stretch": "shoulders back", "Wall calf stretch": "calves", "Hamstring stretch": "backleg calves", "Child's pose": "back", "Cobra stretch": "core", "Wall lat stretch": "back", "Seated forward fold": "backleg", "Hip flexor stretch": "quads", "Self hug stretch": "shoulders back", "Triangle pose": "core backleg", "Standing knee hug": "backleg",
+    "Figure-4 glute stretch": "backleg", "Butterfly stretch": "backleg", "Knee hug": "backleg", "Mat stretch": "backleg", "Downward dog": "backleg calves shoulders" };
+  var CR_GROUP = { quads: "quads", glutes: "backleg", hams: "backleg", hamstrings: "backleg", calves: "calves", pecs: "chest", chest: "chest", delts: "shoulders", shoulders: "shoulders", triceps: "shoulders", lats: "back", back: "back", "lower back": "back", "upper back": "back", traps: "back", biceps: "back", forearms: "back", "upper abs": "core", "lower abs": "core", abs: "core", obliques: "core", sides: "core" };
+  function crFloor(n) { return n === "Mountain climbers" || (n !== "Hero landing" && moveFloor(n)); }
+  function crStretch(n) { return moveKind(n) === "stretch"; }
+  function crWork(n) { var k = moveKind(n); return spJump(n) || k === "burst" || k === "reps" || k === "core" || k === "hold" || n === "Arm pulses" || (k !== "stretch" && n !== "Cat and cow" && crFloor(n)); }
+  function crNot(f) { return function (x) { return !f(x); }; }
+  function crTrips(list) { var t = 0; list.forEach(function (m, i) { if (crFloor(m.name) && !(i && crFloor(list[i - 1].name))) t++; }); return t; }
+  function crMix(b) { return !(b.fixed || b.work >= 60 || b.work <= 20); } // not a run, a treadmill plan or tabata: those keep their own format
+  function crAt(moves, ix) { for (var i = 0; i < moves.length; i++) if ((moves[i].ix == null ? i : moves[i].ix) === ix) return i; return -1; }
+  function crJumps(list) { var run = 0, max = 0; list.forEach(function (m) { run = spJump(m.name) ? run + 1 : 0; max = Math.max(max, run); }); return max; }
+  function crSpread(list) { // jumping moves: 2 in a row at most, when there is something else to put in between
+    var J = list.filter(function (m) { return spJump(m.name); }), N = list.filter(function (m) { return !spJump(m.name); }), k = Math.max(2, Math.ceil(J.length / (N.length + 1))), run = 0, out = [], rest = list.slice();
+    if (crJumps(list) <= k) return list;
+    var j = J.length, n = N.length;
+    while (rest.length) {
+      var want = run >= k && n ? false : j > k * n && j ? true : null, at = 0; // null = just the next one
+      if (want !== null) for (at = 0; at < rest.length && spJump(rest[at].name) !== want; at++);
+      var m = rest.splice(at < rest.length ? at : 0, 1)[0]; if (spJump(m.name)) { run++; j--; } else { run = 0; n--; } out.push(m);
+    }
+    return out;
+  }
+  // Puts the moves in a coach's order and changes nothing when the order is already fine: stretches after the last hard move,
+  // one trip down to the floor, jumps spread out. m.ix = the move's place before ordering (swaps are saved by it).
+  function coachOrder(moves) {
+    moves.forEach(function (m, i) { if (m.ix == null) m.ix = i; });
+    if (moves.some(function (m) { return m.role === "warm" || m.role === "cool"; })) return moves;
+    var out = moves.filter(function (m) { return !m.dup; }); if (out.length < 3) out = moves.slice();
+    var up = function (l) { return l.filter(function (m) { return !crFloor(m.name); }); }, down = function (l) { return l.filter(function (m) { return crFloor(m.name); }); }, last = -1;
+    out.forEach(function (m, i) { if (crWork(m.name)) last = i; });
+    if (last < 0) return crTrips(out) > 1 ? up(out).concat(down(out)) : out;
+    var main = out.filter(function (m, i) { return i < last ? !crStretch(m.name) : i === last; }), str = out.filter(function (m, i) { return i < last ? crStretch(m.name) : i > last; });
+    var ends = function (m) { return crStretch(m.name) || moveKind(m.name) === "calm"; }; // easy moves after the last hard one come before the stretches
+    if (str.some(crNot(ends))) { main = main.concat(str.filter(crNot(ends))); str = str.filter(ends); }
+    if (crTrips(main.concat(str)) > 1) { str = down(str).concat(up(str)); if (crTrips(main.concat(str)) > 1) main = up(main).concat(down(main)); }
+    var parts = function (l) { var seg = [], done = []; l.forEach(function (m) { if (seg.length && crFloor(seg[0].name) !== crFloor(m.name)) { done = done.concat(crSpread(seg)); seg = []; } seg.push(m); }); return done.concat(crSpread(seg)); };
+    var a = parts(main), b = crSpread(up(main)).concat(down(main)); // all standing moves together leaves more room between jumps
+    if (crJumps(b) < crJumps(a) && crJumps(a) > 2) { a = b; if (crTrips(a.concat(str)) > 1) str = down(str).concat(up(str)); }
+    return a.concat(str);
+  }
+  function crLead(moves) { var out = []; for (var i = 0; i < moves.length && !crWork(moves[i].name); i++) out.push(moves[i].name); return out; }
+  function crNeedsWarm(moves) { // a workout that says "no warm-up" still gets one if it goes straight into hard moves
+    if (!moves.some(function (m) { return crWork(m.name); })) return false;
+    var top = bodyParts(moves.filter(function (m) { return crWork(m.name); }))[0] || "c", lead = crLead(moves);
+    return !lead.some(function (n) { return (CR_WAKE[top] || []).indexOf(n) >= 0 || ((top === "g" || top === "c") && CR_PULSE.indexOf(n) >= 0); });
+  }
+  function warmCool(moves, long) { // long = 30 minutes or more: two more warm-up moves and at least 5 stretches
+    var hard = moves.filter(function (m) { return crWork(m.name); }), parts = bodyParts(hard.length ? hard : moves), band = ageBand(S.answers || {}), names = moves.map(function (m) { return m.name; }), av = (S.answers && S.answers.avoid) || [];
+    var ok = function (n) { return names.indexOf(n) < 0 && MOVE_FIG[n] && !careBad(n, av) && !spotNo(n) && !(S.noMat && crFloor(n)); };
+    var first = names[0] && crFloor(names[0]), end = names.length && crFloor(names[names.length - 1]), any = names.some(crFloor), top = parts[0] || "c";
+    var wake = (first && (top === "a" || top === "b") ? ["Cat and cow"] : []).concat(CR_WAKE[top]).filter(ok)[0], w = [CR_PULSE.concat(["Arm circles"]).filter(function (n) { return ok(n) && n !== wake; })[0], wake].filter(Boolean);
+    // cool-down: stretch every muscle group that worked, with as few stretches as possible
+    var need = {}, c = [], reach = Object.keys(CR_REACH).filter(function (n) { return ok(n) && (end || !crFloor(n)); });
+    if (end) reach.sort(function (a, b) { return (crFloor(b) ? 1 : 0) - (crFloor(a) ? 1 : 0); });
+    hard.forEach(function (m) { var g = CR_GROUP[musOf(m.name).split(", ")[0]]; if (g) need[g] = 1; });
+    var tail = false; moves.forEach(function (m) { if (crWork(m.name)) tail = false; else if (CR_REACH[m.name]) tail = true; });
+    var lastW = -1; moves.forEach(function (m, i) { if (crWork(m.name)) lastW = i; });
+    names.slice(lastW + 1).forEach(function (n) { (CR_REACH[n] || "").split(" ").forEach(function (g) { delete need[g]; }); });
+    var left = function () { return Object.keys(need); }, was = left().length;
+    while (left().length) {
+      var best = "", bn = 0; reach.forEach(function (n) { if (c.indexOf(n) >= 0) return; var k = CR_REACH[n].split(" ").filter(function (g) { return need[g]; }).length; if (k > bn) { bn = k; best = n; } });
+      if (!best) break; c.push(best); CR_REACH[best].split(" ").forEach(function (g) { delete need[g]; });
+    }
+    if (hard.length && !tail && !c.length) c = reach.slice(0, 1);
+    c.sort(function (a, b) { return (crFloor(b) ? 1 : 0) - (crFloor(a) ? 1 : 0); }); // still on the mat: floor stretches first, then stand up
+    if (long) {
+      (CR_WAKE[parts[1]] || []).concat(CR_WAKE[top], CR_WAKE.r, CR_PULSE).forEach(function (n) { if (w.length < 5 && ok(n) && w.indexOf(n) < 0) w.push(n); });
+      reach.forEach(function (n) { if (c.length < 6 && c.indexOf(n) < 0) c.push(n); }); c.sort(function (a, b) { return (crFloor(b) ? 1 : 0) - (crFloor(a) ? 1 : 0); });
+    }
+    var make = function (n, tips, role) { var o = moveObj(n, band); o.tip = tips[n] || o.tip; o.role = role; return o; };
+    return { parts: parts, need: was || c.length, warm: w.map(function (n) { return make(n, WARM_TIP, "warm"); }), cool: c.map(function (n) { return make(n, COOL_TIP, "cool"); }) };
   }
   var PART_NAME = { g: "legs + butt", a: "core", r: "arms + chest", b: "back", c: "heart" };
-  function wcLine(moves) { var wc = warmCool(moves), p = wc.parts.slice(0, 2).map(function (x) { return PART_NAME[x]; }).join(" and ") || "whole body"; return '<div class="wc-note"><b>Warm-up</b> for your ' + p + ': ' + wc.warm.map(function (m) { return m.name; }).join(", ") + ' &middot; <b>Cool-down</b>: ' + wc.cool.map(function (m) { return m.name; }).join(", ") + '</div>'; }
+  function wcLine(moves) { var wc = warmCool(moves), p = wc.parts.slice(0, 2).map(function (x) { return PART_NAME[x]; }).join(" and ") || "whole body"; return '<div class="wc-note"><b>Warm-up</b> for your ' + p + ': ' + wc.warm.map(function (m) { return m.name; }).join(", ") + (wc.cool.length ? ' &middot; <b>Cool-down</b>: ' + wc.cool.map(function (m) { return m.name; }).join(", ") : '') + '</div>'; }
   // Gear (2026-11-26, Yvonne): tell people BEFORE they start when a move needs a yoga mat or towel, so knees don't hurt.
   var KNEE_MAT = { "Donkey kicks": 1, "Knee push-ups": 1, "Hip flexor stretch": 1, "Cat and cow": 1, "Bird dog": 1, "Side plank (knees down)": 1, "Child's pose": 1, "Hero landing": 1 };
   var LIE_MAT = { "Plank up-downs": 1, "Prone swimmers": 1, "Glute bridge march": 1, "Pike push-ups": 1, "Plank to down dog": 1, "Lying leg raises": 1, "Bicycle crunch": 1, "Hollow hold": 1, "Reverse tabletop": 1, "Butterfly stretch": 1, "Push-ups": 1, "Seated forward fold": 1, "Dumbbell floor press": 1, "Knee hug": 1, "Plank shoulder taps": 1, "Flutter kicks": 1, "Downward dog": 1, "Inchworm": 1, "Glute bridge": 1, "Plank hold": 1, "Superman": 1, "Dead bug": 1, "Mat stretch": 1, "Bear crawl": 1, "Prone Y-T-W raises": 1, "Reverse crunch": 1, "Heel taps": 1, "Cobra stretch": 1, "Crab walk": 1 };
@@ -5919,7 +6006,10 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // (get ready, warm-up, moves, one-sided moves at least 40 s, rests, cool-down), so the list and the real run match.
   function timerSteps(b, libId) {
     var gear = gearFor(b.moves.map(function (m) { return m.name; }));
-    var wc = (b.noWarm || libId === "__lazy" || libId === "__camtry" || b.moves.some(function (m) { return m.role === "warm"; })) ? null : warmCool(b.moves);
+    var own = b.moves.some(function (m) { return m.role === "warm"; });
+    if (!own && crMix(b)) b = Object.assign({}, b, { moves: coachOrder(b.moves) }); // last check before it runs
+    var wc = ((b.noWarm && !crNeedsWarm(b.moves)) || libId === "__lazy" || libId === "__camtry" || own) ? null : warmCool(b.moves, b.long), many = b.moves.concat(wc ? wc.cool : []).filter(function (m) { return m.role === "cool"; }).length > 2 && !b.long; // 3 or more stretches: 20 s each instead of 30
+    if (b.noWarm && !wc && libId !== "__camtry") { var wx = warmCool(b.moves); if (wx.need) wc = { warm: [], cool: wx.cool }; }
     var all = wc ? wc.warm.concat(b.moves, wc.cool) : b.moves;
     var first = all[0], steps = [{ ph: "Get ready", name: first.name, tip: gear ? gear.text : first.tip, secs: gear ? 12 : 8, rest: true, fig: first.fig }];
     // 2026-12-09 (Yvonne: some moves are too short): one-sided moves get enough time for BOTH sides, and short rests are a bit longer
@@ -5929,8 +6019,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     all.forEach(function (m, j) {
       var isW = m.role === "warm", isC = m.role === "cool";
       if (!isW && !isC) mainI++;
-      steps.push({ ph: isW ? "Warm-up" : isC ? "Cool-down stretch" : "Move " + mainI + " of " + mainN, name: m.name, tip: sideTip(m.name, m.tip), secs: isW ? (two(m) ? 30 : 20) : isC ? (two(m) ? 50 : 30) : moveSecs(m, b, libId), fig: m.fig, extra: isW || isC });
-      if (j < all.length - 1) { var nx2 = all[j + 1]; steps.push({ ph: "Rest", name: "Breathe", tip: "Next: " + nx2.name + (KNEE_MAT[nx2.name] ? ". Put your mat or towel under your knees." : ""), secs: (isW || isC || nx2.role === "cool" || nx2.role === "warm") ? 8 : restSecs(m, nx2, b, libId), rest: true, fig: nx2.fig }); }
+      steps.push({ ph: isW ? "Warm-up" : isC ? "Cool-down stretch" : "Move " + mainI + " of " + mainN, name: m.name, tip: sideTip(m.name, m.tip), secs: isW ? (b.long ? 40 : two(m) ? 30 : 20) : isC ? (two(m) ? (many ? 40 : 50) : many ? 20 : 30) : moveSecs(m, b, libId), fig: m.fig, extra: isW || isC });
+      if (j < all.length - 1) { var nx2 = all[j + 1]; steps.push({ ph: "Rest", name: "Breathe", tip: (nx2.brk ? "Drink some water. " : "") + "Next: " + nx2.name + (KNEE_MAT[nx2.name] ? ". Put your mat or towel under your knees." : ""), secs: nx2.brk ? 45 : (isW || isC || nx2.role === "cool" || nx2.role === "warm") ? 8 : restSecs(m, nx2, b, libId), rest: true, fig: nx2.fig }); }
     });
     return { steps: steps, gear: gear };
   }
@@ -5940,7 +6030,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var b = blk || plan[i], ts = timerSteps(b, libId), steps = ts.steps, gear = ts.gear;
     T = { id: Date.now(), i: i, lib: libId || null, steps: steps, s: 0, left: steps[0].secs, paused: false, real: 0, moveDone: 0, movePlan: steps.reduce(function (t, x) { return t + (x.rest || x.extra ? 0 : x.secs); }, 0) };
     $("timer").hidden = false; $("tPause").textContent = "Pause"; soundBtn(); audioWake();
-    say((gear ? (gear.knee ? "Before we start, grab a yoga mat or a folded towel, so your knees don't hurt. " : "Before we start, grab a yoga mat or a towel for the floor moves. ") : "") + "Okay, let's get started! First up, " + spokenName(b.moves[0].name) + ". You've got this.", true);
+    say((gear ? (gear.knee ? "Before we start, grab a yoga mat or a folded towel, so your knees don't hurt. " : "Before we start, grab a yoga mat or a towel for the floor moves. ") : "") + "Okay, let's get started! First up, " + spokenName((steps[1] || b.moves[0]).name) + ". You've got this.", true);
     try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { T && (T.lock = l); }).catch(function () {}); } catch (e) {}
     fcStart(); paint(); T.iv = setInterval(tick, 1000);
   }
@@ -6003,9 +6093,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // Beginner 15 s, medium 12 s, strong 10 s. Stretch to stretch: 6 s. Fixed formats (tabata, programs...) keep their rest.
   function moveFloor(n) { return !!(LIE_MAT[n] || KNEE_MAT[n] || (typeof NO_MAT_ALT !== "undefined" && NO_MAT_ALT[n])); }
   function restSecs(a, nx, b, libId) {
-    if (b.fixed || b.work >= 60 || libId === "__coach" || libId === "__surprise" || libId === "__prog") return b.rest;
+    if (b.fixed || b.work >= 60 || libId === "__coach" || libId === "__surprise" || libId === "__prog") return !b.fixed && b.work > 20 && crWork(a.name) && crWork(nx.name) ? Math.max(b.rest, [15, 12, 10][lvlIx()]) : b.rest;
     var ka = moveKind(a.name), kb = moveKind(nx.name), calm = { stretch: 1, flow: 1, calm: 1, balance: 1 };
-    var t = calm[ka] && calm[kb] ? 6 : [15, 12, 10][lvlIx()];
+    var t = calm[ka] && calm[kb] && !(crWork(a.name) && crWork(nx.name)) ? 6 : [15, 12, 10][lvlIx()];
     if (ka === "burst" && !calm[kb]) t += 5;
     if (moveFloor(a.name) !== moveFloor(nx.name)) t += 6; // time to get down to the mat, or back up
     if (KNEE_MAT[nx.name] && !moveFloor(a.name)) t += 2;
@@ -7053,7 +7143,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
        W("Fast walk", ["Hold the rail and walk up one flight at a steady pace.", "Put your whole foot on every step.", "Walk back down slowly. That is your rest."], "Never run on stairs. Always walk down slowly."),
        W("Fast feet", ["Stand facing the bottom step.", "Tap one toe on the step, then the other, quickly.", "Stay light, like you are dancing."], "Only the bottom step. Slow down if you trip."),
        W("Step-ups on a box", ["Hold the rail. Step up onto the bottom step with your right foot.", "Bring your left foot up, then step down right, then left.", "Keep a steady beat."], "Look at the step. Go slower if you wobble."),
-       "High knees", "Calf raises", "Side shuffles", "Standing quad stretch"]],
+       "Knee strikes", "Calf raises", "Side shuffles", "Standing quad stretch"]],
      ["poolwarm", "Pool Warm-up", "Pool warm-up", "On dry land, before you swim.", "Wake up your arms, hips and legs before you swim. Do it on a dry spot, not the wet edge.", ["Arm circles", "Breaststroke arms", "Swim strokes", "Leg swings", "Standing hip circles", "March in place", "Cross-body shoulder stretch", "Step touch"]],
      ["poolstrong", "Swimmer Strength", "Swimmer", "On dry land. No floor, no jumping.", "Standing moves that make swimmers stronger. Great before or after the pool.", ["Squats", "Wall push-ups", "Overhead punches", "Side arm raises", "Standing cross crunch", "Calf raises", "Squat to calf raise", "Breaststroke arms"]],
      ["poolcool", "After-swim Stretch", "After swim", "A dry spot and a wall.", "Stretch your shoulders, chest and legs after you swim. Hold each one and breathe.", ["Cross-body shoulder stretch", "Chest opener stretch", "Wall lat stretch", "Standing side bend", "Standing quad stretch", "Wall calf stretch"], ST],
@@ -7136,7 +7226,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // ONE PLACE PICKER (2026-12-09): each ready plan lists the places from "Where are you today?" it fits (first = its own place), then its focus.
   var LIB_TAG = { bedroom: ["home living travel", "full"], park: ["park", "full"], gym: ["gym", "full"], gyma: ["gym", "full gb"], gymb: ["gym", "full gb"], afterstretch: ["gym", "s"],
     core: ["home living garden park gym travel beach", "a"], posture: ["home living garden park gym travel", "b"], arms: ["home living travel", "r"], cardio: ["home living garden park gym beach court", "c"], styles: ["home living garden park gym beach", "full c"],
-    fun: ["garden living park beach", "full c"], groove: ["home living garden park gym beach school court", "c"], classic: ["home living garden park gym school court stairs beach street treadmill", "full"],
+    fun: ["garden living park beach", "full c"], groove: ["home living garden park gym beach school court", "c"], classic: ["home living garden park gym school court beach street treadmill", "full"],
     legs: ["home living garden park gym travel", "g"], gymlegs: ["gym", "g"], gymupper: ["gym", "r b"], abs: ["home living garden park gym travel beach", "a"], sweat: ["home living garden park gym beach", "c full"],
     backstrong: ["home living garden park gym travel", "b"], wakeup: ["home living travel garden", "full s"], bedtime: ["home living travel", "s"], parkstretch: ["park garden", "s"],
     living: ["living garden", "full g"], hotel: ["travel home living", "full g"], garden: ["garden park beach", "full c"], school: ["school home living", "full g"], schoolstretch: ["school travel home living street", "s"],
@@ -7159,6 +7249,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (place === "gym") MOVES.bedroom.forEach(add);
     NOGEAR.forEach(function (n) { add(find(n)); });
     pool = pool.filter(function (m) { return BODY[m[0]] !== ""; });
+    var fits = pool.filter(function (m) { return !spotNo(m[0]) && !lvlHard(m[0]) && !careBad(m[0], (S.answers && S.answers.avoid) || []); }); if (fits.length >= 8) pool = fits;
     if (ageBand(S.answers || {}) === "young") pool = pool.filter(function (m) { return !AGE_NO_YOUNG[m[0]]; });
     var main = focus === "full" ? pool : pool.filter(function (m) { return (BODY[m[0]] || "").indexOf(focus) >= 0; });
     return { main: main, all: pool };
@@ -7200,7 +7291,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
 
     var band = ageBand(S.answers || {});
     var moves = list.map(function (o) { var m = o.m, tip = m[2], at = AGE_TIP[m[0]]; if (at && at[band]) tip = at[band]; return { name: m[0], tip: tip, fig: MOVE_FIG[m[0]] || "jack", role: o.role }; });
-    var fixed = applyNoMat(moves, band); fixed.forEach(function (m, i) { if (!m.role) m.role = moves[i].role; });
+    var fixed = applyNoMat(moves, band); fixed.forEach(function (m, i) { if (!m.role) m.role = moves[i].role; }); fixed = coachOrder(fixed);
     if (big) { var wc = warmCool(fixed); fixed = wc.warm.concat(fixed, wc.cool); }
     return { work: t[0], rest: t[1], moves: fixed };
   }
@@ -7246,6 +7337,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (!LP) LP = { id: "", tab: "" }; if (LP.id !== libSel) { LP.id = libSel; LP.tab = placeFor(S.answers); }
     var p0 = libPlan(libSel), lpv = lpMoves(p0, LP.tab), p = lpv.n ? Object.assign({}, p0, { moves: lpv.moves }) : p0, t = libTiming(p), n = S.lib.done[p.id] || 0;
     if (fit.every(function (q) { return q.id !== p.id; })) fit = fit.concat([p]);
+    p = Object.assign({}, p, { moves: coachOrder(p.moves.map(function (m) { return { name: m[0], raw: m }; })).map(function (x) { return x.raw; }) });
     $("planPick").innerHTML = fit.map(function (q, i) {
       return '<button class="plan-pick" data-plan="' + q.id + '" aria-pressed="' + (q.id === p.id) + '"><span class="pi">' + (i < 9 ? "0" : "") + (i + 1) + '</span><b>' + q.place + '</b><small>' + q.moves.length + ' moves, ' + libMins(q) + ' min</small><small class="long">' + q.gear + '</small></button>';
     }).join("");
@@ -7372,7 +7464,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var wk = Math.floor((n - 1) / 7), s;
     if (P.id === "kick7") { var k = PR_KICK[n - 1]; s = k ? { t: ["Easy start", "Cardio fun", "", "Strong body", "Animal moves", "", "Finale"][n - 1], ms: k, work: n < 4 ? 30 : 35, rest_s: 15 } : progRestDay(n); }
     else if (P.id === "stretch14") s = n === 7 ? progRestDay(n) : { t: n === 1 ? "Reach test + stretch" : n === 14 ? "Reach retest + stretch" : ["Legs + back", "Hips + hamstrings", "Back + calves"][n % 3] + " stretch", ms: ["March in place"].concat(PR_STRETCH[n % 3]), work: [30, 40, 45][Math.min(wk, 2)], rest_s: 5, noWarm: 1, test: n === 1 || n === 14 };
-    else if (P.id === "push14") s = PR_PUSH[n] ? { t: n === 1 ? "Push-up test + wall push-ups" : n === 14 ? "Push-up retest" : { 2: "Wall push-ups", 3: "Incline push-ups", 5: "Incline to knee", 6: "Knee push-ups", 8: "Knee push-ups, more", 9: "First full push-ups", 11: "Full push-ups", 12: "Push-up power" }[n], ms: PR_PUSH[n], work: n < 6 ? 30 : n < 11 ? 35 : 40, rest_s: 20, test: n === 1 || n === 14 } : progRestDay(n);
+    else if (P.id === "push14") s = PR_PUSH[n] ? { t: n === 1 ? "Push-up test + wall push-ups" : n === 14 ? "Push-up retest" : { 2: "Wall push-ups", 3: "Incline push-ups", 5: "Incline to knee", 6: "Knee push-ups", 8: "Knee push-ups, more", 9: "First full push-ups", 11: "Full push-ups", 12: "Push-up power" }[n], ms: PR_PUSH[n], work: n < 6 ? 30 : n < 11 ? 35 : 40, rest_s: 20, skill: 1, test: n === 1 || n === 14 } : progRestDay(n);
     else if (P.id === "gym21") {
       var g = [1, 0, 2, 0, 1, 0, 0][(n - 1) % 7], wkA = wk % 2 === 0, young = ageBand(S.answers || {}) === "young";
       if (!g) s = progRestDay(n);
@@ -7392,7 +7484,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function progBlock(s) {
     if (s.plan) { var p = libPlan(s.plan), t = libTiming(p); return { work: t.work, rest: t.rest, noWarm: !!p.noWarm, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }), ageBand(S.answers || {})) }; }
-    return { work: s.work, rest: s.rest_s, noWarm: !!s.noWarm, moves: applyNoMat(s.ms.map(progMove), ageBand(S.answers || {})) };
+    return { work: s.work, rest: s.rest_s, noWarm: !!s.noWarm, moves: coachOrder(applyNoMat(s.ms.map(progMove), ageBand(S.answers || {}), s.skill || s.stage != null)) };
   }
   function progMins(s) { return runMins(progBlock(s), "__prog"); }
   function progCount(pr) { return Object.keys((pr && pr.done) || {}).length; }
@@ -7977,7 +8069,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (a[0] === "lib") { var p = libPlan(a[1]), t = libTiming(p); b = { work: t.work, rest: t.rest, noWarm: !!p.noWarm, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2].join(" "), fig: m[1] }; }), band) }; }
     else if (a[0] === "easy" && EASY_S[a[1]]) b = misBlock(a[1]);
     else return null;
-    b.moves = b.moves.map(function (m, i) { return sw[i] ? moveObj(sw[i], band) : m; }); b.swap = "mis"; return b;
+    b.moves = coachOrder(b.moves.map(function (m, i) { return sw[i] ? moveObj(sw[i], band) : m; })); b.swap = "mis"; return b;
   }
   var MIS_F = [["nomat", "No mat"], ["quiet", "No jumping"], ["easy", "Easy"], ["short", "10 min or less"], ["g", "Legs"], ["a", "Core"], ["r", "Arms"], ["c", "Cardio"], ["s", "Stretch"]];
   var MIS_JUMP = /jump|jacks|burpee|\bhops?\b|\bskips?\b|tuck|frog|skater|high knees|plyo|squat thrust/i;
@@ -8009,13 +8101,13 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function misPeekHtml(k, done) {
     if (k === "walk") return '<div class="mis-prev"><p class="note" style="margin:0">Go outside and walk, run or hike. Open Outdoor mode on this page, pick one and tap Start. It counts your minutes for you.</p></div>';
     var b = misMoves(k); if (!b) return "";
-    return '<div class="mis-prev"><ul class="moves">' + b.moves.map(function (m, mi) { return '<li><i class="mini-fig">' + figSvg(m.fig) + '</i><b>' + esc(m.name) + '</b><span>' + moveLbl(m, b, k.indexOf("lib:") === 0 ? k.slice(4) : k.indexOf("easy:") === 0 ? "__easy" : k.indexOf("prog") === 0 ? "__prog" : "") + '</span><em>' + esc(m.tip || "") + (musOf(m.name) ? '<br>💪 Works: ' + musOf(m.name) : '') + '</em>' + (done || b.fixed ? '' : '<button class="swap" type="button" data-mis-sw="' + k + '|' + mi + '" aria-label="Swap ' + esc(m.name) + ' for another move">&#8635; Swap</button>') + '</li>'; }).join("") + '</ul><small class="note">' + b.work + ' sec on, ' + b.rest + ' sec rest. ' + b.moves.length + ' moves.' + (b.fixed ? ' This is a step-by-step path, so the moves stay the same.' : '') + '</small></div>';
+    return '<div class="mis-prev"><ul class="moves">' + b.moves.map(function (m, mi) { return '<li><i class="mini-fig">' + figSvg(m.fig) + '</i><b>' + esc(m.name) + '</b><span>' + moveLbl(m, b, k.indexOf("lib:") === 0 ? k.slice(4) : k.indexOf("easy:") === 0 ? "__easy" : k.indexOf("prog") === 0 ? "__prog" : "") + '</span><em>' + esc(m.tip || "") + (musOf(m.name) ? '<br>💪 Works: ' + musOf(m.name) : '') + '</em>' + (done || b.fixed ? '' : '<button class="swap" type="button" data-mis-sw="' + k + '|' + m.ix + '" aria-label="Swap ' + esc(m.name) + ' for another move">&#8635; Swap</button>') + '</li>'; }).join("") + '</ul><small class="note">' + b.work + ' sec on, ' + b.rest + ' sec rest. ' + b.moves.length + ' moves.' + (b.fixed ? ' This is a step-by-step path, so the moves stay the same.' : '') + '</small></div>';
   }
   function misSwap(v) {
-    var p = v.split("|"), k = p[0], mi = +p[1], b = misMoves(k); if (!b || !b.moves[mi]) return;
-    var place = placeFor(S.answers), opts = swapOptions(b.moves, mi, place);
+    var p = v.split("|"), k = p[0], mi = +p[1], b = misMoves(k), at = b ? crAt(b.moves, mi) : -1; if (at < 0) return;
+    var place = placeFor(S.answers), opts = swapOptions(b.moves, at, place);
     if (!opts.length) { toast("No other moves for this spot yet. More are coming!"); return; }
-    var nm = opts[Math.floor(Math.random() * opts.length)], old = b.moves[mi].name, tk = todayKey();
+    var nm = opts[Math.floor(Math.random() * opts.length)], old = b.moves[at].name, tk = todayKey();
     if (b.swap === "card") {
       var blk = plan[b.i], key2 = place + ":" + blk.id;
       S.swaps = S.swaps || {}; Object.keys(S.swaps).forEach(function (d) { if (d !== tk) delete S.swaps[d]; });
@@ -8046,11 +8138,10 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       var o = Object.assign({}, m); delete o.role; (moveKind(m.name) === "stretch" ? str : main).push(o);
     }); });
     if (!main.length) { main = str; str = []; }
-    main = main.filter(function (m) { return !moveFloor(m.name); }).concat(main.filter(function (m) { return moveFloor(m.name); })); // standing moves first, then the floor: one trip down
-    var wc = warmCool(main), warm = wc.warm.filter(function (m) { return !seen[m.name]; });
-    var cool = str.map(function (m) { m.role = "cool"; return m; });
-    if (cool.length < 2) cool = cool.concat(wc.cool.filter(function (m) { return !seen[m.name]; }).slice(0, 2 - cool.length));
-    return { work: t[0], rest: t[1], moves: warm.concat(main, cool) };
+    main = coachOrder(main.concat(str)); // rulebook order: one trip to the floor, stretches last
+    var wc = warmCool(main), last = -1; main.forEach(function (m, i) { if (crWork(m.name)) last = i; });
+    if (last >= 0) main.forEach(function (m, i) { if (i > last && crStretch(m.name)) m.role = "cool"; });
+    return { work: t[0], rest: t[1], moves: wc.warm.concat(main, wc.cool) };
   }
   function comboGo() { var ks = comboKeys(); if (ks.length < 2) return; MIS.combo = ks; startTimer(-1, comboBlock(ks), "__combo"); }
   function comboDone() {
@@ -9856,7 +9947,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     pool.forEach(function (x) { if (picks.length < 5 && !used[x[0]]) { used[x[0]] = 1; picks.push(x[0]); } });
     return applyNoMat(picks.map(function (n) { return moveObj(n, bd); }), bd);
   }
-  $("surpriseGo").addEventListener("click", function () { startTimer(-1, { work: 40, rest: 20, noWarm: true, moves: surprisePick() }, "__surprise"); });
+  $("surpriseGo").addEventListener("click", function () { startTimer(-1, { work: 40, rest: 20, moves: surprisePick() }, "__surprise"); });
   function surpriseDone() {
     var tk = todayKey(), wasMoved = moved(tk), day = ensureDay();
     if (day.cards.indexOf("surprise") < 0) day.cards.push("surprise");
@@ -14978,7 +15069,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (coPlateau()) rounds = Math.min(5, rounds + 1);
     var one = names.map(function (m) { return { name: m, tip: coTip(m), fig: MOVE_FIG[m] || "jack" }; }), moves = [];
     for (var r = 0; r < rounds; r++) moves = moves.concat(one.map(function (m) { return { name: m.name, tip: m.tip, fig: m.fig }; }));
-    try { moves = applyNoMat(moves, ageBand(S.answers || {})); } catch (e) {}
+    try { moves = coachOrder(applyNoMat(moves, ageBand(S.answers || {}))); } catch (e) {}
     return { work: work, rest: rest, moves: moves, rounds: rounds, names: names };
   }
   function coTip(name) {
@@ -15331,8 +15422,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   var CO_LVL = [[30, 30, "Level 1"], [40, 20, "Level 2"], [45, 15, "Level 3"], [50, 10, "Level 4"]];
   function coSweatLvl() { var base = S.answers && S.answers.level === "new" ? 0 : S.answers && S.answers.level === "lots" ? 2 : 1; return CO_LVL[Math.min(3, base + Math.floor(coWeekNo() / 2))]; }
   function coTabata() {
-    var seed = +todayKey().replace(/-/g, "") % 233280, pair = coPick(["High knees", "Mountain climbers", "Jumping jacks", "Skater steps", "Fast feet", "Seal jacks"], 2, seed + 11).filter(function (m) { return MOVE_FIG[m]; }), moves = [];
+    var seed = +todayKey().replace(/-/g, "") % 233280, pair = coPick(["High knees", "Shadow boxing", "Jumping jacks", "Skater steps", "Fast feet", "Seal jacks"], 2, seed + 11).filter(function (m) { return MOVE_FIG[m]; }), moves = [];
     for (var i = 0; i < 8; i++) { var m = pair[i % pair.length]; moves.push({ name: m, tip: "All out for 20 seconds! " + coTip(m), fig: MOVE_FIG[m] || "jack" }); }
+    moves = applyNoMat(moves, ageBand(S.answers || {}));
     CO_RUN = "tabata"; startTimer(-1, { work: 20, rest: 10, noWarm: true, moves: moves }, "__coach");
   }
   var CO_FX = { vf: ["Visceral fat", "level"], water: ["Body water", "%"], bone: ["Bone", "kg"], skm: ["Skeletal muscle", "kg"], bmr: ["BMR", "kcal"] };
@@ -16382,7 +16474,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var L = coPick(pool, 6, +todayKey().replace(/-/g, "") % 233280 + (P.n || 0) * 13), best = null;
     for (var n = 3; n <= L.length; n++) {
       var one = applyNoMat(L.slice(0, n).map(function (m) { return { name: m, tip: coTip(m), fig: MOVE_FIG[m] || "jack" }; }), band);
-      for (var q = 1; q <= 5; q++) { var mv = []; for (var i = 0; i < q; i++) mv = mv.concat(one);
+      one = coachOrder(one).map(function (m) { return { name: m.name, tip: m.tip, fig: m.fig }; }); if (one.length < 3) continue;
+      for (var q = 1; q <= 5; q++) { var mv = []; for (var i = 0; i < q; i++) mv = mv.concat(one.map(function (m) { return Object.assign({}, m); }));
+        mv = coachOrder(mv);
         var b = { work: H[2], rest: st ? 5 : H[3], noWarm: st || P.t <= 5, moves: mv }, m = runMins(b, "__coach"), o = Math.abs(m - P.t) * 10 + Math.abs(q - 2);
         if (!best || o < best.o) best = { o: o, b: b, mins: m, rounds: q, one: one }; }
     }
@@ -16725,7 +16819,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (!a.log.length) { var e0 = document.createElement("p"); e0.className = "nvc-msg c"; e0.textContent = "Hey! Ask me anything: homework, friends, workouts, food, sleep or your day."; el.appendChild(e0); }
     a.log.slice(-12).forEach(function (m) { var b = document.createElement("p"); b.className = "nvc-msg " + (m.r === "u" ? "u" : "c"); b.textContent = m.t;
       if (m.r !== "u" && nvsVoice(m.t)) { var sp = document.createElement("button"); sp.type = "button"; sp.className = "nvs-say"; sp.setAttribute("data-nvs-say", ""); sp.setAttribute("aria-label", "Read this aloud"); sp.innerHTML = nvcI("speak"); b.appendChild(sp); }
-      el.appendChild(b); });
+      el.appendChild(b);
+      if (m.w && m === nvwkLast()) try { var wb = document.createElement("div"); wb.className = "nvc-t w nvwk"; wb.innerHTML = nvwkCard(m.w); el.appendChild(wb); } catch (e) {} });
     if (NVA_BUSY) { var w = document.createElement("p"); w.className = "nvc-msg c nvc-dots"; w.textContent = "Thinking. This can take up to 30 seconds"; el.appendChild(w); }
     el.scrollTop = el.scrollHeight;
   }
@@ -16766,6 +16861,84 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     for (var i = 0; i < NVW.length; i++) if (NVW[i][0].test(q)) return NVW[i];
     return null;
   }
+  // ASK FOR A WORKOUT (12-28 Yvonne asked for "a 1 hour fitness plan" and got a list to do by herself): the coach builds a real one,
+  // by the rulebook, with a Start button in the chat. Understood on this device (English, Chinese, Malay), so it is instant and uses no AI chat.
+  var NVWK_B = [["stretch", /stretch|flexib|yoga|cool ?down|拉伸|伸展|柔韧|柔韌|瑜伽|regangan/], ["glutes", /glute|booty|\bbutt\b|\bbum\b|hips?\b|臀/], ["core", /\babs?\b|\bcore\b|tummy|stomach|belly|six ?pack|plank|腹|核心|perut/], ["shoulders", /shoulder|肩|bahu/], ["arms", /\barms?\b|chest|bicep|tricep|push ?ups?|upper ?body|手臂|胸|上肢|上半身|lengan|dada/], ["back", /\bback\b(?! (home|to|at|in))|posture|背|体态|體態|belakang/], ["legs", /\blegs?\b|thigh|calves|squats?\b|lower ?body|腿|下肢|下半身|\bkaki\b/], ["sweat", /\bhiit\b|cardio|sweat|tabata|burn|有氧|燃脂|出汗|kardio/]];
+  var NVWK_N = { a: 1, an: 1, one: 1, two: 2, three: 3, five: 5, ten: 10, fifteen: 15, twenty: 20, thirty: 30, forty: 40, "forty five": 45, fifty: 50, sixty: 60, "一": 1, "两": 2, "兩": 2, "二": 2, "五": 5, "十": 10, "十五": 15, "二十": 20, "三十": 30, "四十": 40, "四十五": 45, "五十": 50, "六十": 60, satu: 1, dua: 2, lima: 5, sepuluh: 10, "tiga puluh": 30 };
+  function nvwkMins(t) {
+    if (/半个?小时|半個?小時|半个钟|half an? hour|half hour|setengah jam/.test(t) && !/(小时|小時|hour) ?(and a )?half/.test(t)) return 30;
+    var N = Object.keys(NVWK_N).sort(function (a, b) { return b.length - a.length; }).join("|"), num = function (x) { return NVWK_N[x] || parseFloat(x) || 0; }, h, m, out = 0;
+    h = new RegExp("(\\d+(?:\\.\\d+)?|" + N + ")[ -]?(?:个|個)?(半)?[ -]?(?:hours?|hrs?|h|小时|小時|钟头|鐘頭|jam)(?![a-z])( and a half)?").exec(t); if (h) out = num(h[1]) * 60 + (h[2] || h[3] ? 30 : 0);
+    m = new RegExp("(\\d+|" + N + ")[ -]?(?:minutes?|mins?|m|分钟|分鐘|minit)(?![a-z])").exec(t); if (m) out += num(m[1]);
+    return Math.round(out);
+  }
+  function nvwkAsk(q) { // {b: body part, t: minutes, h: how hard, ...} or null when this isn't someone asking for one workout now
+    var t = " " + String(q || "").toLowerCase().replace(/[‘’ʼ]/g, "'").replace(/[^\p{L}\p{N}'. -]+/gu, " ").replace(/\s+/g, " ").trim() + " ";
+    if (t.length > 170) return null;
+    var quiet = /no jump|without jump|not? ?jumping|quiet|low impact|不(要|用)?跳|安静|安靜|tanpa lompat/.test(t), stand = /no (mat|floor)|without (a )?(mat|floor)|standing (only|workout)|不(要|用)?垫|站着|站著/.test(t);
+    var c = t.replace(/(without|no|with no) (any )?(jump(ing|s)?|equipment|gear|weights?|mat|floor( moves)?|gym)/g, " ");
+    var noun = /work ?-?outs?\b|exercis(e|es|ing)\b|fitness (plan|routine|session)|training\b|\btrain\b|\bhiit\b|tabata|stretch(ing)? (routine|session)|(leg|arm|ab|abs|core|glute|cardio) (day|session|routine)|健身|运动|運動|训练|訓練|锻炼|鍛煉|拉伸|senaman|latihan/.test(c); if (!noun) return null;
+    if (/\b(meal|food|diet|recipe|homework|study|exam|essay|week|weeks|weekly|month|monthly|daily|every ?day|days?|program(me)?|schedule|tomorrow|yesterday)\b|一周|每周|每天|一週|每週|周计划|週計|饮食|飲食|食谱|食譜|昨天|明天|作业|作業|minggu|esok|semalam/.test(c.replace(/(leg|arm|ab|abs|core|glute) day/g, ""))) return null;
+    if (/\b(my|your|his|her|the) (friend|friends|bestie|sister|brother|mum|mom|dad|parents|teacher|cousin|classmate|team|dog)s?\b|\b(don't|dont|do not|didn't|did|finished|done|hate|skip|cancel|after|before|because|instead)\b|不想|不要(运动|運動|训练|健身)|完了|做完|以后|之后|之前/.test(c)) return null;
+    if (/^ (so |and |but |hey |hi |ok |coach )*(why|how|when|who|where|is|are|am|was|does|do i|should i|can i|will|would)\b/.test(c) || (/^ (so |and |but |hey |ok )*(what|which)\b/.test(c) && !/(what|which) (work ?outs?|exercises?|training) (should|can|do) i do/.test(c)) || /为什么|為什麼|怎么|怎麼|吗 $|嗎 $|好不好|kenapa|macam mana|bagaimana/.test(c)) return null;
+    var mins = nvwkMins(t), b = ""; NVWK_B.some(function (x) { if (x[1].test(c)) { b = x[0]; return true; } });
+    var ask = /\b(give|make|build|create|design|plan|get|show|find|suggest|recommend|need|want|wanna|do|start|let's|lets|can you|could you|please|pls)\b|(what|which) (work ?outs?|exercises?|training) (should|can) i do|给我|給我|帮我|幫我|来(个|一|点)|來(個|一|點)|安排|制定|设计|設計|想(要|做)?|我要|推荐|推薦|做(个|一)|beri|bagi|buat|nak|mahu|tolong/.test(c), words = c.trim().split(" ").length;
+    if (!ask && !(words <= 7 && (mins || b))) return null;
+    if (!mins && !b && !/\b(plan|routine|session)\b|(give|make|build|create|design|suggest|recommend|find|need|want) (me )?(a|an|some|another) ([a-z]+ )?(work ?out|exercis)|(what|which) (work ?outs?|exercises?|training) (should|can) i do|计划|計劃|计畫|课程|課程|给我|給我|帮我|幫我|安排|设计|設計/.test(c)) return null; // just "let's work out": today's plan
+    var h = /\b(easy|easier|gentle|light|beginner|simple|chill)\b|轻松|輕鬆|简单|簡單|ringan|mudah/.test(c) ? "easy" : /\b(hard|harder|intense|tough|difficult|advanced|strong)\b|高强度|高強度|难一点|難一點|susah|sukar/.test(c) ? "hard" : "";
+    return { b: b || "full", t: mins, h: h, quiet: quiet, stand: stand, at: /\b(at|in) the gym\b|健身房|di gim/.test(t) ? "gym" : /\b(at|in) the park\b|公园|公園|di taman/.test(t) ? "park" : /\b(at|in my) (home|room|bedroom|house)\b|在家|di rumah/.test(t) ? "home" : "" };
+  }
+  // How hard and "no jumping" count for this workout only; the quiz answers stay as they are.
+  function nvwkAs(P, fn) {
+    var a = S.answers = S.answers || {}, lv = a.level, av = a.avoid; a.level = P.h === "easy" ? "new" : P.h === "hard" ? "lots" : lv === "new" ? "some" : lv || "some";
+    a.avoid = (av || []).concat(P.quiet ? ["nojump"] : [], P.stand ? ["nofloor"] : []);
+    try { return fn(); } finally { a.level = lv; a.avoid = av; if (av === undefined) delete a.avoid; }
+  }
+  var NVWK_UP = { full: ["Squats", "Incline push-ups", "Reverse lunges", "Side arm raises", "Good mornings", "Standing cross crunch", "Side lunges", "Calf raises"], legs: ["Squats", "Reverse lunges", "Side lunges", "Split squats", "Calf raises", "Wall sit", "Good mornings"], glutes: ["Sumo squats", "Reverse lunges", "Standing kickbacks", "Side leg raises", "Good mornings", "Curtsy lunges", "Single-leg deadlift"], core: ["Standing cross crunch", "Standing side crunch", "Wood chops", "Squats", "Knee strikes", "Good mornings"], arms: ["Incline push-ups", "Chair dips", "Side arm raises", "Wall push-ups", "Uppercuts", "Arm pulses", "Squats"], shoulders: ["Side arm raises", "Overhead punches", "Wall push-ups", "Arm pulses", "Lateral raises", "Uppercuts", "Squats"], back: ["Good mornings", "Single-leg deadlift", "Wall push-ups", "Squats", "Standing kickbacks", "Side arm raises"], sweat: ["Squats", "Shadow boxing", "Side lunges", "Knee strikes", "Squat and reach", "Skier swings"] },
+    NVWK_DOWN = { full: ["Glute bridge", "Plank hold", "Superman", "Dead bug", "Bird dog", "Heel taps"], legs: ["Glute bridge", "Donkey kicks", "Dead bug", "Plank hold", "Bird dog"], glutes: ["Glute bridge", "Donkey kicks", "Glute bridge march", "Bird dog", "Dead bug"], core: ["Dead bug", "Plank hold", "Bicycle crunch", "Reverse crunch", "Side plank (knees down)", "Heel taps"], arms: ["Knee push-ups", "Plank shoulder taps", "Superman", "Plank hold", "Dead bug"], shoulders: ["Prone Y-T-W raises", "Plank shoulder taps", "Superman", "Dead bug", "Bird dog"], back: ["Superman", "Prone Y-T-W raises", "Bird dog", "Prone swimmers", "Glute bridge", "Dead bug"], sweat: ["Mountain climbers", "Plank shoulder taps", "Bicycle crunch", "Glute bridge", "Plank hold"] },
+    NVWK_HEART = ["Jumping jacks", "Shadow boxing", "High knees", "Skater steps", "Knee strikes", "Side shuffles", "Butt kicks", "Front kicks", "Seal jacks", "Overhead punches"];
+  // 30 to 60 minutes: warm-up, heart, strength standing up, floor, stretches. Rounds instead of 40 different moves, a water break between the parts.
+  function nvwkLong(P) {
+    var H = NVPK_H.filter(function (x) { return x[0] === P.h; })[0], band = ageBand(S.answers || {}), sd = +todayKey().replace(/-/g, "") % 233280 + (P.n || 0) * 13, best = null;
+    var obj = function (n) { return { name: n, tip: coTip(n), fig: MOVE_FIG[n] || "jack" }; }, seen = {};
+    var set = function (list, n, seed) { return coPick(list.filter(function (m) { return MOVE_FIG[m]; }), n, seed); };
+    for (var n = 4; n <= 6; n++) for (var hn = 3; hn <= 5; hn++) {
+      var names = set(NVWK_HEART, hn, sd).concat(set(NVWK_UP[P.b], n, sd + 5), set(NVWK_DOWN[P.b], n - 1, sd + 9)).filter(function (m, i, a) { return a.indexOf(m) === i; });
+      var fit = applyNoMat(names.map(obj), band), done = {}; fit = fit.filter(function (m) { if (m.dup || done[m.name] || crStretch(m.name)) return false; done[m.name] = 1; return true; });
+      var heart = [], up = [], down = []; fit.forEach(function (m, i) { (crFloor(m.name) ? down : i < hn ? heart : up).push(m); });
+      for (var q = 2; q <= 4; q++) for (var hq = 1; hq <= 3; hq++) {
+        var mv = [], put = function (l, k, first) { for (var i = 0; i < k; i++) l.forEach(function (m, j) { mv.push(Object.assign({}, m, !i && !j && !first ? { brk: 1 } : {})); }); };
+        put(heart, hq, true); put(up, q, !mv.length); put(down, q);
+        var b = { work: H[2], rest: H[3], long: true, moves: mv }, m = runMins(b, "__coach"), o = Math.abs(m - P.t) * 10 + Math.abs(q - 3) + Math.abs(hq - 2);
+        if (!best || o < best.o) best = { o: o, b: b, mins: m, rounds: q, one: fit };
+      }
+    }
+    var ord = coachOrder(best.b.moves), last = -1; ord.forEach(function (m) { delete m.brk; }); // the breaks go where the parts really change after ordering
+    var acc = 0; ord.forEach(function (m, i) { acc += moveSecs(m, best.b, "__coach") + H[3]; if (i && acc > 720 && i < ord.length - 3) { m.brk = 1; acc = 0; } });
+    best.b.moves = ord; best.mins = runMins(best.b, "__coach"); return best;
+  }
+  function nvwkBlock(P) { return nvwkAs(P, function () { return P.b !== "stretch" && P.t > 25 ? nvwkLong(P) : nvpkBlock(P); }); }
+  function nvwkMake(P) { // what the coach says, and the workout
+    var d = {}; try { d = nvcData(); } catch (e) {}
+    if (d.mode === "sick") return { t: "You're sick today, so rest comes first. Ask me again when you feel better." };
+    if (d.rd && d.rd.lv === "pain") return { t: "Something hurts today, so no workout. If it still hurts tomorrow, tell a parent." };
+    if (!P.h) P.h = nvpkGet(d).h; var want = P.t || Math.max(10, Math.min(60, +S.goal || +(S.answers && S.answers.mins) || 20)), top = P.b === "stretch" ? 20 : 60; P.t = Math.max(5, Math.min(top, want));
+    if (P.at) { var sp = P.at === "home" && SPOT_BASE[spotFor(S.answers || {})] === "bedroom" ? "" : P.at; if (sp) { S.todayPlace = { d: todayKey(), p: SPOT_BASE[sp], s: sp }; save(); } }
+    P.d = todayKey(); var B = nvwkBlock(P);
+    return { t: (want > top ? (top === 20 ? "20 minutes of stretching is plenty. " : "One hour is plenty for one workout. ") : "") + "Your workout is ready: about " + B.mins + " minutes. Tap Start and I'll take you through every move.", w: P };
+  }
+  function nvwkCard(P) {
+    var B = nvwkBlock(P), st = nvwkAs(P, function () { return timerSteps(B.b, "__coach").steps; }).filter(function (x) { return !x.rest; }), un = function (l) { return l.filter(function (n, i) { return l.indexOf(n) === i; }); };
+    var pick = function (f) { return un(st.filter(f).map(function (x) { return x.name; })); }, isM = function (x) { return !x.extra; }, stretchy = P.b === "stretch";
+    var rows = [["Warm-up", pick(function (x) { return x.ph === "Warm-up"; })], [stretchy ? "Stretch" : "Standing", pick(function (x) { return isM(x) && (stretchy || !crFloor(x.name)); })], ["On the floor", stretchy ? [] : pick(function (x) { return isM(x) && crFloor(x.name); })], ["Cool-down", pick(function (x) { return x.extra && x.ph !== "Warm-up"; })]].filter(function (r) { return r[1].length; });
+    return '<div class="lab">Your workout</div><div class="name">About ' + B.mins + ' minutes</div><div class="nvc-row">' + nvcBtn("Start", "wkgo", "", "play") + nvcBtn("Other moves", "wknew", "gh") + '</div><details><summary>See the moves</summary>' + rows.map(function (r) { return '<p><b>' + r[0] + '</b>' + r[1].map(function (n) { return '<span>' + esc(n) + '</span>'; }).join("") + '</p>'; }).join("") + (B.rounds > 1 ? '<p>' + B.rounds + ' rounds</p>' : "") + '</details>';
+  }
+  function nvwkLast() { var l = nvaS().log; for (var i = l.length - 1; i >= 0; i--) if (l[i].w) return l[i].w.d === todayKey() ? l[i] : null; return null; }
+  function nvwkDo(a) {
+    var it = nvwkLast(); if (!it) return;
+    if (a === "wknew") { it.w.n = (it.w.n || 0) + 1; it.t = nvwkMake(it.w).t; nvaSave(); nvcLogPaint(); return; }
+    var B = nvwkBlock(it.w); CO_RUN = it.w.b === "sweat" ? "sweat" : "focus"; nvwkAs(it.w, function () { startTimer(-1, B.b, "__coach"); });
+  }
   function nvcRun(act) {
     if (act === "tired") { try { ciEdit(function (c) { c.mood = "tired"; }); } catch (e) {} act = "do:calm"; }
     if (act.indexOf("part:") === 0) { nvcOpen(act.slice(5)); return; }
@@ -16796,6 +16969,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var a = nvaS(), inp = $("nvcQ"); if (inp) inp.value = "";
     var sl = ""; try { sl = nvcSlim(q); } catch (e) {}
     if (sl) { a.log.push({ r: "u", t: q }, { r: "c", t: sl }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); return; }
+    var wk = null; try { wk = nvwkAsk(q); if (wk) wk = nvwkMake(wk); } catch (e) { wk = null; }
+    if (wk) { a.log.push({ r: "u", t: q }, { r: "c", t: wk.t, w: wk.w }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); return; }
+    if (nvwkLast() && /^\s*(ok(ay)? |yes |let'?s )?(start( it| now| the workout)?|do it|go|using our app|in (the|our) app|开始吧?|開始吧?|mula)[.!。！ ]*$/i.test(q)) { a.log.push({ r: "u", t: q }, { r: "c", t: "Let's go. Here's your workout." }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); nvwkDo("wkgo"); return; }
     var it = nvcIntent(q);
     if (it) { a.log.push({ r: "u", t: q }, { r: "c", t: it[1] }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); setTimeout(function () { nvcRun(it[2]); }, 700); return; }
     if (a.n >= NVA_FREE) { a.log.push({ r: "u", t: q }, { r: "c", t: "That's your " + NVA_FREE + " AI chats for today. They come back tomorrow. The Guide still has checked answers any time." }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); return; }
@@ -16829,6 +17005,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var a = t.getAttribute("data-nvc-do");
     if (/^(fadd|fno-|fm-|fz-|fsh-|fx$|fhide$|fshow$|fphoto$|fres-)/.test(a)) return nvfDo(a);
     if (a.indexOf("pc:") === 0) return nvpcDo(a);
+    if (a === "wkgo" || a === "wknew") return nvwkDo(a);
     if (a === "outfit") return nvbPick();
     if (a.indexOf("tee:") === 0) return nvbSetTee(a.slice(4));
     if (a === "ci") openCheckin();
