@@ -11788,7 +11788,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     read: function (P, S) { var wv = P[S.wr].v >= 0.4; return { flat: fcFromFlat(P[S.sh], P[S.an]), arms: !wv || P[S.wr].y < P[S.hip].y, legs: P[S.an].y < P[S.hip].y }; },
     inPos: function (d) { return d.flat < 30; },
     check: function (d) { return !d.arms && !d.legs ? ["Lift your arms and legs a little.", FC_ALL] : !d.arms ? ["Lift your arms a little.", FC_ARMS] : !d.legs ? ["Lift your legs a little.", FC_LEGS] : null; } };
-  FC_RULES.power = { type: "hold", view: "front", keys: ["sh", "hip"], word: ["point", "points"], quiet: true,
+  FC_RULES.power = { type: "hold", stand: true, view: "front", keys: ["sh", "hip"], word: ["point", "points"], quiet: true,
     ready: "Face the camera and stand tall.", getIn: "Stand up tall, facing the camera.", okMsg: "Standing tall! Keep breathing.",
     good: ["You look strong!", "Tall and proud!", "Confidence!", "So steady!", "Own it!"],
     read: function (P) { var sw = fcDist(P[11], P[12]) || 0.1, t = fcTorso(P), ms = fcMid(P[11], P[12]);
@@ -11838,7 +11838,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     },
     inPos: function (d) { return d.flat < 35 && d.knee; },
     check: function (d) { return !d.arm && !d.leg ? ["Reach one arm forward and the other leg back.", FC_ALL] : !d.arm ? ["Now reach your arm forward too.", FC_ARMS] : !d.leg ? ["Now reach the other leg back, long.", FC_LEGS] : null; } };
-  FC_RULES.warrior = { type: "hold", view: "front", keys: ["hip", "kn", "an"], word: ["point", "points"],
+  FC_RULES.warrior = { type: "hold", stand: true, view: "front", keys: ["hip", "kn", "an"], word: ["point", "points"],
     ready: "Face the camera. Feet wide, arms out long.", getIn: "Step your feet wide apart.", okMsg: "Strong warrior! Keep breathing.",
     good: ["Warrior power!", "So strong!", "Steady!", "Long arms, yes!", "Beautiful!"],
     read: function (P) {
@@ -11848,7 +11848,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     },
     inPos: function (d) { return d.sp > 2.2; },
     check: function (d) { return d.bend > 155 ? ["Bend your front knee a little more.", FC_LEGS] : d.bend < 80 ? ["Not so low. Knee over your ankle.", FC_LEGS] : !d.arms ? ["Reach your arms out long, at shoulder height.", FC_ARMS] : null; } };
-  FC_RULES.tree = { type: "hold", view: "front", keys: ["hip", "kn", "an"], word: ["point", "points"],
+  FC_RULES.tree = { type: "hold", stand: true, view: "front", keys: ["hip", "kn", "an"], word: ["point", "points"],
     ready: "Face the camera. Stand on one leg.", getIn: "Lift one foot onto your calf.", okMsg: "Great balance! Breathe.",
     good: ["Steady tree!", "Great balance!", "So calm!", "Wobbling is okay!", "Strong roots!"],
     read: function (P) {
@@ -11857,14 +11857,14 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     },
     inPos: function (d) { return d.up > 0.15; },
     check: function (d) { return d.stand < 155 ? ["Stand tall on your standing leg.", FC_LEGS] : d.tilt > 15 ? ["Stand tall. Look at one spot to balance.", FC_TRUNK] : null; } };
-  FC_RULES.sidebend = { type: "hold", view: "front", keys: ["sh", "hip"], word: ["point", "points"],
+  FC_RULES.sidebend = { type: "hold", stand: true, view: "front", keys: ["sh", "hip"], word: ["point", "points"],
     ready: "Face the camera. One arm up, bend to the side.", getIn: "Lift one arm up and bend to the side.", okMsg: "Lovely side stretch! Breathe.",
     good: ["Lovely rainbow!", "Nice stretch!", "So calm!", "Breathe!", "Beautiful!"],
     read: function (P) { return { tilt: fcFromUp(fcMid(P[11], P[12]), fcMid(P[23], P[24])) }; },
     inPos: function (d) { return d.tilt > 7; },
     check: function (d) { return d.tilt < 13 ? ["Bend a little more to the side.", FC_TRUNK] : d.tilt > 45 ? ["Gentle! Not so far.", FC_TRUNK] : null; } };
   // 2026-11-29 night run 3: Triangle pose hold (face the camera): feet wide, spine tips to the side, legs long.
-  FC_RULES.triangle = { type: "hold", view: "front", keys: ["sh", "hip", "an"], word: ["point", "points"],
+  FC_RULES.triangle = { type: "hold", stand: true, view: "front", keys: ["sh", "hip", "an"], word: ["point", "points"],
     ready: "Face the camera. Feet wide, arms out long.", getIn: "Tip to the side, hand to your shin.", okMsg: "Lovely triangle! Breathe.",
     good: ["Lovely triangle!", "Long arms!", "So calm!", "Breathe!", "Beautiful line!"],
     read: function (P) {
@@ -11918,7 +11918,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       return null;
     } };
   // 2026-12-03 night run 2:37: Wall calf stretch (hold, side: feet split, back leg long) + Knee hug (hold, side: lying, knees to chest).
-  FC_RULES.calfwall = { type: "hold", view: "side", keys: ["hip", "kn", "an"], word: ["point", "points"],
+  FC_RULES.calfwall = { type: "hold", stand: true, view: "side", keys: ["hip", "kn", "an"], word: ["point", "points"],
     ready: "Side-on to the camera, hands on a wall.", getIn: "Step one foot back, heel down, and lean on the wall.", okMsg: "Nice calf stretch! Breathe.",
     good: ["Lovely stretch!", "Long back leg!", "Breathe!", "Nice and calm!", "Great!"],
     read: function (P) {
@@ -12100,7 +12100,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       if (d.up < 0.3) { m.phase = "in"; return { ok: [m.r.still, m.r.top >= 0.75 && m.r.elb >= 150, m.r.even], fix: ["Ribs down. Stand tall, don't lean back.", "Press all the way up. Long arms!", "Press both arms up together."] }; }
       return null;
     } };
-  FC_RULES.latwall = { type: "hold", view: "side", keys: ["sh", "hip", "wr"], word: ["point", "points"],
+  FC_RULES.latwall = { type: "hold", stand: true, view: "side", keys: ["sh", "hip", "wr"], word: ["point", "points"],
     ready: "Side-on to the camera, hands on a wall.", getIn: "Hands on the wall, walk back and push your hips back.", okMsg: "Lovely lat stretch. Breathe into your back.",
     good: ["Long back!", "Breathe!", "Lovely stretch!", "Nice and calm!", "Great!"],
     read: function (P, S) {
@@ -12309,7 +12309,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     } };
   CAM_MOVES["Lying leg raises"] = "legraise"; // 2026-12-08 night run 2:37
   // 2026-12-08 night run 3:37: Squat to calf raise uses the squat counter. Standing knee hug (hold, side: one knee up above the hip, body tall).
-  FC_RULES.kneehugst = { type: "hold", view: "side", keys: ["sh", "hip", "kn"], word: ["point", "points"],
+  FC_RULES.kneehugst = { type: "hold", stand: true, view: "side", keys: ["sh", "hip", "kn"], word: ["point", "points"],
     ready: "Side-on to the camera, standing tall.", getIn: "Lift one knee and hug it to your chest.", okMsg: "Nice hug! Stand tall.",
     good: ["Stand tall!", "Nice balance!", "Breathe!", "Great!", "So calm!"],
     read: function (P, S) { return { up: P[S.kn].y < P[S.hip].y, lean: fcFromUp(P[S.sh], P[S.hip]) }; },
@@ -12419,7 +12419,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     inPos: function (d) { return d.legs < 25; },
     check: function (d) { return d.lift < 12 ? ["Press your hands down, lift your chest a little.", FC_TRUNK] : d.lift > 60 ? ["Gentle! Hips stay on the mat.", FC_TRUNK] : null; } };
   // Standing quad stretch (hold, any view): one heel up to the bottom, standing leg tall, knees side by side.
-  FC_RULES.quad = { type: "hold", view: "any", keys: ["hip", "kn"], word: ["point", "points"],
+  FC_RULES.quad = { type: "hold", stand: true, view: "any", keys: ["hip", "kn"], word: ["point", "points"],
     ready: "Stand tall. Hold a wall if you like.", getIn: "Hold one foot behind you, heel to your bottom.", okMsg: "Great stretch! Stand tall.",
     good: ["Steady!", "Great stretch!", "Tall and calm!", "Wobbling is okay!", "Lovely!"],
     read: function (P) {
@@ -12439,7 +12439,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     inPos: function (d) { return d.high; },
     check: function (d) { return d.arm < 150 ? ["Push the floor away, long arms.", FC_ARMS] : d.knee < 140 ? ["Make your legs a bit longer. Soft knees are fine.", FC_LEGS] : null; } };
   // Cross-body shoulder stretch (hold, front): one arm across the chest at shoulder height, shoulders relaxed.
-  FC_RULES.crossarm = { type: "hold", view: "front", keys: ["sh", "el"], word: ["point", "points"],
+  FC_RULES.crossarm = { type: "hold", stand: true, view: "front", keys: ["sh", "el"], word: ["point", "points"],
     ready: "Face the camera. One arm across your chest.", getIn: "Bring one arm across your chest.", okMsg: "Lovely stretch! Breathe.",
     good: ["Nice stretch!", "Relax!", "Breathe!", "Lovely!", "So calm!"],
     read: function (P) {
@@ -12450,7 +12450,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     inPos: function (d) { return d.cross > 0.15; },
     check: function (d) { return d.low > 0.45 ? ["Lift that arm up to shoulder height.", FC_ARMS] : d.tilt > 0.2 ? ["Shoulders down and relaxed.", [11, 12]] : null; } };
   // Chest opener (hold, side): hands behind you, long arms, chest up.
-  FC_RULES.chest = { type: "hold", view: "side", keys: ["sh", "el", "wr", "hip"], word: ["point", "points"],
+  FC_RULES.chest = { type: "hold", stand: true, view: "side", keys: ["sh", "el", "wr", "hip"], word: ["point", "points"],
     ready: "Side-on to the camera. Hands together behind you.", getIn: "Hold your hands behind your back.", okMsg: "Chest open! Breathe.",
     good: ["Chest open!", "Tall and proud!", "Breathe!", "Lovely!", "Nice stretch!"],
     read: function (P, S) {
@@ -12630,6 +12630,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var d = R.read(P, sd.S, m), dt = m.lastT ? Math.min(now - m.lastT, 300) : 0; m.lastT = now;
     if (!m.seen) { m.seen = true; m.lastProg = now; m.hold = now + 1500; fcMsg("I can see you! " + R.ready, "good"); fcReady(m, now); if (T.teach) { fcLearnCheck(m, "new"); if (LRN) return; } }
     if (now < (m.readyUntil || 0)) return;
+    // 2026-12-28 Yvonne's test file: she stayed lying down after the knee hug, so the standing quad stretch never counted. A standing move now says "stand up".
+    if (R.stand && fcFromUp(fcMid(P[11], P[12]), fcMid(P[23], P[24])) > 55) { m.lieMs = (m.lieMs || 0) + dt; if (m.lieMs > 1200) { m.badIds = []; fcMsg("Stand up for this one.", "fix"); if (!m.lieSaid) { m.lieSaid = true; fcCoach("Stand up for this one.", true); } return; } } else m.lieMs = 0;
     if (R.type === "hold") { fcHold(m, R, d, dt, now); return; }
     m.hist.push({ t: now, v: d.v }); while (m.hist.length && now - m.hist[0].t > 4000) m.hist.shift();
     if (R.type === "rep" && m.ease) d.v = fcStretch(d.v, m.hist.map(function (q) { return q.v; }), m.ease);
