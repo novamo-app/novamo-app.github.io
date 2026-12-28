@@ -28,7 +28,7 @@
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w:not(.nvs-on) .nvs-day{transition-duration:.15s}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w .nvs-day{opacity:0;transition:opacity .4s}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w.nvs-on .nvs-day{opacity:1}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-frame{position:relative;height:min(90svh,1200px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#e9ebdf;box-shadow:0 30px 80px -30px rgba(28,32,36,.45)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-frame{position:relative;height:min(90svh,1200px);aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#e9ebdf;box-shadow:0 30px 80px -30px rgba(28,32,36,.45)}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic{position:absolute;left:50%;top:50%;width:var(--pw,100%);height:var(--ph,100%);translate:-50% -50%;transform-origin:50% 50%;will-change:transform}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic.nvs-full{width:100%;height:100%}
@@ -47,7 +47,7 @@
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-xw img{display:block;height:100%;max-width:none}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-cw{position:absolute;left:50%;top:50%;width:var(--pw);height:var(--ph);translate:-50% -50%;opacity:0;will-change:transform,opacity}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-cw img{position:absolute;transform-origin:50% 100%;will-change:transform;filter:brightness(1.08) contrast(.94) drop-shadow(0 10px 14px rgba(28,32,36,.28))}
-:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-scr{position:absolute;left:18.6%;top:9.05%;width:62.7%;height:80.5%;border-radius:8.5% / 4.8%;overflow:hidden;background:#F6F7F1;font-family:Archivo,sans-serif;color:#1C2024;container-type:inline-size}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-scr{position:absolute;left:28.1%;top:9.25%;width:44.2%;height:72.4%;border-radius:9% / 4.2%;overflow:hidden;background:#F6F7F1;font-family:Archivo,sans-serif;color:#1C2024;container-type:inline-size}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-scr .nvs-pill{position:absolute;left:50%;top:1.6%;width:21%;height:2.7%;transform:translateX(-50%);background:#14171a;border-radius:99px;z-index:5}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-scr .nvs-sb{position:absolute;top:1.7%;left:7%;right:7%;display:flex;justify-content:space-between;font:700 4.4cqi "Space Grotesk",Inter,Arial,sans-serif;z-index:4}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-pg{position:absolute;inset:0;padding:16cqi 7cqi 8cqi;opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);transform:translateY(4%)}
@@ -136,6 +136,8 @@
 .nvs-intro h2{font:900 clamp(40px,8vw,104px)/.92 Archivo,sans-serif;letter-spacing:-.05em;margin:14px 0 0;max-width:12em}
 .nvs-intro h2 b{background:#D4FF3A;padding:0 .12em;border-radius:.12em}
 .nvs-intro p{margin:18px 0 0;font-size:18px;color:#5b6168;max-width:30em}
+.nvs-play{margin-top:22px;display:inline-flex;align-items:center;gap:10px;font:800 17px Archivo,sans-serif;color:#1C2024;background:#D4FF3A;border:0;border-radius:99px;padding:14px 24px;cursor:pointer;box-shadow:0 10px 30px -12px rgba(28,32,36,.45)}
+.nvs-play:active{transform:scale(.97)}
 body.member :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD),body.member .nvs-intro{display:none!important}
 @media (min-width:761px){:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-w.nvs-wr{left:50vw;right:-50vw}
 :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-sc .nvs-pic.nvs-L{-webkit-mask-image:linear-gradient(270deg,transparent,#000 32%,#000 86%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(270deg,transparent,#000 32%,#000 86%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent)}
@@ -161,6 +163,25 @@ body.member :is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD),body.member .nvs-intro{d
 @media (prefers-reduced-motion:reduce){#nvPin{transition:none}}
 body.member #nvPin{display:none!important}
 
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-chat{padding-top:13cqi;background:#F6F7F1}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-ch{display:flex;align-items:center;gap:3cqi;padding-bottom:4cqi;margin-bottom:4cqi;border-bottom:1.5px solid rgba(28,32,36,.12);font:800 5cqi Archivo,Inter,Arial,sans-serif}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-ch i{width:10cqi;height:10cqi;border-radius:50%;background:#8a5a3c;color:#fff;display:grid;place-items:center;font-style:normal;font-size:4.6cqi}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-bub{max-width:82%;margin:0 0 3cqi;padding:3cqi 4cqi;border-radius:5cqi 5cqi 5cqi 1.4cqi;background:#fff;border:1.5px solid rgba(28,32,36,.12);font:600 4.2cqi/1.3 Archivo,Inter,Arial,sans-serif;opacity:0;transform:translateY(3cqi);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-bub.nvs-on{opacity:1;transform:none}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-bub.nvs-me{margin-left:auto;background:#D4FF3A;border-color:#1C2024;border-radius:5cqi 5cqi 1.4cqi 5cqi}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-bub.nvs-link{display:flex;gap:3cqi;align-items:center;border:2px solid #1C2024}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-bub.nvs-link b{display:block;font:800 4.4cqi Archivo,Inter,Arial,sans-serif}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-bub.nvs-link small{display:block;font:600 3.5cqi/1.25 Archivo,Inter,Arial,sans-serif;opacity:.7}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-hello .nvs-hl{display:block;font:600 4.2cqi/1.3 Archivo,Inter,Arial,sans-serif}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-p{margin-top:3cqi;font:600 4.4cqi/1.35 Archivo,Inter,Arial,sans-serif}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-btn[data-on]{opacity:0;transition:opacity .3s}
+:is(#nvStory,#nvStoryB,#nvStoryC,#nvStoryD) .nvs-btn[data-on].nvs-on{opacity:1}
+#nvStory .nvs-coach .nvs-cf{display:block;font:700 12px/1.3 "Space Grotesk",Inter,Arial,sans-serif;color:#3d5a00;max-width:15em;margin-top:2px}
+#nvStory .nvs-fx{position:absolute;left:30%;top:47%;display:flex;align-items:center;gap:8px;padding:6px 11px;border-radius:99px;background:#D4FF3A;color:#1C2024;font:800 13px Archivo,sans-serif;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;z-index:6}
+#nvStory .nvs-fx.nvs-on{opacity:1;transform:none}
+#nvStory .nvs-fx i{width:18px;height:18px;border-radius:50%;border:2px solid #1C2024;position:relative}
+#nvStory .nvs-fx i:after{content:"";position:absolute;left:50%;top:-9px;width:2px;height:9px;background:#1C2024;transform:translateX(-50%)}
+@media (max-width:760px){#nvStory .nvs-sc .nvs-pic.nvs-phone{width:min(var(--pw),calc((100svh - 190px)*.75));height:auto;aspect-ratio:3/4;top:calc(50% + 18px)}}
 </style>
 <style>/* COACH HOME (2026-12-21, "move the whole app into the coach"): members' Home = story intro + ring of today's parts + bento tiles. Prefix nvc-. Chrome colours: lime, graphite, silver, ink. */
 #nvc { --nk: #1C2024; --nk2: #60646C; --nk3: #8B8D98; --nl: #DDDDE3; --ns: #EEF0EE; --nlime: #D4FF3A; --ngr: #4B5563; --nsil: #A8B0BB; --ne: cubic-bezier(.22, 1, .36, 1);
@@ -570,6 +591,27 @@ body.nvf .nvc-intro.nvh2, .nvc-intro.nvh2 { background: rgba(230,252,240,.78) !i
 .nvh2 .nvc-btn.gh { background: #fff; }
 @media (max-height: 700px) and (max-width: 760px) { .nvh2-fig { width: min(46vw, 22vh); } .nvh2-t { font-size: 24px; margin-bottom: 6px; } .nvh2-l { gap: 5px; } .nvh2-l li { padding: 4px 10px 4px 4px; grid-template-columns: 30px minmax(0, 1fr) auto; } .nvh2-l li i { width: 30px; height: 30px; } .nvh2-l li b { font-size: 15px; } .nvh2-l li span { font-size: 12px; } .nvh2-say { padding: 14px 14px 10px; } .nvh2-foot { margin-top: 8px; } }
 @media (max-height: 500px) { .nvh2-in { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 12px; align-items: start; } .nvh2-fig { width: min(30vw, 60vh); } .nvh2-t { font-size: 22px; } .nvh2-l { grid-template-columns: 1fr 1fr; gap: 5px; } .nvh2-l li { padding: 4px 8px 4px 4px; grid-template-columns: 28px minmax(0, 1fr); } .nvh2-l li span { display: none; } .nvh2-l li i { width: 28px; height: 28px; } .nvh2-l li b { font-size: 14px; } .nvh2-say { padding: 12px 14px 8px; min-height: 0; } .nvh2-go .nvc-btn { min-height: 44px; } }
+#nvc .nvst { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 10px 2px -2px; font: 800 15px/1.2 var(--display, inherit); color: #1C2024; }
+#nvc .nvst:first-child { margin-top: 0; }
+#nvc .nvst b { width: 26px; height: 26px; border-radius: 50%; background: #1C2024; color: #D4FF3A; display: grid; place-items: center; font-size: 13px; flex: none; }
+#nvc .nvst i { font-style: normal; font-weight: 600; font-size: 12px; color: #5B6270; margin-left: auto; }
+#nvc .nvst-tip .name { font-size: 18px; }
+#nvc .nvst-tip .nvc-btn { width: auto; align-self: flex-start; padding: 0 18px; }
+#nvc .nvc-hchat { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; padding: 6px 6px 6px 14px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 2px #121212, 4px 4px 0 0 var(--c-coach, #FF6A13); }
+#nvc .nvc-hchat-i { display: grid; color: var(--c-coach, #FF6A13); }
+#nvc .nvc-hchat input { flex: 1 1 auto; min-width: 0; border: 0 !important; outline: 0; box-shadow: none !important; background: transparent !important; min-height: 0 !important; font: inherit; font-size: 16px; padding: 8px 0; color: #121212; }
+#nvc .nvc-hchat button { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: #121212; color: #D4FF3A; cursor: pointer; }
+@media (max-width: 899px) { #nvc.zoomed .nvc-hchat { display: none; } }
+#nvc .nvdf-l { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 6px; }
+#nvc .nvdf-l li { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.35; }
+#nvc .nvdf-l b { font-size: 12px; text-transform: none; letter-spacing: .02em; color: #5B6270; padding-top: 1px; }
+#nvc .nvfb { list-style: none; margin: 6px 0 8px; padding: 0; display: grid; gap: 8px; }
+#nvc .nvfb-i { background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 0 0 1px #E6E7EB; }
+#nvc .nvfb-i b { font-size: 15px; } #nvc .nvfb-p { margin-left: 8px; font-size: 13px; color: #5B6270; }
+#nvc .nvfb-g { margin: 3px 0 0 !important; font-size: 13.5px; color: #3A3F47; } #nvc .nvfb-n { margin: 3px 0 0 !important; font-size: 12.5px; color: #5B6270; }
+#nvc .nvfb-bal { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+#nvc .nvfb-b { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: #FFF1E6; color: #8A3B00; } #nvc .nvfb-b.ok { background: #EAFBC2; color: #2F4A00; }
+#nvc .nvfb-t { font-weight: 700; margin: 2px 0 !important; }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -1785,6 +1827,13 @@ body.touring header.top { z-index: 902; }
 .fc-demo .fig { width: min(70%, 300px); height: auto; aspect-ratio: 1; max-height: 70%; }
 .fc-demo b { font-size: 1.1rem; color: var(--text); }
 .fc-demo small { font-size: .9rem; color: var(--muted); font-weight: 700; }
+.fc-breath { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); position: relative; height: 48px; width: 150px; flex: none; }
+.fc-breath i { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #B6FF00 0%, rgba(61,245,255,.55) 70%, rgba(61,245,255,0) 100%); animation: fcBreathe 8s ease-in-out infinite; }
+.fc-breath span { position: absolute; left: 50px; white-space: nowrap; animation: fcBreatheT 8s linear infinite; }
+.fc-breath .bo { animation-delay: -4s; }
+@keyframes fcBreathe { 0%, 100% { transform: scale(.55); } 50% { transform: scale(1.1); } }
+@keyframes fcBreatheT { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fc-breath i { animation: none; } .fc-breath .bo { display: none; } .fc-breath .bi { animation: none; } }
 .fc-demo .fc-demo-bar { width: min(60%, 240px); height: 6px; border-radius: 3px; background: #E3EAF2; overflow: hidden; }
 .fc-demo .fc-demo-bar i { display: block; height: 100%; background: var(--li); transform-origin: left; animation: fcDemoBar linear forwards; }
 @keyframes fcDemoBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -3349,8 +3398,6 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       </div>
     </div>
 
-    <div class="nvs-intro"><small>Their story</small><h2>Ever scrolled for two hours and <b>felt worse</b> after?</h2><p>Keep scrolling. It gets better.</p></div>
-    <section id="nvStory" class="nvs-story" style="height:830vh" aria-label="Her story, part 1: Day 1, a buzz, her first plank"><div class="nvs-stage"><div class="nvs-words"></div><div class="nvs-pop"></div><div class="nvs-frame"><div class="nvs-bar"></div></div></div></section>
     <section id="blLib" aria-labelledby="bllTitle">
       <div class="bll-bento">
         <div class="bll-cell bll-big bll-rise">
@@ -3380,40 +3427,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
         <button class="bl-btn" type="button" id="bllGo">Let Novamo coach me</button>
       </div>
     </section>
-    <section id="nvStoryB" class="nvs-story" style="height:500vh" aria-label="Her story, part 2: squats, lunges, jumping jacks"><div class="nvs-stage"><div class="nvs-words"></div><div class="nvs-pop"></div><div class="nvs-frame"><div class="nvs-bar"></div></div></div></section>
-    <div class="calc card">
-      <div class="calc-l">
-        <div class="eyebrow">Try it</div>
-        <h2>How much can you do in 30 days?</h2>
-        <label for="calcMins" class="note" style="margin:0">Minutes a day: <b id="calcMinsOut">10</b></label>
-        <input type="range" id="calcMins" min="5" max="60" step="any" value="10" aria-valuetext="10 minutes">
-        <p class="note" style="margin:0" id="calcNote">Plus PE, sports and walks, aim for 60 minutes of moving a day.</p>
-        <button class="btn" data-cta>Start my plan</button>
-      </div>
-      <div class="calc-r">
-        <div><b id="calcTotal">300</b><small>minutes moved</small></div>
-        <div><b id="calcMissions">60</b><small>workouts done</small></div>
-        <div><b>30</b><small>day streak</small></div>
-      </div>
-    </div>
-
-    <section id="nvStoryC" class="nvs-story" style="height:280vh" aria-label="Her story, part 3: dinner and the easy plate"><div class="nvs-stage"><div class="nvs-words"></div><div class="nvs-pop"></div><div class="nvs-frame"><div class="nvs-bar"></div></div></div></section>
-    <section id="blTrust" class="bl-trust-wrap">
-      <div class="bll-trust bll-rise" aria-labelledby="bllTrustT">
-        <h2 id="bllTrustT">Built to be trusted.</h2>
-        <p>Your body, your data, your time. Here is exactly what Novamo promises.</p>
-        <div class="bll-tg2">
-          <div class="bll-pr ink"><i><svg class="bl-ico"><use href="#bl-shield"/></svg></i><b id="bllSafeN">Safety first</b><span>Library moves come with a "Careful" tip, and easier versions are there when you need them.</span></div>
-          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-cam"/></svg></i><b>Camera stays on your phone</b><span>The camera coach checks your form on your device. Video is never saved or sent.</span></div>
-          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-leaf"/></svg></i><b>Smart calories, no crash diets</b><span>Your coach gives you a clear daily calorie target, so change is easy to see and steer. It never goes below a healthy teen minimum.</span></div>
-          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-book"/></svg></i><b>Answers with sources</b><span>Health answers are checked on trusted health sites, and we show you the link.</span></div>
-          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-hand"/></svg></i><b>Knows when to get help</b><span>If something hurts, Novamo tells you to rest and talk to a parent or a doctor.</span></div>
-          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-lock"/></svg></i><b>Free. No ads. Never sold.</b><span>Made for teens 13+. We never sell your data or show you ads. Friends only see your nickname.</span></div>
-        </div>
-        <a class="bll-priv" href="https://novamo-app.github.io/privacy.html" target="_blank" rel="noopener">Read our privacy promise in plain words &#8599;</a>
-      </div>
-    </section>
-    <section id="nvStoryD" class="nvs-story" style="height:500vh" aria-label="Her story, part 4: standing tall, proud of who she sees"><div class="nvs-stage"><div class="nvs-words"></div><div class="nvs-pop"></div><div class="nvs-frame"><div class="nvs-bar"></div></div></div></section>
+    <div class="nvs-intro"><small>Her story</small><h2>One girl. One phone. <b>One year.</b></h2><p>It plays by itself. Scroll any time to go faster or back.</p><button type="button" class="nvs-play" id="nvsPlay"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Play her story</button></div>
+    <section id="nvStory" class="nvs-story" style="height:830vh" aria-label="Her story: from Day 1 to one year later"><div class="nvs-stage"><div class="nvs-words"></div><div class="nvs-pop"></div><div class="nvs-frame"><div class="nvs-bar"></div></div></div></section>
     <div id="blEnd">
       <h2>Now it's your Day 1.</h2>
       <p class="bl-endp">Start here. Your birthday, then a few quick questions, and Novamo makes your plan.</p>
@@ -3437,6 +3452,37 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       <button class="pillar p-guide" data-go="guide"><span class="pi">04</span><h3>Novamo Guide</h3><p>Ask about sleep, food, growing, periods or stress. Short answers checked on trusted health sites, with the source.</p><span id="ggHomeNew" hidden></span><span class="go">Ask a question &rarr;</span></button>
     </div>
 
+    <div class="calc card">
+      <div class="calc-l">
+        <div class="eyebrow">Try it</div>
+        <h2>How much can you do in 30 days?</h2>
+        <label for="calcMins" class="note" style="margin:0">Minutes a day: <b id="calcMinsOut">10</b></label>
+        <input type="range" id="calcMins" min="5" max="60" step="any" value="10" aria-valuetext="10 minutes">
+        <p class="note" style="margin:0" id="calcNote">Plus PE, sports and walks, aim for 60 minutes of moving a day.</p>
+        <button class="btn" data-cta>Start my plan</button>
+      </div>
+      <div class="calc-r">
+        <div><b id="calcTotal">300</b><small>minutes moved</small></div>
+        <div><b id="calcMissions">60</b><small>workouts done</small></div>
+        <div><b>30</b><small>day streak</small></div>
+      </div>
+    </div>
+
+    <section id="blTrust" class="bl-trust-wrap">
+      <div class="bll-trust bll-rise" aria-labelledby="bllTrustT">
+        <h2 id="bllTrustT">Built to be trusted.</h2>
+        <p>Your body, your data, your time. Here is exactly what Novamo promises.</p>
+        <div class="bll-tg2">
+          <div class="bll-pr ink"><i><svg class="bl-ico"><use href="#bl-shield"/></svg></i><b id="bllSafeN">Safety first</b><span>Library moves come with a "Careful" tip, and easier versions are there when you need them.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-cam"/></svg></i><b>Camera stays on your phone</b><span>The camera coach checks your form on your device. Video is never saved or sent.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-leaf"/></svg></i><b>Smart calories, no crash diets</b><span>Your coach gives you a clear daily calorie target, so change is easy to see and steer. It never goes below a healthy teen minimum.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-book"/></svg></i><b>Answers with sources</b><span>Health answers are checked on trusted health sites, and we show you the link.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-hand"/></svg></i><b>Knows when to get help</b><span>If something hurts, Novamo tells you to rest and talk to a parent or a doctor.</span></div>
+          <div class="bll-pr"><i><svg class="bl-ico"><use href="#bl-lock"/></svg></i><b>Free. No ads. Never sold.</b><span>Made for teens 13+. We never sell your data or show you ads. Friends only see your nickname.</span></div>
+        </div>
+        <a class="bll-priv" href="https://novamo-app.github.io/privacy.html" target="_blank" rel="noopener">Read our privacy promise in plain words &#8599;</a>
+      </div>
+    </section>
     <div class="sec-head"><div class="eyebrow">Why we exist</div><h2>Healthy should be fun.</h2></div>
     <div class="why3">
       <div class="card why"><b>1 in 5</b><p>kids and teens aged 5 to 19 around the world live with overweight. That is 391 million young people.</p></div>
@@ -5624,16 +5670,16 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function say(t, cut) {
     if (!coachOn()) return;
-    if (window.__nvL) t = window.__nvL.t(String(t)); // other languages: whole line first, then sentence by sentence
+    if (window.__nvL) t = window.__nvL.say(String(t)); // other languages: translated piece by piece, never read out in English
     if (vcMode() && vcSay(t, cut)) return; // COACH VOICE CLIPS
     if (cut) vcStop();
     try {
       var sp = window.speechSynthesis; if (!sp) return;
       if (cut) sp.cancel();
       // Speak sentence by sentence: the short gap between sentences sounds much more like a real person.
-      String(t).match(/[^.!?]+[.!?]*/g).forEach(function (part) {
+      (String(t).match(/[^.!?。！？।؟]+[.!?。！？।؟]*/g) || []).forEach(function (part) {
         part = part.trim(); if (!part) return;
-        var u = new SpeechSynthesisUtterance(part); if (VOICE) u.voice = VOICE; u.lang = (VOICE && VOICE.lang) || "en-US";
+        var u = new SpeechSynthesisUtterance(part); u.nv = 1; if (VOICE) u.voice = VOICE; u.lang = (VOICE && VOICE.lang) || "en-US";
         u.rate = /!$/.test(part) ? 0.98 : 0.93; u.pitch = /\?$/.test(part) ? 1.05 : 1.0; u.volume = 0.9; sp.speak(u);
       });
     } catch (e) {}
@@ -6028,11 +6074,17 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       // 2026-12-21 (Yvonne: by the time it says what to do, we've already started): the coach explains the NEXT move during
       // the rest, then counts 3-2-1 once, and on the move itself only says "Go!". Like Pamela Reif's videos.
       var nxS = T.steps[T.s + 1], how = nxS && !nxS.rest ? (nxS.extra && nxS.ph === "Warm-up" ? "Warm-up. " : nxS.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(nxS) : "";
+      // 2026-12-28 (Yvonne): a new move is explained here in the rest (not after "Go!"), so the rest gets a little longer for it,
+      // and with the camera on the coach says which way to stand, because reps are only counted from the right side.
+      var newL = nxS && !nxS.rest && !nxS.extra ? newMoveLine(nxS.name) : "";
+      if (newL) { how = spokenName(nxS.name) + ". " + newL; if (st.secs < 20) { T.left = st.secs = 20; } }
+      var vw = FC.on && nxS && !nxS.rest ? camViewOf(nxS.name) : "";
+      if (vw) how += vw === "front" ? " Face the camera for this one." : vw === "side" ? " Stand side-on to the camera for this one." : "";
       var nm = how ? " " + how : " " + spokenName(nx) + "."; // the cue starts with the move's name, so it follows "Next up," (recorded clips A21-A24)
       if (T.rests % 2 === 0) { st.tip = "Water break! Take a sip if you're thirsty. Next: " + nx; say("Great job. Water break! Take a sip if you're thirsty. Next up," + nm, true); }
       else say(["Great job. Take a slow breath in. Next up,", "Well done. Catch your breath. Coming up,"][Math.floor(Math.random() * 2)] + nm, true);
     }
-    else { beep(true); var afterRest = T.s && T.steps[T.s - 1].rest; if (afterRest) T.cdGo = Date.now(); say(afterRest ? "Go!" : (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); var sN = T.s; setTimeout(function () { if (T && T.s === sN) newMoveTalk(st); }, 900); }
+    else { beep(true); var afterRest = T.s && T.steps[T.s - 1].rest; if (afterRest) T.cdGo = Date.now(); say(afterRest ? "Go!" : (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); var sN = T.s; if (!afterRest) setTimeout(function () { if (T && T.s === sN) newMoveTalk(st); }, 900); }
     // Camera on + the next move changes between standing and the floor: tell them where to put the phone (it can't move itself).
     if (st.rest && FC.on && T.steps[T.s + 1] && T.steps[T.s - 1] && moveFloor(nx) !== moveFloor(T.steps[T.s - 1].name || "")) {
       var ph = moveFloor(nx) ? "Floor move next. Put your phone low, on the floor or a chair, about 2 steps away, side-on, so I can see all of you." : "Standing move next. Lift your phone back up to about waist height.";
@@ -10898,7 +10950,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function fcDemoPaint(st) {
     if (!FC.on || !T || !st) { fcDemo(""); fcMini(null); return; }
     var now = Date.now(), nx = T.steps[T.s + 1];
-    if (st.rest) { fcMini(null); if (nx && !nx.rest && nx.fig) fcDemo("r" + T.s + nx.name, nx.fig, "Next up: " + nx.name, "Breathe. Watch the move.", 0); else fcDemo(""); return; }
+    if (st.rest) { fcMini(null); if (nx && !nx.rest && nx.fig) { var vw = camViewOf(nx.name); fcDemo("r" + T.s + nx.name, nx.fig, "Next up: " + nx.name, vw === "front" ? "Face the camera for this one" : vw === "side" ? "Stand side-on to the camera for this one" : "Watch the move", 0);
+      var de = $("fcDemo"); if (de && !de.querySelector(".fc-breath")) de.insertAdjacentHTML("afterbegin", '<div class="fc-breath" aria-hidden="true"><i></i><span class="bi">Breathe in</span><span class="bo">Breathe out</span></div>'); } else fcDemo(""); return; }
     if (!CAM_MOVES[st.name]) { fcDemo(""); fcMini(st); return; } // the camera can't judge this one: you on camera, the figure in the corner
     // 2026-12-21 (Yvonne: one 3-2-1 only, like Pamela Reif): the rest already shows the next move big, so a camera move
     // starts right away on "Go!". No extra 4 s "watch first" figure and no second countdown.
@@ -11025,15 +11078,24 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   });
   // First time you meet a move (2026-12-21, Yvonne: "we could teach them if it is a new move"): the coach talks you
   // through its steps while you start. Moves from workouts you've already done count as known.
-  function newMoveTalk(st) {
-    if (!st || st.rest || st.extra || !coachOn() || (T && T.teach)) return;
+  // Which way to stand for a camera move: "front", "side" or "any" ("" = no camera count).
+  function camViewOf(name) { var k = CAM_MOVES[name]; if (!k) return ""; if (k === "squat") return "side"; var R = FC_RULES[k]; return R ? (R.move ? "any" : R.view || "any") : ""; }
+  function newMoveLine(name) {
+    if (!coachOn() || (T && T.teach)) return "";
+    var K = movesSeenMap(); if (K[name]) return ""; var info = moveSteps(name); if (!info) return "";
+    K[name] = 1; save();
+    return "It's new, so here's how. " + info.steps.slice(0, 3).map(plainTxt).join(" "); // whole step sentences, so other languages can speak them
+  }
+  function movesSeenMap() {
     var K = S.movesSeen;
     if (!K) { K = S.movesSeen = {}; Object.keys((S.lib && S.lib.done) || {}).forEach(function (id) { var p = libPlan(id); if (p && p.id === id) p.moves.forEach(function (m) { K[m[0]] = 1; }); });
-      if (Object.keys(S.days || {}).length) (plan || []).forEach(function (b) { (b.moves || []).forEach(function (m) { K[m.name] = 1; }); }); } // your usual plan's moves are known too
-    if (K[st.name]) return; K[st.name] = 1; save();
-    var info = moveSteps(st.name); if (!info) return;
-    say("This one's new for you, so here's how. " + info.steps.slice(0, 3).map(function (s, i) { return (i ? "Then, " : "First, ") + plainTxt(s).replace(/^./, function (c) { return c.toLowerCase(); }); }).join(" "));
+      if (Object.keys(S.days || {}).length) (plan || []).forEach(function (b) { (b.moves || []).forEach(function (m) { K[m.name] = 1; }); }); }
+    return K;
   }
+  function newMoveTalk(st) { // first move of a workout (no rest before it): explain it as it starts
+    if (!st || st.rest || st.extra) return; var l = newMoveLine(st.name); if (l) say(l);
+  }
+
   // Practice one move with the camera from Learn the moves: the lesson opens as soon as the camera sees you.
   function learnPractice(name) {
     var info = moveSteps(name); if (!info || !CAM_MOVES[name]) return;
@@ -11440,7 +11502,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function fcHipW(P) { return Math.max(fcDist(P[23], P[24]), 0.25 * fcTorso(P)); }
   var FC_ALL = [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28], FC_TRUNK = [11, 12, 23, 24];
   FC_RULES.lunge.lean = 30;
-  FC_RULES.jack = { type: "rep", view: "front", keys: ["sh", "hip", "an"], word: ["jack", "jacks"], start: "in", arms: "nose", wide: 1.5,
+  // 2026-12-28 (Yvonne: star jumps counted late, a point only came after many jumps): jumps get light smoothing (fast), a short
+  // gap between reps (fast jumpers were dropped every other rep by the 650 ms gap) and count the MOMENT you're in the big star.
+  FC_RULES.jack = { type: "rep", fast: true, minGap: 330, view: "front", keys: ["sh", "hip", "an"], word: ["jack", "jacks"], start: "in", arms: "nose", wide: 1.5,
     ready: "Jump out wide, arms up high!",
     good: ["Big jack!", "Arms up, yes!", "So bouncy!", "Great rhythm!", "Star power!"],
     pink: [FC_ARMS, FC_LEGS],
@@ -11452,9 +11516,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     },
     step: function (m, d) {
       var R = FC_RULES[m.kind], wide = Math.max(R.wide, (m.minSp || 1) * 1.4);
-      if (m.phase === "in") { if (!d.low || d.sp > wide * 0.85) { m.phase = "out"; m.r = { arms: d.up, legs: d.sp >= wide }; } return null; }
+      var fx = ["Arms all the way up.", "Jump your feet a little wider."];
+      if (m.phase === "in") { if (!d.low || d.sp > wide * 0.85) { m.phase = "out"; m.r = { arms: d.up, legs: d.sp >= wide, done: false }; } else return null; }
       m.r.arms = m.r.arms || d.up; m.r.legs = m.r.legs || d.sp >= wide;
-      if (d.low && d.sp < Math.max(1.2, (m.minSp || 1) * 1.25)) { m.phase = "in"; return { ok: [m.r.arms, m.r.legs], fix: ["Arms all the way up.", "Jump your feet a little wider."] }; }
+      if (!m.r.done && m.r.arms && m.r.legs) { m.r.done = true; return { ok: [true, true], fix: fx }; } // full star: count now
+      if (d.low && d.sp < Math.max(1.2, (m.minSp || 1) * 1.25)) { m.phase = "in"; if (!m.r.done) return { ok: [m.r.arms, m.r.legs], fix: fx }; }
       return null;
     },
     live: function (m, d) { return m.phase === "out" && d.up ? ["Arms up, nice! Now back in.", "good"] : null; } };
@@ -12207,9 +12273,96 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     check: function (d) { return !d.arms ? ["Lift your arms a little, thumbs up.", FC_ARMS] : null; } });
   [["Light dumbbell rows", "row"], ["Reverse crunch", "revcrunch"], ["Calf raises", "calf"], ["Child's pose", "childpose"], ["Cobra stretch", "cobra"], ["Standing quad stretch", "quad"],
    ["Downward dog", "downdog"], ["Cross-body shoulder stretch", "crossarm"], ["Chest opener stretch", "chest"], ["Prone Y-T-W raises", "ytw"], ["Bear crawl", "move"], ["Inchworm", "move"]].forEach(function (x) { CAM_MOVES[x[0]] = x[1]; });
+  // 2026-12-28 (Yvonne: jump rope and burpees only got a point "after a while"): they were "keep moving" moves (a point per
+  // 2 seconds). Now each hop and each burpee counts the moment it happens.
+  // Jump rope: one hop = the hips rise above where you landed (lowest point in the last 1.5 s). Any way you face.
+  FC_RULES.hop = { type: "count", fast: true, view: "any", keys: ["sh", "hip"], minGap: 220, word: ["hop", "hops"], ready: "Small, light hops on your toes!",
+    good: ["Light feet!", "Nice rhythm!", "Bouncy!", "Keep skipping!", "So smooth!"], pink: [23, 24, 27, 28],
+    on: 0.06, off: 0.025, win: 1500,
+    read: function (P, S, m) {
+      var R = FC_RULES[m.kind], now = Date.now(), t = fcTorso(P), y = (P[23].y + P[24].y) / 2;
+      m.hy = (m.hy || []).filter(function (q) { return now - q.t < R.win; }); m.hy.push({ t: now, y: y });
+      var base = Math.max.apply(null, m.hy.map(function (q) { return q.y; })), h = (base - y) / t;
+      return { v: 100 * h, h: h };
+    },
+    step: function (m, d) {
+      var R = FC_RULES[m.kind];
+      if (!m.up && d.h > R.on) { m.up = true; return { count: true, ok: true, fix: "" }; }
+      if (m.up && d.h < R.off) m.up = false;
+      return null;
+    } };
+  // 2026-12-28 (Yvonne: "please also give this to other movements"): more "keep moving" moves now count each rep the moment it's done.
+  FC_RULES.tuck = Object.assign({}, FC_RULES.hop, { on: 0.13, off: 0.04, minGap: 450, word: ["tuck jump", "tuck jumps"], ready: "Jump up and pull your knees in!", good: ["Big jump!", "Knees up!", "So much power!", "Soft landing!", "Strong!"] });
+  // Step-ups: the hips rise a lot as you step up onto the bench or box.
+  FC_RULES.stepup = Object.assign({}, FC_RULES.hop, { fast: false, on: 0.3, off: 0.1, win: 3000, minGap: 900, word: ["step-up", "step-ups"], ready: "Whole foot on the step, then stand up tall!", good: ["Strong step!", "Nice and tall!", "Great control!", "Keep going!", "Steady!"] });
+  // Side to side (ski hops, skater steps, step touch, shuffles, grapevine, hip sways): each time the hips reach the other side = 1.
+  // Leg swings: the same with the swinging foot, side-on. pt() = how far out (in hip widths or leg lengths), 0 = the middle.
+  FC_RULES.shift = { type: "count", fast: true, view: "front", keys: ["sh", "hip"], minGap: 300, far: 0.45, word: ["side", "sides"], ready: "Face the camera and go side to side!",
+    good: ["Nice rhythm!", "Great moves!", "Light feet!", "Keep it going!", "So smooth!"], pink: [23, 24],
+    pt: function (P) { return (P[23].x + P[24].x) / 2 * FC.ar / fcHipW(P); },
+    read: function (P, S, m) {
+      var R = FC_RULES[m.kind], now = Date.now(), x = R.pt(P, S);
+      m.sx = (m.sx || []).filter(function (q) { return now - q.t < 2500; }); m.sx.push({ t: now, x: x });
+      var c = m.sx.reduce(function (a, q) { return a + q.x; }, 0) / m.sx.length;
+      return { v: 50 * (x - c), dx: x - c };
+    },
+    step: function (m, d) {
+      var R = FC_RULES[m.kind], sd = d.dx > R.far ? 1 : d.dx < -R.far ? -1 : 0;
+      if (sd && sd !== m.lastSd) { var first = m.lastSd == null; m.lastSd = sd; if (!first) return { count: true, ok: true, fix: "" }; }
+      return null;
+    } };
+  FC_RULES.sway = Object.assign({}, FC_RULES.shift, { fast: false, far: 0.22, minGap: 450, word: ["sway", "sways"], ready: "Face the camera, hands on your hips, and sway!" });
+  FC_RULES.legswing = Object.assign({}, FC_RULES.shift, { view: "side", keys: ["hip", "kn", "an"], far: 0.3, minGap: 350, word: ["swing", "swings"], ready: "Side-on to me. Hold a wall and swing your leg!",
+    pt: function (P, S) { var L = Math.max(fcDist(P[23], P[27]), fcDist(P[24], P[28]), 0.05), a = Math.abs(P[27].x - P[23].x) > Math.abs(P[28].x - P[24].x) ? 27 : 28, h = a === 27 ? 23 : 24; return (P[a].x - P[h].x) * FC.ar / L; } });
+  // Feet jump wide (seal jacks, cross jacks): counts the moment the feet land wide.
+  FC_RULES.legwide = Object.assign({}, FC_RULES.jack, { word: ["jack", "jacks"], ready: "Face the camera and jump your feet wide!",
+    step: function (m, d) {
+      var R = FC_RULES[m.kind], wide = Math.max(R.wide, (m.minSp || 1) * 1.4);
+      if (m.phase === "in" && d.sp >= wide) { m.phase = "out"; return { ok: [true, true], fix: ["", ""] }; }
+      if (m.phase === "out" && d.sp < Math.max(1.2, (m.minSp || 1) * 1.25)) m.phase = "in";
+      return null;
+    }, live: null });
+  // Punches (shadow boxing, overhead punches): each arm counts when it goes straight after being pulled in.
+  FC_RULES.punch = { type: "count", fast: true, view: "any", keys: ["sh", "el", "wr"], seeKeys: ["sh", "wr"], minGap: 200, word: ["punch", "punches"], ready: "Fists up, and punch!",
+    good: ["Pow!", "Strong punch!", "Fast hands!", "Keep punching!", "Great power!"], pink: [13, 14, 15, 16],
+    read: function (P) {
+      var e = FC_SIDES.map(function (X) { if (P[X.wr].v < 0.3 || P[X.el].v < 0.3) return null; var arm = fcDist(P[X.sh], P[X.el]) + fcDist(P[X.el], P[X.wr]); return arm > 0 ? fcDist(P[X.sh], P[X.wr]) / arm : null; });
+      return { v: 100 * Math.max(e[0] || 0, e[1] || 0), e: e };
+    },
+    step: function (m, d) {
+      m.pa = m.pa || [false, false];
+      for (var i = 0; i < 2; i++) { var e = d.e[i]; if (e == null) continue; if (!m.pa[i] && e > 0.9) { m.pa[i] = true; return { count: true, ok: true, fix: "" }; } if (m.pa[i] && e < 0.7) m.pa[i] = false; }
+      return null;
+    } };
+  // Side kicks: the kicking foot lifts away from the floor, each leg counts on its own.
+  FC_RULES.kick = { type: "count", fast: true, view: "front", keys: ["hip", "kn", "an"], minGap: 300, word: ["kick", "kicks"], ready: "Face the camera, kick out to the side!",
+    good: ["Strong kick!", "High kick!", "Great balance!", "Keep kicking!", "Power!"], pink: [25, 26, 27, 28],
+    read: function (P) { var L = Math.max(fcDist(P[23], P[27]), fcDist(P[24], P[28]), 0.05); return { v: 100 * Math.abs(P[27].y - P[28].y) / L, l: [(P[28].y - P[27].y) / L, (P[27].y - P[28].y) / L] }; },
+    step: function (m, d) {
+      m.ka = m.ka || [false, false];
+      for (var i = 0; i < 2; i++) { if (!m.ka[i] && d.l[i] > 0.3) { m.ka[i] = true; return { count: true, ok: true, fix: "" }; } if (m.ka[i] && d.l[i] < 0.1) m.ka[i] = false; }
+      return null;
+    } };
+  // Beginner burpee (no jump), side-on: the body goes from standing to a plank (body near flat) and back up. Counts as you stand up.
+  FC_RULES.burpee = { type: "rep", view: "side", keys: ["sh", "hip"], word: ["burpee", "burpees"], start: "up", minGap: 1500, ready: "Side-on to me. Squat, hands down, step back!",
+    good: ["Strong burpee!", "Nice and smooth!", "Great control!", "You've got this!", "Beautiful!"], pink: [[11, 12, 23, 24], [11, 12, 23, 24]],
+    read: function (P, S, m) { var a = fcFromUp(P[S.sh], P[S.hip]); return { v: a, a: a }; },
+    step: function (m, d) {
+      if (m.phase === "up") { if (d.a > 50) { m.phase = "down"; m.maxA = d.a; } return null; }
+      m.maxA = Math.max(m.maxA, d.a);
+      if (d.a < 20) { m.phase = "up"; return { ok: [m.maxA >= 65, true], fix: ["Step your feet all the way back into a plank.", "Stand up tall at the end."] }; }
+      return null;
+    },
+    live: function (m, d) { return m.phase === "down" && d.a >= 65 ? ["Plank! Now step back in and stand up.", "good"] : null; } };
   // Not judged by one camera yet (see roadmap): Cat and cow (spine curve has no body points), Dead bug + Heel taps (arms and legs overlap from the side), Mat stretch (mixed poses).
   ["Dance break", "Grapevine", "Pretend jump rope", "Side shuffles", "Skater steps", "Leg swings", "Bench step-ups", "Step-ups on a box", "Swim strokes", "Breaststroke arms",
    "Arm circles", "Shadow boxing", "Spider jump", "Side kicks", "Beginner burpee", "Crab walk", "Step touch", "Ski hops", "Fast feet", "Flutter kicks", "Overhead punches", "Seal jacks"].forEach(function (n) { CAM_MOVES[n] = "move"; });
+  CAM_MOVES["Pretend jump rope"] = "hop"; CAM_MOVES["Pogo hops"] = "hop"; CAM_MOVES["Beginner burpee"] = "burpee";
+  [["Tuck jumps", "tuck"], ["Bench step-ups", "stepup"], ["Step-ups on a box", "stepup"], ["Ski hops", "shift"], ["Skater steps", "shift"], ["Step touch", "shift"], ["Side shuffles", "shift"],
+   ["Grapevine", "shift"], ["Spider jump", "shift"], ["Hip sways", "sway"], ["Leg swings", "legswing"], ["Seal jacks", "legwide"], ["Cross jacks", "legwide"],
+   ["Shadow boxing", "punch"], ["Overhead punches", "punch"], ["Side kicks", "kick"]].forEach(function (x) { CAM_MOVES[x[0]] = x[1]; });
+  // Still "keep moving" (a point for every 2 s you move), because there's no single rep one camera can see: Dance break, Fast feet,
+  // arm circles/pulses/openers/scissors, swim moves, flutter kicks, heel digs/taps, bicycle crunch, boxer shuffle, skier swings, windmills, crawls.
   // Timer-only moves (done outside or on a machine): no camera, the timer counts them. Outdoor mode comes later.
   var FC_TIMER_ONLY = { "Fast walk": 1, "Tall walk": 1, "Short sprints": 1, "Skips": 1, "Treadmill walk": 1, "Bike warm up": 1, "Rowing machine": 1, "Easy jog": 1 };
   // Detection v2 helpers: which way the body faces, the "fit in the box" guide, and a low-light check.
@@ -13343,7 +13496,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
 
   applySavers();
   checkBadges(true);
-  show(S.ageOk && !S.answers ? "quiz" : "welcome");
+  // Changing the language loads the page again: the quiz stays on the same question with its answers (2026-12-28)
+  window.__nvKeepQuiz = function () { if (!$("vQuiz").hidden && !ready) try { sessionStorage.setItem("novamo.quiz", JSON.stringify({ qi: qi, draft: draft })); } catch (e) {} };
+  var KQ = null; try { KQ = JSON.parse(sessionStorage.getItem("novamo.quiz")); sessionStorage.removeItem("novamo.quiz"); } catch (e) {}
+  if (KQ && KQ.draft && S.ageOk) { draft = KQ.draft; qi = Math.max(0, Math.min(Q.length - 1, +KQ.qi || 0)); show("quiz"); }
+  else show(S.ageOk && !S.answers ? "quiz" : "welcome");
   if (saverMsg) setTimeout(function () { toast(saverMsg); }, 600);
 
   /* ---------- FEEDBACK BOX (day chat 2026-11-30) ---------- */
@@ -14548,14 +14705,14 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function coToday() { var w = coWeek(); return w ? w.days[w.di].k : null; }
   function coPick(list, n, seed) { var a = list.slice(), out = []; var x = seed; while (a.length && out.length < n) { x = (x * 9301 + 49297) % 233280; out.push(a.splice(x % a.length, 1)[0]); } return out; }
-  function coBlock(kind) {
+  function coBlock(kind, part0) {
     var lean = coParts("lean"), noLeg = lean.indexOf("legs") >= 0, seed = +todayKey().replace(/-/g, "") % 233280;
     var mins = Math.max(15, Math.min(45, +S.goal || 20)), names, work = 40, rest = 15, rounds;
     if (kind === "sweat") { names = coPick(CO_SWEAT.filter(function (m) { return !noLeg || m !== "Squat jumps"; }), 6, seed); var lv = coSweatLvl(); work = lv[0]; rest = lv[1]; }
     else {
-      var part = kind === "core" ? "core" : coFocus();
+      var part = part0 && CO_MOVES[part0] ? part0 : kind === "core" ? "core" : coFocus();
       names = coPick(CO_MOVES[part].filter(function (m) { return !(noLeg && part !== "legs" && CO_LEG_HEAVY[m]); }), 5, seed);
-      if (part !== "core") names.push(coPick(CO_MOVES.core, 1, seed + 7)[0]);
+      if (part !== "core" && part !== "full") names.push(coPick(CO_MOVES.core, 1, seed + 7)[0]);
       work = 45; rest = 15;
     }
     names = names.filter(function (m) { return MOVE_FIG[m]; });
@@ -15135,7 +15292,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     plus: '<path d="M5 12h14"/><path d="M12 5v14"/>', undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', check: '<path d="M20 6 9 17l-5-5"/>'
   };
   function nvcI(n) { return '<svg viewBox="0 0 24 24" class="nvc-svg" aria-hidden="true">' + (NVC_IC[n] || "") + '</svg>'; }
-  var NVC_P = [["checkin", "Check-in", "gauge"], ["move", "Workout", "dumbbell"], ["food", "Food", "utensils"], ["water", "Water", "droplet"], ["calm", "Calm", "wind"], ["sleep", "Sleep", "moon"], ["coach", "Ask", "msg"]];
+  var NVC_P = [["checkin", "Check-in", "gauge"], ["move", "Workout", "dumbbell"], ["food", "Food", "utensils"], ["water", "Water", "droplet"], ["calm", "Calm", "wind"], ["sleep", "Sleep", "moon"], ["coach", "Chat", "msg"]];
   var NVC = { open: "", hot: "", drag: null, moved: false, intro: null };
   function nvcNoEmo(s) { return String(s == null ? "" : s).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu, "").replace(/\s{2,}/g, " ").replace(/^[\s+·]+/, "").trim(); }
   // LIFE MODES (plan steps 11 + 12, 2026-12-24 night): exam week, holiday, festival, sports day, sick day change today's plan.
@@ -15556,7 +15713,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       case "water": return [d.cups, "/" + d.cupG, "Cups of water"];
       case "calm": return d.done.calm ? ["Done", "", "Calm minute"] : ["60", "sec", "One calm minute"];
       case "sleep": return d.sl !== null ? [Math.round(d.sl * 10) / 10, "h", "Last night"] : ["Add", "", "Last night's sleep"];
-      case "coach": return ["Ask", "", "Your coach"];
+      case "coach": return ["Chat", "", "Your coach"];
     }
     return [d.n, "/6", "Done today"];
   }
@@ -15642,7 +15799,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     });
     if (rows.length) h += '<ul class="nvc-list">' + rows.join("") + '</ul>';
     if (NVC.fres) { var r = NVC.fres;
-      h += '<div class="nvf-res"><b>' + esc(r.items.map(function (x) { return x.name; }).join(", ") || "Your meal") + '</b><p>' + (S.fuelOff ? "" : "About " + r.kcal[0] + " to " + r.kcal[1] + " kcal" + (r.protein ? ", " + r.protein[0] + " to " + r.protein[1] + " g protein" : "") + ". ") + (r.plate === "good" ? "Good plate!" : r.plate === "add" ? "Something is missing." : "Not bad.") + (r.tip ? " " + esc(r.tip) : "") + '</p><p class="nvf-sm">How much of it did you eat? Shared table: only count your part.</p><div class="nvc-row">' + [[1, "All of it"], [0.5, "About half"], [0.25, "A little"]].map(function (x) { return nvcBtn(x[1], "fsh-" + x[0], (NVC.fsh || 1) === x[0] ? "" : "gh"); }).join("") + '</div><div class="nvc-row">' + NVF_MEALS.map(function (m) { return nvcBtn(nvfName(m), "fres-" + m, m === (nvcCtx(d).meal || nvfLast(hm)) ? "" : "gh"); }).join("") + nvcBtn("Not mine", "fres-no", "gh") + '</div><p class="nvf-sm">Save it to which meal?</p></div>';
+      h += '<div class="nvf-res">' + nvfBreak(r) + '<p class="nvf-sm">How much of it did you eat? Shared table: only count your part.</p><div class="nvc-row">' + [[1, "All of it"], [0.5, "About half"], [0.25, "A little"]].map(function (x) { return nvcBtn(x[1], "fsh-" + x[0], (NVC.fsh || 1) === x[0] ? "" : "gh"); }).join("") + '</div><div class="nvc-row">' + NVF_MEALS.map(function (m) { return nvcBtn(nvfName(m), "fres-" + m, m === (nvcCtx(d).meal || nvfLast(hm)) ? "" : "gh"); }).join("") + nvcBtn("Not mine", "fres-no", "gh") + '</div><p class="nvf-sm">Save it to which meal?</p></div>';
     } else if (NVC.fbusy) h += '<p class="nvf-sm">Looking at your plate… about 15 seconds.</p>';
     else if (NVC.fadd) { var fm = NVC.fadd, sz = NVC.fsz || 2;
       h += '<form class="nvf-add" data-nvf-form><div class="nvc-row">' + NVF_MEALS.map(function (m) { return nvcBtn(nvfName(m), "fm-" + m, m === fm ? "" : "gh"); }).join("") + '</div>' +
@@ -15674,6 +15831,48 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a.indexOf("fres-") === 0) { var r = NVC.fres, m = a.slice(5); NVC.fres = null; var fsh = NVC.fsh || 1; NVC.fsh = 1;
       if (r && m !== "no") { nvfSave(m, { m: m, t: r.items.map(function (x) { return x.name; }).join(", ").slice(0, 80), kc: Math.round((r.kcal[0] + r.kcal[1]) / 2 * fsh / 10) * 10, pl: r.plate, how: "photo" }); toast(nvfName(m) + " saved. Nice work."); } }
     nvcPaint();
+  }
+  // PLATE BREAKDOWN (12-28 Yvonne: the photo "only gave the calories, it doesn't say what each food has"). Each food the AI names gets
+  // its own row: portion, what it mostly gives (from this on-device food list, or the server's own numbers when it sends them),
+  // and what that does for you. Then the plate balance: protein, carbs, veg/fruit, with one thing to add. Never "too much".
+  var NVFK = [
+    [/bubble tea|boba|soda|cola|juice|milk tea|sweet tea/i, "t", "Sugar", "a treat drink: water with it helps"],
+    [/chicken|turkey|duck/i, "p", "Protein", "builds and repairs muscle"], [/beef|steak|lamb|mutton|pork|ham|bacon|sausage|meatball/i, "p", "Protein + iron", "muscle and energy (iron carries oxygen)"],
+    [/fish|salmon|tuna|cod|sardine|mackerel|prawn|shrimp|seafood|squid|crab/i, "p", "Protein + omega-3", "muscle, heart and brain"], [/egg/i, "p", "Protein + vitamin D", "muscle and strong bones"],
+    [/tofu|tempeh|bean curd|edamame|soy/i, "p", "Plant protein + calcium", "muscle and bones"], [/bean|lentil|chickpea|dhal|dal\b|hummus/i, "p", "Protein + fibre", "muscle and steady energy"],
+    [/milk|yogurt|yoghurt|cheese|paneer/i, "d", "Calcium + protein", "strong bones while you grow"],
+    [/brown rice|oat|quinoa|wholemeal|whole wheat|whole-grain|wholegrain/i, "c", "Slow carbs + fibre", "energy that lasts"], [/rice|nasi|fried rice|congee|porridge|biryani/i, "c", "Carbs", "energy for your brain and muscles"],
+    [/noodle|pasta|spaghetti|ramen|udon|mee|kway teow|laksa|pho/i, "c", "Carbs", "energy for moving"], [/bread|toast|bun|bagel|roti|naan|chapati|tortilla|wrap|pita|sandwich|burger/i, "c", "Carbs", "quick energy"],
+    [/potato|sweet potato|corn|yam|taro/i, "c", "Carbs + vitamin C", "energy and a strong immune system"],
+    [/broccoli|kale|spinach|bok choy|kailan|choy|lettuce|cabbage|salad|greens|leaf|leaves|kangkung/i, "v", "Fibre + vitamins A, C, K", "healthy gut, skin and immune system"],
+    [/carrot|pumpkin|capsicum|pepper|tomato|cucumber|bean sprout|mushroom|eggplant|aubergine|zucchini|okra|onion|veg|vegetable/i, "v", "Fibre + vitamins", "healthy gut and skin"],
+    [/apple|banana|orange|mango|berry|berries|grape|kiwi|pear|papaya|watermelon|melon|pineapple|fruit/i, "f", "Fibre + vitamin C", "immune system and quick energy"],
+    [/avocado|nut|almond|peanut|cashew|seed|olive/i, "h", "Healthy fats", "brain, skin and feeling full"],
+    [/fries|chips|crisps|fried|nugget|tempura|curry puff|samosa/i, "t", "Energy + fat", "a fun food, fine sometimes"], [/cake|cookie|biscuit|donut|doughnut|ice cream|chocolate|candy|sweet|dessert|kuih/i, "t", "Sugar", "a treat, enjoy it slowly"],
+    [/water|plain tea|green tea/i, "w", "Water", "keeps you fresh and focused"]
+  ];
+  function nvfKnow(n) { var L = []; for (var i = 0; i < NVFK.length; i++) if (NVFK[i][0].test(n) && !(L.length && L[0][1] === "t" && NVFK[i][1] === "d")) L.push(NVFK[i]); return L; }
+  function nvfBreak(r) {
+    var items = r.items && r.items.length ? r.items : [{ name: "Your meal", portion: "" }], has = {}, off = !!S.fuelOff;
+    var rows = items.map(function (x) {
+      var K = nvfKnow(x.name || ""), k = K[0]; K.forEach(function (q) { has[q[1]] = 1; });
+      var nums = [], rg = function (v, u) { return Array.isArray(v) ? v[0] + (v[1] !== v[0] ? "-" + v[1] : "") + u : isFinite(+v) && v !== "" && v != null ? Math.round(+v) + u : ""; };
+      if (!off && x.kcal != null) nums.push(rg(x.kcal, " kcal")); if (x.protein != null) nums.push(rg(x.protein, " g protein")); if (x.carbs != null) nums.push(rg(x.carbs, " g carbs")); if (x.fat != null && !off) nums.push(rg(x.fat, " g fat"));
+      nums = nums.filter(Boolean);
+      var gives = x.gives ? esc(String(x.gives).slice(0, 80)) : K.length ? K.slice(0, 2).map(function (q) { return q[2] + ": " + q[3]; }).join(". ") : "";
+      return '<li class="nvfb-i"><div><b>' + esc(x.name) + '</b>' + (x.portion ? '<span class="nvfb-p">' + esc(x.portion) + '</span>' : "") + '</div>' + (gives ? '<p class="nvfb-g">' + gives + '</p>' : "") + (nums.length ? '<p class="nvfb-n">' + nums.join(" · ") + '</p>' : "") + '</li>';
+    }).join("");
+    var tot = [];
+    if (!off && r.kcal) tot.push("About " + r.kcal[0] + " to " + r.kcal[1] + " kcal");
+    if (r.protein) tot.push(r.protein[0] + " to " + r.protein[1] + " g protein");
+    if (r.carbs) tot.push(r.carbs[0] + " to " + r.carbs[1] + " g carbs");
+    if (r.fat && !off) tot.push(r.fat[0] + " to " + r.fat[1] + " g fat");
+    var bal = [["p", "Protein"], ["c", "Carbs"], ["v", "Veg or fruit"]].map(function (g) { var ok = has[g[0]] || (g[0] === "v" && has.f) || (g[0] === "p" && has.d); return '<span class="nvfb-b' + (ok ? " ok" : "") + '">' + (ok ? "✓ " : "+ ") + g[1] + '</span>'; }).join("");
+    var miss = !(has.v || has.f) ? "Add some veg or fruit next time, like cucumber, broccoli or an apple." : !(has.p || has.d) ? "Add some protein next time: an egg, tofu, chicken or milk." : !has.c ? "Add some rice, bread or noodles so you have energy for moving." : "";
+    return '<div class="lab">What\'s on your plate</div><ul class="nvfb">' + rows + '</ul>' +
+      '<div class="nvfb-bal">' + bal + '</div>' +
+      (tot.length ? '<p class="nvfb-t">' + tot.join(" · ") + '</p>' : "") +
+      '<p>' + (r.plate === "good" ? "Good plate!" : r.plate === "add" ? "Nice start." : "Not bad.") + (miss ? " " + miss : "") + (r.tip ? " " + esc(r.tip) : "") + '</p>';
   }
   function nvfPhoto(file) {
     if (!file) return; NVC.fbusy = true; NVC.fres = null; NVC.fadd = ""; nvcPaint();
@@ -15746,7 +15945,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       else { q = (nm ? nm + ", no" : "No") + " moves yet today. How's your body?"; a = '<div class="nvg-row">' + [["fresh", "Ready to move"], ["bit", "A bit sore"], ["very", "Very sore"], ["pain", "Something hurts"]].map(function (x) { return nvpcChip("sore", x[0], x[1], c.sore === x[0]); }).join("") + '</div>';
         if (c.sore) say = c.sore === "fresh" ? "Let's go! Your " + esc(d.wn) + " is below." : c.sore === "bit" ? "A bit sore is normal. Warm up well and go easy on that part." : c.sore === "very" ? "Then today is gentle: stretch and an easy walk. Your muscles grow while they heal." : "Pain is a stop sign. Skip moves that hurt and rest it. If it's sharp, swollen or still there in a few days, tell a parent and see a doctor."; }
     }
-    return '<div class="nvc-t w nvpc' + (say ? " ans" : "") + '"><div class="lab">Check in · ' + n + ' of 5' + (c.saved ? ' <span class="nvc-tag">Saved</span>' : "") + '</div><p class="nvpc-q">' + q + '</p>' + a + (say ? '<p class="nvg-said">' + say + '</p>' : "") + '</div>';
+    return '<div class="nvc-t w nvpc' + (say ? " ans" : "") + '"><div class="lab">' + n + ' of 5 parts checked in' + (c.saved ? ' <span class="nvc-tag">Saved</span>' : "") + '</div><p class="nvpc-q">' + q + '</p>' + a + (say ? '<p class="nvg-said">' + say + '</p>' : "") + '</div>';
   }
   function nvpcDo(a) {
     var p = a.split(":"), f = p[1], v = p[2];
@@ -15761,7 +15960,56 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (all && !c.saved && $("ciSave")) $("ciSave").click();
     nvcPaint();
   }
-  function nvcPanel(k, d) { return nvpcCard(k, d) + nvcPanel1(k, d); }
+  // TODAY'S FOCUS (12-28 Yvonne: every day one body area, and the coach says what it trains and what it wakes up)
+  var NVDF = {
+    legs: ["Legs day", "Thighs (front and back) and calves.", "Your biggest muscles, so your heart and energy switch on fast.", "Run faster, jump higher, climb stairs without getting tired."],
+    core: ["Core day", "Belly, sides and lower back.", "The deep tummy muscles that hold your spine like a belt.", "Better posture, less back pain, stronger kicks and throws."],
+    arms: ["Arms + chest day", "Chest, back of the arms and shoulders.", "Your pushing muscles.", "Push-ups, carrying your school bag, ball sports."],
+    glutes: ["Glutes + hips day", "Bum muscles and hips.", "Hip muscles that fall asleep when you sit all day at school.", "Stronger legs, safer knees, better balance."],
+    back: ["Back + posture day", "Upper back, lower back and the back of your shoulders.", "The muscles that pull your shoulders back after phone and desk time.", "Stand tall and feel less stiff."],
+    shoulders: ["Shoulders day", "Shoulders and upper back.", "The small muscles that keep your shoulders stable.", "Throwing, swimming and lifting things overhead."],
+    full: ["Full-body day", "Legs, arms, back and core together.", "Lots of muscles at once, so your heart works too.", "All-round strength and fitness."],
+    stretch: ["Stretch + recover day", "Hips, hamstrings, back and shoulders.", "Blood flow to tired muscles, so they heal faster.", "Feel loose, move better and sleep better."]
+  };
+  var NVDF_WEEK = ["stretch", "legs", "core", "arms", "glutes", "back", "full"]; // Sunday first
+  function nvdfPart(d) {
+    if (d.mode === "sick" || (d.rd && d.rd.lv === "pain")) return "";
+    if (d.td === "rest" || d.td === "easy" || (d.rd && d.rd.lv === "easy")) return "stretch";
+    if (d.td === "core") return "core";
+    if (d.td === "focus") { try { return coFocus(); } catch (e) {} }
+    if (d.td === "sweat") return "full";
+    return NVDF_WEEK[new Date().getDay()];
+  }
+  function nvdfCard(d) {
+    var k = nvdfPart(d), f = NVDF[k]; if (!f) return "";
+    var mv = k === "stretch" ? "" : (CO_MOVES[k] || []).slice(0, 4).join(", ");
+    return '<div class="nvc-t w nvdf"><div class="lab">Today\'s focus</div><div class="name">' + f[0] + '</div>' +
+      '<ul class="nvdf-l"><li><b>Trains</b><span>' + f[1] + '</span></li><li><b>Wakes up</b><span>' + f[2] + '</span></li><li><b>Helps you</b><span>' + f[3] + '</span></li>' + (mv ? '<li><b>Moves</b><span>' + mv + '</span></li>' : "") + '</ul>' +
+      nvcBtn(k === "stretch" ? "Gentle moves" : "Start " + f[0].replace(" day", "").toLowerCase() + " workout", k === "stretch" ? "easymv" : "dfgo:" + k, "gh", "play") + '</div>';
+  }
+  function nvcPanel(k, d) { return NVST_K.indexOf(k) < 0 ? nvpcCard(k, d) + nvcPanel1(k, d) : nvstWrap(k, d, nvpcCard(k, d), nvcPanel1(k, d)); }
+  // SIMPLE STEPS (12-26 Yvonne: "simple but easy to follow, with many stuff inside"): every part reads 1 Check in, 2 Do it now, 3 More inside, plus a tip of the day.
+  var NVST_K = ["move", "food", "water", "calm", "sleep"];
+  var NVST_TIP = {
+    move: [["Warm up first", "3 minutes of marching or arm circles gets your body ready and helps stop injuries."], ["Sore is normal, pain is not", "Muscles can feel sore 1 to 2 days after new moves. Sharp or swollen pain means stop and tell a parent."], ["Form before speed", "Slow, clean moves build more strength than fast, messy ones."], ["60 minutes counts all day", "Teens need about an hour of movement a day. Walking to school, sport and play all count."], ["Rest days build muscle", "Muscles grow while they rest. One or two easy days a week is part of the plan."], ["Sip water while you move", "A few sips between moves keeps your energy up."]],
+    water: [["Check your colour", "Pale yellow pee means you're drinking enough. Dark yellow means drink a glass now."], ["Easy times to drink", "One glass when you wake up, one with each meal and one after you move."], ["Hot day or sport?", "Drink more when it's hot or you sweat. Your body loses water fast."], ["Sweet drinks are not water", "Plain water, milk or water with fruit slices are best. Bubble tea and soda are treats."], ["Bring a bottle", "A bottle on your desk at school makes drinking easy without thinking."], ["Tired or a headache?", "Sometimes it's just thirst. Try a glass of water first."]],
+    food: [["Build a good plate", "Half veg, a palm of protein, a fist of rice or noodles. Works at home, school or a hawker stall."], ["Don't skip breakfast", "Even a banana and milk helps you focus in class."], ["Protein at every meal", "Egg, tofu, fish, chicken, beans or milk help muscles grow."], ["Treats are okay", "No food is banned. Enjoy treats slowly, and drink water with them."], ["Eat when you're hungry", "Growing bodies need enough food. Never skip meals to lose weight."], ["Colours matter", "Different coloured fruit and veg give you different vitamins."]],
+    calm: [["Name the feeling", "Saying \"I feel stressed\" out loud makes the feeling smaller."], ["Move to feel better", "A 10-minute walk can lift your mood for hours."], ["Talk to someone", "A friend, parent or teacher you trust can help carry a worry."], ["One thing at a time", "Feeling busy? Write 3 things down and start with the smallest."], ["Screens off before bed", "Worries feel bigger at night. A calm routine helps."], ["When it's a lot", "If you feel sad or worried most days for 2 weeks, tell a parent or doctor. You deserve help."]],
+    sleep: [["Same wake-up time", "Waking at the same time every day, even weekends, makes falling asleep easier."], ["Screens off 30 minutes", "Phone light tells your brain it's daytime. Put it away before bed."], ["Dark, cool and quiet", "A dark, cool room helps you fall asleep faster."], ["No caffeine after lunch", "Cola, coffee, energy drinks and some teas can keep you awake for hours."], ["Short naps only", "If you nap, keep it under 20 minutes and before 4 pm."], ["Your clock moves later", "Teens feel sleepy later at night. That's normal, so plan your bedtime early."]]
+  };
+  function nvstTip(k) { var L = NVST_TIP[k]; if (!L) return ""; var i = (Math.floor(Date.now() / 864e5) + NVST_K.indexOf(k) + (NVC.tip && NVC.tip[k] || 0)) % L.length, t = L[i];
+    return '<div class="nvc-t w nvst-tip"><div class="lab">Tip of the day · ' + (i + 1) + ' of ' + L.length + '</div><div class="name">' + t[0] + '</div><p>' + t[1] + '</p>' + nvcBtn("Another tip", "tip:" + k, "gh") + '</div>'; }
+  function nvstH(n, t, sub) { return '<div class="nvst"><b>' + n + '</b><span>' + t + '</span>' + (sub ? '<i>' + sub + '</i>' : "") + '</div>'; }
+  function nvstWrap(k, d, one, rest) {
+    var box = document.createElement("div"); box.innerHTML = rest;
+    var kids = Array.prototype.slice.call(box.children), two = [], i = 0;
+    while (i < kids.length && kids[i].classList.contains("nvc-mtip")) two.push(kids[i++]);
+    if (i < kids.length) two.push(kids[i++]);
+    while (i < kids.length && (!kids[i].classList.contains("w") || kids[i].classList.contains("nvdf"))) two.push(kids[i++]);
+    var three = kids.slice(i), html = function (L) { return L.map(function (e) { return e.outerHTML; }).join(""); };
+    var dn = nvpcDone(d.c)[k];
+    return nvstH(1, "Check in", dn ? "done" : "10 seconds") + one + nvstH(2, "Do it now", "") + html(two) + nvstH(3, "More inside", (three.length + 1) + " things") + html(three) + nvstTip(k);
+  }
   function nvcPanel1(k, d) {
     if (k === "mode") return Object.keys(NVM).map(function (m) { var on = d.mode === m; return '<button class="nvc-t' + (on ? " on" : "") + '" type="button" data-nvc-do="mode:' + m + '" aria-pressed="' + on + '"><div class="lab">' + (on ? "On now" : NVM[m][2] > 1 ? "For " + NVM[m][2] + " days" : m === "normal" ? "Usual plan" : "Just today") + '</div><div class="name">' + NVM[m][0] + '</div><p>' + NVM[m][1] + '</p></button>'; }).join("") +
       '<div class="nvc-t w"><div class="lab">How it works</div><p>Pick what kind of day it is. Your workout, food and sleep tips change to fit. Sick day and festival last today only; exam week and holiday last 7 days. This stays on your phone.</p></div>';
@@ -15786,7 +16034,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (k === "move") {
       var p = Math.min(100, Math.round(d.dn / d.g * 100)), easy = d.rd && (d.rd.lv === "easy" || d.rd.lv === "pain");
       return '<div class="nvc-t w dark"><div class="lab">Today\'s workout ' + tag(d.done.move) + '</div><div class="name">' + esc(d.wn) + '</div><p>' + (easy ? (d.rd.lv === "pain" ? "Rest the part that hurts. Only gentle moves that don't hurt." : "Easy day, because " + esc(d.rd.why) + ".") : d.dn + " of " + d.g + " minutes done.") + '</p><div class="nvc-bar"><s style="width:' + p + '%"></s></div><div class="nvc-row">' + (d.rd && d.rd.lv === "pain" ? nvcBtn("Rest + breathe", "calm", "", "wind") + nvcBtn("Gentle moves", "easymv", "gh") : easy ? nvcBtn("Gentle moves", "easymv", "", "play") + nvcBtn("Normal workout", "move", "gh") : nvcBtn(d.dn > 0 ? "Keep going" : "Start workout", "move", "", "play") + nvcBtn("Not feeling it?", "meh", "gh")) + '</div></div>' +
-        '<div class="nvc-t"><div class="lab">Streak</div><div class="val">' + d.st + '<small>' + (d.st === 1 ? "day" : "days") + '</small></div><p>Best ' + Math.max(S.best || 0, d.st) + '</p></div>' +
+        nvdfCard(d) + '<div class="nvc-t"><div class="lab">Streak</div><div class="val">' + d.st + '<small>' + (d.st === 1 ? "day" : "days") + '</small></div><p>Best ' + Math.max(S.best || 0, d.st) + '</p></div>' +
         '<div class="nvc-t"><div class="lab">This week</div>' + nvcWeek() + '<p>Days you moved.</p></div>';
     }
     if (k === "food") {
@@ -15832,13 +16080,13 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function nvcZoomHtml(k, d) {
     if (k === "all") k = "";
     var nm = k === "mode" ? "What kind of day?" : k === "week" ? "Your week" : k === "goals" ? "My goals" : k === "day" ? "My day" : k === "month" ? "Your month" : k === "measure" ? "How to measure" : k === "ideas" ? "Food ideas" : k === "progress" ? "Your progress" : k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
-    return '<div class="nvc-zh"><button class="nvc-back' + (k ? "" : " nvc-ph") + '" type="button" data-nvc-back>' + nvcI("back") + (k ? "Ring" : "Back") + '</button><h3>' + nm + '</h3></div><div class="nvc-bento">' + nvcPanel(k, d) + '</div>';
+    return '<div class="nvc-zh" data-part="' + (k || "all") + '"><button class="nvc-back' + (k ? "" : " nvc-ph") + '" type="button" data-nvc-back>' + nvcI("back") + (k ? "Ring" : "Back") + '</button><h3>' + nm + '</h3></div><div class="nvc-bento" data-part="' + (k || "all") + '">'  + nvcPanel(k, d) + '</div>';
   }
   function nvcBuild() {
     var el = document.createElement("section"); el.id = "nvc"; el.setAttribute("aria-label", "Your coach today");
     var nodes = NVC_P.map(function (x, i) { var a = (i / NVC_P.length) * 2 * Math.PI - Math.PI / 2, l = 50 + 46 * Math.cos(a), t = 50 + 46 * Math.sin(a);
       return '<button class="nvc-node" type="button" data-nvc="' + x[0] + '" style="left:' + l.toFixed(2) + '%;top:' + t.toFixed(2) + '%;--i:' + i + '" aria-label="' + x[1] + '">' + nvcI(x[2]) + '<em>' + x[1] + '</em></button>'; }).join("");
-    el.innerHTML = '<div class="nvc-wrap"><div class="nvc-left"><div class="nvc-who"><i></i>' + ((window.__nvMe && window.__nvMe().coach) ? esc(window.__nvMe().coach) + ", your coach" : "Your coach") + '<button class="nvc-mode" type="button" data-nvc-open="mode" id="nvcMode">Normal day</button><button class="nvc-re" type="button" data-nvc-replay>Replay</button></div><div class="nvb-row"><button class="nvb" id="nvcBud" type="button" data-nvc-do="outfit" aria-label="Pick your coach&#39;s outfit colour" aria-expanded="false"></button><p class="nvc-say" id="nvcSay" aria-live="polite"></p></div><div class="nvb-pick" id="nvbPick" hidden></div><div class="nvc-goc" id="nvcGoBox"></div>' +
+    el.innerHTML = '<div class="nvc-wrap"><div class="nvc-left"><div class="nvc-who"><i></i>' + ((window.__nvMe && window.__nvMe().coach) ? esc(window.__nvMe().coach) + ", your coach" : "Your coach") + '<button class="nvc-mode" type="button" data-nvc-open="mode" id="nvcMode">Normal day</button><button class="nvc-re" type="button" data-nvc-replay>Replay</button></div><div class="nvb-row"><button class="nvb" id="nvcBud" type="button" data-nvc-do="outfit" aria-label="Pick your coach&#39;s outfit colour" aria-expanded="false"></button><p class="nvc-say" id="nvcSay" aria-live="polite"></p></div><div class="nvb-pick" id="nvbPick" hidden></div><div class="nvc-goc" id="nvcGoBox"></div><form class="nvc-hchat" data-nvc-hchat><span class="nvc-hchat-i">' + nvcI("msg") + '</span><input id="nvcHQ" maxlength="300" autocomplete="off" placeholder="Chat with your coach..." aria-label="Chat with your coach"><button type="submit" aria-label="Send">' + nvcI("arrow") + '</button></form>' +
       '<div class="nvc-hud"><div class="nvc-ring" id="nvcRing"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#DDDDE3" stroke-width=".6"/><circle id="nvcArc" cx="50" cy="50" r="46" fill="none" stroke="#1C2024" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .6s cubic-bezier(.22,1,.36,1)"/></svg>' + nodes + '<button class="nvc-core" type="button" id="nvcCore" data-nvc-open="" aria-label="All of today"></button></div></div>' +
       '<p class="nvc-hint">Tap a part to open it. Hold and slide to peek.</p></div><div class="nvc-zoom" id="nvcZoom"></div></div>';
     return el;
@@ -15924,7 +16172,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var me = (window.__nvMe && window.__nvMe()) || {}, nm = me.name || (S.profile && S.profile.nick) || "", cn = me.coach || "", hr = new Date().getHours();
     var hi = (hr < 5 || hr >= 21 ? "Hey" : hr < 12 ? "Good morning" : hr < 18 ? "Hi" : "Good evening") + (nm ? ", " + esc(nm) : "") + "!";
     var bed = null; try { bed = nvgBed(); } catch (e) {}
-    var IT = { checkin: ["checkin", "Check in", "10 seconds"], move: ["move", d.td === "rest" ? "Rest + stretch" : "Move", d.td === "rest" ? "easy today" : d.wn], food: ["food", "Eat a good plate", d.mealDue ? "it's " + d.mealDue + " time" : "half veg, one protein"],
+    var IT = { checkin: ["checkin", "Check in", "10 seconds"], move: ["move", d.td === "rest" ? "Rest + stretch" : "Move", d.td === "rest" ? "easy today" : (function () { var f = NVDF[nvdfPart(d)]; return f ? f[0] : d.wn; })()], food: ["food", "Eat a good plate", d.mealDue ? "it's " + d.mealDue + " time" : "half veg, one protein"],
       water: ["water", "Drink water", d.cupG + " cups"], calm: ["calm", "One calm minute", "breathe"], sleep: ["sleep", "Sleep well", "8 to 10 hours"] };
     var hm = hr * 60 + new Date().getMinutes(), late = hr < 5 || (bed && bed.wm != null && hm >= bed.wm);
     if (d.done && d.done.sleep) IT.sleep = ["sleep", "Last night's sleep", "logged"];
@@ -15989,6 +16237,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   });
   document.addEventListener("pointerup", function (e) { if (!NVC.drag) return; var k = NVC.hot, mv = NVC.moved; NVC.drag = null; if (mv) { NVC.skipClick = Date.now(); nvcOpen(k, k ? document.querySelector('#nvcRing [data-nvc="' + k + '"]') : null); } else nvcHot(""); });
   document.addEventListener("pointercancel", function () { if (NVC.drag) { NVC.drag = null; nvcHot(""); } });
+  document.addEventListener("submit", function (e) { var h = e.target.closest && e.target.closest("[data-nvc-hchat]"); if (!h) return; e.preventDefault(); var hq = $("nvcHQ"), v = hq ? hq.value.trim() : ""; if (hq) hq.value = ""; nvcOpen("coach"); if (v.length >= 2) setTimeout(function () { var q = $("nvcQ"); if (q) q.value = v; nvcChat(v); }, 60); else setTimeout(function () { var q = $("nvcQ"); if (q) try { q.focus(); } catch (er) {} }, 60); });
   document.addEventListener("submit", function (e) { var f = e.target.closest && e.target.closest("[data-nvc-ask]"); if (!f) return; e.preventDefault(); nvcChat($("nvcQ").value); });
   // 12-25: talk to the coach (idea from 蚂蚁阿福). Uses the browser's own speech-to-text; the words then go the
   // same way as typed ones (serious-message check first, then shortcuts, then the AI).
@@ -16010,7 +16259,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function nvsStop() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} if (NVS.el) NVS.el.classList.remove("on"); NVS.el = null; }
   function nvsSay(t, btn) {
     var v = nvsVoice(t); if (!v) return; nvsStop();
-    var u = new SpeechSynthesisUtterance(nvsClean(t).slice(0, 1200)); u.voice = v; u.lang = v.lang; u.rate = 1.02;
+    var u = new SpeechSynthesisUtterance(nvsClean(t).slice(0, 1200)); u.nvOwn = 1; u.voice = v; u.lang = v.lang; u.rate = 1.02;
     if (btn) { NVS.el = btn; btn.classList.add("on"); }
     u.onend = u.onerror = function () { if (NVS.el) NVS.el.classList.remove("on"); NVS.el = null; };
     speechSynthesis.speak(u);
@@ -16157,6 +16406,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "move") { nvoOpen("plan"); var fl = document.querySelector('#moveGoal [data-mis="fill"]'); if (fl && fl.offsetHeight && !(S.days[todayKey()] && S.days[todayKey()].cards && S.days[todayKey()].cards.length) && /empty/i.test($("moveGoal").innerText)) fl.click(); }
     else if (a === "meh") hpOpen("meh");
     else if (a === "easymv") nvoOpen("easy");
+    else if (a.indexOf("dfgo:") === 0) { var dp = a.slice(5), bk = coBlock("focus", dp); CO_RUN = "focus"; startTimer(-1, { work: bk.work, rest: bk.rest, moves: bk.moves }, "__coach"); }
+    else if (a.indexOf("tip:") === 0) { NVC.tip = NVC.tip || {}; var tk2 = a.slice(4); NVC.tip[tk2] = (NVC.tip[tk2] || 0) + 1; nvcPaint(); }
     else if (a === "crave") hpOpen("crave");
     else if (a === "food") show("food");
     else if (a === "menu") { coMenuShift++; nvcPaint(); }
@@ -16360,6 +16611,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   window.__coNote = coNote;
   if ($("coBack")) $("coBack").addEventListener("click", function () { show("welcome"); });
   try { coHome(); } catch (e) {}
+  if ($("vQuiz") && !$("vQuiz").hidden) window.__nvh("quiz"); // page loaded again in the middle of the quiz: same look as before
 })();
 </script>
 
@@ -16371,23 +16623,29 @@ var story0=document.getElementById("nvStory"); if(!story0) return;
 function boot(story,PART,SIDE0){
 var L="var(--lime)";
 // scenes: img, words, optional day label, zoomTo (origin when zooming into phone before a screen scene), screen builder
-var S0=[
- {img:"01.jpg",vid:"day1",sq:1,day:"Day 1",w:"Hiding from the <em>mirror</em>."},
- {img:"02.jpg",walk:"bed",day:"Day 1, 9 pm",w:"Then her phone <em>buzzed</em>."},
- {scr:"lock",day:"Day 1, 9 pm",w:"Someone <em>gets</em> it."},
- {img:"04.jpg",vid:"curious",day:"Day 1",w:"<em>Curious</em>, she tapped it.",zoom:"57% 37%"},
+var S0=[ // 2026-12-25 storybook look (Yvonne): 3:4 pictures, a friend's link, one hard day, then months and a year
+ {img:"s3/img/day1.jpg",vid:"day1",day:"Day 1",w:"Hiding from the <em>mirror</em>."},
+ {img:"s3/img/school.jpg",zoom:"50% 45%",day:"Day 1, at school",w:"Her friend Amara <em>gets</em> it."},
+ {img:"s3/img/buzz.jpg",day:"Day 1, 9 pm",w:"Then her phone <em>buzzed</em>.",zoom:"46% 37%"},
+ {scr:"chat",day:"Day 1, 9 pm",w:"A friend who <em>gets</em> it."},
+ {scr:"hello",day:"Day 1",w:"<em>Curious</em>, she tapped it."},
  {scr:"quiz",day:"Day 1",w:"One minute about <em>her</em>."},
- {img:"06.jpg",walk:"plankout",len:2,hold:1.3,day:"Day 2",w:"Her first <em>plank</em>.",coach:1},
- {img:"07.jpg",vid:"squat",xw:["squatout",5,58],day:"Day 5",w:"Squats in the <em>sun</em>."},
- {img:"08.jpg",vid:"lunge",xw:["lungeout",5,58],day:"Day 9",w:"Rain outside. <em>Still going</em>."},
- {img:"09.jpg",vid:"jacks",day:"Day 14",w:"Jumping for <em>it</em>."},
+ {img:"s3/img/plank.jpg",vid:"plank",len:1.4,day:"Day 2",w:"Her first <em>plank</em>.",coach:1},
+ {img:"s3/img/squat.jpg",vid:"squat",day:"Day 5",w:"Squats in the <em>sun</em>."},
+ {img:"s3/img/lunge.jpg",vid:"lunge",day:"Day 9",w:"Rain outside. <em>Still going</em>."},
+ {img:"s3/img/tired.jpg",day:"Day 11",w:"So tired <em>today</em>.",zoom:"20% 55%"},
+ {scr:"easy",day:"Day 11",w:"An easy day still <em>counts</em>."},
+ {img:"s3/img/tired.jpg",vid:"tired",day:"Day 11",w:"Five easy minutes. <em>Done</em>."},
+ {img:"s3/img/jacks.jpg",vid:"jacks",day:"Day 14",w:"She kept <em>going</em>."},
  {scr:"done",day:"Day 14",w:"Every day <em>counts</em>."},
- {img:"11b.jpg",sq:1,day:"Day 18",w:"Dinner, <em>together</em>.",zoom:"52% 33%"},
+ {img:"s3/img/dinner.jpg",day:"Day 18",w:"Dinner, <em>together</em>.",zoom:"58% 60%"},
  {scr:"plate",day:"Day 18",w:"The <em>easy</em> plate."},
- {img:"13.jpg",day:"Day 30",w:"Standing <em>tall</em>."},
- {img:"14.jpg",xw:["topout",4,58],day:"Day 45",w:"The top she always <em>wanted</em>."},
- {img:"16.jpg",vid:"mirror",day:"Day 90",w:"Proud of who she <em>sees</em>.",zoom:"28% 40%"},
- {scr:"win",dive:1,day:"Day 90",w:"You <em>did it</em>."}
+ {img:"s3/img/badminton.jpg",vid:"badminton",day:"Month 3",w:"Stronger every <em>day</em>."},
+ {img:"s3/img/top.jpg",day:"Month 5",w:"The top she always <em>wanted</em>."},
+ {img:"s3/img/gym.jpg",vid:"gym",day:"Month 8",w:"Moving is <em>hers</em> now."},
+ {img:"s3/img/mirror.jpg",vid:"mirror",day:"1 year later",w:"Proud of who she <em>sees</em>."},
+ {img:"s3/img/share.jpg",day:"1 year later",w:"Now she passes it <em>on</em>."},
+ {scr:"win",dive:1,day:"1 year later",w:"You <em>did it</em>."}
 ];
 var S=S0.slice(PART[0],PART[1]), SIDE=SIDE0.split(""), VN=61, pop=story.querySelector(".nvs-pop"), N=S.length, frame=story.querySelector(".nvs-frame"), words=story.querySelector(".nvs-words"), bar=story.querySelector(".nvs-bar");
 var LEN=S.map(function(s){return s.len||1}),CUM=[0];LEN.forEach(function(l,i){CUM.push(CUM[i]+l)});var TOT=CUM[N];
@@ -16396,7 +16654,7 @@ story.style.height=(TOT*110+60-(S[N-1].dive?40:0))+"vh";
 function wrap(h){return h.split(/(<em>.*?<\/em>[.,!?]?|\s+)/).filter(function(x){return x&&x.trim()}).map(function(x,i){return '<span style="transition-delay:'+(i*60)+'ms">'+x+'</span>'}).join(' ')}
 var tapCount=0;
 function phoneScreen(kind){
-  var h='<div class="nvs-pic nvs-phone"><img class="nvs-ph" src="story/img/phone.jpg" alt=""><div class="nvs-scr"><div class="nvs-pill"></div><div class="nvs-sb"><span>9:41</span><span>5G ▮</span></div>';
+  var h='<div class="nvs-pic nvs-phone"><img class="nvs-ph" src="story/s3/img/phone.jpg" alt=""><div class="nvs-scr"><div class="nvs-pill"></div><div class="nvs-sb"><span>9:41</span><span>5G ▮</span></div>';
   if(kind==="lock"){h+='<div class="nvs-pg nvs-lock nvs-on" style="transform:none"><div class="nvs-t">9:41</div><div class="nvs-d">Monday, 6 January</div>'+
    '<div class="nvs-note" data-s=".1" style="top:22%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Avoiding the mirror lately? You\'re not the only one.</p></div></div>'+
    '<div class="nvs-note" data-s=".22" style="top:33%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Clothes you love still on the hanger? Let\'s change that.</p></div></div>'+
@@ -16405,10 +16663,23 @@ function phoneScreen(kind){
    '<div class="nvs-note" data-s=".58" style="top:68%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Not hungry, just craving? That\'s normal. Let\'s get through it together.</p></div></div>'+
    '<div class="nvs-note" data-s=".72" style="top:81%"><div class="nvs-ico">'+bolt()+'</div><div style="flex:1"><b>NOVAMO <small>now</small></b><p>Start with 1 minute. No judging, just you.</p></div></div>'+'</div>';}
   // REAL app screens (2026-12-23, Yvonne): captured from the real Novamo quiz and workout timer, not drawings
+  if(kind==="chat"){h+='<div class="nvs-pg nvs-on nvs-chat" style="transform:none"><div class="nvs-ch"><i>A</i><b>Amara</b></div>'+
+   '<div class="nvs-bub" data-on=".08">hey! how was your day?</div>'+
+   '<div class="nvs-bub" data-on=".2">this app helped me so much. it\'s like a coach that never judges you</div>'+
+   '<div class="nvs-bub nvs-link" data-on=".34" data-tap=".86"><div class="nvs-ico">'+bolt()+'</div><div><b>Novamo</b><small>Your free coach. Start with 1 minute.</small></div></div>'+
+   '<div class="nvs-bub" data-on=".46">try it? we can do it together</div>'+
+   '<div class="nvs-bub nvs-me" data-on=".64">ok... I\'ll look</div><div class="nvs-tap"></div></div>';}
+  if(kind==="hello"){h+='<div class="nvs-pg nvs-on nvs-hello" style="transform:none"><div class="nvs-k">Novamo</div><h3>Hi. <em>No judging</em>, just you.</h3>'+
+   [["Avoiding the mirror lately? You\'re not the only one.",".12"],["Clothes you love still on the hanger? Let\'s change that.",".26"],["Comparing yourself to everyone online? You only need to beat yesterday.",".4"],["Start with 1 minute. You can do this.",".54"]].map(function(r){return '<div class="nvs-row nvs-hl" data-on="'+r[1]+'">'+r[0]+'</div>'}).join("")+
+   '<span class="nvs-btn" data-on=".66" data-tap=".84">Let\'s start</span><div class="nvs-tap"></div></div>';}
+  // the real coach card words (hpOpen "Don't feel like moving?", 2026-12-25)
+  if(kind==="easy"){h+='<div class="nvs-pg nvs-on" style="transform:none"><div class="nvs-k">Your coach</div><h3>Don\'t feel like <em>moving</em>?</h3><p class="nvs-p">That happens to everyone. What\'s stopping you?</p><div style="margin-top:4cqi">'+
+   [["I\'m tired",.3],["It\'s boring",0],["No time",0],["Something hurts",0],["I just can\'t start",0]].map(function(c){return '<span class="nvs-chip" data-sel="'+c[1]+'"'+(c[1]?' data-tap="'+c[1]+'"':'')+'>'+c[0]+'</span>'}).join("")+'</div>'+
+   '<p class="nvs-p nvs-row" data-on=".42" style="border:0">Easy day, then. Gentle moves still count for your streak.</p><span class="nvs-btn nvs-row" data-on=".52" data-tap=".78" style="display:block">Start my easy day</span><div class="nvs-tap"></div></div>';}
   if(kind==="quiz"){h+=["q0","q2","q3","q6"].map(function(n,i){return '<div class="nvs-pg nvs-app" data-a="'+(i*.25)+'" data-b="'+(i===3?1.01:(i+1)*.25)+'"><img src="story/img/app/'+n+'.webp" alt=""></div>'}).join("");}
   if(kind==="done"){h+=[0,1,2,3,4,5].map(function(n){return '<div class="nvs-pg nvs-app" data-a="'+(n*.16)+'" data-b="'+(n===5?1.01:(n+1)*.16)+'"><img src="story/img/app/t'+n+'.webp" alt=""></div>'}).join("");}
-  if(kind==="plate"){h+='<div class="nvs-pg nvs-on" style="transform:none"><div class="nvs-k">Food</div><h3>The easy <em>plate</em></h3><div class="nvs-plate" style="background-image:url(story/img/plate.jpg)"></div>'+'<div style="margin-top:3cqi">'+[["Half: veggies","done"],["A quarter: protein","done"],["A quarter: rice","done"],["Treats are still fine","yes"]].map(function(r,i){return '<div class="nvs-row" data-on="'+(.2+i*.14)+'">'+r[0]+'<span>'+r[1]+'</span></div>'}).join("")+'</div></div>';}
-  if(kind==="win"){h+='<div class="nvs-pg nvs-on" style="transform:none;text-align:center;padding-top:26cqi"><div class="nvs-conf">'+confetti()+'</div><div class="nvs-k">Day 90</div><h3 style="font-size:13cqi">You did <em>it</em>.</h3><p style="margin-top:5cqi;font:600 4.6cqi/1.4 Archivo,Inter,Arial,sans-serif">You changed so much.<br>Look how far you came.</p><div class="nvs-stat"><div><b class="nvs-cnt" data-to="72">0</b><span>WORKOUTS</span></div><div><b class="nvs-cnt" data-to="90">0</b><span>DAYS</span></div></div><span class="nvs-btn">See my journey</span></div>';}
+  if(kind==="plate"){h+='<div class="nvs-pg nvs-on" style="transform:none"><div class="nvs-k">Food</div><h3>The easy <em>plate</em></h3><div class="nvs-plate" style="background-image:url(story/s3/img/plate.jpg)"></div>'+'<div style="margin-top:3cqi">'+[["Half: salad, broccoli, carrot","done"],["A quarter: grilled chicken","done"],["A quarter: mixed rice","done"],["Treats are still fine","yes"]].map(function(r,i){return '<div class="nvs-row" data-on="'+(.2+i*.14)+'">'+r[0]+'<span>'+r[1]+'</span></div>'}).join("")+'</div></div>';}
+  if(kind==="win"){h+='<div class="nvs-pg nvs-on" style="transform:none;text-align:center;padding-top:26cqi"><div class="nvs-conf">'+confetti()+'</div><div class="nvs-k">1 year later</div><h3 style="font-size:13cqi">You did <em>it</em>.</h3><p style="margin-top:5cqi;font:600 4.6cqi/1.4 Archivo,Inter,Arial,sans-serif">You changed so much.<br>Look how far you came.</p><div class="nvs-stat"><div><b class="nvs-cnt" data-to="186">0</b><span>WORKOUTS</span></div><div><b class="nvs-cnt" data-to="365">0</b><span>DAYS</span></div></div><span class="nvs-btn">See my journey</span></div>';}
   return h+'</div></div>';
 }
 function col(a,k){return '<div class="nvs-col"><div data-col="'+k+'">'+a.map(function(x){return '<span>'+x+'</span>'}).join("")+'</div></div>'}
@@ -16418,11 +16689,11 @@ S.forEach(function(s,i){
   var d=document.createElement("div");d.className="nvs-sc";d.style.zIndex=i+1;
   if(s.scr) d.innerHTML=phoneScreen(s.scr);
   else if(s.sq) d.innerHTML='<div class="nvs-pic nvs-full"><img src="story/img/'+s.img+'" alt=""></div>';
-  else d.innerHTML='<div class="nvs-pic"><img class="nvs-ph" src="story/img/'+s.img+'" alt=""></div>';
-  if(s.coach) d.innerHTML+='<div class="nvs-coach"><svg class="nvs-cr" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(28,32,36,.15)" stroke-width="4"/><circle class="nvs-cc" cx="18" cy="18" r="15" fill="none" stroke="#1C2024" stroke-width="4" stroke-dasharray="94" stroke-dashoffset="94" transform="rotate(-90 18 18)"/></svg><div><small>NOVAMO COACH</small>Plank <span class="nvs-ct">0:30</span></div></div>';
-  d.insertAdjacentHTML('afterbegin','<div class="nvs-wash" style="background-image:url(story/img/'+(s.img||'phone.jpg')+')"></div>');
+  else d.innerHTML='<div class="nvs-pic"><img class="nvs-ph" src="story/'+s.img+'" alt=""></div>';
+  if(s.coach) d.innerHTML+='<div class="nvs-coach"><svg class="nvs-cr" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(28,32,36,.15)" stroke-width="4"/><circle class="nvs-cc" cx="18" cy="18" r="15" fill="none" stroke="#1C2024" stroke-width="4" stroke-dasharray="94" stroke-dashoffset="94" transform="rotate(-90 18 18)"/></svg><div><small>NOVAMO COACH · CAMERA ON</small>Plank <span class="nvs-ct">0:30</span><em class="nvs-cf"></em></div></div><div class="nvs-fx" aria-hidden="true"><i></i>Hips a little higher</div>';
+  d.insertAdjacentHTML('afterbegin','<div class="nvs-wash" style="background-image:url(story/'+(s.img||'s3/img/phone.jpg')+')"></div>');
   frame.appendChild(d); s.el=d; s.pic=d.querySelector(".nvs-pic");
-  if(s.vid||s.walk){var o=s.pic.querySelector("img"),cv=document.createElement("canvas");cv.width=450;cv.height=800;cv.className="nvs-ph";s.cx=cv.getContext("2d");s.pic.appendChild(cv);s.vimg=o;s.vf=[];s.fu=[];s.fr=[];[s.vid,s.walk].forEach(function(nm,ci){if(!nm)return;var b=s.fu.length,n=ci===0&&s.vcut?s.vcut:VN;for(var j=0;j<(s.hold>1?1:8);j++)s.fu.push("story/vid/"+nm+"/s"+j+".webp");for(var f=0;f<n;f++)s.fr.push([b+(f>>3),f&7])});s.vi=-1;o.onload=function(){};}
+  if(s.vid||s.walk){var o=s.pic.querySelector("img"),cv=document.createElement("canvas");cv.width=450;cv.height=600;cv.className="nvs-ph";s.cx=cv.getContext("2d");s.pic.appendChild(cv);s.vimg=o;s.vf=[];s.fu=[];s.fr=[];[s.vid,s.walk].forEach(function(nm,ci){if(!nm)return;var b=s.fu.length,n=ci===0&&s.vcut?s.vcut:VN;for(var j=0;j<(s.hold>1?1:8);j++)s.fu.push("story/s3/vid/"+nm+"/s"+j+".webp");for(var f=0;f<n;f++)s.fr.push([b+(f>>3),f&7])});s.vi=-1;o.onload=function(){};}
   if(s.cut){var c=document.createElement("div");c.className="nvs-cw";var b=s.cut;c.innerHTML='<img src="story/cut/'+s.img.replace('.jpg','.webp')+'" alt="" style="left:'+(b[0]/9)+'%;top:'+(b[1]/16.03)+'%;width:'+((b[2]-b[0])/9)+'%;height:'+((b[3]-b[1])/16.03)+'%">';pop.appendChild(c);s.cw=c;s.ci=c.firstChild}
   // BIG WALK (2026-12-24, Yvonne): when her frame changes side, she is cut out of the clip, big, and walks across the whole screen to the next frame; her old room empties behind her
   if(s.xw&&!s.cx){var o2=s.pic.querySelector("img"),cv2=document.createElement("canvas");cv2.width=450;cv2.height=800;cv2.className="nvs-ph";s.cx=cv2.getContext("2d");s.pic.appendChild(cv2);s.vimg=o2}
@@ -16438,13 +16709,16 @@ function sndWake(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioCont
 sndWake();["pointerdown","touchstart","keydown"].forEach(function(ev){document.addEventListener(ev,sndWake,{passive:true,capture:true})});
 // auto-play: inside the story, when the visitor stops scrolling for a moment it keeps playing down by itself (about 4.5 s a scene); any touch, wheel or key hands control back
 (function(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  var idle=performance.now(),last=0,acc=0;function hand(){idle=performance.now()}
+  var idle=performance.now(),last=0,acc=0,go=0;function hand(){idle=performance.now();go=0}
+  var pb=document.getElementById("nvsPlay");if(pb)pb.addEventListener("click",function(){setTimeout(function(){go=1;idle=0},0)});
   ["wheel","touchstart","touchmove","pointerdown","keydown"].forEach(function(ev){addEventListener(ev,hand,{passive:true})});
   function step(now){requestAnimationFrame(step);var dt=Math.min(50,now-(last||now));last=now;
     if(document.hidden||document.body.classList.contains("member"))return;
     var r=story.getBoundingClientRect(),vh=innerHeight;
+    if(now-idle<(go?0:1200))return;
+    if(r.top>2&&r.top<(go?vh*20:vh*.45)&&r.bottom>vh){var g=Math.max(1,Math.min(r.top,dt*r.top/260));scrollTo({top:scrollY+g,behavior:"instant"});return} // glide into the story
     if(r.top>2||r.bottom<vh*1.02)return; // only while the story fills the screen
-    if(now-idle<1400)return;
+    go=0;
     acc+=dt*(vh*1.1)/4500; if(acc<1)return; var d=Math.floor(acc);acc-=d;
     scrollTo({top:scrollY+d,behavior:"instant"})}
   requestAnimationFrame(step)})();
@@ -16456,7 +16730,7 @@ function buzz(){try{if(navigator.vibrate)navigator.vibrate([170,90,170])}catch(e
 function cl(x){return x<0?0:x>1?1:x}
 function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
 var cur=0,target=0,last=-1,lastTap=-1;
-function fit(){var w=frame.clientWidth,h=frame.clientHeight,r=1536/2736,pw,ph;if(innerWidth>760){ph=(h-72)*.9;pw=ph*r}else if(w/h>r){pw=w*1.06;ph=pw/r}else{ph=h*1.06;pw=ph*r}frame.style.setProperty('--pw',pw+'px');frame.style.setProperty('--ph',ph+'px');var fr=frame.getBoundingClientRect(),st=frame.parentNode.getBoundingClientRect();pop.style.left=(fr.left-st.left)+'px';pop.style.top=(fr.top-st.top)+'px';pop.style.width=fr.width+'px';pop.style.height=fr.height+'px';pop.style.setProperty('--pw',pw+'px');pop.style.setProperty('--ph',ph+'px')}
+function fit(){var w=frame.clientWidth,h=frame.clientHeight,r=3/4,pw,ph;if(innerWidth>760){ph=(h-72)*.9;pw=ph*r}else if(w/h>r){pw=w*1.06;ph=pw/r}else{ph=h*1.06;pw=ph*r}frame.style.setProperty('--pw',pw+'px');frame.style.setProperty('--ph',ph+'px');var fr=frame.getBoundingClientRect(),st=frame.parentNode.getBoundingClientRect();pop.style.left=(fr.left-st.left)+'px';pop.style.top=(fr.top-st.top)+'px';pop.style.width=fr.width+'px';pop.style.height=fr.height+'px';pop.style.setProperty('--pw',pw+'px');pop.style.setProperty('--ph',ph+'px')}
 function measure(){fit();var r=story.getBoundingClientRect();var vh=innerHeight;var total=story.offsetHeight-vh;target=toP(cl(-r.top/total)*TOT)}
 addEventListener("scroll",measure,{passive:true});addEventListener("resize",measure);
 function tick(){
@@ -16506,7 +16780,8 @@ function tick(){
     else if(s.vf&&s.vf.length){var vi;if(s.hold&&t<s.hold){var hp=(Math.max(0,t)*14)%2;vi=Math.round(hp<1?hp:2-hp)}else vi=Math.round(cl((t-(s.hold||-.12))/((s.walk?1.07:s.zoom?.74:1.2)-(s.hold||-.12)-(s.hold?.12:0)))*(s.fr.length-1));if(vi!==s.vi){var fq=s.fr[vi],fi=s.vf[fq[0]];if(fi.complete&&fi.naturalWidth){s.vi=vi;var fw=fi.naturalWidth/8,fh=fi.naturalHeight,c2=s.cx.canvas;if(c2.width!==fw){c2.width=fw;c2.height=fh}s.cx.drawImage(fi,fq[1]*fw,0,fw,fh,0,0,fw,fh);if(s.vimg.parentNode)s.vimg.remove()}}}
     s.bar.style.width=(cl(t)*100)+"%";
     if(s.wel.classList.contains("nvs-on")!==(k===act))s.wel.classList.toggle("nvs-on",k===act);
-    if(s.coach){var c=s.el.querySelector(".nvs-coach");var he=s.hold||.95;c.classList.toggle("nvs-on",lt>.1&&lt<he+.04);var q=cl((lt-.12)/(he-.14));c.querySelector(".nvs-cc").style.strokeDashoffset=94-94*q;c.querySelector(".nvs-ct").textContent="0:"+String(Math.max(0,Math.round(30-30*q))).padStart(2,"0")}
+    if(s.coach){var c=s.el.querySelector(".nvs-coach"),fx=s.el.querySelector(".nvs-fx"),END=.46;var vq=(s.vi>=0&&s.fr&&s.fr.length)?s.vi:-1,q=vq<0?cl((lt-.1)/(END-.1)):cl((vq-4)/30),fixing=vq<0?lt<.2:vq<14;c.classList.toggle("nvs-on",lt>.08&&(vq<0?lt<END+.12:vq<54));c.querySelector(".nvs-cc").style.strokeDashoffset=94-94*q;c.querySelector(".nvs-ct").textContent=q>=1?"Done!":"0:"+String(Math.max(0,Math.round(30-30*q))).padStart(2,"0");
+      c.querySelector(".nvs-cf").textContent=fixing&&q<1?"I see your hips dropping.":q<1?"Better! Back straight. Hold it.":"30 seconds. Rest now.";if(fx)fx.classList.toggle("nvs-on",lt>.1&&fixing&&q<1)} // 2026-12-25: the clock stops when she drops to the mat (clip ~2.2 s); the camera coach spots her hips and she fixes them
     if(s.scr&&k===act||s.scr&&Math.abs(t-.5)<.8) screenStep(s,lt);
   });
   requestAnimationFrame(tick);
@@ -16530,24 +16805,25 @@ function screenStep(s,t){
 measure();requestAnimationFrame(tick);
 }
 // the story is told in 4 parts, with the page's own parts in between at their moment (2026-12-23, Yvonne)
-[["nvStory",[0,6],"RRRLLR"],["nvStoryB",[6,10],"LRLL"],["nvStoryC",[10,12],"RR"],["nvStoryD",[12,16],"LRLL"]].forEach(function(c){var el=document.getElementById(c[0]);if(!el)return;
+[["nvStory",[0,22],"RLRRRRLRLRRRLLRRLRLRLL"]] /* one story, nothing in between (2026-12-25, Yvonne: "the story should just be the story") */.forEach(function(c){var el=document.getElementById(c[0]);if(!el)return;
   if("IntersectionObserver" in window){var o=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){o.disconnect();boot(el,c[1],c[2])}},{rootMargin:"150% 0px"});o.observe(el)}else boot(el,c[1],c[2])});
 
 // ONE FRAME FOR THE WHOLE PAGE (idea 1, 2026-12-22): outside the story, her frame stays beside the page (laptop: right side; phone: small window)
 // and scroll-plays the clip that fits the part you're reading. Uses only the clips the story already has.
 (function(){
+  return; // 2026-12-25 Yvonne: page parts stay as they were, no clips beside them; the story is only the story
   var W=document.getElementById("vWelcome"); if(!W) return;
-  var MAP=[["#blLib .bll-bento","squat","Day 5","Squats in the sun"],["#blLib .bll-coach","curious","Day 1","Curious, she tapped it"],[".bll-trust","@11b.jpg","Day 18","Dinner, together"],
-    ["#vWelcome>.home-hero","plankout","Day 2","Her first plank"],["#blEnd","day1","Day 1","Now it's yours"],["#vWelcome>.calc","jacks","Day 14","Jumping for it"],
-    ["#vWelcome>.why3","@13.jpg","Day 30","Standing tall"],["#vWelcome>.why-all","@13.jpg","Day 30","Standing tall"],["#vWelcome>.inv","@11b.jpg","Day 18","Dinner, together"],["#vWelcome>#waitlist","@11b.jpg","Day 18","Dinner, together"],["#vWelcome>.faq","mirror","Day 90","Proud of who she sees"]];
+  var MAP=[["#blLib .bll-bento","squat","Day 5","Squats in the sun"],["#blLib .bll-coach","tired","Day 11","An easy day still counts"],[".bll-trust","@dinner.jpg","Day 18","Dinner, together"],
+    ["#vWelcome>.home-hero","plank","Day 2","Her first plank"],["#blEnd","day1","Day 1","Now it's yours"],["#vWelcome>.calc","jacks","Day 14","She kept going"],
+    ["#vWelcome>.why3","badminton","Month 3","Stronger every day"],["#vWelcome>.why-all","gym","Month 8","Moving is hers now"],["#vWelcome>.inv","@share.jpg","1 year later","Now she passes it on"],["#vWelcome>#waitlist","@share.jpg","1 year later","Now she passes it on"],["#vWelcome>.faq","mirror","1 year later","Proud of who she sees"]];
   var SIDES="RRRLRLLLRRL";
   var pin=document.createElement("div");pin.id="nvPin";pin.setAttribute("aria-hidden","true");document.body.appendChild(pin);
   var layers={},cap=document.createElement("div");cap.className="nvp-cap";
   function layer(src){if(layers[src])return layers[src];var d=document.createElement("div");d.className="nvp-l";var L={el:d,src:src,vf:null,vi:-1};
-    if(src[0]==="@"){var im=new Image();im.src="story/img/"+src.slice(1);d.appendChild(im);L.pic=im}
-    else{var po=new Image();po.src="story/img/"+({squat:"07",curious:"04",lunge:"08",plankout:"06",day1:"01",jacks:"09",mirror:"16"})[src]+".jpg";d.appendChild(po);var cv=document.createElement("canvas");cv.width=450;cv.height=800;d.appendChild(cv);L.cx=cv.getContext("2d");L.pic=cv;L.poster=po}
+    if(src[0]==="@"){var im=new Image();im.src="story/s3/img/"+src.slice(1);d.appendChild(im);L.pic=im}
+    else{var po=new Image();po.src="story/s3/img/"+src+".jpg";d.appendChild(po);var cv=document.createElement("canvas");cv.width=450;cv.height=600;d.appendChild(cv);L.cx=cv.getContext("2d");L.pic=cv;L.poster=po}
     pin.insertBefore(d,pin.firstChild);layers[src]=L;return L}
-  function load(L){if(L.vf||!L.cx)return;L.vf=[];for(var j=0;j<8;j++){var im=new Image();im.decoding="async";im.src="story/vid/"+L.src+"/s"+j+".webp";L.vf.push(im)}}
+  function load(L){if(L.vf||!L.cx)return;L.vf=[];for(var j=0;j<8;j++){var im=new Image();im.decoding="async";im.src="story/s3/vid/"+L.src+"/s"+j+".webp";L.vf.push(im)}}
   pin.insertAdjacentHTML("beforeend",'<div class="nvp-gr"></div>');pin.appendChild(cap);
   var cur=null,items=[],lastCap="";
   function collect(){items=MAP.map(function(m,i){var el=document.querySelector(m[0]),sd=SIDES[i];if(el){el.classList.add(sd==="L"?"nvp-sl":"nvp-sr");var h=el.previousElementSibling;if(h&&h.classList.contains("sec-head"))h.classList.add(sd==="L"?"nvp-sl":"nvp-sr")}return {el:el,src:m[1],day:m[2],w:m[3],side:sd}}).filter(function(x){return x.el&&x.el.offsetParent})}
@@ -16766,4 +17042,92 @@ measure();requestAnimationFrame(tick);
   read(); draw(0);
 })();
 </script>
+<style id="nvEnergy">
+/* 12-26 Yvonne: "Energy" look from her W Shanghai photos: neon orange + red glass with LIME kept for buttons and the brand, bold sporty type, makes you want to move */
+body.nvf { --nk: #121212; --en1: #FF8A00; --en2: #FF2D55; --eng: linear-gradient(120deg, #FFB000 0%, #FF6A13 45%, #FF2D55 100%); }
+html:has(body.nvf), html body.nvf { background: radial-gradient(60vw 50vh at 100% 0%, rgba(255,106,19,.30), transparent 70%), radial-gradient(50vw 50vh at 0% 100%, rgba(255,45,85,.22), transparent 70%), linear-gradient(180deg, #FFF7F0, #FFEFE4) fixed !important; }
+html body.nvf::before { background: transparent !important; }
+body.nvf header.top { background: rgba(255,248,242,.6) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-color: rgba(255,106,19,.18) !important; }
+html body.nvf #nvc, html body.nvf .nvh { background: rgba(255,255,255,.55) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 0 0 1px rgba(255,255,255,.9), 0 30px 60px -30px rgba(255,70,20,.45) !important; border-color: transparent !important; }
+body.nvf #nvc .nvc-wrap, body.nvf #nvc .nvc-left, body.nvf #nvc .nvc-zoom { background: transparent !important; }
+body.nvf #nvc .nvc-t { background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 0 0 1px rgba(255,140,80,.22), 0 14px 30px -22px rgba(255,70,20,.55); border-radius: 22px; }
+body.nvf #nvc .nvc-t.dark { background: #121212; box-shadow: 0 0 0 1px rgba(255,106,19,.5), 0 18px 40px -18px rgba(255,60,20,.7); }
+body.nvf #nvc .nvc-t.dark .name { color: #FF8A3D !important; }
+body.nvf #nvc .nvc-t.lime { background: linear-gradient(135deg, rgba(255,176,0,.95), rgba(255,106,19,.95) 55%, rgba(255,45,85,.92)) !important; color: #fff !important; }
+body.nvf #nvc .nvc-t.lime :is(.lab, p, .name, b, span) { color: #fff !important; }
+body.nvf .nvc-btn, body.nvf .nvh2 .nvc-btn { background: #D4FF3A !important; color: #121212 !important; border: 0 !important; letter-spacing: .01em; font-style: italic; font-weight: 900 !important; box-shadow: 0 0 0 2px #121212, 6px 6px 0 0 #FF5A1F; }
+body.nvf .nvc-btn.gh, body.nvf .nvh2 .nvc-btn.gh { background: rgba(255,255,255,.85) !important; color: #121212 !important; box-shadow: 0 0 0 2px #121212 !important; }
+body.nvf #nvc .nvc-t.dark .nvc-btn.gh { background: transparent !important; color: #fff !important; box-shadow: 0 0 0 2px rgba(255,255,255,.7) !important; }
+body.nvf #nvc :is(h3, .nvc-zh h3), body.nvf #nvc .nvc-all h3, body.nvf .nvh2-t { font-style: italic; letter-spacing: -.01em; }
+body.nvf #nvc mark, body.nvf .nvh2 mark { background: linear-gradient(transparent 55%, rgba(255,106,19,.45) 55%) !important; color: inherit; }
+body.nvf #nvcRing .nvc-node.next { background: var(--eng) !important; color: #fff !important; box-shadow: 0 0 22px rgba(255,80,20,.7) !important; }
+body.nvf #nvcRing .nvc-node.done { background: #D4FF3A !important; }
+body.nvf #nvcRing .nvc-node.next::after { box-shadow: 0 0 0 2px #FF5A1F; opacity: .6; }
+body.nvf #nvc .nvc-bar s, body.nvf #nvc .nvc-prog s { background: var(--eng) !important; }
+body.nvf #nvc .nvst b { background: var(--eng); color: #fff; }
+body.nvf #nvc .nvg-chip.on, body.nvf #nvc [data-nvc-do^="pc:"][aria-pressed="true"] { background: #121212 !important; color: #fff !important; }
+html body.nvf .nvc-intro.nvh2 { background: radial-gradient(70vw 60vh at 85% 10%, rgba(255,106,19,.35), transparent 70%), radial-gradient(60vw 60vh at 10% 95%, rgba(255,45,85,.28), transparent 70%), rgba(255,246,238,.9) !important; }
+body.nvf .nvh2-l li { background: rgba(255,255,255,.75) !important; box-shadow: 0 0 0 1px rgba(255,106,19,.25); }
+body.nvf .nvh2-l li i { background: #121212 !important; color: #D4FF3A !important; }
+body.nvf #nvc .nvc-t.dark .nvc-btn:not(.gh) { box-shadow: 0 0 18px rgba(212,255,58,.35); }
+body.nvf #nvc .nvc-t.lime .nvc-btn:not(.gh) { box-shadow: 0 0 0 2px #121212; }
+body.nvf #nvc .nvc-coach .nvb-svg, body.nvf #nvc .nvc-me { box-shadow: 0 0 0 3px #FF5A1F, 0 0 26px rgba(255,90,31,.55); border-radius: 50%; }
+html body.nvf .nvc-intro.nvh2 .nvh2-fig { box-shadow: 0 0 0 6px #FF5A1F, 0 0 80px rgba(255,70,20,.55); }
+html body.nvf .nvc-intro.nvh2 .nvh2-say { box-shadow: 0 0 0 2px #121212, 10px 10px 0 0 #FF5A1F !important; }
+body.nvf #nvc .nvo-row.pick { box-shadow: 0 0 0 2px #121212, 5px 5px 0 0 #FF5A1F !important; }
+body.nvf #nvc .nvc-t.dark .nvc-bar { background: rgba(255,255,255,.18); }
+/* 12-28 Yvonne: "bright and high vibrant, add more colours": every part has its own neon colour (ring, tiles, part pages, hello list) */
+body.nvf { --c-checkin: #FFD400; --c-move: #FF2E93; --c-food: #B8F400; --c-water: #00B2FF; --c-calm: #00D9A6; --c-sleep: #8B5CFF; --c-coach: #FF6A13; --rc-checkin: #FFD400; --rc-move: #FF2E93; --rc-food: #B8F400; --rc-water: #00B2FF; --rc-calm: #00D9A6; --rc-sleep: #8B5CFF; }
+body.nvf .nvh2-l li i { background: var(--rc) !important; color: #121212 !important; box-shadow: 0 0 0 2px #121212; }
+body.nvf .nvh2-l li { box-shadow: 0 0 0 2px color-mix(in srgb, var(--rc) 70%, transparent) !important; }
+html:has(body.nvf), html body.nvf { background: radial-gradient(55vw 50vh at 100% 0%, rgba(255,46,147,.55), transparent 70%), radial-gradient(55vw 55vh at 0% 10%, rgba(255,212,0,.60), transparent 70%), radial-gradient(60vw 55vh at 100% 80%, rgba(0,178,255,.50), transparent 70%), radial-gradient(60vw 55vh at 0% 100%, rgba(184,244,0,.50), transparent 70%), radial-gradient(40vw 40vh at 50% 50%, rgba(255,106,19,.25), transparent 70%), #FFFFFF fixed !important; }
+html body.nvf #nvc, html body.nvf .nvh { background: rgba(255,255,255,.62) !important; }
+body.nvf header.top { background: rgba(255,255,255,.7) !important; }
+body.nvf #nvc [data-nvc="checkin"], body.nvf #nvc [data-nvc-open="checkin"], body.nvf #nvc [data-part="checkin"], body.nvf #nvc [data-nvc-open="mode"] { --rc: var(--c-checkin); --rt: #121212; }
+body.nvf #nvc [data-nvc="move"], body.nvf #nvc [data-nvc-open="move"], body.nvf #nvc [data-part="move"], body.nvf #nvc [data-nvc-open="progress"] { --rc: var(--c-move); --rt: #fff; }
+body.nvf #nvc [data-nvc="food"], body.nvf #nvc [data-nvc-open="food"], body.nvf #nvc [data-part="food"], body.nvf #nvc [data-nvc-open="week"] { --rc: var(--c-food); --rt: #121212; }
+body.nvf #nvc [data-nvc="water"], body.nvf #nvc [data-nvc-open="water"], body.nvf #nvc [data-part="water"], body.nvf #nvc [data-nvc-open="day"] { --rc: var(--c-water); --rt: #fff; }
+body.nvf #nvc [data-nvc="calm"], body.nvf #nvc [data-nvc-open="calm"], body.nvf #nvc [data-part="calm"] { --rc: var(--c-calm); --rt: #121212; }
+body.nvf #nvc [data-nvc="sleep"], body.nvf #nvc [data-nvc-open="sleep"], body.nvf #nvc [data-part="sleep"] { --rc: var(--c-sleep); --rt: #fff; }
+body.nvf #nvc [data-nvc="coach"], body.nvf #nvc [data-nvc-open="coach"], body.nvf #nvc [data-part="coach"], body.nvf #nvc [data-nvc-open="goals"] { --rc: var(--c-coach); --rt: #fff; }
+body.nvf #nvcRing .nvc-node[data-nvc] { background: var(--rc) !important; color: var(--rt) !important; box-shadow: 0 0 0 2px #121212, 0 8px 20px -6px var(--rc) !important; }
+body.nvf #nvcRing .nvc-node[data-nvc] svg { color: var(--rt); stroke: currentColor; }
+body.nvf #nvcRing .nvc-node.next { background: var(--rc) !important; box-shadow: 0 0 0 3px #121212, 0 0 0 7px var(--rc), 0 0 30px var(--rc) !important; }
+body.nvf #nvcRing .nvc-node.next::after { box-shadow: 0 0 0 2px var(--rc); }
+body.nvf #nvcRing .nvc-node.done { box-shadow: 0 0 0 2px #121212, inset 0 0 0 4px rgba(255,255,255,.75) !important; }
+body.nvf #nvc .nvc-bento > .nvc-t[data-nvc-open] { background: linear-gradient(135deg, color-mix(in srgb, var(--rc) 30%, #fff), #fff 75%); box-shadow: 0 0 0 2px var(--rc), 0 12px 26px -16px var(--rc); }
+body.nvf #nvc .nvc-bento > .nvc-t[data-nvc-open] .lab { color: #121212; }
+body.nvf #nvc .nvc-bento > .nvc-t[data-nvc-open]::before { content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--rc); }
+body.nvf #nvc .nvc-zh[data-part] h3 { background: linear-gradient(transparent 58%, var(--rc, #D4FF3A) 58%); padding: 0 4px; }
+body.nvf #nvc .nvc-bento[data-part] .nvst b { background: var(--rc, #121212); color: var(--rt, #fff); box-shadow: 0 0 0 2px #121212; }
+body.nvf #nvc .nvc-bento[data-part] > .nvc-t.dark { box-shadow: 0 0 0 2px var(--rc), 0 18px 40px -18px var(--rc); }
+body.nvf #nvc .nvc-bento[data-part] > .nvc-t.dark .name { color: var(--rc) !important; }
+body.nvf #nvc .nvc-bento[data-part] > .nvc-t.nvpc { box-shadow: 0 0 0 2px var(--rc), 0 12px 26px -18px var(--rc); }
+html body.nvf .nvc-intro.nvh2 { background: radial-gradient(50vw 50vh at 90% 5%, rgba(255,46,147,.35), transparent 70%), radial-gradient(50vw 50vh at 5% 10%, rgba(255,212,0,.35), transparent 70%), radial-gradient(50vw 50vh at 95% 95%, rgba(0,178,255,.30), transparent 70%), radial-gradient(50vw 50vh at 5% 95%, rgba(139,92,255,.30), transparent 70%), rgba(255,253,248,.9) !important; }
+/* 12-28 Yvonne picked Sunset Neon: coral, orange, lilac + lime (overrides the per-part colours above) */
+body.nvf { --c-checkin: #FF9F1C; --rc-checkin: #FF9F1C; --c-move: #FF5E5B; --rc-move: #FF5E5B; --c-food: #D4FF3A; --rc-food: #D4FF3A; --c-water: #FFB4A2; --rc-water: #FFB4A2; --c-calm: #C3A6FF; --rc-calm: #C3A6FF; --c-sleep: #9B7BFF; --rc-sleep: #9B7BFF; --c-coach: #FF5E5B; --rc-coach: #FF5E5B; }
+html:has(body.nvf), html body.nvf { background: radial-gradient(60vw 55vh at 100% 0%, rgba(255,94,91,.35), transparent 70%), radial-gradient(60vw 55vh at 0% 100%, rgba(255,159,28,.35), transparent 70%), radial-gradient(40vw 40vh at 0% 0%, rgba(195,166,255,.35), transparent 70%), #FFF8F1 fixed !important; }
+html body.nvf .nvc-intro.nvh2 { background: radial-gradient(60vw 55vh at 100% 0%, rgba(255,94,91,.35), transparent 70%), radial-gradient(60vw 55vh at 0% 100%, rgba(255,159,28,.35), transparent 70%), radial-gradient(40vw 40vh at 0% 0%, rgba(195,166,255,.35), transparent 70%), #FFF8F1 !important; }
+body.nvf #nvc [data-nvc="checkin"], body.nvf #nvc [data-part="checkin"] { --rt: #121212; }
+body.nvf #nvc [data-nvc="move"], body.nvf #nvc [data-part="move"] { --rt: #fff; }
+body.nvf #nvc [data-nvc="food"], body.nvf #nvc [data-part="food"] { --rt: #121212; }
+body.nvf #nvc [data-nvc="water"], body.nvf #nvc [data-part="water"] { --rt: #121212; }
+body.nvf #nvc [data-nvc="calm"], body.nvf #nvc [data-part="calm"] { --rt: #121212; }
+body.nvf #nvc [data-nvc="sleep"], body.nvf #nvc [data-part="sleep"] { --rt: #fff; }
+body.nvf #nvc [data-nvc="coach"], body.nvf #nvc [data-part="coach"] { --rt: #fff; }
+/* 12-28 palette rules (Yvonne's article): 1 primary (lime #D4FF3A, buttons), 1 secondary (coral #FF5E5B, accents and glow), part colours only as small accents,
+   a dark link colour, two SOLID greys (never see-through text), a soft black, pure white. */
+body.nvf { --nk: #16181D; --nk2: #5B6270; --ng3: #8A909B; --nlink: #4B2FC9; }
+body.nvf #nvc, body.nvf .nvh2 { color: #16181D; }
+body.nvf #nvc .lab, body.nvf #nvc .nvc-t .lab, body.nvf #nvc .nvc-t p, body.nvf #nvc .nvc-t small, body.nvf #nvc .nvc-hint, body.nvf #nvc .nvc-who, body.nvf #nvc .nvst i, body.nvf #nvcRing .nvc-node em { opacity: 1 !important; }
+body.nvf #nvc .nvc-t .lab, body.nvf #nvc .nvst i, body.nvf #nvc .nvdf-l b { color: #5B6270 !important; }
+body.nvf #nvc .nvc-t p, body.nvf #nvc .nvc-t .sub { color: #3A3F47; }
+body.nvf #nvc .nvc-t small, body.nvf #nvc .nvc-hint { color: #6B7280; }
+body.nvf #nvc .nvc-t.dark .lab, body.nvf #nvc .nvc-t.dark small { color: #B4BAC4 !important; }
+body.nvf #nvc .nvc-t.dark p { color: #D7DBE0; }
+body.nvf #nvc a, body.nvf #nvc .linkish, body.nvf #nvc button.lnk, body.nvf .nvh2 a { color: var(--nlink) !important; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+body.nvf #nvc .nvc-btn:not(.gh) { background: #D4FF3A !important; color: #16181D !important; }
+body.nvf #nvc .nvc-t.dark .nvc-btn.gh { color: #FFFFFF !important; }
+html body.nvf #nvc #nvcHQ, html body.nvf #nvc #nvcHQ:focus { border: 0 !important; box-shadow: none !important; background: transparent !important; outline: 0 !important; padding: 8px 0 !important; }
+</style>
 </body></html>

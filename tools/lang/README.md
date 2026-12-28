@@ -32,3 +32,17 @@ New words in a phrase that is put together on screen and not found by `todo.js` 
 - Food: keep Malaysian dishes (nasi lemak, roti, dhal, mee goreng) as names. Units stay metric.
 - Never add diet talk, shame or medical claims that the English doesn't have.
 - Lines about suicide, self-harm, danger or help phone numbers: translate with great care. Keep the numbers in the English and ADD the official, currently working helplines and emergency numbers for the main countries of your language. Check each on an official page with WebSearch first; if you cannot confirm a number, leave it out. Findahelpline.com follows the "Other countries:" text.
+
+## Arabic
+
+- Arabic reads from right to left. `nv-lang.js` sets `dir="rtl"` and mirrors every style rule of the app when the page loads, so write new CSS as usual with left and right. New sliders that use `scrollLeft` need `direction:ltr` on their container (see the end of the Arabic part), and new arrow or chevron icons their path in the same list.
+- Numbers change the noun: write the plural in the list ("{} دقائق") and `NOUN` in `nv-lang.js` picks the right form (5 دقائق, 20 دقيقة). A noun that is not in `NOUN` stays as written.
+- Digits stay 0-9, times are 12-hour with ص and م. Talk to the reader with the general masculine form.
+
+## Words with two meanings
+
+`"Back"` in the lists is the go-back button, `"Back (body)"` the body part; `"Set"` is the button, `"Set (done)"` the small tag. `two()` in `nv-lang.js` picks by the place on screen: a plain button goes back, body part chips are listed in `BODY`. Add a new word with two meanings the same way (and its second key to `more.txt`).
+
+## The coach's voice
+
+`say()` in index.html sends every spoken line through `talk()` in nv-lang.js. It cuts the line into the longest pieces the word list knows ("Well done. Catch your breath. Coming up," + move + tip). A piece with no translation is left out, so English is never read aloud in another language. When you write new spoken lines: use complete sentences, keep a number or a move name as the only changing part of a sentence, and always go through `say()`. Then run `node tools/lang/voice-test.js zh,es,ar`: it says every line of every move and lists what is left out. Add those pieces to more.txt.
