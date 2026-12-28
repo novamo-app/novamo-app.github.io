@@ -7764,5 +7764,7 @@ __nvD({
 "Chat with your coach...":"코치와 대화하기...",
 "Chat with your coach":"코치와 대화하기",
 "Back (body)":"등",
-"Set (done)":"설정됨"
+"Set (done)":"설정됨",
+"Let's pause and learn this one together.":"잠깐 멈추고 이 동작을 같이 배워요.",
+"Watch the figure.":"그림을 봐요."
 });

@@ -78,7 +78,7 @@ __nvD({
 "What's one thing you like about yourself today?":"今天你喜歡自己的哪一點？",
 "What's something your body helped you do this week?":"這週你的身體幫你做到了什麼？",
 "Say it out loud: I'm getting stronger every day.":"大聲說：我每天都在變強。",
-"Who makes you smile? Think about them for a second.":"誰會讓你笑？想一想 TA。",
+"Who makes you smile? Think about them for a second.":"誰會讓你笑？想一想這個人。",
 "What's one small win from today? Big or small, it counts.":"今天有什麼小小的勝利？大小都算。",
 "Shoulders back, chin up. You look strong.":"肩膀往後，抬起下巴。你看起來很有力量。",
 "Breathe in slowly... and breathe out.":"慢慢吸氣……再呼氣。",
@@ -93,7 +93,7 @@ __nvD({
 "the last one":"最後一個",
 "Water break! Take a sip if you're thirsty. Next: {}":"喝水時間！渴了就喝一口。下一個：{}",
 "Great job. Water break! Take a sip if you're thirsty. Next up,{}":"做得好。喝水時間！渴了就喝一口。下一個，{}",
-"Floor move next. Put your phone low, on the floor or a chair, about 2 steps away, side-on, so I can see all of you.":"下一個是地板動作。把手機放低，放地上或椅子上，離你約 2 步，側面對著你，這樣我能看到你全身。",
+"Floor move next. Put your phone low, on the floor or a chair, about 2 steps away, side-on, so I can see all of you.":"下一個是地板動作。把手機放低，放地上或椅子上，離你約 2 步，拍到你的側面，這樣我能看到你全身。",
 "Standing move next. Lift your phone back up to about waist height.":"下一個是站姿動作。把手機放回大約腰的高度。",
 "Resume":"繼續",
 "No swap for this one. Tap Skip instead.":"這個沒有可換的動作，點「跳過」吧。",
@@ -7791,5 +7791,7 @@ __nvD({
 "Chat with your coach...":"和教練聊聊...",
 "Chat with your coach":"和教練聊聊",
 "Back (body)":"背部",
-"Set (done)":"已設定"
+"Set (done)":"已設定",
+"Let's pause and learn this one together.":"先停一下，一起學這個。",
+"Watch the figure.":"看小人怎麼做。"
 });
