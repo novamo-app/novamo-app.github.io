@@ -106,7 +106,7 @@
 ],
 "chat": [
 [
-"Ask@1"
+"Chat@1"
 ]
 ],
 "shop": [
@@ -371,19 +371,19 @@
 ],
 "guide": [
 [
-"Ask@1",
+"Chat@1",
 "Checked answers in the Guide@1"
 ]
 ],
 "topics": [
 [
-"Ask@1",
+"Chat@1",
 "Checked answers in the Guide@1"
 ]
 ],
 "guideage": [
 [
-"Ask@1",
+"Chat@1",
 "Checked answers in the Guide@1"
 ]
 ],
