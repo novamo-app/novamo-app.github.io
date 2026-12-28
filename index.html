@@ -8430,7 +8430,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var m = JSON.parse(JSON.stringify(newer));
     m.days = m.days || {};
     Object.keys(older.days || {}).forEach(function (k) { m.days[k] = mergeDay(m.days[k], older.days[k]); });
-    ["checkins", "frozen", "seenBadges", "boxOpen"].forEach(function (f) { m[f] = m[f] || {}; Object.keys(older[f] || {}).forEach(function (k) { if (!(k in m[f])) m[f][k] = older[f][k]; }); });
+    ["checkins", "frozen", "seenBadges", "medals", "boxOpen"].forEach(function (f) { m[f] = m[f] || {}; Object.keys(older[f] || {}).forEach(function (k) { if (!(k in m[f])) m[f][k] = older[f][k]; }); });
     if (older.lib && older.lib.done) { m.lib = m.lib || { done: {} }; m.lib.done = m.lib.done || {}; Object.keys(older.lib.done).forEach(function (k) { if (!(k in m.lib.done)) m.lib.done[k] = older.lib.done[k]; }); }
     if (older.prog && m.prog && older.prog.id === m.prog.id) { m.prog.done = m.prog.done || {}; Object.keys(older.prog.done || {}).forEach(function (k) { if (!(k in m.prog.done)) m.prog.done[k] = older.prog.done[k]; }); if (older.prog.log) { m.prog.log = m.prog.log || {}; Object.keys(older.prog.log).forEach(function (k) { if (!(k in m.prog.log)) m.prog.log[k] = older.prog.log[k]; }); } if (older.prog.test && !m.prog.test) m.prog.test = older.prog.test; } // PROGRAMS (+ log 2026-12-08)
     if (older.progDone) { m.progDone = m.progDone || []; older.progDone.forEach(function (x) { if (m.progDone.indexOf(x) < 0) m.progDone.push(x); }); }
@@ -10080,6 +10080,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   ];
   function checkBadges(silent) {
     var x = stats(), changed = false;
+    try { nvmdCheck(silent); } catch (e) {}
     BADGES.forEach(function (b) { if (b[3](x) && !S.seenBadges[b[0]]) { S.seenBadges[b[0]] = todayKey(); changed = true; if (!silent) later("Badge unlocked: " + b[1]); } });
     if (changed) save();
   }
@@ -15321,6 +15322,75 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   };
   function nvmGet() { if (nvbkOn(todayKey())) return "break"; var m = null; try { m = JSON.parse(localStorage.getItem(NVM_K) || "null"); } catch (e) {} if (!m || !NVM[m.k] || m.k === "break" || !m.until || m.until < todayKey()) return "normal"; return m.k; }
   function nvmSet(k) { nvbkFree(); try { if (!NVM[k] || k === "normal") localStorage.removeItem(NVM_K); else localStorage.setItem(NVM_K, JSON.stringify({ k: k, until: key(addDays(new Date(), NVM[k][2] - 1)) })); } catch (e) {} }
+  // PRIVATE MEDALS (12-28 Yvonne, after Keep's medals): for quiet wins nobody else sees. S.medals[id] = day earned, kept for good.
+  // Never sent to friends, leagues or the friend news (those only read BADGES), and never about weight or calories.
+  // [id, name, how, colour, ribbon, icon]
+  var NVMD = [
+    ["back", "Came back", "Move again after 3 or more days off", "#FF9F1C", "#FF5E5B", "undo"],
+    ["rest", "Rested on purpose", "Take a break when you need one", "#C3A6FF", "#9B7BFF", "pause"],
+    ["tired", "Did it tired", "Move on a day you feel tired", "#FF5E5B", "#FF9F1C", "dumbbell"],
+    ["small", "Small still counts", "Finish a workout under 10 minutes", "#D4FF3A", "#16181D", "check"],
+    ["honest", "Told the truth", "Check in on a hard day", "#FFB4A2", "#FF5E5B", "gauge"],
+    ["sleep", "Good sleeper", "Sleep 8 hours on 3 nights", "#9B7BFF", "#C3A6FF", "moon"],
+    ["calm", "Took a breath", "Use the calm corner 3 times", "#7FE3CF", "#9B7BFF", "wind"],
+    ["strong", "Stronger than before", "Beat one of your old fitness test scores", "#FF9F1C", "#16181D", "up"]
+  ];
+  var NVMD_IC = { pause: '<path d="M9 6v12"/><path d="M15 6v12"/>', up: '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>' };
+  function nvmdWon() {
+    var o = {}, ks = Object.keys(S.days || {}).filter(moved).sort(), C = S.checkins || {}, ck = Object.keys(C), tk = todayKey(), sl = 0;
+    for (var i = 1; i < ks.length; i++) if (Math.round((new Date(ks[i] + "T12:00:00") - new Date(ks[i - 1] + "T12:00:00")) / 864e5) > 3) o.back = 1;
+    if (Object.keys(S.frozen || {}).some(function (k) { return k < tk && S.frozen[k] === "b" && !moved(k); })) o.rest = 1;
+    if (ks.some(function (k) { return C[k] && C[k].mood === "tired"; })) o.tired = 1;
+    if (ks.some(function (k) { var d = S.days[k]; return k < tk && d.cards && d.cards.length && d.mins > 0 && d.mins < 10; })) o.small = 1;
+    ck.forEach(function (k) { var c = C[k]; if (!c) return; if (ciSaved(k) && (c.mood === "tired" || c.sore === "very" || c.sore === "pain")) o.honest = 1; if (typeof c.sleepH === "number" && c.sleepH >= 8 && c.sleepH <= 16) sl++; });
+    if (sl >= 3) o.sleep = 1;
+    if ((S.calm && S.calm.log || []).length >= 3) o.calm = 1;
+    var F = (S.fit || []).slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; });
+    for (var j = 1; j < F.length; j++) ["pu", "sq", "pl"].forEach(function (q) { if (+F[j][q] > +F[0][q]) o.strong = 1; });
+    return o;
+  }
+  function nvmdCheck(silent) {
+    if (!NVMD || !S || !S.answers) return; var first = !S.medals, o = nvmdWon(), nw = []; S.medals = S.medals || {};
+    NVMD.forEach(function (m) { if (o[m[0]] && !S.medals[m[0]]) { S.medals[m[0]] = first ? "before" : todayKey(); nw.push(m); } });
+    if (first || nw.length) save();
+    if (first || !nw.length) return; // the first time, old wins are simply there: no pile of pop-ups
+    try { localStorage.setItem("novamo.medal", nw[nw.length - 1][0]); } catch (e) {}
+    if (!silent) later("Private medal: " + nw[nw.length - 1][1]);
+  }
+  function nvmdNew() { var id = ""; try { id = localStorage.getItem("novamo.medal") || ""; } catch (e) {} return S.medals && S.medals[id] ? NVMD.filter(function (m) { return m[0] === id; })[0] || null : null; }
+  function nvmdSvg(m, on) {
+    var pts = ""; for (var i = 0; i < 32; i++) { var a = i * Math.PI / 16, q = i % 2 ? 31 : 35; pts += (50 + q * Math.cos(a)).toFixed(1) + "," + (66 + q * Math.sin(a)).toFixed(1) + " "; }
+    var K = "#16181D", c = on ? m[3] : "#ECECEF", rb = on ? m[4] : "#D9D9DE", ln = on ? K : "#9A9AA3";
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 106" aria-hidden="true"><g stroke="' + ln + '" stroke-width="2.5" stroke-linejoin="round"><path d="M28 4h18l10 34H40z" fill="' + rb + '"/><path d="M72 4H54L44 38h16z" fill="' + c + '"/><polygon points="' + pts.trim() + '" fill="' + c + '"/><circle cx="50" cy="66" r="24" fill="#fff"/></g>' +
+      '<g transform="translate(32 48) scale(1.5)" fill="none" stroke="' + ln + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + (NVMD_IC[m[5]] || NVC_IC[m[5]] || "") + '</g></svg>';
+  }
+  function nvmdPanel() {
+    try { localStorage.removeItem("novamo.medal"); } catch (e) {}
+    var M = S.medals || {}, n = NVMD.filter(function (m) { return M[m[0]]; }).length;
+    return '<div class="nvc-t w"><div class="lab">Hidden from friends</div><div class="name">' + n + ' of ' + NVMD.length + ' medals</div><p>For the quiet wins nobody else notices. Share one only if you want to.</p></div>' +
+      NVMD.map(function (m) { var on = M[m[0]]; return '<div class="nvc-t nvmd' + (on ? " on" : "") + '" data-md="' + m[0] + '">' + nvmdSvg(m, on) + '<div class="name">' + m[1] + '</div><p>' + (on === "before" ? "Yours" : on ? "Yours since " + new Date(on + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short" }) : m[2]) + '</p>' + (on ? '<button class="nvmd-s" type="button" data-nvc-do="mdshare:' + m[0] + '" aria-label="Share: ' + m[1] + '">Share</button>' : "") + '</div>'; }).join("");
+  }
+  function nvmdTile() {
+    var M = S.medals || {}, W = NVMD.filter(function (m) { return M[m[0]]; }), L = W.concat(NVMD.filter(function (m) { return !M[m[0]]; })).slice(0, 4);
+    return '<div class="nvc-t w"><div class="lab">Private medals</div><div class="nvmd-r">' + L.map(function (m) { return nvmdSvg(m, M[m[0]]); }).join("") + '</div><p>' + W.length + ' of ' + NVMD.length + ' medals</p>' + nvcBtn("See my medals", "medals", "gh", "arrow") + '</div>';
+  }
+  function nvmdShare(id) { // a picture made on this device: the medal, its name and Novamo. No nickname, no numbers.
+    var m = NVMD.filter(function (x) { return x[0] === id; })[0], box = document.querySelector('[data-md="' + id + '"] .name'); if (!m) return;
+    var nm = box ? box.textContent : m[1], im = new Image();
+    im.onload = function () {
+      var c = document.createElement("canvas"), g = c.getContext("2d"), bg; c.width = c.height = 1080;
+      bg = g.createLinearGradient(0, 0, 1080, 1080); bg.addColorStop(0, "#FFF3EC"); bg.addColorStop(1, "#EFE6FF"); g.fillStyle = bg; g.fillRect(0, 0, 1080, 1080);
+      g.drawImage(im, 260, 110, 560, 594); g.fillStyle = "#16181D"; g.textAlign = "center";
+      var z = 84; do { g.font = "800 " + z + "px Inter, system-ui, sans-serif"; z -= 4; } while (g.measureText(nm).width > 960 && z > 30);
+      g.fillText(nm, 540, 840); g.font = "700 40px Inter, system-ui, sans-serif"; g.fillText("NOVAMO", 540, 960);
+      c.toBlob(function (b) {
+        if (!b) { toast("Could not make the picture here."); return; } var F = null; try { F = new File([b], "novamo-medal.png", { type: "image/png" }); } catch (e) {}
+        if (F && navigator.canShare && navigator.canShare({ files: [F] })) { navigator.share({ files: [F] }).catch(function () {}); return; }
+        var u = URL.createObjectURL(b), l = document.createElement("a"); l.href = u; l.download = "novamo-medal.png"; document.body.appendChild(l); l.click(); setTimeout(function () { URL.revokeObjectURL(u); l.remove(); }, 4000); toast("Picture saved");
+      }, "image/png");
+    };
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(nvmdSvg(m, true).replace("<svg ", '<svg width="560" height="594" '));
+  }
   // I NEED A BREAK (12-28 Yvonne): pick how long, workouts stop, the streak waits, no "you missed" lines.
   // Break days are S.frozen[day] = "b" (synced, says nothing about why). The reason stays on this device in novamo.mode.
   var NVBK_WHY = {
@@ -16072,6 +16142,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function nvcPanel1(k, d) {
     if (k === "break") return nvbkPanel();
+    if (k === "medals") return nvmdPanel();
     if (k === "mode") return Object.keys(NVM).map(function (m) { var on = d.mode === m; return '<button class="nvc-t' + (on ? " on" : "") + '" type="button" data-nvc-do="mode:' + m + '" aria-pressed="' + on + '"><div class="lab">' + (on ? "On now" : m === "break" ? "You pick how long" : NVM[m][2] > 1 ? "For " + NVM[m][2] + " days" : m === "normal" ? "Usual plan" : "Just today") + '</div><div class="name">' + NVM[m][0] + '</div><p>' + NVM[m][1] + '</p></button>'; }).join("") +
       '<div class="nvc-t w"><div class="lab">How it works</div><p>Pick what kind of day it is. Your workout, food and sleep tips change to fit. Sick day and festival last today only; exam week and holiday last 7 days. This stays on your phone.</p></div>';
     if (k === "week") return nvwPanel();
@@ -16140,14 +16211,14 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function nvcZoomHtml(k, d) {
     if (k === "all") k = "";
-    var nm = k === "mode" ? "What kind of day?" : k === "break" ? "I need a break" : k === "week" ? "Your week" : k === "goals" ? "My goals" : k === "day" ? "My day" : k === "month" ? "Your month" : k === "measure" ? "How to measure" : k === "ideas" ? "Food ideas" : k === "progress" ? "Your progress" : k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
+    var nm = k === "mode" ? "What kind of day?" : k === "break" ? "I need a break" : k === "medals" ? "My medals" : k === "week" ? "Your week" : k === "goals" ? "My goals" : k === "day" ? "My day" : k === "month" ? "Your month" : k === "measure" ? "How to measure" : k === "ideas" ? "Food ideas" : k === "progress" ? "Your progress" : k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
     return '<div class="nvc-zh" data-part="' + (k || "all") + '"><button class="nvc-back' + (k ? "" : " nvc-ph") + '" type="button" data-nvc-back>' + nvcI("back") + (k ? "Ring" : "Back") + '</button><h3>' + nm + '</h3></div><div class="nvc-bento" data-part="' + (k || "all") + '">'  + nvcPanel(k, d) + '</div>';
   }
   function nvcBuild() {
     var el = document.createElement("section"); el.id = "nvc"; el.setAttribute("aria-label", "Your coach today");
     var nodes = NVC_P.map(function (x, i) { var a = (i / NVC_P.length) * 2 * Math.PI - Math.PI / 2, l = 50 + 46 * Math.cos(a), t = 50 + 46 * Math.sin(a);
       return '<button class="nvc-node" type="button" data-nvc="' + x[0] + '" style="left:' + l.toFixed(2) + '%;top:' + t.toFixed(2) + '%;--i:' + i + '" aria-label="' + x[1] + '">' + nvcI(x[2]) + '<em>' + x[1] + '</em></button>'; }).join("");
-    el.innerHTML = '<div class="nvc-wrap"><div class="nvc-left"><div class="nvc-who"><i></i>' + ((window.__nvMe && window.__nvMe().coach) ? esc(window.__nvMe().coach) + ", your coach" : "Your coach") + '<button class="nvc-mode" type="button" data-nvc-open="mode" id="nvcMode">Normal day</button><button class="nvc-re" type="button" data-nvc-replay>Replay</button></div><div class="nvb-row"><button class="nvb" id="nvcBud" type="button" data-nvc-do="outfit" aria-label="Pick your coach&#39;s outfit colour" aria-expanded="false"></button><p class="nvc-say" id="nvcSay" aria-live="polite"></p></div><div class="nvb-pick" id="nvbPick" hidden></div><div class="nvc-goc" id="nvcGoBox"></div><button class="nvc-brk" type="button" data-nvc-open="break" id="nvcBrk">I need a break</button><form class="nvc-hchat" data-nvc-hchat><span class="nvc-hchat-i">' + nvcI("msg") + '</span><input id="nvcHQ" maxlength="300" autocomplete="off" placeholder="Chat with your coach..." aria-label="Chat with your coach"><button type="submit" aria-label="Send">' + nvcI("arrow") + '</button></form>' +
+    el.innerHTML = '<div class="nvc-wrap"><div class="nvc-left"><div class="nvc-who"><i></i>' + ((window.__nvMe && window.__nvMe().coach) ? esc(window.__nvMe().coach) + ", your coach" : "Your coach") + '<button class="nvc-mode" type="button" data-nvc-open="mode" id="nvcMode">Normal day</button><button class="nvc-re" type="button" data-nvc-replay>Replay</button></div><div class="nvb-row"><button class="nvb" id="nvcBud" type="button" data-nvc-do="outfit" aria-label="Pick your coach&#39;s outfit colour" aria-expanded="false"></button><p class="nvc-say" id="nvcSay" aria-live="polite"></p></div><div class="nvb-pick" id="nvbPick" hidden></div><div class="nvc-goc" id="nvcGoBox"></div><button class="nvc-brk" type="button" data-nvc-open="break" id="nvcBrk">I need a break</button><button class="nvmd-n" type="button" data-nvc-open="medals" id="nvcMd" hidden></button><form class="nvc-hchat" data-nvc-hchat><span class="nvc-hchat-i">' + nvcI("msg") + '</span><input id="nvcHQ" maxlength="300" autocomplete="off" placeholder="Chat with your coach..." aria-label="Chat with your coach"><button type="submit" aria-label="Send">' + nvcI("arrow") + '</button></form>' +
       '<div class="nvc-hud"><div class="nvc-ring" id="nvcRing"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#DDDDE3" stroke-width=".6"/><circle id="nvcArc" cx="50" cy="50" r="46" fill="none" stroke="#1C2024" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .6s cubic-bezier(.22,1,.36,1)"/></svg>' + nodes + '<button class="nvc-core" type="button" id="nvcCore" data-nvc-open="" aria-label="All of today"></button></div></div>' +
       '<p class="nvc-hint">Tap a part to open it. Hold and slide to peek.</p></div><div class="nvc-zoom" id="nvcZoom"></div></div>';
     return el;
@@ -16200,6 +16271,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var d = nvcData();
     $("nvcSay").innerHTML = nvcSay(d); try { nvbPaint(d); } catch (er) {} var gb = $("nvcGoBox"); if (gb) gb.innerHTML = nvcGo(d);
     var mb = $("nvcMode"); if (mb) { mb.textContent = NVM[d.mode][0]; mb.classList.toggle("on", d.mode !== "normal"); mb.setAttribute("aria-label", "Today is: " + NVM[d.mode][0] + ". Change"); }
+    var kn = $("nvcMd"), nm = null; if (kn) { try { nvmdCheck(true); nm = nvmdNew(); } catch (e) {} kn.hidden = !nm; kn.innerHTML = nm ? nvmdSvg(nm, true) + '<span><small>New private medal</small><b>' + nm[1] + '</b></span>' : ""; }
     var kb = $("nvcBrk"); if (kb) { kb.hidden = !!d.day1; kb.textContent = d.mode === "break" ? "I'm ready to come back" : "I need a break"; }
     NVC_P.forEach(function (x) { var b = el.querySelector('[data-nvc="' + x[0] + '"]'); b.classList.toggle("done", !!d.done[x[0]]); b.classList.toggle("next", d.next === x[0]); b.classList.toggle("hot", NVC.hot === x[0]); b.setAttribute("aria-label", x[1] + (d.done[x[0]] ? ", done" : d.next === x[0] ? ", next up" : "")); });
     $("nvcArc").setAttribute("stroke-dashoffset", (289 * (1 - d.n / 6)).toFixed(1));
@@ -16481,6 +16553,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "calm") calmOpen("box");
     else if (a === "sleep") nvoOpen("sleepwk");
     else if (a === "wind") calmOpen("wind");
+    else if (a === "medals") nvcOpen("medals", $("nvcMd"));
+    else if (a.indexOf("mdshare:") === 0) nvmdShare(a.slice(8));
     else if (a.indexOf("brk:") === 0) nvbkDo(a.slice(4));
     else if (a === "mode:break" || a === "brkopen") nvcOpen("break", $("nvcBrk"));
     else if (a && a.indexOf("mode:") === 0) { var mk = a.slice(5); nvmSet(mk); NVC.open = ""; nvcPaint(true); toast(mk === "normal" ? "Back to your usual plan" : NVM[mk][0] + " is on. Your plan changed to fit."); try { hdPaint(); } catch (er) {} }
@@ -16596,7 +16670,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function nvoPanel(k, d) {
     var L = NVO_P[k] || [], pk = nvoPick(k, d);
-    return (k === "progress" ? nvcBetterTile() : "") + '<div class="nvc-t w nvo-t"><div class="lab">Your coach suggests</div>' + nvoRow(pk, true) + '</div><div class="nvc-t w nvo-t"><div class="lab">Everything about your progress</div>' + L.filter(function (x) { return x !== pk; }).map(function (x) { return nvoRow(x); }).join("") + '</div>';
+    return (k === "progress" ? nvcBetterTile() + nvmdTile() : "") + '<div class="nvc-t w nvo-t"><div class="lab">Your coach suggests</div>' + nvoRow(pk, true) + '</div><div class="nvc-t w nvo-t"><div class="lab">Everything about your progress</div>' + L.filter(function (x) { return x !== pk; }).map(function (x) { return nvoRow(x); }).join("") + '</div>';
   }
   function nvoFind(view, q) {
     var root = $("v" + view.charAt(0).toUpperCase() + view.slice(1)); if (!root || !q) return null;
@@ -17109,7 +17183,14 @@ measure();requestAnimationFrame(tick);
 </script>
 <style id="nvBreak">
 .nvc-brk { display: block; margin: 0 auto 4px; min-height: 44px; padding: 0 16px; border: 0; background: none; font: 600 14px/1.2 "Space Grotesk", system-ui, sans-serif; color: var(--nk, #16181D); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.nvc-brk[hidden] { display: none; }
+.nvc-brk[hidden], .nvmd-n[hidden] { display: none; }
+/* private medals */
+.nvmd-n { display: flex; align-items: center; gap: 12px; width: 100%; margin: 4px 0 10px; padding: 10px 14px; border: 0; border-radius: 20px; background: #fff; box-shadow: 0 0 0 2px #16181D; text-align: left; color: #16181D; font: 500 15px/1.3 Inter, system-ui, sans-serif; cursor: pointer; }
+.nvmd-n svg { width: 48px; flex: none; } .nvmd-n small, .nvmd-n b { display: block; } .nvmd-n small { color: #5B5E66; }
+#nvc .nvmd { align-items: center; text-align: center; } #nvc .nvmd svg { width: 84px; height: auto; } #nvc .nvmd .name { font-size: 1.02em; }
+.nvmd-s { min-height: 44px; margin-top: auto; padding: 0 16px; border: 0; background: none; color: #16181D; font: 600 14px/1 Inter, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.nvmd-r { display: flex; gap: 10px; } .nvmd-r svg { width: 56px; height: auto; }
+@media (max-width: 899px) { #nvc.zoomed .nvmd-n { display: none; } }
 </style>
 <style id="nvEnergy">
 /* 12-26 Yvonne: "Energy" look from her W Shanghai photos: neon orange + red glass with LIME kept for buttons and the brand, bold sporty type, makes you want to move */
