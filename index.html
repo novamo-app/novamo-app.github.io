@@ -11079,6 +11079,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // First time you meet a move (2026-12-21, Yvonne: "we could teach them if it is a new move"): the coach talks you
   // through its steps while you start. Moves from workouts you've already done count as known.
   // Which way to stand for a camera move: "front", "side" or "any" ("" = no camera count).
+  // Other languages: one counting word for every move ("5 reps"), because each move's own word would need its own grammar.
+  if (window.__nvL) setTimeout(function () { for (var k in FC_RULES) if (FC_RULES[k].word && FC_RULES[k].word[1] !== "points") FC_RULES[k].word = ["rep", "reps"]; }, 0);
   function camViewOf(name) { var k = CAM_MOVES[name]; if (!k) return ""; if (k === "squat") return "side"; var R = FC_RULES[k]; return R ? (R.move ? "any" : R.view || "any") : ""; }
   function newMoveLine(name) {
     if (!coachOn() || (T && T.teach)) return "";

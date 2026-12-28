@@ -522,3 +522,13 @@ Start glutes + hips workout
 Start back + posture workout
 Start shoulders workout
 Start full-body workout
+{} rep
+{} reps
+{} point
+{} points
+{}: {} of {} good reps
+{}: {} of {} good points
+rep
+reps
+point
+points
