@@ -605,6 +605,13 @@ body.nvf .nvc-intro.nvh2, .nvc-intro.nvh2 { background: rgba(230,252,240,.78) !i
 #nvc .nvdf-l { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 6px; }
 #nvc .nvdf-l li { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.35; }
 #nvc .nvdf-l b { font-size: 12px; text-transform: none; letter-spacing: .02em; color: #5B6270; padding-top: 1px; }
+#nvc .nvfb { list-style: none; margin: 6px 0 8px; padding: 0; display: grid; gap: 8px; }
+#nvc .nvfb-i { background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 0 0 1px #E6E7EB; }
+#nvc .nvfb-i b { font-size: 15px; } #nvc .nvfb-p { margin-left: 8px; font-size: 13px; color: #5B6270; }
+#nvc .nvfb-g { margin: 3px 0 0 !important; font-size: 13.5px; color: #3A3F47; } #nvc .nvfb-n { margin: 3px 0 0 !important; font-size: 12.5px; color: #5B6270; }
+#nvc .nvfb-bal { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+#nvc .nvfb-b { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: #FFF1E6; color: #8A3B00; } #nvc .nvfb-b.ok { background: #EAFBC2; color: #2F4A00; }
+#nvc .nvfb-t { font-weight: 700; margin: 2px 0 !important; }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -15794,7 +15801,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     });
     if (rows.length) h += '<ul class="nvc-list">' + rows.join("") + '</ul>';
     if (NVC.fres) { var r = NVC.fres;
-      h += '<div class="nvf-res"><b>' + esc(r.items.map(function (x) { return x.name; }).join(", ") || "Your meal") + '</b><p>' + (S.fuelOff ? "" : "About " + r.kcal[0] + " to " + r.kcal[1] + " kcal" + (r.protein ? ", " + r.protein[0] + " to " + r.protein[1] + " g protein" : "") + ". ") + (r.plate === "good" ? "Good plate!" : r.plate === "add" ? "Something is missing." : "Not bad.") + (r.tip ? " " + esc(r.tip) : "") + '</p><p class="nvf-sm">How much of it did you eat? Shared table: only count your part.</p><div class="nvc-row">' + [[1, "All of it"], [0.5, "About half"], [0.25, "A little"]].map(function (x) { return nvcBtn(x[1], "fsh-" + x[0], (NVC.fsh || 1) === x[0] ? "" : "gh"); }).join("") + '</div><div class="nvc-row">' + NVF_MEALS.map(function (m) { return nvcBtn(nvfName(m), "fres-" + m, m === (nvcCtx(d).meal || nvfLast(hm)) ? "" : "gh"); }).join("") + nvcBtn("Not mine", "fres-no", "gh") + '</div><p class="nvf-sm">Save it to which meal?</p></div>';
+      h += '<div class="nvf-res">' + nvfBreak(r) + '<p class="nvf-sm">How much of it did you eat? Shared table: only count your part.</p><div class="nvc-row">' + [[1, "All of it"], [0.5, "About half"], [0.25, "A little"]].map(function (x) { return nvcBtn(x[1], "fsh-" + x[0], (NVC.fsh || 1) === x[0] ? "" : "gh"); }).join("") + '</div><div class="nvc-row">' + NVF_MEALS.map(function (m) { return nvcBtn(nvfName(m), "fres-" + m, m === (nvcCtx(d).meal || nvfLast(hm)) ? "" : "gh"); }).join("") + nvcBtn("Not mine", "fres-no", "gh") + '</div><p class="nvf-sm">Save it to which meal?</p></div>';
     } else if (NVC.fbusy) h += '<p class="nvf-sm">Looking at your plate… about 15 seconds.</p>';
     else if (NVC.fadd) { var fm = NVC.fadd, sz = NVC.fsz || 2;
       h += '<form class="nvf-add" data-nvf-form><div class="nvc-row">' + NVF_MEALS.map(function (m) { return nvcBtn(nvfName(m), "fm-" + m, m === fm ? "" : "gh"); }).join("") + '</div>' +
@@ -15826,6 +15833,48 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a.indexOf("fres-") === 0) { var r = NVC.fres, m = a.slice(5); NVC.fres = null; var fsh = NVC.fsh || 1; NVC.fsh = 1;
       if (r && m !== "no") { nvfSave(m, { m: m, t: r.items.map(function (x) { return x.name; }).join(", ").slice(0, 80), kc: Math.round((r.kcal[0] + r.kcal[1]) / 2 * fsh / 10) * 10, pl: r.plate, how: "photo" }); toast(nvfName(m) + " saved. Nice work."); } }
     nvcPaint();
+  }
+  // PLATE BREAKDOWN (12-28 Yvonne: the photo "only gave the calories, it doesn't say what each food has"). Each food the AI names gets
+  // its own row: portion, what it mostly gives (from this on-device food list, or the server's own numbers when it sends them),
+  // and what that does for you. Then the plate balance: protein, carbs, veg/fruit, with one thing to add. Never "too much".
+  var NVFK = [
+    [/bubble tea|boba|soda|cola|juice|milk tea|sweet tea/i, "t", "Sugar", "a treat drink: water with it helps"],
+    [/chicken|turkey|duck/i, "p", "Protein", "builds and repairs muscle"], [/beef|steak|lamb|mutton|pork|ham|bacon|sausage|meatball/i, "p", "Protein + iron", "muscle and energy (iron carries oxygen)"],
+    [/fish|salmon|tuna|cod|sardine|mackerel|prawn|shrimp|seafood|squid|crab/i, "p", "Protein + omega-3", "muscle, heart and brain"], [/egg/i, "p", "Protein + vitamin D", "muscle and strong bones"],
+    [/tofu|tempeh|bean curd|edamame|soy/i, "p", "Plant protein + calcium", "muscle and bones"], [/bean|lentil|chickpea|dhal|dal\b|hummus/i, "p", "Protein + fibre", "muscle and steady energy"],
+    [/milk|yogurt|yoghurt|cheese|paneer/i, "d", "Calcium + protein", "strong bones while you grow"],
+    [/brown rice|oat|quinoa|wholemeal|whole wheat|whole-grain|wholegrain/i, "c", "Slow carbs + fibre", "energy that lasts"], [/rice|nasi|fried rice|congee|porridge|biryani/i, "c", "Carbs", "energy for your brain and muscles"],
+    [/noodle|pasta|spaghetti|ramen|udon|mee|kway teow|laksa|pho/i, "c", "Carbs", "energy for moving"], [/bread|toast|bun|bagel|roti|naan|chapati|tortilla|wrap|pita|sandwich|burger/i, "c", "Carbs", "quick energy"],
+    [/potato|sweet potato|corn|yam|taro/i, "c", "Carbs + vitamin C", "energy and a strong immune system"],
+    [/broccoli|kale|spinach|bok choy|kailan|choy|lettuce|cabbage|salad|greens|leaf|leaves|kangkung/i, "v", "Fibre + vitamins A, C, K", "healthy gut, skin and immune system"],
+    [/carrot|pumpkin|capsicum|pepper|tomato|cucumber|bean sprout|mushroom|eggplant|aubergine|zucchini|okra|onion|veg|vegetable/i, "v", "Fibre + vitamins", "healthy gut and skin"],
+    [/apple|banana|orange|mango|berry|berries|grape|kiwi|pear|papaya|watermelon|melon|pineapple|fruit/i, "f", "Fibre + vitamin C", "immune system and quick energy"],
+    [/avocado|nut|almond|peanut|cashew|seed|olive/i, "h", "Healthy fats", "brain, skin and feeling full"],
+    [/fries|chips|crisps|fried|nugget|tempura|curry puff|samosa/i, "t", "Energy + fat", "a fun food, fine sometimes"], [/cake|cookie|biscuit|donut|doughnut|ice cream|chocolate|candy|sweet|dessert|kuih/i, "t", "Sugar", "a treat, enjoy it slowly"],
+    [/water|plain tea|green tea/i, "w", "Water", "keeps you fresh and focused"]
+  ];
+  function nvfKnow(n) { var L = []; for (var i = 0; i < NVFK.length; i++) if (NVFK[i][0].test(n) && !(L.length && L[0][1] === "t" && NVFK[i][1] === "d")) L.push(NVFK[i]); return L; }
+  function nvfBreak(r) {
+    var items = r.items && r.items.length ? r.items : [{ name: "Your meal", portion: "" }], has = {}, off = !!S.fuelOff;
+    var rows = items.map(function (x) {
+      var K = nvfKnow(x.name || ""), k = K[0]; K.forEach(function (q) { has[q[1]] = 1; });
+      var nums = [], rg = function (v, u) { return Array.isArray(v) ? v[0] + (v[1] !== v[0] ? "-" + v[1] : "") + u : isFinite(+v) && v !== "" && v != null ? Math.round(+v) + u : ""; };
+      if (!off && x.kcal != null) nums.push(rg(x.kcal, " kcal")); if (x.protein != null) nums.push(rg(x.protein, " g protein")); if (x.carbs != null) nums.push(rg(x.carbs, " g carbs")); if (x.fat != null && !off) nums.push(rg(x.fat, " g fat"));
+      nums = nums.filter(Boolean);
+      var gives = x.gives ? esc(String(x.gives).slice(0, 80)) : K.length ? K.slice(0, 2).map(function (q) { return q[2] + ": " + q[3]; }).join(". ") : "";
+      return '<li class="nvfb-i"><div><b>' + esc(x.name) + '</b>' + (x.portion ? '<span class="nvfb-p">' + esc(x.portion) + '</span>' : "") + '</div>' + (gives ? '<p class="nvfb-g">' + gives + '</p>' : "") + (nums.length ? '<p class="nvfb-n">' + nums.join(" · ") + '</p>' : "") + '</li>';
+    }).join("");
+    var tot = [];
+    if (!off && r.kcal) tot.push("About " + r.kcal[0] + " to " + r.kcal[1] + " kcal");
+    if (r.protein) tot.push(r.protein[0] + " to " + r.protein[1] + " g protein");
+    if (r.carbs) tot.push(r.carbs[0] + " to " + r.carbs[1] + " g carbs");
+    if (r.fat && !off) tot.push(r.fat[0] + " to " + r.fat[1] + " g fat");
+    var bal = [["p", "Protein"], ["c", "Carbs"], ["v", "Veg or fruit"]].map(function (g) { var ok = has[g[0]] || (g[0] === "v" && has.f) || (g[0] === "p" && has.d); return '<span class="nvfb-b' + (ok ? " ok" : "") + '">' + (ok ? "✓ " : "+ ") + g[1] + '</span>'; }).join("");
+    var miss = !(has.v || has.f) ? "Add some veg or fruit next time, like cucumber, broccoli or an apple." : !(has.p || has.d) ? "Add some protein next time: an egg, tofu, chicken or milk." : !has.c ? "Add some rice, bread or noodles so you have energy for moving." : "";
+    return '<div class="lab">What\'s on your plate</div><ul class="nvfb">' + rows + '</ul>' +
+      '<div class="nvfb-bal">' + bal + '</div>' +
+      (tot.length ? '<p class="nvfb-t">' + tot.join(" · ") + '</p>' : "") +
+      '<p>' + (r.plate === "good" ? "Good plate!" : r.plate === "add" ? "Nice start." : "Not bad.") + (miss ? " " + miss : "") + (r.tip ? " " + esc(r.tip) : "") + '</p>';
   }
   function nvfPhoto(file) {
     if (!file) return; NVC.fbusy = true; NVC.fres = null; NVC.fadd = ""; nvcPaint();
