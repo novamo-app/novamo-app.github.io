@@ -176,7 +176,7 @@
   function off(el) { return !el || SKIP[el.nodeName] || (el.closest && el.closest("[data-nolang],.nvc-msg.u,[contenteditable=true]")); }
   function put(n, en, out) { EN.set(n, { en: en, out: out }); if (n.nodeValue !== out) n.nodeValue = out; }
   // One English word, two meanings: "Back" is the go-back button only in a plain button, everywhere else (body part chips, "Back day") it is the body part. "Set" in a small tag means "already set".
-  var NAVBACK = "", BODY = "[data-pt],[data-lq-pt],[data-mis-p],[data-ez-p],[data-care-ez]";
+  var NAVBACK = "", BODY = "[data-pt],[data-nvc-do^='pk:'],[data-lq-pt],[data-mis-p],[data-ez-p],[data-care-ez]";
   function two(n, v) {
     var m = /^(\s*[‹←<]?\s*)(Back|Set)(\s*)$/.exec(v), e = n.parentNode; if (!m || !e || !e.closest) return "";
     var r = m[2] === "Set" ? e.matches(".nvc-tag") && D["Set (done)"] : e.closest("button,a") && !e.closest(BODY) && NAVBACK; return r ? m[1] + r + m[3] : "";
