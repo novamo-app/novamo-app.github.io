@@ -7763,5 +7763,10 @@ __nvD({
 "=Now she passes it on .":"والآن|هي|||تنقلها لغيرها|.",
 "=Hi. No judging, just you.":"مرحبًا. |بلا أحكام|، أنت فقط.",
 "=Don't feel like moving?":"لا تشعر برغبة في |الحركة|؟",
-"=One girl. One phone. One year.":"فتاة واحدة. هاتف واحد. |سنة واحدة."
+"=One girl. One phone. One year.":"فتاة واحدة. هاتف واحد. |سنة واحدة.",
+"Chat":"محادثة",
+"Chat with your coach...":"تحدث مع مدربك...",
+"Chat with your coach":"تحدث مع مدربك",
+"Back (body)":"الظهر",
+"Set (done)":"تم التحديد"
 });

@@ -38,3 +38,7 @@ New words in a phrase that is put together on screen and not found by `todo.js` 
 - Arabic reads from right to left. `nv-lang.js` sets `dir="rtl"` and mirrors every style rule of the app when the page loads, so write new CSS as usual with left and right. New sliders that use `scrollLeft` need `direction:ltr` on their container (see the end of the Arabic part), and new arrow or chevron icons their path in the same list.
 - Numbers change the noun: write the plural in the list ("{} دقائق") and `NOUN` in `nv-lang.js` picks the right form (5 دقائق, 20 دقيقة). A noun that is not in `NOUN` stays as written.
 - Digits stay 0-9, times are 12-hour with ص and م. Talk to the reader with the general masculine form.
+
+## Words with two meanings
+
+`"Back"` in the lists is the go-back button, `"Back (body)"` the body part; `"Set"` is the button, `"Set (done)"` the small tag. `two()` in `nv-lang.js` picks by the place on screen: a plain button goes back, body part chips are listed in `BODY`. Add a new word with two meanings the same way (and its second key to `more.txt`).

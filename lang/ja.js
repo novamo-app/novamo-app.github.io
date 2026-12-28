@@ -7760,5 +7760,10 @@ __nvD({
 "=Now she passes it on .":"今度は|彼女が|誰かに||伝える|。",
 "=Hi. No judging, just you.":"こんにちは。|だれも評価しません|。自分のための時間です。",
 "=Don't feel like moving?":"|動く|気になれない?",
-"=One girl. One phone. One year.":"ひとりの女の子。1台のスマホ。|1年間。"
+"=One girl. One phone. One year.":"ひとりの女の子。1台のスマホ。|1年間。",
+"Chat":"チャット",
+"Chat with your coach...":"コーチと話す...",
+"Chat with your coach":"コーチと話す",
+"Back (body)":"背中",
+"Set (done)":"設定ずみ"
 });

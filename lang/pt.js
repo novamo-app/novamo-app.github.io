@@ -7751,5 +7751,15 @@ __nvD({
 "=Now she passes it on .":"Agora|ela|passa|isso|adiante|.",
 "=Hi. No judging, just you.":"Oi. |Sem julgamentos|, só você.",
 "=Don't feel like moving?":"Sem vontade de |se mexer|?",
-"=One girl. One phone. One year.":"Uma garota. Um celular. |Um ano."
+"=One girl. One phone. One year.":"Uma garota. Um celular. |Um ano.",
+"Chat":"Chat",
+"Chat with your coach...":"Converse com seu coach...",
+"Chat with your coach":"Converse com seu coach",
+"Back (body)":"Costas",
+"Set (done)":"Definido",
+"Back day":"Dia de costas",
+"Glutes day":"Dia de glúteos",
+"Arms day":"Dia de braços",
+"Shoulders day":"Dia de ombros",
+"Legs day":"Dia de pernas"
 });

@@ -7751,5 +7751,10 @@ __nvD({
 "=Now she passes it on .":"Ahora|ella|se lo pasa|a|otra persona|.",
 "=Hi. No judging, just you.":"Hola. |Sin juicios|, solo tú.",
 "=Don't feel like moving?":"¿Sin ganas de |moverte|?",
-"=One girl. One phone. One year.":"Una chica. Un teléfono. |Un año."
+"=One girl. One phone. One year.":"Una chica. Un teléfono. |Un año.",
+"Chat":"Chat",
+"Chat with your coach...":"Chatea con tu coach...",
+"Chat with your coach":"Chatea con tu coach",
+"Back (body)":"Espalda",
+"Set (done)":"Fijado"
 });

@@ -7763,5 +7763,15 @@ __nvD({
 "=Now she passes it on .":"ตอนนี้|เธอ|||ส่งต่อให้คนอื่น",
 "=Hi. No judging, just you.":"สวัสดี |ไม่มีใครตัดสิน| มีแค่คุณ",
 "=Don't feel like moving?":"ไม่อยาก|ขยับตัว|เหรอ?",
-"=One girl. One phone. One year.":"เด็กสาวหนึ่งคน มือถือหนึ่งเครื่อง |หนึ่งปี"
+"=One girl. One phone. One year.":"เด็กสาวหนึ่งคน มือถือหนึ่งเครื่อง |หนึ่งปี",
+"Chat":"แชท",
+"Chat with your coach...":"คุยกับโค้ชของคุณ...",
+"Chat with your coach":"คุยกับโค้ชของคุณ",
+"Back (body)":"หลัง",
+"Set (done)":"ตั้งแล้ว",
+"Back day":"วันฝึกหลัง",
+"Glutes day":"วันฝึกก้น",
+"Arms day":"วันฝึกแขน",
+"Shoulders day":"วันฝึกไหล่",
+"Legs day":"วันฝึกขา"
 });
