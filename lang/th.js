@@ -7773,5 +7773,7 @@ __nvD({
 "Glutes day":"วันฝึกก้น",
 "Arms day":"วันฝึกแขน",
 "Shoulders day":"วันฝึกไหล่",
-"Legs day":"วันฝึกขา"
+"Legs day":"วันฝึกขา",
+"Let's pause and learn this one together.":"หยุดสักครู่ แล้วมาเรียนท่านี้ด้วยกัน",
+"Watch the figure.":"ดูที่รูปท่า"
 });

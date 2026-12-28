@@ -7773,5 +7773,7 @@ __nvD({
 "Glutes day":"ग्लूट्स का दिन",
 "Arms day":"बाँहों का दिन",
 "Shoulders day":"कंधों का दिन",
-"Legs day":"पैरों का दिन"
+"Legs day":"पैरों का दिन",
+"Let's pause and learn this one together.":"थोड़ा रुककर इसे साथ में सीखते हैं।",
+"Watch the figure.":"फ़िगर को देखो।"
 });

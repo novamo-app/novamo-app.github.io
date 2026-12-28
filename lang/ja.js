@@ -7765,5 +7765,7 @@ __nvD({
 "Chat with your coach...":"コーチと話す...",
 "Chat with your coach":"コーチと話す",
 "Back (body)":"背中",
-"Set (done)":"設定ずみ"
+"Set (done)":"設定ずみ",
+"Let's pause and learn this one together.":"いったん止めて、いっしょに練習しましょう。",
+"Watch the figure.":"人形を見て。"
 });

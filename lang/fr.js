@@ -7768,5 +7768,7 @@ __nvD({
 "Chat with your coach...":"Discute avec ton coach...",
 "Chat with your coach":"Discute avec ton coach",
 "Back (body)":"Dos",
-"Set (done)":"Défini"
+"Set (done)":"Défini",
+"Let's pause and learn this one together.":"On fait une pause et on apprend celui-ci ensemble.",
+"Watch the figure.":"Regarde la figure."
 });

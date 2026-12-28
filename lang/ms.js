@@ -7756,5 +7756,7 @@ __nvD({
 "Chat with your coach...":"Sembang dengan jurulatih awak...",
 "Chat with your coach":"Sembang dengan jurulatih awak",
 "Back (body)":"Belakang",
-"Set (done)":"Ditetapkan"
+"Set (done)":"Ditetapkan",
+"Let's pause and learn this one together.":"Kita jeda dulu dan belajar gerakan ini bersama.",
+"Watch the figure.":"Tengok figura."
 });

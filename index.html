@@ -5653,16 +5653,16 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function say(t, cut) {
     if (!coachOn()) return;
-    if (window.__nvL) t = window.__nvL.t(String(t)); // other languages: whole line first, then sentence by sentence
+    if (window.__nvL) t = window.__nvL.say(String(t)); // other languages: translated piece by piece, never read out in English
     if (vcMode() && vcSay(t, cut)) return; // COACH VOICE CLIPS
     if (cut) vcStop();
     try {
       var sp = window.speechSynthesis; if (!sp) return;
       if (cut) sp.cancel();
       // Speak sentence by sentence: the short gap between sentences sounds much more like a real person.
-      String(t).match(/[^.!?]+[.!?]*/g).forEach(function (part) {
+      (String(t).match(/[^.!?。！？।؟]+[.!?。！？।؟]*/g) || []).forEach(function (part) {
         part = part.trim(); if (!part) return;
-        var u = new SpeechSynthesisUtterance(part); if (VOICE) u.voice = VOICE; u.lang = (VOICE && VOICE.lang) || "en-US";
+        var u = new SpeechSynthesisUtterance(part); u.nv = 1; if (VOICE) u.voice = VOICE; u.lang = (VOICE && VOICE.lang) || "en-US";
         u.rate = /!$/.test(part) ? 0.98 : 0.93; u.pitch = /\?$/.test(part) ? 1.05 : 1.0; u.volume = 0.9; sp.speak(u);
       });
     } catch (e) {}
@@ -16066,7 +16066,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function nvsStop() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} if (NVS.el) NVS.el.classList.remove("on"); NVS.el = null; }
   function nvsSay(t, btn) {
     var v = nvsVoice(t); if (!v) return; nvsStop();
-    var u = new SpeechSynthesisUtterance(nvsClean(t).slice(0, 1200)); u.voice = v; u.lang = v.lang; u.rate = 1.02;
+    var u = new SpeechSynthesisUtterance(nvsClean(t).slice(0, 1200)); u.nvOwn = 1; u.voice = v; u.lang = v.lang; u.rate = 1.02;
     if (btn) { NVS.el = btn; btn.classList.add("on"); }
     u.onend = u.onerror = function () { if (NVS.el) NVS.el.classList.remove("on"); NVS.el = null; };
     speechSynthesis.speak(u);
