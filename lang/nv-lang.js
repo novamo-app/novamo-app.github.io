@@ -30,8 +30,8 @@
   // the browser's Back button can bring back a page from before the language was changed
   window.addEventListener("pageshow", function (e) { if (!e.persisted) return; var c = ""; try { c = known(localStorage.getItem(KEY)); } catch (x) {} if (c && c !== pick) location.reload(); });
 
-  // ---------- the picker (top bar for guests, Settings for members) ----------
-  function setLang(c) { try { localStorage.setItem(KEY, c); } catch (e) {} var u = location.href.replace(/([?&])lang=[\w-]+&?/, "$1").replace(/[?&]($|#)/, "$1"); if (u !== location.href) location.replace(u); else location.reload(); }
+  // ---------- the picker (globe in the top bar: welcome page, quiz and members; also in Settings) ----------
+  function setLang(c) { try { if (window.__nvKeepQuiz) window.__nvKeepQuiz(); } catch (e) {} try { localStorage.setItem(KEY, c); } catch (e) {} var u = location.href.replace(/([?&])lang=[\w-]+&?/, "$1").replace(/[?&]($|#)/, "$1"); if (u !== location.href) location.replace(u); else location.reload(); }
   function sel(cls) {
     var s = document.createElement("select"); s.className = cls; s.setAttribute("aria-label", "Language"); s.setAttribute("data-nolang", ""); s.setAttribute("data-nv-lang", "");
     window.__nvLangs.forEach(function (l) { var o = document.createElement("option"); o.value = l[0]; o.textContent = l[1]; o.selected = l[0] === pick; s.appendChild(o); });
@@ -40,17 +40,16 @@
   function picker() {
     if (window.__nvLangs.length < 2) return;
     var g = document.querySelector("header.top .top-guest"), c = document.getElementById("setCard");
-    if (g && !g.querySelector("[data-nv-lang]")) {
-      var w = document.createElement("span"); w.className = "nvl-top";
-      w.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9S15 18 12 21c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg>'; w.appendChild(sel("nvl-sel")); g.insertBefore(w, g.firstChild);
-    }
+    var globe = function (cls) { var w = document.createElement("span"); w.className = "nvl-top" + cls; w.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9S15 18 12 21c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg>'; w.appendChild(sel("nvl-sel")); return w; };
+    if (g && !g.querySelector("[data-nv-lang]")) g.insertBefore(globe(""), g.firstChild);
+    document.querySelectorAll("header.top > .me-btn, nav.tabs .side-note > .me-btn").forEach(function (m) { if (!m.parentNode.querySelector(":scope > .nvl-in")) m.parentNode.insertBefore(globe(" nvl-in"), m); });
     if (c && !c.querySelector("[data-nv-lang]")) {
       var r = document.createElement("div"); r.className = "set-row"; r.innerHTML = "<b>🌐 Language</b>"; r.appendChild(sel("nvl-set")); var at = c.querySelector(".set-row"); c.insertBefore(r, at);
     }
   }
   document.addEventListener("DOMContentLoaded", picker);
   var css = document.createElement("style");
-  css.textContent = ".nvl-top{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;flex:none}.nvl-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}.nvl-top:focus-within{outline:3px solid currentColor;outline-offset:1px}.nvl-sel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.nvl-set{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 12px;border:1px solid #1C2024;border-radius:12px;background:#fff;color:#1C2024;max-width:100%}" +
+  css.textContent = ".nvl-top{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;flex:none}.nvl-in{margin-inline-start:auto;color:#1C2024}body:not(.member):has(#vWelcome:not([hidden])) header.top>.nvl-in{display:none}.nvl-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}.nvl-top:focus-within{outline:3px solid currentColor;outline-offset:1px}.nvl-sel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.nvl-set{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 12px;border:1px solid #1C2024;border-radius:12px;background:#fff;color:#1C2024;max-width:100%}" +
     ":lang(zh) *,:lang(ja) *,:lang(ko) *,:lang(ar) *,:lang(hi) *,:lang(th) *{letter-spacing:0!important}:lang(ja) body,:lang(zh) body{line-break:strict}:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(th),:lang(ar)):is(.nvc-big,.nvs-w h2,.bl-head,.bl-l2,.tour-say h3){line-height:1.22!important}:lang(ar):is(h2,h3){line-height:1.35!important}:lang(ko) body{word-break:keep-all}:lang(de) p{hyphens:auto}html[lang]:not(:lang(en)) .nvh2-l li{grid-template-columns:38px minmax(0,1.15fr) minmax(0,1fr)}html[lang]:not(:lang(en)) .nvh2-l li b{font-size:16px;line-height:1.2}html[lang]:not(:lang(en)) .nvh2-l li span{font-size:13px;line-height:1.2}@media(max-width:760px){html[lang]:not(:lang(en)) .nvh2-l{gap:6px}html[lang]:not(:lang(en)) .nvh2-l li{padding:6px 10px 6px 6px}html[lang]:not(:lang(en)) .nvh2:has(.nvh2-l) .nvh2-fig{width:min(56vw,26vh)}}[dir=rtl] input[type=range],[dir=rtl] video,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] .nvs-frame,[dir=rtl] .nvc-ring,[dir=rtl] #nvcRing{direction:ltr}";
   document.head.appendChild(css);
   if (pick === "en") return;

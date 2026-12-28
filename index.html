@@ -13367,7 +13367,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
 
   applySavers();
   checkBadges(true);
-  show(S.ageOk && !S.answers ? "quiz" : "welcome");
+  // Changing the language loads the page again: the quiz stays on the same question with its answers (2026-12-28)
+  window.__nvKeepQuiz = function () { if (!$("vQuiz").hidden && !ready) try { sessionStorage.setItem("novamo.quiz", JSON.stringify({ qi: qi, draft: draft })); } catch (e) {} };
+  var KQ = null; try { KQ = JSON.parse(sessionStorage.getItem("novamo.quiz")); sessionStorage.removeItem("novamo.quiz"); } catch (e) {}
+  if (KQ && KQ.draft && S.ageOk) { draft = KQ.draft; qi = Math.max(0, Math.min(Q.length - 1, +KQ.qi || 0)); show("quiz"); }
+  else show(S.ageOk && !S.answers ? "quiz" : "welcome");
   if (saverMsg) setTimeout(function () { toast(saverMsg); }, 600);
 
   /* ---------- FEEDBACK BOX (day chat 2026-11-30) ---------- */
@@ -16407,6 +16411,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   window.__coNote = coNote;
   if ($("coBack")) $("coBack").addEventListener("click", function () { show("welcome"); });
   try { coHome(); } catch (e) {}
+  if ($("vQuiz") && !$("vQuiz").hidden) window.__nvh("quiz"); // page loaded again in the middle of the quiz: same look as before
 })();
 </script>
 
