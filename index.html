@@ -11510,12 +11510,18 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function fcDist(a, b) { return Math.sqrt(Math.pow((a.x - b.x) * FC.ar, 2) + Math.pow(a.y - b.y, 2)); }
   var FC_PUSH_EASY = { "Wall push-ups": 1, "Bench push-ups": 1, "Incline push-ups": 1 };
   // Count moves: each leg on its own. lift(i, val) starts a lift when val goes past `on`, ends it past `off`.
-  function fcLegCount(m, i, val, on, off, lower) {
-    var L = m.legs[i] || (m.legs[i] = { up: false, best: val });
-    var past = lower ? val < on : val > on, back = lower ? val > off : val < off;
-    if (!L.up) { if (past) { L.up = true; L.best = val; } return null; }
+  // 2026-12-28 (Yvonne's real march: 24 knee lifts, 12 counted): her standing value was often 0.86-0.93, never past the fixed
+  // "back down" line (0.94), so the next lift never started. Now "back down" is also reached a little below YOUR standing level
+  // (top, which follows your highest recent value), and with okAt a good lift counts the moment it is high enough, not after.
+  function fcLegCount(m, i, val, on, off, lower, okAt) {
+    var L = m.legs[i] || (m.legs[i] = { up: false, best: val, top: val });
+    if (!L.up) L.top = lower ? Math.max(val, L.top - 0.002 * Math.abs(L.top || 1)) : Math.min(val, L.top + 0.002 * Math.abs(L.top || 1));
+    var mg = 0.1 * Math.abs(L.top || 1), offR = lower ? Math.min(off, L.top - mg) : Math.max(off, L.top + mg), onR = lower ? Math.min(on, offR - 0.4 * mg) : Math.max(on, offR + 0.4 * mg);
+    var past = lower ? val < onR : val > onR, back = lower ? val > offR : val < offR;
+    if (!L.up) { if (past) { L.up = true; L.best = val; L.done = false; } else return null; }
     L.best = lower ? Math.min(L.best, val) : Math.max(L.best, val);
-    if (back) { L.up = false; return L.best; }
+    if (okAt != null && !L.done && (lower ? val <= okAt : val >= okAt)) { L.done = true; return val; } // good lift: count now
+    if (back) { L.up = false; return L.done ? null : L.best; }
     return null;
   }
   var FC_RULES = {
@@ -11603,7 +11609,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       },
       step: function (m, d) {
         if (d.flat > 50) return null;
-        for (var i = 0; i < 2; i++) { if (d.legs[i] == null) continue; var b = fcLegCount(m, i, d.legs[i], 120, 150, true); if (b != null) return { count: true, ok: b <= 100, fix: "Bring your knee closer to your chest!" }; }
+        for (var i = 0; i < 2; i++) { if (d.legs[i] == null) continue; var b = fcLegCount(m, i, d.legs[i], 120, 150, true, 100); if (b != null) return { count: true, ok: b <= 100, fix: "Bring your knee closer to your chest!" }; }
         return null;
       },
       live: function (m, d) { return d.flat > 50 ? ["Get into a high plank first.", ""] : null; } },
@@ -11621,7 +11627,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
         return { v: 100 * Math.min(r[0] == null ? 1 : r[0], r[1] == null ? 1 : r[1]), r: r };
       },
       step: function (m, d) {
-        for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.7, 0.85, true); if (b != null) return { count: true, ok: b <= 0.45, fix: "Knees up higher!" }; }
+        for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.7, 0.85, true, 0.45); if (b != null) return { count: true, ok: b <= 0.45, fix: "Knees up higher!" }; }
         return null;
       } },
     // 2026-12-09 (Yvonne: plank was always "wrong" on her phone): the body line is now shoulder-hip-KNEE, not ankle. Feet are often
@@ -11709,7 +11715,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   FC_RULES.march = Object.assign({}, FC_RULES.highknee, { word: ["knee lift", "knee lifts"], ready: "Face the camera and march, knees up!",
     good: ["Nice march!", "Knees up!", "Great rhythm!", "Keep marching!", "Tall and strong!"],
     step: function (m, d) {
-      for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.86, 0.94, true); if (b != null) return { count: true, ok: b <= 0.76, fix: "Lift your knees a little higher!" }; }
+      for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.86, 0.94, true, 0.76); if (b != null) return { count: true, ok: b <= 0.76, fix: "Lift your knees a little higher!" }; }
       return null;
     } });
   // 2026-12-21 (Yvonne: the camera missed her march "even though I did it right"): a normal march lifts the thigh about
@@ -11727,19 +11733,23 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       return { v: 100 * Math.min(r[0] == null ? 1 : r[0], r[1] == null ? 1 : r[1]), r: r };
     },
     step: function (m, d) {
-      for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.8, 0.92, true); if (b != null) return { count: true, ok: b <= 0.6, fix: "Kick your heels up higher!" }; }
+      for (var i = 0; i < 2; i++) { if (d.r[i] == null) continue; var b = fcLegCount(m, i, d.r[i], 0.8, 0.92, true, 0.6); if (b != null) return { count: true, ok: b <= 0.6, fix: "Kick your heels up higher!" }; }
       return null;
     } };
   FC_RULES.sidelunge = { type: "rep", view: "front", keys: ["hip", "kn", "an"], word: ["side lunge", "side lunges"],
     ready: "Face the camera. Step wide and sit into one leg.", good: ["Great side lunge!", "Nice and low!", "Strong legs!", "Smooth!", "So steady!"], pink: [FC_LEGS, FC_LEGS],
     read: function (P) { var a = fcAngle(P[23], P[25], P[27]), b = fcAngle(P[24], P[26], P[28]); return { v: Math.min(a, b), a: [a, b], bent: a < b ? 0 : 1 }; },
     step: function (m, d) {
-      if (m.phase === "up") { if (d.v < 130) { m.phase = "down"; m.r = { min: d.v, other: d.a[1 - d.bent] }; } return null; }
-      m.r.min = Math.min(m.r.min, d.v); m.r.other = Math.min(m.r.other, d.a[1 - d.bent]);
-      if (d.a[0] > 155 && d.a[1] > 155) { m.phase = "up"; return { ok: [m.r.min <= 115, m.r.other >= 145], fix: ["Sit back into the bent leg.", "Keep the other leg long."] }; }
+      // 2026-12-28 (Yvonne's real side lunges: about 20 done, 8 counted): from the front a bent knee looks straighter than it is,
+      // and she flowed straight from one side to the other. So "down" starts at 140, and a switch to the other leg also ends a lunge.
+      var fx = ["Sit back into the bent leg.", "Keep the other leg long."];
+      if (m.phase === "up") { if (d.v < 140) { m.phase = "down"; m.r = { min: d.v, other: d.a[1 - d.bent], leg: d.bent }; } return null; }
+      if (d.bent !== m.r.leg && d.v < 140 && d.a[m.r.leg] > 150) { var r0 = m.r; m.r = { min: d.v, other: d.a[1 - d.bent], leg: d.bent }; return { ok: [r0.min <= 125, r0.other >= 145], fix: fx }; }
+      m.r.min = Math.min(m.r.min, d.a[m.r.leg]); m.r.other = Math.min(m.r.other, d.a[1 - m.r.leg]);
+      if (d.a[0] > 155 && d.a[1] > 155) { m.phase = "up"; return { ok: [m.r.min <= 125, m.r.other >= 145], fix: fx }; }
       return null;
     },
-    live: function (m, d) { return m.phase === "down" ? (d.v <= 115 ? ["Nice and low! Now push back up.", "good"] : ["Sit a little lower...", ""]) : null; } };
+    live: function (m, d) { return m.phase === "down" ? (d.v <= 125 ? ["Nice and low! Now push back up.", "good"] : ["Sit a little lower...", ""]) : null; } };
   FC_RULES.dips = { type: "rep", view: "side", keys: ["sh", "el", "wr"], word: ["dip", "dips"],
     ready: "Side-on to the camera. Bend your elbows to dip down.", good: ["Great dip!", "Strong arms!", "Nice and smooth!", "Power!", "Super strong!"], pink: [FC_ARMS, FC_TRUNK],
     read: function (P, S) { return { v: fcAngle(P[S.sh], P[S.el], P[S.wr]), lean: fcFromUp(P[S.sh], P[S.hip]) }; },
