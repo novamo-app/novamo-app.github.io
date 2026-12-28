@@ -18,6 +18,7 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `parts.js .` the small check-in inside Workout, Food, Water, Calm and Sleep
 - `slim.js .` what Ask says when teens of different sizes want to lose weight; `slim-words.js` is the word check on its own
 - `foodlog.js .` typed meals, plate photo with a pretend server, no internet, food worries
+- `plate.js . <server file>` plate photo: messy and cut-off AI answers through the real server code, then the result in the app, numbers hidden or not
 - `day1.js .`: that new teen's first day through the coach button (check in, workout, water, bedtime), then the next morning. Run `newvisitor.js` first.
 - `node tools/teentest/progress.js .` weeks of saved progress, 9 days off, a Streak Saver day and a first day; checks that streaks, minutes and settings survive
 - `node tools/teentest/workout.js .` a whole workout with a fast clock, and one that is quit
