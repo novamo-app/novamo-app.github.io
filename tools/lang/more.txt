@@ -522,3 +522,30 @@ Start glutes + hips workout
 Start back + posture workout
 Start shoulders workout
 Start full-body workout
+{} rep
+{} reps
+{} point
+{} points
+{}: {} of {} good reps
+{}: {} of {} good points
+rep
+reps
+point
+points
+{} g protein
+{} g carbs
+{} g fat
+{}-{} g protein
+{}-{} g carbs
+{}-{} g fat
+{}-{} kcal
+{} kcal
+White rice
+{} bowl
+{} bowls
+{} piece
+{} pieces
+{} slice
+{} slices
+about a palm
+about a fist
