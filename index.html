@@ -7652,6 +7652,25 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var legs = d.names.filter(function (n) { return /g/.test(BODY[n] || ""); }).length >= d.names.length / 2;
     var id = legs ? "sore" : "afterstretch", p = libPlan(id); return p ? { id: id, t: legs ? "Leg stretch" : "Full-body stretch", mins: libMins(p) } : null;
   }
+  // WHAT IT DID FOR YOU (12-28 Yvonne, after Keep's workout analysis): the body parts that worked most, in plain words. Counted from the moves in the workout.
+  var RES_WHY = {
+    g: ["Legs + glutes", "They did the big work today. Strong legs help you run, jump and climb stairs."],
+    a: ["Core", "It kept your body steady. A strong core helps you stand tall and move better."],
+    r: ["Arms, chest + shoulders", "They did the pushing. That helps with push-ups, heavy bags and ball sports."],
+    b: ["Back", "It pulled your shoulders back. That feels good after hours at a desk or on your phone."],
+    c: ["Heart + lungs", "They worked harder to move blood and air. Do this often and stairs feel easier."],
+    s: ["Stretching", "You loosened up tight spots. Moving feels easier when you do this often."]
+  };
+  function resWhy(names) {
+    var n = {}; (names || []).forEach(function (m) { var t = BODY[m] || ""; for (var i = 0; i < t.length; i++) n[t.charAt(i)] = (n[t.charAt(i)] || 0) + (i ? 0.5 : 1); });
+    var K = Object.keys(n).filter(function (k) { return RES_WHY[k]; }).sort(function (x, y) { return n[y] - n[x]; });
+    return K.filter(function (k, i) { return !i || (i === 1 && n[k] >= 1 && n[k] >= n[K[0]] * 0.35); }); // a second part only when it really worked too
+  }
+  function resWhyHtml(d) {
+    var K = resWhy(d.names); if (!K.length) return "";
+    return '<div class="res-coach res-why"><b>What this did for you</b><ul>' + K.map(function (k) { return '<li><strong>' + RES_WHY[k][0] + '</strong><span>' + RES_WHY[k][1] + '</span></li>'; }).join("") + '</ul>' +
+      (K.some(function (k) { return /[garb]/.test(k); }) ? '<p>Your muscles get stronger while you rest, so sleep well tonight.</p>' : '') + '</div>';
+  }
   function resShow(d) {
     if (!d) return; RES.d = d;
     var ov = $("resOv"); if (!ov) { ov = document.createElement("div"); ov.id = "resOv"; ov.className = "res-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Your results"); document.body.appendChild(ov); }
@@ -7685,7 +7704,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     nxt.push("Drink some water. 💧");
     h += '<div class="res-lists"><div><b>✅ You did well</b><ul>' + well.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div><div><b>💪 Next time</b><ul>' + nxt.slice(0, 2).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div></div>';
     var stx = resStretch(d), soc = typeof socOn === "function" && socOn() && S.socShare !== false;
-    var cn = window.__nvcAfter ? window.__nvcAfter() : null; if (cn) h += '<div class="res-coach"><b>Your coach</b><p>' + cn.t + '</p></div>';
+    var cn = window.__nvcAfter ? window.__nvcAfter() : null; h += resWhyHtml(d); if (cn) h += '<div class="res-coach"><b>Your coach</b><p>' + cn.t + '</p></div>';
     h += '<div class="res-acts">' + (stx ? '<button class="btn cyan" type="button" data-res="stretch">🧘 Do the ' + stx.mins + '-min ' + stx.t.toLowerCase() + '</button>' : '') +
       (soc ? '<button class="btn ghost" type="button" data-res="share">🙌 Share with my friends</button>' : '') +
       crecBtn() + '<button class="btn' + (stx ? ' ghost' : '') + '" type="button" data-res="done">' + (cn ? cn.b : "Done") + '</button></div></div>';
@@ -9947,7 +9966,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function wkClockTxt(ms) { var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x; }
   function wkNum(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function wkKm(m) { return (m / 1000).toFixed(2) + " km"; }
-  function wkStore() { try { localStorage.setItem(WK_KEY, JSON.stringify({ mode: WK.mode, acc: wkMs(), steps: WK.steps, dist: Math.round(WK.dist), gps: WK.gps, t: Date.now() })); } catch (e) {} }
+  function wkStore() { try { localStorage.setItem(WK_KEY, JSON.stringify({ mode: WK.mode, plan: WK.plan || "", acc: wkMs(), steps: WK.steps, dist: Math.round(WK.dist), gps: WK.gps, t: Date.now() })); } catch (e) {} }
   function wkClear() { try { localStorage.removeItem(WK_KEY); } catch (e) {} }
   function wkName() { return WK_MODES[WK.mode][0]; }
   function wkCardPaint() {
@@ -9965,6 +9984,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   document.body.insertAdjacentHTML("beforeend",
     '<div class="wk-ov" id="wkOv" hidden role="dialog" aria-modal="true" aria-label="Outdoor mode"><div class="wk-in">' +
     '<div class="eyebrow" id="wkMode">Walk</div><div class="wk-clock" id="wkClock">0:00</div>' +
+    '<div class="wk-part" id="wkPart" hidden><b id="wkPartN"></b><span id="wkPartT"></span><small id="wkPartX"></small></div>' +
     '<div class="wk-stats"><div><b id="wkSteps">0</b><small>steps</small></div><div id="wkDistBox" hidden><b id="wkDist">0.00 km</b><small>distance</small></div></div>' +
     '<p class="wk-note" id="wkNote"></p>' +
     '<div class="wk-ask" id="wkAsk" hidden><b>How far did you go?</b><div class="wk-row"><input class="log-in" id="wkAskIn" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 2.5" aria-label="How far"><div class="chips wk-unit" id="wkAskUnit" role="group" aria-label="Unit"><button type="button" data-u="km" aria-pressed="true">km</button><button type="button" data-u="steps" aria-pressed="false">steps</button></div></div>' +
@@ -9976,7 +9996,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     $("wkClock").textContent = wkClockTxt(wkMs());
     $("wkSteps").textContent = WK.seen || WK.steps ? wkNum(WK.steps) : "--"; $("wkSteps").parentNode.hidden = WK.mode === "treadmill";
     $("wkDistBox").hidden = !WK.gps; $("wkDist").textContent = wkKm(WK.dist);
-    $("wkPause").textContent = WK.run ? "Pause" : "Resume";
+    $("wkPause").textContent = WK.run ? "Pause" : "Resume"; wkpPaint();
   }
   function wkMotion(e) {
     var a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
@@ -10018,10 +10038,54 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (WK.lock) { try { WK.lock.release(); } catch (e) {} WK.lock = null; }
     if (on) { try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { WK.lock = l; }).catch(function () {}); } catch (e) {} }
   }
+  // COACHED WALKS + RUNS (12-28, idea from Keep: a coach voice that runs with you). A plan is a list of parts [kind, seconds];
+  // the coach talks at the start of each part and in between. Never about speed or weight. New spoken lines: tools/lang/voice-test.js.
+  var WKP = {
+    walk10: { n: "Easy walk", m: "walk", d: "Good for a tired day or a clear head.", s: [["warm", 120], ["brisk", 360], ["cool", 120]] },
+    walk20: { n: "Longer walk", m: "walk", d: "Fast enough to warm you up, easy enough to talk.", s: [["warm", 180], ["brisk", 840], ["cool", 180]] },
+    run1: { n: "First run", m: "run", d: "4 jogs of 1 minute, with walking in between. Made for beginners.", s: [["warm", 240], ["jog", 60], ["walk", 120], ["jog", 60], ["walk", 120], ["jog", 60], ["walk", 120], ["jog", 60], ["cool", 360]] },
+    run2: { n: "Next run", m: "run", d: "4 jogs of 3 minutes, with walking in between.", s: [["warm", 240], ["jog", 180], ["walk", 90], ["jog", 180], ["walk", 90], ["jog", 180], ["walk", 90], ["jog", 180], ["cool", 270]] },
+    run3: { n: "Steady run", m: "run", d: "One slow 12-minute jog. Try it when Next run feels okay.", s: [["warm", 240], ["jog", 720], ["cool", 240]] }
+  };
+  var WKP_N = { warm: "Easy walk to warm up", brisk: "Walk a bit faster", jog: "Slow jog", walk: "Walk and breathe", cool: "Walk slowly to cool down" };
+  var WKP_MID = ["Relax your shoulders and let your arms swing.", "Look up, and watch for cars and bikes.", "You don't need to be fast. You just need to keep going.", "Breathe in slowly, and breathe out slowly.", "Take small, quiet steps."];
+  function wkpLen(P) { return P.s.reduce(function (t, x) { return t + x[1]; }, 0); }
+  function wkpCues(P) { // [second, line, is it a new part]
+    var L = [], t = 0, all = wkpLen(P), mid = 0, jogs = P.s.filter(function (x) { return x[0] === "jog"; }).length, j = 0;
+    P.s.forEach(function (x) {
+      if (x[0] === "jog") j++;
+      L.push([t, x[0] === "warm" ? "Let's go! Start with an easy walk to warm up." : x[0] === "brisk" ? "Now walk a bit faster. You should still be able to talk." : x[0] === "walk" ? "Good job. Walk now, and get your breath back." :
+        x[0] === "cool" ? "The hard part is done. Walk slowly and let your body calm down." : j === 1 ? "Time to jog. Go slowly. If you can't talk, slow down." : j === jogs ? "Last jog. You can do this one." : "Time to jog again. Keep it slow and easy.", 1]);
+      if (x[0] !== "cool") for (var q = 90; q <= x[1] - 60; q += 120) L.push([t + q, WKP_MID[mid++ % WKP_MID.length], 0]);
+      t += x[1];
+    });
+    var half = all / 2; if (L.some(function (c) { return Math.abs(c[0] - half) < 25 && c[2]; })) half += 30;
+    L.push([half, "You're halfway. Nice work.", 0.5]); L.push([all - 60, "One minute left.", 0.5]);
+    L.sort(function (a, b) { return a[0] - b[0]; });
+    return L.filter(function (c, i) { return !L.some(function (o) { return o[2] > c[2] && Math.abs(o[0] - c[0]) < 25; }); }); // never two lines on top of each other
+  }
+  function wkpPart(P, sec) { var t = 0, i = 0; while (i < P.s.length - 1 && sec >= t + P.s[i][1]) t += P.s[i++][1]; return { i: i, k: P.s[i][0], left: Math.max(0, Math.ceil(t + P.s[i][1] - sec)) }; }
+  function wkpPaint() {
+    var P = WKP[WK.plan], b = $("wkPart"); b.hidden = !P || WK.done || !$("wkAsk").hidden; if (b.hidden) return;
+    var p = wkpPart(P, wkMs() / 1000), n = P.s[p.i + 1];
+    $("wkPartN").textContent = WKP_N[p.k]; $("wkPartT").textContent = wkClockTxt(p.left * 1000); $("wkPartX").textContent = n ? "Next: " + WKP_N[n[0]] : "Last part";
+  }
+  function wkpTick() { // true when the plan is finished
+    var P = WKP[WK.plan]; if (!P || !WK.run) return false;
+    var sec = wkMs() / 1000, all = wkpLen(P), c = null;
+    if (sec >= all) { wkSet(false); WK.acc = all * 1000; wkFinish(); if (!WK.done) say("You did it! That was the whole plan.", true); return true; }
+    while (WK.ci < WK.cues.length && WK.cues[WK.ci][0] <= sec) c = WK.cues[WK.ci++];
+    if (c && sec - c[0] < 20) { if (c[2] === 1 && c[0]) { beep(true); try { if (navigator.vibrate) navigator.vibrate(200); } catch (e) {} } say(c[1], c[2] === 1); }
+    wkpPaint(); return false;
+  }
+  function wkpSet(id, sec) { WK.plan = WKP[id] ? id : ""; WK.cues = WK.plan ? wkpCues(WKP[id]) : []; WK.ci = WK.cues.filter(function (c) { return c[0] < sec; }).length; WK.kmSaid = Math.floor(WK.dist / 1000); wkpPaint(); }
+  function wkpStart(id) { if (!WKP[id]) return; WK.mode = WKP[id].m; wkCardPaint(); audioWake(); wkStart(id); }
   function wkTick() {
+    if (wkpTick()) return;
     var ms = wkMs(); $("wkClock").textContent = wkClockTxt(ms);
-    var m5 = Math.floor(ms / 300000);
-    if (WK.run && m5 > WK.spoke) { WK.spoke = m5; say(m5 * 5 + " minutes! Keep going."); }
+    var m5 = Math.floor(ms / 300000), k1 = Math.floor(WK.dist / 1000);
+    if (WK.run && WK.gps && k1 > (WK.kmSaid || 0)) { WK.kmSaid = k1; say(k1 === 1 ? "One kilometre done." : k1 + " kilometres done."); }
+    if (WK.run && !WK.plan && m5 > WK.spoke) { WK.spoke = m5; say(m5 * 5 + " minutes! Keep going."); }
     if (ms >= WK_MAXMS && WK.run) wkSet(false);
     if (Date.now() - WK.saveT > 15000) { WK.saveT = Date.now(); wkStore(); }
     if (!WK.seen) wkNote();
@@ -10035,11 +10099,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     WK.open = !!on; $("wkOv").hidden = !on; document.documentElement.classList.toggle("sl-lock", !!on);
     clearInterval(WK.iv); if (on) WK.iv = setInterval(wkTick, 1000);
   }
-  function wkStart() {
+  function wkStart(plan) {
     WK.acc = 0; WK.steps = 0; WK.dist = 0; WK.spoke = 0; WK.done = false; WK.gpsErr = false; WK.run = false; WK.asked = false; WK.manKm = 0; WK.manSteps = 0; $("wkAsk").hidden = true; $("wkEnd").hidden = false;
     WK.gps = WK.mode !== "treadmill" && !!$("wkGps").checked; $("wkCancel").hidden = false; $("wkPause").hidden = false; $("wkEnd").textContent = "Finish";
+    wkpSet(typeof plan === "string" ? plan : "", 0);
     wkListen(); wkOpen(true); wkSet(true); wkNote();
-    say(wkName() + " started. Have fun out there!", true);
+    if (WK.plan) wkpTick(); else say(wkName() + " started. Have fun out there!", true);
   }
   // ===== DANCE TO MY SONG v1 test (2026-12-16 night run 2:37). The song is read and played on the device only. Saved: { name, dur, bpm, off } in localStorage "glowup.dance". =====
   var DZ_MV = { calm: ["Step touch", "Grapevine", "Side shuffles", "Hip sways"], mid: ["Heel digs", "Knee strikes", "Step jacks", "Overhead punches", "Uppercuts"], big: ["Star jumps", "Jumping jacks", "Ski hops", "Shadow boxing"] };
@@ -10150,7 +10215,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   });
   window.__dz = DZ;
   function wkFinish() {
-    if (WK.done) { WK.done = false; wkOpen(false); wkCardPaint(); return; }
+    if (WK.done) { WK.done = false; wkOpen(false); wkCardPaint(); if (typeof nvcPaint === "function") nvcPaint(); return; }
     wkSet(false); wkLock(false);
     if (!WK.asked && wkMs() >= 60000 && (WK.mode === "treadmill" || (!WK.steps && !(WK.gps && WK.dist >= 10)))) { // WALK v2: ask how far
       WK.asked = true; $("wkAsk").hidden = false; $("wkPause").hidden = true; $("wkEnd").hidden = true; $("wkAskIn").value = "";
@@ -10171,10 +10236,10 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     confetti(120); say("Great job! " + mins + " minutes saved.", true);
     afterActivity();
   }
-  function wkCancel() { wkSet(false); wkLock(false); wkClear(); WK.done = false; wkOpen(false); toast("Not saved. See you next time!"); }
+  function wkCancel() { hush(); wkSet(false); wkLock(false); wkClear(); WK.done = false; wkOpen(false); toast("Not saved. See you next time!"); }
   $("wkPick").addEventListener("click", function (e) { var b = e.target.closest("[data-wk]"); if (!b) return; WK.mode = b.getAttribute("data-wk"); wkCardPaint(); });
-  $("wkGo").addEventListener("click", wkStart);
-  $("wkPause").addEventListener("click", function () { wkSet(!WK.run); wkNote(); });
+  $("wkGo").addEventListener("click", function () { wkStart(); });
+  $("wkPause").addEventListener("click", function () { if (WK.run) hush(); wkSet(!WK.run); wkNote(); });
   $("wkEnd").addEventListener("click", wkFinish);
   $("wkCancel").addEventListener("click", wkCancel);
   function wkUnitSet(id, u) { $(id).querySelectorAll("[data-u]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-u") === u)); }); var inp = id === "wkAskUnit" ? $("wkAskIn") : $("wkStepsIn"); inp.placeholder = u === "km" ? "km, e.g. 2.5" : "Steps, e.g. 4500"; inp.setAttribute("aria-label", u === "km" ? "How many km" : "How many steps"); }
@@ -10199,7 +10264,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       var w = JSON.parse(localStorage.getItem(WK_KEY) || "null"); if (!w) return;
       if (!(w.t > 0) || Date.now() - w.t > WK_MAXMS || !WK_MODES[w.mode]) { wkClear(); return; }
       WK.mode = w.mode; WK.acc = Math.min(+w.acc || 0, WK_MAXMS); WK.steps = +w.steps || 0; WK.dist = +w.dist || 0; WK.gps = !!w.gps; WK.run = false; WK.done = false;
-      WK.spoke = Math.floor(WK.acc / 300000); $("wkCancel").hidden = false; $("wkPause").hidden = false; $("wkEnd").textContent = "Finish";
+      WK.spoke = Math.floor(WK.acc / 300000); $("wkCancel").hidden = false; $("wkPause").hidden = false; $("wkEnd").textContent = "Finish"; wkpSet(w.plan, WK.acc / 1000);
       wkOpen(true); wkPaint(); $("wkNote").textContent = "Welcome back! Tap Resume to keep going, or Finish to save.";
     } catch (e) { wkClear(); }
   }, 450);
@@ -16306,6 +16371,46 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       '<ul class="nvdf-l"><li><b>Trains</b><span>' + f[1] + '</span></li><li><b>Wakes up</b><span>' + f[2] + '</span></li><li><b>Helps you</b><span>' + f[3] + '</span></li>' + (mv ? '<li><b>Moves</b><span>' + mv + '</span></li>' : "") + '</ul>' +
       nvcBtn(k === "stretch" ? "Gentle moves" : "Start " + f[0].replace(" day", "").toLowerCase() + " workout", k === "stretch" ? "easymv" : "dfgo:" + k, "gh", "play") + '</div>';
   }
+  // PICK A WORKOUT (12-28 Yvonne, after Keep's filters): body part, time and how hard, then start. Same moves, swaps and timer as the coach workouts.
+  var NVPK_B = [["full", "Whole body"], ["legs", "Legs"], ["glutes", "Glutes"], ["core", "Core"], ["arms", "Arms + chest"], ["shoulders", "Shoulders"], ["back", "Back"], ["sweat", "Get sweaty"], ["stretch", "Stretch"]];
+  var NVPK_T = [5, 10, 15, 20], NVPK_H = [["easy", "Easy", 30, 25], ["normal", "Normal", 40, 20], ["hard", "Hard", 45, 15]];
+  var NVPK_S = ["Cat and cow", "Child's pose", "Hip flexor stretch", "Hamstring stretch", "Chest opener stretch", "Cobra stretch", "Butterfly stretch"];
+  function nvpkGet(d) {
+    var P = NVC.pk; if (P) return P; var lv = S.answers && S.answers.level, f = nvdfPart(d);
+    return NVC.pk = { b: f || "full", t: d.g <= 7 ? 5 : d.g <= 12 ? 10 : d.g <= 17 ? 15 : 20, h: lv === "new" || (d.rd && d.rd.lv === "easy") ? "easy" : "normal" };
+  }
+  function nvpkBlock(P) { // the number of moves and rounds that comes closest to the time you picked, warm-up and rests counted
+    var H = NVPK_H.filter(function (x) { return x[0] === P.h; })[0], st = P.b === "stretch", band = ageBand(S.answers || {}), pool = (st ? NVPK_S : P.b === "sweat" ? CO_SWEAT : CO_MOVES[P.b]).filter(function (m) { return MOVE_FIG[m]; });
+    var L = coPick(pool, 6, +todayKey().replace(/-/g, "") % 233280 + (P.n || 0) * 13), best = null;
+    for (var n = 3; n <= L.length; n++) {
+      var one = applyNoMat(L.slice(0, n).map(function (m) { return { name: m, tip: coTip(m), fig: MOVE_FIG[m] || "jack" }; }), band);
+      for (var q = 1; q <= 5; q++) { var mv = []; for (var i = 0; i < q; i++) mv = mv.concat(one);
+        var b = { work: H[2], rest: st ? 5 : H[3], noWarm: st || P.t <= 5, moves: mv }, m = runMins(b, "__coach"), o = Math.abs(m - P.t) * 10 + Math.abs(q - 2);
+        if (!best || o < best.o) best = { o: o, b: b, mins: m, rounds: q, one: one }; }
+    }
+    return best;
+  }
+  function nvpkPanel(d) {
+    if (d.mode === "sick" || (d.rd && d.rd.lv === "pain")) return '<div class="nvc-t w"><div class="name">Rest first</div><p>' + (d.mode === "sick" ? "Come back to this when you feel better." : "Something hurts today, so no workout. If it still hurts tomorrow, tell a parent.") + '</p></div>';
+    var P = nvpkGet(d), B = nvpkBlock(P), ch = function (k, v, t) { var on = String(P[k]) === String(v); return '<button class="nvpk-c' + (on ? " on" : "") + '" type="button" aria-pressed="' + on + '" data-nvc-do="pk:' + k + ':' + v + '">' + t + '</button>'; };
+    return '<div class="nvc-t w nvpk"><div class="lab">Body part</div><div class="nvpk-r">' + NVPK_B.map(function (x) { return ch("b", x[0], x[1]); }).join("") + '</div>' +
+      '<div class="lab">How long</div><div class="nvpk-r">' + NVPK_T.map(function (x) { return ch("t", x, x + " min"); }).join("") + '</div>' +
+      '<div class="lab">How hard</div><div class="nvpk-r">' + NVPK_H.map(function (x) { return ch("h", x[0], x[1]); }).join("") + '</div></div>' +
+      '<div class="nvc-t w"><div class="lab">Your workout</div><div class="name">About ' + B.mins + ' minutes</div><ul class="nvc-list">' + B.one.map(function (m) { return '<li>' + esc(m.name) + '</li>'; }).join("") + '</ul>' + (B.rounds > 1 ? '<p>' + B.rounds + ' rounds</p>' : "") + '<div class="nvc-row">' + nvcBtn("Start", "pkgo", "", "play") + nvcBtn("Other moves", "pknew", "gh") + '</div></div>';
+  }
+  // WALK OR RUN WITH ME: the coached plans above, in the Workout part. Knees, ankles or "no running" in the quiz = walks only.
+  function nvrnPanel(d) {
+    if (d.mode === "sick" || (d.rd && d.rd.lv === "pain")) return nvpkPanel(d);
+    var av = (S.answers && S.answers.avoid) || [], soft = ["knees", "ankles", "norun", "nojump"].some(function (x) { return av.indexOf(x) >= 0; }), easy = d.rd && d.rd.lv === "easy", ids = Object.keys(WKP).filter(function (k) { return !soft || WKP[k].m === "walk"; });
+    var on = ids.indexOf(NVC.rn) >= 0 ? NVC.rn : easy ? "walk10" : soft ? "walk20" : "run1", P = WKP[on], g = !!$("wkGps").checked;
+    return '<div class="nvc-t w nvpk"><div class="lab">Pick one</div><div class="nvpk-r">' + ids.map(function (k) { return '<button class="nvpk-c' + (k === on ? " on" : "") + '" type="button" aria-pressed="' + (k === on) + '" data-nvc-do="rn:' + k + '">' + WKP[k].n + '</button>'; }).join("") + '</div>' +
+      '<div class="name">' + wkpLen(P) / 60 + ' minutes</div><p>' + P.d + '</p>' + (soft ? '<p>You told me to go easy on some moves, so I only show walks here.</p>' : "") + '</div>' +
+      '<div class="nvc-t w"><div class="lab">Before you go</div><ul class="nvc-list"><li>Pick a bright, busy path and tell a parent where you are going.</li><li>Keep the sound low or use one earbud, so you can hear cars.</li><li>Keep this page open with the screen on. My voice stops when the phone locks.</li></ul>' +
+      '<div class="nvpk-r nvrn-o"><button class="nvpk-c' + (g ? " on" : "") + '" type="button" aria-pressed="' + g + '" data-nvc-do="rngps">Show my distance</button>' + (coachOn() ? "" : '<button class="nvpk-c" type="button" data-nvc-do="rnvoice">Turn my voice on</button>') + '</div>' + (g ? '<p>This uses GPS. Your location is never saved.</p>' : "") +
+      '<div class="nvc-row">' + nvcBtn("Start", "rngo:" + on, "", "play") + '</div></div>';
+  }
+  function nvrnTile(d) { return nvpkTile(d) ? '<div class="nvc-t w"><div class="lab">Go outside</div><p>I talk you through it: when to walk, when to jog and when to rest.</p>' + nvcBtn("Walk or run with me", "outside", "gh", "arrow") + '</div>' : ""; }
+  function nvpkTile(d) { return d.mode === "sick" || d.mode === "break" || (d.rd && d.rd.lv === "pain") ? "" : '<div class="nvc-t w"><div class="lab">Want something else?</div><p>Pick a body part, a time and how hard.</p>' + nvcBtn("Pick a workout", "pick", "gh", "arrow") + '</div>'; }
   function nvcPanel(k, d) { return NVST_K.indexOf(k) < 0 ? nvpcCard(k, d) + nvcPanel1(k, d) : nvstWrap(k, d, nvpcCard(k, d), nvcPanel1(k, d)); }
   // SIMPLE STEPS (12-26 Yvonne: "simple but easy to follow, with many stuff inside"): every part reads 1 Check in, 2 Do it now, 3 More inside, plus a tip of the day.
   var NVST_K = ["move", "food", "water", "calm", "sleep"];
@@ -16332,6 +16437,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function nvcPanel1(k, d) {
     if (k === "break") return nvbkPanel();
     if (k === "medals") return nvmdPanel();
+    if (k === "pick") return nvpkPanel(d);
+    if (k === "outside") return nvrnPanel(d);
     if (k === "mode") return Object.keys(NVM).map(function (m) { var on = d.mode === m; return '<button class="nvc-t' + (on ? " on" : "") + '" type="button" data-nvc-do="mode:' + m + '" aria-pressed="' + on + '"><div class="lab">' + (on ? "On now" : m === "break" ? "You pick how long" : NVM[m][2] > 1 ? "For " + NVM[m][2] + " days" : m === "normal" ? "Usual plan" : "Just today") + '</div><div class="name">' + NVM[m][0] + '</div><p>' + NVM[m][1] + '</p></button>'; }).join("") +
       '<div class="nvc-t w"><div class="lab">How it works</div><p>Pick what kind of day it is. Your workout, food and sleep tips change to fit. Sick day and festival last today only; exam week and holiday last 7 days. This stays on your phone.</p></div>';
     if (k === "week") return nvwPanel();
@@ -16355,7 +16462,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (k === "move") {
       var p = Math.min(100, Math.round(d.dn / d.g * 100)), easy = d.rd && (d.rd.lv === "easy" || d.rd.lv === "pain");
       return '<div class="nvc-t w dark"><div class="lab">Today\'s workout ' + tag(d.done.move) + '</div><div class="name">' + esc(d.wn) + '</div><p>' + (d.mode === "break" ? "You're on a break. No workout, nothing to catch up on." : easy ? (d.rd.lv === "pain" ? "Rest the part that hurts. Only gentle moves that don't hurt." : "Easy day, because " + esc(d.rd.why) + ".") : d.dn + " of " + d.g + " minutes done.") + '</p><div class="nvc-bar"><s style="width:' + p + '%"></s></div><div class="nvc-row">' + (d.mode === "break" ? nvcBtn("My break", "brkopen", "gh") : d.rd && d.rd.lv === "pain" ? nvcBtn("Rest + breathe", "calm", "", "wind") + nvcBtn("Gentle moves", "easymv", "gh") : easy ? nvcBtn("Gentle moves", "easymv", "", "play") + nvcBtn("Normal workout", "move", "gh") : nvcBtn(d.dn > 0 ? "Keep going" : "Start workout", "move", "", "play") + nvcBtn("Not feeling it?", "meh", "gh")) + '</div></div>' +
-        nvdfCard(d) + '<div class="nvc-t"><div class="lab">Streak</div><div class="val">' + d.st + '<small>' + (d.st === 1 ? "day" : "days") + '</small></div><p>Best ' + Math.max(S.best || 0, d.st) + '</p></div>' +
+        nvdfCard(d) + nvpkTile(d) + nvrnTile(d) + '<div class="nvc-t"><div class="lab">Streak</div><div class="val">' + d.st + '<small>' + (d.st === 1 ? "day" : "days") + '</small></div><p>Best ' + Math.max(S.best || 0, d.st) + '</p></div>' +
         '<div class="nvc-t"><div class="lab">This week</div>' + nvcWeek() + '<p>Days you moved.</p></div>';
     }
     if (k === "food") {
@@ -16400,7 +16507,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function nvcZoomHtml(k, d) {
     if (k === "all") k = "";
-    var nm = k === "mode" ? "What kind of day?" : k === "break" ? "I need a break" : k === "medals" ? "My medals" : k === "week" ? "Your week" : k === "goals" ? "My goals" : k === "day" ? "My day" : k === "month" ? "Your month" : k === "measure" ? "How to measure" : k === "ideas" ? "Food ideas" : k === "progress" ? "Your progress" : k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
+    var nm = k === "mode" ? "What kind of day?" : k === "break" ? "I need a break" : k === "medals" ? "My medals" : k === "pick" ? "Pick a workout" : k === "outside" ? "Walk or run with me" : k === "week" ? "Your week" : k === "goals" ? "My goals" : k === "day" ? "My day" : k === "month" ? "Your month" : k === "measure" ? "How to measure" : k === "ideas" ? "Food ideas" : k === "progress" ? "Your progress" : k ? NVC_P.filter(function (x) { return x[0] === k; })[0][1] : "All of today";
     return '<div class="nvc-zh" data-part="' + (k || "all") + '"><button class="nvc-back' + (k ? "" : " nvc-ph") + '" type="button" data-nvc-back>' + nvcI("back") + (k ? "Ring" : "Back") + '</button><h3>' + nm + '</h3></div><div class="nvc-bento" data-part="' + (k || "all") + '">'  + nvcPanel(k, d) + '</div>';
   }
   function nvcBuild() {
@@ -16742,6 +16849,15 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "calm") calmOpen("box");
     else if (a === "sleep") nvoOpen("sleepwk");
     else if (a === "wind") calmOpen("wind");
+    else if (a === "outside") nvcOpen("outside", t);
+    else if (a.slice(0, 3) === "rn:") { NVC.rn = a.slice(3); nvcPaint(); }
+    else if (a === "rngps") { $("wkGps").checked = !$("wkGps").checked; nvcPaint(); }
+    else if (a === "rnvoice") { S.sound = true; save(); try { soundBtn(); audioWake(); } catch (x) {} say("Hi! I'm your coach. We'll do this together, nice and easy.", true); nvcPaint(); }
+    else if (a.slice(0, 5) === "rngo:") wkpStart(a.slice(5));
+    else if (a === "pick") { NVC.pk = null; nvcOpen("pick", t); }
+    else if (a.indexOf("pk:") === 0) { var pk = a.split(":"), PK = nvpkGet(nvcData()); PK[pk[1]] = pk[1] === "t" ? +pk[2] : pk[2]; nvcPaint(); var pf = document.querySelector('#nvc [data-nvc-do="' + a + '"]'); if (pf) try { pf.focus({ preventScroll: true }); } catch (er) {} }
+    else if (a === "pknew") { var PN = nvpkGet(nvcData()); PN.n = (PN.n || 0) + 1; nvcPaint(); }
+    else if (a === "pkgo") { var PG = nvpkGet(nvcData()), PB = nvpkBlock(PG); CO_RUN = PG.b === "sweat" ? "sweat" : "focus"; startTimer(-1, PB.b, "__coach"); }
     else if (a === "medals") nvcOpen("medals", $("nvcMd"));
     else if (a.indexOf("mdshare:") === 0) nvmdShare(a.slice(8));
     else if (a.indexOf("brk:") === 0) nvbkDo(a.slice(4));
@@ -17373,6 +17489,15 @@ measure();requestAnimationFrame(tick);
 <style id="nvBreak">
 .nvc-brk { display: block; margin: 0 auto 4px; min-height: 44px; padding: 0 16px; border: 0; background: none; font: 600 14px/1.2 "Space Grotesk", system-ui, sans-serif; color: var(--nk, #16181D); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .nvc-brk[hidden], .nvmd-n[hidden] { display: none; }
+/* what the workout did + pick a workout */
+body.nvf .res-why ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; } body.nvf .res-why strong, body.nvf .res-why li span { display: block; } body.nvf .res-why strong { font-size: 1.02em; }
+.wk-part { width: 100%; padding: 14px 16px; border-radius: 16px; background: #16181D; color: #fff; display: grid; gap: 4px; }
+.wk-part[hidden] { display: none; }
+.wk-part b { font-size: 1.35rem; color: #fff; } .wk-part span { font-size: 1.6rem; font-weight: 800; color: #D4FF3A; font-variant-numeric: tabular-nums; } .wk-part small { color: #D5D5DB; }
+.nvrn-o { margin-top: 12px; }
+.nvpk-r { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.nvpk-c { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #C9C9D1; color: #16181D; font: 500 15px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+body.nvf #nvc .nvpk-c.on { background: #D4FF3A !important; box-shadow: inset 0 0 0 2px #16181D; font-weight: 700; }
 /* private medals */
 .nvmd-n { display: flex; align-items: center; gap: 12px; width: 100%; margin: 4px 0 10px; padding: 10px 14px; border: 0; border-radius: 20px; background: #fff; box-shadow: 0 0 0 2px #16181D; text-align: left; color: #16181D; font: 500 15px/1.3 Inter, system-ui, sans-serif; cursor: pointer; }
 .nvmd-n svg { width: 48px; flex: none; } .nvmd-n small, .nvmd-n b { display: block; } .nvmd-n small { color: #5B5E66; }
@@ -17468,5 +17593,78 @@ body.nvf #nvc a, body.nvf #nvc .linkish, body.nvf #nvc button.lnk, body.nvf .nvh
 body.nvf #nvc .nvc-btn:not(.gh) { background: #D4FF3A !important; color: #16181D !important; }
 body.nvf #nvc .nvc-t.dark .nvc-btn.gh { color: #FFFFFF !important; }
 html body.nvf #nvc #nvcHQ, html body.nvf #nvc #nvcHQ:focus { border: 0 !important; box-shadow: none !important; background: transparent !important; outline: 0 !important; padding: 8px 0 !important; }
+/* 12-28 Yvonne picked "5 Volt x Hot Pink" (colour clash, like sports ads): black base, lime + hot pink fighting, slanted blocks, bold italic. Overrides Sunset Neon above. */
+body.nvf { --vp-l: #D4FF3A; --vp-p: #FF2E93; --vp-k: #111214; --vp-k2: #1E2025; --eng: linear-gradient(120deg, #D4FF3A, #FF2E93);
+  --c-checkin: #D4FF3A; --rc-checkin: #D4FF3A; --c-move: #FF2E93; --rc-move: #FF2E93; --c-food: #D4FF3A; --rc-food: #D4FF3A; --c-water: #FFFFFF; --rc-water: #FFFFFF; --c-calm: #FF2E93; --rc-calm: #FF2E93; --c-sleep: #FFFFFF; --rc-sleep: #FFFFFF; --c-coach: #FF2E93; --rc-coach: #FF2E93; }
+html:has(body.nvf), html body.nvf { background: linear-gradient(200deg, #111214 0 58%, #FF2E93 58% 79%, #D4FF3A 79%) fixed !important; }
+body.nvf header.top { background: rgba(17,18,20,.92) !important; border-color: #2A2C31 !important; color: #fff; }
+body.nvf header.top :is(.logo, .logo *, .brand, b, span) { color: #fff; }
+html body.nvf #nvc, html body.nvf .nvh { background: #111214 !important; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 2px #2A2C31, 10px 10px 0 0 #FF2E93 !important; border-radius: 26px !important; color: #fff; }
+body.nvf #nvc .nvc-left > :is(.nvc-who, .nvb-row, .nvc-hint), body.nvf #nvc #nvcSay, body.nvf #nvc .nvc-who, body.nvf #nvc .nvc-hint { color: #fff !important; }
+body.nvf #nvc #nvcSay { font-weight: 900; font-style: italic; letter-spacing: -.02em; }
+body.nvf #nvc #nvcSay mark { background: none !important; color: #D4FF3A !important; }
+body.nvf #nvc .nvc-who i { background: #FF2E93 !important; }
+body.nvf #nvc :is(.nvc-mode, .nvc-re) { background: #1E2025 !important; color: #fff !important; border-color: #3A3D44 !important; }
+body.nvf #nvc .nvc-brk { color: #fff !important; text-decoration-color: #FF2E93 !important; }
+body.nvf #nvc .nvc-hint { color: #B4BAC4 !important; }
+body.nvf #nvc .nvc-hchat { background: #fff !important; box-shadow: 5px 5px 0 0 #FF2E93 !important; border: 0 !important; }
+body.nvf #nvc .nvc-hchat button { background: #FF2E93 !important; color: #111 !important; }
+body.nvf .nvc-btn, body.nvf .nvh2 .nvc-btn, body.nvf #nvc .nvc-btn:not(.gh) { background: #D4FF3A !important; color: #111214 !important; box-shadow: 0 0 0 2px #111214, 6px 6px 0 0 #FF2E93 !important; border-radius: 10px !important; }
+body.nvf .nvc-btn.gh, body.nvf .nvh2 .nvc-btn.gh { background: #fff !important; color: #111214 !important; box-shadow: 0 0 0 2px #111214 !important; }
+body.nvf #nvcRing > svg circle { stroke: #2A2C31 !important; }
+body.nvf #nvcRing #nvcArc { stroke: #D4FF3A !important; }
+body.nvf #nvcRing .nvc-node em { color: #fff !important; font-weight: 800; }
+body.nvf #nvc [data-nvc], body.nvf #nvc [data-part], body.nvf #nvc [data-nvc-open] { --rt: #111214 !important; }
+body.nvf #nvcRing .nvc-node[data-nvc] { box-shadow: 0 0 0 2px #111214, 0 0 0 4px var(--rc) !important; }
+body.nvf #nvcRing .nvc-node.next { box-shadow: 0 0 0 3px #111214, 0 0 0 7px var(--rc), 0 0 34px var(--rc) !important; }
+body.nvf #nvc .nvc-core { background: #1E2025 !important; color: #fff !important; box-shadow: 0 0 0 2px #2A2C31 !important; }
+body.nvf #nvc .nvc-core :is(.lab, .val, .sub) { color: #fff !important; }
+body.nvf #nvc .nvc-core .val { font-style: italic; }
+body.nvf #nvc .nvc-core .pbar { background: #2A2C31 !important; }
+body.nvf #nvc .nvc-t { background: #fff; box-shadow: 0 0 0 2px #111214; border-radius: 14px; color: #16181D; }
+body.nvf #nvc .nvc-t.dark { background: #1E2025; box-shadow: 0 0 0 2px #FF2E93, 8px 8px 0 0 #D4FF3A; color: #fff; }
+body.nvf #nvc .nvc-t.dark .name, body.nvf #nvc .nvc-bento[data-part] > .nvc-t.dark .name { color: #D4FF3A !important; }
+body.nvf #nvc .nvc-t.lime { background: #D4FF3A !important; color: #111214 !important; box-shadow: 0 0 0 2px #111214, 8px 8px 0 0 #FF2E93; }
+body.nvf #nvc .nvc-t.lime :is(.lab, p, .name, b, span) { color: #111214 !important; }
+body.nvf #nvc .nvc-bento > .nvc-t[data-nvc-open] { background: #fff; box-shadow: 0 0 0 2px #111214, 5px 5px 0 0 var(--rc); }
+body.nvf #nvc .nvc-bento[data-part] > .nvc-t.nvpc { box-shadow: 0 0 0 2px #111214, 6px 6px 0 0 var(--rc); }
+body.nvf #nvc .nvc-zh, body.nvf #nvc .nvc-zh :is(h3, p, small, span:not(.nvc-btn *)) { color: #fff; }
+body.nvf #nvc .nvc-zh h3 { font-style: italic; font-weight: 900; letter-spacing: -.03em; }
+body.nvf #nvc .nvc-zh[data-part] h3 { background: linear-gradient(transparent 60%, #FF2E93 60%); color: #fff; }
+body.nvf #nvc .nvst { color: #fff; }
+body.nvf #nvc .nvst i { color: #B4BAC4 !important; }
+body.nvf #nvc .nvst b, body.nvf #nvc .nvc-bento[data-part] .nvst b { background: var(--rc, #D4FF3A); color: #111214; box-shadow: none; }
+body.nvf #nvc .nvc-bar s, body.nvf #nvc .nvc-prog s { background: linear-gradient(90deg, #D4FF3A, #FF2E93) !important; }
+html body.nvf .nvc-intro.nvh2 { background: linear-gradient(200deg, #111214 0 60%, #FF2E93 60% 80%, #D4FF3A 80%) !important; color: #fff; }
+html body.nvf .nvc-intro.nvh2 .nvh2-t { font-style: italic; }
+html body.nvf .nvc-intro.nvh2 .nvh2-say, html body.nvf .nvc-intro.nvh2 .nvh2-say * { color: #111214 !important; }
+html body.nvf .nvc-intro.nvh2 .nvh2-say { background: #fff !important; color: #111214 !important; box-shadow: 0 0 0 2px #111214, 10px 10px 0 0 #FF2E93 !important; }
+body.nvf .nvh2-l li { background: #1E2025 !important; color: #fff !important; box-shadow: 0 0 0 2px var(--rc) !important; }
+html body.nvf .nvc-intro.nvh2 .nvh2-fig { box-shadow: 0 0 0 6px #FF2E93, 0 0 80px rgba(255,46,147,.55); }
+body.nvf #nvc .nvc-coach .nvb-svg, body.nvf #nvc .nvc-me { box-shadow: 0 0 0 3px #FF2E93, 0 0 26px rgba(255,46,147,.5); }
+body.nvf #nvc mark, body.nvf .nvh2 mark { background: linear-gradient(transparent 55%, rgba(255,46,147,.55) 55%) !important; }
+body.nvf #nvc .nvc-t mark { color: inherit !important; }
+body.nvf footer.legal { color: #D7DBE0 !important; background: #111214; border-radius: 14px; padding: 12px 14px !important; border: 0 !important; }
+body.nvf #nvcRing .nvc-node em { background: transparent !important; box-shadow: none !important; text-shadow: 0 1px 2px #000; }
+body.nvf #nvc .nvc-back { background: #fff !important; color: #111214 !important; box-shadow: 0 0 0 2px #111214, 4px 4px 0 0 #FF2E93 !important; font-weight: 900; }
+body.nvf #nvc .nvc-back svg { color: #111214; stroke: currentColor; }
+/* 12-28 Yvonne: after the colours, the layout: "make things stand out bold". One hero per screen (the coach's next step on Home, step 2 "Do it now" in each part), louder and bigger; the rest quieter. */
+body.nvf #nvc #nvcSay { font-size: clamp(22px, 6.2vw, 30px); line-height: 1.08; }
+body.nvf #nvc .nvc-gob { min-height: 60px; font-size: 19px !important; width: 100%; justify-content: center; }
+body.nvf #nvc .nvc-zh h3 { font-size: clamp(28px, 8vw, 40px); line-height: 1; }
+body.nvf #nvc .nvst span { font-size: 17px; font-style: italic; font-weight: 900; }
+body.nvf #nvc .nvc-bento > .nvc-t:is(.dark, .lime) { padding: 20px 18px; border-radius: 18px; }
+body.nvf #nvc .nvc-bento > .nvc-t:is(.dark, .lime) .lab { color: #FF2E93 !important; font-weight: 900; letter-spacing: .1em; }
+body.nvf #nvc .nvc-bento > .nvc-t.lime .lab { color: #111214 !important; }
+body.nvf #nvc .nvc-bento > .nvc-t:is(.dark, .lime) .name { font-size: clamp(26px, 7.4vw, 34px) !important; line-height: 1.02; font-style: italic; font-weight: 900; letter-spacing: -.03em; margin: 4px 0 6px; }
+body.nvf #nvc .nvc-bento > .nvc-t:is(.dark, .lime) .nvc-btn:not(.gh) { min-height: 58px; font-size: 18px !important; }
+body.nvf #nvc .nvc-bento > .nvc-t:is(.dark, .lime) .nvc-row { flex-direction: column; align-items: stretch; }
+body.nvf #nvc .nvc-bento > .nvc-t:is(.dark, .lime) .nvc-row > .nvc-btn { width: 100%; justify-content: center; }
+body.nvf #nvc .nvc-bento .val { font-style: italic; font-weight: 900; }
+body.nvf #nvc .nvc-bento > .nvc-t.lime .nvc-btn:not(.gh) { background: #111214 !important; color: #D4FF3A !important; box-shadow: 6px 6px 0 0 #FF2E93 !important; }
+body.nvf #nvc .nvc-bento > .nvc-t.lime .nvc-btn:not(.gh) svg { color: #D4FF3A; stroke: currentColor; }
+body.nvf #nvc .nvst ~ .nvst ~ .nvst ~ .nvc-t:not(.dark):not(.lime) { box-shadow: 0 0 0 2px #2A2C31 !important; }
+html body.nvf #nvc .nvc-msg.u, html body.nvf #nvc .nvc-t p.nvc-msg.u { background: #FF2E93 !important; color: #111214 !important; font-weight: 600; }
+html body.nvf #nvc .nvc-msg.c, html body.nvf #nvc .nvc-t p.nvc-msg.c { background: #F2F3F5 !important; color: #16181D !important; }
 </style>
 </body></html>
