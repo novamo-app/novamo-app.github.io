@@ -1655,8 +1655,11 @@ nav.tabs button[aria-current="page"] { background: var(--li); color: var(--text)
 .overlay.cd #tArc { stroke: var(--pk); }
 .overlay.cd .phase { color: #C2185B; font-size: 1.1rem; }
 @keyframes cdPulse { 0% { transform: scale(1.12); } 60%, 100% { transform: scale(1); } }
-#tSound[aria-pressed="true"] { border-color: var(--cy); box-shadow: var(--gc); }
-#tSound[aria-pressed="false"] { color: var(--muted); }
+#tSound[aria-pressed="true"], #tMusic[aria-pressed="true"] { border-color: var(--cy); box-shadow: var(--gc); }
+#tSound[aria-pressed="false"], #tMusic[aria-pressed="false"] { color: var(--muted); }
+.t-song { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: .9rem; color: var(--muted); }
+.t-song[hidden] { display: none; }
+.t-song .linkish { min-height: 44px; padding: 0 8px; }
 .overlay .row { flex-wrap: wrap; justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .fig .q { animation: none; opacity: 0; } .fig .q0 { opacity: 1; } .overlay.cd .ring { animation: none; } }
 
@@ -3905,6 +3908,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       <h3>Goal, voice, mat, level</h3>
       <div class="set-row"><b>🎯 Daily move goal</b><div class="goal-pick" id="goalPick" role="group" aria-label="My daily goal"></div></div>
       <div class="set-row"><b>🔊 Coach voice</b><div class="set-opts" id="setVoice" role="group" aria-label="Coach voice"></div></div>
+      <div class="set-row"><b>🎵 Workout music</b><div class="set-opts" id="setMusic" role="group" aria-label="Workout music"></div></div>
       <div class="set-row"><b>🧘 Floor moves</b><div class="set-opts" id="setMat" role="group" aria-label="Floor moves"></div></div>
       <div class="set-row"><b>💪 My level</b><div class="set-opts" id="setLvl" role="group" aria-label="My level"></div></div>
       <div class="set-row"><b>📝 My quiz answers</b><div class="set-opts"><button type="button" class="set-b" data-set="quiz">Change my answers</button></div></div>
@@ -4189,11 +4193,13 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   <div class="row">
     <button class="btn ghost" id="tCam" aria-pressed="false" hidden>Camera coach</button>
     <button class="btn ghost" id="tSound" aria-pressed="true">Voice on</button>
+    <button class="btn ghost" id="tMusic" aria-pressed="true">Music on</button>
     <button class="btn ghost" id="tPause">Pause</button>
     <button class="btn ghost" id="tSwap" hidden>Swap</button>
     <button class="btn ghost" id="tSkip">Skip</button>
     <button class="btn ghost" id="tQuit">Quit</button>
   </div>
+  <div class="t-song" id="tSong" hidden><span>🎵 <b id="tSongN" data-nolang></b></span><button class="linkish" id="tSongX" type="button">Next song</button></div>
   <div class="voice-pick">
     <label for="tVoice">Coach voice</label>
     <select id="tVoice" aria-label="Choose the coach voice"></select>
@@ -5623,7 +5629,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (vcMode() && vcCd(w)) return; // COACH VOICE CLIPS
     try { var sp = window.speechSynthesis; if (!sp) return; sp.cancel(); var u = new SpeechSynthesisUtterance(w); if (VOICE) u.voice = VOICE; u.lang = (VOICE && VOICE.lang) || "en-US"; u.rate = 1.1; u.volume = 0.9; sp.speak(u); } catch (e) {}
   }
-  function cdStep(n) { var go = !(+n); beep(go); cdWord(go ? "Go!" : String(n)); if (window.__cdLog) window.__cdLog.push({ n: String(n), t: Date.now() }); }
+  function cdStep(n) { var go = !(+n); muDuck(); beep(go); cdWord(go ? "Go!" : String(n)); if (window.__cdLog) window.__cdLog.push({ n: String(n), t: Date.now() }); }
   // ---------- COACH VOICE CLIPS (2026-12-07 day chat): Yvonne's recorded coach voice (245 clips in voice/*.mp3) ----------
   // say() and the 3-2-1-Go countdown play a recorded clip when the line (or a sentence of it) matches one; anything else falls back to the phone voice.
   // Web Audio: one AudioContext, unlocked by the first tap, so clips play on time on iPhone too. S.voiceMode = "phone" switches back to the phone voice.
@@ -5689,6 +5695,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function say(t, cut) {
     if (!coachOn()) return;
+    muDuck(); // the music steps back before the first word
     if (window.__nvL) t = window.__nvL.say(String(t)); // other languages: translated piece by piece, never read out in English
     if (vcMode() && vcSay(t, cut)) return; // COACH VOICE CLIPS
     if (cut) vcStop();
@@ -5887,6 +5894,60 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function hush() { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
   function soundBtn() { var b = $("tSound"); b.setAttribute("aria-pressed", coachOn()); b.textContent = coachOn() ? "Voice on" : "Voice off"; }
   $("tSound").addEventListener("click", function () { S.sound = !coachOn(); save(); soundBtn(); if (coachOn()) { audioWake(); say("Hi! I'm your coach. We'll do this together, nice and easy.", true); } else hush(); });
+  // ---------- WORKOUT MUSIC (2026-12-29, Yvonne: "music will make the workout way better") ----------
+  // Free songs, CC0 (public domain): see music/README.md. Same Web Audio path as the coach clips, so the volume can drop on iPhone too.
+  // muTick() follows the timer: plays while a workout runs, fades out on pause, learning a move and at the end,
+  // and goes very quiet the moment the coach says anything (say() and cdStep() call muDuck()).
+  // S.music: undefined = on, "quiet", "off".
+  var MU_SONGS = [["everyone-is-so-alive", "Everyone is so alive"], ["high-technologic-beat-explosion", "High Technologic Beat Explosion"], ["after-party", "After Party"], ["it-feels-good-to-be-alive-too", "It feels good to be alive too"], ["make-funk", "Make Funk"]];
+  var MU = { q: [], src: null, g: null, id: null, off: 0, t0: 0, want: null, iv: 0, hold: 0, lvl: -1, next: null, fails: 0 };
+  function muLevel() { return S.music === "off" ? 0 : S.music === "quiet" ? 0.16 : 0.34; }
+  function muTalking() { return VC.busy || Date.now() < MU.hold || !!(window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)); }
+  function muTo(v, sec) { if (!MU.g || MU.lvl === v) return; MU.lvl = v; var p = MU.g.gain, t = VC.ctx.currentTime; try { p.cancelScheduledValues(t); p.setTargetAtTime(v, t, sec / 3); } catch (e) {} }
+  function muDuck() { if (!MU.src) return; MU.hold = Math.max(MU.hold, Date.now() + 900); muTo(muLevel() * 0.2, 0.15); }
+  function muFetch(id) { return fetch("music/" + id + ".mp3").then(function (r) { if (!r.ok) throw new Error("song " + r.status); return r.arrayBuffer(); }); }
+  function muShuffle() { MU.q = MU_SONGS.map(function (x) { return x[0]; }).sort(function () { return Math.random() - 0.5; }); if (MU.q[0] === MU.id && MU.q.length > 1) MU.q.push(MU.q.shift()); }
+  function muHalt(keep) { // stop the sound; keep = remember the place in the song (pause)
+    var s = MU.src; MU.src = null; if (!s) return;
+    if (keep) MU.off = (MU.off + VC.ctx.currentTime - MU.t0) % s.buffer.duration; else { MU.off = 0; MU.buf = null; }
+    s.onended = null; try { s.stop(); } catch (e) {} s.disconnect(); try { MU.g.gain.cancelScheduledValues(0); MU.g.gain.value = 0; } catch (e) {} MU.lvl = 0;
+  }
+  function muPlay() {
+    var c = vcCtx(); if (!c || !MU.buf) return;
+    if (!MU.g) { MU.g = c.createGain(); MU.g.connect(c.destination); }
+    MU.g.gain.cancelScheduledValues(0); MU.g.gain.value = 0; MU.lvl = 0;
+    var s = c.createBufferSource(); s.buffer = MU.buf; s.connect(MU.g); s.onended = function () { muHalt(false); muSong(); };
+    MU.src = s; MU.t0 = c.currentTime; s.start(0, MU.off);
+  }
+  function muSong() { // load the next song and keep only one decoded song in memory
+    if (MU.want || MU.fails > 2 || !MU_SONGS.length) return;
+    if (!MU.q.length) muShuffle();
+    var id = MU.q.shift(), c = vcCtx(); if (!c) return;
+    var tok = MU.want = {}; MU.id = id; MU.off = 0;
+    muFetch(id).then(function (a) { return new Promise(function (res, rej) { c.decodeAudioData(a, res, rej); }); }).then(function (b) {
+      if (MU.want !== tok) return; MU.want = null; MU.fails = 0; MU.buf = b; muPaint();
+    }).catch(function () { if (MU.want !== tok) return; MU.want = null; MU.fails++; }); // no internet: the workout simply goes on without music
+  }
+  function muTick() {
+    var run = !!T && !T.paused && muLevel() > 0 && !document.hidden;
+    if (!run) {
+      if (MU.src) { muTo(0, T ? 0.5 : 2); if (!MU.end) MU.end = Date.now() + (T ? 900 : 2600); else if (Date.now() > MU.end) muHalt(!!T); }
+      else if (!T) { clearInterval(MU.iv); MU.iv = 0; MU.want = null; MU.buf = null; MU.off = 0; }
+      return;
+    }
+    MU.end = 0;
+    if (!MU.src) { if (MU.buf) muPlay(); else muSong(); return; }
+    if (muTalking()) muTo(muLevel() * 0.2, 0.15); else muTo(muLevel(), 0.9);
+  }
+  function muStart() { MU.fails = 0; muPaint(); if (!MU.iv) MU.iv = setInterval(muTick, 150); }
+  function muPaint() {
+    var b = $("tMusic"), on = muLevel() > 0, n = MU_SONGS.filter(function (x) { return x[0] === MU.id; })[0];
+    b.setAttribute("aria-pressed", on); b.textContent = on ? "Music on" : "Music off";
+    $("tSong").hidden = !(on && n && MU.buf); $("tSongN").textContent = n ? n[1] : "";
+  }
+  function muSet(v) { if (v) S.music = v; else delete S.music; save(); MU.fails = 0; vcCtx(); muPaint(); }
+  $("tMusic").addEventListener("click", function () { if (muLevel()) { S.musicWas = S.music || ""; muSet("off"); } else muSet(S.musicWas === "quiet" ? "quiet" : ""); setPaint(); });
+  $("tSongX").addEventListener("click", function () { MU.want = null; muHalt(false); MU.buf = null; muSong(); });
   // startTimer(i) runs today's card i. startTimer(-1, block, libId) runs a library plan (Night 3).
   // Warm-up + cool-down that fit the workout (2026-11-26, Yvonne; research: ACSM/NSCA, NHS Lothian, Cedars-Sinai):
   // warm-up = light cardio + DYNAMIC moves for the body parts you are about to use (no held stretches before);
@@ -6032,7 +6093,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     $("timer").hidden = false; $("tPause").textContent = "Pause"; soundBtn(); audioWake();
     say((gear ? (gear.knee ? "Before we start, grab a yoga mat or a folded towel, so your knees don't hurt. " : "Before we start, grab a yoga mat or a towel for the floor moves. ") : "") + "Okay, let's get started! First up, " + spokenName((steps[1] || b.moves[0]).name) + ". You've got this.", true);
     try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { T && (T.lock = l); }).catch(function () {}); } catch (e) {}
-    fcStart(); paint(); T.iv = setInterval(tick, 1000);
+    fcStart(); paint(); T.iv = setInterval(tick, 1000); muStart();
   }
   function paint() {
     if ($("tActive")) { var pct = T.movePlan ? Math.min(100, Math.round(T.moveDone / T.movePlan * 100)) : 0; $("tActive").innerHTML = 'Real workout time <b>' + fmtTime(T.real) + '</b> <span class="ta-bar"><i style="width:' + pct + '%"></i></span><small>' + (pct >= 50 ? "Counts! Keep going." : "Do at least half the moves to count") + '</small>'; }
@@ -8607,6 +8668,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var on = coachOn(), rec = S.voiceMode !== "phone";
     v.innerHTML = '<button type="button" class="set-b" data-set="v-rec" aria-pressed="' + (on && rec) + '">🎙️ Novamo Coach</button><button type="button" class="set-b" data-set="v-phone" aria-pressed="' + (on && !rec) + '">📱 Phone voice</button><button type="button" class="set-b" data-set="v-off" aria-pressed="' + !on + '">🔇 Off</button>';
     var lv = $("setLvl"), cur = (S.answers && S.answers.level) || "some"; if (lv) lv.innerHTML = LVL_OPTS.map(function (o) { return '<button type="button" class="set-b" data-lvl="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + '</button>'; }).join("") + '<small class="set-hint">' + (LVL_OPTS.filter(function (o) { return o[0] === cur; })[0] || LVL_OPTS[1])[2] + '</small>';
+    var mu = $("setMusic"), mc = S.music || "on"; if (mu) mu.innerHTML = [["on", "🎵 On"], ["quiet", "🔉 Quiet"], ["off", "🔇 Off"]].map(function (o) { return '<button type="button" class="set-b" data-set="m-' + o[0] + '" aria-pressed="' + (mc === o[0]) + '">' + o[1] + '</button>'; }).join("");
     m.innerHTML = '<button type="button" class="set-b" data-nomat="0" aria-pressed="' + !S.noMat + '">🧘 I have a mat</button><button type="button" class="set-b" data-nomat="1" aria-pressed="' + !!S.noMat + '">🧍 Standing only</button>';
     goalPaint();
   }
@@ -8617,6 +8679,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (k === "v-rec") { S.sound = true; S.voiceMode = "coach"; save(); try { soundBtn(); pickVoice(); vcCtx(); say("Hi! This is how I sound. You're doing great.", true); } catch (x) {} }
     else if (k === "v-phone") { S.sound = true; S.voiceMode = "phone"; save(); try { soundBtn(); pickVoice(); say("Hi! This is how I sound. You're doing great.", true); } catch (x) {} }
     else if (k === "v-off") { S.sound = false; save(); try { hush(); soundBtn(); } catch (x) {} toast("Coach voice off."); }
+    else if (k && k.indexOf("m-") === 0) muSet(k === "m-on" ? "" : k.slice(2));
     setTimeout(setPaint, 0);
   });
   setTimeout(setPaint, 0);
