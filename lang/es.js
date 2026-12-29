@@ -8222,5 +8222,17 @@ __nvD({
 "Want something else?":"¿Quieres otra cosa?",
 "Pick a body part, a time and how hard.":"Elige una parte del cuerpo, un tiempo y la dificultad.",
 "Pick a workout":"Elige un entrenamiento",
-"Stand up for this one.":"Ponte de pie para este."
+"Stand up for this one.":"Ponte de pie para este.",
+"for your {}: {}{}":"para {}: {}{}",
+"{}Next: {}{}":"{}Sigue: {}{}",
+"Drink some water.":"Toma agua.",
+"You're sick today, so rest comes first. Ask me again when you feel better.":"Hoy tienes algún malestar, así que lo primero es descansar. Vuelve a preguntarme cuando te sientas mejor.",
+"{}Your workout is ready: about {} minutes. Tap Start and I'll take you through every move.":"{}Tu entrenamiento está listo: unos {} minutos. Toca Empezar y te guío en cada ejercicio.",
+"20 minutes of stretching is plenty.":"20 minutos de estiramientos son más que suficientes.",
+"One hour is plenty for one workout.":"Una hora es más que suficiente para un entrenamiento.",
+"On the floor":"En el suelo",
+"See the moves":"Ver los ejercicios",
+"Let's go. Here's your workout.":"Vamos. Aquí tienes tu entrenamiento.",
+"Random 7-minute workout":"Entrenamiento sorpresa de 7 minutos",
+"On your feet":"De pie"
 });

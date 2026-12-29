@@ -6077,13 +6077,44 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     // so there is time to watch the next move's figure.
     var two = function (m) { return SIDES[m.name] === "leg" || SIDES[m.name] === "side"; };
     var mainN = b.moves.filter(function (m) { return m.role !== "warm" && m.role !== "cool"; }).length, mainI = 0;
+    // ROUNDS (2026-12-29, Yvonne: "same movement repeat in different round, so it could say now it's the second round, to make you still stay happy").
+    // A round starts when moves come back again. Only counted as rounds when at least 2 different moves repeat.
+    var occ = {}, rep2 = {}, nRounds = 1, curR = 1;
+    b.moves.forEach(function (m) { if (m.role === "warm" || m.role === "cool") return; occ[m.name] = (occ[m.name] || 0) + 1; if (occ[m.name] > 1) rep2[m.name] = 1; nRounds = Math.max(nRounds, occ[m.name]); });
+    if (Object.keys(rep2).length < 2) nRounds = 1;
+    // Real rounds only: every move must belong to the round it's in (the coach order can move floor moves to the end, then it's not rounds).
+    if (nRounds > 1) { occ = {}; var r0 = 1, ok = true; b.moves.forEach(function (m) { if (m.role === "warm" || m.role === "cool") return; var o = occ[m.name] = (occ[m.name] || 0) + 1; if (o > r0) r0 = o; else if (o < r0) ok = false; }); if (!ok) nRounds = 1; }
+    occ = {};
     all.forEach(function (m, j) {
-      var isW = m.role === "warm", isC = m.role === "cool";
-      if (!isW && !isC) mainI++;
-      steps.push({ ph: isW ? "Warm-up" : isC ? "Cool-down stretch" : "Move " + mainI + " of " + mainN, name: m.name, tip: sideTip(m.name, m.tip), secs: isW ? (b.long ? 40 : two(m) ? 30 : 20) : isC ? (two(m) ? (many ? 40 : 50) : many ? 20 : 30) : moveSecs(m, b, libId), fig: m.fig, extra: isW || isC });
+      var isW = m.role === "warm", isC = m.role === "cool", newR = 0;
+      if (!isW && !isC) { mainI++; occ[m.name] = (occ[m.name] || 0) + 1; if (nRounds > 1 && occ[m.name] > curR) { curR = occ[m.name]; newR = curR; } }
+      steps.push({ ph: isW ? "Warm-up" : isC ? "Cool-down stretch" : (nRounds > 1 ? "Round " + curR + " of " + nRounds + " · " : "") + "Move " + mainI + " of " + mainN, name: m.name, tip: sideTip(m.name, m.tip), secs: isW ? (b.long ? 40 : two(m) ? 30 : 20) : isC ? (two(m) ? (many ? 40 : 50) : many ? 20 : 30) : moveSecs(m, b, libId), fig: m.fig, extra: isW || isC, round: !isW && !isC && nRounds > 1 ? curR : 0, newRound: newR, rounds: nRounds });
       if (j < all.length - 1) { var nx2 = all[j + 1]; steps.push({ ph: "Rest", name: "Breathe", tip: (nx2.brk ? "Drink some water. " : "") + "Next: " + nx2.name + (KNEE_MAT[nx2.name] ? ". Put your mat or towel under your knees." : ""), secs: nx2.brk ? 45 : (isW || isC || nx2.role === "cool" || nx2.role === "warm") ? 8 : restSecs(m, nx2, b, libId), rest: true, fig: nx2.fig }); }
     });
+    // 2026-12-29 (Yvonne: "I'm not the kind of person who will read those words"): the coach says the workout's words out loud
+    // at the start, so the first "Get ready" gets the time to say them.
+    var intro = workoutIntro(b, steps, nRounds, wc); steps.intro = intro;
+    if (intro) steps[0].secs = Math.max(steps[0].secs, Math.min(30, Math.round(intro.split(/\s+/).length / 2.4) + 6));
     return { steps: steps, gear: gear };
+  }
+  var ROUND_WORDS = ["", "", "twice", "three times", "four times", "five times"];
+  function workoutIntro(b, steps, nRounds, wc) {
+    if (!b.name && !b.desc) return "";
+    var mv = steps.filter(function (x) { return !x.rest && !x.extra; }), mins = Math.max(1, Math.round(steps.reduce(function (t, x) { return t + x.secs; }, 0) / 60));
+    var out = [];
+    if (b.name) out.push("Today's workout is " + b.name + ".");
+    if (b.desc) out.push(String(b.desc).replace(/<[^>]+>/g, "").trim().replace(/([^.!?])$/, "$1."));
+    var uniq = {}; mv.forEach(function (x) { uniq[x.name] = 1; }); var nU = Object.keys(uniq).length;
+    out.push(nRounds > 1 ? nU + " moves, and we do them " + (ROUND_WORDS[nRounds] || nRounds + " times") + ". It takes about " + mins + " minutes." : mv.length + (mv.length === 1 ? " move. It takes about " : " moves. It takes about ") + mins + " minutes.");
+    if (wc) out.push("We start with a short warm-up and finish with a cool-down stretch.");
+    if (b.safe) out.push(String(b.safe).replace(/<[^>]+>/g, "").trim().replace(/([^.!?])$/, "$1."));
+    return out.join(" ");
+  }
+  var ROUND_CHEER = ["Same moves again. You know them now, so this round feels easier.", "Same moves again. Let's make this round even better than the last one.", "Same moves again. You're doing so well, keep that energy."];
+  function roundLine(st) {
+    if (!st || !st.newRound || st.newRound < 2) return "";
+    if (st.newRound === st.rounds) return "Last round! Same moves one more time. Give it everything you've got.";
+    return "Round " + st.newRound + " of " + st.rounds + "! " + ROUND_CHEER[(st.newRound - 2) % ROUND_CHEER.length];
   }
   function runSecs(b, libId) { return b && b.moves && b.moves.length ? timerSteps(b, libId).steps.reduce(function (t, x) { return t + x.secs; }, 0) : 0; }
   function runMins(b, libId) { return Math.max(1, Math.round(runSecs(b, libId) / 60)); }
@@ -6091,7 +6122,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var b = blk || plan[i], ts = timerSteps(b, libId), steps = ts.steps, gear = ts.gear;
     T = { id: Date.now(), i: i, lib: libId || null, steps: steps, s: 0, left: steps[0].secs, paused: false, real: 0, moveDone: 0, movePlan: steps.reduce(function (t, x) { return t + (x.rest || x.extra ? 0 : x.secs); }, 0) };
     $("timer").hidden = false; $("tPause").textContent = "Pause"; soundBtn(); audioWake();
-    say((gear ? (gear.knee ? "Before we start, grab a yoga mat or a folded towel, so your knees don't hurt. " : "Before we start, grab a yoga mat or a towel for the floor moves. ") : "") + "Okay, let's get started! First up, " + spokenName((steps[1] || b.moves[0]).name) + ". You've got this.", true);
+    say((steps.intro ? steps.intro + " " : "") + (gear ? (gear.knee ? "Before we start, grab a yoga mat or a folded towel, so your knees don't hurt. " : "Before we start, grab a yoga mat or a towel for the floor moves. ") : "") + "Okay, let's get started! First up, " + spokenName((steps[1] || b.moves[0]).name) + ". You've got this.", true);
     try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { T && (T.lock = l); }).catch(function () {}); } catch (e) {}
     fcStart(); paint(); T.iv = setInterval(tick, 1000); muStart();
   }
@@ -6399,11 +6430,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       // and with the camera on the coach says which way to stand, because reps are only counted from the right side.
       var newL = nxS && !nxS.rest && !nxS.extra ? newMoveLine(nxS.name) : "";
       if (newL) { how = spokenName(nxS.name) + ". " + newL; if (st.secs < 20) { T.left = st.secs = 20; } }
+      var rl = roundLine(nxS); if (rl) { if (st.secs < 15) { T.left = st.secs = 15; } var rtag = rl.indexOf("Last") === 0 ? "Last round! " : "Round " + nxS.newRound + " of " + nxS.rounds + "! "; st.tip = rtag + st.tip; }
       var vw = FC.on && nxS && !nxS.rest ? camViewOf(nxS.name) : "";
       if (vw) how += vw === "front" ? " Face the camera for this one." : vw === "side" ? " Stand side-on to the camera for this one." : "";
       var nm = how ? " " + how : " " + spokenName(nx) + "."; // the cue starts with the move's name, so it follows "Next up," (recorded clips A21-A24)
-      if (T.rests % 2 === 0) { st.tip = "Water break! Take a sip if you're thirsty. Next: " + nx; say("Great job. Water break! Take a sip if you're thirsty. Next up," + nm, true); }
-      else say(["Great job. Take a slow breath in. Next up,", "Well done. Catch your breath. Coming up,"][Math.floor(Math.random() * 2)] + nm, true);
+      if (T.rests % 2 === 0) { st.tip = (rl ? rtag : "") + "Water break! Take a sip if you're thirsty. Next: " + nx; say((rl ? rl + " " : "") + "Great job. Water break! Take a sip if you're thirsty. Next up," + nm, true); }
+      else say((rl ? rl + " " : "") + ["Great job. Take a slow breath in. Next up,", "Well done. Catch your breath. Coming up,"][Math.floor(Math.random() * 2)] + nm, true);
     }
     else { beep(true); var afterRest = T.s && T.steps[T.s - 1].rest; if (afterRest) T.cdGo = Date.now(); say(afterRest ? "Go!" : (st.extra && st.ph === "Warm-up" ? "Warm-up. " : st.extra ? "Cool-down stretch. Hold it gently. " : "") + spokenCue(st), true); var sN = T.s; if (!afterRest) setTimeout(function () { if (T && T.s === sN) newMoveTalk(st); }, 900); }
     // Camera on + the next move changes between standing and the floor: tell them where to put the phone (it can't move itself).
@@ -7451,7 +7483,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (lad && lad.getAttribute("data-mis-add") === "lib:" + libSel) lpSwapsSave(libSel); // the place version goes into today's plan as swaps
     if (e.target.closest("#libStart")) {
       var p = lpPlan(libSel), t = libTiming(p); if (gymNext) { gymNext = false; renderLib(); }
-      startTimer(-1, { work: t.work, rest: t.rest, noWarm: !!p.noWarm, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }), ageBand(S.answers || {})) }, p.id);
+      startTimer(-1, { name: p.name, desc: p.desc, safe: p.safe, work: t.work, rest: t.rest, noWarm: !!p.noWarm, moves: applyNoMat(p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }), ageBand(S.answers || {})) }, p.id);
       return;
     }
 
@@ -16995,7 +17027,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function nvwkCard(P) {
     var B = nvwkBlock(P), st = nvwkAs(P, function () { return timerSteps(B.b, "__coach").steps; }).filter(function (x) { return !x.rest; }), un = function (l) { return l.filter(function (n, i) { return l.indexOf(n) === i; }); };
     var pick = function (f) { return un(st.filter(f).map(function (x) { return x.name; })); }, isM = function (x) { return !x.extra; }, stretchy = P.b === "stretch";
-    var rows = [["Warm-up", pick(function (x) { return x.ph === "Warm-up"; })], [stretchy ? "Stretch" : "Standing", pick(function (x) { return isM(x) && (stretchy || !crFloor(x.name)); })], ["On the floor", stretchy ? [] : pick(function (x) { return isM(x) && crFloor(x.name); })], ["Cool-down", pick(function (x) { return x.extra && x.ph !== "Warm-up"; })]].filter(function (r) { return r[1].length; });
+    var rows = [["Warm-up", pick(function (x) { return x.ph === "Warm-up"; })], [stretchy ? "Stretch" : "On your feet", pick(function (x) { return isM(x) && (stretchy || !crFloor(x.name)); })], ["On the floor", stretchy ? [] : pick(function (x) { return isM(x) && crFloor(x.name); })], ["Cool-down", pick(function (x) { return x.extra && x.ph !== "Warm-up"; })]].filter(function (r) { return r[1].length; });
     return '<div class="lab">Your workout</div><div class="name">About ' + B.mins + ' minutes</div><div class="nvc-row">' + nvcBtn("Start", "wkgo", "", "play") + nvcBtn("Other moves", "wknew", "gh") + '</div><details><summary>See the moves</summary>' + rows.map(function (r) { return '<p><b>' + r[0] + '</b>' + r[1].map(function (n) { return '<span>' + esc(n) + '</span>'; }).join("") + '</p>'; }).join("") + (B.rounds > 1 ? '<p>' + B.rounds + ' rounds</p>' : "") + '</details>';
   }
   function nvwkLast() { var l = nvaS().log; for (var i = l.length - 1; i >= 0; i--) if (l[i].w) return l[i].w.d === todayKey() ? l[i] : null; return null; }
@@ -17906,5 +17938,29 @@ body.nvf #nvc .nvc-bento > .nvc-t.lime .nvc-btn:not(.gh) svg { color: #D4FF3A; s
 body.nvf #nvc .nvst ~ .nvst ~ .nvst ~ .nvc-t:not(.dark):not(.lime) { box-shadow: 0 0 0 2px #2A2C31 !important; }
 html body.nvf #nvc .nvc-msg.u, html body.nvf #nvc .nvc-t p.nvc-msg.u { background: #FF2E93 !important; color: #111214 !important; font-weight: 600; }
 html body.nvf #nvc .nvc-msg.c, html body.nvf #nvc .nvc-t p.nvc-msg.c { background: #F2F3F5 !important; color: #16181D !important; }
+/* 12-29 Yvonne: "the words are grey, I can't see them" -> every word bright on dark; and "texture like glass, high quality and futuristic" -> frosted glass panels and cards, a faint tech grid, glowing edges. */
+html body.nvf .nvc-intro.nvh2 .nvh2-l li { background: #FFFFFF !important; box-shadow: 0 0 0 2px #111214, 4px 4px 0 0 var(--rc) !important; }
+html body.nvf .nvc-intro.nvh2 .nvh2-l li :is(b, span) { color: #111214 !important; }
+html body.nvf .nvc-intro.nvh2 .nvh2-l li span { color: #3A3F47 !important; font-weight: 700; }
+html body.nvf .nvc-intro.nvh2 .nvh2-l li i { background: var(--rc) !important; color: #111214 !important; }
+html body.nvf .nvc-intro.nvh2 .nvh2-fig, body.nvf #nvc .nvb-svg { background: radial-gradient(circle at 35% 28%, #FFFFFF, #E9FF9E 55%, #D4FF3A) !important; }
+body.nvf #nvc .nvc-who, body.nvf #nvc .nvc-hint, body.nvf #nvc .nvst i, body.nvf #nvc .nvc-core .sub { color: #E6E8EC !important; }
+body.nvf #nvc .nvc-t.dark :is(p, small, .lab) { color: #E6E8EC !important; }
+html:has(body.nvf), html body.nvf { background:
+  linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 28px 28px,
+  linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 28px 28px,
+  radial-gradient(40vw 30vh at 85% 8%, rgba(255,46,147,.30), transparent 70%),
+  radial-gradient(40vw 30vh at 10% 40%, rgba(212,255,58,.16), transparent 70%),
+  linear-gradient(200deg, #0B0C0E 0 58%, #FF2E93 58% 79%, #D4FF3A 79%) fixed !important; }
+html body.nvf #nvc, html body.nvf .nvh { background: linear-gradient(160deg, rgba(40,42,50,.78), rgba(14,15,18,.86)) !important; -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 1px rgba(255,255,255,.10), 0 0 0 2px rgba(212,255,58,.25), 0 0 40px -8px rgba(255,46,147,.45), 10px 10px 0 0 #FF2E93 !important; }
+body.nvf header.top { background: rgba(11,12,14,.6) !important; -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+body.nvf #nvc .nvc-t:not(.dark):not(.lime) { background: linear-gradient(160deg, rgba(255,255,255,.97), rgba(240,242,246,.93)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+body.nvf #nvc .nvc-t.dark { background: linear-gradient(160deg, rgba(52,55,64,.72), rgba(20,21,25,.85)); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 2px #FF2E93, 0 0 28px -6px rgba(255,46,147,.6), 8px 8px 0 0 #D4FF3A; }
+body.nvf #nvc .nvc-t.lime { background: linear-gradient(160deg, #E4FF7A, #D4FF3A 45%, #C2F21E) !important; }
+body.nvf #nvc .nvc-core { background: radial-gradient(circle at 35% 25%, rgba(70,74,84,.8), rgba(20,21,25,.9) 70%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 1px rgba(255,255,255,.12), 0 0 30px -6px rgba(212,255,58,.35) !important; }
+body.nvf #nvc .nvc-t:not(.dark):not(.lime)::after, body.nvf #nvc .nvc-t.dark::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.22), transparent 38%); mix-blend-mode: soft-light; }
+body.nvf #nvc .nvc-t { position: relative; }
+body.nvf .nvc-btn:not(.gh) { background-image: linear-gradient(180deg, rgba(255,255,255,.35), transparent 55%) !important; }
 </style>
 </body></html>
