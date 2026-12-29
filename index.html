@@ -1639,7 +1639,7 @@ nav.tabs button[aria-current="page"] { background: var(--li); color: var(--text)
 #tFig { position: relative; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle, #fff 0 55%, rgba(182,255,0,.22) 56%, transparent 72%); box-shadow: 0 0 0 2px rgba(0,213,255,.55), 0 0 40px rgba(0,213,255,.45); }
 #tFig .fig { width: 150px; height: 150px; }
 #tFig .fig .fa, #tFig .fig .fb { animation-duration: 1.3s; }
-.overlay { gap: 14px; overflow-y: auto; }
+.overlay { gap: 14px; overflow-y: auto; justify-content: safe center; } /* safe: a tall workout screen starts at its top instead of cutting it off */
 .overlay .ring { width: 150px; height: 150px; }
 .overlay .phase.rest + #tFig { box-shadow: 0 0 0 2px rgba(150,220,0,.7), 0 0 40px rgba(150,230,0,.55); }
 @media (min-width: 900px) and (min-height: 760px) { #tFig { width: 250px; height: 250px; } #tFig .fig { width: 200px; height: 200px; } .overlay .ring { width: 170px; height: 170px; } }
@@ -1658,6 +1658,15 @@ nav.tabs button[aria-current="page"] { background: var(--li); color: var(--text)
 @keyframes cdPulse { 0% { transform: scale(1.12); } 60%, 100% { transform: scale(1); } }
 #tSound[aria-pressed="true"] { border-color: var(--cy); box-shadow: var(--gc); }
 #tSound[aria-pressed="false"] { color: var(--muted); }
+#timer .ring { min-height: 84px; } /* the countdown was squeezed to nothing on small phones; the voice picker can scroll instead */
+.t-song { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: .9rem; color: var(--muted); }
+.t-song[hidden] { display: none; }
+.t-song .linkish { min-height: 44px; padding: 0 4px; white-space: nowrap; }
+.t-song b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34vw; font-weight: 600; }
+#tMusic { min-height: 44px; padding: 0 14px; border: 1px solid var(--edge); border-radius: 22px; background: #fff; color: var(--text); font: inherit; font-weight: 800; white-space: nowrap; cursor: pointer; }
+#tMusic::before { content: "\266B  "; }
+#tMusic[aria-pressed="true"] { border-color: var(--cy); }
+#tMusic[aria-pressed="false"] { color: var(--muted); }
 .overlay .row { flex-wrap: wrap; justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .fig .q { animation: none; opacity: 0; } .fig .q0 { opacity: 1; } .overlay.cd .ring { animation: none; } }
 
@@ -3906,6 +3915,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       <h3>Goal, voice, mat, level</h3>
       <div class="set-row"><b>🎯 Daily move goal</b><div class="goal-pick" id="goalPick" role="group" aria-label="My daily goal"></div></div>
       <div class="set-row"><b>🔊 Coach voice</b><div class="set-opts" id="setVoice" role="group" aria-label="Coach voice"></div></div>
+      <div class="set-row"><b>🎵 Workout music</b><div class="set-opts" id="setMusic" role="group" aria-label="Workout music"></div></div>
       <div class="set-row"><b>🧘 Floor moves</b><div class="set-opts" id="setMat" role="group" aria-label="Floor moves"></div></div>
       <div class="set-row"><b>💪 My level</b><div class="set-opts" id="setLvl" role="group" aria-label="My level"></div></div>
       <div class="set-row"><b>📝 My quiz answers</b><div class="set-opts"><button type="button" class="set-b" data-set="quiz">Change my answers</button></div></div>
@@ -4195,6 +4205,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     <button class="btn ghost" id="tSkip">Skip</button>
     <button class="btn ghost" id="tQuit">Quit</button>
   </div>
+  <div class="t-song"><button id="tMusic" type="button" aria-pressed="true">Music on</button><span class="t-song" id="tSong" hidden><b id="tSongN" data-nolang></b><button class="linkish" id="tSongX" type="button">Next song</button></span></div>
   <div class="voice-pick">
     <label for="tVoice">Coach voice</label>
     <select id="tVoice" aria-label="Choose the coach voice"></select>
@@ -5624,7 +5635,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (vcMode() && vcCd(w)) return; // COACH VOICE CLIPS
     try { var sp = window.speechSynthesis; if (!sp) return; sp.cancel(); var u = new SpeechSynthesisUtterance(w); if (VOICE) u.voice = VOICE; u.lang = (VOICE && VOICE.lang) || "en-US"; u.rate = 1.1; u.volume = 0.9; sp.speak(u); } catch (e) {}
   }
-  function cdStep(n) { var go = !(+n); beep(go); cdWord(go ? "Go!" : String(n)); if (window.__cdLog) window.__cdLog.push({ n: String(n), t: Date.now() }); }
+  function cdStep(n) { var go = !(+n); muDuck(); beep(go); cdWord(go ? "Go!" : String(n)); if (window.__cdLog) window.__cdLog.push({ n: String(n), t: Date.now() }); }
   // ---------- COACH VOICE CLIPS (2026-12-07 day chat): Yvonne's recorded coach voice (245 clips in voice/*.mp3) ----------
   // say() and the 3-2-1-Go countdown play a recorded clip when the line (or a sentence of it) matches one; anything else falls back to the phone voice.
   // Web Audio: one AudioContext, unlocked by the first tap, so clips play on time on iPhone too. S.voiceMode = "phone" switches back to the phone voice.
@@ -5690,6 +5701,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function say(t, cut) {
     if (!coachOn()) return;
+    muDuck(); // the music steps back before the first word
     if (window.__nvL) t = window.__nvL.say(String(t)); // other languages: translated piece by piece, never read out in English
     if (vcMode() && vcSay(t, cut)) return; // COACH VOICE CLIPS
     if (cut) vcStop();
@@ -5888,6 +5900,95 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function hush() { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
   function soundBtn() { var b = $("tSound"); b.setAttribute("aria-pressed", coachOn()); b.textContent = coachOn() ? "Voice on" : "Voice off"; }
   $("tSound").addEventListener("click", function () { S.sound = !coachOn(); save(); soundBtn(); if (coachOn()) { audioWake(); say("Hi! I'm your coach. We'll do this together, nice and easy.", true); } else hush(); });
+  // ---------- WORKOUT MUSIC (2026-12-29, Yvonne: "music will make the workout way better") ----------
+  // Free songs, CC0 (public domain): see music/README.md. Same Web Audio path as the coach clips, so the volume can drop on iPhone too.
+  // muTick() follows the timer: plays while a workout runs, fades out on pause, learning a move and at the end,
+  // and goes very quiet the moment the coach says anything (say() and cdStep() call muDuck()).
+  // S.music: undefined = on, "quiet", "off".
+  var MU_SONGS = [ // [file, name, mood]
+    ["pantheon", "Pantheon", "strong"],
+    ["phonk-ish", "Phonk ish", "strong"],
+    ["jams", "Jams", "strong"],
+    ["punk", "Punk", "strong"],
+    ["50-over-the-speed-limit", "50 Over The Speed Limit", "fast"],
+    ["mercury", "Mercury", "fast"],
+    ["mars", "Mars", "fast"],
+    ["high-technologic-beat-explosion", "High Technologic Beat Explosion", "fast"],
+    ["happy-dance", "Happy Dance", "dance"],
+    ["funky-pop", "Funky Pop", "dance"],
+    ["everything-is-groovy", "Everything is groovy", "dance"],
+    ["make-funk", "Make Funk", "dance"],
+    ["roof-tops", "Roof Tops", "calm"],
+    ["the-last-long-day", "The Last Long Day", "calm"],
+    ["august-never-lasts", "August Never Lasts", "calm"],
+    ["faded-in-the-sunlight", "Faded in the Sunlight", "calm"]
+  ];
+  var MU = { q: [], src: null, g: null, id: null, off: 0, t0: 0, want: null, iv: 0, hold: 0, lvl: -1, next: null, fails: 0 };
+  // The music fits the workout (2026-12-29, Yvonne): the mood with the most move time wins; a cool-down always gets calm music.
+  // It doesn't change with every move: a new song every 30 seconds would feel choppy.
+  var MU_DANCE = { "Dance break": 1, "Grapevine": 1, "Step touch": 1, "Step jacks": 1, "Hip sways": 1, "Heel digs": 1 };
+  var MU_KIND = { burst: "fast", steady: "fast", reps: "strong", core: "strong", hold: "strong", stretch: "calm", flow: "calm", calm: "calm", balance: "calm" };
+  function muMoodOf(name) { return MU_DANCE[name] ? "dance" : MU_KIND[moveKind(name)] || "strong"; }
+  function muMood() {
+    var st = T.steps[T.s], up = st.rest && T.steps[T.s + 1] || st;
+    if (up.extra && /^Cool/.test(up.ph)) return "calm";
+    return T.mood || (T.mood = muMain(T.steps));
+  }
+  function muMain(steps) {
+    var n = {}; steps.forEach(function (x) { if (!x.rest && !x.extra) { var m = muMoodOf(x.name); n[m] = (n[m] || 0) + x.secs; } }); return Object.keys(n).sort(function (a, b) { return n[b] - n[a]; })[0] || "strong";
+  }
+  function muLevel() { return S.music === "off" ? 0 : S.music === "quiet" ? 0.16 : 0.34; }
+  function muTalking() { return VC.busy || Date.now() < MU.hold || !!(window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)); }
+  function muTo(v, sec) { if (!MU.g || MU.lvl === v) return; MU.lvl = v; var p = MU.g.gain, t = VC.ctx.currentTime; try { p.cancelScheduledValues(t); p.setTargetAtTime(v, t, sec / 3); } catch (e) {} }
+  function muDuck() { if (!MU.src) return; MU.hold = Math.max(MU.hold, Date.now() + 900); muTo(muLevel() * 0.2, 0.15); }
+  function muFetch(id) { return fetch("music/" + id + ".mp3").then(function (r) { if (!r.ok) throw new Error("song " + r.status); return r.arrayBuffer(); }); }
+  function muShuffle() { MU.q = MU_SONGS.filter(function (x) { return x[2] === MU.mood; }).map(function (x) { return x[0]; }).sort(function () { return Math.random() - 0.5; }); if (MU.q[0] === MU.id && MU.q.length > 1) MU.q.push(MU.q.shift()); }
+  function muHalt(keep) { // stop the sound; keep = remember the place in the song (pause)
+    var s = MU.src; MU.src = null; if (!s) return;
+    if (keep) MU.off = (MU.off + VC.ctx.currentTime - MU.t0) % s.buffer.duration; else { MU.off = 0; MU.buf = null; }
+    s.onended = null; try { s.stop(); } catch (e) {} s.disconnect(); try { MU.g.gain.cancelScheduledValues(0); MU.g.gain.value = 0; } catch (e) {} MU.lvl = 0;
+  }
+  function muPlay() {
+    var c = vcCtx(); if (!c || !MU.buf) return;
+    if (!MU.g) { MU.g = c.createGain(); MU.g.connect(c.destination); }
+    MU.g.gain.cancelScheduledValues(0); MU.g.gain.value = 0; MU.lvl = 0;
+    var s = c.createBufferSource(); s.buffer = MU.buf; s.connect(MU.g); s.onended = function () { muHalt(false); muSong(); };
+    MU.src = s; MU.t0 = c.currentTime; s.start(0, MU.off);
+  }
+  function muSong() { // load the next song and keep only one decoded song in memory
+    if (MU.want || MU.fails > 2 || !MU_SONGS.length) return;
+    if (!MU.q.length) muShuffle();
+    var id = MU.q.shift(), c = vcCtx(); if (!c) return;
+    var tok = MU.want = {}; MU.id = id; MU.off = 0;
+    muFetch(id).then(function (a) { return new Promise(function (res, rej) { c.decodeAudioData(a, res, rej); }); }).then(function (b) {
+      if (MU.want !== tok) return; MU.want = null; MU.fails = 0; MU.buf = b; muPaint();
+    }).catch(function () { if (MU.want !== tok) return; MU.want = null; MU.fails++; }); // no internet: the workout simply goes on without music
+  }
+  function muTick() {
+    var run = !!T && !T.paused && muLevel() > 0 && !document.hidden;
+    if (!run) {
+      if (MU.src) { muTo(0, T ? 0.5 : 2); if (!MU.end) MU.end = Date.now() + (T ? 900 : 2600); else if (Date.now() > MU.end) muHalt(!!T); }
+      else if (!T) { clearInterval(MU.iv); MU.iv = 0; MU.want = null; MU.buf = null; MU.off = 0; }
+      return;
+    }
+    var md = muMood();
+    if (md !== MU.mood) { // e.g. the cool-down starts: fade the old song out, then the new kind comes in
+      if (MU.src) { muTo(0, 1.2); if (!MU.end) MU.end = Date.now() + 1300; if (Date.now() < MU.end) return; muHalt(false); }
+      MU.mood = md; MU.q = []; MU.want = null; MU.buf = null; MU.off = 0;
+    }
+    MU.end = 0;
+    if (!MU.src) { if (MU.buf) muPlay(); else muSong(); return; }
+    if (muTalking()) muTo(muLevel() * 0.2, 0.15); else muTo(muLevel(), 0.9);
+  }
+  function muStart() { MU.fails = 0; muPaint(); if (!MU.iv) MU.iv = setInterval(muTick, 150); }
+  function muPaint() {
+    var b = $("tMusic"), on = muLevel() > 0, n = MU_SONGS.filter(function (x) { return x[0] === MU.id; })[0];
+    b.setAttribute("aria-pressed", on); b.textContent = on ? "Music on" : "Music off";
+    $("tSong").hidden = !(on && n && MU.buf); $("tSongN").textContent = n ? n[1] : "";
+  }
+  function muSet(v) { if (v) S.music = v; else delete S.music; save(); MU.fails = 0; vcCtx(); muPaint(); }
+  $("tMusic").addEventListener("click", function () { if (muLevel()) { S.musicWas = S.music || ""; muSet("off"); } else muSet(S.musicWas === "quiet" ? "quiet" : ""); setPaint(); });
+  $("tSongX").addEventListener("click", function () { MU.want = null; muHalt(false); MU.buf = null; muSong(); });
   // startTimer(i) runs today's card i. startTimer(-1, block, libId) runs a library plan (Night 3).
   // Warm-up + cool-down that fit the workout (2026-11-26, Yvonne; research: ACSM/NSCA, NHS Lothian, Cedars-Sinai):
   // warm-up = light cardio + DYNAMIC moves for the body parts you are about to use (no held stretches before);
@@ -6064,7 +6165,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     $("timer").hidden = false; $("tPause").textContent = "Pause"; soundBtn(); audioWake();
     say((steps.intro ? steps.intro + " " : "") + (gear ? (gear.knee ? "Before we start, grab a yoga mat or a folded towel, so your knees don't hurt. " : "Before we start, grab a yoga mat or a towel for the floor moves. ") : "") + "Okay, let's get started! First up, " + spokenName((steps[1] || b.moves[0]).name) + ". You've got this.", true);
     try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { T && (T.lock = l); }).catch(function () {}); } catch (e) {}
-    fcStart(); paint(); T.iv = setInterval(tick, 1000);
+    fcStart(); paint(); T.iv = setInterval(tick, 1000); muStart();
   }
   function paint() {
     if ($("tActive")) { var pct = T.movePlan ? Math.min(100, Math.round(T.moveDone / T.movePlan * 100)) : 0; $("tActive").innerHTML = 'Real workout time <b>' + fmtTime(T.real) + '</b> <span class="ta-bar"><i style="width:' + pct + '%"></i></span><small>' + (pct >= 50 ? "Counts! Keep going." : "Do at least half the moves to count") + '</small>'; }
@@ -8640,6 +8741,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var on = coachOn(), rec = S.voiceMode !== "phone";
     v.innerHTML = '<button type="button" class="set-b" data-set="v-rec" aria-pressed="' + (on && rec) + '">🎙️ Novamo Coach</button><button type="button" class="set-b" data-set="v-phone" aria-pressed="' + (on && !rec) + '">📱 Phone voice</button><button type="button" class="set-b" data-set="v-off" aria-pressed="' + !on + '">🔇 Off</button>';
     var lv = $("setLvl"), cur = (S.answers && S.answers.level) || "some"; if (lv) lv.innerHTML = LVL_OPTS.map(function (o) { return '<button type="button" class="set-b" data-lvl="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + '</button>'; }).join("") + '<small class="set-hint">' + (LVL_OPTS.filter(function (o) { return o[0] === cur; })[0] || LVL_OPTS[1])[2] + '</small>';
+    var mu = $("setMusic"), mc = S.music || "on"; if (mu) mu.innerHTML = [["on", "🎵 On"], ["quiet", "🔉 Quiet"], ["off", "🔇 Off"]].map(function (o) { return '<button type="button" class="set-b" data-set="m-' + o[0] + '" aria-pressed="' + (mc === o[0]) + '">' + o[1] + '</button>'; }).join("");
     m.innerHTML = '<button type="button" class="set-b" data-nomat="0" aria-pressed="' + !S.noMat + '">🧘 I have a mat</button><button type="button" class="set-b" data-nomat="1" aria-pressed="' + !!S.noMat + '">🧍 Standing only</button>';
     goalPaint();
   }
@@ -8650,6 +8752,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (k === "v-rec") { S.sound = true; S.voiceMode = "coach"; save(); try { soundBtn(); pickVoice(); vcCtx(); say("Hi! This is how I sound. You're doing great.", true); } catch (x) {} }
     else if (k === "v-phone") { S.sound = true; S.voiceMode = "phone"; save(); try { soundBtn(); pickVoice(); say("Hi! This is how I sound. You're doing great.", true); } catch (x) {} }
     else if (k === "v-off") { S.sound = false; save(); try { hush(); soundBtn(); } catch (x) {} toast("Coach voice off."); }
+    else if (k && k.indexOf("m-") === 0) muSet(k === "m-on" ? "" : k.slice(2));
     setTimeout(setPaint, 0);
   });
   setTimeout(setPaint, 0);
@@ -13249,7 +13352,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   document.addEventListener("visibilitychange", function () { if (document.hidden && FTC.stream) ftClose(); }); // left the app: camera off
   if (/fctest/.test(location.hash)) window.__ftTest = { on: function (k) { ftOpen(); FTC.i = FTC.list.indexOf(k); FC.ar = 4 / 3; FC.hist = []; FC.last = []; FTC.on = true; ftTest(); }, feed: function (lm) { ftPoints(lm ? fcSmooth(lm) : null); }, state: function () { var m = FTC.m; return { phase: FTC.phase, n: m.n, bad: m.bad, msg: $("ftMsg").textContent, time: $("ftTime").textContent }; } };
   // Test hook for the build robot (only when the page address ends with #fctest): feeds fake body points into the scorer.
-  if (/mintest/.test(location.hash)) window.__minTest = { combo: function () { misFill(); var ks = comboKeys(), blk = ks.length ? comboBlock(ks) : null; return { list: misList().map(function (k) { var x = misInfo(k); return k + " " + x.mins + "m"; }), keys: ks, mins: blk ? runMins(blk, "__combo") : 0, moves: blk ? blk.moves.map(function (m) { return (m.role ? m.role[0] + ":" : "") + m.name; }) : [], rests: blk ? timerSteps(blk, "__combo").steps.filter(function (x) { return x.rest; }).map(function (x) { return x.secs; }).join(",") : "" }; }, noCam: function () { return Object.keys(BODY).filter(function (n) { return !CAM_MOVES[n]; }).join("|"); }, holds: function () { var o = []; Object.keys(MOVE_FIG).forEach(function (n) { if (moveHold(n)) o.push([n, moveKind(n), figSvg(MOVE_FIG[n], 1, true, true), figSvg(MOVE_FIG[n], 1, true)]); }); return o; }, start: function (b, id) { startTimer(-1, b, id); }, tick: function () { tick(); }, T: function () { return T; }, keys: function () { return lqKeys().map(function (o) { return o.k; }).concat(LIB.map(function (q) { return "lib:" + q.id; })).filter(function (k, i, a) { return a.indexOf(k) === i; }); }, info: misInfo, run: function (k) { var a = k.split(":"); if (a[0] === "card") { var x = misInfo0(k); return x ? runSecs(plan[x.i]) : 0; } var b = misMoves(k); return b ? runSecs(b, a[0] === "lib" ? a[1] : "__" + a[0]) : 0; }, lib: function () { return LIB.map(function (p) { return { id: p.id, mins: libMins(p) }; }); }, cb: function (f, m) { var c = cbData(); c.focus = f; c.mins = m; var b = cbBuild(); return [b.moves.length, Math.round(runSecs(b, "__custom") / 6) / 10]; }, cards: function () { if (!plan || !plan.length) plan = buildPlan(); return plan.map(function (b) { return [b.name, runMins(b), runSecs(b), b.moves.length, b.work, b.rest]; }); } };
+  if (/mintest/.test(location.hash)) window.__minTest = { mood: function (id) { var p = libPlan(id), t = libTiming(p); return muMain(timerSteps({ work: t.work, rest: t.rest, noWarm: !!p.noWarm, moves: p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }) }, id).steps); }, combo: function () { misFill(); var ks = comboKeys(), blk = ks.length ? comboBlock(ks) : null; return { list: misList().map(function (k) { var x = misInfo(k); return k + " " + x.mins + "m"; }), keys: ks, mins: blk ? runMins(blk, "__combo") : 0, moves: blk ? blk.moves.map(function (m) { return (m.role ? m.role[0] + ":" : "") + m.name; }) : [], rests: blk ? timerSteps(blk, "__combo").steps.filter(function (x) { return x.rest; }).map(function (x) { return x.secs; }).join(",") : "" }; }, noCam: function () { return Object.keys(BODY).filter(function (n) { return !CAM_MOVES[n]; }).join("|"); }, holds: function () { var o = []; Object.keys(MOVE_FIG).forEach(function (n) { if (moveHold(n)) o.push([n, moveKind(n), figSvg(MOVE_FIG[n], 1, true, true), figSvg(MOVE_FIG[n], 1, true)]); }); return o; }, start: function (b, id) { startTimer(-1, b, id); }, tick: function () { tick(); }, T: function () { return T; }, keys: function () { return lqKeys().map(function (o) { return o.k; }).concat(LIB.map(function (q) { return "lib:" + q.id; })).filter(function (k, i, a) { return a.indexOf(k) === i; }); }, info: misInfo, run: function (k) { var a = k.split(":"); if (a[0] === "card") { var x = misInfo0(k); return x ? runSecs(plan[x.i]) : 0; } var b = misMoves(k); return b ? runSecs(b, a[0] === "lib" ? a[1] : "__" + a[0]) : 0; }, lib: function () { return LIB.map(function (p) { return { id: p.id, mins: libMins(p) }; }); }, cb: function (f, m) { var c = cbData(); c.focus = f; c.mins = m; var b = cbBuild(); return [b.moves.length, Math.round(runSecs(b, "__custom") / 6) / 10]; }, cards: function () { if (!plan || !plan.length) plan = buildPlan(); return plan.map(function (b) { return [b.name, runMins(b), runSecs(b), b.moves.length, b.work, b.rest]; }); } };
   if (/fctest/.test(location.hash)) window.__fcTest = { on: function (ar) { FC.on = true; FC.ar = ar || 4 / 3; $("fc").hidden = false; $("timer").classList.add("cam-on"); fcBtn(); if (T) paint(); }, feed: function (P) { fcProcess(P); }, state: function () { return { m: FC.m, form: fcData(), msg: $("fcMsg").textContent }; }, step: function (name) { T.steps[T.s] = Object.assign({}, T.steps[T.s], { name: name, rest: false }); FC.m = null; FC.lastSay = 0; }, end: function () { fcEndMove(); }, ready: function (b) { FC.noReady = !b; }, light: function (l) { FC.lightT = Date.now(); fcLight(l); }, guide: function () { return !!FC.guide; }, view: function (P) { return fcViewOf(P); }, learn: function (why, fix) { fcLearnCheck(FC.m, why, fix); }, lrn: function () { return LRN && { phase: LRN.phase, i: LRN.i, need: LRN.need, n: LRN.steps.length }; }, rec: function () { return CREC.segs.map(function (c) { return { move: c.move, n: c.frames.length, res: c.res }; }); }, recFile: function () { return crecFile(); } };
 
   // ---------- toast + confetti ----------
@@ -14997,7 +15100,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     gain: { ic: "🌱", t: "Gain healthy weight", s: "Grow strong, eat enough" }
   };
   var CO_PARTS = [["glutes", "🍑", "Glutes"], ["back", "🦅", "Back"], ["arms", "💪", "Arms"], ["shoulders", "🤸", "Shoulders"], ["core", "🎯", "Core"], ["legs", "🦵", "Legs"]];
-  var CO_TIME = [[4, "1 month"], [8, "2 months"], [12, "3 months"], [26, "6 months"], [52, "1 year"]];
+  var CO_TIME = [[4, "1 month"], [8, "2 months"], [12, "3 months"], [26, "6 months"], [39, "9 months"], [52, "1 year"]];
   // Moves for each body part (all already in the app with figures + step-by-step help). No gear needed.
   var CO_MOVES = {
     glutes: ["Glute bridge", "Donkey kicks", "Glute bridge march", "Side leg raises", "Single-leg deadlift", "Good mornings", "Bird dog"],
@@ -15039,14 +15142,14 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var w = coNow("w"), rg = coRange(), h = +CB.h / 100; if (!w || !rg || !h) return;
     var z = coZ(coSex(), coAge(), w / (h * h)), t = +g.target || 0;
     if (w < rg.lo && g.type !== "gain") { g.type = "gain"; g.target = null; g.safe = "gain"; coSave(); try { toast("Your plan changed to grow strong. Open Goal coach to see why."); } catch (e) {} }
-    else if (g.type === "fat" && (z < 0 || (t && t < rg.soft))) { g.type = "muscle"; g.target = null; g.safe = "toned"; coSave(); try { toast("No weight to lose: your plan builds strength. Open Goal coach to see why."); } catch (e) {} }
+    else if ((g.type === "fat" && (z < 0 || (t && t < rg.soft))) || (t && t < w && (z < 0 || t < rg.soft))) { g.type = "muscle"; g.target = null; g.safe = "toned"; coSave(); try { toast("No weight to lose: your plan builds strength. Open Goal coach to see why."); } catch (e) {} }
   }
   function coWeek(now) {
-    try { coSafeGoal(); } catch (e) {}
+    try { coSafeGoal(); coAgree(); } catch (e) {}
     var g = CB.goal; if (!g || !CO_SHAPE[g.type]) return null;
     now = now || new Date();
     var di = (now.getDay() + 6) % 7, mon = addDays(now, -di), start = g.start || "";
-    var shape = CO_SHAPE[g.type].slice(), av = S.answers && S.answers.days;
+    var shape = CO_SHAPE[g.type].map(function (k) { return g.safe && k === "sweat" ? "core" : k; }), av = S.answers && S.answers.days;
     if (av && av.length && av.length < 7) { // step 6: workouts go on the days you picked
       for (var a0 = 0; a0 < 7; a0++) if (CO_HARD[shape[a0]] && av.indexOf(String(a0)) < 0) {
         for (var b0 = 0; b0 < 7; b0++) if (av.indexOf(String(b0)) >= 0 && !CO_HARD[shape[b0]]) { var t0 = shape[a0]; shape[a0] = shape[b0]; shape[b0] = t0; break; }
@@ -15083,7 +15186,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     return { days: days, di: di, notes: notes, plateau: pl };
   }
   function coPlateau(now) {
-    var g = CB.goal; if (!g || g.type === "muscle" || !CB.log) return false;
+    var g = CB.goal; if (!g || g.type === "muscle" || g.done || !CB.log) return false;
     var a = coAvg(key(now || new Date()), "w"), b = coAvg(key(addDays(now || new Date(), -21)), "w");
     if (a == null || b == null || (g.start && key(addDays(now || new Date(), -21)) < g.start)) return false;
     return Math.abs(a - b) < 0.2;
@@ -15123,21 +15226,191 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function coachDone() {
     var tk = todayKey(), wasMoved = moved(tk), day = ensureDay(), id = "custom-coach-" + (CO_RUN || "focus");
     if (day.cards.indexOf(id) < 0) day.cards.push(id);
-    day.mins += ptsAdd(day, realMins(CO_RUN === "tabata" ? 4 : 20), CO_RUN === "sweat" || CO_RUN === "tabata" ? 3 : 2); S.customDone = (S.customDone || 0) + 1; save();
+    day.mins += ptsAdd(day, realMins(CO_RUN === "tabata" ? 4 : CO_RUN === "strength" ? 8 : 20), CO_RUN === "sweat" || CO_RUN === "tabata" ? 3 : 2); S.customDone = (S.customDone || 0) + 1; save();
     renderStreak(); renderFeel(); syncStreak(); confetti(220);
     toast(!wasMoved ? "Coach workout done! Streak: " + streak() + " 🔥" : "Coach workout done! You're getting there 💪");
     afterActivity(); CO_RUN = null;
   }
   // Daily fuel (a guide, not a count). Teens: IOM 2005 estimated energy needs (low-active), small change only, with a floor.
+  function coNeed(w) { // energy that keeps the weight where it is
+    var h = +CB.h / 100, a = coAge(), sx = coSex() || "girl"; if (!w || !h || !a) return null;
+    if (a < 19) return sx === "boy" ? 88.5 - 61.9 * a + 1.13 * (26.7 * w + 903 * h) + 25 : 135.3 - 30.8 * a + 1.16 * (10 * w + 934 * h) + 25;
+    return (sx === "boy" ? 10 * w + 625 * h - 5 * a + 5 : 10 * w + 625 * h - 5 * a - 161) * 1.45;
+  }
+  function coFuelFor(type, w) {
+    var e = coNeed(w), a = coAge(), sx = coSex() || "girl"; if (!e) return null;
+    var floor = a < 19 ? (sx === "boy" ? 2200 : 1800) : (sx === "boy" ? 1800 : 1500);
+    return type === "fat" ? Math.min(Math.max(e - 300, e * 0.88, floor), Math.max(e, floor)) : type === "gain" ? e + 300 : e;
+  }
   function coFuel() {
-    var w = coNow("w"), h = +CB.h / 100, a = coAge(), sx = coSex() || "girl"; if (!w || !h || !a) return null;
-    var e;
-    if (a < 19) e = sx === "boy" ? 88.5 - 61.9 * a + 1.13 * (26.7 * w + 903 * h) + 25 : 135.3 - 30.8 * a + 1.16 * (10 * w + 934 * h) + 25;
-    else e = (sx === "boy" ? 10 * w + 625 * h - 5 * a + 5 : 10 * w + 625 * h - 5 * a - 161) * 1.45;
-    var g = CB.goal ? CB.goal.type : "muscle", floor = a < 19 ? (sx === "boy" ? 2200 : 1800) : (sx === "boy" ? 1800 : 1500);
-    var t = g === "fat" ? Math.max(e - 300, e * 0.88, floor) : g === "gain" ? e + 300 : e;
+    var w = coNow("w"), e = coNeed(w); if (!e) return null;
+    var G = CB.goal || {}, g = G.type || "muscle", t = coFuelFor(g, w), p = G.p || {};
+    // Goal reached, weight dropping too fast or a food worry: eat to stay, no gap at all. A slow week never lowers this number.
+    if (g === "fat") { if (G.done || S.fuelOff || coFast()) t = Math.max(e, t); else if (p.fr && t < e) t = e - (e - t) * p.fr; }
     var prot = Math.round(w * (g === "gain" ? 1.3 : 1.2));
     return { kcal: Math.round(t / 50) * 50, prot: prot };
+  }
+  // ---------- GOALS YOU CAN REACH (2026-12-29, Yvonne: "I want to actually reach that number") ----------
+  // The date comes from what this plan can really do (food gap + workouts), not from a wish. Weekly check on the real trend:
+  // drifting = say so early with one thing to do; clearly behind = the DATE moves, food never goes down; too fast = eat more.
+  // Nobody can promise a weight by a date, so the app shows a likely window and counts what the person controls.
+  function coTrain(type) { // workouts a week in the plan
+    var n = (CO_SHAPE[type] || []).filter(function (k) { return CO_HARD[k]; }).length, av = S.answers && S.answers.days;
+    return av && av.length ? Math.min(n, av.length) : n;
+  }
+  function coPace(type, w) { // likely kg a week: energy gap / 7700 kcal per kg. x0.85 because real loss runs below the simple sum (Thomas 2013, PMC4024447)
+    var e = coNeed(w), k = coFuelFor(type, w); if (!e) return type === "fat" ? 0.25 : type === "gain" ? 0.2 : 0.1;
+    if (type === "gain") return 0.23;
+    if (type !== "fat") return 0.1;
+    var mins = Math.max(15, Math.min(45, +S.goal || 20)), burn = coTrain(type) * 0.7 * mins * 4 * w / 60;
+    return Math.max(0.1, Math.min(0.5, ((e - k) * 7 + burn) * 0.85 / 7700));
+  }
+  function coFatFloor() { var b = coSex() === "boy"; return coTeen() ? (b ? 12 : 20) : (b ? 10 : 18); }
+  function coWks(a, b) { return (new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 6048e5; }
+  function coPlus(k, wk) { return key(addDays(new Date(k + "T12:00:00"), Math.round(wk * 7))); }
+  function coDate(k) { var d = new Date(k + "T12:00:00"), o = { month: "short", day: "numeric" }; if (Math.abs(d - new Date()) > 300 * 864e5) o.year = "numeric"; return d.toLocaleDateString(undefined, o); }
+  // A goal + today's numbers -> the plan line. no = why this goal can't be used as it is.
+  function coBuild(g, w, f, weeks, slow) {
+    var rg = coRange(), t = +g.target || null, p = { d: todayKey(), w: w ? r1(w) : null, f: f, fr: 1 }, need = 0, wk = weeks;
+    if (t && w) {
+      if (t < w && g.type !== "fat") { p.no = g.type === "gain" ? "gainlow" : "muscle"; t = null; }
+      else if (t > w && g.type === "fat") { p.no = "fathigh"; t = null; }
+      else if (rg && t < rg.lo) { p.no = "low"; t = r1(rg.lo); if (w <= t && g.type === "fat") t = null; }
+      else if (rg && t > rg.hi && t > w) { p.no = "high"; t = w < rg.hi ? r1(rg.hi) : null; }
+      if (t && Math.abs(t - w) >= 0.1) {
+        var dir = t < w ? -1 : 1, full = slow || coPace(g.type, w);
+        need = Math.abs(t - w) / full;
+        if (need > 52) { p.last = t; t = r1(Math.round((w + dir * full * 26) * 2) / 2); need = wk = Math.abs(t - w) / full; } // a big goal gets a first stop about 6 months away
+        wk = Math.max(wk, need); p.t = t; p.pace = dir * Math.abs(t - w) / wk;
+        p.fr = Math.max(0.4, Math.min(1, need / wk));
+      }
+    }
+    var fT = +g.fatT || null;
+    if (fT && fT < coFatFloor()) { p.nof = 1; fT = coFatFloor(); }
+    if (fT && f && fT < f) { p.fT = fT; if (!p.t) { need = (f - fT) / 0.6 * 4.35; if (need > 52) { p.lastF = fT; p.fT = r1(f - 3.6); need = wk = 26; } wk = Math.max(wk, need); } }
+    p.need = Math.ceil(need); p.wk = Math.ceil(wk - 0.01); p.by = coPlus(p.d, p.wk);
+    return p;
+  }
+  function coPts(n) { var out = []; coDays(n).forEach(function (k, i) { var v = coVal(k, "w"); if (v != null) out.push([i / 7, v]); }); return out; }
+  function coSlope() { // real kg a week over the last 4 weeks, or null when there are too few weigh-ins to be fair
+    var P = coPts(28), n = P.length; if (n < 4 || P[n - 1][0] - P[0][0] < 2) return null;
+    var mx = 0, my = 0, a = 0, b = 0; P.forEach(function (q) { mx += q[0] / n; my += q[1] / n; });
+    P.forEach(function (q) { a += (q[0] - mx) * (q[1] - my); b += (q[0] - mx) * (q[0] - mx); }); return a / b;
+  }
+  function coFast() { // losing weight faster than is healthy; teens whose plan is not to lose get a lower limit
+    var g = CB.goal, s = coSlope(), w = coNow("w"); if (!g || s == null) return false;
+    return -s > (g.type !== "fat" ? 0.3 : coTeen() ? 0.7 : Math.max(0.7, w * 0.01));
+  }
+  function coLine(p, k) { // 3 days back: a 7-day average always trails a little
+    var w = p.w + p.pace * Math.max(0, coWks(p.d, k) - 0.43); return p.pace < 0 ? Math.max(p.t, w) : Math.min(p.t, w); }
+  // Makes the plan line once, then checks it: reached, next stop, or a new date.
+  function coAgree() {
+    var g = CB.goal; if (!g) return;
+    var w = coNow("w"), f = coNow("f"), tk = todayKey(), id = [g.type, g.target || "", g.fatT || "", g.weeks || 12].join("|"), p = g.p;
+    if (!w && !f) return;
+    if (!p || p.id !== id || (p.w == null && w)) {
+      var left = p && p.id === id ? coWks(tk, p.by) : (+g.weeks || 12) - (p ? 0 : coWks(g.start || tk, tk));
+      p = coBuild(g, w, f, Math.max(1, left)); p.id = id; g.p = p; delete g.done; coSave(); return;
+    }
+    if (!p.t || g.done) return;
+    var dir = p.pace < 0 ? -1 : 1, seen = coPts(7).length;
+    if (seen && (w - p.t) * dir >= 0) {
+      if (p.last) { var n = coBuild(g, w, f, 1); n.id = id; n.hit = { d: tk, w: p.t }; g.p = n; } else g.done = { d: tk, w: p.t };
+      coSave(); return;
+    }
+    var s = coSlope(), off = (coLine(p, tk) - w) * dir;
+    if (seen && s != null && !coFast() && ((coWks(p.d, tk) >= 3 && off > 0.5) || (tk >= p.by && off > 0))) {
+      var real = Math.min(Math.abs(p.pace), Math.max(Math.abs(p.pace) * 0.67, s * dir)), q = coBuild(g, w, f, 1, real);
+      q.id = id; q.fr = p.fr; q.mv = { d: tk, from: p.by, n: ((p.mv && p.mv.n) || 0) + 1, flat: s * dir < 0.05 }; g.p = q; coSave();
+    }
+  }
+  // ---------- STRENGTH GOAL (2026-12-29): a number you build yourself, like 12 push-ups in a row in 8 weeks. Kept in S.sg ----------
+  // [name, unit, main move, easier move, its easier level under this number, biggest fair jump in 8 weeks, helper moves]
+  var SG = {
+    push: ["Push-ups in a row", "push-ups", "Push-ups", "Knee push-ups", 5, function (n) { return Math.max(6, n); }, ["Plank hold", "Superman", "Dead bug"], "arms"],
+    squat: ["Squats in a row", "squats", "Squats", "Squats", 0, function (n) { return Math.max(10, n * 0.6); }, ["Glute bridge", "Dead bug", "Superman"], "legs"],
+    plank: ["Plank hold", "seconds", "Plank hold", "Plank hold", 0, function (n) { return Math.max(30, n); }, ["Glute bridge", "Superman", "Dead bug"], "core"]
+  };
+  function sgMax(k, n, wk) { return Math.floor(n + SG[k][5](n) * wk / 8); }
+  function sgNow(G) { var ks = Object.keys(G.log || {}).sort(); return ks.length ? Math.max.apply(null, ks.map(function (k) { return +G.log[k]; }).concat([G.from])) : G.from; }
+  function sgDays(G) { return Object.keys(S.days || {}).filter(function (k) { return k >= G.start && ((S.days[k] || {}).cards || []).indexOf("custom-coach-strength") >= 0; }).sort(); }
+  function sgTest(G) { var ks = Object.keys(G.log || {}).sort(), l = ks.length ? ks[ks.length - 1] : G.start; return coWks(l, todayKey()) >= 1; } // a new count once a week
+  function sgCheck() { // at the end date: reached, or two more weeks (said out loud, never hidden)
+    var G = S.sg; if (!G || !SG[G.k]) return null; var n = sgNow(G), tk = todayKey();
+    if (!G.done && n >= G.to) { G.done = tk; save(); }
+    if (!G.done && tk > G.by && !sgTest(G)) { G.from0 = G.by; G.by = coPlus(tk, 2); G.mv = tk; save(); }
+    return { G: G, now: n, left: Math.max(0, G.to - n), day: Math.floor(coWks(G.start, tk) * 7 + 0.01) + 1, all: Math.round(coWks(G.start, G.by) * 7) };
+  }
+  function sgBlock() {
+    var G = S.sg, D = SG[G.k], n = sgNow(G), main = n < D[4] ? D[3] : D[2], each = Math.max(G.k === "plank" ? 10 : 2, Math.round(n * 0.6));
+    var tip = G.k === "plank" ? "Hold for " + Math.min(40, each) + " seconds, then rest." : "Do " + each + ", nice and clean, then rest.", names = [main, D[6][0], main, D[6][1], main, D[6][2], main];
+    var moves = names.map(function (m) { return { name: m, tip: m === main ? tip : coTip(m), fig: MOVE_FIG[m] || "jack" }; });
+    try { moves = applyNoMat(moves, ageBand(S.answers || {})); } catch (e) {}
+    return { work: 40, rest: 30, moves: moves };
+  }
+  function sgHtml() {
+    var x = null; try { x = sgCheck(); } catch (e) {}
+    var P = function (t) { return '<p class="co-sub" style="margin:0">' + t + '</p>'; }, B = function (t) { return '<p style="margin:0;font-weight:700">' + t + '</p>'; };
+    if (!x || SG.edit) {
+      var k = SG.edit && SG[SG.edit] ? SG.edit : "push", F = (S.fit || []).slice(-1)[0] || {}, from = SG.from != null ? SG.from : F[{ push: "pu", squat: "sq", plank: "pl" }[k]], wk = SG.wk || 8;
+      return '<div class="card stack co-card" id="sgCard"><h3>💪 Set a strength goal</h3>' + P("This one is all yours: every workout moves it. Pick a move and tell me what you can do today.") +
+        '<div class="co-row">' + ["push", "squat", "plank"].map(function (a) { return '<button type="button" class="co-chip" data-sg="k:' + a + '" data-st="' + (a === k ? "grow" : "") + '" aria-pressed="' + (a === k) + '">' + SG[a][0] + '</button>'; }).join("") + '</div>' +
+        '<div class="co-in"><label>Today I can do <small>' + SG[k][1] + '</small><input id="sgFrom" type="number" inputmode="numeric" min="0" max="600" value="' + (from != null ? from : "") + '" placeholder="6"></label><label>My goal <small>' + SG[k][1] + '</small><input id="sgTo" type="number" inputmode="numeric" min="1" max="900" value="' + (from != null ? sgIdea(k, +from, wk) : "") + '" placeholder="12"></label><label>How long?<select id="sgWk">' + CO_TIME.slice(0, 3).map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === wk ? " selected" : "") + '>' + t[1] + '</option>'; }).join("") + '</select></label></div>' +
+        P("Knee push-ups count too. Not sure of your number? Try it now and stop when your form breaks.") + '<button class="btn" type="button" data-sg="save">Start this goal</button>' + (x ? '<button class="btn ghost" type="button" data-sg="cancel">Cancel</button>' : "") + '</div>';
+    }
+    var G = x.G, D = SG[G.k], ds = sgDays(G), h = '<div class="card stack co-card" id="sgCard"><div class="eyebrow">My strength goal</div><h3>💪 ' + D[0] + '</h3>', pc = Math.max(4, Math.min(100, Math.round((x.now - G.from) / Math.max(1, G.to - G.from) * 100)));
+    h += B("Start " + G.from + " → now " + x.now + " → goal " + G.to) + '<div class="pbar" style="height:12px;border-radius:99px;background:#E6E6EA;overflow:hidden"><s style="display:block;height:100%;border-radius:99px;background:#B6FF00;width:' + pc + '%"></s></div>';
+    if (G.done) return h + B("🎉 You did it! You built that yourself.") + '<button class="btn" type="button" data-sg="next">Set the next goal</button></div>';
+    h += P("Day " + x.day + " of " + x.all + " · " + ds.length + " practices done");
+    if (G.mv && coWks(G.mv, todayKey()) < 1) h += P("📅 Not there yet, so I added 2 weeks. You're stronger than on day 1, and that counts.");
+    if (sgTest(G)) h += B("Time to count again. Warm up, then do your best with good form.") + '<div class="co-in"><label>Today I can do <small>' + D[1] + '</small><input id="sgN" type="number" inputmode="numeric" min="0" max="900"></label></div><button class="btn" type="button" data-sg="log">Save my number</button>';
+    var last = ds[ds.length - 1], rest = last && coWks(last, todayKey()) * 7 < 1.5;
+    h += rest ? P(last === todayKey() ? "Practice done today. Your muscles grow while you rest." : "Rest your muscles today. Next practice: tomorrow.") : P("Next practice: about 8 minutes. Three times a week is enough.") + '<button class="btn' + (sgTest(G) ? " ghost" : "") + '" type="button" data-sg="go">▶ Start practice</button>';
+    return h + '<button class="btn ghost" type="button" data-sg="edit">✏️ Change goal</button></div>';
+  }
+  function sgIdea(k, n, wk) { return Math.max(n + 1, Math.min(sgMax(k, n, wk), Math.round(n + SG[k][5](n) * 0.65 * wk / 8))); }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-sg]"); if (!b) return; var a = b.getAttribute("data-sg"), G = S.sg;
+    var again = function () { var y = window.scrollY; coRender(); window.scrollTo(0, y); };
+    if (a.indexOf("k:") === 0) { SG.edit = a.slice(2); SG.from = null; again(); }
+    else if (a === "edit" || a === "next") { SG.edit = G ? G.k : "push"; SG.from = G ? sgNow(G) : null; again(); }
+    else if (a === "cancel") { SG.edit = ""; again(); }
+    else if (a === "save") {
+      var k = SG[SG.edit] ? SG.edit : "push", n = Math.round(+$("sgFrom").value), t = Math.round(+$("sgTo").value), wk = +$("sgWk").value || 8;
+      if ($("sgFrom").value === "" || !(n >= 0 && n <= 600)) { toast("Tell me what you can do today"); $("sgFrom").focus(); return; }
+      if (!(t > n)) { toast("Pick a goal higher than today's number"); $("sgTo").focus(); return; }
+      var mx = sgMax(k, n, wk); if (t > mx) { $("sgTo").value = mx; toast("That's a big jump for this time. " + mx + " is a goal you can really reach. Tap Start if you agree."); return; }
+      S.sg = { k: k, from: n, to: t, start: todayKey(), by: coPlus(todayKey(), wk), log: {} }; SG.edit = ""; SG.from = null; save(); coRender(); try { coHome(); } catch (er) {}
+      toast("Goal set: " + t + " by " + coDate(S.sg.by) + ". We do this together 💪");
+    }
+    else if (a === "log") { var v = Math.round(+$("sgN").value); if ($("sgN").value === "" || !(v >= 0 && v <= 900)) { toast("Add your number"); return; } var was = sgNow(G); G.log = G.log || {}; G.log[todayKey()] = v; save(); again(); try { coHome(); } catch (er) {} toast(v >= G.to ? "You reached your goal! 🎉" : v > was ? "Up from " + was + " to " + v + ". It's working!" : "Saved. Some days are lower, that's normal."); }
+    else if (a === "go") { var bl = sgBlock(); CO_RUN = "strength"; startTimer(-1, bl, "__coach"); }
+  });
+  document.addEventListener("change", function (e) { var id = e.target && e.target.id; if (id !== "sgFrom" && id !== "sgWk") return; var k = SG[SG.edit] ? SG.edit : "push", n = Math.round(+$("sgFrom").value), wk = +$("sgWk").value || 8; if ($("sgFrom").value !== "" && n >= 0) $("sgTo").value = sgIdea(k, n, wk); });
+  // ---------- EVERY DAY (2026-12-29, Yvonne: "a coach that every day tells you how far from your goal, and that we can do it") ----------
+  // Counted in what the person controls (reps, days, workouts), never in kilos left: weight jumps from day to day.
+  var CO_CAN = ["We can do this.", "One day at a time. I'm with you.", "You've got this, and you've got me.", "Small steps, every day. That's how it works.", "Keep going. It adds up.", "I believe in you. Let's go."];
+  function coDaily() {
+    var can = CO_CAN[Math.floor(Date.now() / 864e5) % CO_CAN.length], x = null, g = CB.goal, tk = todayKey(); try { x = sgCheck(); } catch (e) {}
+    if (typeof nvbkOn === "function" && nvbkOn(tk)) return null;
+    if (x && !x.G.done) { var u = SG[x.G.k][1]; return { t: x.left + " more " + u + " to your goal", s: (x.now > x.G.from ? "You went from " + x.G.from + " to " + x.now + "." : "You start at " + x.G.from + ".") + " Day " + x.day + " of " + x.all + ". " + can }; }
+    if (g) {
+      var P = coPart(), day = Math.floor(coWks(g.start || tk, tk) * 7 + 0.01) + 1, by = g.p && (g.p.t || g.p.fT) && !g.done && !S.fuelOff && !coFast() ? g.p.by : null, all = by ? Math.round(coWks(g.start || tk, by) * 7) : 0;
+      return { t: g.done ? "Goal reached. Now we keep it" : all >= day ? "Day " + day + " of " + all : "Day " + day + " of your plan", s: (P.days >= 3 && P.did ? "You did " + P.did + " of " + P.plan + " planned workouts in the last " + P.days + " days. " : "") + can };
+    }
+    return x && x.G.done ? { t: "You reached your strength goal", s: "Ready for the next one? Let's pick it together.", none: 1 } : { t: "Set a goal with me", s: "Like more push-ups in 8 weeks. I'll tell you every day how far you are.", none: 1 };
+  }
+  function coDailyText() { var x = null; try { x = coDaily(); } catch (e) {} return x ? x.t + ". " + x.s : ""; } // plain text, for the coach chat
+  // What the person controls: workouts done against the plan, last 2 weeks (break days don't count).
+  function coPart() {
+    var g = CB.goal, st = g.start || todayKey(), ds = coDays(15).slice(0, 14).filter(function (k) { return k >= st && !(typeof nvbkOn === "function" && nvbkOn(k)); });
+    var plan = Math.round(coTrain(g.type) * ds.length / 7), did = ds.filter(moved).length, sl = ds.map(function (k) { return ((S.checkins || {})[k] || {}).sleepH; }).filter(function (x) { return typeof x === "number"; });
+    return { days: ds.length, plan: plan, did: Math.min(did, plan), sleep: sl.length >= 3 ? sl.reduce(function (a, b) { return a + b; }, 0) / sl.length : null };
+  }
+  function coOne(P) { // the one thing that helps most now, never "eat less"
+    if (P.plan && P.did / P.plan < 0.7) return "One thing for this week: do one more workout than last week.";
+    if (P.sleep != null && P.sleep < (coTeen() ? 8 : 7)) return "One thing for this week: go to bed 30 minutes earlier. Good sleep helps your body change.";
+    return "One thing for this week: protein and vegetables at lunch and dinner, and keep your workouts going.";
   }
   var CO_SWAPS = [
     ["🍗", "Chicken nuggets", "🌯", "Grilled chicken wrap or satay"],
@@ -15177,7 +15450,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   var CO_F = { w: ["Weight", "kg"], f: ["Fat", "%"], m: ["Muscle", "%"], waist: ["Waist", "cm"] };
   var coTab = "w", coEdit = false;
   function coSetupHtml() {
-    var g = CB.goal || {}, sx = coSex(), h = '';
+    var g = CB.goal || {}, sx = coSex(), h = '', pick = (CO_TIME.filter(function (t) { return t[0] >= (+g.weeks || 12); })[0] || CO_TIME[CO_TIME.length - 1])[0];
     h += '<div class="card stack co-hero"><h3>🎯 Set your goal</h3><p class="co-sub">30 seconds. Your coach builds the plan from this.</p>';
     h += '<div class="co-in">' + (S.birth ? '' : '<label>Age<input id="coAgeIn" type="number" inputmode="numeric" min="10" max="99" value="' + (CB.age || "") + '"></label>') +
       '<label>Height <small>cm</small><input id="coH" type="number" inputmode="decimal" min="120" max="220" step="0.5" value="' + (CB.h || "") + '" placeholder="160"></label>' +
@@ -15187,7 +15460,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     h += '<h3 style="margin-top:8px">What do you want most?</h3><div class="co-row" id="coType">' + Object.keys(CO_GOALS).map(function (k) { var x = CO_GOALS[k]; return '<button type="button" class="co-pick" data-ty="' + k + '" aria-pressed="' + ((g.type || CB.hint) === k) + '"><span class="ic">' + x.ic + '</span><b>' + x.t + '</b><small>' + x.s + '</small></button>'; }).join("") + '</div>';
     h += '<div class="co-in"><label>Goal weight <small>kg, optional</small><input id="coTgt" type="number" inputmode="decimal" step="0.1" value="' + (g.target || "") + '" placeholder="54.0"></label>' +
       '<label>Goal fat % <small>optional</small><input id="coFatT" type="number" inputmode="decimal" step="0.1" value="' + (g.fatT || "") + '" placeholder="22"></label>' +
-      '<label>How long?<select id="coWeeks">' + CO_TIME.map(function (t) { return '<option value="' + t[0] + '"' + ((+g.weeks || 12) === t[0] ? " selected" : "") + '>' + t[1] + '</option>'; }).join("") + '</select></label></div><div class="co-tip" id="coReal" hidden></div>';
+      '<label>How long?<select id="coWeeks">' + CO_TIME.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === pick ? " selected" : "") + '>' + t[1] + '</option>'; }).join("") + '</select></label></div><div class="co-tip" id="coReal" hidden></div>';
     var wg = CB.weigh || { mode: "fixed", time: "07:00" };
     h += '<h3 style="margin-top:8px">When do you weigh?</h3><div class="co-row" id="coWeigh"><button type="button" class="co-pick" data-wm="fixed" aria-pressed="' + (wg.mode !== "flex") + '"><span class="ic">⏰</span><b>Same time every day</b><small>Best! Morning, before food</small></button><button type="button" class="co-pick" data-wm="flex" aria-pressed="' + (wg.mode === "flex") + '"><span class="ic">🕐</span><b>Whenever I can</b><small>I\'ll ask when you last ate</small></button></div><div class="co-in"><label id="coWtL"' + (wg.mode === "flex" ? ' hidden' : '') + '>Time<input id="coWt" type="time" value="' + (wg.time || "07:00") + '"></label></div>';
     h += '<h3 style="margin-top:8px">Your shape</h3><p class="co-sub">Tap a part: once = 💪 grow it, twice = 🪶 keep it lean (burn fat there, no big muscle), again = normal.</p><div class="co-row" id="coParts">' +
@@ -15206,20 +15479,17 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     return out;
   }
   function coPlanMath() {
-    var g = CB.goal, w = coNow("w"); if (!g || !w) return null;
-    var rg = coRange(), t = +g.target || null, weeks = +g.weeks || 12, msg = "";
-    if (t && rg && t < rg.lo) t = r1(rg.lo);
-    var pace = 0, need = weeks;
-    if (t && t < w) { pace = Math.min(0.5, Math.max(0.25, (w - t) / weeks)); need = Math.ceil((w - t) / pace); if (need > weeks) msg = "I stretched it to " + need + " weeks. Slow and steady = no bounce back 💚"; }
-    else if (t && t > w) { pace = -Math.min(0.35, Math.max(0.2, (t - w) / weeks)); need = Math.ceil((t - w) / -pace); if (need > weeks) msg = "I stretched it to " + need + " weeks so it's healthy muscle, not just fat 💚"; }
-    var fat = coNow("f"), mus = coNow("m"), fatT = +g.fatT || null;
-    var fpm = g.type === "gain" ? 0 : 0.6, mpm = g.type === "fat" ? 0.2 : 0.5; // realistic change per month (%)
-    var at = function (wk) {
-      return { w: t ? r1(pace > 0 ? Math.max(t, w - pace * wk) : Math.min(t, w - pace * wk)) : null,
-        f: fat != null ? r1(fatT ? Math.max(fatT, fat - fpm * wk / 4.35) : fat - fpm * wk / 4.35) : null,
-        m: mus != null ? r1(mus + mpm * wk / 4.35) : null };
+    var g = CB.goal, w = coNow("w"); if (!g) return null;
+    try { coAgree(); } catch (e) {}
+    var p = g.p || {}, fat = coNow("f"), mus = coNow("m"); if (!w && fat == null) return null;
+    var t = p.t || null, left = p.by ? Math.max(1, Math.ceil(coWks(todayKey(), p.by))) : 12, flo = p.fT || coFatFloor();
+    var pace = t && w ? (t - w) / left : 0, fpm = g.type === "gain" ? 0 : 0.6, mpm = g.type === "fat" ? 0.2 : 0.5; // realistic change per month (%)
+    var at = function (n) { // n weeks from today
+      return { w: t && w ? r1(pace < 0 ? Math.max(t, w + pace * n) : Math.min(t, w + pace * n)) : null,
+        f: fat != null ? r1(Math.min(fat, Math.max(flo, fat - fpm * n / 4.35))) : null,
+        m: mus != null ? r1(mus + mpm * n / 4.35) : null };
     };
-    return { t: t, pace: pace, need: Math.max(weeks, need), msg: msg, at: at };
+    return { t: t, p: p, pace: pace, need: left, by: p.by, late: p.by ? coPlus(p.by, Math.max(1, Math.round(left * 0.25))) : null, at: at, dated: !!(p.by && (t || p.fT)) };
   }
   function coReport() {
     var ds = coDays(7), prev = coDays(14).slice(0, 7), out = '', logged = ds.filter(function (k) { return CB.log[k]; }).length;
@@ -15251,17 +15521,19 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function coRender() {
     var pg = $("coPage"); if (!pg) return;
     try { coSafeGoal(); } catch (e) {}
-    if (!CB.goal || coEdit) { pg.innerHTML = coSetupHtml(); coWireSetup(); return; }
+    if (!CB.goal || coEdit) { pg.innerHTML = (coEdit ? "" : sgHtml()) + coSetupHtml(); coWireSetup(); return; }
     var g = CB.goal, G = CO_GOALS[g.type], pm = coPlanMath(), rg = coRange(), w = coNow("w"), h = '';
     // 1. Goal hero
     h += '<div class="card stack co-hero"><div class="eyebrow">My goal</div><div class="co-big">' + G.ic + ' ' + G.t + '</div>';
-    if (pm && pm.t) h += '<p style="margin:0;font-weight:700">' + r1(w) + ' kg → 🎯 ' + pm.t + ' kg · about ' + pm.need + ' weeks' + (pm.pace ? ' · ' + r1(Math.abs(pm.pace)) + ' kg/week' : '') + '</p>';
+    var show1 = pm && pm.dated && !g.done && !S.fuelOff && !coFast();
+    if (show1) h += '<p style="margin:0;font-weight:700">' + (pm.t ? r1(w) + ' kg → 🎯 ' + pm.t + ' kg · ' + r2(Math.abs(pm.pace)) + ' kg/week' : r1(coNow("f")) + '% → 🎯 ' + pm.p.fT + '% fat') + '</p><p style="margin:0;font-weight:700">📅 Likely between ' + coDate(pm.by) + ' and ' + coDate(pm.late) + '</p>' +
+      (pm.p.last && pm.t ? '<p class="co-sub" style="margin:0">🏁 First stop on the way to ' + pm.p.last + ' kg</p>' : '');
     var grow = coParts("grow"), lean = coParts("lean"), nm = function (k) { var p = CO_PARTS.filter(function (x) { return x[0] === k; })[0]; return p[1] + " " + p[2]; };
     if (grow.length || lean.length) h += '<p class="co-sub" style="margin:0">' + (grow.length ? '💪 Grow: ' + grow.map(nm).join(", ") : '') + (grow.length && lean.length ? ' · ' : '') + (lean.length ? '🪶 Keep lean: ' + lean.map(nm).join(", ") : '') + '</p>';
-    if (pm && pm.msg) h += '<p class="co-sub" style="margin:0">' + pm.msg + '</p>';
     h += coTrack(pm);
     h += '<div class="co-row"><button class="btn ghost" type="button" id="coEditGoal">✏️ Change goal</button></div></div>';
     h += coGoalCheck();
+    h += sgHtml();
     h += coTodoHtml();
     // 2. Today's workout
     var td = coToday(), T0 = CO_DAYT[td], fo = coFocus(), foName = nm(fo);
@@ -15279,8 +15551,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     // 4. Trend
     h += '<div class="card stack co-card co-chart"><h3>📈 My trend</h3><div class="co-tabs" id="coTabs">' + coTabsList().map(function (f) { return '<button type="button" data-ct="' + f + '" aria-pressed="' + (coTab === f) + '">' + coLbl(f) + '</button>'; }).join("") + '</div>' + coSvgChart(coTab) + '</div>';
     // 5. Milestones
-    if (pm) {
-      var cards = [[1, "This week"], [4, "1 month"], [13, "3 months"], [pm.need, "Goal day"]].filter(function (x, i, a) { return x[0] <= pm.need && (i === 3 || x[0] < pm.need); });
+    if (pm && !g.done && !S.fuelOff && !coFast()) {
+      var cards = [[1, "This week"], [4, "1 month"], [13, "3 months"], [pm.need, "Around " + (pm.by ? coDate(pm.by) : "then")]].filter(function (x, i, a) { return x[0] <= pm.need && (i === 3 || x[0] < pm.need); });
       h += '<div class="card stack co-card"><h3>🏁 Milestones</h3><div class="co-ms">' + cards.map(function (c) { var a = pm.at(c[0]); return '<div><small>' + c[1] + '</small>' + (a.w != null ? '⚖️ <b>' + a.w + '</b> kg<br>' : '') + (a.f != null ? '🧈 ' + a.f + '% fat<br>' : '') + (a.m != null ? '💪 ' + a.m + '% muscle' : '') + '</div>'; }).join("") + '</div><p class="co-sub" style="margin:0">Fat and muscle numbers come from your scale. If you\'re still growing, height counts too 🌱</p></div>';
     }
     // 6. Healthy range
@@ -15296,12 +15568,18 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     // 7. Food today
     var fu = coFuel(), sw = coPick(CO_SWAPS, 3, +todayKey().replace(/-/g, "") % 233280), tips = CO_FOODTIP[g.type], tip = tips[new Date().getDate() % tips.length];
     h += '<div class="card stack co-card"><h3>🍱 Food today</h3><div class="co-plate"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#15132B" stroke-width="3"/><path d="M50 50 L50 6 A44 44 0 0 1 50 94 Z" fill="#C9F27A"/><path d="M50 50 L50 94 A44 44 0 0 1 6 50 Z" fill="#FFD2A8"/><path d="M50 50 L6 50 A44 44 0 0 1 50 6 Z" fill="#FFE9A8"/></svg><div><b>🥦 ½ veg + fruit</b><br><b>🍗 ¼ protein</b><br><b>🍚 ¼ rice, noodles, bread</b></div></div>';
-    if (fu) h += '<div class="co-stats"><div class="co-stat"><small>⚡ Fuel</small><b>~' + fu.kcal + '</b> kcal</div><div class="co-stat"><small>🍗 Protein</small><b>~' + fu.prot + '</b> g</div></div><p class="co-sub" style="margin:0">A guide, not a rule. No need to count every bite. Hungry after training? Eat 🙂</p>';
+    if (fu && !S.fuelOff) h += '<div class="co-stats"><div class="co-stat"><small>⚡ Fuel</small><b>~' + fu.kcal + '</b> kcal</div><div class="co-stat"><small>🍗 Protein</small><b>~' + fu.prot + '</b> g</div></div><p class="co-sub" style="margin:0">A guide, not a rule. No need to count every bite. Hungry after training? Eat 🙂</p>';
     h += '<p style="margin:0;font-weight:700">💡 ' + tip + '</p>' + coMenuHtml() + '<div class="eyebrow">Today\'s swaps</div>' + sw.map(function (x) { return '<div class="co-swap"><span>' + x[0] + '</span><span>' + x[1] + '</span><span>➜</span><span>' + x[2] + '</span><b>' + x[3] + '</b></div>'; }).join("") + '</div>';
     // 8. Weekly report
     var sun = new Date().getDay() === 0;
     h += '<div class="card stack co-card"><h3>📊 ' + (sun ? "Sunday report" : "This week so far") + '</h3>' + coReport() + '</div>';
     pg.innerHTML = h; coWireMain();
+  }
+  function r2(x) { return Math.round(x * 100) / 100; }
+  var coReal = null; // the last check of the goal on the setup page
+  function coWith(h, fn) { // run a check with the height, age and body type typed on the setup page
+    var k = [CB.h, CB.age, CB.sex]; if (h) CB.h = h; if ($("coAgeIn") && +$("coAgeIn").value) CB.age = +$("coAgeIn").value; if ($("coSex") && $("coSex").value) CB.sex = $("coSex").value;
+    try { fn(); } finally { CB.h = k[0]; CB.age = k[1]; CB.sex = k[2]; }
   }
   function coCdf(z) { var t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; }
   function coWireSetup() {
@@ -15311,21 +15589,29 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     // REALISTIC? (2026-12-09, Yvonne: "say if it's realistic first") Live check while they pick goal + time.
     function coRealPaint() {
       var el = $("coReal"); if (!el) return;
-      var w0 = +$("coW0").value, t = +$("coTgt").value, wk = +$("coWeeks").value || 12, fT = +$("coFatT").value, hh = +$("coH").value, msg = [];
-      var lbl = function (n) { var m = Math.max(1, Math.round(n / 4.35)); return m >= 12 ? "about " + r1(m / 12) + " year" + (m >= 18 ? "s" : "") : "about " + m + " month" + (m > 1 ? "s" : ""); };
-      if (t && w0 && hh) { var keep = CB.h; CB.h = hh; var rg = coRange(); CB.h = keep; if (rg && t < rg.lo) msg.push("🌱 " + t + " kg is under the healthy range for your height (from about " + r1(rg.lo) + " kg). That goal isn\'t good for your body, so let\'s change it. A <b>strong & toned</b> goal gets you the look you want 💪<div class=\"co-row\" style=\"margin-top:8px\"><button class=\"btn\" type=\"button\" data-fix=\"toned\">💪 Make it strong & toned</button></div>"); }
-      if (t && w0 && t < w0 && !msg.length) {
-        var d = w0 - t, rate = d / wk, safe = Math.ceil(d / 0.5), best = Math.ceil(d / 0.35);
-        msg.push(rate > 0.5 ? "⏳ <b>A bit fast.</b> " + r1(d) + " kg in " + lbl(wk) + " = " + r1(rate) + " kg/week. Fastest safe pace is " + safe + " weeks, best is about " + best + " weeks (" + lbl(best) + "). Faster than that = muscle loss + bounce back, not good for you. Slow = it stays off 💚<div class=\"co-row\" style=\"margin-top:8px\"><button class=\"btn\" type=\"button\" data-fix=\"" + best + "\">✅ Use the healthy time</button></div>"
-          : "✅ <b>Realistic!</b> " + r1(d) + " kg = about " + r1(rate) + " kg a week. " + (rate < 0.25 ? "Nice and easy pace." : "Great pace."));
-      }
-      if (t && w0 && t > w0) { var dg = t - w0, rg2 = dg / wk; msg.push(rg2 > 0.35 ? "⏳ <b>A bit fast.</b> Healthy gain is about 0.2–0.35 kg a week, so about " + Math.ceil(dg / 0.3) + " weeks (" + lbl(Math.ceil(dg / 0.3)) + ")." : "✅ <b>Realistic!</b> About " + r1(rg2) + " kg a week."); }
-      var f0 = coNow("f");
-      if (fT && f0 && fT < f0) { var per = (f0 - fT) / (wk / 4.35), need = Math.ceil((f0 - fT) / 0.75 * 4.35); msg.push(per > 1 ? "⏳ Fat % " + r1(f0) + " → " + fT + " needs about " + need + " weeks (" + lbl(need) + "). Most people drop 0.5–1% a month.<div class=\"co-row\" style=\"margin-top:8px\"><button class=\"btn ghost\" type=\"button\" data-fix=\"" + need + "\">✅ Use " + lbl(need).replace("about ", "") + "</button></div>" : "✅ Fat % " + r1(f0) + " → " + fT + ": realistic (about " + r1(per) + "% a month)."); }
+      var w0 = +$("coW0").value, t = +$("coTgt").value, wk = +$("coWeeks").value || 12, fT = +$("coFatT").value, hh = +$("coH").value, msg = [], f0 = coNow("f");
+      var btn = function (fix, txt) { return '<div class="co-row" style="margin-top:8px"><button class="btn" type="button" data-fix="' + fix + '">' + txt + '</button></div>'; };
+      coReal = null;
+      if ((t && w0 && hh) || (fT && f0)) coWith(hh, function () {
+        var ty = draftT || (t && w0 && t > w0 ? "gain" : "fat"), p = coReal = coBuild({ type: ty, target: t, fatT: fT }, w0 || null, f0, wk), rg = coRange(), z = w0 && hh && coTeen() ? coZ(coSex(), coAge(), w0 / (hh * hh / 1e4)) : null;
+        if (rg && w0 && w0 < rg.lo && ty !== "gain") { p.slim = 1; msg.push(esc(CO_SAFE_GAIN)); return; }
+        if (rg && z != null && ((ty === "fat" && z < 0) || (t && t < w0 && z < 0))) { p.slim = 1; msg.push(esc(CO_SAFE_TONED)); return; }
+        if (rg && t && t < w0 && coTeen() && t >= rg.lo && t < rg.soft) { p.slim = 1; msg.push("🌱 That goal is very low for your age and height. Your body is still growing, so I'll build a strong & toned plan with you instead."); return; }
+        if (p.no === "low") { msg.push("🌱 " + t + " kg is under the healthy range for your height (from about " + r1(rg.lo) + " kg). That goal isn't good for your body, so let's change it. A <b>strong & toned</b> goal gets you the look you want 💪" + btn("toned", "💪 Make it strong & toned")); return; }
+        if (p.no === "gainlow" || p.no === "fathigh") { msg.push("🤔 Your goal weight and the goal you picked don't match. Check the number, or pick another goal."); return; }
+        if (p.no === "muscle") msg.push("💪 With <b>Build muscle</b> the scale may not go down, even when you look leaner. So I'll track your strength, waist and fat % instead of a goal weight.");
+        if (p.no === "high") msg.push("🌱 " + t + " kg is above the healthy range for your height. I'll aim for the top of the healthy range and we build strength.");
+        if (p.last) msg.push("🏁 <b>Big goal, so we go in steps.</b> Your first stop is " + p.t + " kg, around " + coDate(p.by) + ". Then we set the next one. Please show this plan to a parent or doctor too.");
+        else if (p.t && p.need > wk) msg.push("⏳ <b>That date is too soon.</b> My plan moves about " + r2(coPace(ty, w0)) + " kg a week, so I'd say around " + coDate(coPlus(todayKey(), p.need)) + ". " + (ty === "fat" ? "Faster means losing muscle, and it often comes back." : "Faster would be mostly fat, not muscle.") + btn("ok", "✅ Use this date"));
+        else if (p.t) msg.push("✅ <b>Realistic!</b> That's about " + r2(Math.abs(p.pace)) + " kg a week, and my plan can do that.");
+        if (p.nof) msg.push("🌱 That fat % is lower than is healthy. Your body needs some fat to grow and stay well, so I'll use " + coFatFloor() + "% instead.");
+        if (!p.t && p.fT) msg.push(p.lastF ? "🏁 Your first stop is " + p.fT + "% fat, around " + coDate(p.by) + ". Then we set the next one." : "✅ " + p.fT + "% fat is realistic around " + coDate(p.by) + ".");
+        if (p.t || p.fT) msg.push("💚 Nobody can promise an exact number on an exact day. If you do most of the plan, this is when you'll likely get there. I check every week and tell you early if we need a new date.");
+      });
       if (!t && !fT && w0) msg.push("💡 No goal number? Fine! Your coach tracks fat %, muscle % and waist and cheers every win.");
       el.innerHTML = msg.join("<br><br>"); el.hidden = !msg.length;
     }
-    ["coW0", "coTgt", "coWeeks", "coFatT", "coH"].forEach(function (id) { if ($(id)) { $(id).addEventListener("input", coRealPaint); $(id).addEventListener("change", coRealPaint); } });
+    ["coW0", "coTgt", "coWeeks", "coFatT", "coH", "coAgeIn", "coSex"].forEach(function (id) { if ($(id)) { $(id).addEventListener("input", coRealPaint); $(id).addEventListener("change", coRealPaint); } });
     coRealPaint();
     var wMode = (CB.weigh && CB.weigh.mode) || "fixed";
     pg.querySelectorAll("[data-wm]").forEach(function (b) { b.addEventListener("click", function () { wMode = b.getAttribute("data-wm"); pg.querySelectorAll("[data-wm]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); $("coWtL").hidden = wMode === "flex"; }); });
@@ -15333,7 +15619,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     $("coReal").addEventListener("click", function (ev) {
       var fx = ev.target.closest("[data-fix]"); if (!fx) return; var v = fx.getAttribute("data-fix");
       if (v === "toned") { draftT = "muscle"; $("coTgt").value = ""; pg.querySelectorAll("[data-ty]").forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-ty") === "muscle"); }); toast("Strong & toned it is 💪"); }
-      else { var opt = CO_TIME.filter(function (x) { return x[0] >= +v; })[0] || CO_TIME[CO_TIME.length - 1]; $("coWeeks").value = String(opt[0]); toast("Changed to " + opt[1] + " ✓"); }
+      else if (coReal) { var opt = CO_TIME.filter(function (x) { return x[0] >= coReal.need; })[0] || CO_TIME[CO_TIME.length - 1]; $("coWeeks").value = String(opt[0]); toast("Changed to " + opt[1] + " ✓"); }
       coRealPaint();
     });
     if ($("coCancel")) $("coCancel").addEventListener("click", function () { coEdit = false; coRender(); });
@@ -15343,12 +15629,16 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       if (!(hh >= 120 && hh <= 220)) { toast("Add your height in cm"); $("coH").focus(); return; }
       if ($("coW0").value !== "" && !(w0 >= 25 && w0 <= 200)) { toast("Check your weight in kg, or leave it empty"); $("coW0").focus(); return; } // weight is optional (plan step 34)
       if ($("coAgeIn")) { var ag = +$("coAgeIn").value; if (!(ag >= 10 && ag <= 99)) { toast("Add your age"); return; } CB.age = ag; }
+      coRealPaint(); var no = coReal && !coReal.slim && coReal.no; // only goals a body can reach in a healthy way are saved
+      if (no === "low" || no === "gainlow" || no === "fathigh") { toast(no === "low" ? "That goal weight isn't healthy for you. Let's change it first 💚" : "Check your goal weight first 🎯"); $("coReal").scrollIntoView({ block: "center" }); return; }
       if ($("coSex")) CB.sex = $("coSex").value;
       CB.h = hh; CB.weigh = { mode: wMode, time: ($("coWt") && $("coWt").value) || "07:00" };
       var tk = todayKey(); if (w0) { CB.log[tk] = CB.log[tk] || {}; if (CB.log[tk].w == null) CB.log[tk].w = w0; }
-      var old = CB.goal || {};
-      CB.goal = { type: draftT, target: +$("coTgt").value || null, fatT: +$("coFatT").value || null, weeks: +$("coWeeks").value || 12, parts: parts, start: old.type === draftT && old.start ? old.start : tk };
-      coSave(); coEdit = false; coRender(); if (typeof coHome === "function") coHome(); window.scrollTo(0, 0); toast("Your plan is ready ✨");
+      var old = CB.goal || {}, wks = +$("coWeeks").value || 12, late = coReal && (coReal.t || coReal.fT) && coReal.wk > wks;
+      if (late) wks = coReal.wk;
+      CB.goal = { type: draftT, target: +$("coTgt").value || null, fatT: +$("coFatT").value || null, weeks: wks, parts: parts, start: old.type === draftT && old.start ? old.start : tk };
+      if (old.p && old.p.id === [CB.goal.type, CB.goal.target || "", CB.goal.fatT || "", wks].join("|")) { CB.goal.p = old.p; if (old.done) CB.goal.done = old.done; } // same goal: keep the agreed date
+      coSave(); coEdit = false; coRender(); if (typeof coHome === "function") coHome(); window.scrollTo(0, 0); toast(late && CB.goal.p && CB.goal.p.by ? "Your plan is ready. I set the date to " + coDate(CB.goal.p.by) + ", one you can really reach ✨" : "Your plan is ready ✨");
     });
   }
   function coWireMain() {
@@ -15387,7 +15677,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function coMenu() {
     var g = CB.goal ? CB.goal.type : "muscle", sd = (+todayKey().replace(/-/g, "") + coMenuShift * 7919) % 233280, P = function (k, n, o) { return coPick(CO_FOOD[k], n, sd + o); };
     var pr = P("prot", 2, 1), vg = P("veg", 4, 2), cb = P("carb", 2, 3), fr = P("fruit", 2, 4), sn = P("snack", 2, 5);
-    var carb = g === "fat" ? "½ fist " : "1 fist ";
+    var carb = g === "fat" && !S.fuelOff && !(CB.goal || {}).done && !coFast() ? "½ fist " : "1 fist ";
     var m = [
       ["🌅", "Breakfast", P("bf", 1, 6)[0]],
       ["☀️", "Lunch", pr[0] + " (1 palm) + " + vg[0] + " + " + vg[1] + " (2 fists) + " + cb[0] + " (" + carb.trim() + ")"],
@@ -15423,7 +15713,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       ["water", "💧", "6-8 glasses of water"],
       ["sleep", "😴", "Sleep 8-10 h (teens grow + build muscle in sleep)"]
     ];
-    if (!Object.keys(CB.log || {}).some(function (k) { return CB.log[k] && CB.log[k].w; })) L = L.filter(function (x) { return x[0] !== "weigh"; });
+    if (!Object.keys(CB.log || {}).some(function (k) { return CB.log[k] && CB.log[k].w; }) || S.fuelOff) L = L.filter(function (x) { return x[0] !== "weigh"; });
     if (g === "fat") L.push(["treat", "🍫", "Max 1 treat, after a meal"]);
     if (g === "gain") L.push(["snack", "➕", "Eat the extra snack"]);
     if (g === "muscle") L.push(["post", "🥛", "Milk or yogurt after training"]);
@@ -15435,18 +15725,37 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var msg = n === L.length ? "All done today! That's how goals happen 🔥" : n >= L.length - 2 ? "Almost there 💪" : "One tick at a time.";
     return '<div class="card stack co-card"><div class="eyebrow">Your coach says · today</div><h3>📋 To-do ' + n + '/' + L.length + '</h3>' + rows + '<p class="co-sub" style="margin:0;font-weight:700">' + msg + '</p></div>';
   }
-  // On track? Compare your 7-day line with the plan. Honest, kind, with a fix.
+  // On track? The real 7-day line against the agreed plan line. Honest, early and kind; the date may move, the food never goes down.
   function coTrack(pm) {
-    if (!pm || !CB.goal) return "";
-    var wk = coWeekNo(), w = coNow("w"), logged = coDays(7).filter(function (k) { return coVal(k, "w") != null || coVal(k, "f") != null; }).length;
-    var why = '<p class="co-sub" style="margin:0">💚 Why this works: slow, steady changes + daily habits are what make results stay. Tick your to-do 5 days a week and the line moves.</p>';
-    if (wk < 1 || logged < 3) return '<p style="margin:0;font-weight:700">🌱 Week ' + (wk + 1) + ': log your numbers ' + (logged < 3 ? '(' + logged + '/3 days so far) ' : '') + 'and I\'ll tell you if you\'re on track.</p>' + why;
-    var exp = pm.at(wk), ok = true, ahead = false;
-    if (pm.t && exp.w != null && w != null) { var dir = pm.pace >= 0 ? 1 : -1, diff = (w - exp.w) * dir; ok = diff <= 0.4; ahead = diff < -0.2; }
-    var f = coNow("f"); if (exp.f != null && f != null && !pm.t) { ok = f <= exp.f + 0.5; ahead = f < exp.f - 0.3; }
-    if (ahead) return '<p style="margin:0;font-weight:700">🚀 Ahead of plan! Keep the same pace, no need to push harder.</p>' + why;
-    if (ok) return '<p style="margin:0;font-weight:700">🟢 On track. Your line is right where it should be.</p>' + why;
-    return '<p style="margin:0;font-weight:700">🟡 A little behind. Totally normal. This week: hit every 🔥 sweat day and the 🍗 protein + 🥦 veg ticks. Still stuck in 2 weeks? Make the goal time a bit longer.</p>' + why;
+    var g = CB.goal; if (!g) return "";
+    var B = function (x) { return '<p style="margin:0;font-weight:700">' + x + '</p>'; }, N = function (x) { return '<p class="co-sub" style="margin:0">' + x + '</p>'; };
+    var P = coPart(), mine = "", F = (S.fit || []).slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; }), F0 = F[0], F1 = F[F.length - 1];
+    if (P.days >= 3 && P.plan) mine += N("💪 Your part: " + P.did + " of " + P.plan + " planned workouts in the last " + P.days + " days.");
+    else mine += N("💪 Your part: " + coTrain(g.type) + " workouts a week. That's the bit you control, and it makes you stronger whatever the scale says.");
+    if (F.length > 1 && F1.pu > F0.pu) mine += N("🏆 Push-ups: " + F0.pu + " → " + F1.pu + ". That strength is yours.");
+    if (coFast()) return B("🧡 Your weight is going down too fast. Please eat more: full meals and a snack, no skipping.") + N("Fast loss takes muscle and energy away. If you aren't trying to lose weight, or eating feels hard, please tell a parent or doctor.") + mine;
+    if (S.fuelOff) return N("Numbers are hidden, so I left out weights and dates. Eating enough and feeling strong come first.") + mine;
+    if (g.done) return B("🎉 You reached your goal: " + g.done.w + " kg. Now we keep it.") + N("Your food target went up to the amount that keeps you here. Want more shape? Change your goal to Build muscle.") + mine;
+    if (!pm || !pm.dated) return mine;
+    var p = pm.p, tk = todayKey(), wk = coWks(p.d, tk), out = "";
+    if (p.hit && coWks(p.hit.d, tk) < 1) out += B("🎉 First stop reached: " + p.hit.w + " kg! Here's your next one.");
+    if (p.mv && coWks(p.mv.d, tk) < 2) {
+      out += B("📅 I moved your date from " + coDate(p.mv.from) + " to " + coDate(p.by) + ".") + N("Your body is going slower than we guessed. That's normal. Your food stays the same: eating less would only cost you muscle.");
+      if (p.mv.n > 1 && p.mv.flat) out += N("Your weight has stayed the same for a while. Your body may be happy here. A Build muscle goal could suit you better, or ask a doctor to look at the plan with you.");
+      return out + mine + N(coOne(P));
+    }
+    if (p.t && coNow("w") != null) {
+      if (!coPts(14).length) return out + B("⚖️ No weigh-in for 2 weeks, so I can't check your date.") + N("One morning a week is enough.") + mine;
+      var off = (coLine(p, tk) - coNow("w")) * (p.pace < 0 ? -1 : 1);
+      if (wk < 2) out += B("🌱 Too early to judge.") + N("Water and food can move the scale by 1 kg in a day. After 2 weeks I'll tell you if the date still fits.");
+      else if (off > 0.3) out += B("🟡 A little slower than planned. I'm telling you early, so there's time.") + N(coOne(P));
+      else if (off < -0.7) out += B("🟢 A bit ahead of plan. Keep this pace, no need to push harder or eat less.");
+      else out += B("🟢 On track for " + coDate(p.by) + ".");
+    } else if (p.fT && coNow("f") != null) {
+      var ex = p.f - (p.f - p.fT) * Math.min(1, wk / Math.max(1, p.wk));
+      out += wk < 4 ? B("🌱 Too early to judge.") + N("Fat % changes slowly. Give it a month.") : coNow("f") <= ex + 0.7 ? B("🟢 On track for " + coDate(p.by) + ".") : B("🟡 A little slower than planned. I'm telling you early, so there's time.") + N(coOne(P));
+    }
+    return out + mine;
   }
   // ---------- COACH v2 (2026-12-09 night): quiz goal, Progress button, levelling sweat, Tabata, extra scale tabs ----------
   function coQuizGoal(t) {
@@ -16691,7 +17000,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var el = document.createElement("section"); el.id = "nvc"; el.setAttribute("aria-label", "Your coach today");
     var nodes = NVC_P.map(function (x, i) { var a = (i / NVC_P.length) * 2 * Math.PI - Math.PI / 2, l = 50 + 46 * Math.cos(a), t = 50 + 46 * Math.sin(a);
       return '<button class="nvc-node" type="button" data-nvc="' + x[0] + '" style="left:' + l.toFixed(2) + '%;top:' + t.toFixed(2) + '%;--i:' + i + '" aria-label="' + x[1] + '">' + nvcI(x[2]) + '<em>' + x[1] + '</em></button>'; }).join("");
-    el.innerHTML = '<div class="nvc-wrap"><div class="nvc-left"><div class="nvc-who"><i></i>' + ((window.__nvMe && window.__nvMe().coach) ? esc(window.__nvMe().coach) + ", your coach" : "Your coach") + '<button class="nvc-mode" type="button" data-nvc-open="mode" id="nvcMode">Normal day</button><button class="nvc-re" type="button" data-nvc-replay>Replay</button></div><div class="nvb-row"><button class="nvb" id="nvcBud" type="button" data-nvc-do="outfit" aria-label="Pick your coach&#39;s outfit colour" aria-expanded="false"></button><p class="nvc-say" id="nvcSay" aria-live="polite"></p></div><div class="nvb-pick" id="nvbPick" hidden></div><div class="nvc-goc" id="nvcGoBox"></div><button class="nvc-brk" type="button" data-nvc-open="break" id="nvcBrk">I need a break</button><button class="nvmd-n" type="button" data-nvc-open="medals" id="nvcMd" hidden></button><form class="nvc-hchat" data-nvc-hchat><span class="nvc-hchat-i">' + nvcI("msg") + '</span><input id="nvcHQ" maxlength="300" autocomplete="off" placeholder="Chat with your coach..." aria-label="Chat with your coach"><button type="submit" aria-label="Send">' + nvcI("arrow") + '</button></form>' +
+    el.innerHTML = '<div class="nvc-wrap"><div class="nvc-left"><div class="nvc-who"><i></i>' + ((window.__nvMe && window.__nvMe().coach) ? esc(window.__nvMe().coach) + ", your coach" : "Your coach") + '<button class="nvc-mode" type="button" data-nvc-open="mode" id="nvcMode">Normal day</button><button class="nvc-re" type="button" data-nvc-replay>Replay</button></div><div class="nvb-row"><button class="nvb" id="nvcBud" type="button" data-nvc-do="outfit" aria-label="Pick your coach&#39;s outfit colour" aria-expanded="false"></button><p class="nvc-say" id="nvcSay" aria-live="polite"></p></div><div class="nvb-pick" id="nvbPick" hidden></div><div class="nvc-goc" id="nvcGoBox"></div><button class="nvmd-n" type="button" data-nvo="goal" id="nvcGoal" hidden></button><button class="nvc-brk" type="button" data-nvc-open="break" id="nvcBrk">I need a break</button><button class="nvmd-n" type="button" data-nvc-open="medals" id="nvcMd" hidden></button><form class="nvc-hchat" data-nvc-hchat><span class="nvc-hchat-i">' + nvcI("msg") + '</span><input id="nvcHQ" maxlength="300" autocomplete="off" placeholder="Chat with your coach..." aria-label="Chat with your coach"><button type="submit" aria-label="Send">' + nvcI("arrow") + '</button></form>' +
       '<div class="nvc-hud"><div class="nvc-ring" id="nvcRing"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#DDDDE3" stroke-width=".6"/><circle id="nvcArc" cx="50" cy="50" r="46" fill="none" stroke="#1C2024" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .6s cubic-bezier(.22,1,.36,1)"/></svg>' + nodes + '<button class="nvc-core" type="button" id="nvcCore" data-nvc-open="" aria-label="All of today"></button></div></div>' +
       '<p class="nvc-hint">Tap a part to open it. Hold and slide to peek.</p></div><div class="nvc-zoom" id="nvcZoom"></div></div>';
     return el;
@@ -16743,6 +17052,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     try { nvLogo(true); } catch (e) {}
     var d = nvcData();
     $("nvcSay").innerHTML = nvcSay(d); try { nvbPaint(d); } catch (er) {} var gb = $("nvcGoBox"); if (gb) gb.innerHTML = nvcGo(d);
+    var gl = $("nvcGoal"), gd = null; if (gl) { try { gd = d.day1 || (d.mode && d.mode !== "normal") ? null : coDaily(); } catch (e) {} gl.hidden = !gd; gl.innerHTML = gd ? '<span><b>🎯 ' + gd.t + '</b><small>' + gd.s + '</small></span>' : ""; }
     var mb = $("nvcMode"); if (mb) { mb.textContent = NVM[d.mode][0]; mb.classList.toggle("on", d.mode !== "normal"); mb.setAttribute("aria-label", "Today is: " + NVM[d.mode][0] + ". Change"); }
     var kn = $("nvcMd"), nm = null; if (kn) { try { nvmdCheck(true); nm = nvmdNew(); } catch (e) {} kn.hidden = !nm; kn.innerHTML = nm ? nvmdSvg(nm, true) + '<span><small>New private medal</small><b>' + nm[1] + '</b></span>' : ""; }
     var kb = $("nvcBrk"); if (kb) { kb.hidden = !!d.day1; kb.textContent = d.mode === "break" ? "I'm ready to come back" : "I need a break"; }
@@ -16796,6 +17106,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       { t: "Today we're doing:", list: true, f: "point" },
       { t: nx ? "Ready? First: " + esc(nx) + "." : "All done today. You're amazing!", go: true, f: nx ? "wave" : "yay" }
     ];
+    var gd = null; try { gd = d.day1 || (d.mode && d.mode !== "normal") ? null : coDaily(); } catch (e) {} // every day: how far you are, and "we can do this"
+    if (gd && !gd.none) steps.splice(2, 0, { t: gd.t + ".", s: gd.s, f: "yay" });
     var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var ov = document.createElement("div"); ov.className = "nvc-intro nvh2"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Hello from your coach"); ov.tabIndex = -1;
     ov.innerHTML = '<div class="nvc-prog">' + steps.map(function () { return '<i><s></s></i>'; }).join("") + '</div><div class="nvh2-in"><div class="nvh2-fig" aria-hidden="true"></div><div class="nvh2-say"><div class="nvh2-b" aria-live="polite"></div><div class="nvh2-foot"><span>Tap to go on</span><button class="nvc-skip" type="button">Skip</button></div></div></div>';
@@ -16919,7 +17231,9 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var wd = (new Date().getDay() + 6) % 7, a = nvwSpan(wd, 0), g = nvgDays() || 3, left = Math.max(0, g - a.moved), can = 7 - wd - (moved(todayKey()) ? 1 : 0);
     return { a: a, g: g, left: left, t: "This week you moved on " + a.moved + " of " + g + " days. " + (!left ? "Goal reached, well done!" : left <= can ? left + " to go. We can do it!" : "Every day you move still counts.") };
   }
+  function nvyDaily() { try { return typeof coDailyText === "function" ? coDailyText() || "" : ""; } catch (e) { return ""; } } // the goal coach's line for today, the same on Home and here
   function nvyAct(k, d) {
+    if (k === "goalpg") return typeof coDailyText === "function" ? nvcBtn("See my goal", "goalpg", "", "arrow") : "";
     if (k === "next") return nvcGo(d);
     if (k === "move") return nvyRest(d) ? "" : d.rd && d.rd.lv === "easy" ? nvcBtn("Gentle moves", "easymv", "", "play") : nvcBtn("Open today's workout", "move", "", "play");
     var A = { food: ["See today's menu", "part:food", "utensils"], water: ["Add a glass of water", "w250", "droplet"], sleep: ["Open my sleep", "part:sleep", "moon"], calm: ["Breathe for 1 minute", "calm", "wind"], week: ["See your week", "part:week", "arrow"], goals: ["My goals", "gopen", "arrow"], day: ["My day", "dopen", "arrow"] }[k];
@@ -16938,7 +17252,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     }
     if (/ (what's|whats|what is) my goal | (how|am i).*(far|close|near|away|long|on track).* (my |the )?(goal|goals|target) | am i on track | my goals? $|我的目标|离(我的)?目标|目标还|我能达到目标|(matlamat|sasaran) saya/.test(t)) {
       var L = nvgWeek(nvwSpan(6, 0)).filter(function (x) { return x[0] !== "Bedtime" && x[0] !== "Your workout days" && x[1] !== "Your school balance goal"; }).map(function (x) { return x[0] + ": " + x[1] + "."; });
-      return { t: [nvyWeek().t].concat(L).join("\n") + (L.length ? "" : "\nPick a small goal and I'll keep count for you."), a: ["goals", "week"] };
+      return { t: [nvyDaily(), nvyWeek().t].filter(Boolean).concat(L).join("\n") + (L.length || nvyDaily() ? "" : "\nPick a small goal and I'll keep count for you."), a: ["goalpg", "goals", "week"] };
     }
     if (/ what (did|have) i (do|done)( so far)?( today| this week)? $| how (much|many|long) .*(did|have) i (move|moved|exercise|exercised|work ?out|worked out|train|trained|done|do)( today| this week)? $| (what's|whats|what is|how long is) my streak | (how's|hows|how is|show me|how was) my week |我(今天|这周|本周|这个星期)(做|练|运动|锻炼)了(什么|多少|几)|我的(连续|这周|本周)|apa (saya|aku) (dah )?buat (hari ini|minggu ini)/.test(t)) {
       return { t: "Today you moved " + S1(d.dn, "minute", "minutes") + " and did " + d.n + " of 6 parts. " + nvyWeek().t + (d.st > 1 ? " You're on " + d.st + " days in a row." : ""), a: ["week", d.done.move ? "" : "move"] };
@@ -16973,7 +17287,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   }
   function nvyTop(d) {
     var a = nvaS();
-    return '<div class="nvy"><p>' + nvcSay(d) + '</p>' + (nvyRest(d) || d.day1 ? "" : '<p class="nvy-w">' + nvyWeek().t + '</p>') + nvcGo(d) + '</div>' +
+    return '<div class="nvy"><p>' + nvcSay(d) + '</p>' + (nvyRest(d) || d.day1 ? "" : '<p class="nvy-w">' + esc(nvyDaily() || nvyWeek().t) + '</p>') + nvcGo(d) + '</div>' +
       (a.share ? "" : '<div class="nvy nvy-ask"><p><b>Can my AI see your day?</b> Then I can give answers that fit you: your workouts, sleep, water, mood and small goals. Never your name, weight or photos.</p><div class="nvc-row">' + nvcBtn("Yes, that's okay", "yshare:yes", "", "check") + nvcBtn("No thanks", "yshare:no", "gh") + '</div></div>');
   }
   // Step 7 (12-25): short "I'm tired" / "I want a snack" messages open the right part of the app, matched on this
@@ -17024,6 +17338,37 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     m = new RegExp("(\\d+|" + N + ")[ -]?(?:minutes?|mins?|m|分钟|分鐘|minit)(?![a-z])").exec(t); if (m) out += num(m[1]);
     return Math.round(out);
   }
+  // The same requests in the other languages (12-29; words from the languages thread, not checked by native speakers): a request we are sure about becomes the
+  // plain English one, so every rule after it stays the same. Anything else (a question, a week plan, pain, someone else) is left alone and goes to the AI.
+  // w workout, m minutes, h hour, hh half an hour, g give me, e easy, x hard, j no jumping, no = leave it alone, d what should I do today, o goal, s sleep, a water; then the body parts. No accents: they are removed first.
+  var NVLQ = {
+    es: { w: "entrenamientos?|entreno|rutina|ejercicios?", m: "minutos?|min", h: "horas?", one: "una hora", hh: "media hora", g: "dame|hazme|haceme|preparame|creame|quiero|necesito|ponme", e: "facil|suave|ligero", x: "dificil|duro|intenso|fuerte", j: "sin saltos|sin saltar", no: "es bueno|es malo|por que|porque|cuando|como|cuant[oa]s?|que es|debo|semanal?|semanas?|dias?|manana|ayer|no quiero|amig[oa]s?|herman[oa]|despues|antes|dolor|duele[n]?|lesion|lastim[a-z]*|hice", d: "que (hago|debo hacer|tengo que hacer|me toca) hoy", o: "cuanto me falta (para|de) mi (meta|objetivo)|que tan lejos estoy de mi (meta|objetivo)", s: "como dormi|cuanto dormi", a: "cuanta agua (bebi|tome|he bebido|he tomado)", legs: "piernas?", abs: "abdominales|abdomen|abs", arms: "brazos?", back: "espalda", glutes: "gluteos?", stretch: "estiramientos?|estirar", cardio: "cardio|sudar" },
+    pt: { w: "treinos?|exercicios?|serie", m: "minutos?|min", h: "horas?", one: "uma hora", hh: "meia hora", g: "me da|me passa|monta|cria|faz|quero|preciso de", e: "facil|leve", x: "dificil|pesado|intenso", j: "sem pulos?|sem pular|sem saltos?", no: "e bom|faz bem|faz mal|por ?que|quando|como|quant[oa]s?|o que e|devo|semanal?|semanas?|dias?|amanha|ontem|nao quero|amig[oa]s?|irmao?|depois|antes|dor|doi|doendo|machuquei|lesao|fiz", d: "o que (eu )?(devo|tenho que|preciso) fazer hoje|o que faco hoje", o: "quanto falta (pra|para) (a )?minha meta", s: "como (eu )?dormi|quanto (eu )?dormi", a: "quanta agua (eu )?(bebi|tomei)", legs: "pernas?", abs: "abdomen|abdominal|abdominais|barriga", arms: "bracos?", back: "costas", glutes: "gluteos?|bumbum", stretch: "alongamentos?|alongar", cardio: "cardio|suar" },
+    fr: { w: "seances?|entrainement|exercices?|sport", m: "minutes?|min|mn", h: "heures?|h", one: "une heure", hh: "demi[- ]heure", g: "donne[- ]moi|fais[- ]moi|prepare[- ]moi|cree[- ]moi|je veux|je voudrais|il me faut", e: "facile|doux|douce|legere?", x: "difficile|dure?|intense", j: "sans sauts?|sans sauter", no: "est-ce|c'est bien|pourquoi|quand|comment|combien|quel(le)?s?|dois|semaines?|jours?|demain|hier|veux pas|copain|copine|ami|amie|frere|soeur|apres|avant|douleur|mal|blesse[e]?|j'ai fait", d: "(qu'est[- ]ce que je|que) (dois[- ]je|dois|fais).{0,9}aujourd'?hui|je fais quoi aujourd'?hui", o: "(combien|qu'est-ce qu'il).{0,11}(reste|manque).{0,13}(objectif|but)|loin de mon (objectif|but)", s: "comment j'ai dormi|j'ai (bien )?dormi (comment|combien)|combien.{0,8}dormi", a: "combien d'eau.{0,9}bu", legs: "jambes?", abs: "abdos?|ventre", arms: "bras", back: "dos", glutes: "fessiers?|fesses", stretch: "etirements?|m'etirer|stretching", cardio: "cardio|transpirer" },
+    de: { w: "workout|training|ubung(en)?|uebung(en)?", m: "minuten?|min|minutiges|minuetiges", h: "stunden?", one: "eine stunde|einstundiges|einstuendiges", hh: "halbe stunde|halbstundiges|halbstuendiges", g: "gib mir|mach mir|erstell|ich will|ich mochte|ich moechte|ich brauche", e: "leicht|einfach|locker", x: "hart|schwer|anstrengend|intensiv", j: "ohne (springen|sprunge|spruenge|hupfen|huepfen)", no: "ist|sind|warum|wieso|wann|wie|was|welche|soll|wochen?|tage?|taglich|morgen|gestern|will (kein|nicht)|freund|freundin|bruder|schwester|nach dem|vor dem|weh|schmerz(en)?|verletzt|gemacht", d: "was (soll|muss|kann) ich heute (machen|tun)|was steht heute an", o: "wie weit.{0,13}(von|bis) (meinem|zum|zu meinem) ziel|wie viel fehlt.{0,13}ziel", s: "wie (habe|hab) ich geschlafen|wie lange (habe|hab) ich geschlafen", a: "wie ?viel wasser (habe|hab) ich (heute )?getrunken", legs: "beine?", abs: "bauch|sixpack", arms: "arme?", back: "rucken|ruecken", glutes: "po(?![a-z])|po-?(?=workout|training)|hintern|gesass|gesaß", stretch: "dehnen|dehnung|dehnubung|stretching", cardio: "cardio|ausdauer|schwitzen" },
+    id: { w: "latihan|olahraga|workout", m: "menit", h: "jam", one: "satu jam|sejam", hh: "setengah jam", g: "kasih|beri|buatkan|bikin(in|kan)?|buatin|mau|pengen|minta", e: "mudah|gampang|ringan|santai", x: "berat|susah|keras|intens", j: "tanpa (lompat|loncat)|(nggak|gak|ga|tidak) (pakai )?(lompat|loncat)", no: "bagus|baik|kenapa|mengapa|kapan|gimana|bagaimana|berapa|apa|apakah|minggu|hari|besok|kemarin|(nggak|gak|ga|tidak) mau|teman|temen|kakak|adik|setelah|sebelum|habis|sakit|nyeri|cedera|sudah|udah", d: "(hari ini|harini).{0,13}(ngapain|apa)|apa yang harus.{0,11}hari ini", o: "(seberapa|berapa) (jauh|lagi).{0,17}(target|tujuan|goal)", s: "(gimana|bagaimana) tidur ?ku|berapa (lama|jam).{0,9}tidur", a: "berapa (banyak )?air.{0,13}minum|(sudah|udah) minum berapa", legs: "kaki", abs: "perut|six ?pack", arms: "lengan|tangan", back: "punggung", glutes: "bokong|pantat", stretch: "peregangan|stretching", cardio: "kardio|cardio|keringat" },
+    ms: { w: "senaman|bersenam|latihan|workout", m: "minit", h: "jam", one: "satu jam|sejam", hh: "setengah jam", g: "beri|bagi|buatkan|buat|nak|mahu", e: "mudah|senang|ringan|santai", x: "susah|berat|kuat|intensif", j: "tanpa (lompat|melompat)|(tak|tiada) (nak )?lompat", no: "bagus|baik|kenapa|mengapa|bila|macam ?mana|bagaimana|berapa|apa|minggu|hari|esok|semalam|(tak|tidak) (nak|mahu)|kawan|kakak|abang|adik|selepas|lepas|sebelum|sakit|cedera|dah|sudah", d: "(nak|patut|perlu) buat apa hari ?ini|hari ?ini.{0,11}buat apa", o: "(berapa|sejauh mana).{0,17}(sasaran|matlamat|goal)", s: "macam ?mana tidur (saya|aku)|berapa (lama|jam).{0,9}tidur", a: "berapa (banyak )?air.{0,13}minum|dah minum berapa", legs: "kaki", abs: "perut", arms: "lengan|tangan", back: "belakang", glutes: "punggung", stretch: "regangan", cardio: "kardio|peluh" },
+    ja: { w: "ワークアウト|トレーニング|筋トレ|運動|メニュー", m: "分", h: "時間", one: "一時間", hh: "半時間", g: "ください|ちょうだい|作って|つくって|教えて|したい|やりたい|お願い", e: "簡単|かんたん|楽な|軽い", x: "きつい|ハード|激しい", j: "ジャンプなし|ジャンプしない|跳ばない", no: "いい[?？]|いいの|いいですか|なぜ|なんで|いつ|どうして|どのくらい|すべき|週|毎日|明日|昨日|したくない|友達|友だち|の後|の前|痛|怪我|けが|ケガ|した[。!！]?$", d: "今日(は)?(何|なに)を?(すれば|したら|する|やれば|やる)", o: "目標まで(あと)?(どのくらい|どれくらい|どれぐらい)", s: "(昨日|昨夜|ゆうべ).{0,6}(眠れた|寝れた|寝た)[?？]?|睡眠はどう", a: "水を?(どのくらい|どれくらい|どれだけ|何杯)飲んだ", legs: "脚|足|あし", abs: "腹筋|お腹|おなか", arms: "腕|うで", back: "背中", glutes: "お尻|おしり|ヒップ", stretch: "ストレッチ", cardio: "有酸素|カーディオ|汗" },
+    ko: { w: "운동|워크아웃|루틴", m: "분", h: "시간", one: "한 ?시간", hh: "반 ?시간", g: "줘|주세요|만들어|추천|하고 싶", e: "쉬운|쉽게|가벼운", x: "힘든|빡센|빡세게|어려운|강한", j: "점프 ?(없는|없이|빼고|안)", no: "좋아|좋은가|왜|언제|어떻게|얼마나|해야|일주일|매일|내일|어제|싫|하기 싫|친구|다음에|후에|전에|아파|아프|아픈|통증|다쳤|했어", d: "오늘 ?(뭐|무엇을?|무슨 운동).{0,6}(해|하지|할까)", o: "목표까지 ?(얼마나|얼마)", s: "(어제|어젯밤|간밤).{0,6}(잘 잤|얼마나 잤|몇 시간 잤)|수면 어땠", a: "물.{0,4}(얼마나|몇 잔).{0,4}(마셨|먹었)", legs: "다리|하체", abs: "복근|배 ?운동|뱃살", arms: "팔", back: "등 ?운동", glutes: "엉덩이|힙", stretch: "스트레칭", cardio: "유산소|땀|카디오" },
+    th: { w: "ออกกำลังกาย|เวิร์กเอาต์|เวิร์คเอาท์|ท่าบริหาร", m: "นาที", h: "ชั่วโมง|ชม", one: "หนึ่งชั่วโมง", hh: "ครึ่งชั่วโมง", g: "ขอ|จัด|อยาก|สร้าง", e: "ง่าย|เบา", x: "หนัก|ยาก|โหด", j: "ไม่กระโดด|ไม่ต้องกระโดด|ไม่มีกระโดด", no: "ดีไหม|ดีมั้ย|ไหม|ทำไม|เมื่อไหร่|ยังไง|อย่างไร|เท่าไหร่|ควร|สัปดาห์|อาทิตย์|ทุกวัน|พรุ่งนี้|เมื่อวาน|ไม่อยาก|เพื่อน|หลังจาก|ก่อน|เจ็บ|ปวด|แล้ว", d: "วันนี้.{0,8}(ทำอะไร|เล่นอะไร)", o: "(อีก|เหลือ).{0,16}เป้า|ห่างจากเป้า", s: "นอน(เป็นยังไง|เป็นไง|กี่ชั่วโมง|พอไหม|หลับดีไหม)", a: "(ดื่ม|กิน)น้ำ.{0,8}(เท่าไหร่|เท่าไร|กี่แก้ว)", legs: "ออกกำลังกายขา|ท่าขา|ขา ?(ครึ่ง|\\d)", abs: "หน้าท้อง|ซิกแพค", arms: "แขน", back: "ออกกำลังกายหลัง", glutes: "ก้น|สะโพก", stretch: "ยืด", cardio: "คาร์ดิโอ|เหงื่อ" },
+    hi: { w: "वर्कआउट|व्यायाम|कसरत|एक्सरसाइ|workout|kasrat|exercise", m: "मिनट|minute|min", h: "घंट|ghant", one: "एक घंट", hh: "आध[ाे] घंट|aadh[ae] ghant", g: "दो|बनाओ|चाहिए|करना है| do | bana|chahiye", e: "आसान|हल्का|aasan|halka", x: "मुश्किल|कठिन|भारी|mushkil", j: "बिना (जंप|कूद)|जंप नहीं|bina jump", no: "क्या|क्यों|कब|कैसे|कितन|अच्छा है|हफ्त|रोज|कल|नहीं करना|दोस्त|भाई|बहन|के बाद|से पहले|दर्द|चोट| kya | kyu|kaise|kitn|hafte| roz | kal | dost |dard|ke baad", d: "आज (मुझे )?क्या कर|aaj (mujhe )?kya kar", o: "(लक्ष्य|गोल) से कितन|goal se kitn", s: "(कैस[ाे]|कितन[ाे]|कैसी) (सोया|सोई|नींद)|नींद कैसी|neend kaisi", a: "कितना पानी पि|kitna pani pi", legs: "पैर|टांग|टाँग| pair | legs? ", abs: "पेट|एब्स| pet | abs ", arms: "बांह|बाँह|हाथ| arms? ", back: "पीठ|peeth", glutes: "कूल्ह|हिप्स|glute", stretch: "स्ट्रेच|stretch", cardio: "कार्डियो|पसीना|cardio" },
+    ar: { w: "تمرين|تمارين|تدريب|رياضة", m: "دقيقة|دقائق|دقايق", h: "ساعات|ساعة", one: "(تمرين|تدريب|لمدة|مدة) ساعة", hh: "نصف ساعة|نص ساعة", g: "اعطني|عطني|اعطيني|اصنع|جهز|سوي لي|اعمل لي|اريد|ابغى|عايز|بدي", e: "سهل|خفيف", x: "صعب|قوي|شاق", j: "بدون قفز|بلا قفز|بدون نط|من غير نط", no: "هل|لماذا|ليش|متى|كيف|كم|مفيد|اسبوع|يوميا|كل يوم|غدا|بكرة|امس|لا اريد|ما ابغى|صديق|اخي|اختي|بعد|قبل|الم |يؤلم|تؤلم|وجع|اصابة", d: "(ماذا|ايش|شو|وش).{0,9}(افعل|اسوي|اعمل) اليوم", o: "كم (بقي|باقي|تبقى).{0,12}هدف|كم ابعد عن هدف", s: "كيف (كان نومي|نمت)|كم (ساعة )?نمت", a: "كم (شربت|كوب).{0,10}(ماء|مويه)", legs: "(تمرين|تمارين) (ال)?(ساق|ارجل|رجل)", abs: "بطن", arms: "ذراع", back: "ظهر", glutes: "ارداف|مؤخرة", stretch: "اطالة|تمدد", cardio: "كارديو|تعرق" }
+  };
+  function nvlEn(q, code) {
+    q = String(q || ""); var auto = /[\u3040-\u30ff]/.test(q) ? "ja" : /[\uac00-\ud7af]/.test(q) ? "ko" : /[\u0e00-\u0e7f]/.test(q) ? "th" : /[\u0900-\u097f]/.test(q) ? "hi" : /[\u0600-\u06ff]/.test(q) ? "ar" : "";
+    code = auto || String(code || (window.__nvL && window.__nvL.code) || "").split("-")[0]; var L = Object.prototype.hasOwnProperty.call(NVLQ, code) ? NVLQ[code] : null; if (!L || q.length > 120) return q;
+    var lat = /^(es|pt|fr|de|id|ms)$/.test(code), t = q.toLowerCase().replace(/[’‘ʼ]/g, "'").replace(/[０-９]/g, function (c) { return c.charCodeAt(0) - 0xff10; }).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 0x660; }).replace(/[०-९]/g, function (c) { return c.charCodeAt(0) - 0x966; });
+    if (lat) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); if (code === "ar") t = t.replace(/[أإآ]/g, "ا").replace(/[\u064b-\u0652]/g, "");
+    t = " " + t.replace(/[¿¡.,!;:"()]+/g, " ").replace(/\s+/g, " ").trim() + " ";
+    var has = function (k, open) { return new RegExp(lat ? "(?:^|[^a-z0-9])(?:" + L[k] + ")" + (open ? "" : "(?![a-z])") : L[k]).test(t); }, de = code === "de";
+    if (has("d")) return "what should i do today"; if (has("o")) return "how far am i from my goal"; if (has("s")) return "how did i sleep"; if (has("a")) return "how much water did i drink today";
+    if (/[?？؟]/.test(t) || has("no")) return q;
+    var work = de ? new RegExp(L.w).test(t) : has("w"), part = ["stretch", "glutes", "abs", "legs", "arms", "back", "cardio"].filter(function (k) { return has(k, de); })[0] || ""; if (!work && !(part && has("g"))) return q;
+    var n = new RegExp("(\\d+)[ -]*(?:" + L.m + ")").exec(t), h = new RegExp("(\\d+)[ -]*(?:" + L.h + ")" + (lat ? "(?![a-z])" : "")).exec(t), min = n ? +n[1] : 0;
+    if (h) min += 60 * +h[1]; else if (!n) min = has("hh") ? 30 : has("one") ? 60 : 0;
+    if (!has("g") && !min && !part) return q;
+    return "give me a " + (has("e", de) ? "easy " : has("x", de) ? "hard " : "") + (min ? min + " minute " : "") + ({ abs: "abs ", legs: "leg ", arms: "arm ", back: "back ", glutes: "glute ", stretch: "stretching ", cardio: "cardio " }[part] || "") + "workout" + (has("j") ? " no jumping" : "");
+  }
   function nvwkAsk(q) { // {b: body part, t: minutes, h: how hard, ...} or null when this isn't someone asking for one workout now
     var t = " " + String(q || "").toLowerCase().replace(/[‘’ʼ]/g, "'").replace(/[^\p{L}\p{N}'. -]+/gu, " ").replace(/\s+/g, " ").trim() + " ";
     if (t.length > 170) return null;
@@ -17032,7 +17377,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var noun = /work ?-?outs?\b|exercis(e|es|ing)\b|fitness (plan|routine|session)|training\b|\btrain\b|\bhiit\b|tabata|stretch(ing)? (routine|session)|(leg|arm|ab|abs|core|glute|cardio) (day|session|routine)|健身|运动|運動|训练|訓練|锻炼|鍛煉|拉伸|senaman|latihan/.test(c); if (!noun) return null;
     if (/\b(meal|food|diet|recipe|homework|study|exam|essay|week|weeks|weekly|month|monthly|daily|every ?day|days?|program(me)?|schedule|tomorrow|yesterday)\b|一周|每周|每天|一週|每週|周计划|週計|饮食|飲食|食谱|食譜|昨天|明天|作业|作業|minggu|esok|semalam/.test(c.replace(/(leg|arm|ab|abs|core|glute) day/g, ""))) return null;
     if (/\b(my|your|his|her|the) (friend|friends|bestie|sister|brother|mum|mom|dad|parents|teacher|cousin|classmate|team|dog)s?\b|\b(don't|dont|do not|didn't|did|finished|done|hate|skip|cancel|after|before|because|instead)\b|不想|不要(运动|運動|训练|健身)|完了|做完|以后|之后|之前/.test(c)) return null;
-    if (/^ (so |and |but |hey |hi |ok |coach )*(why|how|when|who|where|is|are|am|was|does|do i|should i|can i|will|would)\b/.test(c) || (/^ (so |and |but |hey |ok )*(what|which)\b/.test(c) && !/(what|which) (work ?outs?|exercises?|training) (should|can|do) i do/.test(c)) || /为什么|為什麼|怎么|怎麼|吗 $|嗎 $|好不好|kenapa|macam mana|bagaimana/.test(c)) return null;
+    if (/^ (so |and |but |hey |hi |ok |coach )*(why|how|when|who|where|is|are|am|was|does|do i|should i|can i|will|would)\b/.test(c) || (/^ (so |and |but |hey |ok )*(what|which)\b/.test(c) && !/(what|which) (work ?outs?|exercises?|training) (should|can|do) i do/.test(c)) || /为什么|為什麼|怎么|怎麼|吗 $|嗎 $|好不好| (bagus|baik) (tak|ke|tidak) |kenapa|macam mana|bagaimana/.test(c)) return null;
     var mins = nvwkMins(t), b = ""; NVWK_B.some(function (x) { if (x[1].test(c)) { b = x[0]; return true; } });
     var ask = /\b(give|make|build|create|design|plan|get|show|find|suggest|recommend|need|want|wanna|do|start|let's|lets|can you|could you|please|pls)\b|(what|which) (work ?outs?|exercises?|training) (should|can) i do|给我|給我|帮我|幫我|来(个|一|点)|來(個|一|點)|安排|制定|设计|設計|想(要|做)?|我要|推荐|推薦|做(个|一)|beri|bagi|buat|nak|mahu|tolong/.test(c), words = c.trim().split(" ").length;
     if (!ask && !(words <= 7 && (mins || b))) return null;
@@ -17121,10 +17466,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var a = nvaS(), inp = $("nvcQ"); if (inp) inp.value = "";
     var sl = ""; try { sl = nvcSlim(q); } catch (e) {}
     if (sl) { a.log.push({ r: "u", t: q }, { r: "c", t: sl }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); return; }
-    var wk = null; try { wk = nvwkAsk(q); if (wk) wk = nvwkMake(wk); } catch (e) { wk = null; }
+    var qe = q; try { qe = nvlEn(q); } catch (e) {}
+    var wk = null; try { wk = nvwkAsk(qe); if (wk) wk = nvwkMake(wk); } catch (e) { wk = null; }
     if (wk) { a.log.push({ r: "u", t: q }, { r: "c", t: wk.t, w: wk.w }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); return; }
     if (nvwkLast() && /^\s*(ok(ay)? |yes |let'?s )?(start( it| now| the workout)?|do it|go|using our app|in (the|our) app|开始吧?|開始吧?|mula)[.!。！ ]*$/i.test(q)) { a.log.push({ r: "u", t: q }, { r: "c", t: "Let's go. Here's your workout." }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); nvwkDo("wkgo"); return; }
-    var my = null; try { my = nvyMine(q); } catch (e) {}
+    var my = null; try { my = nvyMine(qe); } catch (e) {}
     if (my) { a.log.push({ r: "u", t: q }, { r: "c", t: my.t, a: my.a }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); return; }
     var it = nvcIntent(q);
     if (it) { a.log.push({ r: "u", t: q }, { r: "c", t: it[1] }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); setTimeout(function () { nvcRun(it[2]); }, 700); return; }
@@ -17161,6 +17507,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (/^(fadd|fno-|fm-|fz-|fsh-|fx$|fhide$|fshow$|fphoto$|fres-)/.test(a)) return nvfDo(a);
     if (a.indexOf("pc:") === 0) return nvpcDo(a);
     if (a === "wkgo" || a === "wknew") return nvwkDo(a);
+    if (a === "goalpg") return nvoOpen("goal");
     if (a.indexOf("yshare:") === 0) { nvaS().share = a.slice(7); nvaSave(); nvcPaint(true); toast(a.slice(7) === "yes" ? "Thanks! My answers will fit you better now." : "Okay. My AI won't see your day."); return; }
     if (a.indexOf("part:") === 0) return nvcOpen(a.slice(5), t);
     if (a === "outfit") return nvbPick();
@@ -17838,6 +18185,7 @@ body.nvf #nvc .nvpk-c.on { background: #D4FF3A !important; box-shadow: inset 0 0
 .nvmd-s { min-height: 44px; margin-top: auto; padding: 0 16px; border: 0; background: none; color: #16181D; font: 600 14px/1 Inter, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .nvmd-r { display: flex; gap: 10px; } .nvmd-r svg { width: 56px; height: auto; }
 @media (max-width: 899px) { #nvc.zoomed .nvmd-n { display: none; } }
+html body.nvf #nvc #nvcGoal { background: #fff !important; color: #111214 !important; } html body.nvf #nvc #nvcGoal small { color: #4A4D55 !important; font-size: 14px; } html body.nvf #nvc #nvcGoal b { color: #111214 !important; }
 </style>
 <script id="nvLessJs">
 /* 12-29 Yvonne: "too many words, I don't want to read all those, keep the same meaning". Long explanations in the coach's cards fold to one line with a "more" arrow: tap the line to read it all (nothing is removed).
