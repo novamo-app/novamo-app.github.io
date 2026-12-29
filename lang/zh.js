@@ -8256,5 +8256,6 @@ __nvD({
 "Walk or run with me":"和我一起走路或跑步",
 "Want something else?":"想换别的？",
 "Pick a body part, a time and how hard.":"选身体部位、时间和难度。",
-"Pick a workout":"选一个训练"
+"Pick a workout":"选一个训练",
+"Stand up for this one.":"这个动作要站起来做。"
 });

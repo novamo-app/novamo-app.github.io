@@ -8221,5 +8221,6 @@ __nvD({
 "Walk or run with me":"Jalan atau lari bareng aku",
 "Want something else?":"Mau yang lain?",
 "Pick a body part, a time and how hard.":"Pilih bagian tubuh, waktu, dan tingkat kesulitan.",
-"Pick a workout":"Pilih latihan"
+"Pick a workout":"Pilih latihan",
+"Stand up for this one.":"Untuk gerakan ini, berdirilah."
 });
