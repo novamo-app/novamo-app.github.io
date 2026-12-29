@@ -632,3 +632,156 @@ Today's plan in Novamo: {}{}. {}
 (not done yet)
 yshare:yes
 yshare:no
+Pantheon
+Phonk ish
+Jams
+Punk
+50 Over The Speed Limit
+Mercury
+Mars
+High Technologic Beat Explosion
+Happy Dance
+Funky Pop
+Everything is groovy
+Make Funk
+Roof Tops
+The Last Long Day
+August Never Lasts
+Faded in the Sunlight
+song {}
+entrenamientos?|entreno|rutina|ejercicios?
+minutos?|min
+horas?
+una hora
+media hora
+dame|hazme|haceme|preparame|creame|quiero|necesito|ponme
+facil|suave|ligero
+dificil|duro|intenso|fuerte
+sin saltos|sin saltar
+es bueno|es malo|por que|porque|cuando|como|cuant[oa]s?|que es|debo|semanal?|semanas?|dias?|manana|ayer|no quiero|amig[oa]s?|herman[oa]|despues|antes|dolor|duele[n]?|lesion|lastim[a-z]*|hice
+que (hago|debo hacer|tengo que hacer|me toca) hoy
+cuanto me falta (para|de) mi (meta|objetivo)|que tan lejos estoy de mi (meta|objetivo)
+como dormi|cuanto dormi
+cuanta agua (bebi|tome|he bebido|he tomado)
+piernas?
+abdominales|abdomen|abs
+brazos?
+gluteos?
+estiramientos?|estirar
+cardio|sudar
+treinos?|exercicios?|serie
+uma hora
+meia hora
+me da|me passa|monta|cria|faz|quero|preciso de
+facil|leve
+dificil|pesado|intenso
+sem pulos?|sem pular|sem saltos?
+e bom|faz bem|faz mal|por ?que|quando|como|quant[oa]s?|o que e|devo|semanal?|semanas?|dias?|amanha|ontem|nao quero|amig[oa]s?|irmao?|depois|antes|dor|doi|doendo|machuquei|lesao|fiz
+o que (eu )?(devo|tenho que|preciso) fazer hoje|o que faco hoje
+quanto falta (pra|para) (a )?minha meta
+como (eu )?dormi|quanto (eu )?dormi
+quanta agua (eu )?(bebi|tomei)
+pernas?
+abdomen|abdominal|abdominais|barriga
+bracos?
+gluteos?|bumbum
+alongamentos?|alongar
+cardio|suar
+seances?|entrainement|exercices?|sport
+minutes?|min|mn
+heures?|h
+une heure
+demi[- ]heure
+donne[- ]moi|fais[- ]moi|prepare[- ]moi|cree[- ]moi|je veux|je voudrais|il me faut
+facile|doux|douce|legere?
+difficile|dure?|intense
+sans sauts?|sans sauter
+est-ce|c'est bien|pourquoi|quand|comment|combien|quel(le)?s?|dois|semaines?|jours?|demain|hier|veux pas|copain|copine|ami|amie|frere|soeur|apres|avant|douleur|mal|blesse[e]?|j'ai fait
+(qu'est[- ]ce que je|que) (dois[- ]je|dois|fais).{0,9}aujourd'?hui|je fais quoi aujourd'?hui
+(combien|qu'est-ce qu'il).{0,11}(reste|manque).{0,13}(objectif|but)|loin de mon (objectif|but)
+comment j'ai dormi|j'ai (bien )?dormi (comment|combien)|combien.{0,8}dormi
+combien d'eau.{0,9}bu
+jambes?
+abdos?|ventre
+fessiers?|fesses
+etirements?|m'etirer|stretching
+cardio|transpirer
+workout|training|ubung(en)?|uebung(en)?
+minuten?|min|minutiges|minuetiges
+stunden?
+eine stunde|einstundiges|einstuendiges
+halbe stunde|halbstundiges|halbstuendiges
+gib mir|mach mir|erstell|ich will|ich mochte|ich moechte|ich brauche
+leicht|einfach|locker
+hart|schwer|anstrengend|intensiv
+ohne (springen|sprunge|spruenge|hupfen|huepfen)
+ist|sind|warum|wieso|wann|wie|was|welche|soll|wochen?|tage?|taglich|morgen|gestern|will (kein|nicht)|freund|freundin|bruder|schwester|nach dem|vor dem|weh|schmerz(en)?|verletzt|gemacht
+was (soll|muss|kann) ich heute (machen|tun)|was steht heute an
+wie weit.{0,13}(von|bis) (meinem|zum|zu meinem) ziel|wie viel fehlt.{0,13}ziel
+wie (habe|hab) ich geschlafen|wie lange (habe|hab) ich geschlafen
+wie ?viel wasser (habe|hab) ich (heute )?getrunken
+beine?
+bauch|sixpack
+arme?
+rucken|ruecken
+po(?![a-z])|po-?(?=workout|training)|hintern|gesass|gesaß
+dehnen|dehnung|dehnubung|stretching
+cardio|ausdauer|schwitzen
+latihan|olahraga|workout
+satu jam|sejam
+setengah jam
+kasih|beri|buatkan|bikin(in|kan)?|buatin|mau|pengen|minta
+mudah|gampang|ringan|santai
+berat|susah|keras|intens
+tanpa (lompat|loncat)|(nggak|gak|ga|tidak) (pakai )?(lompat|loncat)
+bagus|baik|kenapa|mengapa|kapan|gimana|bagaimana|berapa|apa|apakah|minggu|hari|besok|kemarin|(nggak|gak|ga|tidak) mau|teman|temen|kakak|adik|setelah|sebelum|habis|sakit|nyeri|cedera|sudah|udah
+(hari ini|harini).{0,13}(ngapain|apa)|apa yang harus.{0,11}hari ini
+(seberapa|berapa) (jauh|lagi).{0,17}(target|tujuan|goal)
+(gimana|bagaimana) tidur ?ku|berapa (lama|jam).{0,9}tidur
+berapa (banyak )?air.{0,13}minum|(sudah|udah) minum berapa
+perut|six ?pack
+lengan|tangan
+bokong|pantat
+peregangan|stretching
+kardio|cardio|keringat
+senaman|bersenam|latihan|workout
+beri|bagi|buatkan|buat|nak|mahu
+mudah|senang|ringan|santai
+susah|berat|kuat|intensif
+tanpa (lompat|melompat)|(tak|tiada) (nak )?lompat
+bagus|baik|kenapa|mengapa|bila|macam ?mana|bagaimana|berapa|apa|minggu|hari|esok|semalam|(tak|tidak) (nak|mahu)|kawan|kakak|abang|adik|selepas|lepas|sebelum|sakit|cedera|dah|sudah
+(nak|patut|perlu) buat apa hari ?ini|hari ?ini.{0,11}buat apa
+(berapa|sejauh mana).{0,17}(sasaran|matlamat|goal)
+macam ?mana tidur (saya|aku)|berapa (lama|jam).{0,9}tidur
+berapa (banyak )?air.{0,13}minum|dah minum berapa
+kardio|peluh
+वर्कआउट|व्यायाम|कसरत|एक्सरसाइ|workout|kasrat|exercise
+मिनट|minute|min
+घंट|ghant
+आध[ाे] घंट|aadh[ae] ghant
+दो|बनाओ|चाहिए|करना है| do | bana|chahiye
+आसान|हल्का|aasan|halka
+मुश्किल|कठिन|भारी|mushkil
+बिना (जंप|कूद)|जंप नहीं|bina jump
+क्या|क्यों|कब|कैसे|कितन|अच्छा है|हफ्त|रोज|कल|नहीं करना|दोस्त|भाई|बहन|के बाद|से पहले|दर्द|चोट| kya | kyu|kaise|kitn|hafte| roz | kal | dost |dard|ke baad
+आज (मुझे )?क्या कर|aaj (mujhe )?kya kar
+(लक्ष्य|गोल) से कितन|goal se kitn
+(कैस[ाे]|कितन[ाे]|कैसी) (सोया|सोई|नींद)|नींद कैसी|neend kaisi
+कितना पानी पि|kitna pani pi
+पैर|टांग|टाँग| pair | legs?
+पेट|एब्स| pet | abs
+बांह|बाँह|हाथ| arms?
+पीठ|peeth
+कूल्ह|हिप्स|glute
+स्ट्रेच|stretch
+कार्डियो|पसीना|cardio
+what should i do today
+how far am i from my goal
+how did i sleep
+how much water did i drink today
+give me a {}{}{}workout{}
+{} minute
+goal gets you the look you want 💪{}
+{} Day {} of {}. {}
+My plan moves about {} kg a week, so I'd say around {}. {}{}
+{} more {} to your goal
