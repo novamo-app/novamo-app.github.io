@@ -8222,5 +8222,17 @@ __nvD({
 "Want something else?":"Nak yang lain?",
 "Pick a body part, a time and how hard.":"Pilih bahagian badan, masa dan tahap kesukaran.",
 "Pick a workout":"Pilih senaman",
-"Stand up for this one.":"Untuk gerakan ini, sila berdiri."
+"Stand up for this one.":"Untuk gerakan ini, sila berdiri.",
+"for your {}: {}{}":"untuk {} awak: {}{}",
+"{}Next: {}{}":"{}Seterusnya: {}{}",
+"Drink some water.":"Minum air.",
+"You're sick today, so rest comes first. Ask me again when you feel better.":"Awak tak sihat hari ini, jadi rehat dulu. Tanya saya lagi bila awak dah rasa lebih baik.",
+"{}Your workout is ready: about {} minutes. Tap Start and I'll take you through every move.":"{}Senaman awak dah siap: kira-kira {} minit. Tekan Mula dan saya pandu setiap gerakan.",
+"20 minutes of stretching is plenty.":"Regangan 20 minit dah cukup.",
+"One hour is plenty for one workout.":"Satu jam dah cukup untuk satu senaman.",
+"On the floor":"Di lantai",
+"See the moves":"Lihat gerakan",
+"Let's go. Here's your workout.":"Jom mula. Ini senaman awak.",
+"Random 7-minute workout":"Senaman rawak 7 minit",
+"On your feet":"Sambil berdiri"
 });

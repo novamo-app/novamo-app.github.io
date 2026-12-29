@@ -8230,5 +8230,17 @@ __nvD({
 "Want something else?":"다른 걸 하고 싶어요?",
 "Pick a body part, a time and how hard.":"몸 부위, 시간, 난이도를 골라요.",
 "Pick a workout":"운동 고르기",
-"Stand up for this one.":"이 동작은 일어서서 해요."
+"Stand up for this one.":"이 동작은 일어서서 해요.",
+"for your {}: {}{}":"오늘 쓸 부위 {}: {}{}",
+"{}Next: {}{}":"{}다음: {}{}",
+"Drink some water.":"물을 좀 마셔요.",
+"You're sick today, so rest comes first. Ask me again when you feel better.":"오늘은 아프니까 먼저 쉬어요. 나아지면 다시 물어봐요.",
+"{}Your workout is ready: about {} minutes. Tap Start and I'll take you through every move.":"{}운동이 준비됐어요. 약 {}분이에요. 시작을 누르면 모든 동작을 함께 할게요.",
+"20 minutes of stretching is plenty.":"스트레칭은 20분이면 충분해요.",
+"One hour is plenty for one workout.":"운동 한 번에 1시간이면 충분해요.",
+"On the floor":"바닥에서",
+"See the moves":"동작 보기",
+"Let's go. Here's your workout.":"시작해요. 오늘의 운동이에요.",
+"Random 7-minute workout":"랜덤 7분 운동",
+"On your feet":"서서"
 });
