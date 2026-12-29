@@ -17867,5 +17867,26 @@ body.nvf #nvc .nvc-core { background: radial-gradient(circle at 35% 25%, rgba(70
 body.nvf #nvc .nvc-t:not(.dark):not(.lime)::after, body.nvf #nvc .nvc-t.dark::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.22), transparent 38%); mix-blend-mode: soft-light; }
 body.nvf #nvc .nvc-t { position: relative; }
 body.nvf .nvc-btn:not(.gh) { background-image: linear-gradient(180deg, rgba(255,255,255,.35), transparent 55%) !important; }
+/* 12-29 Yvonne: real photos of teens moving (free Pexels photos, img/ph/) on Home and on top of each part; and "透亮感" + "the boxes too": lighter, see-through glass everywhere. */
+html body.nvf #nvc { background: linear-gradient(160deg, rgba(48,50,60,.5), rgba(14,15,18,.66)) !important; }
+body.nvf #nvc .nvc-left { background: linear-gradient(180deg, rgba(14,15,18,.05) 0, rgba(14,15,18,.55) 130px, rgba(14,15,18,.9) 270px), url(img/ph/home.webp) top center / 100% auto no-repeat !important; border-radius: 22px; }
+@media (min-width: 761px) { body.nvf #nvc .nvc-left { border-radius: 22px 0 0 22px; } }
+body.nvf #nvc .nvc-zh[data-part] { min-height: 170px; align-items: flex-end; padding: 14px; border-radius: 18px; margin-bottom: 10px; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.6)), var(--nvph) center 30% / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 0 0 2px var(--rc, #FF2E93); }
+body.nvf #nvc .nvc-zh[data-part="checkin"] { --nvph: url(img/ph/checkin.webp); }
+body.nvf #nvc .nvc-zh[data-part="move"] { --nvph: url(img/ph/move.webp); }
+body.nvf #nvc .nvc-zh[data-part="food"] { --nvph: url(img/ph/food.webp); }
+body.nvf #nvc .nvc-zh[data-part="water"] { --nvph: url(img/ph/water.webp); }
+body.nvf #nvc .nvc-zh[data-part="calm"] { --nvph: url(img/ph/calm.webp); }
+body.nvf #nvc .nvc-zh[data-part="sleep"] { --nvph: url(img/ph/sleep.webp); }
+body.nvf #nvc .nvc-zh[data-part="coach"] { --nvph: url(img/ph/coach.webp); }
+body.nvf #nvc .nvc-zh[data-part] h3 { text-shadow: 0 2px 12px rgba(0,0,0,.6); font-size: clamp(32px, 9vw, 44px); }
+body.nvf #nvc .nvc-t:not(.dark):not(.lime) { background: linear-gradient(160deg, rgba(255,255,255,.94), rgba(255,255,255,.82)) !important; -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255,255,255,.6), 0 0 0 1.5px rgba(17,18,20,.85), 5px 5px 0 0 var(--rc, #FF2E93) !important; }
+body.nvf #nvc .nvc-t.dark { background: linear-gradient(160deg, rgba(70,74,86,.45), rgba(20,21,25,.6)) !important; }
+body.nvf #nvc .nvc-t.lime { background: linear-gradient(160deg, rgba(232,255,140,.92), rgba(212,255,58,.86)) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+body.nvf #nvc .nvc-hchat, body.nvf #nvc :is(.nvc-mode, .nvc-re), body.nvf #nvc .nvc-back { -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); }
+body.nvf #nvc .nvc-hchat { background: rgba(255,255,255,.85) !important; box-shadow: inset 0 1px 0 #fff, 5px 5px 0 0 #FF2E93 !important; }
+body.nvf #nvc :is(.nvc-mode, .nvc-re) { background: rgba(255,255,255,.14) !important; border-color: rgba(255,255,255,.35) !important; }
+body.nvf #nvc .nvc-back { background: rgba(255,255,255,.88) !important; }
+body.nvf #nvc .nvc-core { background: radial-gradient(circle at 35% 25%, rgba(255,255,255,.22), rgba(20,21,25,.55) 70%) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 </style>
 </body></html>
