@@ -17843,5 +17843,29 @@ body.nvf #nvc .nvc-bento > .nvc-t.lime .nvc-btn:not(.gh) svg { color: #D4FF3A; s
 body.nvf #nvc .nvst ~ .nvst ~ .nvst ~ .nvc-t:not(.dark):not(.lime) { box-shadow: 0 0 0 2px #2A2C31 !important; }
 html body.nvf #nvc .nvc-msg.u, html body.nvf #nvc .nvc-t p.nvc-msg.u { background: #FF2E93 !important; color: #111214 !important; font-weight: 600; }
 html body.nvf #nvc .nvc-msg.c, html body.nvf #nvc .nvc-t p.nvc-msg.c { background: #F2F3F5 !important; color: #16181D !important; }
+/* 12-29 Yvonne: "the words are grey, I can't see them" -> every word bright on dark; and "texture like glass, high quality and futuristic" -> frosted glass panels and cards, a faint tech grid, glowing edges. */
+html body.nvf .nvc-intro.nvh2 .nvh2-l li { background: #FFFFFF !important; box-shadow: 0 0 0 2px #111214, 4px 4px 0 0 var(--rc) !important; }
+html body.nvf .nvc-intro.nvh2 .nvh2-l li :is(b, span) { color: #111214 !important; }
+html body.nvf .nvc-intro.nvh2 .nvh2-l li span { color: #3A3F47 !important; font-weight: 700; }
+html body.nvf .nvc-intro.nvh2 .nvh2-l li i { background: var(--rc) !important; color: #111214 !important; }
+html body.nvf .nvc-intro.nvh2 .nvh2-fig, body.nvf #nvc .nvb-svg { background: radial-gradient(circle at 35% 28%, #FFFFFF, #E9FF9E 55%, #D4FF3A) !important; }
+body.nvf #nvc .nvc-who, body.nvf #nvc .nvc-hint, body.nvf #nvc .nvst i, body.nvf #nvc .nvc-core .sub { color: #E6E8EC !important; }
+body.nvf #nvc .nvc-t.dark :is(p, small, .lab) { color: #E6E8EC !important; }
+html:has(body.nvf), html body.nvf { background:
+  linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 28px 28px,
+  linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 28px 28px,
+  radial-gradient(40vw 30vh at 85% 8%, rgba(255,46,147,.30), transparent 70%),
+  radial-gradient(40vw 30vh at 10% 40%, rgba(212,255,58,.16), transparent 70%),
+  linear-gradient(200deg, #0B0C0E 0 58%, #FF2E93 58% 79%, #D4FF3A 79%) fixed !important; }
+html body.nvf #nvc, html body.nvf .nvh { background: linear-gradient(160deg, rgba(40,42,50,.78), rgba(14,15,18,.86)) !important; -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 1px rgba(255,255,255,.10), 0 0 0 2px rgba(212,255,58,.25), 0 0 40px -8px rgba(255,46,147,.45), 10px 10px 0 0 #FF2E93 !important; }
+body.nvf header.top { background: rgba(11,12,14,.6) !important; -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+body.nvf #nvc .nvc-t:not(.dark):not(.lime) { background: linear-gradient(160deg, rgba(255,255,255,.97), rgba(240,242,246,.93)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+body.nvf #nvc .nvc-t.dark { background: linear-gradient(160deg, rgba(52,55,64,.72), rgba(20,21,25,.85)); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 2px #FF2E93, 0 0 28px -6px rgba(255,46,147,.6), 8px 8px 0 0 #D4FF3A; }
+body.nvf #nvc .nvc-t.lime { background: linear-gradient(160deg, #E4FF7A, #D4FF3A 45%, #C2F21E) !important; }
+body.nvf #nvc .nvc-core { background: radial-gradient(circle at 35% 25%, rgba(70,74,84,.8), rgba(20,21,25,.9) 70%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 1px rgba(255,255,255,.12), 0 0 30px -6px rgba(212,255,58,.35) !important; }
+body.nvf #nvc .nvc-t:not(.dark):not(.lime)::after, body.nvf #nvc .nvc-t.dark::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.22), transparent 38%); mix-blend-mode: soft-light; }
+body.nvf #nvc .nvc-t { position: relative; }
+body.nvf .nvc-btn:not(.gh) { background-image: linear-gradient(180deg, rgba(255,255,255,.35), transparent 55%) !important; }
 </style>
 </body></html>
