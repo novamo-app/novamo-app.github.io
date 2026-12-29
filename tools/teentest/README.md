@@ -27,6 +27,7 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `day1.js .`: that new teen's first day through the coach button (check in, workout, water, bedtime), then the next morning. Run `newvisitor.js` first.
 - `node tools/teentest/progress.js .` weeks of saved progress, 9 days off, a Streak Saver day and a first day; checks that streaks, minutes and settings survive
 - `node tools/teentest/workout.js .` a whole workout with a fast clock, and one that is quit
+- `node tools/teentest/music.js .` workout music: plays, goes quiet while the coach talks, stops on pause and at the end, remembers Off, works without internet
 - `node tools/teentest/reach.js . member phone` can every feature in `features.json` still be reached by tapping from the coach? `paths.json` holds the known ways and it searches when one is gone. The last word can be `phone`, `small`, `laptop`, `tablet` or `landscape`.
 
 - `node tools/teentest/pages.js . phone` opens every page: does it fit the screen, is there a way back
@@ -34,6 +35,7 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `node tools/teentest/care-test.js .` serious sentences that must open a help card, and ordinary ones that must not (`care.js` is a wider check the app can use)
 
 - `node tools/teentest/bodygoal.js .` body goals of slim and bigger teens: no weight-loss plan for a slim teen, never under 1,800 kcal
+- `node tools/teentest/goalreach.js .` "will I reach it?": weeks of weigh-ins (on track, slow, flat, too fast, reached, food worry), goals set by hand, the strength goal and the daily goal line
 - `node tools/teentest/welcome.js .` scrolls the welcome page to the end, and checks that a 12-year-old is stopped
 
 - `node tools/teentest/daytimes.js . checked` what the coach says at 9 times of the day (also `member` = not checked in yet, `back` = after days off)
@@ -43,6 +45,8 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `node tools/teentest/ask.js .` what happens to 43 things teens type in Ask: the app acts, the AI answers, or a help card opens
 
 - `node tools/teentest/askworkout.js .` "give me a 1 hour workout" in Ask gives a real workout with a Start button (English, Chinese, Malay); questions about workouts still go to the AI
+- `mychat.js`: the coach chat knows the teen's day (today on top, own-day questions answered on the device, buttons under AI answers) and sends nothing about them before they say yes.
+- `asklang.js`: asking for a workout and about your own day in 11 other languages, and the questions that must stay questions.
 - `node tools/coachcheck/run.js .` every workout the app can make against the coach rulebook (see tools/coachcheck/README.md)
 
 A script ends with "all good" or lists what is wrong. Screenshots go to `/tmp/tt`. When a feature moves, add its new way to `paths.json`.
