@@ -8237,5 +8237,17 @@ __nvD({
 "Want something else?":"อยากทำอย่างอื่นไหม",
 "Pick a body part, a time and how hard.":"เลือกส่วนของร่างกาย เวลา และความยาก",
 "Pick a workout":"เลือกเวิร์กเอาต์",
-"Stand up for this one.":"ท่านี้ให้ยืนขึ้น"
+"Stand up for this one.":"ท่านี้ให้ยืนขึ้น",
+"for your {}: {}{}":"สำหรับ{}: {}{}",
+"{}Next: {}{}":"{}ถัดไป: {}{}",
+"Drink some water.":"ดื่มน้ำหน่อยนะ",
+"You're sick today, so rest comes first. Ask me again when you feel better.":"วันนี้ไม่สบาย เลยต้องพักก่อน รู้สึกดีขึ้นแล้วค่อยถามใหม่นะ",
+"{}Your workout is ready: about {} minutes. Tap Start and I'll take you through every move.":"{}เวิร์กเอาต์พร้อมแล้ว ประมาณ {} นาที แตะเริ่ม แล้วโค้ชจะพาทำทุกท่า",
+"20 minutes of stretching is plenty.":"ยืดเหยียด 20 นาทีก็เพียงพอแล้ว",
+"One hour is plenty for one workout.":"เวิร์กเอาต์ครั้งละ 1 ชั่วโมงก็เพียงพอแล้ว",
+"On the floor":"บนพื้น",
+"See the moves":"ดูท่าทั้งหมด",
+"Let's go. Here's your workout.":"ไปกันเลย นี่คือเวิร์กเอาต์ของวันนี้",
+"Random 7-minute workout":"เวิร์กเอาต์สุ่ม 7 นาที",
+"On your feet":"ท่ายืน"
 });

@@ -8231,5 +8231,17 @@ __nvD({
 "Want something else?":"ほかのことがしたい?",
 "Pick a body part, a time and how hard.":"体の部位、時間、きつさを選びましょう。",
 "Pick a workout":"ワークアウトを選ぶ",
-"Stand up for this one.":"この動きは立って行いましょう。"
+"Stand up for this one.":"この動きは立って行いましょう。",
+"for your {}: {}{}":"{}のために:{}{}",
+"{}Next: {}{}":"{}次:{}{}",
+"Drink some water.":"水を飲みましょう。",
+"You're sick today, so rest comes first. Ask me again when you feel better.":"今日は具合が悪いので、まず休みましょう。よくなったら、また聞いてください。",
+"{}Your workout is ready: about {} minutes. Tap Start and I'll take you through every move.":"{}ワークアウトの準備ができました。約{}分です。「開始」を押すと、動きを1つずつ案内します。",
+"20 minutes of stretching is plenty.":"ストレッチは20分で十分です。",
+"One hour is plenty for one workout.":"1回のワークアウトは1時間で十分です。",
+"On the floor":"床で行う動き",
+"See the moves":"動きを見る",
+"Let's go. Here's your workout.":"始めましょう。これが今日のワークアウトです。",
+"Random 7-minute workout":"おまかせ7分ワークアウト",
+"On your feet":"立って行う動き"
 });
