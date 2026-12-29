@@ -34,6 +34,7 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `node tools/teentest/ask.js .` what happens to 43 things teens type in Ask: the app acts, the AI answers, or a help card opens
 
 - `node tools/teentest/askworkout.js .` "give me a 1 hour workout" in Ask gives a real workout with a Start button (English, Chinese, Malay); questions about workouts still go to the AI
+- `mychat.js`: the coach chat knows the teen's day (today on top, own-day questions answered on the device, buttons under AI answers) and sends nothing about them before they say yes.
 - `node tools/coachcheck/run.js .` every workout the app can make against the coach rulebook (see tools/coachcheck/README.md)
 
 A script ends with "all good" or lists what is wrong. Screenshots go to `/tmp/tt`. When a feature moves, add its new way to `paths.json`.
