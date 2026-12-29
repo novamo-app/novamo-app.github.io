@@ -66,7 +66,7 @@
       var k1 = n1(k); D[k1] = v; LOW[k1.toLowerCase()] = v;
       if (k1.indexOf("{}") >= 0) { var lit = k1.replace(/\{\}/g, "").replace(/[^A-Za-z]/g, ""); if (lit.length >= 3 || k1 === "Hi, {}!") PAT.push([k1, v, lit.length, null]); }
     }
-    for (k in d) if (k.charAt(0) !== "=" && d[k] && (v = bare(k1 = n1(k))) !== k1 && /[A-Za-z]{2}/.test(v) && !D[v]) { D[v] = bare(d[k]); if (!LOW[v.toLowerCase()]) LOW[v.toLowerCase()] = D[v]; }
+    for (k in d) if (k.charAt(0) !== "=" && d[k] && (v = bare(k1 = n1(k))) !== k1 && /[A-Za-z]{2}/.test(v) && !D[v]) { D[v] = bare(d[k]); if (!LOW[v.toLowerCase()]) LOW[v.toLowerCase()] = D[v]; if (v.indexOf("{}") >= 0) { lit = v.replace(/[^A-Za-z]/g, "").length; if (lit >= 8) PAT.push([v, D[v], lit, null]); } }
     if (d["Back (body)"]) { NAVBACK = d.Back; D.Back = LOW.back = d["Back (body)"]; }
     PAT.sort(function (a, b) { return b[2] - a[2]; });
   };
@@ -75,8 +75,8 @@
     for (var i = 0; i < PAT.length; i++) {
       var p = PAT[i]; if (p[2] > s.length || p[2] < 8 && (!weak || s.length > 60 || /, |: |[.!?] /.test(s) && !/, |: |[.!?] /.test(p[0]))) continue; // a short pattern ("{} min") is too weak for a long text, a list or two sentences
       if (!p[3]) p[3] = new RegExp("^" + esc(p[0]).replace(/\\\{\\\}/g, "(.*?)") + "$");
-      var m = p[3].exec(s); if (m && m.slice(1).some(function (x) { return /[.!?] \d+( perfect)?$/.test(x) || / · /.test(x) && p[0].indexOf(" · ") < 0; })) continue; // "5 reps! 10 in a row!" is two sentences, "300 kcal · 24-30 g protein" two parts
-      if (m) return fill(p[1], m.slice(1).map(function (x) { return /^e?s$/.test(x || "") ? "" : /^\d+(st|nd|rd|th)$/.test(x || "") ? parseInt(x, 10) : x && /[A-Za-z]{2}/.test(x) ? t(x) : x; })); // English plural "s" and "50th" have no place in other languages
+      var m = p[3].exec(s); if (m && m.slice(1).some(function (x, j) { return /[.!?] [A-Z]/.test(x.replace(/\d\. (Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez)/g, "")) && /^[.!?]/.test(p[0].split("{}")[j + 1]) || /[.!?] \d{1,3}( perfect)?$/.test(x) || / · /.test(x) && p[0].indexOf(" · ") < 0; })) continue; // "around {}." must not swallow the next sentence, "5 reps! 10 in a row!" is two sentences, "300 kcal · 24-30 g protein" two parts
+      if (m) return fill(p[1], m.slice(1).map(function (x) { return /^e?s$/.test(x || "") ? "" : /^\d{1,2}\. \p{L}+\.?( \d{4})?$/u.test(x || "") ? x : /^\d+(st|nd|rd|th)$/.test(x || "") ? parseInt(x, 10) : x && /[A-Za-z]{2}/.test(x) ? t(x) : x; })); // English plural "s" and "50th" have no place in other languages
     }
     return "";
   }
@@ -125,12 +125,14 @@
       return n + g + f[i] + (adj ? g2 + (i === 2 || /ة$/.test(f[i]) ? "متتالية" : i === 1 ? "متتاليًا" : "متتالٍ") : "");
     }).replace(/([^\d\s]),(?=\s|$)/g, "$1،").replace(/[→←➜▸]/g, function (c) { return c === "←" ? "→" : c === "▸" ? "◂" : "←"; });
   }
+  var DATE = /(\d{4}[年년] ?)?\d+ ?[月월] ?\d+ ?[日일]|\d+ (de )?[\p{L}\p{M}.॰]+( \d{4})?/gu; // a date the phone already wrote in this language
   function t(s) {
     if (typeof s !== "string" || !/[A-Za-z]{2}/.test(s) || OWN && OWN.test(s) && !/[a-z]{3}/.test(s)) return s;
     var k = n1(s); if (window.__nvSeen) window.__nvSeen.add(k); if (MEMO.has(k)) { var h = MEMO.get(k); return h ? s.match(/^\s*/)[0] + h + s.match(/\s*$/)[0] : s; }
     if (OUT.has(k)) return s;
     var r = ""; try { if (H24 && !D[k]) { var k2 = h24(k); if (k2 !== k) r = dayPart(/[A-Za-z]{2}/.test(k2) ? look(k2) : k2); } } catch (e) {}
-    try { r = r || (OWN && OWN.test(k) ? pat(k) : look(k)); } catch (e) {}
+    try { r = r || (OWN && OWN.test(k.replace(DATE, "")) ? pat(k) : look(k)); } catch (e) {}
+    if (r && k.indexOf("...") < 0) r = r.replace(/([^.])\.\.+(?=\s|$)/g, "$1."); // "31. Aug." at the end of a sentence has one dot
     if (r && NRE) r = arab(r);
     if (MEMO.size > 8000) MEMO.clear();
     MEMO.set(k, r); if (!r) { MISS.add(k); return s; } OUT.add(n1(r)); REV.set(n1(r), k);
