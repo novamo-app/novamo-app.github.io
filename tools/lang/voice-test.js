@@ -4,7 +4,7 @@ const { chromium, serve, open } = require('../teentest/lib'), { store } = requir
 const ROOT=require('path').join(__dirname,'../..'), L=(process.argv[2]||'zh,es,de,ar').split(','), SHOW=+process.argv[3]||40;
 (async()=>{const srv=await serve(ROOT),b=await chromium.launch();
 let html=fs.readFileSync(ROOT+'/index.html','utf8');const a='  function plainTxt(s) {';if(html.split(a).length!==2)throw 'anchor';
-html=html.replace(a,'  setTimeout(function(){window.__X={say:say,SPOKEN:SPOKEN,LIB:LIB,MOVES:MOVES,CHEERS:CHEERS,PRAISE:PRAISE,VC_TXT:VC_TXT,spokenName:spokenName,moveSteps:moveSteps,plainTxt:plainTxt,sideTip:sideTip,REFLECT:REFLECT,FC_RULES:FC_RULES,FC_CUE:FC_CUE,WARM_TIP:WARM_TIP,COOL_TIP:COOL_TIP,FT_INFO:FT_INFO,FEEL:FEEL,WK_MODES:WK_MODES,WKP:WKP,wkpCues:wkpCues,PROGS:typeof PROGRAMS!=="undefined"?PROGRAMS:[],SIDES:SIDES,S:S};},0);\n'+a);
+html=html.replace(a,'  setTimeout(function(){window.__X={say:say,SPOKEN:SPOKEN,LIB:LIB,MOVES:MOVES,CHEERS:CHEERS,PRAISE:PRAISE,VC_TXT:VC_TXT,spokenName:spokenName,moveSteps:moveSteps,plainTxt:plainTxt,sideTip:sideTip,REFLECT:REFLECT,FC_RULES:FC_RULES,FC_CUE:FC_CUE,WARM_TIP:WARM_TIP,COOL_TIP:COOL_TIP,FT_INFO:FT_INFO,FEEL:FEEL,workoutIntro:workoutIntro,timerSteps:timerSteps,roundLine:roundLine,WK_MODES:WK_MODES,WKP:WKP,wkpCues:wkpCues,PROGS:typeof PROGRAMS!=="undefined"?PROGRAMS:[],SIDES:SIDES,S:S};},0);\n'+a);
 await Promise.all(L.map(async l=>{
  const ctx=await b.newContext({viewport:{width:390,height:844}});const st=Object.assign({},store('member'),{'novamo.lang':l});
  await ctx.addInitScript(s=>{for(const k in s)localStorage.setItem(k,s[k]);window.__L=[];speechSynthesis.speak=u=>window.__L.push([u.text,u.lang]);},st);
@@ -16,6 +16,7 @@ await Promise.all(L.map(async l=>{
   const str=o=>{if(typeof o==='string'){if(/ |!/.test(o)&&/[A-Za-z]{2}/.test(o))add(o)}else if(typeof o==='function'){for(const m of o.toString().matchAll(/"((?:[^"\\]|\\.)*)"/g))if(/[A-Z].* .*[.!?]$/.test(m[1]))add(JSON.parse('"'+m[1]+'"'))}else if(o&&typeof o==='object')Object.values(o).forEach(str)};
   [X.VC_TXT,X.PRAISE,X.REFLECT,X.FC_RULES,X.FC_CUE,X.FT_INFO,X.FEEL].forEach(str);
   X.PRAISE.forEach(q=>add(q+' Have some water and a good stretch.'));
+  X.LIB.forEach(q=>{const s=X.timerSteps(q,q.id);[1,2,3,4,5].forEach(k=>add(X.workoutIntro(q,s.steps,k,true)))});[1,2,3,4,5,6].forEach(k=>{const r=X.roundLine({newRound:k,rounds:6});if(r){add(r);add(r+" Great job. Water break! Take a sip if you're thirsty. Next up, squats.")}});add(X.roundLine({newRound:3,rounds:3}));
   let i=0;for(const n of names){const c=cue(n),s=X.spokenName(n);i++;
    add(c+' '+X.CHEERS[i%5]);add("Great job. Water break! Take a sip if you're thirsty. Next up, "+c);add('Great job. Take a slow breath in. Next up, '+c);add('Well done. Catch your breath. Coming up, '+c+' '+X.CHEERS[(i+1)%5]);
    add('Warm-up. '+c);add('Cool-down stretch. Hold it gently. '+c);add('Great job. Take a slow breath in. Next up, Warm-up. '+c);add("Well done. Catch your breath. Coming up, Cool-down stretch. Hold it gently. "+c);
