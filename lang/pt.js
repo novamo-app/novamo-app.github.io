@@ -8224,5 +8224,6 @@ __nvD({
 "Walk or run with me":"Caminhe ou corra comigo",
 "Want something else?":"Quer outra coisa?",
 "Pick a body part, a time and how hard.":"Escolha uma parte do corpo, um tempo e a dificuldade.",
-"Pick a workout":"Escolha um treino"
+"Pick a workout":"Escolha um treino",
+"Stand up for this one.":"Fique em pé para este."
 });

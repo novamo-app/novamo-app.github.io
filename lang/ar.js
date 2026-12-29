@@ -8233,5 +8233,6 @@ __nvD({
 "Walk or run with me":"امشِ أو اركض معي",
 "Want something else?":"تريد شيئًا آخر؟",
 "Pick a body part, a time and how hard.":"اختر جزءًا من الجسم والوقت ومستوى الصعوبة.",
-"Pick a workout":"اختر تمرينًا"
+"Pick a workout":"اختر تمرينًا",
+"Stand up for this one.":"قف لأداء هذه الحركة."
 });
