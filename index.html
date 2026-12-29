@@ -406,6 +406,7 @@ body.nvf #homeDash > :is(#coNote, #hdSleep) { display: none !important; }
 .nvc-msg { margin: 0; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.4; max-width: 85%; white-space: pre-wrap; overflow-wrap: anywhere; }
 .nvc-msg.c { background: #F6F7F1; color: #1C2024; align-self: flex-start; border-bottom-left-radius: 6px; }
 .nvc-msg.u { background: #1C2024; color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; }
+.nvy { margin: 0 0 10px; padding: 12px 14px; border-radius: 16px; background: #F6F7F1; color: #1C2024; } #nvc .nvy p { margin: 0 0 10px; color: #1C2024; font-size: 15px; line-height: 1.4; } #nvc .nvy .nvy-w { font-weight: 600; } body.nvf #nvc .nvy mark { background: #D4FF3A !important; color: #16181D; padding: 0 3px; border-radius: 4px; } #nvc .nvy .nvc-row, #nvc .nvy-r { margin: 0; } #nvc .nvy-r { flex: none; padding: 4px 8px 8px 4px; }
 #nvc .nvwk { flex: none; height: auto; box-sizing: border-box; } #nvc .nvwk summary { cursor: pointer; padding: 10px 0 2px; font-weight: 600; } #nvc .nvwk details p { margin: 8px 0 0; } #nvc .nvwk details b { display: block; } #nvc .nvwk details span:not(:last-child)::after { content: ", "; }
 .nvc-dots::after { content: "..."; animation: nvcDots 1.2s steps(4) infinite; display: inline-block; width: 1.2em; overflow: hidden; vertical-align: bottom; }
 @keyframes nvcDots { from { width: 0; } to { width: 1.2em; } }
@@ -8668,6 +8669,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   $("resetYes").addEventListener("click", function () {
     S = { answers: null, days: {}, likes: {}, best: 0, ageOk: S.ageOk, birth: S.birth, hacks: { saved: {}, tried: {} }, lib: { done: {}, last: "" }, freezes: 1, frozen: {}, seenBadges: {}, lazy: 0, checkins: {}, reward: { best: 0, months: 0, last: "" }, resetAt: Date.now() }; save(); libSel = null;
     try { localStorage.removeItem("novamo.me"); } catch (er) {} // the private name and coach name start over too
+    try { delete nvaS().share; nvaSave(); } catch (er) {} // a new person decides again if the AI may see their day
     $("resetConfirm").hidden = true; $("resetBtn").hidden = false; draft = {}; qi = 0; show("quiz");
   });
 
@@ -16605,8 +16607,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
         '<div class="nvc-t w"><div class="lab">Last night ' + tag(d.done.sleep, "Added") + '</div><div class="val">' + (d.sl !== null ? hrsTxt(d.sl) : "Not added") + '</div>' + nvcSleepBars() + '<p>Teens need 8 to 10 hours.</p><div class="nvc-row">' + nvcBtn(d.done.sleep ? "Fix my sleep" : "Add last night", "sleep", "", "plus") + nvcBtn("Wind down tonight", "wind", "gh", "moon") + '</div></div>';
     }
     if (k === "coach") {
-      var Q = ["I'm tired today", "What should I eat before PE?", "I don't feel like moving", "How do I get stronger?"], left = nvcLeft();
-      return '<div class="nvc-t w nvc-chat"><div class="lab">Ask your coach <span>' + (left > 0 ? left + ' of ' + NVA_FREE + ' AI chats left today' : 'AI chats done for today') + '</span></div><div class="nvc-log" id="nvcLog" aria-live="polite"></div>' + (window.speechSynthesis ? '<button type="button" class="nvs-auto' + (S.nvTalk ? " on" : "") + '" data-nvs-auto aria-pressed="' + (S.nvTalk ? "true" : "false") + '">' + nvcI("speak") + (S.nvTalk ? "Reading replies aloud: on" : "Read replies aloud") + '</button>' : "") + '<form class="nvc-ask" data-nvc-ask><input id="nvcQ" maxlength="300" autocomplete="off" placeholder="Ask me anything" aria-label="Ask your coach">' + (window.SpeechRecognition || window.webkitSpeechRecognition ? '<button type="button" class="nvc-mic" data-nvc-mic aria-label="Speak to your coach">' + nvcI("mic") + '</button>' : "") + '<button type="submit" aria-label="Send">' + nvcI("arrow") + '</button></form><div class="nvc-chips">' + Q.map(function (q) { return '<button class="nvc-chip" type="button" data-nvc-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join("") + '</div><p class="nvc-fine">AI coach: it can get things wrong. Don\'t share your name, school or address. Serious things go to a grown-up you trust. <button class="nvc-link" type="button" data-nvc-do="guide">Checked answers in the Guide</button></p></div>';
+      var Q = ["What should I do today?", "How far am I from my goal?", nvyRest(d) ? "How did I sleep last night?" : "Give me a 20 minute workout", "I'm tired today", "What should I eat before PE?"], left = nvcLeft();
+      return '<div class="nvc-t w nvc-chat"><div class="lab">Ask your coach <span>' + (left > 0 ? left + ' of ' + NVA_FREE + ' AI chats left today' : 'AI chats done for today') + '</span></div>' + '<div id="nvyTop">' + nvyTop(d) + '</div><div class="nvc-log" id="nvcLog" aria-live="polite"></div>' + (window.speechSynthesis ? '<button type="button" class="nvs-auto' + (S.nvTalk ? " on" : "") + '" data-nvs-auto aria-pressed="' + (S.nvTalk ? "true" : "false") + '">' + nvcI("speak") + (S.nvTalk ? "Reading replies aloud: on" : "Read replies aloud") + '</button>' : "") + '<form class="nvc-ask" data-nvc-ask><input id="nvcQ" maxlength="300" autocomplete="off" placeholder="Ask me anything" aria-label="Ask your coach">' + (window.SpeechRecognition || window.webkitSpeechRecognition ? '<button type="button" class="nvc-mic" data-nvc-mic aria-label="Speak to your coach">' + nvcI("mic") + '</button>' : "") + '<button type="submit" aria-label="Send">' + nvcI("arrow") + '</button></form><div class="nvc-chips">' + Q.map(function (q) { return '<button class="nvc-chip" type="button" data-nvc-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join("") + '</div><p class="nvc-fine">AI coach: it can get things wrong. Don\'t share your name, school or address. Serious things go to a grown-up you trust. <button class="nvc-link" type="button" data-nvc-do="guide">Checked answers in the Guide</button></p>' + (nvaS().share ? '<p class="nvc-fine">' + (nvaS().share === "yes" ? "The AI can see your day." : "The AI can't see your day.") + ' <button class="nvc-link" type="button" data-nvc-do="yshare:' + (nvaS().share === "yes" ? "no" : "yes") + '">' + (nvaS().share === "yes" ? "Turn this off" : "Turn this on") + '</button></p>' : "") + '</div>';
     }
     // all of today (laptop default + tap on the centre)
     var W7 = nvwSpan(6, 0);
@@ -16684,6 +16686,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     $("nvcArc").setAttribute("stroke-dashoffset", (289 * (1 - d.n / 6)).toFixed(1));
     $("nvcCore").innerHTML = nvcCore(NVC.hot, d);
     var z = $("nvcZoom"); if (!(NVC.open === "coach" && !pop && z.querySelector("#nvcLog"))) { z.innerHTML = nvcZoomHtml(NVC.open, d); nvcLogPaint(); }
+    else { var yt = $("nvyTop"), yb = document.createElement("div"); yb.innerHTML = nvyTop(d); if (yt && yt.innerHTML !== yb.innerHTML) { yt.innerHTML = yb.innerHTML; nvcLogPaint(); } } // the chat stays open (you may be typing), your day on top moves on
     // 12-25 fix (Yvonne's laptop screenshot): the reveal could stay stuck half-clipped, leaving the panel white. Always end it.
     if (pop) { z.classList.remove("nvc-pop"); void z.offsetWidth; z.classList.add("nvc-pop"); clearTimeout(NVC.popT); NVC.popT = setTimeout(function () { z.classList.remove("nvc-pop"); }, 800); }
     el.classList.toggle("zoomed", !!NVC.open);
@@ -16839,9 +16842,75 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     a.log.slice(-12).forEach(function (m) { var b = document.createElement("p"); b.className = "nvc-msg " + (m.r === "u" ? "u" : "c"); b.textContent = m.t;
       if (m.r !== "u" && nvsVoice(m.t)) { var sp = document.createElement("button"); sp.type = "button"; sp.className = "nvs-say"; sp.setAttribute("data-nvs-say", ""); sp.setAttribute("aria-label", "Read this aloud"); sp.innerHTML = nvcI("speak"); b.appendChild(sp); }
       el.appendChild(b);
-      if (m.w && m === nvwkLast()) try { var wb = document.createElement("div"); wb.className = "nvc-t w nvwk"; wb.innerHTML = nvwkCard(m.w); el.appendChild(wb); } catch (e) {} });
+      if (m.w && m === nvwkLast()) try { var wb = document.createElement("div"); wb.className = "nvc-t w nvwk"; wb.innerHTML = nvwkCard(m.w); el.appendChild(wb); } catch (e) {}
+      if (m.a && m === a.log[a.log.length - 1] && !NVA_BUSY) try { var dd = nvcData(), yr = document.createElement("div"); yr.className = "nvc-row nvy-r"; yr.innerHTML = m.a.map(function (k) { return k ? nvyAct(k, dd) : ""; }).join(""); if (yr.innerHTML) el.appendChild(yr); } catch (e) {} });
     if (NVA_BUSY) { var w = document.createElement("p"); w.className = "nvc-msg c nvc-dots"; w.textContent = "Thinking. This can take up to 30 seconds"; el.appendChild(w); }
     el.scrollTop = el.scrollHeight;
+  }
+  // THE CHAT KNOWS YOUR DAY (12-29 Yvonne: the AI coach "feels disconnected from the app"). On top: where you are today and the next step, as on Home.
+  // Questions about your own day, week or goal are answered here on the device; an AI answer gets a button to the part of Novamo it is about.
+  var NVY_NAME = { checkin: "check-in", move: "workout", food: "a good plate", water: "water", calm: "one calm minute", sleep: "last night's sleep", bed: "your bedtime" };
+  function nvyRest(d) { return d.mode === "sick" || d.mode === "break" || !!(d.rd && d.rd.lv === "pain"); }
+  function nvyWeek() { // this week, Monday to today, in things you control; never weight
+    var wd = (new Date().getDay() + 6) % 7, a = nvwSpan(wd, 0), g = nvgDays() || 3, left = Math.max(0, g - a.moved), can = 7 - wd - (moved(todayKey()) ? 1 : 0);
+    return { a: a, g: g, left: left, t: "This week you moved on " + a.moved + " of " + g + " days. " + (!left ? "Goal reached, well done!" : left <= can ? left + " to go. We can do it!" : "Every day you move still counts.") };
+  }
+  function nvyAct(k, d) {
+    if (k === "next") return nvcGo(d);
+    if (k === "move") return nvyRest(d) ? "" : d.rd && d.rd.lv === "easy" ? nvcBtn("Gentle moves", "easymv", "", "play") : nvcBtn("Open today's workout", "move", "", "play");
+    var A = { food: ["See today's menu", "part:food", "utensils"], water: ["Add a glass of water", "w250", "droplet"], sleep: ["Open my sleep", "part:sleep", "moon"], calm: ["Breathe for 1 minute", "calm", "wind"], week: ["See your week", "part:week", "arrow"], goals: ["My goals", "gopen", "arrow"], day: ["My day", "dopen", "arrow"] }[k];
+    return A ? nvcBtn(A[0], A[1], "gh", A[2]) : "";
+  }
+  function nvyOther(t) { return / (my|your|his|her|the|a) (friend|best friend|bestie|sister|brother|mum|mom|dad|parent|teacher|dog|cat|pet|cousin|classmate|team)s? |(我|他|她)的?(朋友|妈|爸|姐|妹|哥|弟|老师)/.test(t); }
+  function nvyMine(q) { // {t: answer, a: buttons} for a question about my own day, or null
+    var t = " " + String(q || "").toLowerCase().replace(/[‘’ʼ]/g, "'").replace(/[^\p{L}\p{N}' ]+/gu, " ").replace(/\s+/g, " ").trim() + " ";
+    if (t.length > 90 || nvyOther(t) || / (if|because|before|after|homework|essay|test|exam) /.test(t)) return null;
+    var d = nvcData(), S1 = function (n, one, many) { return n + " " + (n === 1 ? one : many); };
+    if (/ (what's|whats|what is|show me|tell me) (my )?(plan|next|left)( for)?( to do)?( today| now)? $| what (should|do|can) i (do|need to do|have to do|still need to do)( today| now| next| first)+ $| (my|today's|todays) plan( today)? $| what's my workout( today)? $| what is my workout( today)? $|(今天|现在|接下来)(我)?(要|该|应该)?(做|干)(什么|啥)|下一步(做|是)?什么|今天的?(计划|安排|任务)|apa (patut|perlu|kena) (saya |aku )?buat (hari ini|sekarang)|pelan (saya )?hari ini/.test(t)) {
+      if (nvyRest(d) || d.day1) return { t: nvyText(nvcSay(d)), a: ["next"] };
+      var left = nvcOrder(d).filter(function (k) { return !d.done[k]; });
+      if (!left.length) return { t: nvyText(nvcSay(d)), a: ["week"] };
+      return { t: "You've done " + d.n + " of " + (d.n + left.length) + " today. Still to do: " + left.map(function (k) { return k === "move" ? d.wn + (/\d/.test(d.wn) ? "" : " (" + Math.max(1, d.g - d.dn) + " minutes)") : k === "water" ? S1(Math.max(1, d.cupG - d.cups), "cup of water", "cups of water") : NVY_NAME[k]; }).join(", ") + ". Start with this one:", a: ["next"] };
+    }
+    if (/ (what's|whats|what is) my goal | (how|am i).*(far|close|near|away|long|on track).* (my |the )?(goal|goals|target) | am i on track | my goals? $|我的目标|离(我的)?目标|目标还|我能达到目标|(matlamat|sasaran) saya/.test(t)) {
+      var L = nvgWeek(nvwSpan(6, 0)).filter(function (x) { return x[0] !== "Bedtime" && x[0] !== "Your workout days" && x[1] !== "Your school balance goal"; }).map(function (x) { return x[0] + ": " + x[1] + "."; });
+      return { t: [nvyWeek().t].concat(L).join("\n") + (L.length ? "" : "\nPick a small goal and I'll keep count for you."), a: ["goals", "week"] };
+    }
+    if (/ what (did|have) i (do|done)( so far)?( today| this week)? $| how (much|many|long) .*(did|have) i (move|moved|exercise|exercised|work ?out|worked out|train|trained|done|do)( today| this week)? $| (what's|whats|what is|how long is) my streak | (how's|hows|how is|show me|how was) my week |我(今天|这周|本周|这个星期)(做|练|运动|锻炼)了(什么|多少|几)|我的(连续|这周|本周)|apa (saya|aku) (dah )?buat (hari ini|minggu ini)/.test(t)) {
+      return { t: "Today you moved " + S1(d.dn, "minute", "minutes") + " and did " + d.n + " of 6 parts. " + nvyWeek().t + (d.st > 1 ? " You're on " + d.st + " days in a row." : ""), a: ["week", d.done.move ? "" : "move"] };
+    }
+    if (/ (how|did i) .*(i sleep|i slept|sleep well|sleep enough)( last night| this week)? $| how (was|is) my sleep |我(昨晚|昨天|最近)?睡(了多久|了几|得怎么样|得好吗|够了吗)/.test(t) && !/ (should|can|do i need|to) /.test(t)) {
+      var av = nvwSpan(6, 0).slAvg;
+      return { t: (d.sl !== null ? "Last night you slept " + Math.round(d.sl * 10) / 10 + " hours. " + (d.sl >= 8 ? "That's a good night." : "Teens need 8 to 10, so let's go to bed a bit earlier tonight.") : "You haven't added last night's sleep yet.") + (av !== null ? " Your average this week is " + Math.round(av * 10) / 10 + " hours." : ""), a: ["sleep"] };
+    }
+    if (/ (have|did) i .*(drink|drank|drunk|had) (enough |much )?(water|today)| how (much|many) .*(water|cups|glasses).* (have|did) i | how (much|many) (more )?(water|cups|glasses).*(left|more|to go)|我(今天)?喝了多少水?|还(要|需要)喝多少/.test(t)) {
+      var lw = d.cupG - d.cups; return { t: "You've had " + d.cups + " of " + d.cupG + " cups today. " + (d.done.water ? "Goal done, nice!" : S1(Math.max(1, lw), "cup", "cups") + " to go."), a: ["water"] };
+    }
+    return null;
+  }
+  function nvyText(h) { var e = document.createElement("div"); e.innerHTML = h; return e.textContent.trim(); }
+  function nvyTopics(q) { // which parts of Novamo a question for the AI is about
+    var t = " " + String(q || "").toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ") + " ", o = [];
+    if (nvyOther(t) || !/ (i|im|my|me|we) |我|saya|aku/.test(t) || / (homework|essay|maths?|science|history|biology|chemistry|physics) |作业|作業/.test(t)) return o;
+    if (/ (work ?outs?|exercis\w*|muscles?|stronger|strength|fit|fitter|train\w*|push ?ups?|abs|run|running|sport|pe) |运动|锻炼|肌肉|健身|跑步|senaman/.test(t)) o.push("move");
+    if (/ (eat|eating|food|protein|meals?|breakfast|lunch|dinner|snacks?|hungry) |吃|早餐|午餐|晚餐|makan/.test(t)) o.push("food");
+    if (/ (sleep|sleeping|asleep|bedtime|tired) |睡|累|tidur|penat/.test(t)) o.push("sleep");
+    if (/ (water|hydrated|thirsty) |喝水/.test(t)) o.push("water");
+    if (/ (stress\w*|nervous|anxious|calm|angry|worried) |压力|紧张|生气/.test(t)) o.push("calm");
+    return o.slice(0, 2);
+  }
+  // What the AI may see, only after the teen says yes (kept on this device). Never name, age, weight, body goal, photos or messages from other parts.
+  function nvySum() {
+    if (nvaS().share !== "yes") return null;
+    var d = nvcData(), a = nvwSpan(6, 0), ans = S.answers || {}, G = nvgGet(), g = ["sleep", "mood", "skill", "school"].map(function (k) { return G[k] ? nvgLabel(k, G[k]) : ""; }).filter(Boolean);
+    return { level: { "new": "beginner", some: "some training", lots: "trains a lot" }[ans.level] || "", goals: g, dailyGoalMin: d.g, todayMin: d.dn, streak: d.st, last7DaysMin: a.mins, sleepLastNightH: d.sl, sleepAvg7H: a.slAvg !== null ? Math.round(a.slAvg * 10) / 10 : null,
+      moodToday: d.c.mood || "", bodyToday: d.c.sore || "", readyToday: d.rd ? { hard: "push day", normal: "normal day", easy: "easy day", pain: "something hurts, rest" }[d.rd.lv] || "" : "", waterToday: d.cups + " of " + d.cupG + " cups",
+      program: "Today's plan in Novamo: " + d.wn + (d.done.move ? " (done)" : " (not done yet)") + ". " + nvyWeek().t };
+  }
+  function nvyTop(d) {
+    var a = nvaS();
+    return '<div class="nvy"><p>' + nvcSay(d) + '</p>' + (nvyRest(d) || d.day1 ? "" : '<p class="nvy-w">' + nvyWeek().t + '</p>') + nvcGo(d) + '</div>' +
+      (a.share ? "" : '<div class="nvy nvy-ask"><p><b>Can my AI see your day?</b> Then I can give answers that fit you: your workouts, sleep, water, mood and small goals. Never your name, weight or photos.</p><div class="nvc-row">' + nvcBtn("Yes, that's okay", "yshare:yes", "", "check") + nvcBtn("No thanks", "yshare:no", "gh") + '</div></div>');
   }
   // Step 7 (12-25): short "I'm tired" / "I want a snack" messages open the right part of the app, matched on this
   // device (English, Chinese, Malay). Nothing is sent to the AI for these and they don't use an AI chat.
@@ -16991,15 +17060,18 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var wk = null; try { wk = nvwkAsk(q); if (wk) wk = nvwkMake(wk); } catch (e) { wk = null; }
     if (wk) { a.log.push({ r: "u", t: q }, { r: "c", t: wk.t, w: wk.w }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); return; }
     if (nvwkLast() && /^\s*(ok(ay)? |yes |let'?s )?(start( it| now| the workout)?|do it|go|using our app|in (the|our) app|开始吧?|開始吧?|mula)[.!。！ ]*$/i.test(q)) { a.log.push({ r: "u", t: q }, { r: "c", t: "Let's go. Here's your workout." }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); nvwkDo("wkgo"); return; }
+    var my = null; try { my = nvyMine(q); } catch (e) {}
+    if (my) { a.log.push({ r: "u", t: q }, { r: "c", t: my.t, a: my.a }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); return; }
     var it = nvcIntent(q);
     if (it) { a.log.push({ r: "u", t: q }, { r: "c", t: it[1] }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); setTimeout(function () { nvcRun(it[2]); }, 700); return; }
     if (a.n >= NVA_FREE) { a.log.push({ r: "u", t: q }, { r: "c", t: "That's your " + NVA_FREE + " AI chats for today. They come back tomorrow. The Guide still has checked answers any time." }); a.log = a.log.slice(-20); nvaSave(); nvcLogPaint(); return; }
     a.log.push({ r: "u", t: q }); a.log = a.log.slice(-20); nvaSave(); NVA_BUSY = true; nvcLogPaint();
     var msgs = a.log.slice(-8).map(function (m) { return { role: m.r === "u" ? "user" : "assistant", content: m.t }; });
     if (window.__nvL) msgs[msgs.length - 1].content = window.__nvL.chat(q); // answer in the app's language
-    var done = function (txt, count) { NVA_BUSY = false; var hush = NVS.hush; NVS.hush = false; if (S.nvTalk && !hush) setTimeout(function () { nvsSay(txt); }, 60); var s2 = nvaS(); if (count) s2.n++; s2.log.push({ r: "c", t: txt }); s2.log = s2.log.slice(-20); nvaSave(); nvcLogPaint(); var lb = document.querySelector(".nvc-chat .lab span"); if (lb) { var l = nvcLeft(); lb.textContent = l > 0 ? l + " of " + NVA_FREE + " AI chats left today" : "AI chats done for today"; } };
+    var done = function (txt, count, acts) { NVA_BUSY = false; var hush = NVS.hush; NVS.hush = false; if (S.nvTalk && !hush) setTimeout(function () { nvsSay(txt); }, 60); var s2 = nvaS(); if (count) s2.n++; s2.log.push(acts && acts.length ? { r: "c", t: txt, a: acts } : { r: "c", t: txt }); s2.log = s2.log.slice(-20); nvaSave(); nvcLogPaint(); var lb = document.querySelector(".nvc-chat .lab span"); if (lb) { var l = nvcLeft(); lb.textContent = l > 0 ? l + " of " + NVA_FREE + " AI chats left today" : "AI chats done for today"; } };
+    var ySum = null; try { ySum = nvySum(); } catch (e) {}
     var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
-    fetch(NVA_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs, device: a.dev }), signal: ctl ? ctl.signal : undefined })
+    fetch(NVA_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ messages: msgs, device: a.dev }, ySum ? { summary: ySum } : {})), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); })
       .then(function (d) { clearTimeout(tm); if (d && d.care === "food") { S.fuelOff = 1; save(); }
         // Server 2.1 also says what the message MEANS (any wording or spelling): a second net after careKind/wantsThinner.
@@ -17009,7 +17081,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
         var CK = d && d.care === "urgent" ? "urgent" : mn === "crisis" ? "urgent" : mn === "food" || (d && d.care === "food") ? "food" : mn === "low" || (d && d.care === "low") ? "low" : "";
         if (CK) { if (CK === "food") { S.fuelOff = 1; save(); } NVS.hush = true; done("Thank you for telling me. You matter, and you don't have to handle this alone.", !(d && d.care === "urgent")); try { careShow(CK); } catch (er) {} return; }
         if (mn === "pain") { done(String(d.reply || ""), true); try { careShow("pain"); } catch (er) {} return; }
-         done(String((d && d.reply) || "Hmm, I lost my words. Try again?"), !!(d && d.reply && !d.error && !d.limit)); })
+         done(String((d && d.reply) || "Hmm, I lost my words. Try again?"), !!(d && d.reply && !d.error && !d.limit), nvyTopics(q)); })
       .catch(function () { clearTimeout(tm); done("The coach is slow to answer right now. Try again in a minute, or tap Checked answers in the Guide.", false); });
   }
   function nvcAsk(q) { q = String(q || "").trim(); if (q.length < 3 && !/[^\x00-\x7f]{2}/.test(q)) { toast("Type a question first"); return; } show("guide"); var i = $("ggQ"); if (i) i.value = q; try { ggAsk(q); } catch (er) {} }
@@ -17025,6 +17097,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (/^(fadd|fno-|fm-|fz-|fsh-|fx$|fhide$|fshow$|fphoto$|fres-)/.test(a)) return nvfDo(a);
     if (a.indexOf("pc:") === 0) return nvpcDo(a);
     if (a === "wkgo" || a === "wknew") return nvwkDo(a);
+    if (a.indexOf("yshare:") === 0) { nvaS().share = a.slice(7); nvaSave(); nvcPaint(true); toast(a.slice(7) === "yes" ? "Thanks! My answers will fit you better now." : "Okay. My AI won't see your day."); return; }
+    if (a.indexOf("part:") === 0) return nvcOpen(a.slice(5), t);
     if (a === "outfit") return nvbPick();
     if (a.indexOf("tee:") === 0) return nvbSetTee(a.slice(4));
     if (a === "ci") openCheckin();
