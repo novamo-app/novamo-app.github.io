@@ -5905,14 +5905,44 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // muTick() follows the timer: plays while a workout runs, fades out on pause, learning a move and at the end,
   // and goes very quiet the moment the coach says anything (say() and cdStep() call muDuck()).
   // S.music: undefined = on, "quiet", "off".
-  var MU_SONGS = [["everyone-is-so-alive", "Everyone is so alive"], ["high-technologic-beat-explosion", "High Technologic Beat Explosion"], ["after-party", "After Party"], ["it-feels-good-to-be-alive-too", "It feels good to be alive too"], ["make-funk", "Make Funk"]];
+  var MU_SONGS = [ // [file, name, mood]
+    ["pantheon", "Pantheon", "strong"],
+    ["phonk-ish", "Phonk ish", "strong"],
+    ["jams", "Jams", "strong"],
+    ["punk", "Punk", "strong"],
+    ["50-over-the-speed-limit", "50 Over The Speed Limit", "fast"],
+    ["mercury", "Mercury", "fast"],
+    ["mars", "Mars", "fast"],
+    ["high-technologic-beat-explosion", "High Technologic Beat Explosion", "fast"],
+    ["happy-dance", "Happy Dance", "dance"],
+    ["funky-pop", "Funky Pop", "dance"],
+    ["everything-is-groovy", "Everything is groovy", "dance"],
+    ["make-funk", "Make Funk", "dance"],
+    ["roof-tops", "Roof Tops", "calm"],
+    ["the-last-long-day", "The Last Long Day", "calm"],
+    ["august-never-lasts", "August Never Lasts", "calm"],
+    ["faded-in-the-sunlight", "Faded in the Sunlight", "calm"]
+  ];
   var MU = { q: [], src: null, g: null, id: null, off: 0, t0: 0, want: null, iv: 0, hold: 0, lvl: -1, next: null, fails: 0 };
+  // The music fits the workout (2026-12-29, Yvonne): the mood with the most move time wins; a cool-down always gets calm music.
+  // It doesn't change with every move: a new song every 30 seconds would feel choppy.
+  var MU_DANCE = { "Dance break": 1, "Grapevine": 1, "Step touch": 1, "Step jacks": 1, "Hip sways": 1, "Heel digs": 1 };
+  var MU_KIND = { burst: "fast", steady: "fast", reps: "strong", core: "strong", hold: "strong", stretch: "calm", flow: "calm", calm: "calm", balance: "calm" };
+  function muMoodOf(name) { return MU_DANCE[name] ? "dance" : MU_KIND[moveKind(name)] || "strong"; }
+  function muMood() {
+    var st = T.steps[T.s], up = st.rest && T.steps[T.s + 1] || st;
+    if (up.extra && /^Cool/.test(up.ph)) return "calm";
+    return T.mood || (T.mood = muMain(T.steps));
+  }
+  function muMain(steps) {
+    var n = {}; steps.forEach(function (x) { if (!x.rest && !x.extra) { var m = muMoodOf(x.name); n[m] = (n[m] || 0) + x.secs; } }); return Object.keys(n).sort(function (a, b) { return n[b] - n[a]; })[0] || "strong";
+  }
   function muLevel() { return S.music === "off" ? 0 : S.music === "quiet" ? 0.16 : 0.34; }
   function muTalking() { return VC.busy || Date.now() < MU.hold || !!(window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)); }
   function muTo(v, sec) { if (!MU.g || MU.lvl === v) return; MU.lvl = v; var p = MU.g.gain, t = VC.ctx.currentTime; try { p.cancelScheduledValues(t); p.setTargetAtTime(v, t, sec / 3); } catch (e) {} }
   function muDuck() { if (!MU.src) return; MU.hold = Math.max(MU.hold, Date.now() + 900); muTo(muLevel() * 0.2, 0.15); }
   function muFetch(id) { return fetch("music/" + id + ".mp3").then(function (r) { if (!r.ok) throw new Error("song " + r.status); return r.arrayBuffer(); }); }
-  function muShuffle() { MU.q = MU_SONGS.map(function (x) { return x[0]; }).sort(function () { return Math.random() - 0.5; }); if (MU.q[0] === MU.id && MU.q.length > 1) MU.q.push(MU.q.shift()); }
+  function muShuffle() { MU.q = MU_SONGS.filter(function (x) { return x[2] === MU.mood; }).map(function (x) { return x[0]; }).sort(function () { return Math.random() - 0.5; }); if (MU.q[0] === MU.id && MU.q.length > 1) MU.q.push(MU.q.shift()); }
   function muHalt(keep) { // stop the sound; keep = remember the place in the song (pause)
     var s = MU.src; MU.src = null; if (!s) return;
     if (keep) MU.off = (MU.off + VC.ctx.currentTime - MU.t0) % s.buffer.duration; else { MU.off = 0; MU.buf = null; }
@@ -5940,6 +5970,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       if (MU.src) { muTo(0, T ? 0.5 : 2); if (!MU.end) MU.end = Date.now() + (T ? 900 : 2600); else if (Date.now() > MU.end) muHalt(!!T); }
       else if (!T) { clearInterval(MU.iv); MU.iv = 0; MU.want = null; MU.buf = null; MU.off = 0; }
       return;
+    }
+    var md = muMood();
+    if (md !== MU.mood) { // e.g. the cool-down starts: fade the old song out, then the new kind comes in
+      if (MU.src) { muTo(0, 1.2); if (!MU.end) MU.end = Date.now() + 1300; if (Date.now() < MU.end) return; muHalt(false); }
+      MU.mood = md; MU.q = []; MU.want = null; MU.buf = null; MU.off = 0;
     }
     MU.end = 0;
     if (!MU.src) { if (MU.buf) muPlay(); else muSong(); return; }
@@ -13317,7 +13352,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   document.addEventListener("visibilitychange", function () { if (document.hidden && FTC.stream) ftClose(); }); // left the app: camera off
   if (/fctest/.test(location.hash)) window.__ftTest = { on: function (k) { ftOpen(); FTC.i = FTC.list.indexOf(k); FC.ar = 4 / 3; FC.hist = []; FC.last = []; FTC.on = true; ftTest(); }, feed: function (lm) { ftPoints(lm ? fcSmooth(lm) : null); }, state: function () { var m = FTC.m; return { phase: FTC.phase, n: m.n, bad: m.bad, msg: $("ftMsg").textContent, time: $("ftTime").textContent }; } };
   // Test hook for the build robot (only when the page address ends with #fctest): feeds fake body points into the scorer.
-  if (/mintest/.test(location.hash)) window.__minTest = { combo: function () { misFill(); var ks = comboKeys(), blk = ks.length ? comboBlock(ks) : null; return { list: misList().map(function (k) { var x = misInfo(k); return k + " " + x.mins + "m"; }), keys: ks, mins: blk ? runMins(blk, "__combo") : 0, moves: blk ? blk.moves.map(function (m) { return (m.role ? m.role[0] + ":" : "") + m.name; }) : [], rests: blk ? timerSteps(blk, "__combo").steps.filter(function (x) { return x.rest; }).map(function (x) { return x.secs; }).join(",") : "" }; }, noCam: function () { return Object.keys(BODY).filter(function (n) { return !CAM_MOVES[n]; }).join("|"); }, holds: function () { var o = []; Object.keys(MOVE_FIG).forEach(function (n) { if (moveHold(n)) o.push([n, moveKind(n), figSvg(MOVE_FIG[n], 1, true, true), figSvg(MOVE_FIG[n], 1, true)]); }); return o; }, start: function (b, id) { startTimer(-1, b, id); }, tick: function () { tick(); }, T: function () { return T; }, keys: function () { return lqKeys().map(function (o) { return o.k; }).concat(LIB.map(function (q) { return "lib:" + q.id; })).filter(function (k, i, a) { return a.indexOf(k) === i; }); }, info: misInfo, run: function (k) { var a = k.split(":"); if (a[0] === "card") { var x = misInfo0(k); return x ? runSecs(plan[x.i]) : 0; } var b = misMoves(k); return b ? runSecs(b, a[0] === "lib" ? a[1] : "__" + a[0]) : 0; }, lib: function () { return LIB.map(function (p) { return { id: p.id, mins: libMins(p) }; }); }, cb: function (f, m) { var c = cbData(); c.focus = f; c.mins = m; var b = cbBuild(); return [b.moves.length, Math.round(runSecs(b, "__custom") / 6) / 10]; }, cards: function () { if (!plan || !plan.length) plan = buildPlan(); return plan.map(function (b) { return [b.name, runMins(b), runSecs(b), b.moves.length, b.work, b.rest]; }); } };
+  if (/mintest/.test(location.hash)) window.__minTest = { mood: function (id) { var p = libPlan(id), t = libTiming(p); return muMain(timerSteps({ work: t.work, rest: t.rest, noWarm: !!p.noWarm, moves: p.moves.map(function (m) { return { name: m[0], tip: m[2][1], fig: m[1] }; }) }, id).steps); }, combo: function () { misFill(); var ks = comboKeys(), blk = ks.length ? comboBlock(ks) : null; return { list: misList().map(function (k) { var x = misInfo(k); return k + " " + x.mins + "m"; }), keys: ks, mins: blk ? runMins(blk, "__combo") : 0, moves: blk ? blk.moves.map(function (m) { return (m.role ? m.role[0] + ":" : "") + m.name; }) : [], rests: blk ? timerSteps(blk, "__combo").steps.filter(function (x) { return x.rest; }).map(function (x) { return x.secs; }).join(",") : "" }; }, noCam: function () { return Object.keys(BODY).filter(function (n) { return !CAM_MOVES[n]; }).join("|"); }, holds: function () { var o = []; Object.keys(MOVE_FIG).forEach(function (n) { if (moveHold(n)) o.push([n, moveKind(n), figSvg(MOVE_FIG[n], 1, true, true), figSvg(MOVE_FIG[n], 1, true)]); }); return o; }, start: function (b, id) { startTimer(-1, b, id); }, tick: function () { tick(); }, T: function () { return T; }, keys: function () { return lqKeys().map(function (o) { return o.k; }).concat(LIB.map(function (q) { return "lib:" + q.id; })).filter(function (k, i, a) { return a.indexOf(k) === i; }); }, info: misInfo, run: function (k) { var a = k.split(":"); if (a[0] === "card") { var x = misInfo0(k); return x ? runSecs(plan[x.i]) : 0; } var b = misMoves(k); return b ? runSecs(b, a[0] === "lib" ? a[1] : "__" + a[0]) : 0; }, lib: function () { return LIB.map(function (p) { return { id: p.id, mins: libMins(p) }; }); }, cb: function (f, m) { var c = cbData(); c.focus = f; c.mins = m; var b = cbBuild(); return [b.moves.length, Math.round(runSecs(b, "__custom") / 6) / 10]; }, cards: function () { if (!plan || !plan.length) plan = buildPlan(); return plan.map(function (b) { return [b.name, runMins(b), runSecs(b), b.moves.length, b.work, b.rest]; }); } };
   if (/fctest/.test(location.hash)) window.__fcTest = { on: function (ar) { FC.on = true; FC.ar = ar || 4 / 3; $("fc").hidden = false; $("timer").classList.add("cam-on"); fcBtn(); if (T) paint(); }, feed: function (P) { fcProcess(P); }, state: function () { return { m: FC.m, form: fcData(), msg: $("fcMsg").textContent }; }, step: function (name) { T.steps[T.s] = Object.assign({}, T.steps[T.s], { name: name, rest: false }); FC.m = null; FC.lastSay = 0; }, end: function () { fcEndMove(); }, ready: function (b) { FC.noReady = !b; }, light: function (l) { FC.lightT = Date.now(); fcLight(l); }, guide: function () { return !!FC.guide; }, view: function (P) { return fcViewOf(P); }, learn: function (why, fix) { fcLearnCheck(FC.m, why, fix); }, lrn: function () { return LRN && { phase: LRN.phase, i: LRN.i, need: LRN.need, n: LRN.steps.length }; }, rec: function () { return CREC.segs.map(function (c) { return { move: c.move, n: c.frames.length, res: c.res }; }); }, recFile: function () { return crecFile(); } };
 
   // ---------- toast + confetti ----------

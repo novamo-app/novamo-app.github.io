@@ -25,6 +25,14 @@ const { chromium, serve, open, state } = require('./lib'), { store } = require('
     await p.locator('#tQuit').click(); await p.waitForTimeout(400); if (await p.locator('#timer').isVisible()) await p.locator('button:text-matches("quit|stop|yes|leave", "i")').filter({ visible: true }).first().click();
     check(await until(async () => await gain(p) < 0.002, 6000), 'stops when the workout ends'); check(!p.errs.length, 'no page errors ' + p.errs.join(' ;; ')); console.log(out.join('\n')); await p.context().close();
   }));
+  console.log('the right music'); const src = require('fs').readFileSync(require('path').join(process.argv[2], 'index.html'), 'utf8'), songs = eval('[' + src.split('var MU_SONGS = [')[1].split('\n').slice(1).join('\n').split('];')[0] + ']');
+  for (const x of songs) if (!require('fs').existsSync(require('path').join(process.argv[2], 'music', x[0] + '.mp3'))) check(false, 'missing file ' + x[0]);
+  const c = await open(br, srv.url, 'phone', store('member')); await c.evaluate(() => { location.hash = 'mintest'; }); await c.reload(); await c.waitForTimeout(700); const want = { cardio: 'fast', groove: 'dance', gyma: 'strong', gymb: 'strong', core: 'strong', arms: 'strong', sore: 'calm', afterstretch: 'calm' };
+  for (const id in want) { const m = await c.evaluate(i => window.__minTest.mood(i), id); check(m === want[id], id + ' gets ' + want[id] + ' music (' + m + ')'); }
+  console.log('  others: ' + JSON.stringify(await c.evaluate(() => Object.fromEntries(['bedroom', 'park', 'gym', 'posture', 'styles', 'fun', 'classic'].map(i => [i, window.__minTest.mood(i)])))));
+  await start(c); const moodNow = async () => { const n = await c.locator('#tSongN').textContent(); return (songs.find(x => x[1] === n) || [])[2]; }; check(await until(async () => await moodNow(), 6000), 'first song: ' + await moodNow());
+  for (let i = 0; i < 80 && !/^cool/i.test(await c.locator('#tPhase').textContent()); i++) await c.locator('#tSkip').evaluate(b => b.click());
+  check(await until(async () => await moodNow() === 'calm', 8000), 'calm music for the cool-down'); await c.context().close();
   console.log('no internet for the songs'); const q = await open(br, srv.url, 'phone', store('member')); await q.route('**/music/*.mp3', r => r.abort()); await start(q); const n = await q.locator('#tNum').textContent(); await q.waitForTimeout(2500);
   check(await q.locator('#tNum').textContent() !== n, 'the workout runs without music'); check(await q.locator('#tSong').isHidden(), 'no empty song line'); check(!q.errs.length, 'no page errors');
   await br.close(); srv.close(); console.log(bad ? bad + ' problems' : 'all good'); process.exit(bad ? 1 : 0);
