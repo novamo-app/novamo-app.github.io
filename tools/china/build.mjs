@@ -60,7 +60,7 @@ if (problems.length) { console.error("The China copy was NOT built:\n- " + probl
 fs.rmSync(path.join(here, "dist"), { recursive: true, force: true });
 put(path.join(out, "index.html"), html); put(path.join(out, "privacy.html"), privacy);
 put(path.join(out, "robots.txt"), "User-agent: *\nAllow: /\n");
-for (const f of ["favicon.svg", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png", "answers.json", "coach-plan.json", "story", "voice", "lang"]) if (fs.existsSync(path.join(root, f))) fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true });
+for (const f of ["favicon.svg", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png", "answers.json", "coach-plan.json", "story", "voice", "lang", "games"]) if (fs.existsSync(path.join(root, f))) fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true });
 
 // languages: only LANGS + English. The word lists look sentences up by their exact text, so our web address changes there too.
 if (fs.existsSync(lang)) {

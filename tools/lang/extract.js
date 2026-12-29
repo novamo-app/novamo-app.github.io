@@ -31,6 +31,8 @@ function walk(n,par){ if(!n||typeof n!='object')return; if(Array.isArray(n)){n.f
  if(n.type=='MemberExpression'){walk(n.object,n);if(n.computed&&n.property.type!='Literal')walk(n.property,n);return}
  for(const k in n)if(k!='loc'&&k!='type')walk(n[k],n)}
 while(m=re.exec(s)){if(m[1]!='script'||m[3].length<50)continue;base=s.slice(0,m.index).split('\n').length;walk(a.parse(m[3],{ecmaVersion:2022,locations:true}))}
+// the games (games/*.js) are loaded on their own
+for(const g of fs.readdirSync(path.join(__dirname,'../../games'))){base=1;walk(a.parse(fs.readFileSync(path.join(__dirname,'../../games',g),'utf8'),{ecmaVersion:2022,locations:true}))}
 vis(html,0,false);
 
 const junk = (k, t) => /^[a-z][a-z0-9]*([A-Z][a-z0-9]*)+$|^[a-z0-9]+([-_.][a-z0-9]+)+$|^[\w-]+=|^\W*(px|rgba|var\()|^(viewBox|stroke|fill|width|x1|cx)/.test(k) || /^#[0-9A-F]{3,8}$/i.test(k) || t !== 'html' && /^[a-z]{2,14}$/.test(k)

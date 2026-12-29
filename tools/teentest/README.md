@@ -35,4 +35,6 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `node tools/teentest/askworkout.js .` "give me a 1 hour workout" in Ask gives a real workout with a Start button (English, Chinese, Malay); questions about workouts still go to the AI
 - `node tools/coachcheck/run.js .` every workout the app can make against the coach rulebook (see tools/coachcheck/README.md)
 
+- `node tools/gametest/play.js .` plays the game Nova Run with a made-up body in front of a pretend camera (add `0` to `7` for one part only)
+
 A script ends with "all good" or lists what is wrong. Screenshots go to `/tmp/tt`. When a feature moves, add its new way to `paths.json`.
