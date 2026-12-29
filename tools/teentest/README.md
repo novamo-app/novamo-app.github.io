@@ -20,6 +20,10 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `foodlog.js .` typed meals, plate photo with a pretend server, no internet, food worries
 - `plate.js . <server file>` plate photo: messy and cut-off AI answers through the real server code, then the result in the app, numbers hidden or not
 - `live.js <server address> <photo.jpg>` the LIVE server with the real AI; run only after a new paste (uses a little of the free daily AI)
+- `pick.js .` "Pick a workout" (every body part, time and level) and "What this did for you" after a workout
+- `outside.js`: "Walk or run with me": every coached walk and run from start to end (what the coach says and when), pause, reload, a sleeping phone, sore knees, pain, voice off.
+- `medals.js .` private medals: earned for quiet wins, one note on Home, never in what friends see
+- `break.js .` "I need a break": time off, the streak waits, nothing nags, coming back early or on time
 - `day1.js .`: that new teen's first day through the coach button (check in, workout, water, bedtime), then the next morning. Run `newvisitor.js` first.
 - `node tools/teentest/progress.js .` weeks of saved progress, 9 days off, a Streak Saver day and a first day; checks that streaks, minutes and settings survive
 - `node tools/teentest/workout.js .` a whole workout with a fast clock, and one that is quit
@@ -37,5 +41,8 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `node tools/teentest/better.js .` "What got better" must match the saved days and never mention weight
 
 - `node tools/teentest/ask.js .` what happens to 43 things teens type in Ask: the app acts, the AI answers, or a help card opens
+
+- `node tools/teentest/askworkout.js .` "give me a 1 hour workout" in Ask gives a real workout with a Start button (English, Chinese, Malay); questions about workouts still go to the AI
+- `node tools/coachcheck/run.js .` every workout the app can make against the coach rulebook (see tools/coachcheck/README.md)
 
 A script ends with "all good" or lists what is wrong. Screenshots go to `/tmp/tt`. When a feature moves, add its new way to `paths.json`.

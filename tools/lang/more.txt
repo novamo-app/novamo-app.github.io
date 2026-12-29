@@ -549,3 +549,5 @@ White rice
 {} slices
 about a palm
 about a fist
+One kilometre done.
+{} kilometres done.

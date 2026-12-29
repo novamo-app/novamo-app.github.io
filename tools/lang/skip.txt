@@ -594,3 +594,24 @@ story/s3/img/{}
 One girl. One phone.
 One year.
 dfgo:{}
+English
+800 {}px Inter, system-ui, sans-serif
+700 40px Inter, system-ui, sans-serif
+image/png
+brk:help
+brk:end
+brk:{}
+rngo:{}
+backleg calves
+chest shoulders
+core back
+shoulders back
+core backleg
+backleg calves shoulders
+upper back
+home living garden park gym school court beach street treadmill
+nvc-t w nvwk
+forty five
+tiga puluh
+(\d+(?:\.\d+)?|{})[ -]?(?:个|個)?(半)?[ -]?(?:hours?|hrs?|h|小时|小時|钟头|鐘頭|jam)(?![a-z])( and a half)?
+(\d+|{})[ -]?(?:minutes?|mins?|m|分钟|分鐘|minit)(?![a-z])

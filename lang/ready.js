@@ -1,3 +1,3 @@
 /* Languages people can pick (number = version of its word list, raise it when the list changes) and the ones chosen by the browser's language on a first visit. */
-window.__nvReady = {"zh":44,"zh-hant":43,"es":23,"pt":18,"ja":25,"ko":16,"fr":15,"de":13,"id":13,"ms":12,"th":12,"hi":11,"ar":10};
+window.__nvReady = {"zh":51,"zh-hant":50,"es":30,"pt":25,"ja":32,"ko":23,"fr":22,"de":20,"id":20,"ms":19,"th":19,"hi":18,"ar":17};
 window.__nvAuto = [];
