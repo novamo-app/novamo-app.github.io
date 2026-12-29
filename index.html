@@ -16729,10 +16729,15 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function nvfScanDone(r) {
     var o = document.getElementById("nvfScan"); if (!o) return;
     clearInterval(o._t); o.classList.add("done");
-    var st = o.querySelector(".nvfs-st"); if (st) st.innerHTML = '<span class="nvfs-ok">✓</span> ' + esc(String((r.items && r.items.length) || 1)) + ' foods found';
+    var nf = (r.items && r.items.length) || 1, st = o.querySelector(".nvfs-st"); if (st) st.innerHTML = '<span class="nvfs-ok">✓</span> <span>' + nf + '</span> <span>' + (nf === 1 ? "food found" : "foods found") + '</span>';
     var box = o.querySelector(".nvfs-res"); box.innerHTML = nvfBreak(r);
     box.querySelectorAll(".nvfb-i, .nvfb-b, .nvfb-bal ~ *").forEach(function (el, k) { el.style.animationDelay = (150 + k * 220) + "ms"; el.classList.add("nvfs-pop"); });
-    var x = o.querySelector(".nvfs-x"); x.textContent = "Save it to a meal"; x.classList.remove("gh");
+    // Save straight from here: each meal button closes the scan and taps the same button on the food card.
+    var row = document.createElement("div"); row.className = "nvfs-meals";
+    row.innerHTML = '<p class="nvfs-q">Save it to which meal?</p><div class="nvc-row">' + NVF_MEALS.map(function (m) { return '<button type="button" class="nvc-btn" data-nvfs-m="' + m + '">' + esc(nvfName(m)) + '</button>'; }).join("") + '</div>';
+    box.parentNode.insertBefore(row, box.nextSibling);
+    row.addEventListener("click", function (e) { var b = e.target.closest("[data-nvfs-m]"); if (!b) return; var m = b.getAttribute("data-nvfs-m"); nvfScanEnd(true); var t = document.querySelector('#nvc [data-nvc-do="fres-' + m + '"]'); if (t) t.click(); });
+    var x = o.querySelector(".nvfs-x"); x.textContent = "Close";
   }
   function nvfScanEnd(now) {
     var o = document.getElementById("nvfScan"); if (!o) return; clearInterval(o._t);
@@ -16784,7 +16789,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       a = '<div class="nvg-row">' + nvpcChip("food", "y", "Yes", c.food === true) + nvpcChip("food", "n", "Not yet", c.food === false) + '</div>';
       if (dn.food) a += '<p class="nvpc-q2">Any sweet treats today?</p><div class="nvg-row">' + [0, 1, 2, 3].map(function (i) { return nvpcChip("sugar", i, i === 3 ? "3+" : String(i), c.sugar === i); }).join("") + '</div>';
       if (dn.food) say = c.food ? "Nice choice. Your body notices." : "That's okay. Here's an easy idea below.";
-      if (typeof c.sugar === "number") say += " " + (c.sugar === 0 ? "No treats, great." : c.sugar === 1 ? "One treat. Enjoy it, no guilt." : "Treats are part of life. Water with the next one helps.");
+      if (typeof c.sugar === "number") say += " " + (c.sugar === 0 ? "Got it, no treats so far." : c.sugar === 1 ? "One treat. Enjoy it, no guilt." : "Treats are part of life. Water with the next one helps.");
     } else if (k === "calm") {
       q = (nm ? nm + ", how" : "How") + " are you feeling right now?";
       a = '<div class="nvg-row">' + MOODS.map(function (m) { return nvpcChip("mood", m[0], m[1], c.mood === m[0]); }).join("") + '</div>';
@@ -18216,6 +18221,40 @@ html body.nvf #nvc #nvcGoal { background: #fff !important; color: #111214 !impor
   go();
 })();
 </script>
+<script id="nvReadJs">
+/* 12-29 Yvonne's mum: "some words are too thin and too grey, I can't read them: make them bold and darker". Every visible word in the app is checked:
+   thin text becomes at least medium (small text semi-bold), tiny text grows to 12.5px, and words with weak contrast become near-black on light
+   backgrounds or near-white on dark ones. Bright accent colours (lime, pink) are kept. Runs again whenever the screen changes. */
+(function () {
+  function rgb(c) { var m = (c || "").match(/[\d.]+/g); return m ? { r: +m[0], g: +m[1], b: +m[2], a: m[3] === undefined ? 1 : +m[3] } : null; }
+  function lum(c) { function f(v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); } return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); }
+  function bgOf(el) { for (var e = el; e && e !== document.documentElement; e = e.parentElement) { var cs = getComputedStyle(e), k = rgb(cs.backgroundColor); if (k && k.a > .55) return k; var bi = cs.backgroundImage; if (bi && bi !== "none" && e !== document.body) { var g = rgb((bi.match(/rgba?\([^)]*\)/) || [""])[0]); if (g && g.a > .5) return g; if (/url\(/.test(bi)) return { r: 30, g: 30, b: 34 }; } } return document.body.classList.contains("nvf") ? { r: 17, g: 18, b: 20 } : { r: 255, g: 255, b: 255 }; }
+  var busy = 0;
+  function fix() {
+    busy = 0;
+    var all = document.body.getElementsByTagName("*");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i]; if (el.dataset.nvrd || /^(SCRIPT|STYLE|SVG|PATH|svg|path|IMG|VIDEO|CANVAS|OPTION)$/.test(el.tagName)) continue;
+      var txt = false; for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) { txt = true; break; }
+      if (!txt || !el.offsetParent && getComputedStyle(el).position !== "fixed") continue;
+      el.dataset.nvrd = "1";
+      var cs = getComputedStyle(el), w = +cs.fontWeight || 400, fs = parseFloat(cs.fontSize) || 16;
+      if (fs > 0 && fs < 12.5 && !el.closest(".nvls-dl")) el.style.fontSize = "12.5px";
+      if (w < 500) el.style.fontWeight = fs < 14.5 ? "600" : "500";
+      var fg = rgb(cs.color); if (!fg) continue;
+      var sat = Math.max(fg.r, fg.g, fg.b) - Math.min(fg.r, fg.g, fg.b); if (sat > 90 && fg.a > .9) continue;
+      if (el.closest("#nvcRing .nvc-node em, .nvfs-ph, .streak-big .core-mid, [data-nvrd-skip]")) continue;
+      var bg = bgOf(el); if (!bg) continue;
+      var a = lum(fg), b = lum(bg), ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05) * (fg.a < 1 ? fg.a : 1);
+      if (ratio < 7) el.style.setProperty("color", b > .4 ? "#1F2329" : "#F2F4F7", "important");
+    }
+  }
+  function later() { if (busy) return; busy = 1; setTimeout(function () { requestAnimationFrame(fix); }, 120); }
+  new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].type === "childList") { later(); return; } }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", later); else later();
+  addEventListener("load", later);
+})();
+</script>
 <style id="nvEnergy">
 /* 12-26 Yvonne: "Energy" look from her W Shanghai photos: neon orange + red glass with LIME kept for buttons and the brand, bold sporty type, makes you want to move */
 body.nvf { --nk: #121212; --en1: #FF8A00; --en2: #FF2D55; --eng: linear-gradient(120deg, #FFB000 0%, #FF6A13 45%, #FF2D55 100%); }
@@ -18431,6 +18470,10 @@ body.nvf #nvc .nvls-dots { display: inline-flex; gap: 4px; margin-right: 8px; ve
 body.nvf #nvc .nvls-dots b { width: 10px; height: 10px; border-radius: 50%; background: #D9DCE2; box-shadow: inset 0 0 0 1.5px #111214; }
 body.nvf #nvc .nvls-dots b.on { background: #FF2E93; }
 body.nvf #nvc .nvls-dl { font-size: 0 !important; letter-spacing: 0; } body.nvf #nvc .nvls-dl .nvls-dots { font-size: 12px; } body.nvf #nvc .nvls-dl .nvc-tag { font-size: 11px; }
+.nvfs-meals { background: rgba(255,255,255,.94); color: #16181D; border-radius: 18px; padding: 12px 14px 14px; box-shadow: 0 0 0 2px #111214, 6px 6px 0 0 #D4FF3A; animation: nvfsP .45s .6s cubic-bezier(.2,.9,.25,1.2) both; }
+.nvfs-q { margin: 0 0 8px; font-weight: 800; }
+.nvfs-meals .nvc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nvfs-meals .nvc-btn { min-height: 48px; justify-content: center; }
 /* 12-29 plate scan (nvfScan) */
 .nvfs { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: start center; overflow-y: auto; padding: max(18px, env(safe-area-inset-top)) 16px 24px; background: rgba(8,9,11,.72); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); opacity: 0; transition: opacity .25s; color: #fff; }
 .nvfs.on { opacity: 1; }
@@ -18459,5 +18502,21 @@ body.nvf #nvc .nvls-dl { font-size: 0 !important; letter-spacing: 0; } body.nvf 
 @keyframes nvfsD { to { transform: scale(.6); opacity: .6; } }
 @keyframes nvfsP { to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .nvfs-ph { transition: none; transform: none; } .nvfs-line, .nvfs-grid, .nvfs-c, .nvfs-dot { animation: none; } .nvfs-line { top: 45%; } .nvfs-pop { animation: none; opacity: 1; transform: none; } }
+
+/* 12-29 Yvonne: the white boxes (Your week, Your progress...) become glass too */
+body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #homeDash, #vShop, #vMins, #vCoach, #vSleep, #vCalm, #vWater, #main) .card:not(.nvc-t), body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #homeDash, #vShop, #vMins, #vCoach, #vSleep, #vCalm, #vWater, #main) .dst, body.nvf main .card:not(.nvc-t) {
+  background: linear-gradient(160deg, rgba(58,62,72,.66), rgba(22,24,29,.7)) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid rgba(255,255,255,.26) !important; color: #F2F4F7 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(212,255,58,.08), 6px 6px 0 0 rgba(255,46,147,.85) !important;
+  position: relative;
+}
+body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #homeDash, #vShop, #vMins, #vCoach, #vSleep, #vCalm, #vWater, #main) .card:not(.nvc-t)::after, body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #homeDash, #vShop, #vMins, #vCoach, #vSleep, #vCalm, #vWater, #main) .dst::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(125deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 38%); }
+body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #homeDash, #vShop, #vMins, #vCoach, #vSleep, #vCalm, #vWater, #main) .card:not(.nvc-t) :is(h2, h3, b, strong, .big, .num) { color: #FFFFFF !important; }
+body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #homeDash, #vShop, #vMins, #vCoach, #vSleep, #vCalm, #vWater, #main) .card:not(.nvc-t) :is(input, select, textarea) { background: rgba(255,255,255,.92); color: #16181D; }
+body.nvf :is(#dstats .dst, #lgCard) :is(i, svg, svg *) { color: #D4FF3A !important; stroke: #D4FF3A !important; }
+body.nvf #vToday .streak-big .core-mid :is(.num, small) { color: #16181D !important; }
+body.nvf :is(#vMe, #vToday) .card :is(.week i, .week span, .wk-d) { color: #F2F4F7; }
 </style>
 </body></html>
