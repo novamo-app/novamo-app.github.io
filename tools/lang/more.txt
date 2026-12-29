@@ -551,3 +551,16 @@ about a palm
 about a fist
 One kilometre done.
 {} kilometres done.
+twice
+{} moves, and we do them {}.
+{} moves, and we do them twice.
+{} moves, and we do them three times.
+{} moves, and we do them four times.
+{} moves, and we do them five times.
+{} moves.
+{} move.
+It takes about {} minutes.
+{} cup of water
+{} cups of water
+{}: {} of 7 nights.
+{}: {} of 7 days.
