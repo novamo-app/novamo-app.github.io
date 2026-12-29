@@ -25,6 +25,7 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `node tools/teentest/care-test.js .` serious sentences that must open a help card, and ordinary ones that must not (`care.js` is a wider check the app can use)
 
 - `node tools/teentest/bodygoal.js .` body goals of slim and bigger teens: no weight-loss plan for a slim teen, never under 1,800 kcal
+- `node tools/teentest/goalreach.js .` "will I reach it?": weeks of weigh-ins (on track, slow, flat, too fast, reached, food worry), goals set by hand, the strength goal and the daily goal line
 - `node tools/teentest/welcome.js .` scrolls the welcome page to the end, and checks that a 12-year-old is stopped
 
 - `node tools/teentest/daytimes.js . checked` what the coach says at 9 times of the day (also `member` = not checked in yet, `back` = after days off)
