@@ -17807,6 +17807,35 @@ body.nvf #nvc .nvpk-c.on { background: #D4FF3A !important; box-shadow: inset 0 0
 .nvmd-r { display: flex; gap: 10px; } .nvmd-r svg { width: 56px; height: auto; }
 @media (max-width: 899px) { #nvc.zoomed .nvmd-n { display: none; } }
 </style>
+<script id="nvLessJs">
+/* 12-29 Yvonne: "too many words, I don't want to read all those, keep the same meaning". Long explanations in the coach's cards fold to one line with a "more" arrow: tap the line to read it all (nothing is removed).
+   Safety and help words (parent, doctor, pain, hurt, stop, helpline...) and questions are never folded. "3 of 5 parts checked in" also shows as 5 dots. */
+(function () {
+  var SAFE = /parent|doctor|adult|helpline|hurt|pain|stop|emergency|nurse|911|999|112|serious|dizzy|chest|faint|trust|家长|医生|疼|停/i;
+  function words(t) { return (t.match(/\S+/g) || []).length; }
+  function tag(root) {
+    root.querySelectorAll(".nvc-t p, .nvc-t .nvc-list li, .nvc-t .nvo-row > span, .nvf-fuel *, .nvdf-l li > *").forEach(function (el) {
+      if (el.classList.contains("nvls") || el.classList.contains("nvls-no")) return;
+      if (el.closest(".nvpc-q, .nvc-chat, .nvc-msgs, form, .nvc-t.dark, .nvc-t.lime, .nvc-fold") || el.querySelector("button, a, input")) return;
+      var t = el.textContent || "";
+      if (words(t) < 8 || SAFE.test(t) || el.children.length > 1 || (el.firstElementChild && !/^(B|I|EM|STRONG|SMALL|SPAN|MARK)$/.test(el.firstElementChild.tagName))) return;
+      el.classList.add("nvls");
+      requestAnimationFrame(function () { if (el.scrollHeight <= el.clientHeight + 2) { el.classList.remove("nvls"); el.classList.add("nvls-no"); return; } el.setAttribute("tabindex", "0"); el.setAttribute("role", "button"); el.setAttribute("aria-expanded", "false"); });
+    });
+    root.querySelectorAll(".nvc-t > .lab").forEach(function (el) {
+      if (el.dataset.nvdots) return; var m = /^(\d) of (\d) parts? checked in/i.exec((el.textContent || "").trim()); if (!m) return; el.dataset.nvdots = "1";
+      var d = document.createElement("span"); d.className = "nvls-dots"; d.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < +m[2]; i++) { var b = document.createElement("b"); if (i < +m[1]) b.className = "on"; d.appendChild(b); }
+      el.insertBefore(d, el.firstChild); el.classList.add("nvls-dl");
+    });
+  }
+  function flip(el) { var o = el.classList.toggle("open"); el.setAttribute("aria-expanded", o ? "true" : "false"); }
+  document.addEventListener("click", function (e) { var el = e.target.closest && e.target.closest(".nvls"); if (el) flip(el); });
+  document.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("nvls")) { e.preventDefault(); flip(e.target); } });
+  function go() { var n = document.getElementById("nvc"); if (!n) return setTimeout(go, 400); tag(n); new MutationObserver(function () { tag(n); }).observe(n, { childList: true, subtree: true }); }
+  go();
+})();
+</script>
 <style id="nvEnergy">
 /* 12-26 Yvonne: "Energy" look from her W Shanghai photos: neon orange + red glass with LIME kept for buttons and the brand, bold sporty type, makes you want to move */
 body.nvf { --nk: #121212; --en1: #FF8A00; --en2: #FF2D55; --eng: linear-gradient(120deg, #FFB000 0%, #FF6A13 45%, #FF2D55 100%); }
@@ -18012,5 +18041,15 @@ body.nvf #nvc .nvc-hchat { background: rgba(255,255,255,.85) !important; box-sha
 body.nvf #nvc :is(.nvc-mode, .nvc-re) { background: rgba(255,255,255,.14) !important; border-color: rgba(255,255,255,.35) !important; }
 body.nvf #nvc .nvc-back { background: rgba(255,255,255,.88) !important; }
 body.nvf #nvc .nvc-core { background: radial-gradient(circle at 35% 25%, rgba(255,255,255,.22), rgba(20,21,25,.55) 70%) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+/* 12-29 fewer words: folded explanations (see nvLessJs) */
+body.nvf #nvc .nvls { padding-bottom: 0 !important; margin-bottom: 6px; display: -webkit-box !important; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden !important; cursor: pointer; position: relative; padding-right: 22px; }
+body.nvf #nvc .nvls::after { content: ""; position: absolute; right: 2px; top: .35em; width: 8px; height: 8px; border-right: 2.5px solid #FF2E93; border-bottom: 2.5px solid #FF2E93; transform: rotate(45deg); transition: transform .2s; }
+body.nvf #nvc .nvls.open { -webkit-line-clamp: unset; display: block !important; }
+body.nvf #nvc .nvls.open::after { transform: rotate(-135deg); top: .6em; }
+body.nvf #nvc .nvls:focus-visible { outline: 2px solid #FF2E93; outline-offset: 2px; border-radius: 4px; }
+body.nvf #nvc .nvls-dots { display: inline-flex; gap: 4px; margin-right: 8px; vertical-align: middle; }
+body.nvf #nvc .nvls-dots b { width: 10px; height: 10px; border-radius: 50%; background: #D9DCE2; box-shadow: inset 0 0 0 1.5px #111214; }
+body.nvf #nvc .nvls-dots b.on { background: #FF2E93; }
+body.nvf #nvc .nvls-dl { font-size: 0 !important; letter-spacing: 0; } body.nvf #nvc .nvls-dl .nvls-dots { font-size: 12px; } body.nvf #nvc .nvls-dl .nvc-tag { font-size: 11px; }
 </style>
 </body></html>
