@@ -8234,5 +8234,17 @@ __nvD({
 "Want something else?":"تريد شيئًا آخر؟",
 "Pick a body part, a time and how hard.":"اختر جزءًا من الجسم والوقت ومستوى الصعوبة.",
 "Pick a workout":"اختر تمرينًا",
-"Stand up for this one.":"قف لأداء هذه الحركة."
+"Stand up for this one.":"قف لأداء هذه الحركة.",
+"for your {}: {}{}":"لـ {}: {}{}",
+"{}Next: {}{}":"{}التالي: {}{}",
+"Drink some water.":"اشرب بعض الماء.",
+"You're sick today, so rest comes first. Ask me again when you feel better.":"أنت مريض اليوم، لذا الراحة أولًا. اسألني مرة أخرى عندما تشعر بتحسن.",
+"{}Your workout is ready: about {} minutes. Tap Start and I'll take you through every move.":"{}تمرينك جاهز: حوالي {} دقيقة. اضغط على ابدأ وسأرشدك في كل حركة.",
+"20 minutes of stretching is plenty.":"20 دقيقة من الإطالة كافية تمامًا.",
+"One hour is plenty for one workout.":"ساعة واحدة كافية تمامًا لتمرين واحد.",
+"On the floor":"على الأرض",
+"See the moves":"عرض الحركات",
+"Let's go. Here's your workout.":"هيا بنا. هذا هو تمرينك.",
+"Random 7-minute workout":"تمرين عشوائي لمدة 7 دقائق",
+"On your feet":"وقوفًا"
 });

@@ -8237,5 +8237,17 @@ __nvD({
 "Want something else?":"कुछ और चाहिए?",
 "Pick a body part, a time and how hard.":"शरीर का हिस्सा, समय और मुश्किल का स्तर चुनो।",
 "Pick a workout":"वर्कआउट चुनो",
-"Stand up for this one.":"इस मूव के लिए खड़े हो जाओ।"
+"Stand up for this one.":"इस मूव के लिए खड़े हो जाओ।",
+"for your {}: {}{}":"तुम्हारे लिए, {}: {}{}",
+"{}Next: {}{}":"{}आगे: {}{}",
+"Drink some water.":"थोड़ा पानी पियो।",
+"You're sick today, so rest comes first. Ask me again when you feel better.":"आज तुम्हारी तबीयत ठीक नहीं है, इसलिए पहले आराम। बेहतर लगे तो मुझसे फिर पूछना।",
+"{}Your workout is ready: about {} minutes. Tap Start and I'll take you through every move.":"{}तुम्हारा वर्कआउट तैयार है: लगभग {} मिनट। “शुरू” दबाओ और हर मूव में मैं साथ हूँ।",
+"20 minutes of stretching is plenty.":"20 मिनट की स्ट्रेचिंग काफ़ी है।",
+"One hour is plenty for one workout.":"एक वर्कआउट के लिए एक घंटा काफ़ी है।",
+"On the floor":"ज़मीन पर",
+"See the moves":"मूव्स देखो",
+"Let's go. Here's your workout.":"चलो शुरू करें। यह रहा तुम्हारा वर्कआउट।",
+"Random 7-minute workout":"7 मिनट का रैंडम वर्कआउट",
+"On your feet":"खड़े होकर"
 });

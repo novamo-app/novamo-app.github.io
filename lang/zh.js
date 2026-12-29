@@ -8257,5 +8257,17 @@ __nvD({
 "Want something else?":"想换别的？",
 "Pick a body part, a time and how hard.":"选身体部位、时间和难度。",
 "Pick a workout":"选一个训练",
-"Stand up for this one.":"这个动作要站起来做。"
+"Stand up for this one.":"这个动作要站起来做。",
+"for your {}: {}{}":"针对{}：{}{}",
+"{}Next: {}{}":"{}下一个：{}{}",
+"Drink some water.":"喝点水吧。",
+"You're sick today, so rest comes first. Ask me again when you feel better.":"你今天生病了，先好好休息。等你好一点再来问我。",
+"{}Your workout is ready: about {} minutes. Tap Start and I'll take you through every move.":"{}你的训练准备好了：大约 {} 分钟。点“开始”，每个动作我都会带你做。",
+"20 minutes of stretching is plenty.":"拉伸 20 分钟就够了。",
+"One hour is plenty for one workout.":"一次训练一小时就够了。",
+"On the floor":"地面动作",
+"See the moves":"看看有哪些动作",
+"Let's go. Here's your workout.":"出发吧，这是你的训练。",
+"Random 7-minute workout":"随机 7 分钟训练",
+"On your feet":"站着做的动作"
 });
