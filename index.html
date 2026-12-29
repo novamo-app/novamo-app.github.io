@@ -5619,7 +5619,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // COUNTDOWN SYNC (2026-12-06, Yvonne): every 3-2-1-Go shows the number, beeps and speaks ONE short word in the SAME tick.
   // Old speech is cancelled first and nothing waits for speech to end, so the voice can never fall behind the numbers.
   function cdWord(w) {
-    if (!coachOn()) return;
+    if (!coachOn()) return; SAY_LONG = SAY_END = 0;
     if (vcMode() && vcCd(w)) return; // COACH VOICE CLIPS
     try { var sp = window.speechSynthesis; if (!sp) return; sp.cancel(); var u = new SpeechSynthesisUtterance(w); if (VOICE) u.voice = VOICE; u.lang = (VOICE && VOICE.lang) || "en-US"; u.rate = 1.1; u.volume = 0.9; sp.speak(u); } catch (e) {}
   }
@@ -5687,10 +5687,19 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     vcGet(id).then(function (b) { if (g !== VC.gen) return; var s2 = c.createBufferSource(); s2.buffer = b; s2.connect(c.destination); VC.src = s2; s2.start(0); }).catch(function () {});
     return true;
   }
+  // TWO VOICES (2026-12-29, Yvonne: the recorded voice keeps cutting off the phone voice). Everything now goes through ONE queue,
+  // so a recorded clip waits for the phone voice to finish and the other way round. A long explanation is "protected": a short
+  // line (praise, a quick tip) that comes while it is still being said is left out instead of cutting it off.
+  var SAY_LONG = 0, SAY_END = 0;
+  function sayMs(t) { t = String(t); var cjk = (t.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g) || []).length; return 900 + (cjk ? cjk * 260 : t.split(/\s+/).length * 430); }
   function say(t, cut) {
     if (!coachOn()) return;
     if (window.__nvL) t = window.__nvL.say(String(t)); // other languages: translated piece by piece, never read out in English
-    if (vcMode() && vcSay(t, cut)) return; // COACH VOICE CLIPS
+    var now = Date.now(), short = String(t).length < 50;
+    if (short && now < SAY_LONG) { if (cut) return; } // don't talk over (or cut off) an explanation with a short line
+    SAY_END = (cut ? now : Math.max(now, SAY_END)) + sayMs(t);
+    if (!short) SAY_LONG = SAY_END; else if (cut) SAY_LONG = 0;
+    if (vcMode()) { if (!vcSay(t, cut)) { if (cut) vcStop(); (String(t).match(/[^.!?]+[.!?]*/g) || []).forEach(function (x) { if (x.trim()) VC.q.push({ tts: x }); }); vcNext(); } return; } // COACH VOICE CLIPS, phone voice in the same queue
     if (cut) vcStop();
     try {
       var sp = window.speechSynthesis; if (!sp) return;
@@ -6063,6 +6072,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     $("timer").hidden = false; $("tPause").textContent = "Pause"; soundBtn(); audioWake();
     say((steps.intro ? steps.intro + " " : "") + (gear ? (gear.knee ? "Before we start, grab a yoga mat or a folded towel, so your knees don't hurt. " : "Before we start, grab a yoga mat or a towel for the floor moves. ") : "") + "Okay, let's get started! First up, " + spokenName((steps[1] || b.moves[0]).name) + ". You've got this.", true);
     try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { T && (T.lock = l); }).catch(function () {}); } catch (e) {}
+    if (SAY_END > Date.now()) { var need0 = Math.ceil((SAY_END - Date.now()) / 1000) + 4; if (T.left < need0) T.left = steps[0].secs = Math.min(45, need0); }
     fcStart(); paint(); T.iv = setInterval(tick, 1000);
   }
   function paint() {
@@ -6383,6 +6393,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       st.tip = ph + " " + st.tip; say(ph);
     }
     if (st.rest && kneeNext) { if (st.tip.indexOf("under your knees") < 0) st.tip += ". Put your mat or towel under your knees."; say("Put your mat or towel under your knees."); }
+    // 2026-12-29: the 3-2-1 used to cut off the explanation. The rest now lasts until the talk is done, then 3-2-1 (max 45 s).
+    if (st.rest && T.steps[T.s + 1] && SAY_END > Date.now()) { var need = Math.ceil((SAY_END - Date.now()) / 1000) + 5; if (T.left < need) T.left = st.secs = Math.min(45, need); }
     paint();
   }
   function stopTimer() { if (!T) return; clearTimeout(T.swT); if ($("tSwitch")) $("tSwitch").hidden = true; fcEndMove(); fcStop(); hush(); $("timer").classList.remove("cd"); clearInterval(T.iv); try { T.lock && T.lock.release(); } catch (e) {} T = null; $("timer").hidden = true; rpOpen(); }
