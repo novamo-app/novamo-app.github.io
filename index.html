@@ -6095,7 +6095,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function restSecs(a, nx, b, libId) {
     if (b.fixed || b.work >= 60 || libId === "__coach" || libId === "__surprise" || libId === "__prog") return !b.fixed && b.work > 20 && crWork(a.name) && crWork(nx.name) ? Math.max(b.rest, [15, 12, 10][lvlIx()]) : b.rest;
     var ka = moveKind(a.name), kb = moveKind(nx.name), calm = { stretch: 1, flow: 1, calm: 1, balance: 1 };
-    var t = calm[ka] && calm[kb] && !(crWork(a.name) && crWork(nx.name)) ? 6 : [15, 12, 10][lvlIx()];
+    var t = calm[ka] && calm[kb] && !(crWork(a.name) && kb !== "stretch") ? 6 : [15, 12, 10][lvlIx()];
     if (ka === "burst" && !calm[kb]) t += 5;
     if (moveFloor(a.name) !== moveFloor(nx.name)) t += 6; // time to get down to the mat, or back up
     if (KNEE_MAT[nx.name] && !moveFloor(a.name)) t += 2;
