@@ -615,3 +615,5 @@ forty five
 tiga puluh
 (\d+(?:\.\d+)?|{})[ -]?(?:个|個)?(半)?[ -]?(?:hours?|hrs?|h|小时|小時|钟头|鐘頭|jam)(?![a-z])( and a half)?
 (\d+|{})[ -]?(?:minutes?|mins?|m|分钟|分鐘|minit)(?![a-z])
+move. It takes about
+moves. It takes about
