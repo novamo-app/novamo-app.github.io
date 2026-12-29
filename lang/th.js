@@ -8236,5 +8236,6 @@ __nvD({
 "Walk or run with me":"เดินหรือวิ่งไปด้วยกัน",
 "Want something else?":"อยากทำอย่างอื่นไหม",
 "Pick a body part, a time and how hard.":"เลือกส่วนของร่างกาย เวลา และความยาก",
-"Pick a workout":"เลือกเวิร์กเอาต์"
+"Pick a workout":"เลือกเวิร์กเอาต์",
+"Stand up for this one.":"ท่านี้ให้ยืนขึ้น"
 });
