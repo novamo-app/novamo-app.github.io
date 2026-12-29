@@ -560,3 +560,7 @@ twice
 {} moves.
 {} move.
 It takes about {} minutes.
+{} cup of water
+{} cups of water
+{}: {} of 7 nights.
+{}: {} of 7 days.
