@@ -16471,8 +16471,25 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var P = NVC.pk; if (P) return P; var lv = S.answers && S.answers.level, f = nvdfPart(d);
     return NVC.pk = { b: f || "full", t: d.g <= 7 ? 5 : d.g <= 12 ? 10 : d.g <= 17 ? 15 : 20, h: lv === "new" || (d.rd && d.rd.lv === "easy") ? "easy" : "normal" };
   }
+  // GET SWEATY (12-29 Yvonne likes how fast a good home HIIT video makes her sweat). Our own workout, not a copy of anyone's: all standing, no move twice,
+  // a big leg move and then a fast one, so your legs rest while your heart keeps working.
+  var NVSW_LEG = ["Squats", "Reverse lunges", "Side lunges", "Sumo squats", "Squat and reach", "Curtsy lunges", "Lunge knee drives", "Side step squats", "Split squats", "Squat to calf raise", "Pulse squats", "Prisoner squats", "Good mornings", "Standing kickbacks", "Squat hold", "Single-leg deadlift", "Calf raises", "Side leg raises"],
+    NVSW_FAST = ["Shadow boxing", "Knee strikes", "Jumping jacks", "Cross punches", "Skater steps", "Front kicks", "High knees", "Skier swings", "Seal jacks", "Hook punches", "Side shuffles", "Pop squats", "Standing cross crunch", "Fast feet", "Uppercuts", "Star jumps", "Side kicks", "Butt kicks", "Overhead punches", "Squat jumps", "Wood chops", "Cross jacks"],
+    NVSW_H = { easy: [30, 20], normal: [40, 15], hard: [50, 10] };
+  function nvswBlock(P) { // null when there are not enough different moves for this teen or this place
+    var H = NVSW_H[P.h], band = ageBand(S.answers || {}), sd = +todayKey().replace(/-/g, "") % 233280 + (P.n || 0) * 13, A = coPick(NVSW_LEG, 99, sd), B = coPick(NVSW_FAST, 99, sd + 5), L = [], seen = {}, best = null;
+    for (var i = 0; i < B.length; i++) { if (A[i]) L.push(A[i]); L.push(B[i]); }
+    L = applyNoMat(L.filter(function (m) { return MOVE_FIG[m]; }).map(function (m) { return { name: m, tip: coTip(m), fig: MOVE_FIG[m] || "jack" }; }), band)
+      .filter(function (m) { if (m.dup || seen[m.name] || crFloor(m.name) || !crWork(m.name)) return false; return seen[m.name] = 1; });
+    for (var n = 3; n <= L.length; n++) {
+      var one = coachOrder(L.slice(0, n).map(function (m) { return { name: m.name, tip: m.tip, fig: m.fig }; })), b = { work: H[0], rest: H[1], noWarm: P.t <= 5, long: P.t > 25, moves: one }, m = runMins(b, "__coach"), o = Math.abs(m - P.t);
+      if (!best || o < best.o) best = { o: o, b: b, mins: m, rounds: 1, one: one };
+    }
+    return best && best.o <= 2 ? best : null;
+  }
   function nvpkBlock(P) { // the number of moves and rounds that comes closest to the time you picked, warm-up and rests counted
-    var H = NVPK_H.filter(function (x) { return x[0] === P.h; })[0], st = P.b === "stretch", band = ageBand(S.answers || {}), pool = (st ? NVPK_S : P.b === "sweat" ? CO_SWEAT : CO_MOVES[P.b]).filter(function (m) { return MOVE_FIG[m]; });
+    var H = NVPK_H.filter(function (x) { return x[0] === P.h; })[0], st = P.b === "stretch", sw = P.b === "sweat" ? nvswBlock(P) : null, band = ageBand(S.answers || {}), pool = (st ? NVPK_S : P.b === "sweat" ? CO_SWEAT : CO_MOVES[P.b]).filter(function (m) { return MOVE_FIG[m]; });
+    if (sw) return sw;
     var L = coPick(pool, 6, +todayKey().replace(/-/g, "") % 233280 + (P.n || 0) * 13), best = null;
     for (var n = 3; n <= L.length; n++) {
       var one = applyNoMat(L.slice(0, n).map(function (m) { return { name: m, tip: coTip(m), fig: MOVE_FIG[m] || "jack" }; }), band);
@@ -16490,7 +16507,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     return '<div class="nvc-t w nvpk"><div class="lab">Body part</div><div class="nvpk-r">' + NVPK_B.map(function (x) { return ch("b", x[0], x[1]); }).join("") + '</div>' +
       '<div class="lab">How long</div><div class="nvpk-r">' + NVPK_T.map(function (x) { return ch("t", x, x + " min"); }).join("") + '</div>' +
       '<div class="lab">How hard</div><div class="nvpk-r">' + NVPK_H.map(function (x) { return ch("h", x[0], x[1]); }).join("") + '</div></div>' +
-      '<div class="nvc-t w"><div class="lab">Your workout</div><div class="name">About ' + B.mins + ' minutes</div><ul class="nvc-list">' + B.one.map(function (m) { return '<li>' + esc(m.name) + '</li>'; }).join("") + '</ul>' + (B.rounds > 1 ? '<p>' + B.rounds + ' rounds</p>' : "") + '<div class="nvc-row">' + nvcBtn("Start", "pkgo", "", "play") + nvcBtn("Other moves", "pknew", "gh") + '</div></div>';
+      '<div class="nvc-t w"><div class="lab">Your workout</div><div class="name">About ' + B.mins + ' minutes</div><ul class="nvc-list">' + B.one.map(function (m) { return '<li>' + esc(m.name) + '</li>'; }).join("") + '</ul>' + (B.rounds > 1 ? '<p>' + B.rounds + ' rounds</p>' : P.b === "sweat" ? '<p>All standing. No move twice.</p>' : "") + '<div class="nvc-row">' + nvcBtn("Start", "pkgo", "", "play") + nvcBtn("Other moves", "pknew", "gh") + '</div></div>';
   }
   // WALK OR RUN WITH ME: the coached plans above, in the Workout part. Knees, ankles or "no running" in the quiz = walks only.
   function nvrnPanel(d) {
@@ -16504,7 +16521,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       '<div class="nvc-row">' + nvcBtn("Start", "rngo:" + on, "", "play") + '</div></div>';
   }
   function nvrnTile(d) { return nvpkTile(d) ? '<div class="nvc-t w"><div class="lab">Go outside</div><p>I talk you through it: when to walk, when to jog and when to rest.</p>' + nvcBtn("Walk or run with me", "outside", "gh", "arrow") + '</div>' : ""; }
-  function nvpkTile(d) { return d.mode === "sick" || d.mode === "break" || (d.rd && d.rd.lv === "pain") ? "" : '<div class="nvc-t w"><div class="lab">Want something else?</div><p>Pick a body part, a time and how hard.</p>' + nvcBtn("Pick a workout", "pick", "gh", "arrow") + '</div>'; }
+  function nvpkTile(d) { return d.mode === "sick" || d.mode === "break" || (d.rd && d.rd.lv === "pain") ? "" : '<div class="nvc-t w"><div class="lab">Want something else?</div><p>Pick a body part, a time and how hard.</p>' + nvcBtn("Pick a workout", "pick", "gh", "arrow") + nvcBtn("Get sweaty fast", "sweaty", "gh", "arrow") + '</div>'; }
   function nvcPanel(k, d) { return NVST_K.indexOf(k) < 0 ? nvpcCard(k, d) + nvcPanel1(k, d) : nvstWrap(k, d, nvpcCard(k, d), nvcPanel1(k, d)); }
   // SIMPLE STEPS (12-26 Yvonne: "simple but easy to follow, with many stuff inside"): every part reads 1 Check in, 2 Do it now, 3 More inside, plus a tip of the day.
   var NVST_K = ["move", "food", "water", "calm", "sleep"];
@@ -16919,7 +16936,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var acc = 0; ord.forEach(function (m, i) { acc += moveSecs(m, best.b, "__coach") + H[3]; if (i && acc > 720 && i < ord.length - 3) { m.brk = 1; acc = 0; } });
     best.b.moves = ord; best.mins = runMins(best.b, "__coach"); return best;
   }
-  function nvwkBlock(P) { return nvwkAs(P, function () { return P.b !== "stretch" && P.t > 25 ? nvwkLong(P) : nvpkBlock(P); }); }
+  function nvwkBlock(P) { return nvwkAs(P, function () { return P.b !== "stretch" && P.t > 25 ? (P.b === "sweat" && P.t <= 35 && nvswBlock(P)) || nvwkLong(P) : nvpkBlock(P); }); }
   function nvwkMake(P) { // what the coach says, and the workout
     var d = {}; try { d = nvcData(); } catch (e) {}
     if (d.mode === "sick") return { t: "You're sick today, so rest comes first. Ask me again when you feel better." };
@@ -17032,6 +17049,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     else if (a === "rnvoice") { S.sound = true; save(); try { soundBtn(); audioWake(); } catch (x) {} say("Hi! I'm your coach. We'll do this together, nice and easy.", true); nvcPaint(); }
     else if (a.slice(0, 5) === "rngo:") wkpStart(a.slice(5));
     else if (a === "pick") { NVC.pk = null; nvcOpen("pick", t); }
+    else if (a === "sweaty") { NVC.pk = null; nvpkGet(nvcData()).b = "sweat"; nvcOpen("pick", t); }
     else if (a.indexOf("pk:") === 0) { var pk = a.split(":"), PK = nvpkGet(nvcData()); PK[pk[1]] = pk[1] === "t" ? +pk[2] : pk[2]; nvcPaint(); var pf = document.querySelector('#nvc [data-nvc-do="' + a + '"]'); if (pf) try { pf.focus({ preventScroll: true }); } catch (er) {} }
     else if (a === "pknew") { var PN = nvpkGet(nvcData()); PN.n = (PN.n || 0) + 1; nvcPaint(); }
     else if (a === "pkgo") { var PG = nvpkGet(nvcData()), PB = nvpkBlock(PG); CO_RUN = PG.b === "sweat" ? "sweat" : "focus"; startTimer(-1, PB.b, "__coach"); }
