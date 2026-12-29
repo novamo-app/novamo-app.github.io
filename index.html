@@ -1638,7 +1638,7 @@ nav.tabs button[aria-current="page"] { background: var(--li); color: var(--text)
 #tFig { position: relative; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle, #fff 0 55%, rgba(182,255,0,.22) 56%, transparent 72%); box-shadow: 0 0 0 2px rgba(0,213,255,.55), 0 0 40px rgba(0,213,255,.45); }
 #tFig .fig { width: 150px; height: 150px; }
 #tFig .fig .fa, #tFig .fig .fb { animation-duration: 1.3s; }
-.overlay { gap: 14px; overflow-y: auto; }
+.overlay { gap: 14px; overflow-y: auto; justify-content: safe center; } /* safe: a tall workout screen starts at its top instead of cutting it off */
 .overlay .ring { width: 150px; height: 150px; }
 .overlay .phase.rest + #tFig { box-shadow: 0 0 0 2px rgba(150,220,0,.7), 0 0 40px rgba(150,230,0,.55); }
 @media (min-width: 900px) and (min-height: 760px) { #tFig { width: 250px; height: 250px; } #tFig .fig { width: 200px; height: 200px; } .overlay .ring { width: 170px; height: 170px; } }
@@ -1655,11 +1655,17 @@ nav.tabs button[aria-current="page"] { background: var(--li); color: var(--text)
 .overlay.cd #tArc { stroke: var(--pk); }
 .overlay.cd .phase { color: #C2185B; font-size: 1.1rem; }
 @keyframes cdPulse { 0% { transform: scale(1.12); } 60%, 100% { transform: scale(1); } }
-#tSound[aria-pressed="true"], #tMusic[aria-pressed="true"] { border-color: var(--cy); box-shadow: var(--gc); }
-#tSound[aria-pressed="false"], #tMusic[aria-pressed="false"] { color: var(--muted); }
+#tSound[aria-pressed="true"] { border-color: var(--cy); box-shadow: var(--gc); }
+#tSound[aria-pressed="false"] { color: var(--muted); }
+#timer .ring { min-height: 84px; } /* the countdown was squeezed to nothing on small phones; the voice picker can scroll instead */
 .t-song { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: .9rem; color: var(--muted); }
 .t-song[hidden] { display: none; }
-.t-song .linkish { min-height: 44px; padding: 0 8px; }
+.t-song .linkish { min-height: 44px; padding: 0 4px; white-space: nowrap; }
+.t-song b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34vw; font-weight: 600; }
+#tMusic { min-height: 44px; padding: 0 14px; border: 1px solid var(--edge); border-radius: 22px; background: #fff; color: var(--text); font: inherit; font-weight: 800; white-space: nowrap; cursor: pointer; }
+#tMusic::before { content: "\266B  "; }
+#tMusic[aria-pressed="true"] { border-color: var(--cy); }
+#tMusic[aria-pressed="false"] { color: var(--muted); }
 .overlay .row { flex-wrap: wrap; justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .fig .q { animation: none; opacity: 0; } .fig .q0 { opacity: 1; } .overlay.cd .ring { animation: none; } }
 
@@ -4193,13 +4199,12 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   <div class="row">
     <button class="btn ghost" id="tCam" aria-pressed="false" hidden>Camera coach</button>
     <button class="btn ghost" id="tSound" aria-pressed="true">Voice on</button>
-    <button class="btn ghost" id="tMusic" aria-pressed="true">Music on</button>
     <button class="btn ghost" id="tPause">Pause</button>
     <button class="btn ghost" id="tSwap" hidden>Swap</button>
     <button class="btn ghost" id="tSkip">Skip</button>
     <button class="btn ghost" id="tQuit">Quit</button>
   </div>
-  <div class="t-song" id="tSong" hidden><span>🎵 <b id="tSongN" data-nolang></b></span><button class="linkish" id="tSongX" type="button">Next song</button></div>
+  <div class="t-song"><button id="tMusic" type="button" aria-pressed="true">Music on</button><span class="t-song" id="tSong" hidden><b id="tSongN" data-nolang></b><button class="linkish" id="tSongX" type="button">Next song</button></span></div>
   <div class="voice-pick">
     <label for="tVoice">Coach voice</label>
     <select id="tVoice" aria-label="Choose the coach voice"></select>
