@@ -607,14 +607,14 @@ body.nvf .nvc-intro.nvh2, .nvc-intro.nvh2 { background: rgba(230,252,240,.78) !i
 #nvc .nvdf-l { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 6px; }
 #nvc .nvdf-l li { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.35; }
 #nvc .nvdf-l b { font-size: 12px; text-transform: none; letter-spacing: .02em; color: #5B6270; padding-top: 1px; }
-#nvc .nvfb { list-style: none; margin: 6px 0 8px; padding: 0; display: grid; gap: 8px; }
-#nvc .nvf-res .nvc-row + .nvc-row, #nvc .nvf-res .nvfb-q + .nvc-row { margin-top: 8px; } #nvc .nvfb-q { margin: 12px 0 0 !important; font-weight: 700; color: #3A3F47 !important; }
-#nvc .nvfb-i { overflow-wrap: anywhere; background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 0 0 1px #E6E7EB; }
-#nvc .nvfb-i b { font-size: 15px; } #nvc .nvfb-p { margin-left: 8px; font-size: 13px; color: #5B6270; }
-#nvc .nvfb-g { margin: 3px 0 0 !important; font-size: 13.5px; color: #3A3F47; } #nvc .nvfb-n { margin: 3px 0 0 !important; font-size: 12.5px; color: #5B6270; }
-#nvc .nvfb-bal { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
-#nvc .nvfb-b { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: #FFF1E6; color: #8A3B00; } #nvc .nvfb-b.ok { background: #EAFBC2; color: #2F4A00; }
-#nvc .nvfb-t { font-weight: 700; margin: 2px 0 !important; }
+:is(#nvc, .nvfs) .nvfb { list-style: none; margin: 6px 0 8px; padding: 0; display: grid; gap: 8px; }
+#nvc .nvf-res .nvc-row + .nvc-row, #nvc .nvf-res .nvfb-q + .nvc-row { margin-top: 8px; } :is(#nvc, .nvfs) .nvfb-q { margin: 12px 0 0 !important; font-weight: 700; color: #3A3F47 !important; }
+:is(#nvc, .nvfs) .nvfb-i { overflow-wrap: anywhere; background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 0 0 1px #E6E7EB; }
+:is(#nvc, .nvfs) .nvfb-i b { font-size: 15px; } :is(#nvc, .nvfs) .nvfb-p { margin-left: 8px; font-size: 13px; color: #5B6270; }
+:is(#nvc, .nvfs) .nvfb-g { margin: 3px 0 0 !important; font-size: 13.5px; color: #3A3F47; } :is(#nvc, .nvfs) .nvfb-n { margin: 3px 0 0 !important; font-size: 12.5px; color: #5B6270; }
+:is(#nvc, .nvfs) .nvfb-bal { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+:is(#nvc, .nvfs) .nvfb-b { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: #FFF1E6; color: #8A3B00; } :is(#nvc, .nvfs) .nvfb-b.ok { background: #EAFBC2; color: #2F4A00; }
+:is(#nvc, .nvfs) .nvfb-t { font-weight: 700; margin: 2px 0 !important; }
 /* ONE COACH: no tab bar for members, Home = the coach only, older features open one at a time */
 body.member #tabs { display: none !important; }
 body.member.nvc-on:not(.nvo-focus) #coHomeCard, body.member.nvc-on:not(.nvo-focus) #hdBoxes, body.member.nvc-on:not(.nvo-focus) #hdFoot { display: none !important; }
@@ -16393,13 +16393,45 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
       var k = Math.min(1, 640 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
       var data = c.toDataURL("image/jpeg", 0.75), ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
+      nvfScan(data);
       fetch(NVA_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "plate", image: data, lang: (window.__nvL && __nvL.name) || "English", device: nvaS().dev }), signal: ctl ? ctl.signal : undefined })
         .then(function (r) { return r.json(); })
-        .then(function (j) { clearTimeout(tm); if (j && j.plate && j.plate.food && j.plate.kcal) { NVC.fres = j.plate; done(""); } else done((j && j.reply) || "I couldn't see food in that photo. Try again from above, in good light."); })
-        .catch(function () { clearTimeout(tm); done("The plate check is slow right now. Try again, or type what you ate."); });
+        .then(function (j) { clearTimeout(tm); if (j && j.plate && j.plate.food && j.plate.kcal) { NVC.fres = j.plate; done(""); nvfScanDone(j.plate); } else { nvfScanEnd(); done((j && j.reply) || "I couldn't see food in that photo. Try again from above, in good light."); } })
+        .catch(function () { clearTimeout(tm); nvfScanEnd(); done("The plate check is slow right now. Try again, or type what you ate."); });
     };
     img.src = url;
   }
+  // 12-29 Yvonne: "the photo I uploaded turns big, then you can watch it analysing, then it lists each part". A full-screen scan: the photo grows,
+  // a scan line and grid sweep over it while the AI looks, then each food appears one by one under the photo (a list: the server gives no positions,
+  // so nothing points at made-up spots). The photo lives only in this screen and is dropped when it closes; it is never saved.
+  var NVFS_STEPS = ["Finding each food", "Checking protein", "Counting veg and fruit", "Adding it up"];
+  function nvfScan(src) {
+    nvfScanEnd(true);
+    var o = document.createElement("div"); o.id = "nvfScan"; o.className = "nvfs"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Checking your plate");
+    o.innerHTML = '<div class="nvfs-in"><div class="nvfs-ph"><img alt="Your plate"><i class="nvfs-grid"></i><i class="nvfs-line"></i><b class="nvfs-c c1"></b><b class="nvfs-c c2"></b><b class="nvfs-c c3"></b><b class="nvfs-c c4"></b></div>' +
+      '<p class="nvfs-st" aria-live="polite"><span class="nvfs-dot"></span><span class="nvfs-tx">' + NVFS_STEPS[0] + '</span></p><div class="nvfs-res"></div>' +
+      '<button type="button" class="nvc-btn gh nvfs-x">Close</button></div>';
+    o.querySelector("img").src = src;
+    document.body.appendChild(o);
+    var i = 0; o._t = setInterval(function () { i = (i + 1) % NVFS_STEPS.length; var t = o.querySelector(".nvfs-tx"); if (t) t.textContent = NVFS_STEPS[i]; }, 1800);
+    o.querySelector(".nvfs-x").addEventListener("click", function () { nvfScanEnd(); });
+    requestAnimationFrame(function () { o.classList.add("on"); });
+  }
+  function nvfScanDone(r) {
+    var o = document.getElementById("nvfScan"); if (!o) return;
+    clearInterval(o._t); o.classList.add("done");
+    var st = o.querySelector(".nvfs-st"); if (st) st.innerHTML = '<span class="nvfs-ok">✓</span> ' + esc(String((r.items && r.items.length) || 1)) + ' foods found';
+    var box = o.querySelector(".nvfs-res"); box.innerHTML = nvfBreak(r);
+    box.querySelectorAll(".nvfb-i, .nvfb-b, .nvfb-bal ~ *").forEach(function (el, k) { el.style.animationDelay = (150 + k * 220) + "ms"; el.classList.add("nvfs-pop"); });
+    var x = o.querySelector(".nvfs-x"); x.textContent = "Save it to a meal"; x.classList.remove("gh");
+  }
+  function nvfScanEnd(now) {
+    var o = document.getElementById("nvfScan"); if (!o) return; clearInterval(o._t);
+    var img = o.querySelector("img"); if (img) img.removeAttribute("src");
+    if (now) { o.remove(); return; }
+    o.classList.remove("on"); setTimeout(function () { o.remove(); }, 260);
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.getElementById("nvfScan")) nvfScanEnd(); });
   document.addEventListener("input", function (e) { if (e.target && e.target.id === "nvfWhat") NVC.fw = e.target.value; });
   document.addEventListener("change", function (e) { if (e.target && e.target.id === "nvfFile") { nvfPhoto(e.target.files && e.target.files[0]); e.target.value = ""; } });
   document.addEventListener("submit", function (e) {
@@ -18051,5 +18083,33 @@ body.nvf #nvc .nvls-dots { display: inline-flex; gap: 4px; margin-right: 8px; ve
 body.nvf #nvc .nvls-dots b { width: 10px; height: 10px; border-radius: 50%; background: #D9DCE2; box-shadow: inset 0 0 0 1.5px #111214; }
 body.nvf #nvc .nvls-dots b.on { background: #FF2E93; }
 body.nvf #nvc .nvls-dl { font-size: 0 !important; letter-spacing: 0; } body.nvf #nvc .nvls-dl .nvls-dots { font-size: 12px; } body.nvf #nvc .nvls-dl .nvc-tag { font-size: 11px; }
+/* 12-29 plate scan (nvfScan) */
+.nvfs { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: start center; overflow-y: auto; padding: max(18px, env(safe-area-inset-top)) 16px 24px; background: rgba(8,9,11,.72); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); opacity: 0; transition: opacity .25s; color: #fff; }
+.nvfs.on { opacity: 1; }
+.nvfs-in { width: min(520px, 100%); display: grid; gap: 14px; }
+.nvfs-ph { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 0 0 2px #D4FF3A, 0 0 50px -6px rgba(212,255,58,.6), 10px 10px 0 0 #FF2E93; transform: scale(.35); transform-origin: 50% 40%; transition: transform .6s cubic-bezier(.2,.9,.25,1.15); background: #111; }
+.nvfs.on .nvfs-ph { transform: scale(1); }
+.nvfs-ph img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.15) contrast(1.05); }
+.nvfs-grid { position: absolute; inset: 0; background: linear-gradient(rgba(212,255,58,.22) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(212,255,58,.22) 1px, transparent 1px) 0 0 / 24px 24px; opacity: .55; animation: nvfsG 2.4s ease-in-out infinite; }
+.nvfs-line { position: absolute; left: 0; right: 0; height: 26%; top: -26%; background: linear-gradient(180deg, transparent, rgba(212,255,58,.35) 70%, #D4FF3A 96%, transparent); box-shadow: 0 6px 18px rgba(212,255,58,.6); animation: nvfsL 1.6s cubic-bezier(.45,0,.55,1) infinite; mix-blend-mode: screen; }
+.nvfs-c { position: absolute; width: 26px; height: 26px; border: 3px solid #FF2E93; animation: nvfsC 1.2s ease-in-out infinite alternate; }
+.nvfs-c.c1 { left: 12px; top: 12px; border-right: 0; border-bottom: 0; } .nvfs-c.c2 { right: 12px; top: 12px; border-left: 0; border-bottom: 0; }
+.nvfs-c.c3 { left: 12px; bottom: 12px; border-right: 0; border-top: 0; } .nvfs-c.c4 { right: 12px; bottom: 12px; border-left: 0; border-top: 0; }
+.nvfs.done .nvfs-line, .nvfs.done .nvfs-grid { animation: none; opacity: 0; transition: opacity .4s; }
+.nvfs.done .nvfs-c { animation: none; border-color: #D4FF3A; }
+.nvfs-st { margin: 0; font: italic 900 20px/1.1 "Archivo", "Arial Black", sans-serif; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; }
+.nvfs-dot { width: 12px; height: 12px; border-radius: 50%; background: #D4FF3A; box-shadow: 0 0 14px #D4FF3A; animation: nvfsD .8s ease-in-out infinite alternate; }
+.nvfs-ok { color: #D4FF3A; }
+.nvfs-res:empty { display: none; }
+.nvfs-res { background: rgba(255,255,255,.94); color: #16181D; border-radius: 18px; padding: 14px; box-shadow: inset 0 1px 0 #fff, 0 0 0 2px #111214, 6px 6px 0 0 #FF2E93; }
+.nvfs-res .nvf-res { margin: 0; }
+.nvfs-pop { opacity: 0; transform: translateY(10px) scale(.97); animation: nvfsP .45s cubic-bezier(.2,.9,.25,1.2) forwards; }
+.nvfs-x { justify-self: stretch; min-height: 54px; }
+@keyframes nvfsL { 0% { top: -26%; } 100% { top: 100%; } }
+@keyframes nvfsG { 0%, 100% { opacity: .25; } 50% { opacity: .6; } }
+@keyframes nvfsC { to { transform: scale(1.12); } }
+@keyframes nvfsD { to { transform: scale(.6); opacity: .6; } }
+@keyframes nvfsP { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nvfs-ph { transition: none; transform: none; } .nvfs-line, .nvfs-grid, .nvfs-c, .nvfs-dot { animation: none; } .nvfs-line { top: 45%; } .nvfs-pop { animation: none; opacity: 1; transform: none; } }
 </style>
 </body></html>
