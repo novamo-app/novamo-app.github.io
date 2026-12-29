@@ -617,3 +617,18 @@ tiga puluh
 (\d+|{})[ -]?(?:minutes?|mins?|m|分钟|分鐘|minit)(?![a-z])
 move. It takes about
 moves. It takes about
+nvc-row nvy-r
+cup of water
+cups of water
+some training
+trains a lot
+push day
+normal day
+easy day
+something hurts, rest
+{} of {} cups
+Today's plan in Novamo: {}{}. {}
+(done)
+(not done yet)
+yshare:yes
+yshare:no

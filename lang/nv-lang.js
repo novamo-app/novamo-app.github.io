@@ -173,7 +173,9 @@
 
   // ---------- the page ----------
   var EN = new WeakMap(), ATT = ["placeholder", "aria-label", "title", "alt"], SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
-  function off(el) { return !el || SKIP[el.nodeName] || (el.closest && el.closest("[data-nolang],.nvc-msg.u,[contenteditable=true]")); }
+  // The teen's own words in the chat are never changed, except a question they tapped (a chip): that one is ours, a whole known phrase of 3 words or more.
+  function own(el) { var s; return el.matches(".nvc-msg.u") && !((s = el.textContent.trim()).split(" ").length > 2 && D[s]); }
+  function off(el) { if (!el || SKIP[el.nodeName] || (el.closest && el.closest("[data-nolang],[contenteditable=true]"))) return true; var u = el.closest && el.closest(".nvc-msg.u"); return !!u && own(u); }
   function put(n, en, out) { EN.set(n, { en: en, out: out }); if (n.nodeValue !== out) n.nodeValue = out; }
   // One English word, two meanings: "Back" is the go-back button only in a plain button, everywhere else (body part chips, "Back day") it is the body part. "Set" in a small tag means "already set".
   var NAVBACK = "", BODY = "[data-pt],[data-nvc-do^='pk:'],[data-lq-pt],[data-mis-p],[data-ez-p],[data-care-ez]";
@@ -204,7 +206,7 @@
     if (el.nodeType !== 1 || off(el)) return;
     if (el.matches(WHOLE)) whole(el); el.querySelectorAll(WHOLE).forEach(function (x) { if (!off(x)) whole(x); });
     if (el.hasAttributes()) attrs(el); el.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(function (x) { if (!x.closest("[data-nolang]")) attrs(x); });
-    var w = document.createTreeWalker(el, 5, function (n) { return n.nodeType === 1 && (SKIP[n.nodeName] || n.hasAttribute("data-nolang") || n.classList.contains("u") && n.classList.contains("nvc-msg")) ? 2 : n.nodeType === 3 ? 1 : 3; }), n, a = [];
+    var w = document.createTreeWalker(el, 5, function (n) { return n.nodeType === 1 && (SKIP[n.nodeName] || n.hasAttribute("data-nolang") || own(n)) ? 2 : n.nodeType === 3 ? 1 : 3; }), n, a = [];
     while ((n = w.nextNode())) a.push(n); a.forEach(text);
   }
   var MO = new MutationObserver(function (L) {
