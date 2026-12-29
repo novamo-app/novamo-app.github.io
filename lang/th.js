@@ -8432,5 +8432,12 @@ __nvD({
 "My plan moves about {} kg a week, so I'd say around {}.":"แผนของฉันเปลี่ยนประมาณ {} กก. ต่อสัปดาห์ ฉันเลยคิดว่าน่าจะประมาณ {}",
 "{} more push-ups to your goal":"อีก {} ครั้งวิดพื้นถึงเป้าหมายของเธอ",
 "{} more squats to your goal":"อีก {} ครั้งสควอทถึงเป้าหมายของเธอ",
-"{} more seconds to your goal":"อีก {} วินาทีถึงเป้าหมายของเธอ"
+"{} more seconds to your goal":"อีก {} วินาทีถึงเป้าหมายของเธอ",
+"food found":"อย่างที่เจอ",
+"foods found":"อย่างที่เจอ",
+"Got it, no treats so far.":"จดแล้ว วันนี้ยังไม่มีของหวาน",
+"This week you moved on {} of {} days.":"สัปดาห์นี้ขยับไปแล้ว {} จาก {} วัน",
+"Last night you slept {} hours.":"เมื่อคืนนอนไป {} ชั่วโมง",
+"You've had {} of {} cups today.":"วันนี้ดื่มไป {} จาก {} แก้ว",
+"Today you moved {} and did {} of 6 parts.":"วันนี้ขยับไป {} และทำไป {} จาก 6 ส่วน"
 });

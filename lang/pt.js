@@ -8420,5 +8420,12 @@ __nvD({
 "My plan moves about {} kg a week, so I'd say around {}.":"Meu plano avança uns {} kg por semana, então eu diria por volta de {}.",
 "{} more push-ups to your goal":"Faltam {} flexões para sua meta",
 "{} more squats to your goal":"Faltam {} agachamentos para sua meta",
-"{} more seconds to your goal":"Faltam {} segundos para sua meta"
+"{} more seconds to your goal":"Faltam {} segundos para sua meta",
+"food found":"alimento encontrado",
+"foods found":"alimentos encontrados",
+"Got it, no treats so far.":"Anotado, nada de doces por enquanto.",
+"This week you moved on {} of {} days.":"Esta semana você se mexeu {} de {} dias.",
+"Last night you slept {} hours.":"Na noite passada você dormiu {} horas.",
+"You've had {} of {} cups today.":"Hoje você tomou {} de {} copos.",
+"Today you moved {} and did {} of 6 parts.":"Hoje você se mexeu {} e fez {} de 6 partes."
 });

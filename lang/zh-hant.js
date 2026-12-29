@@ -8452,5 +8452,12 @@ __nvD({
 "My plan moves about {} kg a week, so I'd say around {}.":"我的計畫每週大約變化 {} 公斤，所以我覺得大約要到 {}。",
 "{} more push-ups to your goal":"離目標還差 {} 下伏地挺身",
 "{} more squats to your goal":"離目標還差 {} 下深蹲",
-"{} more seconds to your goal":"離目標還差 {} 秒"
+"{} more seconds to your goal":"離目標還差 {} 秒",
+"food found":"種食物找到了",
+"foods found":"種食物找到了",
+"Got it, no treats so far.":"記下了，今天還沒吃甜食。",
+"This week you moved on {} of {} days.":"這週你動了 {} 天，目標是 {} 天。",
+"Last night you slept {} hours.":"昨晚你睡了 {} 小時。",
+"You've had {} of {} cups today.":"今天你喝了 {} 杯，目標是 {} 杯。",
+"Today you moved {} and did {} of 6 parts.":"今天你動了 {}，完成了 6 項裡的 {} 項。"
 });

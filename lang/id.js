@@ -8417,5 +8417,12 @@ __nvD({
 "My plan moves about {} kg a week, so I'd say around {}.":"Rencanaku bergerak sekitar {} kg per minggu, jadi perkiraanku sekitar {}.",
 "{} more push-ups to your goal":"{} push-up lagi menuju targetmu",
 "{} more squats to your goal":"{} squat lagi menuju targetmu",
-"{} more seconds to your goal":"{} detik lagi menuju targetmu"
+"{} more seconds to your goal":"{} detik lagi menuju targetmu",
+"food found":"makanan ditemukan",
+"foods found":"makanan ditemukan",
+"Got it, no treats so far.":"Oke, belum ada camilan manis hari ini.",
+"This week you moved on {} of {} days.":"Minggu ini kamu bergerak {} dari {} hari.",
+"Last night you slept {} hours.":"Semalam kamu tidur {} jam.",
+"You've had {} of {} cups today.":"Hari ini kamu sudah minum {} dari {} gelas.",
+"Today you moved {} and did {} of 6 parts.":"Hari ini kamu bergerak {} dan menyelesaikan {} dari 6 bagian."
 });

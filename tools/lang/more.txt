@@ -568,3 +568,7 @@ My plan moves about {} kg a week, so I'd say around {}.
 {} more push-ups to your goal
 {} more squats to your goal
 {} more seconds to your goal
+This week you moved on {} of {} days.
+Last night you slept {} hours.
+You've had {} of {} cups today.
+Today you moved {} and did {} of 6 parts.

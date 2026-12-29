@@ -8425,5 +8425,12 @@ __nvD({
 "My plan moves about {} kg a week, so I'd say around {}.":"내 계획은 일주일에 약 {} kg씩 움직여서, {}쯤이 될 것 같아요.",
 "{} more push-ups to your goal":"목표까지 푸시업 {}개 남았어요",
 "{} more squats to your goal":"목표까지 스쿼트 {}개 남았어요",
-"{} more seconds to your goal":"목표까지 {}초 남았어요"
+"{} more seconds to your goal":"목표까지 {}초 남았어요",
+"food found":"개의 음식을 찾았어요",
+"foods found":"개의 음식을 찾았어요",
+"Got it, no treats so far.":"기록했어요. 오늘은 아직 간식이 없어요.",
+"This week you moved on {} of {} days.":"이번 주에 움직인 날은 {}일, 목표는 {}일이에요.",
+"Last night you slept {} hours.":"어젯밤에 {}시간 잤어요.",
+"You've had {} of {} cups today.":"오늘 {}잔 마셨어요. 목표는 {}잔이에요.",
+"Today you moved {} and did {} of 6 parts.":"오늘 움직인 시간은 {}, 6개 중 {}개를 했어요."
 });

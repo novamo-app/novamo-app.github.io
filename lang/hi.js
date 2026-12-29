@@ -8432,5 +8432,12 @@ __nvD({
 "My plan moves about {} kg a week, so I'd say around {}.":"मेरा प्लान हफ़्ते में लगभग {} किलो चलता है, तो मेरे हिसाब से लगभग {}।",
 "{} more push-ups to your goal":"गोल तक {} पुश-अप और",
 "{} more squats to your goal":"गोल तक {} स्क्वाट और",
-"{} more seconds to your goal":"गोल तक {} सेकंड और"
+"{} more seconds to your goal":"गोल तक {} सेकंड और",
+"food found":"चीज़ मिली",
+"foods found":"चीज़ें मिलीं",
+"Got it, no treats so far.":"लिख लिया, अब तक कुछ मीठा नहीं।",
+"This week you moved on {} of {} days.":"इस हफ़्ते तुम {2} में से {1} दिन हिले-डुले।",
+"Last night you slept {} hours.":"कल रात तुम {} घंटे सोए।",
+"You've had {} of {} cups today.":"आज तुमने {2} में से {1} कप पिए।",
+"Today you moved {} and did {} of 6 parts.":"आज तुम {1} हिले-डुले और 6 में से {2} हिस्से पूरे किए।"
 });
