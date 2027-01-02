@@ -18,6 +18,7 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `node tools/teentest/progress.js .` weeks of saved progress, 9 days off, a Streak Saver day and a first day; checks that streaks, minutes and settings survive
 - `node tools/teentest/workout.js .` a whole workout with a fast clock, and one that is quit
 - `node tools/teentest/music.js .` workout music: plays, goes quiet while the coach talks, stops on pause and at the end, remembers Off, works without internet
+- `node tools/teentest/sound.js .` is there sound on an iPhone the very first time (fitness test): voice blocked until a real tap, silent switch on, older iPhones, Chinese
 - `node tools/teentest/reach.js . member phone` can every feature in `features.json` still be reached by tapping from the coach? `paths.json` holds the known ways and it searches when one is gone. The last word can be `phone`, `small`, `laptop`, `tablet` or `landscape`.
 
 - `node tools/teentest/pages.js . phone` opens every page: does it fit the screen, is there a way back
