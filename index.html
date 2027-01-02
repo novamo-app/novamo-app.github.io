@@ -18327,6 +18327,8 @@ html body.nvf #nvc #nvcGoal { background: #fff !important; color: #111214 !impor
   var busy = 0;
   function fix() {
     busy = 0;
+    // fewer words: safety lines in hero cards always stay visible
+    document.querySelectorAll("#nvc .nvc-t.lime > p, #nvc .nvc-t.dark > p").forEach(function (q) { if (/parent|doctor|adult|helpline|hurt|pain|stop|emergency|nurse|911|999|112|serious|dizzy|chest|faint|trust|家长|医生|疼|停/i.test(q.textContent)) q.classList.add("nvsafe"); });
     var all = document.body.getElementsByTagName("*");
     for (var i = 0; i < all.length; i++) {
       var el = all[i]; if (el.dataset.nvrd || /^(SCRIPT|STYLE|SVG|PATH|svg|path|IMG|VIDEO|CANVAS|OPTION)$/.test(el.tagName)) continue;
@@ -18341,7 +18343,7 @@ html body.nvf #nvc #nvcGoal { background: #fff !important; color: #111214 !impor
       if (el.closest("#nvcRing .nvc-node em, .nvfs-ph, .streak-big .core-mid, [data-nvrd-skip]")) continue;
       var bg = bgOf(el); if (!bg) continue;
       var a = lum(fg), b = lum(bg), ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05) * (fg.a < 1 ? fg.a : 1);
-      if (ratio < 7) el.style.setProperty("color", b > .4 ? "#1F2329" : "#F2F4F7", "important");
+      if (ratio < 6) el.style.setProperty("color", b > .4 ? "#0B0F0E" : "#F8FAFC", "important");
     }
   }
   function later() { if (busy) return; busy = 1; setTimeout(function () { requestAnimationFrame(fix); }, 120); }
@@ -18606,5 +18608,87 @@ body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #homeDash, #v
 body.nvf :is(#dstats .dst, #lgCard) :is(i, svg, svg *) { color: #D4FF3A !important; stroke: #D4FF3A !important; }
 body.nvf #vToday .streak-big .core-mid :is(.num, small) { color: #16181D !important; }
 body.nvf :is(#vMe, #vToday) .card :is(.week i, .week span, .wk-d) { color: #F2F4F7; }
+
+/* 01-02 Yvonne's design system: high-contrast athletic dark mode. bg #0B0F0E, cards #161D1B + 1px #26322E, ONE accent lime #A3E635 (dark #0B0F0E text on lime, never white), text #F8FAFC, muted #94A3B8, 16px cards, pill buttons, 16px padding / 12px gaps, big tabular numbers. Overrides Volt x Hot Pink above. */
+html:root body.nvf { --ab: #0B0F0E; --ac: #161D1B; --al: #26322E; --ag: #A3E635; --at: #F8FAFC; --am: #94A3B8; --rc: #A3E635; --vp-l: #A3E635; --vp-p: #A3E635; --vp-k: #0B0F0E; --vp-k2: #161D1B; }
+html:root:has(body.nvf), html:root body.nvf { background: #0B0F0E !important; color: #F8FAFC; }
+html:root body.nvf::before, html:root body.nvf::after { display: none !important; }
+html:root body.nvf header.top { background: rgba(11,15,14,.94) !important; border-color: #26322E !important; color: #F8FAFC !important; }
+html:root body.nvf header.top :is(.logo, .logo *, .brand, b, span) { color: #F8FAFC !important; }
+html:root body.nvf :is(#nvc, .nvh) { background: #0B0F0E !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; color: #F8FAFC !important; padding-left: 16px !important; padding-right: 16px !important; }
+html:root body.nvf #nvc .nvc-left { background: transparent !important; border-radius: 0 !important; }
+html:root body.nvf #nvc :is(#nvcSay, .nvc-who, .nvst, .nvc-zh, .nvc-zh h3, .nvc-zh p) { color: #F8FAFC !important; text-shadow: none !important; }
+html:root body.nvf #nvc :is(.nvc-hint, .nvst i, .nvc-zh small) { color: #94A3B8 !important; }
+html:root body.nvf #nvc #nvcSay { font-style: normal !important; font-weight: 800 !important; }
+html:root body.nvf #nvc #nvcSay mark, html:root body.nvf #nvc mark { background: none !important; color: #A3E635 !important; }
+html:root body.nvf #nvc .nvc-who i { background: #A3E635 !important; }
+html:root body.nvf :is(h1, h2, h3, .name) { font-style: normal !important; }
+html:root body.nvf #nvc :is(.nvc-mode, .nvc-re, .nvc-back) { background: #161D1B !important; color: #F8FAFC !important; border: 1px solid #26322E !important; box-shadow: none !important; border-radius: 9999px !important; }
+html:root body.nvf #nvc .nvc-back svg { color: #F8FAFC; }
+html:root body.nvf :is(#nvc, .nvh2, .nvfs) :is(.nvc-t, .nvc-zh[data-part], .nvc-hchat), html:root body.nvf :is(#vToday, #vFood, #vGuide, #vMe, #vProfile, #vCheckin, #homeDash, #vShop, #vMins, #vCoach) :is(.card, .dst), html:root body.nvf footer.legal { background: #161D1B !important; border: 1px solid #26322E !important; border-radius: 16px !important; box-shadow: none !important; color: #F8FAFC !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html:root body.nvf :is(.card, .dst, .nvc-t)::after { display: none !important; }
+html:root body.nvf #nvc .nvc-t.lime { background: #A3E635 !important; border-color: #A3E635 !important; color: #0B0F0E !important; }
+html:root body.nvf #nvc .nvc-t.lime :is(*, .lab, .name, p, b, span) { color: #0B0F0E !important; }
+html:root body.nvf #nvc .nvc-t.dark .name { color: #A3E635 !important; }
+html:root body.nvf #nvc .nvc-t:is(.dark) .lab, html:root body.nvf #nvc .nvc-bento > .nvc-t.dark .lab { color: #A3E635 !important; }
+html:root body.nvf #nvc .nvc-zh[data-part] h3 { background: none !important; color: #F8FAFC !important; }
+html:root body.nvf :is(.nvc-btn, .nvh2 .nvc-btn, #nvc .nvc-btn:not(.gh), .btn.primary) { background: #A3E635 !important; color: #0B0F0E !important; box-shadow: none !important; border: 0 !important; border-radius: 9999px !important; font-weight: 800 !important; }
+html:root body.nvf :is(.nvc-btn, .btn.primary) :is(svg, span, b) { color: #0B0F0E !important; }
+html:root body.nvf :is(.nvc-btn.gh, .nvh2 .nvc-btn.gh) { background: #161D1B !important; color: #F8FAFC !important; border: 1px solid #26322E !important; }
+html:root body.nvf :is(.nvc-btn.gh) :is(svg, span, b) { color: #F8FAFC !important; }
+html:root body.nvf #nvc .nvc-bento > .nvc-t.lime .nvc-btn:not(.gh) { background: #0B0F0E !important; color: #A3E635 !important; }
+html:root body.nvf #nvc .nvc-bento > .nvc-t.lime .nvc-btn:not(.gh) :is(svg, span) { color: #A3E635 !important; }
+html:root body.nvf #nvc .nvc-hchat button { background: #A3E635 !important; color: #0B0F0E !important; border-radius: 9999px !important; }
+html:root body.nvf #nvc .nvc-hchat :is(input, span, p) { color: #F8FAFC !important; }
+html:root body.nvf #nvc .nvc-hchat input::placeholder { color: #94A3B8 !important; }
+html:root body.nvf #nvcRing .nvc-node { background: #161D1B !important; border: 1px solid #26322E !important; box-shadow: none !important; color: #F8FAFC !important; }
+html:root body.nvf #nvcRing .nvc-node :is(svg, i) { color: #A3E635 !important; }
+html:root body.nvf #nvcRing .nvc-node:is(.next, .on, .done, [aria-current]) { background: #A3E635 !important; border-color: #A3E635 !important; }
+html:root body.nvf #nvcRing .nvc-node:is(.next, .on, .done, [aria-current]) :is(svg, i) { color: #0B0F0E !important; }
+html:root body.nvf #nvcRing .nvc-node em { color: #F8FAFC !important; text-shadow: none !important; }
+html:root body.nvf #nvc .nvc-core :is(.lab, .sub) { color: #94A3B8 !important; }
+html:root body.nvf #nvc .nvc-core .val { color: #F8FAFC !important; }
+html:root body.nvf #nvc :is(.nvc-bar, .nvc-prog, .nvc-core .pbar) { background: #26322E !important; }
+html:root body.nvf #nvc :is(.nvc-bar s, .nvc-prog s), html:root body.nvf #nvc .nvc-core .pbar s { background: #A3E635 !important; }
+html:root body.nvf #nvc .nvst b, html:root body.nvf #nvc .nvc-bento[data-part] .nvst b { background: #A3E635 !important; color: #0B0F0E !important; }
+html:root body.nvf :is(.nvc-core .val, .num, .big, .val, #dstats b, .core-count, .nvf-fuel b, .nvc-t .big, .nvwk b, time) { font-variant-numeric: tabular-nums; }
+html:root body.nvf :is(.nvc-core .val, .streak-big .num, #dstats b) { font-weight: 900 !important; }
+html:root body.nvf #nvc .nvpc-c, html:root body.nvf #nvc .nvg-row > button:not(.nvc-btn) { background: #0B0F0E !important; color: #F8FAFC !important; border: 1px solid #26322E !important; border-radius: 9999px !important; box-shadow: none !important; }
+html:root body.nvf #nvc .nvg-row > button:is(.on, [aria-pressed="true"]) { background: #A3E635 !important; color: #0B0F0E !important; border-color: #A3E635 !important; }
+html:root body.nvf #nvc .nvc-msg.u, html:root body.nvf #nvc .nvc-t p.nvc-msg.u { background: #A3E635 !important; color: #0B0F0E !important; }
+html:root body.nvf #nvc .nvc-msg.c, html:root body.nvf #nvc .nvc-t p.nvc-msg.c { background: #0B0F0E !important; color: #F8FAFC !important; border: 1px solid #26322E; }
+html:root body.nvf :is(#nvc, .nvh2) :is(input, textarea, select) { background: #0B0F0E !important; color: #F8FAFC !important; border: 1px solid #26322E !important; border-radius: 12px !important; }
+html:root body.nvf #nvc :is(.nvc-bento, .nvc-left, .nvc-zoom) { gap: 12px !important; }
+html:root body.nvf .nvc-intro.nvh2 { background: #0B0F0E !important; }
+html:root body.nvf .nvc-intro.nvh2 .nvh2-say { background: #161D1B !important; border: 1px solid #26322E !important; box-shadow: none !important; }
+html:root body.nvf .nvc-intro.nvh2 .nvh2-say, html:root body.nvf .nvc-intro.nvh2 .nvh2-say * { color: #F8FAFC !important; }
+html:root body.nvf .nvc-intro.nvh2 .nvh2-l li { background: #161D1B !important; border: 1px solid #26322E !important; box-shadow: none !important; border-radius: 16px !important; }
+html:root body.nvf .nvc-intro.nvh2 .nvh2-l li :is(b) { color: #F8FAFC !important; }
+html:root body.nvf .nvc-intro.nvh2 .nvh2-l li span { color: #94A3B8 !important; }
+html:root body.nvf .nvc-intro.nvh2 .nvh2-l li i { background: #A3E635 !important; color: #0B0F0E !important; }
+html:root body.nvf .nvfs { background: rgba(11,15,14,.97) !important; }
+html:root body.nvf .nvfs :is(.nvfs-res, .nvfs-meals, .nvfb) { background: #161D1B !important; color: #F8FAFC !important; box-shadow: none !important; border: 1px solid #26322E !important; border-radius: 16px !important; }
+html:root body.nvf .nvfs .nvfs-meals * { color: #F8FAFC; }
+html:root body.nvf :is(#dstats .dst, #lgCard) :is(i, svg, svg *) { color: #A3E635 !important; stroke: #A3E635 !important; }
+html:root body.nvf .card :is(.week i, .chip, .pill) { background: #0B0F0E; border-color: #26322E; }
+html:root body.nvf .card :is(.eyebrow, small, .note) { color: #94A3B8 !important; }
+html:root body.nvf #nvc #nvcGoal { background: #161D1B !important; border: 1px solid #26322E !important; box-shadow: none !important; border-radius: 16px !important; color: #F8FAFC !important; }
+html:root body.nvf #nvc #nvcGoal * { color: #F8FAFC !important; }
+html:root body.nvf #nvc .nvc-core { background: #161D1B !important; border: 1px solid #26322E !important; box-shadow: none !important; border-radius: 9999px !important; }
+html:root body.nvf .nvh2 .nvh2-fig { box-shadow: 0 0 0 6px #A3E635, 0 0 40px rgba(163,230,53,.35) !important; }
+html:root body.nvf .nvh2 :is(h1, h2, h3, p, b, .nvh2-say *) { font-style: normal !important; }
+html:root body.nvf #nvc .nvc-core .val, html:root body.nvf #nvc .nvst, html:root body.nvf #nvc .nvst * { font-style: normal !important; }
+html:root body.nvf #nvc .nvc-bento > .nvc-t.lime .nvc-btn:not(.gh), html:root body.nvf #nvc .nvc-t.lime .nvc-btn { box-shadow: none !important; }
+html:root body.nvf .streak-big .core-mid :is(.num, small) { color: #0B0F0E !important; }
+html:root body.nvf .nvh-back, html:root body.nvf header.nvo-hd .nvh-back { background: #161D1B !important; color: #F8FAFC !important; border: 1px solid #26322E !important; box-shadow: none !important; border-radius: 9999px !important; }
+html:root body.nvf .nvh-back svg { color: #F8FAFC !important; }
+/* fewer words (Yvonne 01-02): explanations that repeat the title are hidden; safety words and the legal footer always stay */
+html:root body.nvf #nvc :is(.nvc-hint, .nvst i) { display: none !important; }
+html:root body.nvf #nvc .nvc-t:is(.lime, .dark) > p:not(.nvc-msg):not(.name):not(.nvsafe) { display: none !important; }
+html:root body.nvf #nvcGoal :is(p, small) { display: none !important; }
+html:root body.nvf #nvcGoal :is(b, strong)::before { content: "🎯  "; }
+html:root body.nvf #nvc .nvc-brk { font-size: 0 !important; text-decoration: none !important; }
+html:root body.nvf #nvc .nvc-brk::before { content: "⏸  Break"; font-size: 15px; font-weight: 800; color: #F8FAFC; background: #161D1B; border: 1px solid #26322E; padding: 10px 18px; border-radius: 9999px; display: inline-block; }
+html:root body.nvf .streak-big :is(.note, .eyebrow), html:root body.nvf header.nvo-hd p { display: none !important; }
 </style>
 </body></html>
