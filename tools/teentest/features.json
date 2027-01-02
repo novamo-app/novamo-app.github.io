@@ -649,5 +649,12 @@
 "Send us feedback",
 "Home",
 "#fbSend, #fbForm, text:How do you like Novamo"
+],
+[
+"game",
+"Workouts",
+"Nova Run: a game you play with your body in front of the camera",
+"Ring > Workout > Play a game",
+"[data-nvc-do=game]"
 ]
 ]

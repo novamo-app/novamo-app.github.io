@@ -16905,8 +16905,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // ---------- GAMES (2026-12-29, Yvonne: "some fitness games that teens can play with") ----------
   // The game itself is in games/novarun.js and games/moves.js, loaded the first time it is opened. This part lends it the camera model, the voice,
   // the coach figure and the saving. Saved: S.games.run = { best, n, min, quiet }. Minutes and XP like any other workout, only for playing with the body.
-  // GM_ALL = false: only the team account sees the game, until Yvonne has played it with her real body. true = everybody (then add "game" to tools/teentest/features.json).
-  var GM_ALL = false;
+  // GM_ALL = true: everybody sees the game (Yvonne 2027-01-02). false = only the team account, to switch it off quickly.
+  var GM_ALL = true;
   function gmOn() { return GM_ALL || crecOn() || /gametest/.test(location.hash); }
   function gmLoad(f) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = f; s.onload = ok; s.onerror = function () { s.remove(); no(new Error("load")); }; document.head.appendChild(s); }); }
   function gmNo() { // moves to leave out: from the quiz ("Anything to go easy on?")
