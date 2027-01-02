@@ -3,8 +3,10 @@ const { chromium, serve, open, state } = require('./lib'), fs = require('fs');
 const TEENS = [
   { name: 'Mia, 13, girl, just starting', size: 'phone', bd: ['5', '3', 13], pick: ['girl', 'active', 'energy', 'new', 'home', '10', 'dance', 'shy'] },
   { name: 'Leo, 16, boy, gym', size: 'laptop', bd: ['2', '28', 16], pick: ['boy', 'muscle', 'strength', 'lots', 'gym', '30', 'gymfav', 'time'] },
-  { name: 'Sam, 15, prefers not to say', size: 'small', bd: ['11', '9', 15], pick: ['skip', 'fat', 'stress', 'some', 'park', '15', 'walking', 'motivation'] }
+  { name: 'Sam, 15, prefers not to say', size: 'small', bd: ['11', '9', 15], pick: ['skip', 'fat', 'stress', 'some', 'park', '15', 'walking', 'motivation'] },
+  { name: 'Anna, 51, a mum', size: 'tablet', bd: ['8', '20', 51], pick: ['girl', 'active', 'energy', 'new', 'home', '10', 'walking', 'time'] }
 ];
+const bornY = ([m, d, age]) => { const n = new Date(); return n.getFullYear() - age - (new Date(n.getFullYear(), m - 1, d) > n ? 1 : 0); }; // so a 13-year-old is 13 in January too
 (async () => {
   const root = process.argv[2], out = process.argv[3] || '/tmp/tt'; fs.mkdirSync(out, { recursive: true });
   const srv = await serve(root), br = await chromium.launch(); let bad = 0;
@@ -14,7 +16,7 @@ const TEENS = [
       await shot('0welcome');
       const start = p.locator('[data-cta]:visible').first(); if (await start.count()) await start.click(); else fail('no visible start button on the welcome page');
       await p.waitForTimeout(1200);
-      await p.selectOption('#bdM', t.bd[0]); await p.selectOption('#bdD', t.bd[1]); await p.selectOption('#bdY', String(new Date().getFullYear() - t.bd[2]));
+      await p.selectOption('#bdM', t.bd[0]); await p.selectOption('#bdD', t.bd[1]); await p.selectOption('#bdY', String(bornY(t.bd)));
       await p.click('#startQuiz', { timeout: 15000 }); await p.waitForTimeout(300);
       if (await p.locator('#vQuiz').isHidden()) fail('quiz did not open after the birthday');
       for (let i = 0; i < 25; i++) {
@@ -38,7 +40,7 @@ const TEENS = [
       const sk = p.locator('.nvc-skip'); if (await sk.count()) { await sk.click({ timeout: 1500 }).catch(() => {}); /* the story may end by itself first */ await p.waitForTimeout(700); }
       await shot('5coach');
       const s = await state(p);
-      if (!s.answers) fail('no answers saved'); if (!(s.profile && s.profile.nick)) fail('nickname not saved'); if (!s.fit) fail('fitness test not saved');
+      if (!s.answers) fail('no answers saved'); if (!(s.profile && s.profile.nick)) fail('nickname not saved'); if (!s.fit) fail('fitness test not saved'); if (!String(s.birth).startsWith(bornY(t.bd) + '-')) fail('birthday saved wrong: ' + s.birth);
       if (await p.locator('#nvc').isHidden()) fail('coach is not showing after the quiz');
       await p.reload(); await p.waitForTimeout(1200); if (!(await p.evaluate(() => document.body.classList.contains('member')))) fail('not a member after reload'); if (!(await state(p)).answers) fail('answers lost on reload');
       fs.writeFileSync(`${out}/store-${t.size}.json`, JSON.stringify(await p.evaluate(() => Object.fromEntries(Object.entries(localStorage))), null, 1));

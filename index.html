@@ -9959,7 +9959,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     var m = $("bdM"), d = $("bdD"), y = $("bdY"), now = new Date().getFullYear(), i;
     MONTHS.forEach(function (n, k) { m.add(new Option(n, String(k + 1))); });
     for (i = 1; i <= 31; i++) d.add(new Option(String(i), String(i)));
-    for (i = now - 5; i >= now - 40; i--) y.add(new Option(String(i), String(i)));
+    for (i = now - 5; i >= now - 110; i--) y.add(new Option(String(i), String(i))); // parents and grandparents sign up too (2027-01-02, Yvonne)
   })();
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function bdayPick() {
