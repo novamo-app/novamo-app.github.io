@@ -39,4 +39,6 @@ Offline browser checks for `index.html`. Nothing is sent anywhere and all people
 - `asklang.js`: asking for a workout and about your own day in 11 other languages, and the questions that must stay questions.
 - `node tools/coachcheck/run.js .` every workout the app can make against the coach rulebook (see tools/coachcheck/README.md)
 
+- `node tools/gametest/play.js .` plays the game Nova Run with a made-up body in front of a pretend camera (add `0` to `7` for one part only)
+
 A script ends with "all good" or lists what is wrong. Screenshots go to `/tmp/tt`. When a feature moves, add its new way to `paths.json`.
