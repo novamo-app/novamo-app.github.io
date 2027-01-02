@@ -5589,7 +5589,37 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // ---------- Coach Mode (2026-11-25): 3-2-1 countdown, beeps, phone buzz, voice coach ----------
   var AC = null;
   function coachOn() { return S.sound !== false; }
-  function audioWake() { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) {} }
+  function audioWake() { AC = vcCtx(); sndVoice(); } // beeps, clips and music share one AudioContext, so one tap wakes them all
+  // SOUND ON EVERY PHONE (2027-01-02, Yvonne: her mum's first fitness test was silent at full volume). An iPhone has three traps:
+  // 1. it ignores the phone voice until it has spoken once INSIDE a tap (the fitness test first spoke after the camera had loaded);
+  // 2. a touch's "pointerdown" does not count as that tap, "touchend" and "click" do;
+  // 3. the silent switch also mutes web sound, whatever the volume, unless the page says it is playing media ("playback").
+  var SND = { spoke: false, on: false, el: null };
+  function sndVoice() { // one silent word; SND.spoke turns true only when the phone really took it, so a blocked try is simply repeated at the next tap
+    try {
+      var sp = window.speechSynthesis; if (SND.spoke || !sp || sp.speaking || sp.pending) return;
+      var u = new SpeechSynthesisUtterance(" "); u.nv = 1; u.volume = 0; u.onstart = u.onend = function () { SND.spoke = true; }; sp.speak(u);
+    } catch (e) {}
+  }
+  function sndBusy() { return !!T || !$("ft").hidden; }
+  // Only for workouts and the fitness test. With the app's music off, a teen may play their own songs: then leave the phone's setting alone, so those go on.
+  function sndLoud() {
+    if (!coachOn() || (T && S.music === "off")) return; SND.on = true;
+    try {
+      if (navigator.audioSession) { navigator.audioSession.type = "playback"; return; }
+      if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return;
+      if (!SND.el) { // before iOS 17: a silent looping sound moves the page to the media volume
+        var n = 4000, w = "RIFF" + sndNum(36 + n, 4) + "WAVEfmt " + sndNum(16, 4) + sndNum(1, 2) + sndNum(1, 2) + sndNum(8000, 4) + sndNum(8000, 4) + sndNum(1, 2) + sndNum(8, 2) + "data" + sndNum(n, 4) + new Array(n + 1).join("\x80");
+        SND.el = new Audio("data:audio/wav;base64," + btoa(w)); SND.el.loop = true; SND.el.disableRemotePlayback = true;
+      }
+      var q = SND.el.play(); if (q && q.catch) q.catch(function () {});
+    } catch (e) {}
+  }
+  function sndNum(v, n) { var o = ""; while (n--) { o += String.fromCharCode(v & 255); v >>= 8; } return o; }
+  function sndQuiet() { if (!SND.on) return; SND.on = false; try { if (navigator.audioSession) navigator.audioSession.type = "auto"; if (SND.el) SND.el.pause(); } catch (e) {} }
+  function sndRest() { setTimeout(function () { if (!sndBusy()) sndQuiet(); }, 15000); } // after the last words are said
+  ["touchend", "click", "keydown"].forEach(function (ev) { document.addEventListener(ev, function () { vcCtx(); if (sndBusy() || S.nvTalk) sndVoice(); if (sndBusy()) sndLoud(); }, true); });
+  document.addEventListener("visibilitychange", function () { if (!SND.el || !SND.on) return; if (document.hidden) SND.el.pause(); else sndLoud(); });
   // Softer beeps (2026-11-25): quieter, rounder tone.
   function beep(hi) {
     if (!coachOn()) return;
@@ -5645,7 +5675,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   Object.keys(VC_TXT).forEach(function (id) { var k = vcNorm(VC_TXT[id]); if (k && !VC.keys[k]) VC.keys[k] = id; });
   function vcMode() { return !window.__nvL && S.voiceMode !== "phone" && !!(window.AudioContext || window.webkitAudioContext) && !!window.fetch; }
   function vcCtx() {
-    try { if (!VC.ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; VC.ctx = new C(); } if (VC.ctx.state === "suspended") VC.ctx.resume(); } catch (e) { return null; }
+    try { if (!VC.ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; VC.ctx = new C(); } if (VC.ctx.state !== "running") { var p = VC.ctx.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) { return null; }
     return VC.ctx;
   }
   function vcGet(id) {
@@ -5685,6 +5715,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     vcGet(s.id).then(function (b) {
       if (g !== VC.gen) return; var c = vcCtx(); if (!c) throw new Error("no audio");
       var src = c.createBufferSource(); src.buffer = b; src.connect(c.destination); src.onended = done; VC.src = src; src.start(0);
+      setTimeout(function () { if (VC.src === src) done(); }, b.duration * 1000 + 1500); // the sound got stuck: go on with the next line
     }).catch(function () { if (g === VC.gen) vcTts(VC_TXT[s.id], done); });
   }
   function vcSay(t, cut) {
@@ -6171,7 +6202,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   function startTimer(i, blk, libId) {
     var b = blk || plan[i], ts = timerSteps(b, libId), steps = ts.steps, gear = ts.gear;
     T = { id: Date.now(), i: i, lib: libId || null, steps: steps, s: 0, left: steps[0].secs, paused: false, real: 0, moveDone: 0, movePlan: steps.reduce(function (t, x) { return t + (x.rest || x.extra ? 0 : x.secs); }, 0) };
-    $("timer").hidden = false; $("tPause").textContent = "Pause"; soundBtn(); audioWake();
+    $("timer").hidden = false; $("tPause").textContent = "Pause"; soundBtn(); audioWake(); sndLoud();
     say((steps.intro ? steps.intro + " " : "") + (gear ? (gear.knee ? "Before we start, grab a yoga mat or a folded towel, so your knees don't hurt. " : "Before we start, grab a yoga mat or a towel for the floor moves. ") : "") + "Okay, let's get started! First up, " + spokenName((steps[1] || b.moves[0]).name) + ". You've got this.", true);
     try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { T && (T.lock = l); }).catch(function () {}); } catch (e) {}
     if (SAY_END > Date.now()) { var need0 = Math.ceil((SAY_END - Date.now()) / 1000) + 4; if (T.left < need0) T.left = steps[0].secs = Math.min(45, need0); }
@@ -6499,7 +6530,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     if (st.rest && T.steps[T.s + 1] && SAY_END > Date.now()) { var need = Math.ceil((SAY_END - Date.now()) / 1000) + 5; if (T.left < need) T.left = st.secs = Math.min(45, need); }
     paint();
   }
-  function stopTimer() { if (!T) return; clearTimeout(T.swT); if ($("tSwitch")) $("tSwitch").hidden = true; fcEndMove(); fcStop(); hush(); $("timer").classList.remove("cd"); clearInterval(T.iv); try { T.lock && T.lock.release(); } catch (e) {} T = null; $("timer").hidden = true; rpOpen(); }
+  function stopTimer() { if (!T) return; clearTimeout(T.swT); if ($("tSwitch")) $("tSwitch").hidden = true; fcEndMove(); fcStop(); hush(); $("timer").classList.remove("cd"); clearInterval(T.iv); try { T.lock && T.lock.release(); } catch (e) {} T = null; $("timer").hidden = true; sndRest(); rpOpen(); }
   $("tPause").addEventListener("click", function () { if (!T) return; if (LRN) { fcLearnClose(false); return; } T.paused = !T.paused; this.textContent = T.paused ? "Resume" : "Pause"; if (T.paused) { say("No rush. Take your time.", true); } else say("Welcome back. Let's keep going.", true); });
   // SWAP IN THE WORKOUT (2026-12-09, Yvonne): no machine or weights for this move (gym)? Swap it for a similar one instead of skipping.
   // In a rest it swaps the NEXT move. Moves you can do with no gear come first. Tap again for another choice.
@@ -13203,10 +13234,11 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     FTC.stream = FTC.lock = null; $("ftVid").srcObject = null; FC.hist = []; FC.last = [];
     var c = $("ftCan"); c.getContext("2d").clearRect(0, 0, c.width, c.height);
   }
-  function ftClose() { var was = !$("ft").hidden; FTC.run = (FTC.run || 0) + 1; ftCamOff(); FTC.phase = ""; $("ft").hidden = true; $("ftPanel").hidden = true; vcStop(); if (was && !ready && Q[qi] && Q[qi].type === "fit" && !$("vQuiz").hidden) renderQuiz(); }
+  function ftClose() { var was = !$("ft").hidden; FTC.run = (FTC.run || 0) + 1; ftCamOff(); FTC.phase = ""; $("ft").hidden = true; $("ftPanel").hidden = true; vcStop(); sndRest(); if (was && !ready && Q[qi] && Q[qi].type === "fit" && !$("vQuiz").hidden) renderQuiz(); }
   function ftStart() {
     var run = FTC.run = (FTC.run || 0) + 1, live = function () { return FTC.run === run; };
-    $("ftPanel").hidden = true; $("ftNums").hidden = true; FTC.phase = "load"; audioWake(); ftMsg("Starting the camera...");
+    $("ftPanel").hidden = true; $("ftNums").hidden = true; FTC.phase = "load"; audioWake(); sndLoud(); ftMsg("Starting the camera...");
+    say("Hi! I'm your coach. We'll do this together, nice and easy.", true); // said inside the tap, so they hear at once that the sound works
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { ftFail("This browser or page does not allow the camera."); return; }
     navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }, audio: false }).then(function (st) {
       if (!live()) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
@@ -17268,7 +17300,7 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
     r.onresult = function (ev) { var t = ""; for (var i = 0; i < ev.results.length; i++) { t += ev.results[i][0].transcript; if (ev.results[i].isFinal) fin = t; } if (inp) inp.value = t; };
     r.onerror = function (ev) { if (ev && ev.error === "not-allowed") toast("Allow the microphone to talk to your coach."); };
     r.onend = function () { NVC_REC = null; b.classList.remove("on"); if (inp) inp.placeholder = "Ask me anything"; var q = (fin || (inp && inp.value) || "").trim(); if (q) nvcChat(q); };
-    try { r.start(); } catch (er) { NVC_REC = null; b.classList.remove("on"); }
+    sndQuiet(); try { r.start(); } catch (er) { NVC_REC = null; b.classList.remove("on"); }
   });
   // AI COACH CHAT (2026-12-24 night build, plan step 18 + Pro plan: free 5 AI chats a day). Talks to the Novamo coach server
   // (red-flag check + daily limit there too). Sends only the chat text and a random device id: no name, email, photos or body numbers.
