@@ -16907,7 +16907,8 @@ body #vQuiz .ready-list li span { color: var(--qz-ink2); letter-spacing: 0; text
   // the coach figure and the saving. Saved: S.games.run = { best, n, min, quiet }. Minutes and XP like any other workout, only for playing with the body.
   // GM_ALL = true: everybody sees the game (Yvonne 2027-01-02). false = only the team account, to switch it off quickly.
   var GM_ALL = true;
-  function gmOn() { return GM_ALL || crecOn() || /gametest/.test(location.hash); }
+  function gmOn() { if (!CLOUD_OK && !window.NVCN) return false; // the claude.ai copy has no camera and no room for games/ (512 files)
+    return GM_ALL || crecOn() || /gametest/.test(location.hash); }
   function gmLoad(f) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = f; s.onload = ok; s.onerror = function () { s.remove(); no(new Error("load")); }; document.head.appendChild(s); }); }
   function gmNo() { // moves to leave out: from the quiz ("Anything to go easy on?")
     var av = (S.answers && S.answers.avoid) || [], has = function (L) { return L.some(function (k) { return av.indexOf(k) >= 0; }); }, g = S.games && S.games.run || {}, n = { squat: has(["knees"]), hop: has(["knees", "ankles", "back", "nojump", "norun"]), reach: has(["shoulders"]) };
